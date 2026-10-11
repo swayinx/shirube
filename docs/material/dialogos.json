@@ -1,0 +1,738 @@
+{
+  "version": 1,
+  "procedencia": "Muestras originales Shirube compuestas por IA; fuentes contrastan funciones/gramática, no certifican cada diálogo. Revisión humana nativa pendiente en todos.",
+  "microinteracciones": [
+    {
+      "id": "micro.F.01",
+      "banda": "F",
+      "ja": [
+        "おはようございます。",
+        "おはようございます。"
+      ],
+      "es": "Saludo al llegar a clase; docente y alumno, cortesía inicial.",
+      "novedad": "Fórmula completa antes de análisis gramatical.",
+      "transferencia": "Cambiar a encuentro por la tarde y enseñar こんにちは; no exigirlo sin presentación.",
+      "estado": "borrador",
+      "revisionHumana": null,
+      "sourceIds": [
+        "irodori-starter",
+        "jf-cortesia"
+      ],
+      "requisitos": "Comprender situación y propósito en español; la fórmula japonesa se enseña como novedad, no exige conocer todos sus signos.",
+      "cortesia": "Cortés cotidiano; relación explícita en interpretación española.",
+      "elipsisYTurnos": "Par de turnos formulaicos; no acredita análisis gramatical ni improvisación.",
+      "alternativas": "Enseñar variante según relación antes de exigirla; repetir fórmula no demuestra poder componer otras frases.",
+      "evaluacion": "Responder por escrito a escenario distinto sin modelo; audio/habla solo práctica pendiente hasta revisión de medios/evaluador.",
+      "audio": {
+        "id": "audio.micro.F.01",
+        "estado": "planificado",
+        "procedencia": null,
+        "licencia": null,
+        "revisionHumana": null,
+        "archivo": null,
+        "necesidad": "Dos voces y prosodia pragmática revisadas; transcripción oculta durante prueba de escucha."
+      }
+    },
+    {
+      "id": "micro.F.02",
+      "banda": "F",
+      "ja": [
+        "どうぞ。",
+        "ありがとうございます。"
+      ],
+      "es": "Compañero entrega una hoja; agradecer.",
+      "novedad": "Par de turnos de ofrecimiento y agradecimiento.",
+      "transferencia": "Recibir un objeto distinto; evitar responder gracias a una pregunta de nombre.",
+      "estado": "borrador",
+      "revisionHumana": null,
+      "sourceIds": [
+        "irodori-starter",
+        "jf-cortesia"
+      ],
+      "requisitos": "Comprender situación y propósito en español; la fórmula japonesa se enseña como novedad, no exige conocer todos sus signos.",
+      "cortesia": "Cortés cotidiano; relación explícita en interpretación española.",
+      "elipsisYTurnos": "Par de turnos formulaicos; no acredita análisis gramatical ni improvisación.",
+      "alternativas": "Enseñar variante según relación antes de exigirla; repetir fórmula no demuestra poder componer otras frases.",
+      "evaluacion": "Responder por escrito a escenario distinto sin modelo; audio/habla solo práctica pendiente hasta revisión de medios/evaluador.",
+      "audio": {
+        "id": "audio.micro.F.02",
+        "estado": "planificado",
+        "procedencia": null,
+        "licencia": null,
+        "revisionHumana": null,
+        "archivo": null,
+        "necesidad": "Dos voces y prosodia pragmática revisadas; transcripción oculta durante prueba de escucha."
+      }
+    }
+  ],
+  "dialogos": [
+    {
+      "id": "dialogo.N5.01",
+      "banda": "N5",
+      "temarioIds": [
+        "N5.22"
+      ],
+      "titulo": "Pedido con elección",
+      "interlocutores": "Cliente A y empleado B; desconocidos",
+      "proposito": "Pedir bebida y confirmar consumo en local",
+      "cortesia": "Cortés cotidiano; no hace falta keigo productivo del alumno",
+      "turnos": [
+        {
+          "hablante": "A",
+          "ja": "すみません。お茶を一つください。",
+          "es": "Disculpe, un té, por favor."
+        },
+        {
+          "hablante": "B",
+          "ja": "温かいお茶ですか。冷たいお茶ですか。",
+          "es": "¿Té caliente o frío?"
+        },
+        {
+          "hablante": "A",
+          "ja": "冷たいお茶をお願いします。",
+          "es": "Frío, por favor."
+        },
+        {
+          "hablante": "B",
+          "ja": "こちらで飲みますか。",
+          "es": "¿Lo toma aquí?"
+        },
+        {
+          "hablante": "A",
+          "ja": "はい、ここで。",
+          "es": "Sí, aquí."
+        }
+      ],
+      "requisitos": "一つ, ください y léxico de bebida/temperatura; enseñar こちらで como comprensión apoyada si es nuevo",
+      "elipsisYTurnos": "ここで omite 飲みます, recuperable por pregunta; B ofrece alternativa y A concreta",
+      "alternativas": "お茶を一つお願いします es alternativa cortés; 冷たいの, solo después de enseñar referencia con の",
+      "transferencia": "Se agota el té frío; proponer agua o rechazar. Respuesta escrita debe responder al cambio, no repetir pedido",
+      "sourceIds": [
+        "irodori-starter",
+        "jf-cortesia",
+        "jf-finales",
+        "elipsis-estudio",
+        "irodori-l6"
+      ],
+      "estado": "borrador",
+      "revisionHumana": null,
+      "audio": {
+        "id": "audio.dialogo.N5.01",
+        "estado": "planificado",
+        "voces": 2,
+        "necesidad": "Modelo de interacción y versión de escucha; transcripción alineada, entonación y pausas revisadas por persona competente. No existe archivo.",
+        "ocultarEnPrueba": [
+          "transcripcion",
+          "traduccion",
+          "furigana del objetivo"
+        ],
+        "procedencia": null,
+        "licencia": null,
+        "revisionHumana": null,
+        "archivo": null
+      },
+      "evaluacion": "Respuesta escrita al turno cambiado: intención, dato/condición y registro; variantes abiertas pendientes de juicio humano. La transcripción visible solo acredita lectura/interacción escrita, no escucha ni habla."
+    },
+    {
+      "id": "dialogo.N5.02",
+      "banda": "N5",
+      "temarioIds": [
+        "N5.02"
+      ],
+      "titulo": "Reparar un dato de orientación",
+      "interlocutores": "Visitante A y recepcionista B; desconocidos",
+      "proposito": "Identificar una sala y confirmar número",
+      "cortesia": "です/ます, reparación cortés breve",
+      "turnos": [
+        {
+          "hablante": "A",
+          "ja": "すみません。教室はどこですか。",
+          "es": "Disculpe, ¿dónde está el aula?"
+        },
+        {
+          "hablante": "B",
+          "ja": "二階の二〇三です。",
+          "es": "En el segundo piso, la 203."
+        },
+        {
+          "hablante": "A",
+          "ja": "もう一度お願いします。",
+          "es": "Otra vez, por favor."
+        },
+        {
+          "hablante": "B",
+          "ja": "二〇三です。",
+          "es": "La 203."
+        },
+        {
+          "hablante": "A",
+          "ja": "二〇三ですね。ありがとうございます。",
+          "es": "La 203, ¿verdad? Gracias."
+        }
+      ],
+      "requisitos": "どこ, números y piso; introducir fórmula de repetición sin exigir su análisis",
+      "elipsisYTurnos": "B omite 教室は; ですね verifica; cero se leerá ゼロ en la grabación",
+      "alternativas": "もう一度言ってください requiere enseñar て; no sustituir automáticamente cortesía",
+      "transferencia": "Cambiar a oficina 305 y hacer que visitante confirme cifra equivocada para repararla",
+      "sourceIds": [
+        "irodori-starter",
+        "jf-cortesia",
+        "jf-finales",
+        "elipsis-estudio",
+        "irodori-l2"
+      ],
+      "estado": "borrador",
+      "revisionHumana": null,
+      "audio": {
+        "id": "audio.dialogo.N5.02",
+        "estado": "planificado",
+        "voces": 2,
+        "necesidad": "Modelo de interacción y versión de escucha; transcripción alineada, entonación y pausas revisadas por persona competente. No existe archivo.",
+        "ocultarEnPrueba": [
+          "transcripcion",
+          "traduccion",
+          "furigana del objetivo"
+        ],
+        "procedencia": null,
+        "licencia": null,
+        "revisionHumana": null,
+        "archivo": null
+      },
+      "evaluacion": "Respuesta escrita al turno cambiado: intención, dato/condición y registro; variantes abiertas pendientes de juicio humano. La transcripción visible solo acredita lectura/interacción escrita, no escucha ni habla."
+    },
+    {
+      "id": "dialogo.N4.01",
+      "banda": "N4",
+      "temarioIds": [
+        "N4.04"
+      ],
+      "titulo": "Experiencia y salida entre amigos",
+      "interlocutores": "Amigos A y B; confianza media",
+      "proposito": "Proponer salida tras preguntar experiencia",
+      "cortesia": "Informal entre pares; no generalizar a desconocidos",
+      "turnos": [
+        {
+          "hablante": "A",
+          "ja": "あの店、行ったことある？",
+          "es": "¿Has ido alguna vez a ese local?"
+        },
+        {
+          "hablante": "B",
+          "ja": "うん、一度だけ。魚がおいしかったよ。",
+          "es": "Sí, una sola vez. El pescado estaba rico."
+        },
+        {
+          "hablante": "A",
+          "ja": "じゃあ、土曜日、一緒に行かない？",
+          "es": "Entonces, ¿vamos juntos el sábado?"
+        },
+        {
+          "hablante": "B",
+          "ja": "土曜は仕事なんだ。日曜なら行けるけど。",
+          "es": "El sábado trabajo. El domingo sí podría."
+        },
+        {
+          "hablante": "A",
+          "ja": "じゃ、日曜にしよう。",
+          "es": "Pues dejémoslo para el domingo."
+        }
+      ],
+      "requisitos": "Pasado corto, experiencia, invitación negativa y días; enseñar なら si aún falta",
+      "elipsisYTurnos": "Elipsis de partículas y ことがある→ことある en habla cercana; けど deja alternativa abierta",
+      "alternativas": "行ったことある？→行ったことがありますか en distancia mayor; ajustar todos los turnos, no solo sufijo",
+      "transferencia": "B ya no puede el domingo y A debe ofrecer otra opción o posponer sin presionarlo",
+      "sourceIds": [
+        "irodori-elementary",
+        "jf-cortesia",
+        "jf-finales",
+        "elipsis-estudio"
+      ],
+      "estado": "borrador",
+      "revisionHumana": null,
+      "audio": {
+        "id": "audio.dialogo.N4.01",
+        "estado": "planificado",
+        "voces": 2,
+        "necesidad": "Modelo de interacción y versión de escucha; transcripción alineada, entonación y pausas revisadas por persona competente. No existe archivo.",
+        "ocultarEnPrueba": [
+          "transcripcion",
+          "traduccion",
+          "furigana del objetivo"
+        ],
+        "procedencia": null,
+        "licencia": null,
+        "revisionHumana": null,
+        "archivo": null
+      },
+      "evaluacion": "Respuesta escrita al turno cambiado: intención, dato/condición y registro; variantes abiertas pendientes de juicio humano. La transcripción visible solo acredita lectura/interacción escrita, no escucha ni habla."
+    },
+    {
+      "id": "dialogo.N4.02",
+      "banda": "N4",
+      "temarioIds": [
+        "N4.23"
+      ],
+      "titulo": "Cambiar una reserva",
+      "interlocutores": "Huésped A y recepción B por llamada",
+      "proposito": "Cambiar fecha conservando cantidad de noches",
+      "cortesia": "Cortés de servicios; B usa fórmulas receptivas que se enseñan para comprensión",
+      "turnos": [
+        {
+          "hablante": "A",
+          "ja": "予約を変更したいんですが。",
+          "es": "Quisiera cambiar una reserva."
+        },
+        {
+          "hablante": "B",
+          "ja": "お名前をお願いします。",
+          "es": "Su nombre, por favor."
+        },
+        {
+          "hablante": "A",
+          "ja": "ガルシアです。金曜日から二泊の予約です。",
+          "es": "García. Tengo reserva desde el viernes por dos noches."
+        },
+        {
+          "hablante": "B",
+          "ja": "いつに変更しますか。",
+          "es": "¿Para cuándo la cambia?"
+        },
+        {
+          "hablante": "A",
+          "ja": "土曜日から二泊にできますか。",
+          "es": "¿Puede ser desde el sábado por dos noches?"
+        },
+        {
+          "hablante": "B",
+          "ja": "はい、大丈夫です。",
+          "es": "Sí, se puede."
+        }
+      ],
+      "requisitos": "Días, cantidades, たい, petición; enseñar 変更 y 二泊 antes de uso independiente",
+      "elipsisYTurnos": "〜んですが abre petición sin exigir cierre literal; contexto completa reserva de alojamiento",
+      "alternativas": "予約の日を変えたいんですが como variante; preguntar disponibilidad antes de prometerla",
+      "transferencia": "Solo queda una noche: aceptar o proponer otra fecha por escrito, sin perder condición de dos noches",
+      "sourceIds": [
+        "irodori-elementary",
+        "jf-cortesia",
+        "jf-finales",
+        "elipsis-estudio"
+      ],
+      "estado": "borrador",
+      "revisionHumana": null,
+      "audio": {
+        "id": "audio.dialogo.N4.02",
+        "estado": "planificado",
+        "voces": 2,
+        "necesidad": "Modelo de interacción y versión de escucha; transcripción alineada, entonación y pausas revisadas por persona competente. No existe archivo.",
+        "ocultarEnPrueba": [
+          "transcripcion",
+          "traduccion",
+          "furigana del objetivo"
+        ],
+        "procedencia": null,
+        "licencia": null,
+        "revisionHumana": null,
+        "archivo": null
+      },
+      "evaluacion": "Respuesta escrita al turno cambiado: intención, dato/condición y registro; variantes abiertas pendientes de juicio humano. La transcripción visible solo acredita lectura/interacción escrita, no escucha ni habla."
+    },
+    {
+      "id": "dialogo.N3.01",
+      "banda": "N3",
+      "temarioIds": [
+        "N3.12"
+      ],
+      "titulo": "Aclarar un plazo de trabajo",
+      "interlocutores": "Compañeros A y B; relación habitual",
+      "proposito": "Resolver ambigüedad del plazo y entrega parcial",
+      "cortesia": "Cortés entre colegas, sin solemnidad",
+      "turnos": [
+        {
+          "hablante": "A",
+          "ja": "資料の締め切りは金曜でしたよね。",
+          "es": "El plazo del material era el viernes, ¿verdad?"
+        },
+        {
+          "hablante": "B",
+          "ja": "説明が足りなくてすみません。金曜の午前中です。",
+          "es": "Perdón por no explicarlo bien. Es el viernes por la mañana."
+        },
+        {
+          "hablante": "A",
+          "ja": "全部は難しそうです。先に集計表だけ送ってもいいですか。",
+          "es": "Parece difícil tenerlo todo. ¿Puedo mandar primero solo la tabla?"
+        },
+        {
+          "hablante": "B",
+          "ja": "はい。本文は月曜で構いません。",
+          "es": "Sí. El cuerpo del texto puede ser el lunes."
+        },
+        {
+          "hablante": "A",
+          "ja": "では、表は金曜の午前中、本文は月曜に送ります。",
+          "es": "Entonces envío la tabla el viernes por la mañana y el texto el lunes."
+        }
+      ],
+      "requisitos": "Fechas, permiso, そう de apariencia, だけ y léxico de documentos",
+      "elipsisYTurnos": "でしたよね pide confirmación; 全部は contrasta con entrega parcial; último turno verifica acuerdo",
+      "alternativas": "本文は月曜でも大丈夫です alternativa más cotidiana; no exigir una única fórmula",
+      "transferencia": "El receptor necesita también resumen el viernes; renegociar y confirmar entregables/plazos",
+      "sourceIds": [
+        "jf-standard",
+        "jf-cortesia",
+        "jf-finales",
+        "elipsis-estudio"
+      ],
+      "estado": "borrador",
+      "revisionHumana": null,
+      "audio": {
+        "id": "audio.dialogo.N3.01",
+        "estado": "planificado",
+        "voces": 2,
+        "necesidad": "Modelo de interacción y versión de escucha; transcripción alineada, entonación y pausas revisadas por persona competente. No existe archivo.",
+        "ocultarEnPrueba": [
+          "transcripcion",
+          "traduccion",
+          "furigana del objetivo"
+        ],
+        "procedencia": null,
+        "licencia": null,
+        "revisionHumana": null,
+        "archivo": null
+      },
+      "evaluacion": "Respuesta escrita al turno cambiado: intención, dato/condición y registro; variantes abiertas pendientes de juicio humano. La transcripción visible solo acredita lectura/interacción escrita, no escucha ni habla."
+    },
+    {
+      "id": "dialogo.N3.02",
+      "banda": "N3",
+      "temarioIds": [
+        "N3.03"
+      ],
+      "titulo": "Reparar un malentendido personal",
+      "interlocutores": "Amigos A y B; mensaje previo malinterpretado",
+      "proposito": "Aclarar intención y acordar plan",
+      "cortesia": "Informal con explicación, sin inferir tono hostil automáticamente",
+      "turnos": [
+        {
+          "hablante": "A",
+          "ja": "昨日の「好きにして」って、怒ってた？",
+          "es": "Ayer dijiste «haz lo que quieras», ¿estabas enfadado?"
+        },
+        {
+          "hablante": "B",
+          "ja": "ううん、そういうつもりじゃなかった。どっちでも大丈夫って意味。",
+          "es": "No, no lo decía con esa intención. Quería decir que cualquiera de las dos opciones me iba bien."
+        },
+        {
+          "hablante": "A",
+          "ja": "そっか。じゃあ、駅で待ち合わせでもいい？",
+          "es": "Ah, ya. Entonces, ¿podemos quedar en la estación?"
+        },
+        {
+          "hablante": "B",
+          "ja": "もちろん。言い方が悪かったね。",
+          "es": "Claro. Me expresé mal."
+        },
+        {
+          "hablante": "A",
+          "ja": "聞いてよかった。じゃ、駅で。",
+          "es": "Qué bueno haber preguntado. Entonces, en la estación."
+        }
+      ],
+      "requisitos": "Cita con って, intención y permiso; enseñar sentido de fórmula en contexto",
+      "elipsisYTurnos": "怒ってた abre reparación; no declarar que 好きにして siempre significa enojo; 駅で omite encuentro",
+      "alternativas": "そういう意味じゃなかった alternativa; reformular positivamente según interlocutor",
+      "transferencia": "Cambiar mensaje a もういい y pedir aclaración antes de atribuir una intención",
+      "sourceIds": [
+        "jf-standard",
+        "jf-cortesia",
+        "jf-finales",
+        "elipsis-estudio"
+      ],
+      "estado": "borrador",
+      "revisionHumana": null,
+      "audio": {
+        "id": "audio.dialogo.N3.02",
+        "estado": "planificado",
+        "voces": 2,
+        "necesidad": "Modelo de interacción y versión de escucha; transcripción alineada, entonación y pausas revisadas por persona competente. No existe archivo.",
+        "ocultarEnPrueba": [
+          "transcripcion",
+          "traduccion",
+          "furigana del objetivo"
+        ],
+        "procedencia": null,
+        "licencia": null,
+        "revisionHumana": null,
+        "archivo": null
+      },
+      "evaluacion": "Respuesta escrita al turno cambiado: intención, dato/condición y registro; variantes abiertas pendientes de juicio humano. La transcripción visible solo acredita lectura/interacción escrita, no escucha ni habla."
+    },
+    {
+      "id": "dialogo.N2.01",
+      "banda": "N2",
+      "temarioIds": [
+        "N2.05"
+      ],
+      "titulo": "Negociar una reparación",
+      "interlocutores": "Cliente A y agente B; trámite de garantía",
+      "proposito": "Resolver fallo con condición sobre fechas",
+      "cortesia": "Cortés, petición firme sin agresividad",
+      "turnos": [
+        {
+          "hablante": "A",
+          "ja": "修理をお願いしたいのですが、来週の出張に間に合いますか。",
+          "es": "Quisiera pedir una reparación. ¿Estará a tiempo para el viaje de trabajo de la próxima semana?"
+        },
+        {
+          "hablante": "B",
+          "ja": "部品の取り寄せに時間がかかるため、お約束はできません。",
+          "es": "Como hay que pedir la pieza, no podemos prometerlo."
+        },
+        {
+          "hablante": "A",
+          "ja": "それなら、代わりの機器を貸していただくことは可能でしょうか。",
+          "es": "En ese caso, ¿sería posible que me prestaran un equipo de sustitución?"
+        },
+        {
+          "hablante": "B",
+          "ja": "同じ機種ではありませんが、ご用意できます。",
+          "es": "Podemos prepararlo, aunque no es el mismo modelo."
+        },
+        {
+          "hablante": "A",
+          "ja": "必要なソフトが使えるなら、それでお願いします。",
+          "es": "Si permite usar el software que necesito, acepto esa opción."
+        }
+      ],
+      "requisitos": "Condicionales, favor deferente y vocabulario de reparación; términos técnicos glosables",
+      "elipsisYTurnos": "それなら depende de respuesta previa; それで refiere sustituto bajo condición",
+      "alternativas": "貸してもらえますか posible con menor distancia; no obligar pasivo honorífico para acertar intención",
+      "transferencia": "Sustituto incompatible: pedir alternativa y conservar condición sin aceptar tácitamente",
+      "sourceIds": [
+        "jf-standard",
+        "jf-cortesia",
+        "jf-finales",
+        "elipsis-estudio"
+      ],
+      "estado": "borrador",
+      "revisionHumana": null,
+      "audio": {
+        "id": "audio.dialogo.N2.01",
+        "estado": "planificado",
+        "voces": 2,
+        "necesidad": "Modelo de interacción y versión de escucha; transcripción alineada, entonación y pausas revisadas por persona competente. No existe archivo.",
+        "ocultarEnPrueba": [
+          "transcripcion",
+          "traduccion",
+          "furigana del objetivo"
+        ],
+        "procedencia": null,
+        "licencia": null,
+        "revisionHumana": null,
+        "archivo": null
+      },
+      "evaluacion": "Respuesta escrita al turno cambiado: intención, dato/condición y registro; variantes abiertas pendientes de juicio humano. La transcripción visible solo acredita lectura/interacción escrita, no escucha ni habla."
+    },
+    {
+      "id": "dialogo.N2.02",
+      "banda": "N2",
+      "temarioIds": [
+        "N2.25"
+      ],
+      "titulo": "Contrastar evidencia en equipo",
+      "interlocutores": "Colegas A y B al revisar piloto",
+      "proposito": "Decidir qué comprobar antes de ampliar",
+      "cortesia": "です/ます con reservas; sin exceso de formalidad",
+      "turnos": [
+        {
+          "hablante": "A",
+          "ja": "利用者が増えたので、試行は成功と言えそうですね。",
+          "es": "Como aumentaron los usuarios, parece que podemos hablar de éxito del piloto."
+        },
+        {
+          "hablante": "B",
+          "ja": "ただ、増えたからといって、使いやすくなったとは限りません。",
+          "es": "Pero el aumento no implica necesariamente que sea más fácil de usar."
+        },
+        {
+          "hablante": "A",
+          "ja": "確かに。問い合わせの内容も確認したほうがよさそうです。",
+          "es": "Cierto. Parece conveniente revisar también las consultas."
+        },
+        {
+          "hablante": "B",
+          "ja": "ええ。継続して使っている人の意見も聞きませんか。",
+          "es": "Sí. ¿Consultamos también a quienes siguen usándolo?"
+        },
+        {
+          "hablante": "A",
+          "ja": "では、その結果を見てから拡大するか決めましょう。",
+          "es": "Entonces decidamos si ampliarlo después de ver esos resultados."
+        }
+      ],
+      "requisitos": "Razones, evidencia, propuesta y contraste; enseñar からといって/とは限らない antes de prueba",
+      "elipsisYTurnos": "B reserva inferencia sin negar aumento; その結果 remite a revisión/consulta",
+      "alternativas": "必ずしも使いやすくなったとは言えません alternativa más abstracta",
+      "transferencia": "Nueva evidencia muestra abandono: revisar postura, no recitar conclusión anterior",
+      "sourceIds": [
+        "jf-standard",
+        "jf-cortesia",
+        "jf-finales",
+        "elipsis-estudio",
+        "mlc-reserva"
+      ],
+      "estado": "borrador",
+      "revisionHumana": null,
+      "audio": {
+        "id": "audio.dialogo.N2.02",
+        "estado": "planificado",
+        "voces": 2,
+        "necesidad": "Modelo de interacción y versión de escucha; transcripción alineada, entonación y pausas revisadas por persona competente. No existe archivo.",
+        "ocultarEnPrueba": [
+          "transcripcion",
+          "traduccion",
+          "furigana del objetivo"
+        ],
+        "procedencia": null,
+        "licencia": null,
+        "revisionHumana": null,
+        "archivo": null
+      },
+      "evaluacion": "Respuesta escrita al turno cambiado: intención, dato/condición y registro; variantes abiertas pendientes de juicio humano. La transcripción visible solo acredita lectura/interacción escrita, no escucha ni habla."
+    },
+    {
+      "id": "dialogo.N1.01",
+      "banda": "N1",
+      "temarioIds": [
+        "N1.11"
+      ],
+      "titulo": "Aclarar una reserva entre amistades",
+      "interlocutores": "Amigos A y B organizan un evento voluntario",
+      "proposito": "Distinguir falta de capacidad de falta de interés",
+      "cortesia": "Informal natural; complejidad pragmática sin hablar siempre formalmente",
+      "turnos": [
+        {
+          "hablante": "A",
+          "ja": "今度のイベント、まとめ役をお願いできないかな。",
+          "es": "¿Te podría pedir que coordines el próximo evento?"
+        },
+        {
+          "hablante": "B",
+          "ja": "引き受けたいのは山々なんだけど、今の状況じゃね。",
+          "es": "Me encantaría aceptar, pero con cómo están las cosas ahora…"
+        },
+        {
+          "hablante": "A",
+          "ja": "そっか。全部じゃなくて、当日の受付だけならどう？",
+          "es": "Ya. ¿Y si fuera solo la recepción ese día?"
+        },
+        {
+          "hablante": "B",
+          "ja": "それなら何とかなると思う。ただ、準備の打ち合わせには出られないよ。",
+          "es": "Creo que eso sí podría hacerlo. Pero no podré asistir a la reunión de preparación."
+        },
+        {
+          "hablante": "A",
+          "ja": "わかった。必要なことは後でメッセージで送るね。",
+          "es": "Entendido. Luego te mando lo necesario por mensaje."
+        }
+      ],
+      "requisitos": "Deseo, condicionales y contraste; enseñar 山々 como expresión y su restricción adversativa",
+      "elipsisYTurnos": "今の状況じゃね deja motivo compartido implícito; A reduce alcance en vez de asumir desinterés",
+      "alternativas": "協力したいんだけど、今は余裕がなくて alternativa menos idiomática",
+      "transferencia": "B rechaza también recepción; responder respetando negativa y proponer otro reparto, sin insistir",
+      "sourceIds": [
+        "jf-standard",
+        "jf-cortesia",
+        "jf-finales",
+        "elipsis-estudio"
+      ],
+      "estado": "borrador",
+      "revisionHumana": null,
+      "audio": {
+        "id": "audio.dialogo.N1.01",
+        "estado": "planificado",
+        "voces": 2,
+        "necesidad": "Modelo de interacción y versión de escucha; transcripción alineada, entonación y pausas revisadas por persona competente. No existe archivo.",
+        "ocultarEnPrueba": [
+          "transcripcion",
+          "traduccion",
+          "furigana del objetivo"
+        ],
+        "procedencia": null,
+        "licencia": null,
+        "revisionHumana": null,
+        "archivo": null
+      },
+      "evaluacion": "Respuesta escrita al turno cambiado: intención, dato/condición y registro; variantes abiertas pendientes de juicio humano. La transcripción visible solo acredita lectura/interacción escrita, no escucha ni habla."
+    },
+    {
+      "id": "dialogo.N1.02",
+      "banda": "N1",
+      "temarioIds": [
+        "N1.03"
+      ],
+      "titulo": "Precisar qué respalda una conclusión",
+      "interlocutores": "Investigadores A y B; revisión interna de informe",
+      "proposito": "Limitar generalización e identificar evidencia pendiente",
+      "cortesia": "Profesional entre pares; cautela sin evasión",
+      "turnos": [
+        {
+          "hablante": "A",
+          "ja": "この結果なら、制度の効果が実証されたと書けるでしょうか。",
+          "es": "Con estos resultados, ¿podemos escribir que se ha demostrado el efecto del sistema?"
+        },
+        {
+          "hablante": "B",
+          "ja": "改善は見られますが、それを制度だけに帰するのは早計ではないでしょうか。",
+          "es": "Se observa una mejora, pero ¿no sería prematuro atribuirla solo al sistema?"
+        },
+        {
+          "hablante": "A",
+          "ja": "他の要因を切り分けられていない、ということですね。",
+          "es": "Es decir, no hemos aislado los demás factores."
+        },
+        {
+          "hablante": "B",
+          "ja": "ええ。効果がないと言っているわけではなく、断定する根拠がまだ足りないんです。",
+          "es": "Exacto. No digo que no haya efecto; aún faltan fundamentos para afirmarlo."
+        },
+        {
+          "hablante": "A",
+          "ja": "では、現時点で確認できた変化と、今後の検証課題を分けて書きましょう。",
+          "es": "Entonces separemos los cambios constatados de las cuestiones aún por verificar."
+        }
+      ],
+      "requisitos": "Argumentación, atribución causal y negación parcial; enseñar 帰する/早計 con ejemplos",
+      "elipsisYTurnos": "B objeta fuerza inferencial, no hallazgo observado; A parafrasea para confirmar",
+      "alternativas": "制度が寄与した可能性はある como reserva compatible; no sustituye prueba causal",
+      "transferencia": "Comparación controlada posterior contradice resultado: redactar conclusión revisada con voz atribuida",
+      "sourceIds": [
+        "jf-standard",
+        "jf-cortesia",
+        "jf-finales",
+        "elipsis-estudio"
+      ],
+      "estado": "borrador",
+      "revisionHumana": null,
+      "audio": {
+        "id": "audio.dialogo.N1.02",
+        "estado": "planificado",
+        "voces": 2,
+        "necesidad": "Modelo de interacción y versión de escucha; transcripción alineada, entonación y pausas revisadas por persona competente. No existe archivo.",
+        "ocultarEnPrueba": [
+          "transcripcion",
+          "traduccion",
+          "furigana del objetivo"
+        ],
+        "procedencia": null,
+        "licencia": null,
+        "revisionHumana": null,
+        "archivo": null
+      },
+      "evaluacion": "Respuesta escrita al turno cambiado: intención, dato/condición y registro; variantes abiertas pendientes de juicio humano. La transcripción visible solo acredita lectura/interacción escrita, no escucha ni habla."
+    }
+  ]
+}

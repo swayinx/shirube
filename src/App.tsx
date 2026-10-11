@@ -1,0 +1,121 @@
+import { Suspense, lazy, useEffect, useRef, useState } from 'react';
+import { units, media, allQuestions, questionFor, unitFor } from './learning/content';
+import { appendAttempt, dueReviews, freshSession, freshSnapshot, makeAttempt, memoryFrom, mergeBackup, type Snapshot } from './learning/engine';
+import * as store from './learning/store';
+import { download, exportBackup, importBackup } from './learning/backup';
+const Curriculum = lazy(() => import('./views/Curriculum'));
+const themes = Object.values(import.meta.glob<{id:string;name:string;scheme:string;colors:Record<string,string>}>('./themes/*.json',{eager:true,import:'default'}));
+export default function App() {
+  const [state,setState] = useState<Snapshot|null>(null), [error,setError] = useState(''), [status,setStatus] = useState('Abriendo guardado local…');
+  const [draft,setDraft] = useState('');
+  const [audioPlaying,setAudioPlaying] = useState(false);
+  const saving = useRef(0);
+  const [view,setView] = useState('study'), [pending,setPending] = useState(false);
+  const latest = useRef<Snapshot|null>(null), queue = useRef(Promise.resolve()), failed = useRef(false), composing = useRef(false), compositionEnded = useRef(0);
+  const feedbackButton = useRef<HTMLButtonElement>(null);
+  const answer = useRef<HTMLTextAreaElement>(null), audio = useRef<HTMLAudioElement|null>(null);
+  async function boot() {
+    try { const found = await store.load(); const data = found ?? await store.save(freshSnapshot(),0); latest.current=data; setDraft(data.session.response); failed.current=false; setState(data); setError(''); setStatus('Guardado en este navegador.'); }
+    catch(e) { failed.current=true; setError(String(e)); setStatus('Guardado no confirmado.'); }
+  }
+  useEffect(() => { void boot(); return () => audio.current?.pause(); },[]);
+  useEffect(() => {
+    const theme=themes.find(t => t.id === state?.theme) ?? themes[0];
+    for (const [key,value] of Object.entries(theme.colors)) document.documentElement.style.setProperty(`--${key}`,value);
+    document.documentElement.style.colorScheme=theme.scheme;
+  },[state?.theme]);
+  useEffect(() => { setDraft(state?.session.response ?? ''); },[state?.session.unitId,state?.session.index,state?.session.phase,state?.session.reviewQuestionId]);
+  useEffect(() => { if (view==='study' && state?.session.phase !== 'explanation') { if(state?.session.feedback)feedbackButton.current?.focus();else answer.current?.focus(); } },[view,state?.session.unitId,state?.session.phase,state?.session.index,state?.session.reviewQuestionId,state?.session.feedback]);
+  useEffect(() => { audio.current?.pause(); setAudioPlaying(false); },[view,state?.session.unitId,state?.session.phase,state?.session.index,state?.session.reviewQuestionId]);
+  function commit(change: (s:Snapshot)=>Snapshot) {
+    saving.current++; setPending(true);
+    queue.current=queue.current.then(async () => {
+      if (failed.current || !latest.current) return;
+      try {
+        const old=latest.current, saved=await store.save(change(old),old.revision);
+        latest.current=saved; setState(saved); setStatus('Guardado en este navegador.');
+      } catch(e) { failed.current=true; setError(String(e)); setStatus('No se guardó. Recarga para recuperar el último estado confirmado.'); }
+    }).finally(() => { saving.current--; setPending(saving.current>0); });
+    return queue.current;
+  }
+  const updateSession = (patch: Partial<Snapshot['session']>) => commit(s => ({...s,session:{...s.session,...patch}}));
+  async function backup() { await queue.current; if (latest.current) download(await exportBackup(latest.current),'shirube-respaldo.json'); }
+  async function restore(file?:File) {
+    if (!file) return;
+    try {
+      const incoming=await importBackup(JSON.parse(await file.text()));
+      await queue.current;
+      if (!latest.current || failed.current) return;
+      const merged=mergeBackup(latest.current,incoming);
+      await commit(s => ({...merged,revision:s.revision}));
+      if (!failed.current) setDraft(incoming.session.response);
+    }
+    catch(e) { setError(String(e)); }
+  }
+  if (!state) return <main><h1>Shirube · piloto local</h1><p role="alert">{error || status}</p><button disabled={!error} onClick={() => void boot()}>Reintentar apertura</button><button disabled={!error} onClick={async () => {try{download(await store.readRaw(),'shirube-rescate-sin-validar.json');}catch(e){setError(String(e));}}}>Rescatar datos originales</button></main>;
+  const session=state.session, unit=units.find(u => u.id===session.unitId)!, question=questionFor(session.reviewQuestionId ?? unit.questions[session.index].id)!;
+  const audioResource=media.find(m => m.id===question.audioId), due=dueReviews(state.events);
+  function begin(unitId:string) {
+    audio.current?.pause();
+    void commit(s => ({...s,session:freshSession(unitId),resume:null})); setView('study');
+  }
+  function review(questionId:string) {
+    audio.current?.pause();
+    const original=questionFor(questionId)!;
+    questionId=allQuestions.find(q=>q.objective===original.objective && q.id!==questionId)?.id ?? questionId;
+    const owner=unitFor(questionId)!;
+    void commit(s => ({...s,resume:s.resume ?? s.session,session:{...freshSession(owner.id),phase:'independent',reviewQuestionId:questionId}})); setView('study');
+  }
+  async function play() {
+    const key = (s:Snapshot['session']) => `${s.unitId}:${s.phase}:${s.index}:${s.reviewQuestionId}`;
+    const startedFor=key(session);
+    audio.current?.pause();
+    const player = new Audio(audioResource!.url); audio.current=player;
+    player.onended=()=>{
+      if(audio.current!==player)return;
+      setAudioPlaying(false);
+      void commit(s=>key(s.session)===startedFor ? {...s,session:{...s.session,played:true}} : s);
+    };
+    player.onerror=()=>{setAudioPlaying(false);setError('No se pudo cargar el audio. Reintenta la reproducción; no se registró escucha.');};
+    try { await player.play(); if(audio.current===player)setAudioPlaying(true); }
+    catch(e) { setAudioPlaying(false); setError(`No se pudo reproducir el audio: ${String(e)}. Puedes reintentarlo.`); }
+  }
+  async function submit(unknown=false) {
+    await queue.current;
+    if (failed.current) return;
+    if ((question.audioId && !latest.current?.session.played) || (!unknown && !latest.current?.session.response.trim())) return;
+    void commit(s => appendAttempt(s,makeAttempt(s,question.id,s.session.response,unknown)));
+  }
+  function next() {
+    audio.current?.pause();
+    void commit(s => {
+      if (s.session.reviewQuestionId) return {...s,session:s.resume ?? freshSession(),resume:null};
+      const last=s.session.index===unit.questions.length-1;
+      const phase=last ? (s.session.phase==='guided' ? 'independent':'complete') : s.session.phase;
+      return {...s,session:{...s.session,index:last?0:s.session.index+1,phase,response:'',helped:false,played:false,feedback:null}};
+    });
+  }
+  return <>
+    <header><a href="#main" className="skip">Ir al contenido</a><strong>道標 Shirube</strong><span>Laboratorio P1 · contenido borrador</span><label>Tema <select value={state.theme} onChange={e => { const theme=e.target.value; void commit(s => ({...s,theme})); }}>{themes.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label></header>
+    <div className="shell"><aside aria-label="Navegación"><nav>{[['study','Estudio'],['samples','Muestras'],['reviews',`Repasos (${due.length})`],['history','Evidencia'],['catalog','Temario'],['data','Datos locales']].map(([id,label])=><button aria-current={view===id?'page':undefined} key={id} onClick={()=>setView(id)}>{label}</button>)}</nav><p>Un perfil local: {state.profileId.slice(0,8)}.</p><p>Las muestras prueban el motor. Ninguna está disponible como material aprobado.</p></aside>
+    <main id="main" tabIndex={-1}><p className="status" role="status">{pending?'Guardando…':status}</p>{error && <div role="alert" className="error"><p>{error}</p>{failed.current ? <button onClick={()=>location.reload()}>Recargar guardado confirmado</button> : <button onClick={()=>setError('')}>Cerrar aviso</button>}</div>}
+      <fieldset disabled={failed.current} className="workspace">
+      {view==='study' && <article><p className="eyebrow">{unit.family} · {unit.modality} · borrador · revisión humana pendiente</p><h1>{unit.title}</h1><p>Referencias: {unit.references.join(', ')}.</p>
+        {session.phase==='explanation' ? <><h2>Antes de practicar</h2><p>{unit.explanation}</p><p>Primero habrá práctica guiada. Después se ocultará la ayuda para una prueba independiente. Puedes parar y volver: el estado se guarda localmente.</p><button className="primary" disabled={pending} onClick={()=>void updateSession({phase:'guided'})}>Empezar práctica guiada</button></> : session.phase==='complete' ? <><h2>Recorrido de muestra terminado</h2><p>Los intentos están guardados. Esto no certifica dominio ni aprueba el material. Las respuestas abiertas siguen pendientes de revisión.</p><button onClick={()=>setView('reviews')}>Consultar repasos</button><button onClick={()=>setView('samples')}>Elegir otra muestra</button></> : <>
+        <h2>{session.reviewQuestionId?'Repaso provisional':session.phase==='guided'?'Práctica guiada':'Prueba independiente'}</h2><p>Actividad {session.index+1} de {unit.questions.length}. Sin puntuación por velocidad.</p><p id="prompt">{question.prompt}</p>{question.stimulus && <div lang="ja" className={`stimulus ${question.id.startsWith('kana.1')?'serif':''}`}>{question.stimulus}</div>}
+        {audioResource && <div><button disabled={pending} onClick={()=>void play()}>{session.played?'Volver a escuchar':'Reproducir pedido'}</button>{audioPlaying && <button onClick={()=>{audio.current?.pause();setAudioPlaying(false);}}>Detener audio</button>}<p role="status">{audioPlaying?'Reproduciendo…':session.played?'Reproducción terminada.':'Escucha el pedido completo antes de responder.'}</p><p>Audio sintético borrador, no revisado. <a href="/media/LICENSE-Mei.txt">Voz Mei · CC BY 3.0</a></p><p>{audioResource.attribution}</p></div>}
+        {session.phase==='guided' && <div className="help"><h3>Apoyo guiado</h3><p>{unit.support}</p>{audioResource && <p lang="ja">{audioResource.transcript}</p>}</div>}
+        {session.helped && <div className="help"><h3>Ayuda consultada</h3><p>{unit.support}</p>{audioResource && <p lang="ja">{audioResource.transcript}</p>}<p>Este intento no cuenta como recuperación independiente.</p></div>}
+        <label htmlFor="response">Tu respuesta escrita</label><textarea id="response" ref={answer} aria-describedby="prompt" autoComplete="off" value={draft} disabled={!!session.feedback} onChange={e=> { const value=e.target.value; setDraft(value); void updateSession({response:value}); }} onCompositionStart={()=>{composing.current=true;}} onCompositionEnd={()=>{composing.current=false;compositionEnded.current=performance.now();}} onKeyDown={e=>{if(e.key==='Enter'&&!e.shiftKey){if(composing.current||e.nativeEvent.isComposing||e.keyCode===229||performance.now()-compositionEnded.current<100)return;e.preventDefault();if(!pending&&!session.feedback)void submit();}}}/>
+        {!session.feedback ? <div className="actions"><button className="primary" disabled={pending||!session.response.trim()||(!!audioResource&&!session.played)} onClick={()=>void submit()}>Comprobar respuesta</button><button disabled={pending||(!!audioResource&&!session.played)} onClick={()=>void submit(true)}>No lo sé</button>{session.phase!=='guided'&&!session.helped && <button disabled={pending} onClick={()=>void updateSession({helped:true})}>Consultar ayuda</button>}</div> : <div className="feedback" role="status"><p>{session.feedback.text}</p><p>Modelo de este borrador: <span lang={unit.modality==='produccion_escrita'?'ja':undefined}>{question.answers.join(' / ')}</span></p>{audioResource && <p lang="ja">{audioResource.transcript}</p>}<button ref={feedbackButton} className="primary" disabled={pending} onClick={next}>{session.reviewQuestionId?'Volver al bloque pausado':'Continuar'}</button></div>}
+        <p>Enter comprueba; Mayús + Enter inserta una línea. La confirmación de composición del IME no envía la respuesta.</p></>}
+      </article>}
+      {view==='samples' && <section><h1>Cinco muestras del motor compartido</h1><p>Solo un bloque nuevo activo. Al cambiar se reinicia el recorrido de la muestra elegida; los intentos anteriores se conservan. Los repasos sí preservan el bloque pausado.</p>{units.map(u=><article className="card" key={u.id}><h2>{u.title}</h2><p>{u.family} · {u.modality} · borrador sin revisión humana.</p><button disabled={pending} onClick={()=>begin(u.id)}>Abrir muestra: {u.title}</button></article>)}</section>}
+      {view==='reviews' && <section><h1>Repasos provisionales</h1><p>Intervalos de piloto: 1, 3, 7 y 14 días tras aciertos independientes. No es FSRS ni una medida de dominio. Fallos y «No lo sé» quedan pendientes ahora; intercala otro objetivo antes de acreditar un nuevo intento.</p>{due.length===0?<p>No hay repasos vencidos con la fecha real del equipo.</p>:due.map(m=><article className="card" key={m.objective}><h2>{unitFor(m.questionId)!.title}</h2><p>{m.objective} · vencimiento {new Date(m.due).toLocaleString('es')}.</p><button disabled={pending} onClick={()=>review(m.questionId)}>Repasar {m.objective}</button></article>)}<h2>Próximos</h2>{memoryFrom(state.events).filter(m=>Date.parse(m.due)>Date.now()).map(m=><p key={m.objective}>{m.objective}: {new Date(m.due).toLocaleString('es')}.</p>)}</section>}
+      {view==='history' && <section><h1>Evidencia provisional</h1><p>{state.events.length} intentos reales. Las ayudas, correcciones y síntesis pendientes no certifican dominio.</p><div className="table-wrap"><table><thead><tr><th>Fecha real</th><th>Objetivo / modalidad</th><th>Respuesta</th><th>Resultado</th><th>Condición</th></tr></thead><tbody>{[...state.events].reverse().map(e=><tr key={e.id}><td>{new Date(e.at).toLocaleString('es')}</td><td>{e.objective} / {e.modality}</td><td>{e.response||'No lo sé'}</td><td>{e.outcome}</td><td>{e.assisted?'Con ayuda':e.correction?'Repetición sin separación':'Independiente provisional'} · {e.mode}</td></tr>)}</tbody></table></div></section>}
+      {view==='catalog' && <Suspense fallback={<p>Cargando índice…</p>}><Curriculum/></Suspense>}
+      {view==='data' && <section><h1>Datos locales</h1><p>Guardado real en IndexedDB de este navegador y origen. No hay nube ni cuentas compartidas. Un respaldo conserva el perfil, intentos, bloque activo, revisiones pendientes y hashes. Reimportarlo no duplica eventos.</p><button disabled={pending} onClick={()=>void backup()}>Descargar respaldo</button><label className="file">Restaurar respaldo JSON <input type="file" accept="application/json,.json" disabled={pending} onChange={e=>void restore(e.target.files?.[0])}/></label><p>No se mezclan perfiles con intentos. Una pestaña con cambios antiguos debe recargar antes de escribir. Si se borra el almacenamiento del navegador, necesitarás tu respaldo.</p></section>}
+      </fieldset>
+    </main></div></>;
+}
+

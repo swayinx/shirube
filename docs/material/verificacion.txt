@@ -1,0 +1,17 @@
+$ node scripts/material-cobertura.mjs
+Cobertura verificada: 258 capítulos, 1604 subapartados únicos; matriz, referencias y conteos del índice coinciden.
+exit=0
+
+$ python3 scripts/material-kanji.py
+OK: 2383 kanji únicos; déficit OpenJLPT=550 (N2=3, N1=547); JMdict NG cubre 545/550 con 1611 relaciones; pendientes=5 (N1: 崚、彪、晟、舜、赳); hashes/licencias/bandas validados.
+F: nuevos=0 acumulados=0
+N5: nuevos=84 acumulados=84
+N4: nuevos=169 acumulados=253
+N3: nuevos=387 acumulados=640
+N2: nuevos=398 acumulados=1038
+N1: nuevos=1345 acumulados=2383
+exit=0
+
+$ python3 scripts/material-audit.py
+OK: {"capitulos": 258, "subapartados": 1604, "casos": 18, "dialogos": 10, "microinteracciones": 2, "fichasLexicasMuestra": 6, "leccionesMuestra": 1, "kanjiCandidatos": 2383, "fuentes": 24, "kanjiSinPalabraCandidata": ["崚", "彪", "晟", "舜", "赳"], "grafo": "solo muestra; ciclos/huérfanos/duplicados rechazados", "limites": "Estructura y trazabilidad, sin revisión humana ni navegación de app (no se modificó app). Dependencias finas y contenido de producción pendientes por lote.", "verificadoUtc": "2026-10-11T09:58:22.191509+00:00"}
+exit=0
