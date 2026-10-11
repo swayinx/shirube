@@ -1,0 +1,99 @@
+
+> shirube@0.1.0 test
+> vitest run
+
+
+ RUN  v5.0.3 /home/chris/Projects/shirube
+
+ ❯ tests/learning.test.ts (13 tests | 2 failed) 77ms
+   ❯ persistencia y respaldos (5)
+     × exporta con hashes; restaura dos veces sin duplicar ni mezclar personas 9ms
+     × conserva el orden local en timestamps iguales y rechaza ramas divergentes 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/learning.test.ts > persistencia y respaldos > exporta con hashes; restaura dos veces sin duplicar ni mezclar personas
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/learning.test.ts:116:55
+    114|     let s=independent();s=appendAttempt(s,makeAttempt(s,'kana.0.2','u'…
+    115|     const b=await exportBackup(s), imported=await importBackup(JSON.pa…
+    116|     expect(()=>mergeBackup(freshSnapshot(),imported)).toThrow('otro pe…
+       |                                                       ^
+    117|     const merged=mergeBackup(mergeBackup(freshSnapshot(),imported,true…
+    118|     expect(()=>mergeBackup({...s,profileId:'otra-persona'},imported)).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/learning.test.ts > persistencia y respaldos > conserva el orden local en timestamps iguales y rechaza ramas divergentes
+AssertionError: expected [ { id: 'a-segundo', …(14) }, …(1) ] to deeply equal [ { id: 'z-primero', …(14) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -3,34 +3,34 @@
+      "assisted": false,
+      "at": "2026-10-11T12:00:00.000Z",
+      "contentRevision": 1,
+      "correction": false,
+      "evaluator": "exact-pilot-v1",
+-     "id": "z-primero",
++     "id": "a-segundo",
+      "independent": true,
+      "lab": true,
+      "modality": "lectura",
+      "mode": "study",
+-     "objective": "lectura.kana.う",
++     "objective": "lectura.sentido.mizu",
+      "outcome": "correct",
+      "policy": "shirube-pilot-intervals-v1",
+-     "questionId": "kana.0.2",
+-     "response": "u",
++     "questionId": "lex.sentido.1",
++     "response": "agua",
+    },
+    {
+      "assisted": false,
+      "at": "2026-10-11T12:00:00.000Z",
+      "contentRevision": 1,
+      "correction": false,
+      "evaluator": "exact-pilot-v1",
+-     "id": "a-segundo",
++     "id": "z-primero",
+      "independent": true,
+      "lab": true,
+      "modality": "lectura",
+      "mode": "study",
+-     "objective": "lectura.sentido.mizu",
++     "objective": "lectura.kana.う",
+      "outcome": "correct",
+      "policy": "shirube-pilot-intervals-v1",
+-     "questionId": "lex.sentido.1",
+-     "response": "agua",
++     "questionId": "kana.0.2",
++     "response": "u",
+    },
+  ]
+
+ ❯ tests/learning.test.ts:126:42
+    124|     const second=makeAttempt(s,'lex.sentido.1','agua',false,now,'a-seg…
+    125|     const longer={...s,events:[first,second]};
+    126|     expect(mergeBackup(s,longer).events).toEqual([first,second]);
+       |                                          ^
+    127|     expect(mergeBackup(longer,s).events).toEqual([first,second]);
+    128|     const branch=makeAttempt(s,'lex.lectura.1','みず',false,now,'b-rama'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 11 passed (13)
+   Start at  18:44:49
+   Duration  418ms (transform 43%, tests 31%, import 23%, worker 2%)
+

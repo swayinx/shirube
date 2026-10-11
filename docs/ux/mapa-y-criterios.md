@@ -18,7 +18,8 @@ muestras actuales y ambos audios son borrador, con revisión humana pendiente.
 Este mapa reutiliza AGENTS, continuidad, especificación de material, método
 adaptativo, aprendizaje por bloques, evidencia/memoria y flujo multimedia. El
 informe auxiliar es `informe-luna.md`: leído y contrastado directamente; ver
-`propuesta-y-decisiones.md`. Su auditoría de contratos aún no se ha recibido.
+`propuesta-y-decisiones.md`. Su auditoría de contratos se recibió y contrastó; decisiones en
+`contratos-y-auditoria.md`.
 El principal modifica código; Luna escribe exclusivamente su informe.
 
 ## Estructura de navegación propuesta
@@ -50,7 +51,7 @@ La composición final se decidirá al contrastar las referencias, sin imponer si
 | UX06 | Consultar ayuda → responder | Ayuda persistida antes de registrar intento; transcripción cuenta como apoyo cuando revela escucha. | Recargar no borra el uso de ayuda. Feedback explica condición sin convertirla en acierto independiente. |
 | UX07 | Escribir → comprobar → feedback → continuar | Evento UUID/UTC/versiones y resultado confirmado en transacción. | Vacío no se envía; IME confirma candidato sin enviar; doble envío no duplica; solo se muestra éxito de guardado tras confirmar. |
 | UX08 | Respuesta distinta del modelo → evaluación incierta | Resultado pending conservado; rúbrica/revisión pendiente explícita. | Producción válida desconocida por evaluador finito no se declara incorrecta por defecto. Síntesis no adquiere corrección automática ficticia. |
-| UX09 | No lo sé → apoyo/corrección → continuar | outcome unknown; condición y modo reales. | Distinto de pausa y vacío. Repetición tras solución no cuenta como nueva recuperación independiente. |
+| UX09 | No lo sé → apoyo/corrección → continuar | outcome unknown; condición y modo reales. | Distinto de pausa y vacío. Sin ayuda/repetición, unknown es recuperación fallida con repaso inmediato en política P1 v1, nunca acierto. Repetición tras solución no es nueva evidencia independiente. |
 | UX10 | Escuchar → respuesta → feedback | Medio con ID/licencia/revisión; played solo al terminar; ayuda registrada. | Reproducción fallida/detenida no acredita escucha; transcripción oculta en recuperación salvo ayuda. Sin autoplay obligatorio. |
 | UX11 | Pausa → inicio → volver | Sesión intacta; sin intento nuevo. | Eliminar la vista o cerrar la app no inventa fallo, tiempo estudiado ni confirmación diferida. |
 | UX12 | Repasos → objetivo → volver al bloque | Sesión anterior en resume, intento review separado. | Conserva respuesta del bloque anterior; repetición inmediata y guía no inflan memoria; cola no sustituye selector curricular. |
@@ -71,7 +72,7 @@ La composición final se decidirá al contrastar las referencias, sin imponer si
 | Conflicto entre pestañas | Aviso para recargar datos confirmados, conservar texto no guardado para copiar. | No sobrescribir la otra pestaña silenciosamente. |
 | Datos corruptos | Rescate original sin validar; instrucciones de recuperación. | No reemplazar automáticamente por perfil vacío. |
 | Respaldo incompatible | Motivo, archivo original conservado y migración pendiente. | No importación parcial silenciosa. |
-| Reloj retrocede | Intento conservado con hora dudosa y explicación; evidencia temporal excluida de memoria. | Campo opcional clockDoubt implementado y probado en motor; prueba real pendiente. |
+| Reloj retrocede | Intento conservado con hora dudosa y explicación; evidencia temporal excluida de memoria. | Campo opcional clockDoubt probado en motor, respaldo y navegador con reloj controlado. |
 | Revisión lingüística/audio ausente | Estado borrador persistente en acceso y contexto del recurso. | Probar UI no equivale a aprobar japonés/pronunciación. |
 
 ## Interacción, presentación y accesibilidad
@@ -112,10 +113,12 @@ examinar pérdida de datos, reloj o atribución de evidencia.
 - E1: mapa inicial guardado y comunicado como punto para encargar auditoría a Luna.
 - E2: informe inicial leído, dos referencias contrastadas y alternativas locales
   navegables implementadas. Valoración explícita pendiente.
-- E3: contratos P1 existentes; reloj dudoso, migraciones y orden/versiones por cerrar
-  en el alcance necesario. Repaso fijo sigue provisional; no se adopta FSRS aquí.
-- E4: integración del diseño propuesto y pruebas reales pendientes.
+- E3: auditoría leída y correcciones necesarias verificadas: envío único, cambio de
+  muestra, restauración explícita, orden local, reloj dudoso y errores. Política
+  unknown conservada con matiz documentado. Migraciones generales siguen pendientes.
+- E4: integración representativa de cinco familias probada en Chromium, con guardado,
+  repaso y recuperación. Extensión visual a todas las pantallas pendiente de valoración.
 - E5: valoración visual del usuario, revisión competente y prueba humana pendientes.
 
 Ninguna puerta se aprueba por redactar este mapa. Siguiente: preparar decisiones de
-composición y cerrar contratos independientes mientras llega la auditoría auxiliar.
+composición tras valoración explícita; mantener los pendientes de auditoría documentados.

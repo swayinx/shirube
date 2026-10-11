@@ -8,17 +8,23 @@ import { ArrowLeft, ArrowRight, Settings2 } from 'lucide-react';
 import './proposal.css';
 const proposal = new URLSearchParams(location.search).get('propuesta');
 const outcomeLabel = {correct:'Coincidencia reconocida',incorrect:'Respuesta por corregir',pending:'Revisión pendiente',unknown:'No lo sé'};
+const modalityLabel:Record<string,string> = {lectura:'Lectura',escucha:'Escucha',produccion_escrita:'Producción escrita'};
 const isProposal = proposal === 'cuaderno' || proposal === 'enfoque';
 const Curriculum = lazy(() => import('./views/Curriculum'));
 const themes = Object.values(import.meta.glob<{id:string;name:string;scheme:string;colors:Record<string,string>}>('./themes/*.json',{eager:true,import:'default'}));
 export default function App() {
   const [state,setState] = useState<Snapshot|null>(null), [error,setError] = useState(''), [status,setStatus] = useState('Abriendo guardado local…');
   const [draft,setDraft] = useState('');
+  const [incoming,setIncoming] = useState<Snapshot|null>(null);
+  const [switchTo,setSwitchTo] = useState<string|null>(null);
+  const dialog=useRef<HTMLDialogElement>(null), dialogOpener=useRef<HTMLElement|null>(null);
+  const submitting=useRef(false);
   const [audioPlaying,setAudioPlaying] = useState(false);
   const saving = useRef(0);
   const [view,setView] = useState(isProposal ? 'home':'study'), [pending,setPending] = useState(false);
   const latest = useRef<Snapshot|null>(null), queue = useRef(Promise.resolve()), failed = useRef(false), composing = useRef(false), compositionEnded = useRef(0);
   const feedbackButton = useRef<HTMLButtonElement>(null);
+  const studyTitle = useRef<HTMLHeadingElement>(null);
   const answer = useRef<HTMLTextAreaElement>(null), audio = useRef<HTMLAudioElement|null>(null);
   async function boot() {
     try { const found = await store.load(); const data = found ?? await store.save(freshSnapshot(),0); latest.current=data; setDraft(data.session.response); failed.current=false; setState(data); setError(''); setStatus('Guardado en este navegador.'); }
@@ -26,13 +32,15 @@ export default function App() {
   }
   useEffect(() => { void boot(); return () => audio.current?.pause(); },[]);
   useEffect(() => {
-    const theme=themes.find(t => t.id === state?.theme) ?? themes[0];
+    const theme=themes.find(t => t.id === state?.theme) ?? themes.find(t=>t.id==='papel')!;
     for (const [key,value] of Object.entries(theme.colors)) document.documentElement.style.setProperty(`--${key}`,value);
     document.documentElement.style.colorScheme=theme.scheme;
   },[state?.theme]);
   useEffect(() => { setDraft(state?.session.response ?? ''); },[state?.session.unitId,state?.session.index,state?.session.phase,state?.session.reviewQuestionId]);
-  useEffect(() => { if (view==='study' && state?.session.phase !== 'explanation') { if(state?.session.feedback)feedbackButton.current?.focus();else answer.current?.focus(); } },[view,state?.session.unitId,state?.session.phase,state?.session.index,state?.session.reviewQuestionId,state?.session.feedback]);
+  useEffect(() => { if(view==='study') { if(state?.session.phase==='explanation'||state?.session.phase==='complete')studyTitle.current?.focus();else if(state?.session.feedback)feedbackButton.current?.focus();else answer.current?.focus(); } },[view,state?.session.unitId,state?.session.phase,state?.session.index,state?.session.reviewQuestionId,state?.session.feedback]);
   useEffect(() => { audio.current?.pause(); setAudioPlaying(false); },[view,state?.session.unitId,state?.session.phase,state?.session.index,state?.session.reviewQuestionId]);
+  useEffect(()=>{if(incoming||switchTo)dialog.current?.showModal();},[incoming,switchTo]);
+  function closeDialog() { dialog.current?.close();setIncoming(null);setSwitchTo(null);dialogOpener.current?.focus(); }
   function commit(change: (s:Snapshot)=>Snapshot) {
     saving.current++; setPending(true);
     queue.current=queue.current.then(async () => {
@@ -52,9 +60,9 @@ export default function App() {
       const incoming=await importBackup(JSON.parse(await file.text()));
       await queue.current;
       if (!latest.current || failed.current) return;
-      const merged=mergeBackup(latest.current,incoming);
-      await commit(s => ({...merged,revision:s.revision}));
-      if (!failed.current) setDraft(incoming.session.response);
+      mergeBackup(latest.current,incoming,true); // Validar antes de pedir confirmación.
+      dialogOpener.current=document.activeElement as HTMLElement;
+      setIncoming(incoming);
     }
     catch(e) { setError(String(e)); }
   }
@@ -64,6 +72,23 @@ export default function App() {
   function begin(unitId:string) {
     audio.current?.pause();
     void commit(s => ({...s,session:freshSession(unitId),resume:null})); setView('study');
+  }
+  function chooseSample(unitId:string) {
+    if (pending) return;
+    if (session.phase!=='explanation'||session.response||state!.resume) {
+      dialogOpener.current=document.activeElement as HTMLElement;setSwitchTo(unitId);
+    } else begin(unitId);
+  }
+  async function confirmRestore() {
+    if(!incoming||pending)return;
+    await queue.current;
+    if(!latest.current||failed.current)return;
+    try {
+      const previous=await exportBackup(latest.current);
+      download(previous,'shirube-antes-de-restaurar.json');
+      await commit(s=>mergeBackup(s,incoming,true));
+      if(!failed.current){setDraft(incoming.session.response);setStatus('Respaldo restaurado. Se conservó una descarga del estado anterior.');closeDialog();}
+    } catch(e){setError(String(e));closeDialog();}
   }
   function review(questionId:string) {
     audio.current?.pause();
@@ -88,10 +113,14 @@ export default function App() {
     catch(e) { setAudioPlaying(false); setError(`No se pudo reproducir el audio: ${String(e)}. Puedes reintentarlo.`); }
   }
   async function submit(unknown=false) {
+    if(submitting.current)return;
+    submitting.current=true;
+    try {
     await queue.current;
-    if (failed.current) return;
+    if (failed.current || latest.current?.session.feedback) return;
     if ((question.audioId && !latest.current?.session.played) || (!unknown && !latest.current?.session.response.trim())) return;
-    void commit(s => appendAttempt(s,makeAttempt(s,question.id,s.session.response,unknown)));
+    await commit(s => appendAttempt(s,makeAttempt(s,question.id,s.session.response,unknown)));
+    } finally { submitting.current=false; }
   }
   function next() {
     audio.current?.pause();
@@ -103,13 +132,13 @@ export default function App() {
     });
   }
   return <div className={isProposal ? `proposal variant-${proposal}` : undefined}>
-    {isProposal ? <header className="proposal-header"><a href="#main" className="skip">Ir al contenido</a><button className="brand" onClick={()=>setView('home')} aria-label="Shirube, inicio"><span className="brand-mark" aria-hidden="true">道</span><span>shirube<small>JAPONÉS, PASO A PASO</small></span></button><nav aria-label="Principal">{[['home','Inicio'],['catalog','Curso'],['reviews','Repasos'],['history','Mi aprendizaje']].map(([id,label])=><button key={id} aria-current={view===id?'page':undefined} onClick={()=>setView(id)}>{label}{id==='reviews' && due.length>0 && <span className="nav-count">{due.length}</span>}</button>)}</nav><button className="icon-button" aria-label="Preferencias y datos" onClick={()=>setView('data')}><Settings2 size={21}/></button></header> : <header><a href="#main" className="skip">Ir al contenido</a><strong>道標 Shirube</strong><span>Laboratorio P1 · contenido borrador</span><label>Tema <select value={state.theme} onChange={e => { const theme=e.target.value; void commit(s => ({...s,theme})); }}>{themes.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label></header>}
+    {isProposal ? <header className="proposal-header"><a href="#main" className="skip">Ir al contenido</a><button className="brand" onClick={()=>setView('home')} aria-label="Shirube, inicio"><span className="brand-mark" aria-hidden="true">道</span><span>shirube<small>JAPONÉS, PASO A PASO</small></span></button><nav aria-label="Principal">{[['home','Inicio'],['catalog','Curso'],['reviews','Repasos'],['history','Mi aprendizaje']].map(([id,label])=><button key={id} aria-current={view===id?'page':undefined} onClick={()=>setView(id)}>{label}{id==='reviews' && due.length>0 && <span className="nav-count">{due.length}</span>}</button>)}</nav><button className="icon-button" aria-label="Preferencias y datos" onClick={()=>setView('data')}><Settings2 size={21}/></button></header> : <header><a href="#main" className="skip">Ir al contenido</a><strong>道標 Shirube</strong><span>Laboratorio P1 · contenido borrador</span><label>Tema <select aria-label="Tema" value={themes.some(t=>t.id===state.theme)?state.theme:'papel'} onChange={e => { const theme=e.target.value; void commit(s => ({...s,theme})); }}>{themes.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label></header>}
     {isProposal && <div className="proposal-toolbar"><span>Propuesta {proposal==='cuaderno'?'A · Cuaderno':'B · Enfoque'} · pendiente de valoración</span><a href={proposal==='cuaderno'?'/?propuesta=enfoque':'/?propuesta=cuaderno'}>Ver alternativa {proposal==='cuaderno'?'B':'A'} <ArrowRight size={14}/></a></div>}
     <div className="shell"><aside aria-label="Navegación" hidden={isProposal}><nav>{[['study','Estudio'],['samples','Muestras'],['reviews',`Repasos (${due.length})`],['history','Evidencia'],['catalog','Temario'],['data','Datos locales']].map(([id,label])=><button aria-current={view===id?'page':undefined} key={id} onClick={()=>setView(id)}>{label}</button>)}</nav><p>Un perfil local: {state.profileId.slice(0,8)}.</p><p>Las muestras prueban el motor. Ninguna está disponible como material aprobado.</p></aside>
-    <main id="main" tabIndex={-1}>{isProposal && view==='study' && <div className="study-topline"><button className="text-button" onClick={()=>setView('home')}><ArrowLeft size={16}/>Volver al inicio</button><span className="draft-label">Muestra · revisión pendiente</span></div>}<p className="status" role="status">{pending?'Guardando…':status}</p>{error && <div role="alert" className="error"><p>{error}</p>{failed.current ? <button onClick={()=>location.reload()}>Recargar guardado confirmado</button> : <button onClick={()=>setError('')}>Cerrar aviso</button>}</div>}
+    <main id="main" tabIndex={-1}>{isProposal && view==='study' && <div className="study-topline"><button className="text-button" onClick={()=>setView('home')}><ArrowLeft size={16}/>Pausar y volver al inicio</button><span className="draft-label">Muestra · revisión pendiente</span></div>}<p className="status" role="status">{pending?'Guardando…':status}</p>{error && <div role="alert" className="error"><p>{error}</p>{failed.current ? <><p>Antes de recargar, copia el texto que aún tengas o rescata el guardado original.</p>{draft&&<label>Texto recuperable<textarea readOnly value={draft}/></label>}<button onClick={()=>location.reload()}>Recargar guardado confirmado</button><button onClick={async()=>{try{download(await store.readRaw(),'shirube-rescate-sin-validar.json');}catch(e){setError(String(e));}}}>Rescatar datos originales</button></> : <button onClick={()=>setError('')}>Cerrar aviso</button>}</div>}
       <fieldset disabled={failed.current} className="workspace">
-      {view==='home' && <Start state={state} due={due.length} onContinue={()=>setView('study')} onBrowse={()=>setView('catalog')} onReviews={()=>setView('reviews')} onSample={begin} onSamples={()=>setView('samples')} pending={pending}/>}
-      {view==='study' && <article className="study-page"><p className="eyebrow">{unit.family} · {unit.modality} · borrador · revisión humana pendiente</p><h1>{unit.title}</h1><p>Referencias: {unit.references.join(', ')}.</p>
+      {view==='home' && <Start state={state} due={due.length} onContinue={()=>setView('study')} onBrowse={()=>setView('catalog')} onReviews={()=>setView('reviews')} onSample={chooseSample} onSamples={()=>setView('samples')} pending={pending}/>}
+      {view==='study' && <article className="study-page"><p className="eyebrow">{unit.family} · {modalityLabel[unit.modality]} · borrador · revisión humana pendiente</p><h1 ref={studyTitle} tabIndex={-1}>{unit.title}</h1><p>Referencias: {unit.references.join(', ')}.</p>
         {session.phase==='explanation' ? <><h2>Antes de practicar</h2><p>{unit.explanation}</p><p>Primero habrá práctica guiada. Después se ocultará la ayuda para una prueba independiente. Puedes parar y volver: el estado se guarda localmente.</p><button className="primary" disabled={pending} onClick={()=>void updateSession({phase:'guided'})}>Empezar práctica guiada</button></> : session.phase==='complete' ? <><h2>Recorrido de muestra terminado</h2><p>Los intentos están guardados. Esto no certifica dominio ni aprueba el material. Las respuestas abiertas siguen pendientes de revisión.</p><button onClick={()=>setView('reviews')}>Consultar repasos</button><button onClick={()=>setView('samples')}>Elegir otra muestra</button></> : <>
         <h2>{session.reviewQuestionId?'Repaso provisional':session.phase==='guided'?'Práctica guiada':'Prueba independiente'}</h2><p>Actividad {session.index+1} de {unit.questions.length}. Sin puntuación por velocidad.</p><p id="prompt">{question.prompt}</p>{question.stimulus && <div lang="ja" className={`stimulus ${question.id.startsWith('kana.1')?'serif':''}`}>{question.stimulus}</div>}
         {audioResource && <div><button disabled={pending} onClick={()=>void play()}>{session.played?'Volver a escuchar':'Reproducir pedido'}</button>{audioPlaying && <button onClick={()=>{audio.current?.pause();setAudioPlaying(false);}}>Detener audio</button>}<p role="status">{audioPlaying?'Reproduciendo…':session.played?'Reproducción terminada.':'Escucha el pedido completo antes de responder.'}</p><p>Audio sintético borrador, no revisado. <a href="/media/LICENSE-Mei.txt">Voz Mei · CC BY 3.0</a></p><p>{audioResource.attribution}</p></div>}
@@ -119,12 +148,11 @@ export default function App() {
         {!session.feedback ? <div className="actions"><button className="primary" disabled={pending||!session.response.trim()||(!!audioResource&&!session.played)} onClick={()=>void submit()}>Comprobar respuesta</button><button disabled={pending||(!!audioResource&&!session.played)} onClick={()=>void submit(true)}>No lo sé</button>{session.phase!=='guided'&&!session.helped && <button disabled={pending} onClick={()=>void updateSession({helped:true})}>Consultar ayuda</button>}</div> : <div className={`feedback outcome-${session.feedback.outcome}`} role="status"><h3>{outcomeLabel[session.feedback.outcome]}</h3><p>{session.feedback.text}</p><p>Modelo de este borrador: <span lang={unit.modality==='produccion_escrita'?'ja':undefined}>{question.answers.join(' / ')}</span></p>{audioResource && <p lang="ja">{audioResource.transcript}</p>}<button ref={feedbackButton} className="primary" disabled={pending} onClick={next}>{session.reviewQuestionId?'Volver al bloque pausado':'Continuar'}</button></div>}
         <p>Enter comprueba; Mayús + Enter inserta una línea. La confirmación de composición del IME no envía la respuesta.</p></>}
       </article>}
-      {view==='samples' && <section><h1>Cinco muestras del motor compartido</h1><p>Solo un bloque nuevo activo. Al cambiar se reinicia el recorrido de la muestra elegida; los intentos anteriores se conservan. Los repasos sí preservan el bloque pausado.</p>{units.map(u=><article className="card" key={u.id}><h2>{u.title}</h2><p>{u.family} · {u.modality} · borrador sin revisión humana.</p><button disabled={pending} onClick={()=>begin(u.id)}>Abrir muestra: {u.title}</button></article>)}</section>}
+      {view==='samples' && <section><h1>Cinco muestras del motor compartido</h1><p>Solo un bloque nuevo activo. Al cambiar se reinicia el recorrido de la muestra elegida; los intentos anteriores se conservan. Los repasos sí preservan el bloque pausado.</p>{units.map(u=><article className="card" key={u.id}><h2>{u.title}</h2><p>{u.family} · {modalityLabel[u.modality]} · borrador sin revisión humana.</p><button disabled={pending} onClick={()=>chooseSample(u.id)}>Abrir muestra: {u.title}</button></article>)}</section>}
       {view==='reviews' && <section><h1>Repasos provisionales</h1><p>Intervalos de piloto: 1, 3, 7 y 14 días tras aciertos independientes. No es FSRS ni una medida de dominio. Fallos y «No lo sé» quedan pendientes ahora; intercala otro objetivo antes de acreditar un nuevo intento.</p>{due.length===0?<p>No hay repasos vencidos con la fecha real del equipo.</p>:due.map(m=><article className="card" key={m.objective}><h2>{unitFor(m.questionId)!.title}</h2><p>{m.objective} · vencimiento {new Date(m.due).toLocaleString('es')}.</p><button disabled={pending} onClick={()=>review(m.questionId)}>Repasar {m.objective}</button></article>)}<h2>Próximos</h2>{memoryFrom(state.events).filter(m=>Date.parse(m.due)>Date.now()).map(m=><p key={m.objective}>{m.objective}: {new Date(m.due).toLocaleString('es')}.</p>)}</section>}
-      {view==='history' && <section><h1>Evidencia provisional</h1><p>{state.events.length} intentos reales. Las ayudas, correcciones y síntesis pendientes no certifican dominio.</p><div className="table-wrap"><table><thead><tr><th>Fecha real</th><th>Objetivo / modalidad</th><th>Respuesta</th><th>Resultado</th><th>Condición</th></tr></thead><tbody>{[...state.events].reverse().map(e=><tr key={e.id}><td>{new Date(e.at).toLocaleString('es')}</td><td>{e.objective} / {e.modality}</td><td>{e.response||'No lo sé'}</td><td>{outcomeLabel[e.outcome]}</td><td>{e.clockDoubt?'Hora dudosa; no actualiza memoria':e.assisted?'Con ayuda':e.correction?'Repetición sin separación':'Independiente provisional'} · {e.mode}</td></tr>)}</tbody></table></div></section>}
+      {view==='history' && <section><h1>Evidencia provisional</h1><p>{state.events.length} intentos reales. Las ayudas, correcciones y síntesis pendientes no certifican dominio.</p><div className="table-wrap" role="region" aria-label="Historial de intentos" tabIndex={0}><table><thead><tr><th>Fecha real</th><th>Objetivo / modalidad</th><th>Respuesta</th><th>Resultado</th><th>Condición</th></tr></thead><tbody>{[...state.events].reverse().map(e=><tr key={e.id}><td>{new Date(e.at).toLocaleString('es')}</td><td>{e.objective} / {modalityLabel[e.modality]}</td><td>{e.response||'No lo sé'}</td><td>{outcomeLabel[e.outcome]}</td><td>{e.clockDoubt?'Hora dudosa; no actualiza memoria':e.assisted?'Con ayuda':e.correction?'Repetición sin separación':e.outcome==='unknown'?'Sin ayuda; no recuperado':e.outcome==='pending'?'Sin ayuda; dictamen pendiente':'Sin ayuda · evidencia provisional'} · {e.mode==='review'?'Repaso':'Estudio'}</td></tr>)}</tbody></table></div></section>}
       {view==='catalog' && <Suspense fallback={<p>Cargando índice…</p>}><Curriculum/></Suspense>}
-      {view==='data' && <section><h1>Preferencias y datos</h1><label>Tema <select value={state.theme} disabled={pending} onChange={e=>{const theme=e.target.value;void commit(s=>({...s,theme}));}}>{themes.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label><p>Guardado real en IndexedDB de este navegador y origen. No hay nube ni cuentas compartidas. Un respaldo conserva el perfil, intentos, bloque activo, revisiones pendientes y hashes. Reimportarlo no duplica eventos.</p><button disabled={pending} onClick={()=>void backup()}>Descargar respaldo</button><label className="file">Restaurar respaldo JSON <input type="file" accept="application/json,.json" disabled={pending} onChange={e=>void restore(e.target.files?.[0])}/></label><p>No se mezclan perfiles con intentos. Una pestaña con cambios antiguos debe recargar antes de escribir. Si se borra el almacenamiento del navegador, necesitarás tu respaldo.</p></section>}
+      {view==='data' && <section><h1>Preferencias y datos</h1><label>Tema <select aria-label="Tema" value={themes.some(t=>t.id===state.theme)?state.theme:'papel'} disabled={pending} onChange={e=>{const theme=e.target.value;void commit(s=>({...s,theme}));}}>{themes.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label>{!themes.some(t=>t.id===state.theme)&&<p role="status">El tema guardado «{state.theme}» no está instalado. Se muestra Papel; elige un tema para guardar tu preferencia.</p>}<p>Guardado real en IndexedDB de este navegador y origen. No hay nube ni cuentas compartidas. Un respaldo conserva el perfil, intentos, bloque activo, revisiones pendientes y hashes. Reimportarlo no duplica eventos.</p><button disabled={pending} onClick={()=>void backup()}>Descargar respaldo</button><label className="file">Restaurar respaldo JSON <input type="file" accept="application/json,.json" disabled={pending} onChange={e=>{const file=e.currentTarget.files?.[0];e.currentTarget.value='';void restore(file);}}/></label><p>No se mezclan perfiles con intentos. Una pestaña con cambios antiguos debe recargar antes de escribir. Si se borra el almacenamiento del navegador, necesitarás tu respaldo.</p></section>}
       </fieldset>
-    </main></div>{isProposal && <footer className="proposal-footer"><span>道標 · Shirube</span><span>Un paso a la vez.</span><a href="/">Abrir laboratorio anterior</a></footer>}</div>;
+    </main></div><dialog ref={dialog} aria-labelledby="confirmation-title" onCancel={e=>{e.preventDefault();closeDialog();}}><h2 id="confirmation-title">{incoming?'Revisar restauración':'Cambiar de muestra'}</h2>{incoming?<><p>Perfil actual: {state.profileId.slice(0,8)}. Perfil del respaldo: {incoming.profileId.slice(0,8)}.</p><p>{state.profileId!==incoming.profileId?'El perfil actual no tiene intentos. Confirmar lo sustituirá por el perfil del respaldo.':'Se conservarán los intentos de este mismo perfil sin duplicarlos.'}</p><p>El bloque, respuesta y tema guardados pasarán a los del respaldo: {units.find(u=>u.id===incoming.session.unitId)!.title}, {incoming.session.phase}. Se descargará un respaldo del estado anterior antes de escribir.</p></>:<p>Abrir «{units.find(u=>u.id===switchTo)?.title}» reinicia el recorrido activo y su respuesta. Tus intentos se conservan. Puedes cancelar para continuar o descargar un respaldo antes del cambio.</p>}<div className="actions"><button autoFocus disabled={pending} onClick={closeDialog}>Conservar sesión actual</button><button disabled={pending} onClick={()=>void backup()}>Descargar respaldo actual</button><button className="primary" disabled={pending} onClick={()=>{if(incoming)void confirmRestore();else if(switchTo){begin(switchTo);closeDialog();}}}>{incoming?'Confirmar restauración':'Abrir y reiniciar recorrido'}</button></div></dialog>{isProposal && <footer className="proposal-footer"><span>道標 · Shirube</span><span>Un paso a la vez.</span><a href="/">Abrir laboratorio anterior</a></footer>}</div>;
 }
-
