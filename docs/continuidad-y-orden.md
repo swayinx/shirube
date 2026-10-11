@@ -1,0 +1,193 @@
+# Shirube: estado, secuencia de entrega y cambio de chat
+
+Actualizado: 2026-10-11, America/Lima.
+
+**Orden de producto corregido tras investigación web:** leer
+[proceso-web-investigado-y-orden-shirube.md](proceso-web-investigado-y-orden-shirube.md).
+Producto/recorridos y diseño se investigan/prototipan al inicio; contratos de
+aprendizaje/datos avanzan en paralelo; después se integra un recorrido real local,
+se valida y se amplía. Backend remoto puede esperar al uso compartido. No interpretar
+los tres encargos anteriores como «dejar UI para el final». La propuesta visual
+sigue pendiente y no está aprobada.
+
+**Ampliación del plan de desarrollo (2026-10-11):** el documento anterior ahora
+incluye Reddit (ExperiencedDevs/webdev), Software Engineering Stack Exchange,
+foros de Anki/Learning Equality, GitHub y prácticas de Basecamp/Fowler, contrastadas
+con documentación primaria. Contiene inventario trazable y etapas E0–E8 con
+dependencias, entregables y aceptación; distingue opiniones de decisiones propias.
+Entrega documental: sin cambios de app ni nuevas pruebas funcionales. Siguiente:
+E1 mapa de experiencia y E2 comparación/propuesta visual; E3 contratos mínimos
+puede avanzar en paralelo. Diseño aceptado y revisión humana siguen pendientes.
+
+**Organización recomendada (consulta posterior):** añadida al plan una propuesta
+de goals por hitos y reparto Sol/Luna/Astra con límites y fuentes oficiales.
+Siguiente encargo sugerido: experiencia y propuesta visual E1/E2 con auditoría E3.
+Es una recomendación; no se creó goal, chat ni subagente en esa consulta.
+
+**Precisión de modelos y paralelismo (2026-10-11):** cero usos previstos de Astra;
+Sol 6.1 principal y Luna auxiliar. Plan detallado al final del documento de proceso:
+tres paquetes Sol y tres encargos Luna hasta el piloto, no conteo de llamadas.
+Recomendados un escritor y un auditor; worktrees solo si hay escritores paralelos.
+Se confirmó nuevamente ausencia de Git. No se crearon chats, ramas ni goals.
+
+**Continuidad de P1 y separación de encargos:** se implementó un piloto local con
+cinco familias, IndexedDB, respaldo y repasos provisionales. La UI fue rechazada
+por el usuario y queda pendiente de investigación/rediseño. Estado real, pruebas,
+carencias y tres prompts de goal en [p1/estado-y-encargos.md](p1/estado-y-encargos.md).
+Verificación al preparar el handoff: build exit 0 y 11 pruebas pasan. No hay
+backend remoto, curso completo disponible ni revisión humana de las muestras.
+Esta actualización sustituye las afirmaciones antiguas sobre ausencia de pantallas
+para el piloto; no convierte en implementado todo el diseño global.
+
+**Especificación de material entregada y auditada:** goal creada por petición explícita el
+2026-10-11 a partir de `docs/prompt-goal-material-completo.md`. Resultados y auditoría
+en [`material/README.md`](material/README.md); estado y siguiente paso en
+[`material/estado.md`](material/estado.md). Alcance: especificación/catálogos/muestras
+F–N1 y T, sin autoría masiva ni implementación de app. Validadores: exit 0,
+258 capítulos, 1604 IDs, 18 casos, 10 diálogos y 2383 kanji candidatos; carencias
+y revisión humana pendientes documentadas. No reiniciar extracción ni
+investigación en continuaciones. La especificación distingue planificado, borrador,
+revisado y disponible; ninguna muestra nueva está aprobada por humanos.
+
+**Decisiones vigentes de aprendizaje y despliegue:** leer
+`docs/metodo-adaptativo-frecuencia-kanji-y-despliegue.md`. Aplicar conocimientos
+desde que sus requisitos lo permitan; priorizar frecuencia/uso con fuentes;
+auditar kanji por banda sin listas oficiales ficticias; no mostrar minutos
+estimados ni puntuar velocidad; desarrollar local y migrar explícitamente a nube.
+
+**Aclaración de alcance posterior:** consultar
+`docs/construccion-del-curso-completo.md`. El primer bloque es un caso inicial,
+no el objetivo final. La planificación global se organiza por capacidades y lotes
+de contenido, con una muestra representativa antes de ampliar. El encargo de goal
+global de ese documento amplía el encargo limitado propuesto más abajo.
+
+## Estado comprobado
+
+Existe el temario editorial completo como documentos de referencia, no como
+curso interactivo terminado. El índice tiene 258 capítulos y 1604 subapartados.
+Estos números no son cantidades de sesiones ni una estimación de horas.
+
+Existen documentos de investigación sobre bloques, prerrequisitos, evidencia,
+memoria, repaso y multimedia. Existe una base técnica parcial con React,
+TypeScript, Vite, dependencias instaladas, tres archivos de temas y scripts para
+generar el catálogo, comprobar colores y controlar el tamaño inicial del build.
+
+En P1 ya existen `src/main.tsx`, pantallas de laboratorio, persistencia local y
+repasos provisionales comprobados. La UI está rechazada y requiere rediseño; no
+hay algoritmo de memoria calibrado ni catálogo de audio revisado. Consultar el
+handoff de P1 antes de continuar: la verificación funcional no demuestra dominio
+ni preparación de todas las lecciones.
+
+## Qué significa primer bloque
+
+La primera entrega propuesta contiene un bloque didáctico pequeño y coherente:
+**F.03.1, las vocales en hiragana あ・い・う・え・お**. No es todo Fundamentos,
+ni todo F.03, ni N5, ni una sesión obligatoriamente terminada en un solo día.
+
+Antes de practicarlo, ofrecer una orientación breve apoyada en F.01 (función de
+las escrituras) y F.02.1–F.02.2 (vocales y pronunciación). No exigir dominar toda
+la fonética avanzada para empezar. Separar los objetivos observables: reconocer
+y leer estos signos; introducirlos por teclado; escuchar y distinguir sus sonidos
+solo cuando haya recursos adecuados. Teclear kana no prueba escritura manual ni
+pronunciación. La breve orientación no sustituye el desarrollo posterior de esos
+capítulos.
+
+El bloque se desarrolla completo desde explicación hasta recuperación y repaso.
+No se declara aprendido por acertar una ronda o corregir después de una pista.
+
+## Orden recomendado de implementación
+
+Esta secuencia es una recomendación de ingeniería para este proyecto. Las fuentes
+respaldan probar supuestos de riesgo temprano y evaluar accesibilidad durante el
+desarrollo; no prescriben un temario japonés ni este orden exacto.
+
+1. **Contrato de contenido y evidencia.** Definir IDs de capítulo, bloque,
+   habilidad, ejercicio y recurso; requisitos por habilidad; registro de intento
+   con fecha UTC, resultado, modalidad, ayuda, corrección y versión del evaluador.
+   Definir estados de contenido: referencia, borrador, revisado y disponible.
+   Validar IDs únicos, referencias existentes y ausencia de ciclos en requisitos
+   obligatorios. Distinguir requisitos de relaciones de apoyo. No construir un
+   lenguaje de configuración general ni diseñar ahora todos los tipos futuros.
+2. **Base utilizable y guardado.** Navegación, catálogo del temario, temas por
+   archivo, teclado/IME, foco, estados de carga y error. Persistencia local real
+   con esquema versionado, restauración y exportación. Interfaz honesta ante fallo
+   de escritura. Probar recarga y guardado antes de acumular progreso del usuario.
+3. **Bloque de vocales completo.** Orientación, explicación, ejemplos, respuestas
+   escritas, “No lo sé”, ayuda y corrección. Preparar los audios y apoyos gráficos
+   necesarios, con licencia y revisión identificables. Recursos pendientes deben
+   verse como pendientes; el bloque no se anuncia completo en escucha sin ellos.
+4. **Evidencia y repaso operativo.** Recuperación sin ayuda separada de práctica
+   asistida; guardar intentos y estado por habilidad. Seleccionar y documentar el
+   algoritmo de programación, su versión y sus parámetros. Probar fechas con
+   reloj controlado, cambios de día, errores, repaso dentro de sesión y posterior.
+   No presentar una probabilidad estimada como certeza. Restaurar la sesión sin
+   duplicar intentos ni perder el último guardado confirmado.
+5. **Probar el segundo tipo de problema antes de producir en masa.** Añadir una
+   oración sencilla con variantes válidas y un ejercicio de escucha real. No
+   presentarlos como disponibles para principiantes sin sus requisitos. Probar
+   normalización, respuestas alternativas y feedback; respuestas ambiguas deben
+   quedar sin evaluación concluyente. Una prueba de kana no valida el evaluador
+   de gramática, habla o escritura manual. Diseñar cada modalidad cuando se añada.
+6. **Ampliación e infraestructura.** Extender bloques en orden de requisitos y
+   producir recursos por lotes revisables. Cuando se necesiten usuarios reales,
+   acceso remoto o sincronización entre dispositivos, integrar backend,
+   autenticación y almacenamiento y probar aislamiento por usuario y migración.
+   El modo local puede validarse antes de Cloudflare; no anunciarlo como sistema
+   listo para cinco usuarios sincronizados sin esas funciones.
+
+Accesibilidad, pruebas y revisión de contenido atraviesan todas las etapas. No
+se posponen hasta la última. La evidencia local guardada no equivale a backup
+remoto ni a sincronización.
+
+## Criterios de aceptación de la primera entrega
+
+- Ver el temario como referencia y distinguir las lecciones disponibles.
+- Completar la orientación y la práctica de las cinco vocales mediante teclado
+  y mouse; el IME no dispara comprobaciones al confirmar una composición.
+- No admitir respuestas vacías ni contar ayuda/corrección como éxito independiente.
+- Guardar intentos con fechas reales y restaurar la actividad tras recargar.
+- Mostrar resultados calculados desde esos intentos, sin progreso simulado.
+- Ejecutar repasos y comprobar el calendario con casos de prueba reproducibles.
+- Identificar procedencia, licencia y revisión de los recursos de la entrega.
+- Verificar contraste, foco, teclado, errores, compilación y pruebas relevantes.
+- Si falta audio revisado u otra parte exigida, reportar entrega parcial y pendiente
+  concreto; no llamar completa a la modalidad que falta.
+
+## Continuar en otro chat
+
+No es obligatorio cambiar. Para cambiar, abrir un chat dentro del mismo proyecto
+`/home/chris/Projects/shirube`. El nuevo chat no debe depender de recibir todo el
+historial. `AGENTS.md` apunta a este documento y a las fuentes que debe leer.
+
+Recomendación para el trabajo principal: **GPT-6.1 Sol, High**. Es una elección
+para equilibrar implementación, investigación y comprobación; no una garantía de
+resultado. Medium puede bastar para cambios acotados posteriores. No se necesita
+Max/Ultra por defecto. La disponibilidad depende de la cuenta y del cliente.
+
+Instrucción sugerida para el siguiente chat, si el usuario decide iniciar goal:
+
+> Trabaja en /home/chris/Projects/shirube. Lee AGENTS.md y
+> docs/continuidad-y-orden.md. Crea una goal para completar la base funcional y el
+> primer bloque descritos allí, incluyendo evidencia, persistencia, repaso real y
+> recursos revisados. Parte del estado existente, comprueba qué funciona y sigue
+> las etapas 1–4. Mantén todo el temario navegable como referencia y distingue
+> lecciones disponibles. No produzcas recursos de todo el curso. Documenta estado,
+> pruebas y pendientes para otro chat. No declares completa una modalidad sin
+> verificarla. La validación representativa de la etapa 5 será el siguiente hito
+> antes de ampliar el curso.
+
+Este documento guarda la propuesta. No crea una goal activa ni otro chat.
+
+## Fuentes consultadas el 2026-10-11
+
+- [OpenAI: modelos, selección y esfuerzo](https://learn.chatgpt.com/docs/models).
+  GPT-6.1 Sol se recomienda para trabajo complejo prolongado; High/Extra High para
+  tareas difíciles con múltiples pasos y fuentes. La elección High es nuestra.
+- [OpenAI: instrucciones con AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md).
+  Instrucciones del proyecto para orientar sesiones futuras; no memoria completa
+  del chat ni sustituto de un registro de estado.
+- [GOV.UK: fase alpha](https://www.gov.uk/service-manual/agile-delivery/how-the-alpha-phase-works).
+  Probar pronto los supuestos de mayor riesgo y acotar prototipos. No trasladamos
+  sus plazos de proyectos públicos a Shirube.
+- [W3C: planificar accesibilidad](https://www.w3.org/WAI/planning-and-managing/plan/).
+  Evaluar desde las decisiones iniciales y continuar durante el desarrollo.

@@ -1,0 +1,258 @@
+{
+  "version": 1,
+  "lexico": [
+    {
+      "id": "lex.F.01",
+      "banda": "F",
+      "grafia": "いえ",
+      "lectura": "いえ",
+      "sentidoEs": "casa, referente cotidiano",
+      "colocacionRegistro": "Palabra decodificable; 家 solo grafía de exposición",
+      "ejemploOriginal": "いえ",
+      "frecuencia": null,
+      "dispersion": null,
+      "fuenteFrecuencia": null,
+      "prioridad": "utilidad contextual manual; no ranking",
+      "estado": "borrador",
+      "revisionHumana": null,
+      "sourceIds": [
+        "openjlpt"
+      ],
+      "procedencia": "Selección y ejemplo original IA; validar lectura/sentido con diccionario y uso antes de publicar",
+      "actividades": [
+        "caso.F.01"
+      ],
+      "medios": "texto; audio planificado para escucha, no disponible"
+    },
+    {
+      "id": "lex.N5.01",
+      "banda": "N5",
+      "grafia": "お茶",
+      "lectura": "おちゃ",
+      "sentidoEs": "té, bebida en pedido",
+      "colocacionRegistro": "お茶を一つください; colocación de servicio",
+      "ejemploOriginal": "お茶をお願いします。",
+      "frecuencia": null,
+      "dispersion": null,
+      "fuenteFrecuencia": null,
+      "prioridad": "utilidad contextual manual; no ranking",
+      "estado": "borrador",
+      "revisionHumana": null,
+      "sourceIds": [
+        "openjlpt"
+      ],
+      "procedencia": "Selección y ejemplo original IA; validar lectura/sentido con diccionario y uso antes de publicar",
+      "actividades": [
+        "caso.N5.01"
+      ],
+      "medios": "texto; audio planificado para escucha, no disponible"
+    },
+    {
+      "id": "lex.N4.01",
+      "banda": "N4",
+      "grafia": "予約を変更する",
+      "lectura": "よやくをへんこうする",
+      "sentidoEs": "cambiar una reserva",
+      "colocacionRegistro": "Contrastar cambiar/cancelar; no ranking de frecuencia",
+      "ejemploOriginal": "予約を土曜日に変更したいです。",
+      "frecuencia": null,
+      "dispersion": null,
+      "fuenteFrecuencia": null,
+      "prioridad": "utilidad contextual manual; no ranking",
+      "estado": "borrador",
+      "revisionHumana": null,
+      "sourceIds": [
+        "jf-standard"
+      ],
+      "procedencia": "Selección y ejemplo original IA; validar lectura/sentido con diccionario y uso antes de publicar",
+      "actividades": [
+        "caso.N4.01"
+      ],
+      "medios": "texto; audio planificado para escucha, no disponible"
+    },
+    {
+      "id": "lex.N3.01",
+      "banda": "N3",
+      "grafia": "予定を合わせる",
+      "lectura": "よていをあわせる",
+      "sentidoEs": "coordinar horarios o planes",
+      "colocacionRegistro": "Colocación, distinta de imponer el plan",
+      "ejemploOriginal": "みんなの予定を合わせましょう。",
+      "frecuencia": null,
+      "dispersion": null,
+      "fuenteFrecuencia": null,
+      "prioridad": "utilidad contextual manual; no ranking",
+      "estado": "borrador",
+      "revisionHumana": null,
+      "sourceIds": [
+        "jf-standard"
+      ],
+      "procedencia": "Selección y ejemplo original IA; validar lectura/sentido con diccionario y uso antes de publicar",
+      "actividades": [
+        "caso.N3.01"
+      ],
+      "medios": "texto; audio planificado para escucha, no disponible"
+    },
+    {
+      "id": "lex.N2.01",
+      "banda": "N2",
+      "grafia": "見直す",
+      "lectura": "みなおす",
+      "sentidoEs": "revisar/reconsiderar algo",
+      "colocacionRegistro": "予算を見直す; polisemia requiere contexto, no traducir siempre volver a mirar",
+      "ejemploOriginal": "予算を見直します。",
+      "frecuencia": null,
+      "dispersion": null,
+      "fuenteFrecuencia": null,
+      "prioridad": "utilidad contextual manual; no ranking",
+      "estado": "borrador",
+      "revisionHumana": null,
+      "sourceIds": [
+        "openjlpt"
+      ],
+      "procedencia": "Selección y ejemplo original IA; validar lectura/sentido con diccionario y uso antes de publicar",
+      "actividades": [
+        "caso.N2.01"
+      ],
+      "medios": "texto; audio planificado para escucha, no disponible"
+    },
+    {
+      "id": "lex.N1.01",
+      "banda": "N1",
+      "grafia": "引き受けたいのは山々だ",
+      "lectura": "ひきうけたいのはやまやまだ",
+      "sentidoEs": "desear mucho aceptar, pero encontrar impedimento",
+      "colocacionRegistro": "Expresión adversativa en contexto; frecuencia desconocida",
+      "ejemploOriginal": "引き受けたいのは山々ですが、今回は難しいです。",
+      "frecuencia": null,
+      "dispersion": null,
+      "fuenteFrecuencia": null,
+      "prioridad": "utilidad contextual manual; no ranking",
+      "estado": "borrador",
+      "revisionHumana": null,
+      "sourceIds": [
+        "jf-standard"
+      ],
+      "procedencia": "Selección y ejemplo original IA; validar lectura/sentido con diccionario y uso antes de publicar",
+      "actividades": [
+        "caso.N1.01"
+      ],
+      "medios": "texto; audio planificado para escucha, no disponible"
+    }
+  ],
+  "lecciones": [
+    {
+      "id": "leccion.muestra.N5.pedido",
+      "revision": 1,
+      "estado": "borrador",
+      "temarioIds": [
+        "N5.22",
+        "N5.05"
+      ],
+      "objetivos": [
+        {
+          "id": "obj.pedido.escrito",
+          "modalidad": "produccion_escrita",
+          "enunciado": "Pedir dos tés por escrito ante un menú conocido, conservando producto/cantidad y petición cortés sin modelo visible",
+          "limite": "No acredita escucha, habla, escritura manual ni memoria de kanji"
+        }
+      ],
+      "requisitos": [
+        "cap.consigna-es",
+        "cap.lexico-bebida",
+        "cap.peticion-kudasai"
+      ],
+      "novedad": "二つ como cantidad en un pedido, presentada en explicación; no requisito de entrada",
+      "fases": {
+        "explicacion": "En esta cafetería un pedido puede ser お茶を二つください. 二つ (ふたつ) indica dos unidades; presentar lectura y contexto. No generalizar a personas ni cualquier objeto.",
+        "practica_guiada": "Mostrar お茶を一つください y cambiar a dos con apoyo 二つ; registrar ayuda. Después retirar la frase modelo.",
+        "evaluacion_independiente": {
+          "consigna": "En otra tarjeta del mismo menú pide dos tés con cortesía. Producto y cantidad en español; no respuesta japonesa visible.",
+          "variantes": [
+            "お茶を二つください。",
+            "お茶を二つお願いします。"
+          ],
+          "negativas": [
+            {
+              "respuesta": "お茶を一つください。",
+              "motivo": "cantidad distinta"
+            },
+            {
+              "respuesta": "水を二つください。",
+              "motivo": "producto distinto"
+            }
+          ],
+          "ambigua": "二つお願いします sin contexto visible suficiente: pendiente; con referente inequívoco puede ser válida.",
+          "normalizacion": "Permitir puntuación/espacios tipográficos; no cambiar cantidad, partículas o producto.",
+          "evaluador": "coincidencias acotadas revisadas; resto pendiente de juicio humano",
+          "rubrica": [
+            "producto",
+            "cantidad",
+            "peticion-cortesia"
+          ]
+        },
+        "transferencia": "Se agota el té: ofrecer agua, enseñada previamente. Pedir dos aguas o rechazar con pertinencia; no basta sustituir palabra si no responde al turno.",
+        "repaso": "Recuperar cantidad/pedido en otra ocasión y contexto conocido; separar unidad de memoria de contador y evidencia integrada si identificables. No declarar retención por repetir tras corrección."
+      },
+      "medios": [
+        {
+          "id": "texto.pedido.01",
+          "tipo": "texto",
+          "procedencia": "Original Shirube IA",
+          "licencia": "autoría del proyecto; decisión de publicación pendiente",
+          "estado": "borrador",
+          "revision": null
+        },
+        {
+          "id": "audio.pedido.01",
+          "tipo": "audio",
+          "procedencia": null,
+          "licencia": null,
+          "estado": "planificado",
+          "revision": null
+        }
+      ],
+      "carencias": [
+        "revisión humana de variantes y registro",
+        "audio revisado para escucha",
+        "evaluador y flujo real de app",
+        "pilotaje del criterio inicial y repaso"
+      ]
+    }
+  ],
+  "capacidadesMuestra": [
+    {
+      "id": "cap.consigna-es",
+      "modalidad": "produccion_escrita",
+      "definicion": "Comprender consigna en español accesible",
+      "requires": []
+    },
+    {
+      "id": "cap.lexico-bebida",
+      "modalidad": "produccion_escrita",
+      "definicion": "Recuperar お茶 y 水 en sus sentidos de bebida",
+      "requires": [
+        "cap.consigna-es"
+      ]
+    },
+    {
+      "id": "cap.peticion-kudasai",
+      "modalidad": "produccion_escrita",
+      "definicion": "Usar ください en petición básica",
+      "requires": [
+        "cap.consigna-es"
+      ]
+    },
+    {
+      "id": "obj.pedido.escrito",
+      "modalidad": "produccion_escrita",
+      "definicion": "Pedir dos tés por escrito ante un menú conocido, conservando producto/cantidad y petición cortés sin modelo visible",
+      "requires": [
+        "cap.consigna-es",
+        "cap.lexico-bebida",
+        "cap.peticion-kudasai"
+      ]
+    }
+  ],
+  "limiteGrafo": "DAG de muestra solamente; los perfiles de cobertura son propuestas a concretar por actividad. No grafo resuelto de 1604 subapartados."
+}
