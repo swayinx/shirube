@@ -52,7 +52,8 @@ comprobación independiente. No se volvió a investigar el curso ni extraer cat�
    provienen de eventos; bandas editoriales no son barras de progreso.
 2. **Tipografía:** interfaz latina con fuentes de sistema; títulos de orientación
    serif y texto japonés con Noto Sans CJK JP/Yu Gothic/Hiragino como fallback.
-   Sin descargar fuentes ni añadir licencias pendientes al producto. El navegador
+   Sin descargar fuentes ni añadir licencias pendientes al producto. En este equipo `fc-match` resolvió Noto Sans CJK JP, Liberation Serif para Georgia
+   y Liberation Sans para Inter. El navegador
    decide la fuente instalada; no se promete idéntico render en otro equipo.
    Japonés de estímulos con `lang=ja`; arte de portada decorativo sin valor probatorio.
 3. **Densidad y espacio:** ancho general 1160 px, estudio 800 px; consigna, estímulo,
@@ -77,17 +78,17 @@ comprobación independiente. No se volvió a investigar el curso ni extraer cat�
 ## Contratos y siguientes comprobaciones
 
 El mapa `mapa-y-criterios.md` está listo para la auditoría de contratos de Luna.
-El principal sigue siendo el único escritor de código. No se ha recibido aún esa
-segunda auditoría; el informe inicial no se etiqueta como auditoría técnica.
+El principal sigue siendo el único escritor de código. Se recibió y contrastó esa
+segunda auditoría; su resolución está en `contratos-y-auditoria.md`.
 
 Se corrigió el rechazo de intentos por reloj retrocedido: campo opcional aditivo
 `clockDoubt: true`, fecha observada conservada, independencia falsa y exclusión de
 memoria. Es compatible con snapshots v1 anteriores y con exportación/restauración.
-No se introduce una migración general ni se renumeran IDs. Orden de eventos tras
-importar y futuras migraciones de contenido requieren auditoría; no afirmar cierre.
+No se introduce una migración general ni se renumeran IDs. Orden local y restauración de logs compatibles quedaron probados sin ordenar por
+UUID; ramas divergentes se rechazan. Migraciones generales siguen pendientes.
 
 Pendientes: valoración explícita A/B o cambios, prueba humana IME/lector de pantalla,
-revisión lingüística/pronunciación, auditoría auxiliar de contratos, validación de
-fallos y restauración en navegador, detalle editorial de Curso y evidencia legible.
+revisión lingüística/pronunciación, migraciones/ledger ampliado, detalle editorial de Curso y acabado del historial.
+Auditoría de contratos recibida; fallos y restauración comprobados en navegador.
 Resultados reproducibles se registran en `verificacion.md`; no aprobar puertas por
 este documento. Siguiente: cerrar pruebas locales independientes de la elección visual.

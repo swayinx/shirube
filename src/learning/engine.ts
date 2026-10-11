@@ -40,7 +40,7 @@ export type Memory = { objective: string; due: string; step: number; last: strin
 export function memoryFrom(events: Attempt[]): Memory[] {
   const memory = new Map<string, Memory>();
   const unique = new Map(events.map(e => [e.id, e]));
-  for (const e of [...unique.values()].sort((a,b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id))) {
+  for (const e of unique.values()) {
     if (e.clockDoubt || !e.independent || e.assisted || e.correction || e.outcome === 'pending') continue;
     const prior = memory.get(e.objective);
     // Adquisición repetida no se hace pasar por revisión diferida.
@@ -56,7 +56,7 @@ export function dueReviews(events: Attempt[], now = new Date()) {
 }
 export function feedbackFor(e: Attempt): Feedback {
   const messages: Record<Outcome,string> = { correct:'Coincide con una variante de este borrador.', incorrect:'La respuesta no coincide con el objetivo acotado.', pending:'Respuesta pendiente de revisión humana; no se cuenta como acierto ni fallo de memoria.', unknown:'«No lo sé» registrado; puedes consultar el modelo y seguir practicando.' };
-  return { outcome:e.outcome, independent:e.independent, text:messages[e.outcome] + (e.clockDoubt ? ' Intento conservado con hora dudosa: revisa el reloj del equipo. No actualiza la memoria.' : !e.independent ? ' Práctica asistida o repetición sin separación: no acredita recuperación independiente.' : ' Evidencia provisional de laboratorio, sin certificar dominio.') };
+  return { outcome:e.outcome, independent:e.independent, text:messages[e.outcome] + (e.clockDoubt ? ' Intento conservado con hora dudosa: revisa el reloj del equipo. No actualiza la memoria.' : !e.independent ? ' Práctica asistida o repetición sin separación: no acredita recuperación independiente.' : e.outcome==='unknown' ? ' No recuperaste la respuesta. El piloto ofrece un repaso inmediato; esto no cuenta como acierto.' : ' Evidencia provisional de laboratorio, sin certificar dominio.') };
 }
 export function appendAttempt(state: Snapshot, event: Attempt): Snapshot {
   if (state.events.some(e => e.id === event.id)) return state;
@@ -105,15 +105,19 @@ function validateEvent(e: Attempt, ids: Set<unknown>) {
     if (e.outcome !== 'unknown' && assess(e.questionId,e.response) !== e.outcome) throw new Error('Resultado incoherente con la versión del evaluador.');
     ids.add(e.id);
 }
-export function mergeBackup(current: Snapshot, incoming: unknown): Snapshot {
+export function mergeBackup(current: Snapshot, incoming: unknown, replaceEmptyProfile = false): Snapshot {
   const imported = decodeSnapshot(incoming);
-  if (current.events.length && current.profileId !== imported.profileId) throw new Error('El respaldo pertenece a otro perfil; no se mezclan personas.');
+  if (current.profileId !== imported.profileId && (current.events.length || !replaceEmptyProfile)) throw new Error('El respaldo pertenece a otro perfil; no se mezclan personas.');
   const events = new Map(current.events.map(e => [e.id,e]));
   for (const e of imported.events) {
     const existing = events.get(e.id);
     if (existing && JSON.stringify(existing) !== JSON.stringify(e)) throw new Error('Dos eventos comparten ID con datos diferentes.');
     events.set(e.id,e);
   }
-  return { ...imported, revision:current.revision, events:[...events.values()].sort((a,b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id)) };
+  // Un solo escritor local: los respaldos compatibles son prefijos del mismo log.
+  // Ordenar por UUID/UTC destruye el orden de creación cuando coincide la hora.
+  const [shorter,longer] = current.events.length <= imported.events.length ? [current.events,imported.events] : [imported.events,current.events];
+  if (!shorter.every((e,i)=>e.id===longer[i].id)) throw new Error('Los historiales divergen. Conserva ambos respaldos: esta versión no combina ramas independientes.');
+  return { ...imported, revision:current.revision, events:[...longer] };
 }
 validateUnits();

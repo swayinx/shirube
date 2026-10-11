@@ -60,10 +60,11 @@ Las cifras del índice no representan lecciones disponibles.
    días; no implementa FSRS, adquisición confirmada, estabilidad, probabilidad de
    retención ni diagnóstico calibrado. Fechas futuras se probaron con fixtures,
    no con un estudio longitudinal. No sustituir el selector curricular por esta cola.
-3. El reloj que retrocede actualmente impide confirmar el intento. Falta conservar
-   el intento dudoso con marca explícita y excluirlo de memoria, como propone el
-   contrato de evidencia. Falta cerrar orden de eventos simultáneos y migraciones
-   de versiones de contenido/evaluador. No importar respaldos incompatibles a ciegas.
+3. Actualización UX 2026-10-11: reloj retrocedido conservado con `clockDoubt`, fuera
+   de memoria; probado en motor, respaldo y navegador. Orden local preservado ante
+   timestamps iguales; restauración de prefijos sin ordenar por UUID y rechazo de
+   ramas divergentes. Migraciones generales de contenido/evaluador siguen pendientes.
+   Ver `../ux/contratos-y-auditoria.md` y `../ux/verificacion.md`.
 4. Un perfil y snapshot local pequeño; falta probar crecimiento, recuperación más
    amplia y migración. La importación exige manifiesto compatible y no mezcla
    perfiles con intentos. No hay sincronización entre dispositivos.

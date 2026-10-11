@@ -2,6 +2,33 @@
 
 Actualizado: 2026-10-11, America/Lima.
 
+
+**Goal UX local activa (encargo explícito):** mapa guardado y comunicado en
+[`ux/mapa-y-criterios.md`](ux/mapa-y-criterios.md). Informe inicial y auditoría de
+Luna leídos; referencias decisivas Bunpro/WaniKani contrastadas directamente.
+Dos composiciones navegables en localhost: `/?propuesta=cuaderno` y
+`/?propuesta=enfoque`; decisiones en [`ux/propuesta-y-decisiones.md`](ux/propuesta-y-decisiones.md).
+**Valoración visual pendiente; ninguna está aprobada.** No extender a todas las
+pantallas antes de respuesta explícita. La pregunta A/B ya se presentó al usuario.
+
+Se estableció Git local sin publicar: baseline `144e6ad`, propuesta recuperable
+antes de aplicar correcciones auxiliares `b09862b`. Resolución de la auditoría en
+[`ux/contratos-y-auditoria.md`](ux/contratos-y-auditoria.md): envío único, confirmación
+de cambio/restauración, respaldo previo, CAS/texto copiable, clockDoubt y orden local.
+`unknown` conserva la política P1 v1 de repaso inmediato ante recuperación fallida;
+no es acierto. Migraciones generales/ledger/selector curricular siguen pendientes.
+
+Verificación de este tramo: `npm test` exit 0 (13), `npm run build` exit 0
+(91.4 KiB gzip inicial); Chromium aislado, cinco familias/46 intentos + un repaso,
+doble importación sin duplicados, ayudas/pausa/retorno/audio, cuota/conflicto/
+corrupción/rescate/perfiles/tema/reloj, capturas a 1280/390/320 px. Evidencias y
+reproducción en [`ux/verificacion.md`](ux/verificacion.md). Los intentos son de
+prueba; no progreso del usuario. IME real, lector de pantalla y revisión competente
+siguen pendientes. Todas las muestras y ambos audios permanecen borradores.
+
+Siguiente: valorar A/B o indicar cambios; integrar su acabado en las superficies
+restantes y probar solo lo afectado. No reiniciar investigación ni crear más agentes.
+
 **Orden de producto corregido tras investigación web:** leer
 [proceso-web-investigado-y-orden-shirube.md](proceso-web-investigado-y-orden-shirube.md).
 Producto/recorridos y diseño se investigan/prototipan al inicio; contratos de

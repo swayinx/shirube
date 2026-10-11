@@ -77,7 +77,11 @@ describe('evaluación y evidencia',()=>{
   it('exige audio reproducido y no confunde desconocimiento con acierto',()=>{
     const s=independent();expect(()=>makeAttempt(s,'escucha.a.1','dos tés')).toThrow('Reproduce');
     expect(()=>makeAttempt(s,'escucha.a.1','',true,now)).toThrow('Reproduce');
-    s.session.played=true;expect(makeAttempt(s,'escucha.a.1','',true,now).outcome).toBe('unknown');
+    s.session.played=true;const unknown=makeAttempt(s,'escucha.a.1','',true,now);
+    expect(unknown.outcome).toBe('unknown');
+    // Política v1: desconocimiento sin ayuda es fallo de recuperación, no acierto.
+    expect(memoryFrom([unknown])[0]).toMatchObject({step:-1,due:now.toISOString()});
+    s.session.helped=true;expect(memoryFrom([makeAttempt(s,'escucha.a.1','',true,now)])).toEqual([]);s.session.helped=false;
     s.session.played=true;expect(makeAttempt(s,'escucha.a.1','dos tés',false,now).outcome).toBe('correct');
   });
   it('valida referencias, ciclos, IDs y estado de revisión',()=>{
@@ -113,8 +117,23 @@ describe('persistencia y respaldos',()=>{
   it('exporta con hashes; restaura dos veces sin duplicar ni mezclar personas',async()=>{
     let s=independent();s=appendAttempt(s,makeAttempt(s,'kana.0.2','u',false,now));
     const b=await exportBackup(s), imported=await importBackup(JSON.parse(JSON.stringify(b)));
-    const merged=mergeBackup(mergeBackup(freshSnapshot(),imported),imported);expect(merged.events).toEqual(s.events);
+    expect(()=>mergeBackup(freshSnapshot(),imported)).toThrow('otro perfil');
+    const merged=mergeBackup(mergeBackup(freshSnapshot(),imported,true),imported);expect(merged.events).toEqual(s.events);
     expect(()=>mergeBackup({...s,profileId:'otra-persona'},imported)).toThrow('otro perfil');
     b.payload.snapshot.theme='tinta';await expect(importBackup(b)).rejects.toThrow('hash');
+  });
+  it('conserva el orden local en timestamps iguales y rechaza ramas divergentes',()=>{
+    const s=independent();
+    const first=makeAttempt(s,'kana.0.2','u',false,now,'ffffffff-0000-0000-0000-000000000001');s.events=[first];
+    const second=makeAttempt(s,'lex.sentido.1','agua',false,now,'00000000-0000-0000-0000-000000000002');
+    const longer={...s,events:[first,second]};
+    expect(mergeBackup(s,longer).events).toEqual([first,second]);
+    expect(mergeBackup(longer,s).events).toEqual([first,second]);
+    const acquisition=first;
+    const reviewState={...s,events:[acquisition,second],session:{...s.session,reviewQuestionId:'kana.1.2'}};
+    const recovered=makeAttempt(reviewState,'kana.1.2','u',false,now,'00000000-0000-0000-0000-000000000004');
+    expect(memoryFrom([...reviewState.events,recovered]).find(m=>m.objective===first.objective)?.due).toBe('2026-10-14T12:00:00.000Z');
+    const branch=makeAttempt(s,'lex.lectura.1','みず',false,now,'11111111-0000-0000-0000-000000000003');
+    expect(()=>mergeBackup(longer,{...s,events:[first,branch]})).toThrow('divergen');
   });
 });

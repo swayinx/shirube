@@ -1,0 +1,35 @@
+
+> shirube@0.1.0 test
+> vitest run
+
+
+ RUN  v5.0.3 /home/chris/Projects/shirube
+
+ ❯ tests/learning.test.ts (13 tests | 1 failed) 71ms
+   ❯ persistencia y respaldos (5)
+     × conserva el orden local en timestamps iguales y rechaza ramas divergentes 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/learning.test.ts > persistencia y respaldos > conserva el orden local en timestamps iguales y rechaza ramas divergentes
+AssertionError: expected '2026-10-12T12:00:00.000Z' to be '2026-10-14T12:00:00.000Z' // Object.is equality
+
+Expected: "2026-10-14T12:00:00.000Z"
+Received: "2026-10-12T12:00:00.000Z"
+
+ ❯ tests/learning.test.ts:131:103
+    129|     const reviewState={...s,events:[acquisition,second],session:{...s.…
+    130|     const recovered=makeAttempt(reviewState,'kana.1.2','u',false,now,'…
+    131|     expect(memoryFrom([...reviewState.events,recovered]).find(m=>m.obj…
+       |                                                                                                       ^
+    132|     const branch=makeAttempt(s,'lex.lectura.1','みず',false,now,'1111111…
+    133|     expect(()=>mergeBackup(longer,{...s,events:[first,branch]})).toThr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 12 passed (13)
+   Start at  18:46:26
+   Duration  351ms (transform 42%, tests 33%, import 23%, worker 2%)
+
