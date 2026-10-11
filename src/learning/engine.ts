@@ -2,7 +2,7 @@ import { units, questionFor, unitFor, type Unit } from './content';
 export const POLICY = 'shirube-pilot-intervals-v1';
 const DAY = 86400000;
 export type Outcome = 'correct' | 'incorrect' | 'pending' | 'unknown';
-export type Attempt = { id: string; questionId: string; contentRevision: 1; objective: string; modality: string; at: string; response: string; outcome: Outcome; independent: boolean; assisted: boolean; correction: boolean; mode: 'study' | 'review'; evaluator: 'exact-pilot-v1'; policy: typeof POLICY; lab: true };
+export type Attempt = { id: string; questionId: string; contentRevision: 1; objective: string; modality: string; at: string; clockDoubt?: true; response: string; outcome: Outcome; independent: boolean; assisted: boolean; correction: boolean; mode: 'study' | 'review'; evaluator: 'exact-pilot-v1'; policy: typeof POLICY; lab: true };
 export type Feedback = { outcome: Outcome; independent: boolean; text: string };
 export type Session = { unitId: string; phase: 'explanation' | 'guided' | 'independent' | 'complete'; index: number; response: string; helped: boolean; played: boolean; feedback: Feedback | null; reviewQuestionId: string | null };
 export type Snapshot = { schemaVersion: 1; profileId: string; revision: number; events: Attempt[]; session: Session; resume: Session | null; theme: string };
@@ -28,20 +28,20 @@ export function makeAttempt(state: Snapshot, questionId: string, response: strin
   if (!unknown && !response.trim()) throw new Error('Escribe una respuesta o elige «No lo sé».');
   if (q.audioId && !state.session.played) throw new Error('Reproduce el audio antes de responder.');
   const time = now.getTime();
-  const lastEvent = state.events.at(-1);
-  if (!Number.isFinite(time) || (lastEvent && time < Date.parse(lastEvent.at))) throw new Error('El reloj retrocedió. Revisa la fecha del equipo; no se guardó un intento con intervalo negativo.');
+  if (!Number.isFinite(time)) throw new Error('La fecha del equipo no es válida. Revisa el reloj antes de responder.');
+  const clockDoubt = state.events.some(e => !e.clockDoubt && time < Date.parse(e.at));
   const previous = state.events.map(e => e.objective).lastIndexOf(q.objective);
   const prior = state.events[previous];
   const separated = !prior || time - Date.parse(prior.at) >= DAY || state.events.slice(previous + 1).some(e => e.objective !== q.objective);
   const assisted = state.session.helped || state.session.phase === 'guided';
-  return { id, questionId, contentRevision: 1, objective: q.objective, modality: unit.modality, at: now.toISOString(), response: unknown ? '' : response, outcome: unknown ? 'unknown' : assess(questionId, response), independent: !assisted && separated, assisted, correction: !separated, mode: state.session.reviewQuestionId ? 'review' : 'study', evaluator: 'exact-pilot-v1', policy: POLICY, lab: true };
+  return { id, questionId, contentRevision: 1, objective: q.objective, modality: unit.modality, at: now.toISOString(), ...(clockDoubt ? {clockDoubt:true as const} : {}), response: unknown ? '' : response, outcome: unknown ? 'unknown' : assess(questionId, response), independent: !clockDoubt && !assisted && separated, assisted, correction: !separated, mode: state.session.reviewQuestionId ? 'review' : 'study', evaluator: 'exact-pilot-v1', policy: POLICY, lab: true };
 }
 export type Memory = { objective: string; due: string; step: number; last: string; questionId: string };
 export function memoryFrom(events: Attempt[]): Memory[] {
   const memory = new Map<string, Memory>();
   const unique = new Map(events.map(e => [e.id, e]));
   for (const e of [...unique.values()].sort((a,b) => a.at.localeCompare(b.at) || a.id.localeCompare(b.id))) {
-    if (!e.independent || e.assisted || e.correction || e.outcome === 'pending') continue;
+    if (e.clockDoubt || !e.independent || e.assisted || e.correction || e.outcome === 'pending') continue;
     const prior = memory.get(e.objective);
     // Adquisición repetida no se hace pasar por revisión diferida.
     if (prior && e.mode !== 'review') continue;
@@ -56,7 +56,7 @@ export function dueReviews(events: Attempt[], now = new Date()) {
 }
 export function feedbackFor(e: Attempt): Feedback {
   const messages: Record<Outcome,string> = { correct:'Coincide con una variante de este borrador.', incorrect:'La respuesta no coincide con el objetivo acotado.', pending:'Respuesta pendiente de revisión humana; no se cuenta como acierto ni fallo de memoria.', unknown:'«No lo sé» registrado; puedes consultar el modelo y seguir practicando.' };
-  return { outcome:e.outcome, independent:e.independent, text:messages[e.outcome] + (!e.independent ? ' Práctica asistida o repetición sin separación: no acredita recuperación independiente.' : ' Evidencia provisional de laboratorio, sin certificar dominio.') };
+  return { outcome:e.outcome, independent:e.independent, text:messages[e.outcome] + (e.clockDoubt ? ' Intento conservado con hora dudosa: revisa el reloj del equipo. No actualiza la memoria.' : !e.independent ? ' Práctica asistida o repetición sin separación: no acredita recuperación independiente.' : ' Evidencia provisional de laboratorio, sin certificar dominio.') };
 }
 export function appendAttempt(state: Snapshot, event: Attempt): Snapshot {
   if (state.events.some(e => e.id === event.id)) return state;
@@ -101,7 +101,7 @@ function validateSession(session: Session) {
 }
 function validateEvent(e: Attempt, ids: Set<unknown>) {
     const q = questionFor(e.questionId), u = unitFor(e.questionId);
-    if (!q || e.objective !== q.objective || e.modality !== u?.modality || e.contentRevision !== 1 || typeof e.id !== 'string' || !e.id || ids.has(e.id) || typeof e.at !== 'string' || !Number.isFinite(Date.parse(e.at)) || typeof e.response !== 'string' || !['correct','incorrect','pending','unknown'].includes(e.outcome) || typeof e.independent !== 'boolean' || typeof e.assisted !== 'boolean' || typeof e.correction !== 'boolean' || !['study','review'].includes(e.mode) || e.policy !== POLICY || e.evaluator !== 'exact-pilot-v1' || e.lab !== true || (e.independent && (e.assisted || e.correction))) throw new Error('Intentos inválidos, duplicados o referencias huérfanas; no se importó el respaldo.');
+    if (!q || e.objective !== q.objective || e.modality !== u?.modality || e.contentRevision !== 1 || typeof e.id !== 'string' || !e.id || ids.has(e.id) || typeof e.at !== 'string' || !Number.isFinite(Date.parse(e.at)) || typeof e.response !== 'string' || !['correct','incorrect','pending','unknown'].includes(e.outcome) || typeof e.independent !== 'boolean' || typeof e.assisted !== 'boolean' || typeof e.correction !== 'boolean' || !['study','review'].includes(e.mode) || e.policy !== POLICY || e.evaluator !== 'exact-pilot-v1' || e.lab !== true || (e.clockDoubt !== undefined && e.clockDoubt !== true) || (e.clockDoubt && e.independent) || (e.independent && (e.assisted || e.correction))) throw new Error('Intentos inválidos, duplicados o referencias huérfanas; no se importó el respaldo.');
     if (e.outcome !== 'unknown' && assess(e.questionId,e.response) !== e.outcome) throw new Error('Resultado incoherente con la versión del evaluador.');
     ids.add(e.id);
 }
