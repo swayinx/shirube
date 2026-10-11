@@ -42,7 +42,24 @@ describe('evaluación y evidencia',()=>{
     const acquisition=makeAttempt(s,'kana.1.2','u',false,later);expect(memoryFrom([e,acquisition])[0].due).toBe('2026-10-12T12:00:00.000Z');
     s.session.reviewQuestionId='kana.1.2';const review=makeAttempt(s,'kana.1.2','u',false,later);
     expect(memoryFrom([e,review])[0].due).toBe('2026-10-15T12:00:00.000Z');
-    expect(()=>makeAttempt(s,'kana.0.2','u',false,new Date('2026-10-10'))).toThrow('reloj');
+    expect(makeAttempt(s,'kana.0.2','u',false,new Date('2026-10-10')).independent).toBe(false);
+  });
+  it('conserva intentos con reloj dudoso, sin actualizar memoria ni perder compatibilidad',async()=>{
+    const s=independent();
+    const first=makeAttempt(s,'kana.0.2','u',false,now);s.events=[first];
+    const before=memoryFrom(s.events);
+    const doubtful=makeAttempt(s,'lex.sentido.1','agua',false,new Date('2026-10-10T12:00:00Z'));
+    expect(doubtful.clockDoubt).toBe(true);expect(doubtful.independent).toBe(false);
+    const recorded=appendAttempt(s,doubtful);
+    expect(recorded.events).toHaveLength(2);expect(recorded.session.feedback?.text).toContain('hora dudosa');
+    expect(memoryFrom(recorded.events)).toEqual(before);
+    const stillDoubtful=makeAttempt(recorded,'lex.lectura.1','みず',false,new Date('2026-10-10T15:00:00Z'));
+    expect(stillDoubtful.clockDoubt).toBe(true);
+    expect(makeAttempt(recorded,'lex.lectura.1','みず',false,new Date('2026-10-12T12:00:00Z')).clockDoubt).toBeUndefined();
+    expect(await importBackup(await exportBackup(recorded))).toEqual(recorded);
+    expect(decodeSnapshot(s)).toEqual(s); // v1 anterior no necesita nuevo campo.
+    expect(()=>decodeSnapshot({...recorded,events:[first,{...doubtful,independent:true}]})).toThrow();
+    expect(()=>makeAttempt(s,'kana.0.2','u',false,new Date('invalid'))).toThrow();
   });
   it('el mismo repaso funciona para todas las familias cerradas; la síntesis sigue pendiente',()=>{
     for(const q of [allQuestions[0],...['lex.lectura.1','pedido.agua.1','escucha.a.1','aviso.fecha.1','aviso.sintesis.1'].map(id=>allQuestions.find(q=>q.id===id)!)]){
