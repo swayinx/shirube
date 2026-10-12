@@ -2,6 +2,21 @@
 
 Actualizado: 2026-10-12, America/Lima.
 
+**Refinamiento de respuesta (2026-10-12):** la fase guiada de palabras ahora muestra
+solo el ejemplo pertinente; independiente conserva la recuperación de memoria y solo
+revela apoyo al consultarlo. El modo usa botones accesibles `あ`/`ア`/`A`, y el campo
+breve crece con respuestas pegadas/restauradas y al cambiar el ancho. La prueba
+independiente de ACK demorado y texto multilínea pasó 18 comprobaciones; el checker
+aislado pasó 51, incluyendo cuatro respuestas guiadas, el cambio a recuerdo
+independiente y el registro asistido tras consultar ayuda; el foco de fase es 15 px
+y el hover no altera el botón deshabilitado. `npm test` pasó 23/23 y `npm run build`
+terminó exit 0. Se importó el respaldo v2 anterior sin cambios en manifiesto,
+eventos ni sesión; exportar conserva su `inputContract`. Resultados y capturas en
+`output/playwright/response-compact-*`; evidencia y límites en
+[`ajustes de estudio`](ux/ajustes-estudio-directo.md). No se probó IME nativo; 640×450
+es reflow simulado. Material y revisión visual siguen pendientes; cambio sin commit,
+pendiente de revisión de Sol.
+
 **Ruta de aprendizaje basada en la referencia roja confirmada (2026-10-12):**
 el usuario confirmó `6f22afb57e8e584ef97eabd6a979c0d1af70bc10` como la versión de
 Nihongo que usaba. Se levantó el congelamiento del borrador recuperable de

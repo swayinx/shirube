@@ -2,12 +2,19 @@ import { describe, expect, it } from 'vitest';
 import type { Attempt } from '../src/learning/engine';
 import { units } from '../src/learning/content';
 import { POLICY } from '../src/learning/engine';
-import { progressForUnit, studyPresentations } from '../src/learning/study-presentation';
+import { guidedExampleFor, progressForUnit, studyPresentations } from '../src/learning/study-presentation';
 
 describe('presentación inicial y progreso por unidad',()=>{
   it('muestra cinco vocales y dos palabras sin alterar las muestras',()=>{
     expect(studyPresentations['p1.kana'].cards.map(card=>card.form)).toEqual(['あ','い','う','え','お']);
     expect(studyPresentations['p1.kana-palabras'].cards.map(card=>[card.form,card.meaning])).toEqual([['いえ','casa'],['あお','azul']]);
+  });
+
+  it('asocia un solo ejemplo guiado con el objetivo explícito de cada palabra',()=>{
+    expect(guidedExampleFor('p1.kana-palabras','produccion.palabra.ie')).toMatchObject({form:'いえ',meaning:'casa'});
+    expect(guidedExampleFor('p1.kana-palabras','produccion.palabra.ao')).toMatchObject({form:'あお',meaning:'azul'});
+    expect(guidedExampleFor('p1.kana-palabras','desconocido')).toBeUndefined();
+    expect(guidedExampleFor('p1.pedido','produccion.pedido.te')).toBeUndefined();
   });
 
   it('cuenta objetivos únicos y solo aciertos independientes sin ayuda',()=>{
