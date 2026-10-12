@@ -88,7 +88,7 @@ async page => {
     check((await read()).events.length===46,'Cinco familias: 46 intentos, sin duplicación');
     await home();await nav('Ver las cinco muestras');await nav('Abrir muestra: Pedir dos bebidas');await nav('Abrir y reiniciar recorrido');await nav('Empezar práctica guiada');
     await p.getByRole('textbox').fill('respuesta en pausa');await saved("return s.session.response==='respuesta en pausa'");
-    const prior=(await read()).session;await nav('Repasos');await p.getByRole('button',{name:/^Repasar lectura.kana/}).first().click();
+    const prior=(await read()).session;await nav('Repasos');await p.locator('.review-item[data-objective^="lectura.kana"] button').first().click();
     const review=await read();check(review.resume.response===prior.response,'Repaso conserva sesión pausada');
     const answer=await p.evaluate(async s=>{const {questionFor}=await import('/src/learning/content.ts');return questionFor(s.reviewQuestionId).answers[0];},review.session);
     await p.getByRole('textbox').fill(answer);await settled();await nav('Comprobar respuesta');await nav('Volver al bloque pausado');await settled();
@@ -110,7 +110,7 @@ async page => {
     check((await read()).events.length===47,'Descarga real y doble restauración: 47 eventos sin duplicación');
     await p.getByLabel('Restaurar respaldo JSON').setInputFiles({name:'invalido.json',mimeType:'application/json',buffer:Buffer.from('{"format":"bad"}')});
     await p.getByRole('alert').waitFor();check((await read()).events.length===47,'Importación inválida preserva guardado');await nav('Cerrar aviso');
-    await nav('Cerrar opciones');await nav('Mi aprendizaje');check(await p.getByRole('cell',{name:'Revisión pendiente',exact:true}).count()>0,'Historial expresa pendiente sin enum crudo');
+    await nav('Cerrar opciones');await nav('Mi aprendizaje');check(await p.locator('.evidence-tag.outcome-pending').count()>0,'Historial expresa pendiente sin enum crudo');
     await home();await p.setViewportSize({width:390,height:844});await p.screenshot({path:'output/playwright/ux-cuaderno-mobile.png',fullPage:true,animations:'disabled'});
     check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Inicio 390 px sin desbordamiento');await continued();await p.screenshot({path:'output/playwright/ux-estudio-mobile.png',fullPage:true,animations:'disabled'});
     check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Estudio 390 px sin desbordamiento');

@@ -66,3 +66,15 @@ UX05 se representa mediante pedido/aviso con bases enseñadas en explicación y
 apoyo: **demostración interna**, no recomendación individual ni elegibilidad del
 curso completo. La auditoría no aprueba visuales ni lengua/audio. Ninguna muestra
 pasa de borrador por estas pruebas. Ver `verificacion.md` para evidencia ejecutada.
+
+
+## Refinamiento posterior a la revisión 671eb44
+
+El P2 de reset de búsqueda se reprodujo y corrigió devolviendo foco al input.
+UX12 permite ahora retorno explícito antes de enviar, además del retorno tras
+feedback. Se conserva el bloque completo en `resume`; el texto sin enviar del
+repaso se descarta al retornar y se advierte. Pausar/recargar conserva ambos.
+UX13 presenta objetivos/modalidades, respuestas y condiciones; IDs/versiones
+pasan a detalles secundarios. No cambia el contrato de eventos ni memoria.
+Pruebas y límites: `verificacion-repasos-aprendizaje.md`. Informe de Luna íntegro;
+pendiente su revisión de esta nueva entrega estable.

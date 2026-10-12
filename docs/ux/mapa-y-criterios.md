@@ -27,10 +27,10 @@ El principal modifica código; Luna escribe exclusivamente su informe.
 |---|---|---|---|
 | Inicio | ¿Dónde sigo? | Bloque activo, fase y objetivo; continuar. Repasos pendientes separados; explorar como acción secundaria. | Cuaderno elegido; entrada principal. Enfoque conservado como comparación. |
 | Estudio | ¿Qué hago y por qué? | Un objetivo, explicación pertinente, actividad, respuesta escrita y feedback. Pausar y regresar sin perder respuesta. | Recorrido representativo integrado con Cuaderno; laboratorio anterior recuperable. |
-| Curso | ¿Qué hay y qué puedo usar? | Fundamentos/N5/N4/N3/N2/N1; T transversal. Capítulos de referencia y paquetes con estado editorial distinto. | Seis niveles, T aparte → unidades del nivel → detalle. Búsqueda por título/ID y retorno con foco; cinco muestras aparte. |
+| Curso | ¿Qué hay y qué puedo usar? | Fundamentos/N5/N4/N3/N2/N1; T transversal. Capítulos de referencia y paquetes con estado editorial distinto. | Seis niveles, T aparte → unidades del nivel → detalle. Búsqueda por título/ID, reset y retorno con foco; cinco muestras aparte. |
 | Aplicar | ¿Para qué sirve lo que conozco? | Situación concreta ofrecida cuando apoyos por modalidad estén disponibles. Puede integrarse en estudio, sin necesitar otra sección permanente. | Hay peticiones/avisos de muestra; no hay selector curricular global. |
-| Repasos | ¿Qué conviene recuperar? | Pendientes y próximos, por objetivo/modalidad; empezar uno y regresar al bloque pausado. | Cola fija provisional; no FSRS ni dominio calibrado. |
-| Mi aprendizaje | ¿Qué demostré y qué queda pendiente? | Intentos con condiciones, ayudas, respuestas pendientes y fechas. Detalle técnico en sección secundaria desplegable. | Resultados/condiciones traducidos; IDs visibles y acabado del detalle pendiente. |
+| Repasos | ¿Qué conviene recuperar? | Pendientes y próximos, por objetivo/modalidad; empezar uno y regresar al bloque pausado. | Pendientes/próximos, activo y retorno parcial integrados con Cuaderno; política fija provisional, sin FSRS ni dominio calibrado. |
+| Mi aprendizaje | ¿Qué demostré y qué queda pendiente? | Intentos con condiciones, ayudas, respuestas pendientes y fechas. Detalle técnico en sección secundaria desplegable. | Agrupación por objetivo/modalidad, respuesta, condiciones, filtros y fechas; historial y datos técnicos desplegables. Sin dictamen humano inventado. |
 | Preferencias y datos | ¿Cómo lo veo y cómo conservo mi trabajo? | Tema, contexto local, descargar/restaurar respaldo y recuperar fallos. | Panel lateral sobre la vista actual; tema, recuperación secundaria, confirmación, respaldo previo y errores dentro del panel comprobados. |
 
 La arquitectura de información no obliga a siete botones principales. Propuesta:
@@ -117,8 +117,8 @@ examinar pérdida de datos, reloj o atribución de evidencia.
   muestra, restauración explícita, orden local, reloj dudoso y errores. Política
   unknown conservada con matiz documentado. Migraciones generales siguen pendientes.
 - E4: integración representativa de cinco familias probada en Chromium, con guardado,
-  repaso y recuperación. Curso y opciones extendidos a Cuaderno; Repasos/Mi aprendizaje requieren acabado.
+  repaso y recuperación. Curso, opciones, Repasos y Mi aprendizaje extendidos a Cuaderno. Retorno sin enviar/tras feedback, recarga y respaldo comprobados; ver `verificacion-repasos-aprendizaje.md`.
 - E5: dirección visual elegida; refinamientos, revisión competente y prueba humana pendientes.
 
 Ninguna puerta se aprueba por redactar este mapa. Siguiente: preparar decisiones de
-acabado restante con Cuaderno; mantener los pendientes de auditoría documentados.
+revisión auxiliar de la entrega estable `ux-cuaderno-repasos-2026-10-11` y valoración de refinamientos. Mantener los límites humanos documentados.

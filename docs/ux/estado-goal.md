@@ -9,11 +9,18 @@ que motivó el bloqueo anterior queda resuelta por esa respuesta; no volver a so
 Cuaderno pasa a la entrada principal. Preferencias/datos es un panel lateral con
 retorno y recuperación seguros; Curso se recorre por nivel → unidad editorial →
 apartados, con T separado. Se conservan índice, motor, datos y material borrador.
-Pruebas y resultados actuales en `verificacion-cuaderno.md`. El punto previo
-recuperable es `62766d0`; no hubo publicación ni agentes nuevos.
+Resultados de Curso/opciones en `verificacion-cuaderno.md`; P2, Repasos y Mi
+aprendizaje en `verificacion-repasos-aprendizaje.md`. Base de esta revisión: `671eb44`.
+Nueva versión recuperable: etiqueta `ux-cuaderno-repasos-2026-10-11`, sin publicación.
 
-Pendiente global: acabar Repasos/Mi aprendizaje en esta dirección, revisar los
-refinamientos en uso y conservar los límites humanos/lingüísticos documentados.
+El usuario reanudó la goal existente; `get_goal` confirmó `active` conservando su
+objetivo. Antes de esa reanudación la herramienta seguía en `blocked`, aunque la
+dependencia visual estaba resuelta. No simular que el texto del handoff cambia el
+estado de la herramienta. No se creó otra goal, chat, subagente ni cambio de modelo.
+
+Repasos/Mi aprendizaje están implementados y comprobados en el alcance local.
+Pendiente: revisión auxiliar posterior y valoración de los refinamientos en uso,
+conservando los límites humanos/lingüísticos documentados.
 No se ha solicitado otra investigación general ni otro modelo.
 
 El bloqueo anterior correspondía a tres turnos sin valoración, conservados en Git.
@@ -31,20 +38,20 @@ por silencio. Se distingue dirección elegida de aprobación total de nuevas pan
 | Leer informe inicial y verificar referencias decisivas directamente | Informe Luna; comparación, fuentes/capturas Bunpro/WaniKani en `propuesta-y-decisiones.md` | Hecho; no reabrir búsqueda general. |
 | Alternativas y propuesta navegable con japonés, entrada, audio, ayuda, feedback y error | Start/App/proposal.css; capturas; scripts de navegador | A/B representativas contrastadas; Cuaderno elegido expresamente. Refinamientos pendientes de valorar. |
 | Tipografía/jerarquía/densidad/espaciado/temas/foco/estrecho | Decisiones; Noto CJK/fallback; temas JSON; capturas 1280/390/320; comprobaciones de foco | Decisiones iniciales y verificación acotada. Furigana renderizado y zoom nativo no comprobados; no atribuirles aceptación. |
-| Mostrar resultado antes de extenderlo y obtener valoración explícita | URLs A/B presentadas; usuario respondió que prefiere Cuaderno y pidió cambios concretos | Valoración recibida: Cuaderno. Curso/opciones refinados; continuar Repasos/Aprendizaje. No interpretar la elección como revisión lingüística ni aprobación de todo cambio nuevo. |
-| Reutilizar cinco familias y conectar explicación→guía→respuesta→feedback→evidencia→pausa/retorno→repaso | `navegador-verificacion.txt`: cinco recorridos, 46 intentos y un repaso; store/engine compartidos | Integración representativa funcional. Curso/opciones actualizados; acabado restante pendiente. |
+| Mostrar resultado antes de extenderlo y obtener valoración explícita | URLs A/B presentadas; usuario respondió que prefiere Cuaderno y pidió cambios concretos | Valoración recibida: Cuaderno. Curso/opciones y Repasos/Aprendizaje refinados y comprobados; nueva revisión/valoración pendiente. No interpretar la elección como revisión lingüística ni aprobación de todo cambio nuevo. |
+| Reutilizar cinco familias y conectar explicación→guía→respuesta→feedback→evidencia→pausa/retorno→repaso | `navegador-verificacion.txt`: cinco recorridos, 46 intentos y un repaso; store/engine compartidos | Integración representativa funcional. Curso/opciones, Repasos/Mi aprendizaje actualizados; retorno parcial, recarga, respaldo y condiciones comprobados en 37 casos dev y nueve de build. Revisión posterior pendiente. |
 | Aplicación temprana con bases y modalidad explícitas | Muestras pedido/aviso y apoyos de content.ts; sin cierre de capítulo exigido | Demostración interna. No elegibilidad individual/global ni frecuencia medida. |
-| Auditoría auxiliar y resolución de contratos necesarios | `informe-luna.md`, `contratos-y-auditoria.md`, RED/GREEN, tests | Recibida, contrastada y resuelta en alcance del piloto. Unknown se conserva según política v1 con razón documentada. |
+| Auditoría auxiliar y resolución de contratos necesarios | `informe-luna.md`, `contratos-y-auditoria.md`, RED/GREEN, tests | Recibida, contrastada y resuelta en alcance del piloto. Unknown se conserva según política v1 con razón documentada. P2 de 671eb44 reproducido/corregido con siete comprobaciones de teclado; informe íntegro. Nueva revisión pendiente. |
 | Guardado, recarga, exportación/restauración, dos pestañas, cuota, corrupción y fallos | Resultados de navegador/recuperación y 13 pruebas | Comprobados con límites documentados. Carga del temario también recuperable en dev/build (`carga-verificacion.txt`). |
 | Teclado/mouse, IME y audio | Navegador, composición sintética, foco; WAV hasta onended | IME real, audibilidad humana y lector de pantalla **sin comprobar**. El encargo permite documentar el límite de IME; no afirmar prueba humana. |
-| npm test/build y capturas; repetir solo lo afectado | 13 pruebas exit 0; build exit 0, 93.3 KiB; comprobaciones afectadas de Curso/opciones y producción final en verificacion-cuaderno.md | Evidencia ejecutada en `verificacion.md` y resumen JSON; sin ampliar pruebas repetitivamente tras pasar. |
+| npm test/build y capturas; repetir solo lo afectado | 13 pruebas exit 0; build exit 0, 96.7 KiB; 7 + 37 + 9 comprobaciones afectadas en verificacion-repasos-aprendizaje.md | Evidencia ejecutada en `verificacion.md` y resumen JSON; sin ampliar pruebas repetitivamente tras pasar. |
 | No declarar material disponible/revisión/eficacia/dominio/aprobación inexistentes | Cinco unidades `borrador`, revisión null; medios borrador; UI y documentos lo indican | Preservado. Revisión competente futura; no es sustituible por tests. |
 | Resultados y continuidad guardados | `docs/ux/`, `docs/continuidad-y-orden.md`, `docs/p1/estado-y-encargos.md`, Git local | Hecho en cada tramo. Mantener los límites al continuar. |
 
 ## Frontera concreta de continuación
 
-1. Mantener Cuaderno; continuar Repasos/Mi aprendizaje y atender refinamientos
-   concretos del usuario. No reabrir búsqueda de referencias ni elegir A/B de nuevo.
+1. Mantener Cuaderno; revisar la nueva entrega estable con Luna y atender
+   hallazgos/refinamientos concretos del usuario. No reabrir búsqueda de referencias ni elegir A/B de nuevo.
 2. Verificar solo los recorridos afectados, conservar versión local recuperable y
    actualizar esta matriz. IME sintético no se convierte en prueba humana.
 3. Mantener revisión humana lingüística/audio, elegibilidad, ledger y migración

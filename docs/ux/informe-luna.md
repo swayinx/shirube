@@ -118,3 +118,29 @@ Las observaciones de cada entrada distinguen pantallas abiertas en navegador de 
 7. **Error y recuperación parcial.** Código guarda en transacción y detecta revisión concurrente/cuota/corrupción; el handoff documenta crecimiento, recuperación ampliada y migraciones pendientes. La experiencia debe conservar último estado confirmado, preservar texto recuperable si hay conflicto, evitar crear perfil vacío ante datos no legibles y no anunciar guardado antes de `oncomplete`.
 
 **Alcance de esta auditoría:** lectura de fuentes y pruebas existentes únicamente; no se ejecutaron pruebas, build, navegación, generadores ni migraciones. No modifiqué código, catálogos, mapa, continuidad, configuración ni datos; añadí esta auditoría solo a `informe-luna.md`.
+
+## Revisión de la entrega estable 671eb44
+
+**Fecha:** 2026-10-11. **Versión:** `671eb44914b0f74ecc864939f19827d03678db63`. Se revisaron los contratos y criterios anteriores junto con la UI servida desde el checkout. La navegación se hizo en una pestaña del navegador integrado con perfil local separado y vacío: no se enviaron respuestas ni se restauró un respaldo. Se cerró esa pestaña al terminar; el progreso real no se abrió ni alteró.
+
+### Defecto reproducible
+
+| Prioridad | Hallazgo y reproducción | Código / criterio | Riesgo y aceptación |
+|---|---|---|---|
+| **P2 · teclado** | En Curso, abre Fundamentos, escribe un término sin coincidencias en “Buscar unidad en Fundamentos”, pulsa `Tab` hasta “Restablecer búsqueda” y `Enter`. La búsqueda se vacía y las 20 unidades vuelven, pero `document.activeElement` queda en `BODY`; el foco abandona el control que inició la recuperación. | El botón inline ejecuta solo `setText('')` en [`Curriculum.tsx`](../../src/views/Curriculum.tsx#L53); el efecto de foco atiende nivel/unidad/carga/error, no el reinicio de búsqueda ([líneas 26–29](../../src/views/Curriculum.tsx#L26)). Es una incidencia de UX03 y del estado vacío (“sin resultados → restablecer”), no reabre la decisión de que ese estado muestre un restablecer. | Interrumpe el recorrido de teclado justo después de recuperarse del estado vacío. Al restablecer, el foco debe volver al campo de búsqueda (o a un destino anunciado y documentado); las unidades reaparecen y el foco no cae al documento. |
+
+### Recorridos comprobados sin defecto nuevo
+
+- **Curso:** desde niveles abrí Fundamentos, consulté F.01 y volví a la lista. El título de la unidad recibió foco al abrir; al volver, recibió foco el botón `course-unit-F.01`. La búsqueda se limita al nivel. El encabezado separa Temario de referencia/material planificado, y el detalle dice que aún no es una lección revisada; no aparece un CTA de estudio para las unidades editoriales. Los seis niveles y T separado concuerdan con el mapa.
+- **Opciones:** abrí el panel sobre una respuesta en curso y pulsé `Escape`. El diálogo se cerró, el foco regresó al disparador “Preferencias y datos” y el texto de respuesta siguió intacto. No cambié el tema ni descargué/restauré archivos.
+- **Conservación de respuesta:** en el perfil vacío inicié la práctica guiada, escribí `respuesta de prueba` sin enviarla, navegué a Curso, luego Inicio y “Continuar mi bloque”. La misma cadena reapareció en el campo y el intento siguió sin enviar. No se generó evidencia de aprendizaje.
+- **Estados editoriales y vacío:** los niveles/unidades permanecen rotulados como referencia/material planificado; las muestras como borrador y revisión pendiente. La búsqueda sin coincidencias ofrece un mensaje específico y restablecer. Esto coincide con UX03 y con los contratos: consultar el catálogo no acredita aprendizaje.
+
+### Pantalla estrecha, preferencias y límites
+
+- A **320 px CSS** comprobados, la página y el panel de Opciones no presentaron desbordamiento horizontal; el panel conservó scroll vertical. No registro un defecto de responsive para el mínimo que declara `verificacion-cuaderno.md`.
+- Como nota de robustez por debajo de ese mínimo, una ventana de emulación que terminó en **267 px CSS** mostró la navegación y el panel con scroll horizontal (página +14 px; interior del diálogo +9 px). Lo clasifico como preferencia/limitación visual fuera del umbral de 320 px, no como error confirmado a 320 px. El título de Opciones ocupa dos líneas, pero los controles y textos siguen visibles y utilizables.
+- **Errores:** el estado de búsqueda vacía sí se recorrió. No inyecté una carga fallida de capítulo ni un fallo de guardado en esta sesión. La carga fallida, el bloqueo durante guardado y recuperación ya están cubiertos por evidencia previa de [`verificacion-cuaderno.md`](verificacion-cuaderno.md#evidencia-ejecutada); no los vuelvo a presentar como hallazgos ni como una reproducción actual.
+- **No comprobado:** IME japonés real, lector de pantalla, zoom del navegador, restauración de archivo en esta UI y fallos de persistencia. No se modificaron código, catálogos, generación ni datos.
+
+**Resultado priorizado:** un defecto nuevo P2 de foco al restablecer búsqueda. Las rutas y preservación principales de Curso/Opciones observadas funcionan; no se halló un error nuevo en conservación de respuesta o rotulado editorial. La prueba de respuesta usó solo el perfil aislado.

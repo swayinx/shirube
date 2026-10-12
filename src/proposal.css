@@ -171,3 +171,60 @@
 .proposal .unit-references{font-size:12px;color:var(--muted);margin-top:24px;overflow-wrap:anywhere}.proposal .unit-references summary{cursor:pointer;min-height:44px;padding:10px 0}.proposal .unit-references code{font:inherit}
 
 .proposal .unit-content th,.proposal .unit-content td{white-space:nowrap;overflow-wrap:normal}
+
+/* Repasos y cuaderno de evidencia comparten jerarquía; las fechas nunca puntúan rapidez. */
+.proposal main .workspace>.learning-page{max-width:900px;margin:40px auto 64px}
+.proposal .learning-page>h1{font:400 clamp(34px,4vw,48px)/1.2 var(--font-display);letter-spacing:-1px;margin:12px 0 20px}
+.proposal .learning-intro{color:var(--muted);font-size:14px;line-height:1.9;max-width:66ch}
+.learning-counts{display:flex;flex-wrap:wrap;gap:20px 36px;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:20px 0;margin:28px 0;color:var(--muted);font-size:12px}
+.learning-counts strong{color:var(--text);font-size:24px;font-weight:500;margin-right:6px}
+.learning-meta,.learning-note,.review-date{color:var(--muted);font-size:12px;line-height:1.8}
+.learning-meta{margin:0 0 8px}
+.review-current,.learning-empty{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:24px;margin:24px 0}
+.proposal .review-current h2,.proposal .learning-empty h2{font-size:21px;font-weight:500;line-height:1.5;margin:0 0 12px}
+.review-current p,.learning-empty p{font-size:13px}
+.review-current .learning-note{margin-bottom:0}
+.proposal .review-current .eyebrow{color:var(--accent);margin-bottom:12px}
+.review-section{margin-top:36px}
+.proposal .review-section .section-heading{margin-bottom:12px;align-items:center}
+.proposal .review-section h2{font-size:22px;font-weight:500;margin:0}
+.review-list{border-top:1px solid var(--border)}
+.review-item{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0;border-bottom:1px solid var(--border)}
+.review-item>div{min-width:0}
+.review-item h3{font-size:16px;font-weight:550;line-height:1.6;margin:0 0 8px}
+.review-item .review-date{margin:0}
+.review-item button{flex-shrink:0;max-width:100%}
+.learning-details{border-top:1px solid var(--border);margin-top:32px;padding:16px 0;color:var(--muted);font-size:12px;overflow-wrap:anywhere}
+.learning-details summary,.objective-history summary,.attempt-technical summary{cursor:pointer;min-height:44px;padding:10px 0}
+.learning-details p{line-height:1.9}
+.learning-filters{display:flex;gap:20px;flex-wrap:wrap;margin:28px 0 16px}
+.learning-filters label{font-size:12px;flex:1;min-width:180px}
+.learning-filters select{display:block;width:100%;margin-top:8px;border-radius:10px;font-size:13px}
+.pending-note{border-left:3px solid var(--warning);padding:14px 18px;background:var(--warningSoft);font-size:13px;line-height:1.8;border-radius:0 10px 10px 0}
+.evidence-list{display:grid;gap:20px;margin-top:24px}
+.evidence-card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:28px;min-width:0;overflow-wrap:anywhere}
+.proposal .evidence-card h2{font-size:21px;font-weight:500;line-height:1.5;margin:0 0 16px}
+.evidence-heading{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px}
+.evidence-heading p{font-size:11px;color:var(--muted);margin:0}
+.evidence-tag{border:1px solid var(--border);color:var(--muted);font-size:11px;border-radius:20px;padding:4px 10px;line-height:1.7}
+.evidence-tag.outcome-correct{color:var(--accent);border-color:var(--accent)}
+.evidence-tag.outcome-pending,.evidence-tag.outcome-unknown{color:var(--warning);border-color:var(--warning)}
+.evidence-tag.outcome-incorrect{color:var(--danger);border-color:var(--danger)}
+.response-label{font-size:11px;color:var(--muted);margin:20px 0 8px}
+.recorded-response{white-space:pre-wrap;overflow-wrap:anywhere;margin:10px 0 16px;border-left:2px solid var(--border);padding:6px 0 6px 16px;font-size:15px;line-height:1.8}
+.recorded-response[lang=ja]{font-family:var(--font-ja)}
+.attempt-conditions{padding-left:18px;font-size:12px;color:var(--muted);line-height:1.9;margin:16px 0}
+.objective-history{border-top:1px solid var(--border);margin-top:20px;font-size:12px}
+.objective-history>summary{color:var(--accent)}
+.objective-history>ol{padding-left:20px;margin:0}
+.attempt-record{padding:16px 0;border-bottom:1px solid var(--border)}
+.attempt-record:last-child{border-bottom:0}
+.attempt-record>p{line-height:1.8;margin:0 0 12px}
+.attempt-prompt{color:var(--muted)}
+.attempt-technical{color:var(--muted);font-size:11px}
+.attempt-technical dl{margin:0}
+.attempt-technical dt{font-weight:600;margin-top:10px}
+.attempt-technical dd{margin-left:0}
+.proposal .study-topline{flex-wrap:wrap}
+.review-return{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;width:100%;font-size:11px;color:var(--muted);border-top:1px solid var(--border);padding-top:6px}
+@media(max-width:750px){.proposal main .workspace>.learning-page{margin-top:24px}.learning-counts{gap:12px 20px}.learning-counts strong{font-size:21px}.proposal .review-section .section-heading{align-items:flex-start;gap:8px}.review-item{flex-direction:column;align-items:flex-start;gap:16px}.review-current,.learning-empty,.evidence-card{padding:20px}.proposal .evidence-card h2{font-size:19px}.learning-filters{gap:16px}.learning-filters label{min-width:0;flex-basis:100%}}
