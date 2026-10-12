@@ -205,3 +205,25 @@ La regla nueva de hasta 360 px cambia solo la disposición del `nav` a dos colum
 El diff de [`content.ts`](../../src/learning/content.ts#L28) añade la sexta unidad sin reemplazar cuerpos de las cinco previas. Sigue como `state:'borrador'`, `review:null`, sin requisitos, e indica que no atribuye frecuencia medida ni revisión lingüística humana. La nueva ruta depende de completar la fase de las vocales, no crea dominio. En [`engine.ts`](../../src/learning/engine.ts#L4) permanecen `shirube-pilot-intervals-v1`, los campos/validador de `Attempt`, `assess`, `normalize` y el cálculo de memoria; la adición valida `inputMode`/`pendingLatin` en la sesión sin subir `schemaVersion:1`.
 
 IME del sistema, escritura con un IME real, zoom nativo y revisión lingüística humana continúan sin comprobarse. La composición que probé fue una secuencia sintética y el reflow medido no es zoom. El backup v1 se contrastó con la fixture/artefactos y el código; no hice una segunda restauración de archivo por UI. No edité la aplicación, las pruebas, datos reales ni otros documentos. La nota de cabecera desactualizada en `ajustes-estudio-directo.md` queda fuera de este cambio y ya está identificada por Sol para su cierre documental.
+
+
+## Auditoría independiente de claridad (2026-10-12)
+
+Revisé el commit estable `b235908d20767a5928825510c318226430eb98e3`
+(`ux-estudio-claro-2026-10-12`) contra el informe de verificación y los cambios
+de Inicio/estudio. No repetí suites, generadores ni build. Para el recorrido con
+progreso usé el perfil Playwright aislado en memoria de `localhost:5174`; la
+respuesta «respuesta retenida» fue texto sintético y no se escribió sobre un perfil
+persistente.
+
+| Clasificación | Resultado y reproducción | Archivos / límite |
+|---|---|---|
+| Defectos P0–P3 | No encontré defectos reproducibles en los recorridos examinados. En el estudio activo abrí Preferencias → Laboratorio de pruebas → «Abrir muestras de prueba», elegí otra muestra y cancelé con «Conservar sesión actual»: volvió a estudio, conservó la respuesta sintética, cerró el diálogo y enfocó el título «Las cinco vocales». | [`App.tsx`](../../src/App.tsx#L50) y [`App.tsx`](../../src/App.tsx#L97) gestionan foco, `chooseSample` y cancelación; [`Start.tsx`](../../src/views/Start.tsx#L9) define entrada/continuación; [`ResponseInput.tsx`](../../src/views/ResponseInput.tsx#L46) define las etiquetas. Confirma la cancelación; no ejecuté la acción de reinicio. |
+| Teclado / foco | Escape cierra Preferencias y devuelve el foco al botón «Preferencias y datos». Inicio y Laboratorio identifican las muestras como pruebas y advierten del reinicio y la conservación de intentos. | Observación directa aislada. No cambié de muestra ni generé intento. La conversión `ie → いえ`, feedback y viewports 320/1280 se apoyan en la evidencia 32/32 citada en «Ajuste de claridad» y no se repitieron aquí. |
+| Límite no comprobado | La familia CSS japonesa está documentada como común; no afirmo qué fuente dibujó cada glifo. No evalué IME nativo, zoom nativo, revisión lingüística ni experiencia con usuarios. | Las capturas y métricas previas están enlazadas en «Ajuste de claridad». No guardé capturas nuevas: los estados visuales relevantes ya tienen capturas previas y el recorrido puntual se registró con snapshots del navegador. |
+
+No clasifico preferencias de escala, tono o densidad como defectos. **Estado: auditoría
+cerrada; sin defectos P0–P3 reproducibles en el alcance revisado.** Límites: IME/zoom
+nativos, glifo renderizado, revisión lingüística y valoración con usuarios no comprobados.
+Alcance cerrado a Inicio/estudio, panel de opciones, cancelación del cambio y Escape;
+no revisé otros módulos ni reabrí hallazgos anteriores sin evidencia nueva.

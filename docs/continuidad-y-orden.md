@@ -19,7 +19,13 @@ marca y navegación. Se preservan motor y contenido. Sol revisó el diff y las c
 y aceptó la integración técnica para auditoría independiente; esto no representa una
 aprobación visual. Versión estable local: commit y etiqueta
 `ux-estudio-claro-2026-10-12` (sin publicación). Valoración visual, IME/zoom nativos y
-revisión lingüística humana siguen pendientes. El contenido continúa como borrador.
+revisión lingüística humana siguen pendientes. La auditoría independiente acotada no
+halló defectos P0–P3 reproducibles en Inicio, estudio, cancelación del laboratorio o
+Escape; reutilizó las evidencias existentes y no repitió suites. Su informe está en
+[`informe Luna`](ux/informe-luna.md), SHA-256
+`95cd42eb6c20ff1c84a4f14abddf9c231f5ca8487a6e2cf5403db57de8e53a4f`. Esto no es una
+aprobación del usuario ni cubre IME/zoom nativos, glifo renderizado, revisión
+lingüística o valoración con usuarios. El contenido continúa como borrador.
 
 **Nueva valoración del usuario — estudio directo:** requisitos en
 [ux/ajustes-estudio-directo.md](ux/ajustes-estudio-directo.md). Retirar franja y
