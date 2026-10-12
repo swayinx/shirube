@@ -181,8 +181,8 @@ registrar su dependencia y planificar el trabajo de contenido correspondiente.
 
 ## Implementación y verificación (2026-10-12)
 
-La versión estable local se guarda con la etiqueta `ux-estudio-directo-2026-10-12`;
-no se publica. Las pruebas focalizadas
+La versión estable local está guardada en `b057d58ca8cf185948f5edb5d319fe3583853787`
+y etiquetada `ux-estudio-directo-2026-10-12`; no se publica. Las pruebas focalizadas
 de aprendizaje y estudio pasan (19/19); `npm run build` termina con exit 0 y
 105.4 KiB gzip de presupuesto inicial frente a 200 KiB. El recorrido funcional
 aislado de 48 comprobaciones (teclado/conversión, ruta, backup/restauración y
@@ -195,8 +195,8 @@ Véanse `output/playwright/study-direct-edge-tests.txt`,
 `study-direct-layout.txt`.
 
 Con una pregunta breve de palabras, a 1280×900 la consigna, respuesta y acción
-Comprobar caben sin scroll: campo y acciones terminan en y=535 y y=590; `scrollY`
-es 0. A 320×844 el campo empieza en y=588 y las acciones terminan en y=714; se
+Comprobar caben sin scroll: el campo y Comprobar terminan en y=535 y y=590; `scrollY`
+es 0. A 320×844 el campo y Comprobar terminan en y=660 y y=714; se
 permite scroll vertical, sin desborde horizontal (305/305 px). La medida final
 confirma estado de guardado a 12 px, eyebrow editorial a 11 px y consigna a 15 px
 en ambas vistas (`study-direct-compact-final.json`). El eyebrow conserva
@@ -222,7 +222,14 @@ Continuar quedan alcanzables sin recorte ni desborde horizontal. El backup v2
 restaura con igualdad exacta sesiones válidas con buffer `n` en Hiragana y
 Katakana. La prueba extensa es texto japonés controlado en textarea, no IME nativo.
 
-IME nativo y zoom nativo no están verificados; la composición probada es sintética
-y la medida estrecha usa viewport con barra vertical clásica. No declarar aprobación
-lingüística, dominio, ni disponibilidad del curso. La nueva unidad y el resto del
-material siguen en borrador con revisión pendiente.
+La revisión independiente de Luna sobre `b057d58ca8cf185948f5edb5d319fe3583853787`
+no encontró defectos reproducibles P0–P3 dentro del alcance. El informe actualizado
+está en [`informe-luna.md`](informe-luna.md), SHA-256
+`b06c986773285bee0c140c116439d669db98690a879b81d951bbbd04b5a6d455`; la revisora
+no repitió las suites de 48/18 comprobaciones, los tests ni el build.
+
+IME nativo, zoom nativo, revisión lingüística humana del japonés y valoración visual
+final siguen pendientes. La composición probada fue sintética y la medida estrecha
+usa viewport con barra vertical clásica. No declarar aprobación lingüística, dominio,
+ni disponibilidad del curso. La nueva unidad y el resto del material siguen en
+borrador con revisión pendiente.
