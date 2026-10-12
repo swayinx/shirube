@@ -13,18 +13,18 @@ async page => {
   async function continueQuestion(){const next=p.locator('.feedback button.primary');await waitEnabled(next);await next.click();await p.locator('#response').waitFor();await saved();}
   try{
     await context.grantPermissions(['clipboard-read','clipboard-write'],{origin});
-    await p.goto(origin);await button('Estudiar').waitFor();
+    await p.goto(origin);await button('Aprender vocales').waitFor();
     await p.screenshot({path:'output/playwright/study-direct-inicio.png',fullPage:true,animations:'disabled'});
-    await button('Estudiar').click();await p.getByRole('heading',{name:'Las cinco vocales'}).waitFor();await button('Empezar práctica guiada').click();
+    await button('Aprender vocales').click();await p.getByRole('heading',{name:'Las cinco vocales'}).waitFor();await button('Empezar práctica guiada').click();
     for(let pass=0;pass<2;pass++)for(let i=0;i<10;i++){
       const stimulus=(await p.locator('.stimulus').textContent())?.trim();const roman=({あ:'a',い:'i',う:'u',え:'e',お:'o'})[stimulus];
       check(!!roman,`Vocal ${pass?'independiente':'guiada'} ${i+1}: estímulo visible`);await answerQuestion(roman);
-      if(i<9)await continueQuestion();else if(pass===0){const next=p.locator('.feedback button.primary');await waitEnabled(next);await next.click();await p.locator('.phase-line').getByText('Prueba independiente',{exact:false}).waitFor();await saved();}else{const next=p.locator('.feedback button.primary');await waitEnabled(next);await next.click();await p.getByRole('heading',{name:'Recorrido de muestra terminado'}).waitFor();await saved();}
+      if(i<9)await continueQuestion();else if(pass===0){const next=p.locator('.feedback button.primary');await waitEnabled(next);await next.click();await p.locator('.phase-line').getByText('Recuerda',{exact:false}).waitFor();await saved();}else{const next=p.locator('.feedback button.primary');await waitEnabled(next);await next.click();await p.getByRole('heading',{name:'Terminaste esta práctica'}).waitFor();await saved();}
     }
-    await p.getByRole('heading',{name:'Recorrido de muestra terminado'}).waitFor();
-    check(await button(/Seguir estudiando: Palabras breves con kana/).isVisible(),'Finalizar vocales muestra la ruta inicial de escritura');
+    await p.getByRole('heading',{name:'Terminaste esta práctica'}).waitFor();
+    check(await button('Aplicar en palabras').isVisible(),'Finalizar vocales muestra la ruta inicial de escritura');
     await p.screenshot({path:'output/playwright/study-direct-vocales-complete.png',fullPage:true,animations:'disabled'});
-    await button(/Seguir estudiando: Palabras breves con kana/).click();await p.getByRole('heading',{name:'Palabras breves con kana'}).waitFor();await button('Empezar práctica guiada').click();
+    await button('Aplicar en palabras').click();await p.getByRole('heading',{name:'Palabras breves con kana'}).waitFor();await button('Empezar práctica guiada').click();
     check(await p.getByLabel('Modo de escritura').inputValue()==='hiragana','La pregunta japonesa inicia en hiragana');
     const field=p.locator('#response');await field.focus();await p.keyboard.type('ie',{delay:0});await p.waitForFunction(()=>document.querySelector('#response')?.value==='いえ');
     const mode=p.getByLabel('Modo de escritura');await mode.selectOption('katakana');await saved();
@@ -63,9 +63,9 @@ async page => {
       if(i===1||i===3){const pasted=i===1?'ao':'あお';await p.evaluate(async text=>navigator.clipboard.writeText(text),pasted);await field.focus();await p.keyboard.press('Control+V');await p.waitForFunction(()=>document.querySelector('#response')?.value==='あお');check(await field.inputValue()==='あお',i===1?'Pegado de romaji puro se convierte a kana':'Pegado japonés conserva el kana compuesto');await submitCurrentAnswer();}
       else await answerQuestion(answer,answer==='ie'?'いえ':'あお');
     }
-    await p.locator('.feedback button.primary').click();await p.getByRole('heading',{name:'Recorrido de muestra terminado'}).waitFor();await saved();
+    await p.locator('.feedback button.primary').click();await p.getByRole('heading',{name:'Terminaste esta práctica'}).waitFor();await saved();
     snapshot=await read();check(snapshot.events.length===28&&snapshot.session.phase==='complete','Las cuatro preguntas guiadas e independientes terminan sin autoavance y conservan 28 intentos del recorrido');
-    check(await button('Volver a practicar este bloque').isVisible(),'El límite del piloto ofrece repetir la unidad terminada');
+    check(await button('Volver a practicar').isVisible(),'El límite del piloto ofrece repetir la unidad terminada');
     for(const width of [320,390,1280]){await p.setViewportSize({width,height:844});const value=await metrics(`estudio ${width}`);check(value.scrollWidth<=value.clientWidth,`${width}: no hay desbordamiento horizontal al terminar el recorrido`);if(width===320)await p.screenshot({path:'output/playwright/study-direct-terminal-320.png',fullPage:true,animations:'disabled'});}
 
     const backupContext=await page.context().browser().newContext({viewport:{width:1280,height:900},locale:'es-PE'}),backupPage=await backupContext.newPage();backupPage.setDefaultTimeout(12000);
