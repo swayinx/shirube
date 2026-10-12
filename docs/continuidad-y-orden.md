@@ -18,12 +18,15 @@ demorado confirma que un ACK viejo de `n` no reactiva el buffer tras Hira→Lati
 `a` deja `nあ`, y Enter registra un intento sin duplicarlo. En escritorio
 consigna, respuesta y Comprobar caben; en móvil se conserva scroll vertical y no
 hay desborde horizontal. El estado «borrador, revisión pendiente» permanece visible
-una sola vez en el encabezado del bloque. El estado de guardado mide 12 px y el
-eyebrow 11 px tras la medida final compacta. Detalle, artefactos y límites en
-[ajustes de estudio](ux/ajustes-estudio-directo.md). Versión estable guardada en
-commit y etiqueta local `ux-estudio-directo-2026-10-12`, sin publicación; revisión
-independiente posterior pendiente. IME/zoom nativos y validación humana siguen sin
-verificarse.
+una sola vez en el encabezado del bloque. La medida final compacta registra 12 px
+para guardado, 11 px para el eyebrow, consigna de 15 px, campo/Comprobar hasta
+y=535/y=590 en escritorio y y=660/y=714 en 320 px, sin desborde. Detalle, artefactos
+y límites en [ajustes de estudio](ux/ajustes-estudio-directo.md). La versión estable
+es `b057d58ca8cf185948f5edb5d319fe3583853787`, tag local
+`ux-estudio-directo-2026-10-12`, sin publicación. La revisión independiente de Luna
+no halló defectos P0–P3 en ese alcance; informe SHA-256 actual
+`b06c986773285bee0c140c116439d669db98690a879b81d951bbbd04b5a6d455`. IME y zoom
+nativos, revisión humana del japonés y valoración visual final siguen pendientes.
 
 **Integración final del alcance técnico local (2026-10-12):** Luna encontró el P2
 responsive en su revisión de `0556063`; el informe de entonces tenía SHA-256
@@ -36,7 +39,7 @@ aprendizaje a 320 px con barra vertical clásica. Luna midió
 teclado/Escape y siete eventos intactos. Build exit 0, 96.7 KiB gzip / 200 KiB.
 La revisión independiente de `138c481` no encontró defectos P0–P3 en 320/390 px, Tab/Enter
 o Escape. Su perfil aislado conservó ocho intentos sintéticos; es distinto de la
-fixture del ejecutor con siete eventos. Informe SHA-256 actual:
+fixture del ejecutor con siete eventos. SHA-256 del informe al cierre de `138c481`:
 `ada98f7e2d2efcdfb8a1b74cf43eadd8ea9f168756d312b0321469a8b3ce07ae`. Ver
 `ux/verificacion-repasos-aprendizaje.md`. Versión recuperable:
 `ux-cuaderno-responsive-2026-10-12`; sin publicación. Cierre técnico verificado;
