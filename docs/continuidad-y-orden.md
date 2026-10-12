@@ -11,7 +11,7 @@ persistida las cinco vocales antes de la práctica escrita y conduce a las dos
 palabras de prueba. F.03 enlaza explícitamente ambas muestras; el índice editorial
 sigue visible en recuerdo independiente y no revela las fichas de solución. Las
 referencias técnicas de las palabras tampoco revelan respuestas antes de consultar
-ayuda. Se conservaron IDs, intentos, fases y respaldos. `npm test` pasa 21/21;
+ayuda. Se conservaron IDs, intentos, fases y respaldos. El check de tema pasó 17 pares: texto 4.5:1 y controles/bordes/foco 3:1. `npm test` pasa 21/21;
 `npm run build` termina exit 0. El checker Chromium aislado registra 60 checks,
 con cinco intentos válidos sembrados para omitir los veinte envíos de vocales.
 Capturas, JSON, contrato y diferencias en [`comparación Nihongo`](ux/comparacion-nihongo-y-direccion.md)
