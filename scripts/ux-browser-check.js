@@ -15,10 +15,11 @@ async page => {
     check((await read()).events.length===0,'Primera entrada: perfil confirmado, cero intentos');
     await p.keyboard.press('Tab');
     check(await p.evaluate(()=>getComputedStyle(document.activeElement).outlineWidth==='3px'),'Foco de teclado visible');
-    await nav('Curso');await p.getByLabel('Buscar capítulo').fill('sin-resultados-ux');
+    await nav('Curso');await p.locator('[id="course-level-F"]').click();
+    await p.getByRole('searchbox',{name:'Buscar unidad en Fundamentos'}).fill('sin-resultados-ux');
     await p.getByRole('button',{name:'Restablecer búsqueda'}).click();
-    check(await p.locator('.chapter-list button').count()===258,'Catálogo: 258 referencias, búsqueda vacía recuperable');
-    await p.getByLabel('Buscar capítulo').fill('F.03');await p.locator('.chapter-list button').first().click();await p.locator('.chapter').waitFor();
+    check(await p.locator('.unit-list button').count()===20,'Catálogo: unidades de Fundamentos, búsqueda vacía recuperable');
+    await p.getByRole('searchbox',{name:'Buscar unidad en Fundamentos'}).fill('F.03');await p.locator('.unit-list button').first().click();await p.locator('.unit-detail').waitFor();
     check((await read()).events.length===0,'Consultar referencia no crea evidencia');
     await home();await continued();await p.getByRole('button',{name:'Empezar práctica guiada'}).click();
     await p.getByRole('textbox',{name:'Tu respuesta escrita'}).fill('texto pausado');await saved("return s.session.response==='texto pausado'");
@@ -96,19 +97,20 @@ async page => {
     await p.screenshot({path:'output/playwright/ux-datos-oscuro.png',animations:'disabled'});await p.reload();await nav('Preferencias y datos');
     check((await read()).theme==='grafito','Tema oscuro persiste sin alterar sesión');
     await p.getByLabel('Tema',{exact:true}).selectOption('papel');await saved("return s.theme==='papel'");
+    await p.locator('.settings-panel summary').click();
     const beforeRestore=await read();
     const downloadPromise=p.waitForEvent('download');await nav('Descargar respaldo');const download=await downloadPromise;
     await download.saveAs('output/playwright/ux-respaldo-prueba.json');
     await p.getByLabel('Restaurar respaldo JSON').setInputFiles('output/playwright/ux-respaldo-prueba.json');
-    await p.getByRole('dialog').waitFor();await nav('Conservar sesión actual');check((await read()).revision===beforeRestore.revision,'Cancelar restauración no escribe');
+    await p.getByRole('dialog',{name:'Revisar restauración'}).waitFor();await nav('Conservar sesión actual');check((await read()).revision===beforeRestore.revision,'Cancelar restauración no escribe');
     for(let i=0;i<2;i++){
-      await p.getByLabel('Restaurar respaldo JSON').setInputFiles('output/playwright/ux-respaldo-prueba.json');await p.getByRole('dialog').waitFor();
-      const previous=p.waitForEvent('download');await nav('Confirmar restauración');await previous;await p.getByRole('dialog').waitFor({state:'hidden'});await settled();
+      await p.getByLabel('Restaurar respaldo JSON').setInputFiles('output/playwright/ux-respaldo-prueba.json');await p.getByRole('dialog',{name:'Revisar restauración'}).waitFor();
+      const previous=p.waitForEvent('download');await nav('Confirmar restauración');await previous;await p.getByRole('dialog',{name:'Revisar restauración'}).waitFor({state:'hidden'});await settled();
     }
     check((await read()).events.length===47,'Descarga real y doble restauración: 47 eventos sin duplicación');
     await p.getByLabel('Restaurar respaldo JSON').setInputFiles({name:'invalido.json',mimeType:'application/json',buffer:Buffer.from('{"format":"bad"}')});
     await p.getByRole('alert').waitFor();check((await read()).events.length===47,'Importación inválida preserva guardado');await nav('Cerrar aviso');
-    await nav('Mi aprendizaje');check(await p.getByRole('cell',{name:'Revisión pendiente',exact:true}).count()>0,'Historial expresa pendiente sin enum crudo');
+    await nav('Cerrar opciones');await nav('Mi aprendizaje');check(await p.getByRole('cell',{name:'Revisión pendiente',exact:true}).count()>0,'Historial expresa pendiente sin enum crudo');
     await home();await p.setViewportSize({width:390,height:844});await p.screenshot({path:'output/playwright/ux-cuaderno-mobile.png',fullPage:true,animations:'disabled'});
     check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Inicio 390 px sin desbordamiento');await continued();await p.screenshot({path:'output/playwright/ux-estudio-mobile.png',fullPage:true,animations:'disabled'});
     check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Estudio 390 px sin desbordamiento');

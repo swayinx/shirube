@@ -5,6 +5,12 @@ base local/backend y UI en chats distintos. No se han creado esos chats ni goals
 El usuario rechazó expresamente la UI actual; su diseño no fue investigado ni
 comparado con referencias visuales. No continuar su acabado como si estuviera aprobado.
 
+**Actualización UX posterior:** el rechazo descrito arriba corresponde al laboratorio
+anterior. El usuario eligió después Cuaderno. Ya es la entrada principal; opciones
+en panel y Curso por nivel/unidad se describen en `../ux/propuesta-y-decisiones.md`.
+Resultados y límites actuales en `../ux/verificacion-cuaderno.md`. No se aprueba el
+contenido ni se sustituyen los contratos de P1 por esta decisión visual.
+
 ## Implementado
 
 | Área | Archivos y comportamiento | Límite |

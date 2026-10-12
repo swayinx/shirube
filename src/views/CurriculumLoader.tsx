@@ -12,5 +12,5 @@ class CurriculumError extends Component<{ children:ReactNode; pending:boolean; o
 }
 
 export default function CurriculumLoader({pending,onStudy}:{pending:boolean;onStudy:()=>void}) {
-  return <CurriculumError pending={pending} onStudy={onStudy}><Suspense fallback={<p role="status">Cargando índice…</p>}><Curriculum/></Suspense></CurriculumError>;
+  return <CurriculumError pending={pending} onStudy={onStudy}><Suspense fallback={<p role="status">Cargando índice…</p>}><Curriculum pending={pending}/></Suspense></CurriculumError>;
 }

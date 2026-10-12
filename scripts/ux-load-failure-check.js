@@ -34,15 +34,20 @@ async page => {
       await p.waitForFunction(()=>document.querySelector('main>.status').textContent==='Guardado en este navegador.');
       check(await p.getByRole('button',{name:'Recargar y reintentar'}).isEnabled(),`${port}: recarga habilitada tras commit real`);
       if(port===5173){const s=await read();check(s.session.response==='respuesta durante fallo de carga'&&s.events.length===0,'Dev: sesión durable, cero intentos por el fallo');}
-      await p.screenshot({path:`output/playwright/ux-carga-recuperable-${port}.png`,fullPage:true,animations:'disabled'});
+      await p.screenshot({path:`output/playwright/cuaderno-carga-recuperable-${port}.png`,fullPage:true,animations:'disabled'});
       await p.getByRole('button',{name:'Volver a estudiar'}).click();
       check(await p.getByRole('textbox').inputValue()==='respuesta durante fallo de carga',`${port}: retorno conserva texto y foco`);
       check(await p.getByRole('textbox').evaluate(e=>e===document.activeElement),`${port}: respuesta enfocada al volver`);
       await p.getByRole('button',{name:'Curso',exact:true}).click();await p.getByRole('heading',{name:'No se pudo abrir el temario'}).waitFor();
       await p.unroute(pattern);await p.getByRole('button',{name:'Recargar y reintentar'}).click();
       await p.getByRole('button',{name:'Continuar mi bloque'}).waitFor();await p.getByRole('button',{name:'Curso',exact:true}).click();
-      await p.getByRole('heading',{name:'Temario editorial de referencia'}).waitFor();
-      check(await p.locator('.chapter-list button').count()===258,`${port}: recarga recupera el índice completo`);
+      await p.getByRole('heading',{name:'Un curso, paso a paso.'}).waitFor();
+      check(await p.locator('.level-card').count()===6,`${port}: recarga recupera los seis niveles`);
+      await p.locator('[id="course-level-F"]').click();await p.locator('[id="course-unit-F.03"]').click();await p.locator('.unit-detail').waitFor();
+      check(await p.locator('.unit-content li').count()===7,`${port}: unidad y japonés originales cargan a demanda`);
+      await p.getByRole('button',{name:'Preferencias y datos'}).click();
+      check(await p.getByRole('dialog',{name:'Preferencias y datos'}).isVisible()&&await p.locator('.unit-detail').count()===1,`${port}: panel de opciones conserva la unidad`);
+      await p.keyboard.press('Escape');
       await p.getByRole('button',{name:'Inicio',exact:true}).click();await p.getByRole('button',{name:'Continuar mi bloque'}).click();
       check(await p.getByRole('textbox').inputValue()==='respuesta durante fallo de carga',`${port}: recarga mantiene sesión confirmada`);
     }

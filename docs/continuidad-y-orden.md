@@ -3,48 +3,44 @@
 Actualizado: 2026-10-11, America/Lima.
 
 
-**Goal UX local en puerta de valoración (encargo explícito; bloqueo revalidado):** mapa guardado y comunicado en
-[`ux/mapa-y-criterios.md`](ux/mapa-y-criterios.md). Informe inicial y auditoría de
-Luna leídos; referencias decisivas Bunpro/WaniKani contrastadas directamente.
-Dos composiciones navegables en localhost: `/?propuesta=cuaderno` y
-`/?propuesta=enfoque`; decisiones en [`ux/propuesta-y-decisiones.md`](ux/propuesta-y-decisiones.md).
-**Valoración visual pendiente; ninguna está aprobada.** No extender a todas las
-pantallas antes de respuesta explícita. La pregunta A/B ya se presentó al usuario.
+**UX local — dirección Cuaderno elegida expresamente (2026-10-11):** el usuario
+prefiere Cuaderno y pide opciones sin ocupar otra pantalla y Curso por niveles y
+unidades. Esa respuesta resuelve la dependencia visual A/B anterior; no equivale
+a aprobar todos los refinamientos ni el material. No volver a pedir elegir A/B.
 
-Se estableció Git local sin publicar: baseline `144e6ad`, propuesta recuperable
-antes de aplicar correcciones auxiliares `b09862b`. Resolución de la auditoría en
-[`ux/contratos-y-auditoria.md`](ux/contratos-y-auditoria.md): envío único, confirmación
-de cambio/restauración, respaldo previo, CAS/texto copiable, clockDoubt y orden local.
-`unknown` conserva la política P1 v1 de repaso inmediato ante recuperación fallida;
-no es acierto. Migraciones generales/ledger/selector curricular siguen pendientes.
+Cuaderno es ahora la entrada principal en `http://127.0.0.1:5173/`; sigue funcionando
+`/?propuesta=cuaderno`. Enfoque queda como comparación por URL y el laboratorio
+anterior en `/?laboratorio=1`, recuperable también en Git. Preferencias y datos se
+abre en un dialog lateral sobre la pantalla actual, con tema y recuperación
+secundaria desplegable. Curso muestra seis niveles, T aparte, unidades del nivel
+elegido y detalle de una unidad. Búsqueda local al nivel, retorno con foco y errores
+recuperables. Se reutilizan los 258 capítulos/1604 IDs; «unidad del temario» sigue
+siendo capítulo editorial, no bloque didáctico listo. No se repitió investigación.
 
-Verificación de este tramo: `npm test` exit 0 (13), `npm run build` exit 0
-(91.7 KiB gzip inicial); Chromium aislado, cinco familias/46 intentos + un repaso,
-doble importación sin duplicados, ayudas/pausa/retorno/audio, cuota/conflicto/
-corrupción/rescate/perfiles/tema/reloj, capturas a 1280/390/320 px. Evidencias y
-reproducción en [`ux/verificacion.md`](ux/verificacion.md). Los intentos son de
-prueba; no progreso del usuario. IME real, lector de pantalla y revisión competente
-siguen pendientes. Todas las muestras y ambos audios permanecen borradores.
+El motor, IndexedDB, IDs, catálogos, respaldos y audios conservan sus contratos.
+La restauración mantiene confirmación y respaldo previo; errores de guardado y
+texto copiable son accesibles también dentro del panel. No hay dependencias nuevas,
+remoto ni producción multimedia. Punto estable anterior: `62766d0`; historial local
+sin publicación (baseline `144e6ad`, propuesta previa a correcciones `b09862b`).
 
-Continuación independiente: corregido fallo de carga del módulo del temario que
-dejaba la interfaz vacía. Error limitado al catálogo; retorno con texto/foco y
-recarga solo tras commit confirmados en dev y build de producción. Evidencia en
-`ux/carga-verificacion.txt`. Auditoría de alcance actual en
-[`ux/estado-goal.md`](ux/estado-goal.md); la valoración A/B sigue sin recibirse.
+Pruebas de este cambio: 13 tests y build exit 0; inicial 93.3 KiB gzip / 200 KiB.
+Navegador Chromium aislado: 68 comprobaciones de grupos/IDs, búsqueda, detalle,
+panel/foco/Escape, guardado, recarga, descarga, cancelación y doble restauración,
+importación inválida, cuota y pantallas 390/320 px. Datos de prueba, no del usuario.
+Resultados actuales y pendientes en [`ux/verificacion-cuaderno.md`](ux/verificacion-cuaderno.md).
+La comprobación de módulo/guardado demorado en dev y producción se documenta allí.
 
-Sin valoración nueva tras tres comprobaciones, corresponde marcar la goal
-bloqueada. Código y pruebas conservados en `805fcae`; no objetivo completo.
-
-Siguiente: valorar A/B o indicar cambios; integrar su acabado en las superficies
-restantes y probar solo lo afectado. No reiniciar investigación ni crear más agentes.
+Siguiente para la goal global: continuar el acabado de Repasos/Mi aprendizaje y
+revisar las modificaciones visuales en uso. IME real, lector de pantalla y revisión
+competente de japonés/audio siguen pendientes. Todas las muestras y ambos WAV
+siguen borradores; no hay curso completo disponible ni dominio acreditado.
 
 **Orden de producto corregido tras investigación web:** leer
 [proceso-web-investigado-y-orden-shirube.md](proceso-web-investigado-y-orden-shirube.md).
 Producto/recorridos y diseño se investigan/prototipan al inicio; contratos de
 aprendizaje/datos avanzan en paralelo; después se integra un recorrido real local,
 se valida y se amplía. Backend remoto puede esperar al uso compartido. No interpretar
-los tres encargos anteriores como «dejar UI para el final». La propuesta visual
-sigue pendiente y no está aprobada.
+los tres encargos anteriores como «dejar UI para el final». La dirección visual vigente es Cuaderno; los refinamientos se documentan arriba.
 
 **Ampliación del plan de desarrollo (2026-10-11):** el documento anterior ahora
 incluye Reddit (ExperiencedDevs/webdev), Software Engineering Stack Exchange,
