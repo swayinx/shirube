@@ -1,0 +1,6 @@
+### Result
+{"reproduced":true,"rootEmpty":true,"errors":["TypeError: Failed to fetch dynamically imported module: http://127.0.0.1:5173/src/views/Curriculum.tsx?t=1791763072745"],"savedResponse":"respuesta antes del fallo"}
+### Ran Playwright code
+```js
+await (async page => { const c=await page.context().browser().newContext();const p=await c.newPage();p.setDefaultTimeout(8000);const errors=[];p.on('pageerror',e=>errors.push(String(e)));try{await p.goto('http://127.0.0.1:5173/?propuesta=cuaderno');await p.getByRole('button',{name:'Abrir mi bloque'}).click();await p.getByRole('button',{name:'Empezar práctica guiada'}).click();await p.getByRole('textbox').fill('respuesta antes del fallo');await p.waitForFunction(async()=>{const {load}=await import('/src/learning/store.ts');return (await load()).session.response==='respuesta antes del fallo';});await p.route('**/src/views/Curriculum.tsx*',r=>r.abort());await p.getByRole('button',{name:'Curso',exact:true}).click();await p.waitForFunction(()=>document.querySelector('#root').textContent==='');await p.screenshot({path:'output/playwright/ux-carga-red.png'});return{reproduced:true,rootEmpty:await p.locator('#root').innerText()==='',errors,savedResponse:await p.evaluate(async()=>{const {load}=await import('/src/learning/store.ts');return (await load()).session.response;})};}finally{await c.close();}})(page);
+```

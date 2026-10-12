@@ -19,12 +19,18 @@ de cambio/restauración, respaldo previo, CAS/texto copiable, clockDoubt y orden
 no es acierto. Migraciones generales/ledger/selector curricular siguen pendientes.
 
 Verificación de este tramo: `npm test` exit 0 (13), `npm run build` exit 0
-(91.4 KiB gzip inicial); Chromium aislado, cinco familias/46 intentos + un repaso,
+(91.7 KiB gzip inicial); Chromium aislado, cinco familias/46 intentos + un repaso,
 doble importación sin duplicados, ayudas/pausa/retorno/audio, cuota/conflicto/
 corrupción/rescate/perfiles/tema/reloj, capturas a 1280/390/320 px. Evidencias y
 reproducción en [`ux/verificacion.md`](ux/verificacion.md). Los intentos son de
 prueba; no progreso del usuario. IME real, lector de pantalla y revisión competente
 siguen pendientes. Todas las muestras y ambos audios permanecen borradores.
+
+Continuación independiente: corregido fallo de carga del módulo del temario que
+dejaba la interfaz vacía. Error limitado al catálogo; retorno con texto/foco y
+recarga solo tras commit confirmados en dev y build de producción. Evidencia en
+`ux/carga-verificacion.txt`. Auditoría de alcance actual en
+[`ux/estado-goal.md`](ux/estado-goal.md); la valoración A/B sigue sin recibirse.
 
 Siguiente: valorar A/B o indicar cambios; integrar su acabado en las superficies
 restantes y probar solo lo afectado. No reiniciar investigación ni crear más agentes.
