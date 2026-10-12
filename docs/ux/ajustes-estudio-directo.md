@@ -1,9 +1,10 @@
 # Ajustes solicitados: estudiar con pocas decisiones
 
 2026-10-12, America/Lima. Petición directa del usuario tras probar Cuaderno.
-Estado: contrato aprobado por Sol; implementación en el árbol de trabajo y
-verificación funcional/responsive registradas abajo. Pendiente revisión de Sol;
-no hay commit. No reabrir investigación general ni producir medios masivamente.
+Estado: implementado y guardado en `b057d58`; revisión de Sol y auditoría técnica
+independiente completadas dentro del alcance. Verificaciones y límites abajo;
+material borrador y valoración visual pendiente. No reabrir investigación general
+ni producir medios masivamente.
 
 ## Contrato de implementación aprobado por Sol
 
