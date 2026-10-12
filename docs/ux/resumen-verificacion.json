@@ -170,5 +170,30 @@
     "fixture": "Fase de escucha preparada en perfil aislado"
   },
   "unit_tests": 13,
-  "budget": "91.4 KiB gzip / 200 KiB. Los capítulos y vistas secundarias se cargan a demanda."
+  "budget": "91.7 KiB gzip / 200 KiB. Los capítulos y vistas secundarias se cargan a demanda.",
+  "carga-verificacion.txt": {
+    "ok": true,
+    "checks": [
+      "5173: fallo del módulo inducido en navegador real",
+      "5173: navegación sigue disponible",
+      "5173: recarga bloqueada hasta confirmar guardado",
+      "5173: recarga habilitada tras commit real",
+      "Dev: sesión durable, cero intentos por el fallo",
+      "5173: retorno conserva texto y foco",
+      "5173: respuesta enfocada al volver",
+      "5173: recarga recupera el índice completo",
+      "5173: recarga mantiene sesión confirmada",
+      "5174: fallo del módulo inducido en navegador real",
+      "5174: navegación sigue disponible",
+      "5174: recarga bloqueada hasta confirmar guardado",
+      "5174: recarga habilitada tras commit real",
+      "5174: retorno conserva texto y foco",
+      "5174: respuesta enfocada al volver",
+      "5174: recarga recupera el índice completo",
+      "5174: recarga mantiene sesión confirmada",
+      "Sin excepciones JavaScript no capturadas"
+    ],
+    "errors": [],
+    "scope": "Vite dev 5173 y build de producción 5174; contextos aislados, red y commit demorados intencionalmente."
+  }
 }
