@@ -10,7 +10,7 @@ async page => {
   const nav=name=>p.getByRole('button',{name,exact:true}).click();
   const options=p.getByRole('dialog',{name:'Preferencias y datos'});
   const confirm=p.getByRole('dialog',{name:'Revisar restauración'});
-  const noOverflow=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
+  const noOverflow=()=>p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth);
   try {
     await p.goto('http://127.0.0.1:5173/');
     await p.getByRole('button',{name:'Abrir mi bloque'}).waitFor();

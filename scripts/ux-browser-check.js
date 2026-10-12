@@ -112,8 +112,8 @@ async page => {
     await p.getByRole('alert').waitFor();check((await read()).events.length===47,'Importación inválida preserva guardado');await nav('Cerrar aviso');
     await nav('Cerrar opciones');await nav('Mi aprendizaje');check(await p.locator('.evidence-tag.outcome-pending').count()>0,'Historial expresa pendiente sin enum crudo');
     await home();await p.setViewportSize({width:390,height:844});await p.screenshot({path:'output/playwright/ux-cuaderno-mobile.png',fullPage:true,animations:'disabled'});
-    check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Inicio 390 px sin desbordamiento');await continued();await p.screenshot({path:'output/playwright/ux-estudio-mobile.png',fullPage:true,animations:'disabled'});
-    check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Estudio 390 px sin desbordamiento');
+    check(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'Inicio 390 px sin desbordamiento');await continued();await p.screenshot({path:'output/playwright/ux-estudio-mobile.png',fullPage:true,animations:'disabled'});
+    check(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'Estudio 390 px sin desbordamiento');
     await p.setViewportSize({width:1280,height:900});await home();await p.screenshot({path:'output/playwright/ux-cuaderno-desktop.png',fullPage:true,animations:'disabled'});
     await p.goto('http://127.0.0.1:5173/?propuesta=enfoque');await p.getByRole('button',{name:/mi bloque/}).waitFor();await p.screenshot({path:'output/playwright/ux-enfoque-desktop.png',fullPage:true,animations:'disabled'});
     check((await read()).events.length===47,'Cambiar composición conserva el mismo perfil y eventos');

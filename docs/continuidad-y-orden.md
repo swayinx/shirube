@@ -1,6 +1,21 @@
 # Shirube: estado, secuencia de entrega y cambio de chat
 
-Actualizado: 2026-10-11, America/Lima.
+Actualizado: 2026-10-12, America/Lima.
+
+**Cierre de revisión 0556063 — P2 responsive corregido (2026-10-12):** la revisión
+de Luna se recibió en `docs/ux/informe-luna.md` y se preservó intacta (SHA-256
+`68171cc51c9ce1492ea559f6935085ce5a8b5317636ac79fd653c2694ce04b4e`). Encontró
+desborde horizontal en Repasos y Mi aprendizaje a 320 px con barra vertical clásica;
+Luna midió `scrollWidth=312`, `clientWidth=305` (7 px). Nuestra RED separada midió
+306/305 (1 px). El parche compartido reorganiza la navegación en 2×2 hasta 360 px, con
+blancos de 44 px. RED conserva las métricas antes del parche; GREEN valida dev y
+preview del build con `clientWidth < innerWidth`, `scrollWidth <= clientWidth`, cuatro
+destinos, teclado/Escape y siete eventos sin cambio. Build exit 0, 96.7 KiB gzip /
+200 KiB. Ver `ux/verificacion-repasos-aprendizaje.md`. Versión local recuperable:
+etiqueta `ux-cuaderno-responsive-2026-10-12`; sin publicación.
+Organización: Sol principal/integrador, Luna ejecutora de alcance acotado y revisor
+auxiliar separado. Siguiente: revisión acotada independiente y auditoría final de
+alcance; goal activa, material borrador.
 
 
 **Entrega posterior — P2, Repasos y Mi aprendizaje (2026-10-11):** leído el informe
@@ -12,11 +27,12 @@ fechas y detalles técnicos secundarios. Mismo motor, política v1, guardado y m
 Ver [resultados y pendientes](ux/verificacion-repasos-aprendizaje.md): 13 tests,
 build exit 0 (96.7 KiB / 200), siete comprobaciones de teclado, 37 de nuevas vistas
 y nueve del build local. Contextos aislados; ningún dato de prueba es progreso real.
-Punto recuperable: etiqueta local `ux-cuaderno-repasos-2026-10-11`.
+Punto recuperable anterior: etiqueta local `ux-cuaderno-repasos-2026-10-11`.
 
 La goal existente fue reanudada por el usuario/sistema y `get_goal` confirmó
-`active`; conserva objetivo y avances. Siguiente: revisión auxiliar de esta entrega
-y valoración de refinamientos; resolver hallazgos y repetir solo lo afectado.
+`active`; conserva objetivo y avances. La revisión 0556063 está recibida y su P2
+responsive está implementado y verificado; falta revisión acotada de la corrección
+y auditoría final de alcance. Resolver hallazgos y repetir solo lo afectado.
 No repetir A/B ni investigación. IME real, lector/zoom nativos y revisión lingüística
 siguen pendientes. Todo el material de muestra permanece borrador.
 

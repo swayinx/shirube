@@ -228,3 +228,6 @@
 .proposal .study-topline{flex-wrap:wrap}
 .review-return{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;width:100%;font-size:11px;color:var(--muted);border-top:1px solid var(--border);padding-top:6px}
 @media(max-width:750px){.proposal main .workspace>.learning-page{margin-top:24px}.learning-counts{gap:12px 20px}.learning-counts strong{font-size:21px}.proposal .review-section .section-heading{align-items:flex-start;gap:8px}.review-item{flex-direction:column;align-items:flex-start;gap:16px}.review-current,.learning-empty,.evidence-card{padding:20px}.proposal .evidence-card h2{font-size:19px}.learning-filters{gap:16px}.learning-filters label{min-width:0;flex-basis:100%}}
+
+/* Reservar espacio para etiquetas y contador también con barra vertical clásica. */
+@media(max-width:360px){.proposal-header nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.proposal-header nav button{font-size:12px}}

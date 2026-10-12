@@ -12,7 +12,7 @@ async page => {
   const focused=locator=>locator.evaluate(e=>e===document.activeElement);
   async function tabTo(locator) {for(let i=0;i<60;i++){if(await focused(locator))return;await p.keyboard.press('Tab');}throw new Error('Control no alcanzable por Tab');}
   async function activate(locator) {await tabTo(locator);await p.keyboard.press('Enter');}
-  const noOverflow=()=>p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth);
+  const noOverflow=()=>p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth);
   const answer=p.getByRole('textbox',{name:'Tu respuesta escrita'});
   const kana=p.locator('.review-item[data-objective="lectura.kana.う"] button');
   const options=p.getByRole('dialog',{name:'Preferencias y datos'});
