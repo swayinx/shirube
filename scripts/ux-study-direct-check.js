@@ -25,13 +25,14 @@ async page => {
     check(await button('Aplicar en palabras').isVisible(),'Finalizar vocales muestra la ruta inicial de escritura');
     await p.screenshot({path:'output/playwright/study-direct-vocales-complete.png',fullPage:true,animations:'disabled'});
     await button('Aplicar en palabras').click();await p.getByRole('heading',{name:'Palabras breves con kana'}).waitFor();await button('Empezar práctica guiada').click();
-    check(await p.getByLabel('Modo de escritura').inputValue()==='hiragana','La pregunta japonesa inicia en hiragana');
+    const mode=p.getByRole('group',{name:'Modo de escritura'}),modeButton=name=>mode.getByRole('button',{name,exact:true});
+    check(await modeButton('Hiragana').getAttribute('aria-pressed')==='true','La pregunta japonesa inicia en hiragana');
     const field=p.locator('#response');await field.focus();await p.keyboard.type('ie',{delay:0});await p.waitForFunction(()=>document.querySelector('#response')?.value==='いえ');
-    const mode=p.getByLabel('Modo de escritura');await mode.selectOption('katakana');await saved();
+    await modeButton('Katakana').click();await saved();
     check(await field.inputValue()==='いえ','Cambiar a katakana no reescribe texto ya compuesto');
     await field.focus();await p.keyboard.press('Control+A');await p.keyboard.press('Backspace');await p.keyboard.type('ie',{delay:0});await p.waitForFunction(()=>document.querySelector('#response')?.value==='イエ');await saved();
-    check(await mode.inputValue()==='katakana'&&await field.inputValue()==='イエ','La conversión coincide con el modo katakana visible');
-    await mode.selectOption('hiragana');await saved();await field.focus();await p.keyboard.press('Control+A');await p.keyboard.press('Backspace');await p.keyboard.type('ie',{delay:0});await p.waitForFunction(()=>document.querySelector('#response')?.value==='いえ');await saved();
+    check(await modeButton('Katakana').getAttribute('aria-pressed')==='true'&&await field.inputValue()==='イエ','La conversión coincide con el modo katakana visible');
+    await modeButton('Hiragana').click();await saved();await field.focus();await p.keyboard.press('Control+A');await p.keyboard.press('Backspace');await p.keyboard.type('ie',{delay:0});await p.waitForFunction(()=>document.querySelector('#response')?.value==='いえ');await saved();
     check(await field.inputValue()==='いえ','Volver a hiragana mantiene la conversión correspondiente');
     await p.evaluate(()=>{const field=document.querySelector('#response');field.dispatchEvent(new CompositionEvent('compositionstart',{bubbles:true,data:''}));field.dispatchEvent(new CompositionEvent('compositionend',{bubbles:true,data:''}));});
     await p.keyboard.press('Enter');await p.waitForTimeout(100);let snapshot=await read();
@@ -40,8 +41,8 @@ async page => {
     check(await p.locator('.feedback button.primary').evaluate(e=>e===document.activeElement),'El foco queda en la acción siguiente después del feedback');
     await p.keyboard.press('Enter');await p.locator('#response').waitFor();await saved();
     check(await field.evaluate(e=>e===document.activeElement),'Enter continúa y devuelve el foco al campo de respuesta');
-    await p.keyboard.press('Shift+Tab');check(await mode.evaluate(e=>e===document.activeElement),'Tab alcanza el selector de modo desde el campo');await p.keyboard.press('Tab');check(await field.evaluate(e=>e===document.activeElement),'Tab devuelve el foco al campo');
-    check(await p.getByLabel('Modo de escritura').inputValue()==='hiragana','La pregunta siguiente reinicia el modo al default explícito');
+    await p.keyboard.press('Shift+Tab');check(await modeButton('Letras latinas').evaluate(e=>e===document.activeElement),'Tab alcanza el grupo de modos desde el campo');await p.keyboard.press('Tab');check(await field.evaluate(e=>e===document.activeElement),'Tab devuelve el foco al campo');
+    check(await modeButton('Hiragana').getAttribute('aria-pressed')==='true','La pregunta siguiente reinicia el modo al default explícito');
     await field.focus();await p.keyboard.type('nihon',{delay:0});await p.waitForFunction(()=>document.querySelector('#response')?.value==='にほn');await saved();
     snapshot=await read();check(snapshot.session.response==='にほn'&&snapshot.session.pendingLatin?.text==='n'&&snapshot.session.pendingLatin.start===2,'El romaji final n queda guardado como buffer validado');
     await p.screenshot({path:'output/playwright/study-direct-buffer-pending.png',fullPage:true,animations:'disabled'});
@@ -50,7 +51,7 @@ async page => {
     check(await p.locator('#response').inputValue()==='にほn','Abrir opciones no altera la respuesta pendiente');
     await p.getByRole('button',{name:'Cerrar opciones'}).click();check(await p.locator('#response').inputValue()==='にほn','Cerrar opciones devuelve el campo sin perder el texto');
     await p.reload();await button('Continuar').waitFor();await button('Continuar').click();await p.locator('#response').waitFor();await saved();
-    check(await p.locator('#response').inputValue()==='にほn'&&await p.getByLabel('Modo de escritura').inputValue()==='hiragana','La recarga restaura respuesta y modo con n pendiente');
+    check(await p.locator('#response').inputValue()==='にほn'&&await p.getByRole('group',{name:'Modo de escritura'}).getByRole('button',{name:'Hiragana'}).getAttribute('aria-pressed')==='true','La recarga restaura respuesta y modo con n pendiente');
     check(await p.locator('#response').evaluate(e=>e.selectionStart===e.value.length),'La respuesta restaurada enfoca el cursor al final para continuar escribiendo');
     await p.locator('#response').focus();await p.keyboard.type('a',{delay:0});await p.waitForFunction(()=>document.querySelector('#response')?.value==='にほな');await saved();
     snapshot=await read();check(snapshot.session.response==='にほな'&&!snapshot.session.pendingLatin,'La continuación tras recargar combina n+a sin perder estado ni finalizar antes');

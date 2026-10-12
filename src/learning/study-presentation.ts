@@ -8,6 +8,7 @@ export type StudyPresentation = {
   introduction: string;
   cards: Array<{ form: string; reading: string; meaning?: string; parts?: Array<{form:string;reading:string}> }>;
   provenance: string;
+  guidedExamples?: Record<string,string>;
 };
 
 const vowelQuestionIds = ['kana.0.0','kana.0.1','kana.0.2','kana.0.3','kana.0.4'];
@@ -33,6 +34,7 @@ export const studyPresentations: Record<string, StudyPresentation> = {
       {form:'いえ',reading:'ie',meaning:'casa',parts:[{form:'い',reading:'i'},{form:'え',reading:'e'}]},
       {form:'あお',reading:'ao',meaning:'azul',parts:[{form:'あ',reading:'a'},{form:'お',reading:'o'}]},
     ],
+    guidedExamples:{'produccion.palabra.ie':'いえ','produccion.palabra.ao':'あお'},
     provenance:'Fuentes editoriales: lex.F.01/caso.F.01 y docs/metodo-adaptativo-frecuencia-kanji-y-despliegue.md; referencia de color, sin afirmación de frecuencia medida.',
   },
 };
@@ -57,3 +59,7 @@ export function progressForUnit(unitId:string, events:Attempt[], now=new Date())
 }
 
 export const studyPresentationFor = (unitId:string) => studyPresentations[unitId];
+export function guidedExampleFor(unitId:string,objective:string) {
+  const presentation=studyPresentations[unitId],form=presentation?.guidedExamples?.[objective];
+  return form?presentation.cards.find(card=>card.form===form):undefined;
+}

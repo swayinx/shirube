@@ -108,7 +108,7 @@ async page => {
     check(await w.locator('.presentation-card').count()===2&&await w.locator('.presentation-meaning').allTextContents().then(rows=>rows.join(' ')).then(text=>text.includes('casa')&&text.includes('azul')),'La enseñanza de palabras muestra いえ/casa y あお/azul');
     const wordMeasure=await studyMeasure(w);observed.push({view:'Enseñanza palabras 1280',...wordMeasure});
     await w.getByRole('button',{name:'Empezar práctica guiada',exact:true}).click();await w.locator('#response').waitFor();
-    check(await w.getByLabel('Modo de escritura').inputValue()==='hiragana','La práctica de palabras inicia en hiragana');
+    check(await w.getByRole('group',{name:'Modo de escritura'}).getByRole('button',{name:'Hiragana'}).getAttribute('aria-pressed')==='true','La práctica de palabras inicia en hiragana');
     check(await w.locator('.presentation-card').count()===0,'La explicación de palabras desaparece al entrar a la práctica');
     await w.locator('#response').focus();await w.keyboard.type('nihon',{delay:0});await w.waitForFunction(()=>document.querySelector('#response')?.value==='にほn');await waitSaved(w);
     await w.reload();await w.getByRole('button',{name:'Continuar',exact:true}).waitFor();const restoredWord=await read(w);observed.push({view:'Respuesta restaurada',response:restoredWord.session.response,pendingLatin:restoredWord.session.pendingLatin??null,inputMode:restoredWord.session.inputMode??null,phase:restoredWord.session.phase});check(restoredWord.session.response==='にほn'&&restoredWord.session.pendingLatin?.text==='n'&&(restoredWord.session.inputMode===undefined||restoredWord.session.inputMode==='hiragana'),'Recargar conserva el buffer romaji y aplica hiragana por defecto');

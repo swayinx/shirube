@@ -1,5 +1,5 @@
 async page => {
-  const origin='http://127.0.0.1:5174', browser=page.context().browser(), checks=[], observed=[];
+  const origin=new URL(page.url()).origin, browser=page.context().browser(), checks=[], observed=[];
   const check=(ok,name)=>{if(!ok)throw new Error(name);checks.push(name);};
   const readFrom=target=>target.evaluate(()=>new Promise((resolve,reject)=>{const request=indexedDB.open('shirube-local-p1',1);request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,read=db.transaction('state').objectStore('state').get('pilot');read.onsuccess=()=>{resolve(read.result);db.close();};read.onerror=()=>{reject(read.error);db.close();};};}));
   const writeSession=(target,phase='guided')=>target.evaluate(phase=>new Promise((resolve,reject)=>{const request=indexedDB.open('shirube-local-p1',1);request.onerror=()=>reject(request.error);request.onsuccess=()=>{const db=request.result,tx=db.transaction('state','readwrite'),store=tx.objectStore('state'),get=store.get('pilot');get.onsuccess=()=>{const s=get.result;s.session={...s.session,unitId:'p1.kana-palabras',phase,index:0,response:'',inputMode:undefined,pendingLatin:undefined,helped:false,played:false,feedback:null,reviewQuestionId:null};s.resume=null;store.put(s,'pilot');};tx.oncomplete=()=>{db.close();resolve();};tx.onabort=tx.onerror=()=>{db.close();reject(tx.error);};};}),phase);
@@ -21,11 +21,11 @@ async page => {
     const delayed=await delayedContext.newPage();delayed.setDefaultTimeout(15000);await delayed.goto(origin);
     await waitSaved(delayed);check(await delayed.evaluate(()=>window.__delayedAckShim===true),'Shim aislado instalado en el perfil demorado');
     await writeSession(delayed);await delayed.reload();await delayed.getByRole('button',{name:'Continuar',exact:true}).click();
-    const field=delayed.locator('#response'),mode=delayed.getByLabel('Modo de escritura');await field.waitFor();
+    const field=delayed.locator('#response'),mode=delayed.getByRole('group',{name:'Modo de escritura'}),modeButton=name=>mode.getByRole('button',{name,exact:true}),selectedMode=()=>mode.locator('button[aria-pressed="true"]').getAttribute('aria-label');await field.waitFor();
     await field.focus();const ackBeforeN=await delayed.evaluate(()=>window.__delayedAckCount??0);
     await delayed.keyboard.type('n',{delay:0});await delayed.waitForFunction(()=>document.querySelector('#response')?.value==='n');
-    await mode.selectOption('latin');const modeDuringQueue=[await mode.inputValue()];
-    await mode.selectOption('hiragana');modeDuringQueue.push(await mode.inputValue());
+    await modeButton('Letras latinas').click();const modeDuringQueue=[await selectedMode()];
+    await modeButton('Hiragana').click();modeDuringQueue.push(await selectedMode());
     await delayed.waitForFunction(before=>window.__delayedAckCount>before,ackBeforeN);
     const staleResponseAck=await delayed.evaluate(()=>window.__delayedAckCount);
     await delayed.waitForFunction(id=>window.__delayedAckDelivered?.includes(id),staleResponseAck);
@@ -33,7 +33,7 @@ async page => {
     const firstModeAck=staleResponseAck+1;
     check(!await delayed.evaluate(id=>window.__delayedAckDelivered?.includes(id),firstModeAck),'La respuesta n recibió su ACK mientras los ACK de modo siguen en cola');
     await field.focus();await delayed.keyboard.type('a',{delay:0});await delayed.waitForFunction(()=>document.querySelector('#response')?.value==='nあ');
-    const afterModes={response:await field.inputValue(),modes:modeDuringQueue,status:await delayed.locator('p.status').textContent()};check(afterModes.response==='nあ'&&modeDuringQueue.join(',')==='latin,hiragana',`El ACK viejo de n no restaura su buffer tras Hiragana→Latinas→Hiragana: ${JSON.stringify(afterModes)}`);
+    const afterModes={response:await field.inputValue(),modes:modeDuringQueue,status:await delayed.locator('p.status').textContent()};check(afterModes.response==='nあ'&&modeDuringQueue.join(',')==='Letras latinas,Hiragana',`El ACK viejo de n no restaura su buffer tras Hiragana→Latinas→Hiragana: ${JSON.stringify(afterModes)}`);
     check(await delayed.locator('p.status').textContent()==='Guardando…','Hay ACKs readwrite demorados pendientes antes de Enter');
     const beforeEnter=await readFrom(delayed);check(beforeEnter.events.length===0,'Aún no se creó intento antes de Enter');
     await field.press('Enter');await delayed.getByRole('heading',{name:/Correcto|Revisa tu respuesta|Necesita revisión|No lo sé/}).waitFor();await waitSaved(delayed);
@@ -43,11 +43,11 @@ async page => {
     check(await delayed.evaluate(()=>window.__delayedAckCount>=5),'El perfil aplicó ACK de 100 ms a varias transacciones readwrite');
     const delayedResult={attemptCount:afterEnter.events.length,response:afterEnter.events[0].response,outcome:afterEnter.events[0].outcome,inputMode:afterEnter.session.inputMode,pendingLatin:afterEnter.session.pendingLatin,delayedReadwriteAcks:await delayed.evaluate(()=>window.__delayedAckCount),staleResponseAck,firstModeAck,staleAckDeliveredBeforeModeAck:await delayed.evaluate(([responseId,modeId])=>window.__delayedAckDelivered.indexOf(responseId)<window.__delayedAckDelivered.indexOf(modeId),[staleResponseAck,firstModeAck]),modeVisibleDuringPending:modeDuringQueue,modeAfterAck:afterEnter.session.inputMode};
     await delayed.locator('.feedback button.primary').click();await delayed.locator('#response').waitFor();await waitSaved(delayed);
-    const nextField=delayed.locator('#response'),nextMode=delayed.getByLabel('Modo de escritura');await nextField.focus();await delayed.keyboard.type('a',{delay:0});await delayed.waitForFunction(()=>document.querySelector('#response')?.value==='あ');
-    await nextMode.selectOption('katakana');await nextMode.selectOption('latin');await nextMode.selectOption('hiragana');
-    await delayed.keyboard.type('mizu',{delay:0});await delayed.waitForFunction(()=>document.querySelector('#response')?.value==='あみず');
+    const nextField=delayed.locator('#response'),nextMode=delayed.getByRole('group',{name:'Modo de escritura'}),nextModeButton=name=>nextMode.getByRole('button',{name,exact:true});await nextField.focus();await delayed.keyboard.type('a',{delay:0});await delayed.waitForFunction(()=>document.querySelector('#response')?.value==='あ');
+    await nextModeButton('Katakana').click();await nextModeButton('Letras latinas').click();await nextModeButton('Hiragana').click();
+    await nextField.focus();await delayed.keyboard.type('mizu',{delay:0});await delayed.waitForFunction(()=>document.querySelector('#response')?.value==='あみず');
     await waitSaved(delayed);const latestModeSnapshot=await readFrom(delayed);
-    check(await nextMode.inputValue()==='hiragana'&&latestModeSnapshot.session.response==='あみず'&&latestModeSnapshot.events.length===1,'Las selecciones rápidas no pierden la última Hiragana; la escritura posterior convierte mizu según el modo visible');
+    check(await nextModeButton('Hiragana').getAttribute('aria-pressed')==='true'&&latestModeSnapshot.session.response==='あみず'&&latestModeSnapshot.events.length===1,'Las selecciones rápidas no pierden la última Hiragana; la escritura posterior convierte mizu según el modo visible');
     await delayedContext.close();delayedContext=undefined;
 
     longContext=await browser.newContext({viewport:{width:320,height:844},locale:'es-PE'});const longPage=await longContext.newPage();longPage.setDefaultTimeout(15000);
@@ -58,7 +58,7 @@ async page => {
     let longMetrics=await pageMeasure(longPage,'320x844 long response');observed.push(longMetrics);
     check(longMetrics.scrollWidth<=longMetrics.clientWidth,'320: una respuesta larga no provoca desborde horizontal');
     check(await longField.inputValue()===longText&&await longField.evaluate(e=>e.selectionStart===e.value.length),'320: teclado y respuesta larga conservan saltos y llegan al final');
-    check(await longField.evaluate(e=>e.scrollHeight>e.clientHeight&&e.scrollTop>0),'320: el texto largo sigue accesible dentro del campo con cursor al final');
+    check(await longField.evaluate(e=>e.scrollHeight<=e.clientHeight&&e.scrollTop===0),'320: el campo crece hasta mostrar el texto completo sin scroll interno ni recorte');
     await longPage.reload();await longPage.getByRole('button',{name:'Continuar',exact:true}).click();await longPage.locator('#response').waitFor();
     check(await longPage.locator('#response').inputValue()===longText,'La recarga restaura exactamente la respuesta larga multilínea');
     const longReload=longPage.locator('#response');await longReload.focus();await longPage.keyboard.press('Control+End');

@@ -1,6 +1,7 @@
 async page => {
   const origin=new URL(page.url()).origin,browser=page.context().browser(),checks=[],observed=[];
   const check=(ok,name)=>{if(!ok)throw new Error(name);checks.push(name);};
+  const modeGroup=target=>target.getByRole('group',{name:'Modo de escritura'}),modeButton=(target,name)=>modeGroup(target).getByRole('button',{name,exact:true}),modeSelected=(target,name)=>modeButton(target,name).getAttribute('aria-pressed');
   const read=target=>target.evaluate(()=>new Promise((resolve,reject)=>{const r=indexedDB.open('shirube-local-p1',1);r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,g=db.transaction('state').objectStore('state').get('pilot');g.onsuccess=()=>{resolve(g.result);db.close();};g.onerror=()=>{reject(g.error);db.close();};};}));
   const seed=async(target,unitId,phase,index,response='')=>target.evaluate(async data=>new Promise((resolve,reject)=>{
     const r=indexedDB.open('shirube-local-p1',1);r.onerror=()=>reject(r.error);r.onsuccess=()=>{const db=r.result,tx=db.transaction('state','readwrite'),store=tx.objectStore('state'),g=store.get('pilot');
@@ -25,7 +26,7 @@ async page => {
     const explanationFont=await home.locator('.study-page>p').nth(1).evaluate(e=>getComputedStyle(e).fontFamily);check(explanationFont.includes('Noto Sans CJK JP'),'La explicación con kana incrustado usa la misma sans japonesa');observed.push({label:'embedded Japanese explanation font',fontFamily:explanationFont});
     await home.screenshot({path:'output/playwright/study-clarity-explanation-final.png',fullPage:true,animations:'disabled'});
     await home.getByRole('button',{name:'Empezar práctica guiada'}).click();await saved(home);
-    check(await home.getByLabel('Respuesta en letras latinas').isVisible()&&await home.getByLabel('Modo de escritura').count()===0,'La vocal conserva entrada latina deliberada sin selector japonés');
+    check(await home.getByLabel('Respuesta en letras latinas').isVisible()&&await modeGroup(home).count()===0,'La vocal conserva entrada latina deliberada sin selector japonés');
     const field=home.locator('#response'),roman=({あ:'a',い:'i',う:'u',え:'e',お:'o'})[(await home.locator('.stimulus').textContent())?.trim()];await field.fill(roman);check(await field.inputValue()===roman,'La respuesta latina permanece literalmente latina');await saved(home);
     m=await metrics(home,'study vowels 1280x900');observed.push(m);check(m.scrollWidth<=m.clientWidth,'Estudio de vocales a 1280 no desborda horizontalmente');
     await home.screenshot({path:'output/playwright/study-clarity-vowels-final.png',fullPage:true,animations:'disabled'});
@@ -56,14 +57,14 @@ async page => {
     check(await sample.getByRole('dialog').count()===0&&(await read(sample)).session.response==='いえ','Cancelar desde Laboratorio cierra diálogos y devuelve al estudio intacto');
 
     const japanese=await browser.newContext({viewport:{width:1280,height:900},locale:'es-PE'});contexts.push(japanese);const jp=await japanese.newPage();jp.setDefaultTimeout(12000);await jp.goto(origin);await saved(jp);await seed(jp,'p1.kana-palabras','guided',0);await jp.reload();await saved(jp);await jp.getByRole('button',{name:'Continuar',exact:true}).click();await saved(jp);
-    const jpField=jp.locator('#response'),mode=jp.getByLabel('Modo de escritura');check(await mode.inputValue()==='hiragana'&&await jp.getByLabel('Respuesta en japonés').isVisible(),'La respuesta japonesa usa hiragana por defecto y etiqueta su formato');
+    const jpField=jp.locator('#response');check(await modeSelected(jp,'Hiragana')==='true'&&await jp.getByLabel('Respuesta en japonés').isVisible(),'La respuesta japonesa usa hiragana por defecto y etiqueta su formato');
     await jpField.fill('ie');await jp.waitForFunction(()=>document.querySelector('#response')?.value==='いえ');await saved(jp);check(await jpField.inputValue()==='いえ','ie se convierte a いえ al escribir');
-    await mode.selectOption('katakana');await saved(jp);check(await jpField.inputValue()==='いえ','Cambiar modo no reescribe texto existente');await jp.reload();await saved(jp);await jp.getByRole('button',{name:'Continuar',exact:true}).click();await saved(jp);
-    check(await jp.getByLabel('Modo de escritura').inputValue()==='katakana'&&await jp.locator('#response').inputValue()==='いえ','Recarga conserva selector y texto existente');
-    await jp.getByLabel('Modo de escritura').selectOption('latin');await saved(jp);check(await jp.locator('#response').inputValue()==='いえ'&&await jp.getByText('Modo latino: el texto existente se conserva.',{exact:true}).isVisible(),'El modo latino explica que conserva lo escrito sin reescribirlo');await jp.reload();await saved(jp);await jp.getByRole('button',{name:'Continuar',exact:true}).click();await saved(jp);
-    check(await jp.getByLabel('Modo de escritura').inputValue()==='latin'&&await jp.locator('#response').inputValue()==='いえ','La recarga conserva override latino y texto japonés existente');
-    await jp.getByLabel('Modo de escritura').selectOption('hiragana');await saved(jp);await jp.getByRole('button',{name:'Comprobar respuesta'}).click();await jp.getByRole('heading',{name:'Correcto',exact:true}).waitFor();await saved(jp);await jp.locator('.feedback button.primary').click();await saved(jp);
-    check(await jp.getByLabel('Modo de escritura').inputValue()==='hiragana'&&await jp.locator('#response').inputValue()==='','Al cambiar de pregunta el modo vuelve al default explícito y limpia la respuesta');
+    await modeButton(jp,'Katakana').click();await saved(jp);check(await jpField.inputValue()==='いえ','Cambiar modo no reescribe texto existente');await jp.reload();await saved(jp);await jp.getByRole('button',{name:'Continuar',exact:true}).click();await saved(jp);
+    check(await modeSelected(jp,'Katakana')==='true'&&await jp.locator('#response').inputValue()==='いえ','Recarga conserva botón de modo y texto existente');
+    await modeButton(jp,'Letras latinas').click();await saved(jp);check(await jp.locator('#response').inputValue()==='いえ'&&await jp.getByText('Modo latino: el texto existente se conserva.',{exact:true}).isVisible(),'El modo latino explica que conserva lo escrito sin reescribirlo');await jp.reload();await saved(jp);await jp.getByRole('button',{name:'Continuar',exact:true}).click();await saved(jp);
+    check(await modeSelected(jp,'Letras latinas')==='true'&&await jp.locator('#response').inputValue()==='いえ','La recarga conserva override latino y texto japonés existente');
+    await modeButton(jp,'Hiragana').click();await saved(jp);await jp.getByRole('button',{name:'Comprobar respuesta'}).click();await jp.getByRole('heading',{name:'Correcto',exact:true}).waitFor();await saved(jp);await jp.locator('.feedback button.primary').click();await saved(jp);
+    check(await modeSelected(jp,'Hiragana')==='true'&&await jp.locator('#response').inputValue()==='','Al cambiar de pregunta el modo vuelve al default explícito y limpia la respuesta');
     await seed(jp,'p1.kana','guided',5);await jp.reload();await saved(jp);await jp.getByRole('button',{name:'Continuar',exact:true}).click();await saved(jp);
     const fontData=await jp.evaluate(()=>{const selectors=['.stimulus','.help','#prompt','#response','.brand-mark','.proposal-header nav','.study-page h1'];return Object.fromEntries(selectors.map(s=>{const e=document.querySelector(s);return[s,e?getComputedStyle(e).fontFamily:null];}));});
     check(await jp.locator('.stimulus').count()===1&&!await jp.locator('.stimulus').evaluate(e=>e.classList.contains('serif')),'Round 1 usa el mismo estilo sans que la otra presentación');

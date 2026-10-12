@@ -25,6 +25,14 @@ export const responseSpecs: Record<string, ResponseSpec> = {
   'kana-palabras.ao.2': {language:'ja',defaultMode:'hiragana'},
 };
 
+// Presentación exclusivamente visual; se mantiene fuera del manifiesto persistido.
+export const responseRows: Record<string,1|3> = {
+  'pedido.te.1':3,
+  'pedido.agua.1':3,
+  'pedido.te.2':3,
+  'aviso.sintesis.1':3,
+};
+
 export const studyRouteVersion = 1;
 export const introducedStudyRoutes = [{afterUnitId:'p1.kana',nextUnitId:'p1.kana-palabras'}] as const;
 export const nextIntroducedStudyRoute = (unitId:string) => introducedStudyRoutes.find(route=>route.afterUnitId===unitId);

@@ -2,9 +2,9 @@ import { useEffect, useLayoutEffect, useRef, useState, type ChangeEvent, type Ke
 import type { InputMode } from '../learning/study-contract';
 import { convertTypedEdit, finalizeJapaneseInput, type PendingLatinBuffer } from '../learning/input-conversion';
 
-export default function ResponseInput({value,persistedResponse,mode,pendingLatin,language,disabled,saving,onValueChange,onModeChange,onSubmit,onCompositionChange,inputRef,promptId}:{
+export default function ResponseInput({value,persistedResponse,mode,pendingLatin,language,disabled,saving,onValueChange,onModeChange,onSubmit,onCompositionChange,inputRef,promptId,rows}:{
   value:string;persistedResponse:string;mode:InputMode;pendingLatin?:PendingLatinBuffer;language:'ja'|'es'|'romaji';disabled:boolean;
-  saving:boolean;
+  saving:boolean;rows:1|3;
   onValueChange:(value:string,pendingLatin?:PendingLatinBuffer)=>void;onModeChange:(mode:InputMode)=>void;onSubmit:()=>void;onCompositionChange:(value:boolean)=>void;inputRef:(element:HTMLTextAreaElement|null)=>void;promptId:string;
 }) {
   const [activeMode,setActiveMode]=useState(mode);
@@ -16,10 +16,14 @@ export default function ResponseInput({value,persistedResponse,mode,pendingLatin
   },[mode,value,persistedResponse,pendingLatin,saving]);
   useLayoutEffect(()=>{
     previous.current=value;
+    const field=localRef.current;
+    const resize=()=>{if(!field)return;field.style.height='auto';field.style.height=`${Math.max(field.scrollHeight+field.offsetHeight-field.clientHeight,46)}px`;};
+    resize();window.addEventListener('resize',resize);
     if(selection.current&&localRef.current){localRef.current.setSelectionRange(selection.current.start,selection.current.end);selection.current=null;}
     else if(!mounted.current&&localRef.current)localRef.current.setSelectionRange(value.length,value.length);
     mounted.current=true;
-  },[value]);
+    return()=>window.removeEventListener('resize',resize);
+  },[value,rows]);
   function assign(element:HTMLTextAreaElement|null){localRef.current=element;inputRef(element);}
   function finalizePending(){
     if((activeMode!=='hiragana'&&activeMode!=='katakana')||!pending.current)return;
@@ -45,10 +49,11 @@ export default function ResponseInput({value,persistedResponse,mode,pendingLatin
   function changeMode(next:InputMode){pending.current=undefined;queuedMode.current=next;setActiveMode(next);onModeChange(next);}
   const responseLabel=language==='ja'?'Respuesta en japonés':language==='romaji'?'Respuesta en letras latinas':'Respuesta en español';
   const conversionHint=language!=='ja'?undefined:activeMode==='hiragana'?'El romaji se convierte a hiragana al escribir.':activeMode==='katakana'?'El romaji se convierte a katakana al escribir.':'Modo latino: el texto existente se conserva.';
+  const modes:[InputMode,string,string][]=[['hiragana','あ','Hiragana'],['katakana','ア','Katakana'],['latin','A','Letras latinas']];
   return <>
     <div className="response-heading"><label htmlFor="response">{responseLabel}</label>{conversionHint&&<span id="response-hint" className="input-hint">{conversionHint}</span>}</div>
-    {language==='ja'&&<label className="input-mode">Modo de escritura <select aria-label="Modo de escritura" value={activeMode} disabled={disabled} onChange={event=>changeMode(event.target.value as InputMode)}><option value="hiragana">Hiragana</option><option value="katakana">Katakana</option><option value="latin">Letras latinas</option></select></label>}
-    <textarea id="response" ref={assign} lang={language==='ja'?'ja':language==='romaji'?'ja-Latn':'es'} aria-describedby={conversionHint?`${promptId} response-hint`:promptId} autoComplete="off" autoCapitalize="off" spellCheck={false} value={value} disabled={disabled} onChange={changed}
+    {language==='ja'&&<div className="input-mode" role="group" aria-label="Modo de escritura">{modes.map(([mode,symbol,label])=><button key={mode} type="button" aria-label={label} aria-pressed={activeMode===mode} disabled={disabled} onClick={()=>changeMode(mode)}>{symbol}</button>)}</div>}
+    <textarea id="response" ref={assign} rows={rows} lang={language==='ja'?'ja':language==='romaji'?'ja-Latn':'es'} aria-describedby={conversionHint?`${promptId} response-hint`:promptId} autoComplete="off" autoCapitalize="off" spellCheck={false} value={value} disabled={disabled} onChange={changed}
       onCompositionStart={()=>{composing.current=true;onCompositionChange(true);}}
       onCompositionEnd={()=>{composing.current=false;ignoreFinalEnter.current=true;onCompositionChange(false);}}
       onKeyDown={keyDown} onKeyUp={event=>{if(event.key==='Enter'&&ignoreFinalEnter.current)ignoreFinalEnter.current=false;}}/>

@@ -279,3 +279,42 @@ nativos, glifo renderizado, revisión lingüística ni evaluación con usuarios.
 `95cd42eb6c20ff1c84a4f14abddf9c231f5ca8487a6e2cf5403db57de8e53a4f`. La auditoría
 no constituye aprobación visual; valoración del usuario y revisión editorial siguen
 pendientes, y el material conserva su estado de borrador.
+
+## Respuesta guiada, modos y campo adaptable (2026-10-12)
+
+Estado: **implementado localmente; pendiente de revisión de Sol, sin commit**. La
+captura del reporte original mostraba una actividad guiada ya registrada por el motor
+como asistida; no era un defecto de clasificación. El problema de presentación era
+que el apoyo revelaba ambas palabras antes de responder. En `p1.kana-palabras`, la
+fase guiada ahora dice «Copia con ejemplo» y muestra solo la ficha correspondiente a
+la pregunta. La fase independiente dice «Escribe de memoria»; no renderiza fichas ni
+respuestas en referencias o contexto del temario. «Consultar ayuda» conserva la ruta
+asistida existente.
+
+El selector se reemplazó por botones compactos `あ`, `ア` y `A`, con nombre de grupo,
+etiquetas accesibles, `aria-pressed` y foco por teclado. La conversión y persistencia
+de modo existentes se mantienen. La respuesta breve inicia a 46 px; las preguntas
+que requieren texto largo declaran `rows: 3` en `ResponseSpec`. El textarea crece con
+contenido pegado o restaurado y vuelve a calcular su alto al cambiar el viewport,
+sin recortar texto ni introducir scroll interno.
+
+Verificación: checker aislado de respuesta 51/51, incluidos cuatro envíos guiados,
+la transición a independiente, ausencia de respuestas en esa fase y clasificación
+asistida tras consultar ayuda; caso de ACK readwrite demorado y multilínea 18/18;
+`npm test` 23/23; `npm run build` exit 0. La altura larga vive en un mapa visual
+separado de `ResponseSpec`: importar `learning-route-before-switch.json` conserva
+manifiesto, sesión y eventos, y el export conserva `inputContract`. La fase computa a 15 px y hover no cambia
+el aspecto de Comprobar deshabilitado. En el caso demorado,
+Hiragana→Latinas→Hiragana conserva `n` literal frente al ACK anterior; al enviar se
+guarda exactamente un intento con `nあ`. La respuesta larga de 197 unidades y 18
+líneas sobrevivió a recarga en 320 px y siguió alcanzable en 640×450, sin overflow
+horizontal; 640×450 es una simulación de reflow equivalente, no zoom nativo. JSON y
+medidas están en `output/playwright/response-compact/check.json` y
+`mode-edge.json`; capturas: `guided-example-320.png`, `guided-example-1280.png`,
+`guided-feedback-1280.png`, `independent-after-guided-1280.png`,
+`long-pasted-1280.png`, `long-restored-320.png` y `long-restored-640x450.png`.
+
+La entrada IME comprobada en esta etapa es sintética; no se probó IME nativo. El
+resultado incorrecto `nあ` del test de carrera verifica persistencia y no se presenta
+como respuesta correcta. El contenido sigue en borrador y la composición espera
+revisión de Sol.

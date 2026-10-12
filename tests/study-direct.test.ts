@@ -4,7 +4,7 @@ import { createHash } from 'node:crypto';
 import { allQuestions,units } from '../src/learning/content';
 import { decodeSnapshot,freshSession,freshSnapshot,validateUnits } from '../src/learning/engine';
 import { convertTypedEdit,finalizeJapaneseInput,type PendingLatinBuffer } from '../src/learning/input-conversion';
-import { inputModeFor,responseSpecs,introducedStudyRoutes } from '../src/learning/study-contract';
+import { inputModeFor,responseRows,responseSpecs,introducedStudyRoutes } from '../src/learning/study-contract';
 import { exportBackup,importBackup } from '../src/learning/backup';
 
 function typeRoman(text:string,mode:'hiragana'|'katakana') {
@@ -23,11 +23,25 @@ describe('entrada de estudio',()=>{
     expect(Object.keys(responseSpecs).sort()).toEqual(allQuestions.map(q=>q.id).sort());
     expect(inputModeFor(freshSession(),'kana.0.0')).toBe('latin');
     expect(inputModeFor(freshSession(),'lex.lectura.1')).toBe('hiragana');
+    expect(responseRows['kana-palabras.ie.1']??1).toBe(1);
+    expect(responseRows['pedido.te.1']).toBe(3);
+    expect(responseRows['aviso.sintesis.1']).toBe(3);
     expect(units[units.length-1]?.id).toBe('p1.kana-palabras');
     expect(units[units.length-1]?.family).toBe('Léxico en contexto');
     expect(units[units.length-1]?.requirements).toEqual([]);
     expect(introducedStudyRoutes).toEqual([{afterUnitId:'p1.kana',nextUnitId:'p1.kana-palabras'}]);
     expect(()=>validateUnits()).not.toThrow();
+  });
+
+  it('conserva el manifiesto y los datos del respaldo v2 anterior al metadato visual',async()=>{
+    const prior=JSON.parse(readFileSync('output/playwright/learning-route-before-switch.json','utf8'));
+    const imported=await importBackup(prior);
+    expect(imported.events).toEqual(prior.payload.snapshot.events);
+    expect(imported.session).toEqual(prior.payload.snapshot.session);
+    expect(imported.resume).toEqual(prior.payload.snapshot.resume);
+    const exported=await exportBackup(imported);
+    expect(exported.payload.manifest).toEqual(prior.payload.manifest);
+    expect(exported.payload.manifest.inputContract).toEqual(prior.payload.manifest.inputContract);
   });
 
   it('convierte secuencias romaji completas y finaliza solo el buffer pendiente',()=>{

@@ -127,15 +127,17 @@
 .proposal.study-active .study-page .help h3,.proposal.study-active .study-page .feedback h3{margin:0 0 4px}
 .proposal.study-active .response-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:3px 12px;margin-top:6px}
 .proposal.study-active .response-controls>label{margin:0;line-height:1.4}
-.proposal.study-active .study-page .input-mode{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin:0;font-weight:550;white-space:nowrap}
-.proposal .study-page .input-mode select{min-height:40px;max-width:180px;border-radius:8px;background:var(--panel);color:var(--text)}
-.proposal.study-active .study-page textarea{grid-column:1/-1;min-height:72px;padding:9px 12px;margin:0;line-height:1.5}
+.proposal.study-active .study-page .input-mode{display:flex;align-items:center;justify-content:flex-end;gap:4px;margin:0;white-space:nowrap}
+.proposal.study-active .study-page .input-mode button{width:44px;min-width:44px;min-height:44px;padding:4px;font-family:var(--font-ja);font-size:19px;border-radius:8px}
+.proposal.study-active .study-page .input-mode button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accentText)}
+.proposal.study-active .study-page textarea{grid-column:1/-1;min-height:46px;padding:8px 12px;margin:0;line-height:1.45;font-size:16px;overflow-wrap:anywhere}
 .proposal.study-active .study-page .actions{margin-top:8px;gap:8px}
 .proposal.study-active .study-page .actions button{min-height:44px}
 .proposal.study-active .study-details{margin:12px 0 0}
 @media(max-width:750px){.proposal.study-active .proposal-header{padding:8px 0 6px}.proposal.study-active .study-page{padding:12px 14px;margin-top:0;border-radius:14px}.proposal.study-active .study-page h1{font-size:22px}.proposal.study-active .study-page .stimulus{padding:9px 12px}.proposal.study-active .study-page .actions{gap:6px}}
-@media(max-width:430px){.proposal.study-active .response-controls{grid-template-columns:minmax(0,1fr)}.proposal.study-active .study-page .input-mode{justify-content:flex-start;white-space:normal}.proposal.study-active .study-page .input-mode select{max-width:145px}}
+@media(max-width:430px){.proposal.study-active .response-controls{grid-template-columns:minmax(0,1fr)}.proposal.study-active .study-page .input-mode{justify-content:flex-start;white-space:normal}}
 .proposal button:disabled{background:var(--subtle);color:var(--muted);border-color:var(--border);cursor:default}
+.proposal.study-active .study-page .actions button.primary:disabled,.proposal.study-active .study-page .actions button.primary:disabled:hover{background:var(--subtle);color:var(--muted);border-color:var(--border);text-decoration:none;box-shadow:none;filter:none;cursor:default}
 
 /* Opciones conservan la pantalla actual; dialog nativo controla foco y Escape. */
 .proposal .settings-panel{position:fixed;inset:16px 16px 16px auto;margin:0;width:420px;max-width:calc(100vw - 32px);height:calc(100dvh - 32px);max-height:none;padding:28px;border-radius:20px;overflow-y:auto;overscroll-behavior:contain;font-size:13px}
@@ -273,7 +275,8 @@
 .proposal :lang(ja),.proposal .proposal-header nav,.proposal .study-page h1,.proposal .study-page h2,.proposal .study-page #prompt,.proposal .study-page .help,.proposal .study-page .feedback,.proposal .response-heading,.proposal .input-mode,.proposal .proposal-footer{font-family:var(--font-ja)}
 .proposal .study-page>.material-status{font-size:12px;letter-spacing:0;text-transform:none;margin:0 0 3px}
 .proposal .study-page h1{font-weight:550}
-.proposal .study-page .phase-line{font-size:13px;color:var(--muted);line-height:1.4;margin:3px 0 8px}
+.proposal .study-page .phase-line{font-size:15px;font-weight:600;color:var(--text);line-height:1.35;margin:3px 0 8px}
+.proposal.study-active .study-page>p.phase-line{font-size:15px;font-weight:600;color:var(--text);line-height:1.35}
 .proposal .study-page .response-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;min-width:0}
 .proposal .study-page .response-heading label{margin:0;font-size:14px;font-weight:550}
 .proposal .study-page .input-hint{font-size:12px;line-height:1.4;color:var(--muted)}
