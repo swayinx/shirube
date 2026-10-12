@@ -1,7 +1,9 @@
 # Estado y auditoría de alcance de la goal UX local
 
-2026-10-12, America/Lima. **Alcance técnico de esta goal verificado; estado del
-gestor pendiente de confirmación tras guardar.** El usuario
+2026-10-12, America/Lima. **`get_goal` confirmó el estado `complete` con el mismo
+objetivo tras el cierre técnico.** Esto no declara completo el curso ni el material.
+Contadores acumulados del gestor: `tokensUsed=901835`, `timeUsedSeconds=4985`.
+El usuario
 eligió Cuaderno expresamente y pidió mejorar opciones y Curso. La dependencia A/B
 que motivó el bloqueo anterior queda resuelta por esa respuesta; no volver a solicitarla.
 
@@ -14,8 +16,7 @@ Resultados de Curso/opciones en `verificacion-cuaderno.md`; P2, Repasos y Mi
 aprendizaje en `verificacion-repasos-aprendizaje.md`. Base de esta revisión: `671eb44`.
 Nueva versión recuperable: etiqueta `ux-cuaderno-repasos-2026-10-11`, sin publicación.
 
-La última consulta confirmó la goal existente `active`, con su objetivo conservado.
-Sol confirmará su estado en la herramienta después de integrar y guardar el cierre.
+El gestor confirmó `complete` y conservó el mismo objetivo tras la integración final.
 Organización autorizada: GPT-6.1 Sol coordina e integra; GPT-6 Luna High ejecuta
 cambios acotados; Luna revisa de forma independiente desde un chat separado. No se
 creó otra goal ni chat de ejecución.
@@ -50,7 +51,7 @@ por silencio. Se distingue dirección elegida de aprobación total de nuevas pan
 | Teclado/mouse, IME y audio | Navegador, composición sintética, foco; WAV hasta onended | IME real, audibilidad humana y lector de pantalla **sin comprobar**. El encargo permite documentar el límite de IME; no afirmar prueba humana. |
 | npm test/build y capturas; repetir solo lo afectado | Historial: 13 tests, 7 + 37 + 9 checks; cierre responsive: build exit 0, 24 dev + 24 preview; revisión 138c481 | Los recuentos históricos se conservan sin presentarlos como recién ejecutados. Capturas y transcript de build guardados; no se repitieron suite ni build tras la revisión final. |
 | No declarar material disponible/revisión/eficacia/dominio/aprobación inexistentes | Cinco unidades `borrador`, revisión null; medios borrador; UI y documentos lo indican | Preservado. Revisión competente futura; no es sustituible por tests. |
-| Cierre del alcance local y continuidad | `informe-luna.md`, `verificacion-repasos-aprendizaje.md`, continuidad, build/RED/GREEN y capturas | Cierre técnico verificado e integrado localmente; estado de la goal lo confirmará Sol al terminar de guardar. Los límites humanos, editoriales y de expansión permanecen explícitos. |
+| Cierre del alcance local y continuidad | `informe-luna.md`, `verificacion-repasos-aprendizaje.md`, continuidad, build/RED/GREEN y capturas | El gestor confirmó `complete` con el objetivo conservado. Esto cierra la goal solicitada, no el curso/material ni sus revisiones humanas. Los límites editoriales y de expansión permanecen explícitos. |
 
 ## Frontera concreta de continuación
 
@@ -59,5 +60,5 @@ por silencio. Se distingue dirección elegida de aprobación total de nuevas pan
 2. Tratar IME/lector/zoom reales, revisión humana lingüística/audio y cualquier
    aprobación editorial como trabajo pendiente; esta auditoría no lo reemplaza.
 3. Mantener elegibilidad global, ledger ampliado, migración y curso completo fuera
-   de lo que demuestra el piloto. El gestor de goal se actualizará al cerrar la
-   integración documental.
+   de lo que demuestra el piloto, aunque el gestor haya marcado `complete` el objetivo
+   acotado de esta goal.

@@ -17,7 +17,7 @@ fixture del ejecutor con siete eventos. Informe SHA-256 actual:
 `ada98f7e2d2efcdfb8a1b74cf43eadd8ea9f168756d312b0321469a8b3ce07ae`. Ver
 `ux/verificacion-repasos-aprendizaje.md`. Versión recuperable:
 `ux-cuaderno-responsive-2026-10-12`; sin publicación. Cierre técnico verificado;
-Sol confirmará el estado del gestor de goal al terminar la integración. La valoración
+`get_goal` confirmó `complete` con el mismo objetivo, tras la integración. La valoración
 final y los límites humanos/editoriales siguen pendientes; las muestras son borrador.
 **Entrega posterior — P2, Repasos y Mi aprendizaje (2026-10-11):** leído el informe
 Luna de `671eb44`, conservado sin cambios. P2 reproducido en BODY y corregido con
@@ -30,10 +30,9 @@ build exit 0 (96.7 KiB / 200), siete comprobaciones de teclado, 37 de nuevas vis
 y nueve del build local. Contextos aislados; ningún dato de prueba es progreso real.
 Punto recuperable anterior: etiqueta local `ux-cuaderno-repasos-2026-10-11`.
 
-La última consulta de la goal existente confirmó `active`; Sol confirmará el estado
-del gestor al terminar la integración documental. La revisión `138c481` cerró la auditoría
-técnica del responsive sin hallazgos P0–P3 dentro de su alcance. No extender esta
-conclusión a los límites humanos/editoriales indicados abajo.
+`get_goal` confirmó `complete` con el mismo objetivo después del cierre técnico.
+La revisión `138c481` cerró la auditoría del responsive sin hallazgos P0–P3 dentro
+de su alcance. No extender esta conclusión a los límites humanos/editoriales indicados abajo.
 No repetir A/B ni investigación. IME real, lector/zoom nativos y revisión lingüística
 siguen pendientes. Todo el material de muestra permanece borrador.
 
