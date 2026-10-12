@@ -288,3 +288,43 @@
 .proposal .settings-section .lab-choice button{margin-top:8px;min-height:40px}
 @media(max-width:750px){.proposal .start{margin:14px auto 28px}.proposal .continue-card{padding:18px}.proposal .continue-card h1{font-size:24px}.proposal .home-actions{align-items:stretch}.proposal .home-actions button{width:100%}}
 @media(max-width:430px){.proposal.study-active .response-controls{grid-template-columns:minmax(0,1fr)}.proposal.study-active .response-controls .response-heading,.proposal.study-active .study-page .input-mode{grid-column:1;grid-row:auto;justify-content:flex-start;white-space:normal}.proposal.study-active .study-page .input-mode{align-items:flex-start}}
+.proposal .study-page .study-location{font-size:14px;line-height:1.4;margin:0 0 10px}
+.proposal .study-page .study-location .text-button{font-family:var(--font-ja);font-size:14px;min-height:36px}
+.proposal .study-introduction{margin:6px 0 12px}
+.proposal .study-page .study-introduction-copy,.proposal .study-page .study-objective,.proposal .study-page .study-transition{font-size:16px;color:var(--text);line-height:1.55;margin:8px 0 14px}
+.proposal .presentation-cards{display:grid;gap:12px;margin:12px 0}
+.proposal .vowel-cards{grid-template-columns:repeat(5,minmax(0,1fr))}
+.proposal .word-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.proposal .presentation-card{min-width:0;border:1px solid var(--border);border-radius:12px;background:var(--panel);padding:12px;text-align:center}
+.proposal .presentation-form{font-family:var(--font-ja);font-size:54px;line-height:1.2;color:var(--text);margin:0 0 6px}
+.proposal .presentation-reading,.proposal .presentation-meaning{display:flex;justify-content:center;align-items:baseline;gap:8px;font-size:15px;line-height:1.4;margin:5px 0;color:var(--text)}
+.proposal .presentation-reading span,.proposal .presentation-meaning span{font-size:14px;color:var(--muted)}
+.proposal .presentation-reading b,.proposal .presentation-parts b{font-family:var(--font-ja);font-size:17px;font-weight:600}
+.proposal .presentation-meaning b{font-size:17px}
+.proposal .presentation-parts{display:flex;justify-content:center;gap:12px;font-size:15px;line-height:1.4;margin:8px 0 0}
+.proposal .presentation-parts>span{display:inline-flex;gap:5px;align-items:baseline}
+.proposal .presentation-parts>span>span{font-family:var(--font-ja);font-size:21px}
+.proposal .study-page .presentation-source{margin:8px 0;font-size:14px}
+.proposal .study-page .presentation-source summary{min-height:36px}
+.proposal .study-page .presentation-source p{font-size:14px;line-height:1.5;margin:6px 0}
+.proposal .course-practices{margin:24px 0 4px;padding-top:16px;border-top:1px solid var(--border)}
+.proposal .course-practices h2{font-family:var(--font-ja);font-size:21px;margin:0 0 6px}
+.proposal .course-practices>p,.proposal .course-practice p{font-size:15px;line-height:1.5;margin:6px 0 12px}
+.proposal .course-practice{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;border-top:1px solid var(--border)}
+.proposal .course-practice h3{font-family:var(--font-ja);font-size:18px;margin:0}
+.proposal .course-practice small{font-size:13px;color:var(--muted)}
+.proposal .course-practice button{flex:0 0 auto;min-height:44px}
+.proposal .continue-card .study-location{font-family:var(--font-ja);font-size:15px;line-height:1.4;margin:0 0 8px;color:var(--muted)}
+.proposal.study-active .study-page>.study-location,.proposal.study-active .study-page>.study-transition{font-size:16px;color:var(--text);line-height:1.55}
+@media(max-width:750px){.proposal .vowel-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.proposal .presentation-card{padding:10px}.proposal .presentation-form{font-size:50px}.proposal .course-practice{align-items:flex-start;flex-direction:column;gap:8px}.proposal .course-practice button{width:100%}}
+@media(max-width:430px){.proposal .word-cards{grid-template-columns:1fr}.proposal .study-page .study-introduction-copy,.proposal .study-page .study-objective,.proposal .study-page .study-transition{font-size:16px}.proposal .presentation-card{padding:12px}}
+.proposal .home-progress{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:20px 0 14px;padding:14px 0;border-block:1px solid var(--border)}
+.proposal .home-progress>div{min-width:0}
+.proposal .home-progress dt{font-size:13px;line-height:1.4;color:var(--muted)}
+.proposal .home-progress dd{margin:4px 0 0;font-size:22px;line-height:1.2;font-weight:600;color:var(--text)}
+.proposal .home-progress dd span{font-size:15px;font-weight:450;color:var(--muted)}
+.proposal .home-progress-context,.proposal .home-curriculum-context{margin-top:10px;font-size:14px;line-height:1.5;color:var(--muted)}
+.proposal .home-progress-context summary,.proposal .home-curriculum-context summary{min-height:44px;padding:10px 0;cursor:pointer;text-underline-offset:3px}
+.proposal .home-progress-context p,.proposal .home-curriculum-context p{font-size:14px;line-height:1.55;margin:4px 0 10px}
+.proposal .presentation-card{box-shadow:0 2px 8px color-mix(in srgb,var(--subtle),transparent 28%)}
+@media(max-width:430px){.proposal .home-progress{gap:6px}.proposal .home-progress dt{font-size:12px}.proposal .home-progress dd{font-size:20px}.proposal .home-progress-context,.proposal .home-curriculum-context{font-size:14px}}

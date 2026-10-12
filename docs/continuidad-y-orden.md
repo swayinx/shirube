@@ -2,18 +2,22 @@
 
 Actualizado: 2026-10-12, America/Lima.
 
-**Referencia de interfaz corregida y trabajo intermedio congelado (2026-10-12):**
-el usuario rechazó como referencia la sesión QA azul actual de Nihongo. La candidata
-roja comprobada es `6f22afb57e8e584ef97eabd6a979c0d1af70bc10`, padre directo del
-refactor `3106f164`; capturas y alcance corregido en
-[`comparación Nihongo`](ux/comparacion-nihongo-y-direccion.md). Se conserva, sin
-reset ni commit, una implementación intermedia de fichas/presentación en
-`src/App.tsx`, `src/proposal.css`, `src/views/Start.tsx`,
-`src/views/Curriculum.tsx`, `src/views/CurriculumLoader.tsx`, y archivos nuevos
-`src/views/StudyIntroduction.tsx`, `src/learning/study-presentation.ts`. Su base
-recuperable es `f70df84`. Solo pasó `npm run typecheck` antes de congelarse; no
-se hizo validación funcional, visual, `npm test` ni build. No tratarla como
-revisada ni seguirla integrando hasta alinear la dirección con la referencia roja.
+**Ruta de aprendizaje basada en la referencia roja confirmada (2026-10-12):**
+el usuario confirmó `6f22afb57e8e584ef97eabd6a979c0d1af70bc10` como la versión de
+Nihongo que usaba. Se levantó el congelamiento del borrador recuperable de
+`f70df84` y se integró un primer corte acotado en Shirube. Inicio muestra la unidad
+y tres conteos históricos por objetivos; la ruta enseña en una explicación
+persistida las cinco vocales antes de la práctica escrita y conduce a las dos
+palabras de prueba. F.03 enlaza explícitamente ambas muestras; el índice editorial
+sigue visible en recuerdo independiente y no revela las fichas de solución. Las
+referencias técnicas de las palabras tampoco revelan respuestas antes de consultar
+ayuda. Se conservaron IDs, intentos, fases y respaldos. `npm test` pasa 21/21;
+`npm run build` termina exit 0. El checker Chromium aislado registra 60 checks,
+con cinco intentos válidos sembrados para omitir los veinte envíos de vocales.
+Capturas, JSON, contrato y diferencias en [`comparación Nihongo`](ux/comparacion-nihongo-y-direccion.md)
+y `output/playwright/learning-route-*`. La versión local se guarda bajo
+`ux-ruta-cuaderno-2026-10-12` para revisión independiente; esto no aprueba el curso
+ni los materiales. IME nativo y revisión lingüística humana siguen pendientes.
 
 **Adición de vocabulario frecuente:** núcleo solicitado de aproximadamente 1000
 palabras y expresiones/oraciones útiles, con fuentes y contexto, integrado
