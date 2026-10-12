@@ -2,6 +2,29 @@
 
 Actualizado: 2026-10-12, America/Lima.
 
+**Adición de vocabulario frecuente:** núcleo solicitado de aproximadamente 1000
+palabras y expresiones/oraciones útiles, con fuentes y contexto, integrado
+progresivamente. Requisito añadido a ux/ajustes-estudio-directo.md; no existe
+todavía una lista de 1000 importada/revisada ni integración por frecuencia.
+
+**Nueva valoración del usuario — estudio directo:** requisitos en
+[ux/ajustes-estudio-directo.md](ux/ajustes-estudio-directo.md). Retirar franja y
+jerga del feedback; hiragana automático para respuestas japonesas con selector
+katakana/latino, latino automático para español/transcripción; Inicio con acción
+principal y continuación coherente tras vocales. Implementado en el árbol de
+trabajo y comprobado: 19 pruebas, build exit 0, recorrido funcional previo de 48
+checks, 18 edge checks y medidas/capturas finales a 1280×900 y 320×844. El borde
+demorado confirma que un ACK viejo de `n` no reactiva el buffer tras Hira→Latinas→Hira:
+`a` deja `nあ`, y Enter registra un intento sin duplicarlo. En escritorio
+consigna, respuesta y Comprobar caben; en móvil se conserva scroll vertical y no
+hay desborde horizontal. El estado «borrador, revisión pendiente» permanece visible
+una sola vez en el encabezado del bloque. El estado de guardado mide 12 px y el
+eyebrow 11 px tras la medida final compacta. Detalle, artefactos y límites en
+[ajustes de estudio](ux/ajustes-estudio-directo.md). Versión estable guardada en
+commit y etiqueta local `ux-estudio-directo-2026-10-12`, sin publicación; revisión
+independiente posterior pendiente. IME/zoom nativos y validación humana siguen sin
+verificarse.
+
 **Integración final del alcance técnico local (2026-10-12):** Luna encontró el P2
 responsive en su revisión de `0556063`; el informe de entonces tenía SHA-256
 `68171cc51c9ce1492ea559f6935085ce5a8b5317636ac79fd653c2694ce04b4e`. La corrección
