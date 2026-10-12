@@ -1,7 +1,9 @@
 # Mapa de experiencia y criterios — Shirube local
 
-2026-10-11, America/Lima. Estado: mapa E1 con dirección Cuaderno elegida por el usuario; refinamientos y
-revisión competente pendientes; auditoría auxiliar recibida. Goal por petición explícita. Punto recuperable previo: commit local `144e6ad`; sin publicación.
+2026-10-12, America/Lima. Mapa E1: dirección Cuaderno elegida expresamente; alcance
+técnico de experiencia local implementado y auditado; valoración final de refinamientos
+y revisión humana/editorial siguen pendientes. Punto recuperable inicial: commit
+local `144e6ad`; revisiones y evidencia posteriores en continuidad, sin publicación.
 
 ## Propósito y alcance
 
@@ -125,7 +127,7 @@ visual para examinar pérdida de datos, reloj o atribución de evidencia.
   repaso y recuperación. Curso, opciones, Repasos y Mi aprendizaje extendidos a Cuaderno. Retorno sin enviar/tras feedback, recarga y respaldo comprobados; ver `verificacion-repasos-aprendizaje.md`.
 - E5: dirección visual elegida; refinamientos, revisión competente y prueba humana pendientes.
 
-Ninguna puerta se aprueba por redactar este mapa. La revisión 0556063 detectó el
-P2 responsive a 320 px; la corrección está implementada y verificada en dev/build.
-Siguiente: revisión acotada independiente del cierre y auditoría final de alcance.
-Mantener los límites humanos documentados.
+Ninguna puerta se aprueba por redactar este mapa. La revisión independiente de
+`138c481` no encontró defectos P0–P3 en responsive 320/390 px, Tab/Enter o Escape;
+el P2 de 0556063 queda resuelto y el alcance técnico local auditado. Valoración final,
+pruebas humanas y expansión curricular permanecen pendientes, según esta frontera.

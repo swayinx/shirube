@@ -24,10 +24,10 @@ contenido japonés con la fuente existente, ancho 900 px; filas apiladas a panta
 estrecha, tarjetas con texto ajustable y foco visible. Los detalles técnicos no
 son necesarios para decidir qué repasar o leer una respuesta. Capturas y pruebas
 actuales: `verificacion-repasos-aprendizaje.md`; etiqueta estable
-`ux-cuaderno-repasos-2026-10-11`. La revisión auxiliar 0556063 encontró un P2
-responsive a 320 px; se corrigió y comprobó en dev y build. Falta revisión acotada
-independiente de esa corrección y auditoría final de alcance; no es aprobación por
-silencio.
+`ux-cuaderno-repasos-2026-10-11`. La revisión 0556063 encontró un P2 responsive;
+se corrigió y comprobó en dev/build. La revisión independiente de `138c481` no encontró
+defectos P0–P3 en 320/390 px, teclado o Escape. La elección de Cuaderno fue expresa;
+la valoración final de los refinamientos sigue pendiente.
 
 ## Revisión tras la elección de Cuaderno
 
@@ -134,8 +134,9 @@ comprobación independiente. No se volvió a investigar el curso ni extraer cat�
 
 El mapa `mapa-y-criterios.md` sirvió para la auditoría de contratos de Luna. La
 revisión 0556063 está recibida; su P2 responsive se corrigió y verificó en dev y
-build. Falta revisión independiente acotada de la corrección. Sol conserva las
-decisiones e integración, con ejecutora y revisor auxiliar separados.
+build. La revisión independiente `138c481` cerró ese hallazgo sin defectos P0–P3 dentro
+del alcance revisado. Sol conserva las decisiones e integración, con ejecutora y
+revisor auxiliar separados.
 La segunda auditoría de contratos está resuelta en `contratos-y-auditoria.md`.
 
 Se corrigió el rechazo de intentos por reloj retrocedido: campo opcional aditivo
@@ -144,10 +145,9 @@ memoria. Es compatible con snapshots v1 anteriores y con exportación/restauraci
 No se introduce una migración general ni se renumeran IDs. Orden local y restauración de logs compatibles quedaron probados sin ordenar por
 UUID; ramas divergentes se rechazan. Migraciones generales siguen pendientes.
 
-El P2 responsive encontrado por Luna en la revisión 0556063 está corregido y
-verificado en dev/build; resultados en `verificacion-repasos-aprendizaje.md`.
-La dirección Cuaderno fue elegida expresamente; los refinamientos no tienen aún
-aprobación final. Pendientes: revisión independiente acotada del cierre, auditoría
-final de alcance y valoración en uso. IME real, lector/zoom nativos, revisión
-lingüística/audio y migraciones/ledger ampliado siguen fuera de esta comprobación.
-No aprobar puertas por este documento ni repetir la comparación general.
+El alcance técnico local está implementado y auditado; el cierre responsive consta
+en `verificacion-repasos-aprendizaje.md`. La dirección Cuaderno fue elegida
+expresamente, pero los refinamientos no tienen aprobación final. Permanecen fuera
+de esta comprobación la valoración en uso, IME/lector/zoom reales, revisión humana
+lingüística/audio, migración/ledger ampliado, elegibilidad y curso completo. No
+repetir la comparación general.

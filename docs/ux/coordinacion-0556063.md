@@ -52,10 +52,15 @@ La corrección, build y 24 checks por cada entorno (dev/preview) están descrito
 Versión local recuperable de este cierre: etiqueta `ux-cuaderno-responsive-2026-10-12`;
 sin publicación.
 
-Organización vigente autorizada para el cierre: GPT-6.1 Sol principal/integrador,
-GPT-6 Luna High ejecutora de cambios acotados, y revisor auxiliar en chat separado.
-La regla histórica de escritor único/revisión de solo lectura quedó sustituida para
-este encargo. No se reabrió el alcance de producto. Próximo paso:
-revisión acotada independiente del cierre y auditoría final de alcance; conservar
-como límites explícitos IME real, lector/zoom nativos y revisión lingüística/audio.
-Goal existente activa, objetivo intacto; no declarada completa.
+La revisión independiente de `138c481` finalizó sin hallazgos P0–P3 en los recorridos
+responsive, Tab/Enter y Escape. Su perfil
+aislado mantuvo ocho intentos sintéticos; no envió respuestas ni generó eventos.
+No confundirlo con los siete eventos de la fixture del ejecutor. Informe actualizado:
+SHA-256 `ada98f7e2d2efcdfb8a1b74cf43eadd8ea9f168756d312b0321469a8b3ce07ae`.
+
+El alcance técnico local queda implementado y auditado. Organización de cierre:
+GPT-6.1 Sol coordina e integra, GPT-6 Luna High ejecuta tareas acotadas y Luna
+revisa desde chat separado. Quedan fuera de esta conclusión la valoración final,
+IME/lector/zoom reales, revisión humana lingüística/audio, migración y ledger
+ampliado, elegibilidad general y curso completo. Sol confirmará el gestor de goal
+después de guardar la integración documental.
