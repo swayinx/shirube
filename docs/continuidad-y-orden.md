@@ -2,6 +2,19 @@
 
 Actualizado: 2026-10-12, America/Lima.
 
+**Referencia de interfaz corregida y trabajo intermedio congelado (2026-10-12):**
+el usuario rechazó como referencia la sesión QA azul actual de Nihongo. La candidata
+roja comprobada es `6f22afb57e8e584ef97eabd6a979c0d1af70bc10`, padre directo del
+refactor `3106f164`; capturas y alcance corregido en
+[`comparación Nihongo`](ux/comparacion-nihongo-y-direccion.md). Se conserva, sin
+reset ni commit, una implementación intermedia de fichas/presentación en
+`src/App.tsx`, `src/proposal.css`, `src/views/Start.tsx`,
+`src/views/Curriculum.tsx`, `src/views/CurriculumLoader.tsx`, y archivos nuevos
+`src/views/StudyIntroduction.tsx`, `src/learning/study-presentation.ts`. Su base
+recuperable es `f70df84`. Solo pasó `npm run typecheck` antes de congelarse; no
+se hizo validación funcional, visual, `npm test` ni build. No tratarla como
+revisada ni seguirla integrando hasta alinear la dirección con la referencia roja.
+
 **Adición de vocabulario frecuente:** núcleo solicitado de aproximadamente 1000
 palabras y expresiones/oraciones útiles, con fuentes y contexto, integrado
 progresivamente. Requisito añadido a ux/ajustes-estudio-directo.md; no existe
