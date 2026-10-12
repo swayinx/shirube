@@ -3,6 +3,23 @@
 Actualizado: 2026-10-11, America/Lima.
 
 
+**Entrega posterior — P2, Repasos y Mi aprendizaje (2026-10-11):** leído el informe
+Luna de `671eb44`, conservado sin cambios. P2 reproducido en BODY y corregido con
+foco al buscador; recorrido completo por teclado conserva búsqueda y respuesta.
+Repasos distingue pendientes/próximos, repaso en curso y retorno al bloque incluso
+sin enviar. Mi aprendizaje agrupa objetivos/modalidades, apoyo, dictamen pendiente,
+fechas y detalles técnicos secundarios. Mismo motor, política v1, guardado y medios.
+Ver [resultados y pendientes](ux/verificacion-repasos-aprendizaje.md): 13 tests,
+build exit 0 (96.7 KiB / 200), siete comprobaciones de teclado, 37 de nuevas vistas
+y nueve del build local. Contextos aislados; ningún dato de prueba es progreso real.
+Punto recuperable: etiqueta local `ux-cuaderno-repasos-2026-10-11`.
+
+La goal existente fue reanudada por el usuario/sistema y `get_goal` confirmó
+`active`; conserva objetivo y avances. Siguiente: revisión auxiliar de esta entrega
+y valoración de refinamientos; resolver hallazgos y repetir solo lo afectado.
+No repetir A/B ni investigación. IME real, lector/zoom nativos y revisión lingüística
+siguen pendientes. Todo el material de muestra permanece borrador.
+
 **UX local — dirección Cuaderno elegida expresamente (2026-10-11):** el usuario
 prefiere Cuaderno y pide opciones sin ocupar otra pantalla y Curso por niveles y
 unidades. Esa respuesta resuelve la dependencia visual A/B anterior; no equivale
@@ -30,8 +47,9 @@ importación inválida, cuota y pantallas 390/320 px. Datos de prueba, no del us
 Resultados actuales y pendientes en [`ux/verificacion-cuaderno.md`](ux/verificacion-cuaderno.md).
 La comprobación de módulo/guardado demorado en dev y producción se documenta allí.
 
-Siguiente para la goal global: continuar el acabado de Repasos/Mi aprendizaje y
-revisar las modificaciones visuales en uso. IME real, lector de pantalla y revisión
+Estado anterior de la goal global: quedaba el acabado de Repasos/Mi aprendizaje.
+Ese tramo se implementó en la entrega posterior descrita arriba; quedan su revisión
+auxiliar y valoración en uso. IME real, lector de pantalla y revisión
 competente de japonés/audio siguen pendientes. Todas las muestras y ambos WAV
 siguen borradores; no hay curso completo disponible ni dominio acreditado.
 

@@ -8,7 +8,9 @@ comparado con referencias visuales. No continuar su acabado como si estuviera ap
 **Actualización UX posterior:** el rechazo descrito arriba corresponde al laboratorio
 anterior. El usuario eligió después Cuaderno. Ya es la entrada principal; opciones
 en panel y Curso por nivel/unidad se describen en `../ux/propuesta-y-decisiones.md`.
-Resultados y límites actuales en `../ux/verificacion-cuaderno.md`. No se aprueba el
+Resultados de Curso/opciones en `../ux/verificacion-cuaderno.md`; P2 corregido,
+Repasos y Mi aprendizaje integrados con sus límites en
+`../ux/verificacion-repasos-aprendizaje.md`. No se aprueba el
 contenido ni se sustituyen los contratos de P1 por esta decisión visual.
 
 ## Implementado

@@ -4,6 +4,29 @@
 Pidió mejorar opciones y separar Curso por niveles y unidades. La elección no
 aprueba automáticamente los refinamientos nuevos ni la revisión del contenido.
 
+## Repasos y Mi aprendizaje integrados
+
+Se conserva Cuaderno. Repasos usa filas de objetivos con modalidad y fecha,
+separando pendientes/próximos y un recuadro de repaso activo. La acción principal
+inicia o continúa un solo repaso. El retorno al bloque se ofrece también antes de
+enviar, explicando el descarte del texto del repaso y conservando el bloque previo.
+Inicio distingue «Tu repaso en curso» de «Tu bloque actual».
+
+Mi aprendizaje presenta una tarjeta por objetivo con la última respuesta, fecha,
+resultado y condiciones. Dos selectores nativos permiten ver pendientes/apoyos y
+modalidades. El historial por objetivo y los IDs/versiones quedan desplegables;
+el estado vacío no inventa progreso. La advertencia de respuestas sin dictamen
+es visible, sin ofrecer un botón de revisión humana inexistente. No se infieren
+fechas de ayuda individuales a partir del booleano del evento.
+
+Tipografía, roles semánticos y espaciado siguen Cuaderno. Encabezados serif,
+contenido japonés con la fuente existente, ancho 900 px; filas apiladas a pantalla
+estrecha, tarjetas con texto ajustable y foco visible. Los detalles técnicos no
+son necesarios para decidir qué repasar o leer una respuesta. Capturas y pruebas
+actuales: `verificacion-repasos-aprendizaje.md`; etiqueta estable
+`ux-cuaderno-repasos-2026-10-11`. Pendiente revisión auxiliar/valoración posterior,
+no aprobación por silencio.
+
 ## Revisión tras la elección de Cuaderno
 
 - Entrada principal: `http://127.0.0.1:5173/`. Se conserva el enlace A por compatibilidad.
@@ -42,9 +65,10 @@ su condición antigua de «pendiente de elegir» queda sustituida por esta decis
   datos y estudio. Es una alternativa de composición, no otro producto.
 - Laboratorio anterior: http://127.0.0.1:5173/?laboratorio=1 . Se conserva para comparación funcional.
 
-Inicio y estudio constituyen la propuesta representativa. Curso, muestras, repasos,
-registro y datos siguen siendo superficies funcionales del piloto, con adaptación
-mínima al contenedor. No se presentan como acabado aprobado. Ambas alternativas
+En la primera propuesta, Inicio/estudio eran las superficies visuales representativas
+y las restantes conservaban adaptación mínima. Las entregas posteriores descritas
+arriba refinan Curso, opciones, Repasos y Mi aprendizaje. No se presentan como
+acabado aprobado por silencio. Ambas alternativas
 comparten motor y origen de IndexedDB: cambiar de propuesta no crea otra persona.
 
 Capturas en `output/playwright/ux-cuaderno-desktop.png`, `ux-enfoque-desktop.png`,
@@ -117,7 +141,7 @@ No se introduce una migración general ni se renumeran IDs. Orden local y restau
 UUID; ramas divergentes se rechazan. Migraciones generales siguen pendientes.
 
 Pendientes: valoración de los refinamientos, prueba humana IME/lector de pantalla,
-revisión lingüística/pronunciación, migraciones/ledger ampliado, acabado de Repasos/Mi aprendizaje y posibles refinamientos del curso.
+revisión lingüística/pronunciación, migraciones/ledger ampliado y posibles refinamientos del curso. Repasos/Mi aprendizaje ya tienen acabado Cuaderno y pruebas acotadas; su revisión posterior sigue pendiente.
 Auditoría de contratos recibida; fallos y restauración comprobados en navegador.
 Resultados reproducibles se registran en `verificacion.md`; no aprobar puertas por
-este documento. Siguiente: continuar las superficies restantes con Cuaderno; no repetir la comparación general.
+este documento. Siguiente: revisar la entrega estable y resolver hallazgos concretos; no repetir la comparación general.
