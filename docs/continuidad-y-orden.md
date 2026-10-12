@@ -19,6 +19,16 @@ y `output/playwright/learning-route-*`. La versión local se guarda bajo
 `ux-ruta-cuaderno-2026-10-12` para revisión independiente; esto no aprueba el curso
 ni los materiales. IME nativo y revisión lingüística humana siguen pendientes.
 
+**Auditoría independiente de la ruta (2026-10-12):** revisión del commit
+`e3dfd446e89b9d29b8379a58d19e543e3f307a55`, sin defectos P0–P3 reproducibles en
+el alcance inspeccionado; reutilizó las 60 comprobaciones y capturas, sin repetir
+tests ni build. Informe íntegro en [informe Luna](ux/informe-luna.md), SHA-256
+`751c764804bee41b259f58e047b83f1cfb227a0663d73f0d8794e96964a0db76`; cierre
+local en `ux-ruta-cuaderno-auditada-2026-10-12`, sin publicación. El material sigue
+siendo borrador. No se comprobaron IME ni zoom nativos, revisión lingüística humana
+ni aprobación visual del usuario; la auditoría tampoco evaluó otros módulos,
+política de memoria o backups.
+
 **Adición de vocabulario frecuente:** núcleo solicitado de aproximadamente 1000
 palabras y expresiones/oraciones útiles, con fuentes y contexto, integrado
 progresivamente. Requisito añadido a ux/ajustes-estudio-directo.md; no existe
