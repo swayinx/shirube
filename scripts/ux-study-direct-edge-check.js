@@ -36,13 +36,13 @@ async page => {
     const afterModes={response:await field.inputValue(),modes:modeDuringQueue,status:await delayed.locator('p.status').textContent()};check(afterModes.response==='nあ'&&modeDuringQueue.join(',')==='latin,hiragana',`El ACK viejo de n no restaura su buffer tras Hiragana→Latinas→Hiragana: ${JSON.stringify(afterModes)}`);
     check(await delayed.locator('p.status').textContent()==='Guardando…','Hay ACKs readwrite demorados pendientes antes de Enter');
     const beforeEnter=await readFrom(delayed);check(beforeEnter.events.length===0,'Aún no se creó intento antes de Enter');
-    await field.press('Enter');await delayed.getByRole('heading',{name:/Bien|Revisa tu respuesta|Necesita revisión|No lo sé/}).waitFor();await waitSaved(delayed);
+    await field.press('Enter');await delayed.getByRole('heading',{name:/Correcto|Revisa tu respuesta|Necesita revisión|No lo sé/}).waitFor();await waitSaved(delayed);
     const afterEnter=await readFrom(delayed);
     check(afterEnter.events.length===1&&afterEnter.events[0].response==='nあ','Enter antes del ACK guarda exactamente un intento con el texto literal y sin duplicarlo');
     check(afterEnter.session.response==='nあ'&&afterEnter.session.inputMode==='hiragana'&&!afterEnter.session.pendingLatin,'La última selección Hiragana y la respuesta quedan confirmadas sin reactivar buffer obsoleto');
     check(await delayed.evaluate(()=>window.__delayedAckCount>=5),'El perfil aplicó ACK de 100 ms a varias transacciones readwrite');
     const delayedResult={attemptCount:afterEnter.events.length,response:afterEnter.events[0].response,outcome:afterEnter.events[0].outcome,inputMode:afterEnter.session.inputMode,pendingLatin:afterEnter.session.pendingLatin,delayedReadwriteAcks:await delayed.evaluate(()=>window.__delayedAckCount),staleResponseAck,firstModeAck,staleAckDeliveredBeforeModeAck:await delayed.evaluate(([responseId,modeId])=>window.__delayedAckDelivered.indexOf(responseId)<window.__delayedAckDelivered.indexOf(modeId),[staleResponseAck,firstModeAck]),modeVisibleDuringPending:modeDuringQueue,modeAfterAck:afterEnter.session.inputMode};
-    await delayed.getByRole('button',{name:'Continuar',exact:true}).click();await delayed.getByLabel('Tu respuesta escrita').waitFor();await waitSaved(delayed);
+    await delayed.locator('.feedback button.primary').click();await delayed.locator('#response').waitFor();await waitSaved(delayed);
     const nextField=delayed.locator('#response'),nextMode=delayed.getByLabel('Modo de escritura');await nextField.focus();await delayed.keyboard.type('a',{delay:0});await delayed.waitForFunction(()=>document.querySelector('#response')?.value==='あ');
     await nextMode.selectOption('katakana');await nextMode.selectOption('latin');await nextMode.selectOption('hiragana');
     await delayed.keyboard.type('mizu',{delay:0});await delayed.waitForFunction(()=>document.querySelector('#response')?.value==='あみず');
@@ -59,7 +59,7 @@ async page => {
     check(longMetrics.scrollWidth<=longMetrics.clientWidth,'320: una respuesta larga no provoca desborde horizontal');
     check(await longField.inputValue()===longText&&await longField.evaluate(e=>e.selectionStart===e.value.length),'320: teclado y respuesta larga conservan saltos y llegan al final');
     check(await longField.evaluate(e=>e.scrollHeight>e.clientHeight&&e.scrollTop>0),'320: el texto largo sigue accesible dentro del campo con cursor al final');
-    await longPage.reload();await longPage.getByRole('button',{name:'Continuar',exact:true}).click();await longPage.getByLabel('Tu respuesta escrita').waitFor();
+    await longPage.reload();await longPage.getByRole('button',{name:'Continuar',exact:true}).click();await longPage.locator('#response').waitFor();
     check(await longPage.locator('#response').inputValue()===longText,'La recarga restaura exactamente la respuesta larga multilínea');
     const longReload=longPage.locator('#response');await longReload.focus();await longPage.keyboard.press('Control+End');
     await longPage.getByRole('button',{name:'Consultar ayuda',exact:true}).click();await longPage.getByRole('heading',{name:'Ayuda consultada'}).waitFor();
@@ -70,8 +70,8 @@ async page => {
     check(scaledMetrics.scrollWidth<=scaledMetrics.clientWidth,'640x450: simulación de reflow al 200% sin desborde horizontal');
     const checkButton=longPage.getByRole('button',{name:'Comprobar respuesta',exact:true});await checkButton.scrollIntoViewIfNeeded();
     check(await checkButton.isVisible(),'640x450: Comprobar se puede alcanzar con scroll');
-    await checkButton.click();await longPage.getByRole('heading',{name:/Bien|Revisa tu respuesta|Necesita revisión|No lo sé/}).waitFor();await waitSaved(longPage);
-    const continueButton=longPage.getByRole('button',{name:'Continuar',exact:true});await continueButton.scrollIntoViewIfNeeded();
+    await checkButton.click();await longPage.getByRole('heading',{name:/Correcto|Revisa tu respuesta|Necesita revisión|No lo sé/}).waitFor();await waitSaved(longPage);
+    const continueButton=longPage.locator('.feedback button.primary');await continueButton.scrollIntoViewIfNeeded();
     let feedbackMetrics=await pageMeasure(longPage,'640x450 feedback');observed.push(feedbackMetrics);
     check(await continueButton.isVisible()&&feedbackMetrics.continue.top>=0&&feedbackMetrics.continue.bottom<=450,'640x450: feedback y Continuar son alcanzables y no se recortan');
     check(feedbackMetrics.scrollWidth<=feedbackMetrics.clientWidth,'El feedback largo no crea desborde horizontal');
