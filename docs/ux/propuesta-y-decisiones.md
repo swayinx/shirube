@@ -24,8 +24,10 @@ contenido japonés con la fuente existente, ancho 900 px; filas apiladas a panta
 estrecha, tarjetas con texto ajustable y foco visible. Los detalles técnicos no
 son necesarios para decidir qué repasar o leer una respuesta. Capturas y pruebas
 actuales: `verificacion-repasos-aprendizaje.md`; etiqueta estable
-`ux-cuaderno-repasos-2026-10-11`. Pendiente revisión auxiliar/valoración posterior,
-no aprobación por silencio.
+`ux-cuaderno-repasos-2026-10-11`. La revisión auxiliar 0556063 encontró un P2
+responsive a 320 px; se corrigió y comprobó en dev y build. Falta revisión acotada
+independiente de esa corrección y auditoría final de alcance; no es aprobación por
+silencio.
 
 ## Revisión tras la elección de Cuaderno
 
@@ -130,9 +132,11 @@ comprobación independiente. No se volvió a investigar el curso ni extraer cat�
 
 ## Contratos y siguientes comprobaciones
 
-El mapa `mapa-y-criterios.md` está listo para la auditoría de contratos de Luna.
-El principal sigue siendo el único escritor de código. Se recibió y contrastó esa
-segunda auditoría; su resolución está en `contratos-y-auditoria.md`.
+El mapa `mapa-y-criterios.md` sirvió para la auditoría de contratos de Luna. La
+revisión 0556063 está recibida; su P2 responsive se corrigió y verificó en dev y
+build. Falta revisión independiente acotada de la corrección. Sol conserva las
+decisiones e integración, con ejecutora y revisor auxiliar separados.
+La segunda auditoría de contratos está resuelta en `contratos-y-auditoria.md`.
 
 Se corrigió el rechazo de intentos por reloj retrocedido: campo opcional aditivo
 `clockDoubt: true`, fecha observada conservada, independencia falsa y exclusión de
@@ -140,8 +144,10 @@ memoria. Es compatible con snapshots v1 anteriores y con exportación/restauraci
 No se introduce una migración general ni se renumeran IDs. Orden local y restauración de logs compatibles quedaron probados sin ordenar por
 UUID; ramas divergentes se rechazan. Migraciones generales siguen pendientes.
 
-Pendientes: valoración de los refinamientos, prueba humana IME/lector de pantalla,
-revisión lingüística/pronunciación, migraciones/ledger ampliado y posibles refinamientos del curso. Repasos/Mi aprendizaje ya tienen acabado Cuaderno y pruebas acotadas; su revisión posterior sigue pendiente.
-Auditoría de contratos recibida; fallos y restauración comprobados en navegador.
-Resultados reproducibles se registran en `verificacion.md`; no aprobar puertas por
-este documento. Siguiente: revisar la entrega estable y resolver hallazgos concretos; no repetir la comparación general.
+El P2 responsive encontrado por Luna en la revisión 0556063 está corregido y
+verificado en dev/build; resultados en `verificacion-repasos-aprendizaje.md`.
+La dirección Cuaderno fue elegida expresamente; los refinamientos no tienen aún
+aprobación final. Pendientes: revisión independiente acotada del cierre, auditoría
+final de alcance y valoración en uso. IME real, lector/zoom nativos, revisión
+lingüística/audio y migraciones/ledger ampliado siguen fuera de esta comprobación.
+No aprobar puertas por este documento ni repetir la comparación general.

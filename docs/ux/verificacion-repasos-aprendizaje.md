@@ -82,13 +82,39 @@ legibilidad japonesa, espaciado, foco, paneles y fechas. Se conservan tipografí
 roles semánticos y composición Cuaderno. La evidencia mide ausencia de desbordamiento
 horizontal a 320/390; no acredita todos los dispositivos ni lector de pantalla.
 
-**Siguiente acción:** Luna puede revisar la etiqueta estable indicada arriba, con
-prioridad en retorno antes/después de enviar, foco de reset, filtros y condiciones
-de evidencia. Escribir únicamente en su informe. El principal resolverá hallazgos
-y repetirá solo los recorridos afectados. Tras guardar la versión estable, coordinará
-directamente con el chat Luna existente, con autorización expresa del usuario.
-La dirección Cuaderno fue elegida expresamente; estos refinamientos no se declaran
-aprobados por silencio y todavía no tienen revisión auxiliar posterior.
+## Cierre de la revisión 0556063: navegación a 320 px
+
+Versión local recuperable: etiqueta `ux-cuaderno-responsive-2026-10-12`; sin
+publicación. Se conserva la versión previa `ux-cuaderno-repasos-2026-10-11`.
+
+La revisión auxiliar recibió el informe en `informe-luna.md` (SHA-256
+`68171cc51c9ce1492ea559f6935085ce5a8b5317636ac79fd653c2694ce04b4e`, conservado
+intacto) y encontró un P2 reproducible: a 320 px, Repasos y Mi aprendizaje tenían
+desborde horizontal con scrollbar clásico. Luna midió `scrollWidth=312` y
+`clientWidth=305` (7 px). Nuestra RED independiente en
+`output/playwright/scrollbar-red.txt` midió `innerWidth=320`, `clientWidth=305`,
+`scrollWidth=306` (1 px) y conserva la navegación previa al parche.
+
+El parche compartido reorganiza las cuatro opciones de navegación en una cuadrícula
+2×2 hasta 360 px y mantiene blancos de 44 px. El checker usa Chromium con
+`--hide-scrollbars` retirado (`scrollbars.config.json`) para acreditar barra vertical
+real: `clientWidth < innerWidth`; también exige `scrollWidth <= clientWidth` y cuatro
+botones completos. Dev 5173 y preview del build 5174 pasan 24 comprobaciones cada
+uno en 320/390/1280 px, con teclado Tab/Enter, Escape y conservación de sesión,
+reanudación y siete eventos. Resultados: `scrollbar-dev-green.txt` y
+`scrollbar-prod-green.txt`; capturas 320 px: `scrollbar-repasos-build.png` y
+`scrollbar-aprendizaje-build.png`. Ambas capturas se inspeccionaron visualmente.
+
+`npm run build` terminó con exit 0 y presupuesto inicial 96.7 KiB gzip / 200 KiB;
+transcript con `BUILD_EXIT=0` en `output/playwright/scrollbar-build.txt`.
+Las comprobaciones anteriores de 37/9 no se repitieron. La prueba anterior basada
+solo en `scrollWidth <= innerWidth` con barras ocultas no acreditaba barra clásica
+visible; esta evidencia añade esa condición. No se ejecutó `npm test`.
+
+La revisión 0556063 queda recibida; este P2 está corregido y verificado. Falta una
+revisión acotada independiente de la corrección y la auditoría final de alcance.
+El usuario eligió expresamente la dirección Cuaderno; estos refinamientos todavía
+no tienen aprobación final.
 
 IME japonés real, lector de pantalla y zoom nativo siguen sin comprobar. No hay
 workflow de dictamen humano, ledger individual de ayudas/audio, migración general,

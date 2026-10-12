@@ -16,10 +16,10 @@ async page=>{
     check(await p.locator('.unit-detail').count()===1,'Producción: opciones conserva unidad y retorno');
     await p.getByRole('button',{name:'Unidades de N5'}).click();await p.getByRole('button',{name:'Todos los niveles'}).click();
     await p.locator('[id="course-level-F"]').click();await p.locator('[id="course-unit-F.05"]').click();await p.locator('.unit-content table').waitFor();
-    check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Producción 390px: detalle con tabla sin desbordar la página');
+    check(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'Producción 390px: detalle con tabla sin desbordar la página');
     await p.screenshot({path:'output/playwright/cuaderno-unidad-tabla-390.png',fullPage:true,animations:'disabled'});
     await p.setViewportSize({width:320,height:844});
-    check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Producción 320px: detalle con tabla sin desbordar la página');
+    check(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'Producción 320px: detalle con tabla sin desbordar la página');
     const table=p.getByRole('table',{name:'Tabla de referencia'});
     check(await table.evaluate(e=>e.scrollWidth>e.clientWidth),'Producción 320px: tabla conserva filas legibles en su región desplazable');
     await table.focus();await p.keyboard.press('ArrowRight');await p.waitForFunction(()=>document.querySelector('.unit-content table').scrollLeft>0);

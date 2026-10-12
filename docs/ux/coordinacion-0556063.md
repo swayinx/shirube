@@ -1,12 +1,16 @@
-# Coordinación de la revisión de 0556063
+# Coordinación de la revisión de 0556063 y resolución del P2
 
 2026-10-11, America/Lima; registro inicial 2026-10-12 04:47:29 UTC.
 Documento de seguimiento independiente; no modifica la entrega congelada.
 
-El usuario autorizó coordinación directa con el chat Luna existente
+**Registro histórico de la revisión 0556063, antes de la organización actual.** El
+principal era el único escritor/integrador y Luna debía entregar solo el informe;
+esa restricción fue sustituida para el encargo posterior descrito al final. El
+usuario autorizó coordinación directa con el chat Luna existente
 «Investiga referencias de UI para», ID `01a12d4f-0d1b-7503-aa7b-9ffd04787ec8`,
 mediante send_message_to_thread/wait_threads. No crear otros agentes/chats ni
-cambiar modelo. Principal: único escritor/integrador de código. Luna: solo informe.
+cambiar modelo durante esa revisión histórica. Sol fue principal/integrador; Luna,
+revisora de solo lectura.
 
 ## Despacho y versión
 
@@ -35,11 +39,23 @@ El turno produjo cambios y evidencia verificable; no es una espera basada solo e
 intención. Cuando el resultado de Luna sea necesario, esperar el chat confirmado
 con el cursor, evitando sondeos del archivo o repetir la investigación.
 
-## Pendiente para cerrar este tramo
+## Resultado y siguiente tramo
 
-Recibir hallazgos, reproducir/corregir los concretos y repetir solo lo afectado.
-Conservar informe y guardar nueva versión estable si cambia la implementación.
-Actualizar continuidad/auditoría después del resultado; no declarar conformidad
-auxiliar antes de recibirla. La valoración visual final y los límites de IME real,
-lector/zoom nativos y revisión lingüística permanecen separados de las pruebas.
+La revisión se completó en `informe-luna.md`. Encontró un P2 de navegación a 320 px:
+Repasos/Mi aprendizaje desbordaban con scrollbar clásico. Luna midió
+`scrollWidth=312`, `clientWidth=305` (7 px); la RED independiente de nuestra
+reproducción midió 306/305 (1 px). El informe quedó intacto (SHA-256
+`68171cc51c9ce1492ea559f6935085ce5a8b5317636ac79fd653c2694ce04b4e`).
+La corrección, build y 24 checks por cada entorno (dev/preview) están descritos en
+`verificacion-repasos-aprendizaje.md`; transcript de build, RED/GREEN y capturas se guardan en
+`output/playwright/scrollbar-*`. El defecto está reproducido, corregido y verificado.
+Versión local recuperable de este cierre: etiqueta `ux-cuaderno-responsive-2026-10-12`;
+sin publicación.
+
+Organización vigente autorizada para el cierre: GPT-6.1 Sol principal/integrador,
+GPT-6 Luna High ejecutora de cambios acotados, y revisor auxiliar en chat separado.
+La regla histórica de escritor único/revisión de solo lectura quedó sustituida para
+este encargo. No se reabrió el alcance de producto. Próximo paso:
+revisión acotada independiente del cierre y auditoría final de alcance; conservar
+como límites explícitos IME real, lector/zoom nativos y revisión lingüística/audio.
 Goal existente activa, objetivo intacto; no declarada completa.

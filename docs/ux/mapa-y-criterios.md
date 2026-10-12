@@ -19,7 +19,11 @@ adaptativo, aprendizaje por bloques, evidencia/memoria y flujo multimedia. El
 informe auxiliar es `informe-luna.md`: leído y contrastado directamente; ver
 `propuesta-y-decisiones.md`. Su auditoría de contratos se recibió y contrastó; decisiones en
 `contratos-y-auditoria.md`.
-El principal modifica código; Luna escribe exclusivamente su informe.
+En la revisión 0556063, Luna encontró el P2 responsive; el principal lo reprodujo y
+preparó su corrección antes de la organización posterior. Para este cierre, se
+autorizó a GPT-6 Luna High a implementar cambios acotados de código/documentación,
+con GPT-6.1 Sol como principal e integrador y un revisor auxiliar en chat separado.
+Consultar continuidad para el estado actual.
 
 ## Estructura de navegación propuesta
 
@@ -102,10 +106,11 @@ cubrir primero inicio/estudio y sus estados, antes de extenderla a todo el produ
 Puede reutilizar motor/guardado desde la primera muestra navegable, sin llamar
 aprobado al diseño. El laboratorio anterior permanece recuperable en Git.
 
-Luna puede contrastar el mapa y registrar en su informe datos/eventos que faltan,
-con rutas y reproducciones. No modificar el mapa ni código. El principal resolverá
-contradicciones y mantendrá un único contrato. No esperar al acabado visual para
-examinar pérdida de datos, reloj o atribución de evidencia.
+En la ronda de revisión 0556063, Luna contrastó el mapa y registró hallazgos en su
+informe; no editó mapa ni código. La instrucción posterior autoriza cambios acotados
+de implementación/documentación por una ejecutora separada, sin rehacer este mapa;
+el principal mantiene los contratos y resuelve contradicciones. No esperar al acabado
+visual para examinar pérdida de datos, reloj o atribución de evidencia.
 
 ## Puertas y estado de esta goal
 
@@ -120,5 +125,7 @@ examinar pérdida de datos, reloj o atribución de evidencia.
   repaso y recuperación. Curso, opciones, Repasos y Mi aprendizaje extendidos a Cuaderno. Retorno sin enviar/tras feedback, recarga y respaldo comprobados; ver `verificacion-repasos-aprendizaje.md`.
 - E5: dirección visual elegida; refinamientos, revisión competente y prueba humana pendientes.
 
-Ninguna puerta se aprueba por redactar este mapa. Siguiente: preparar decisiones de
-revisión auxiliar de la entrega estable `ux-cuaderno-repasos-2026-10-11` y valoración de refinamientos. Mantener los límites humanos documentados.
+Ninguna puerta se aprueba por redactar este mapa. La revisión 0556063 detectó el
+P2 responsive a 320 px; la corrección está implementada y verificada en dev/build.
+Siguiente: revisión acotada independiente del cierre y auditoría final de alcance.
+Mantener los límites humanos documentados.

@@ -31,9 +31,9 @@ async page => {
     await p.getByLabel('Mostrar intentos').selectOption('pending');
     check(await p.locator('.evidence-card').count()===1&&(await p.locator('.recorded-response').first().innerText())==='ご注文をお願いします','Filtro de pendientes funciona en el bundle');
     await p.setViewportSize({width:320,height:844});
-    check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Mi aprendizaje a 320 px en producción sin desbordamiento');
+    check(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'Mi aprendizaje a 320 px en producción sin desbordamiento');
     await button('Repasos').click();
-    check(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'Repasos a 320 px en producción sin desbordamiento');
+    check(await p.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth),'Repasos a 320 px en producción sin desbordamiento');
     await button('Curso').click();await p.locator('#course-level-F').click();
     const search=p.getByRole('searchbox',{name:'Buscar unidad en Fundamentos'});
     await search.fill('no-existe');await p.keyboard.press('Tab');await p.keyboard.press('Enter');
