@@ -1,10 +1,12 @@
 import { units, questionFor, unitFor, type Unit } from './content';
+import { responseSpec, type InputMode } from './study-contract';
+import { validPendingLatin, type PendingLatinBuffer } from './input-conversion';
 export const POLICY = 'shirube-pilot-intervals-v1';
 const DAY = 86400000;
 export type Outcome = 'correct' | 'incorrect' | 'pending' | 'unknown';
 export type Attempt = { id: string; questionId: string; contentRevision: 1; objective: string; modality: string; at: string; clockDoubt?: true; response: string; outcome: Outcome; independent: boolean; assisted: boolean; correction: boolean; mode: 'study' | 'review'; evaluator: 'exact-pilot-v1'; policy: typeof POLICY; lab: true };
 export type Feedback = { outcome: Outcome; independent: boolean; text: string };
-export type Session = { unitId: string; phase: 'explanation' | 'guided' | 'independent' | 'complete'; index: number; response: string; helped: boolean; played: boolean; feedback: Feedback | null; reviewQuestionId: string | null };
+export type Session = { unitId: string; phase: 'explanation' | 'guided' | 'independent' | 'complete'; index: number; response: string; inputMode?: InputMode; pendingLatin?: PendingLatinBuffer; helped: boolean; played: boolean; feedback: Feedback | null; reviewQuestionId: string | null };
 export type Snapshot = { schemaVersion: 1; profileId: string; revision: number; events: Attempt[]; session: Session; resume: Session | null; theme: string };
 export const freshSession = (unitId = units[0].id): Session => ({ unitId, phase: 'explanation', index: 0, response: '', helped: false, played: false, feedback: null, reviewQuestionId: null });
 export const freshSnapshot = (): Snapshot => ({ schemaVersion: 1, profileId: crypto.randomUUID(), revision: 0, events: [], session: freshSession(), resume: null, theme: 'papel' });
@@ -97,6 +99,17 @@ export function decodeSnapshot(value: unknown): Snapshot {
 function validateSession(session: Session) {
   const unit = units.find(u => u.id === session?.unitId);
   if (!unit || !['explanation','guided','independent','complete'].includes(session.phase) || !Number.isSafeInteger(session.index) || session.index < 0 || session.index >= unit.questions.length || typeof session.response !== 'string' || typeof session.helped !== 'boolean' || typeof session.played !== 'boolean' || (session.reviewQuestionId !== null && !unit.questions.some(q => q.id === session.reviewQuestionId))) throw new Error('Sesión incompatible; conserva el respaldo para recuperación.');
+  if (session.inputMode !== undefined) {
+    const q = questionFor(session.reviewQuestionId ?? unit.questions[session.index].id)!;
+    const language = responseSpec(q.id).language;
+    if (!['hiragana','katakana','latin'].includes(session.inputMode) || (language !== 'ja' && session.inputMode !== 'latin')) throw new Error('Modo de entrada inválido para esta respuesta.');
+  }
+  if (session.pendingLatin !== undefined) {
+    const q=questionFor(session.reviewQuestionId ?? unit.questions[session.index].id)!;
+    const mode=session.inputMode ?? responseSpec(q.id).defaultMode;
+    const buffer=session.pendingLatin;
+    if (responseSpec(q.id).language!=='ja' || mode==='latin' || !Number.isSafeInteger(buffer?.start) || buffer.start<0 || typeof buffer.text!=='string' || !buffer.text || buffer.start+buffer.text.length>session.response.length || session.response.slice(buffer.start,buffer.start+buffer.text.length)!==buffer.text || !validPendingLatin(buffer.text,mode)) throw new Error('Buffer romaji pendiente inválido; conserva el respaldo para recuperación.');
+  }
   if (session.feedback !== null && (!['correct','incorrect','pending','unknown'].includes(session.feedback?.outcome) || typeof session.feedback.text !== 'string' || typeof session.feedback.independent !== 'boolean')) throw new Error('Feedback inválido.');
 }
 function validateEvent(e: Attempt, ids: Set<unknown>) {
