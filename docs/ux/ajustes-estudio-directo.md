@@ -270,3 +270,12 @@ una medida de viewport. Sol revisó el diff y las capturas y aceptó la integrac
 técnica para auditoría independiente, sin aprobar la presentación visual. Versión
 estable local: commit y etiqueta `ux-estudio-claro-2026-10-12`, sin publicación. El
 contenido sigue en borrador y la valoración visual del usuario queda pendiente.
+
+Auditoría independiente de claridad: no encontró defectos P0–P3 reproducibles en
+Inicio, estudio, cancelación del Laboratorio de pruebas ni Escape. Reutilizó las
+evidencias existentes, sin repetir suites ni build. El alcance no incluyó IME/zoom
+nativos, glifo renderizado, revisión lingüística ni evaluación con usuarios. Informe:
+[`informe Luna`](informe-luna.md), SHA-256
+`95cd42eb6c20ff1c84a4f14abddf9c231f5ca8487a6e2cf5403db57de8e53a4f`. La auditoría
+no constituye aprobación visual; valoración del usuario y revisión editorial siguen
+pendientes, y el material conserva su estado de borrador.
