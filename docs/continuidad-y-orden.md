@@ -2,22 +2,23 @@
 
 Actualizado: 2026-10-12, America/Lima.
 
-**Cierre de revisión 0556063 — P2 responsive corregido (2026-10-12):** la revisión
-de Luna se recibió en `docs/ux/informe-luna.md` y se preservó intacta (SHA-256
-`68171cc51c9ce1492ea559f6935085ce5a8b5317636ac79fd653c2694ce04b4e`). Encontró
-desborde horizontal en Repasos y Mi aprendizaje a 320 px con barra vertical clásica;
-Luna midió `scrollWidth=312`, `clientWidth=305` (7 px). Nuestra RED separada midió
-306/305 (1 px). El parche compartido reorganiza la navegación en 2×2 hasta 360 px, con
-blancos de 44 px. RED conserva las métricas antes del parche; GREEN valida dev y
-preview del build con `clientWidth < innerWidth`, `scrollWidth <= clientWidth`, cuatro
-destinos, teclado/Escape y siete eventos sin cambio. Build exit 0, 96.7 KiB gzip /
-200 KiB. Ver `ux/verificacion-repasos-aprendizaje.md`. Versión local recuperable:
-etiqueta `ux-cuaderno-responsive-2026-10-12`; sin publicación.
-Organización: Sol principal/integrador, Luna ejecutora de alcance acotado y revisor
-auxiliar separado. Siguiente: revisión acotada independiente y auditoría final de
-alcance; goal activa, material borrador.
-
-
+**Integración final del alcance técnico local (2026-10-12):** Luna encontró el P2
+responsive en su revisión de `0556063`; el informe de entonces tenía SHA-256
+`68171cc51c9ce1492ea559f6935085ce5a8b5317636ac79fd653c2694ce04b4e`. La corrección
+quedó integrada en `138c481`. El hallazgo era desborde horizontal en Repasos y Mi
+aprendizaje a 320 px con barra vertical clásica. Luna midió
+`scrollWidth=312`, `clientWidth=305` (7 px); nuestra RED separada midió
+306/305 (1 px). El parche organiza navegación en 2×2 hasta 360 px, con blancos de
+44 px. GREEN valida dev/preview con barra clásica visible, cuatro destinos,
+teclado/Escape y siete eventos intactos. Build exit 0, 96.7 KiB gzip / 200 KiB.
+La revisión independiente de `138c481` no encontró defectos P0–P3 en 320/390 px, Tab/Enter
+o Escape. Su perfil aislado conservó ocho intentos sintéticos; es distinto de la
+fixture del ejecutor con siete eventos. Informe SHA-256 actual:
+`ada98f7e2d2efcdfb8a1b74cf43eadd8ea9f168756d312b0321469a8b3ce07ae`. Ver
+`ux/verificacion-repasos-aprendizaje.md`. Versión recuperable:
+`ux-cuaderno-responsive-2026-10-12`; sin publicación. Cierre técnico verificado;
+Sol confirmará el estado del gestor de goal al terminar la integración. La valoración
+final y los límites humanos/editoriales siguen pendientes; las muestras son borrador.
 **Entrega posterior — P2, Repasos y Mi aprendizaje (2026-10-11):** leído el informe
 Luna de `671eb44`, conservado sin cambios. P2 reproducido en BODY y corregido con
 foco al buscador; recorrido completo por teclado conserva búsqueda y respuesta.
@@ -29,10 +30,10 @@ build exit 0 (96.7 KiB / 200), siete comprobaciones de teclado, 37 de nuevas vis
 y nueve del build local. Contextos aislados; ningún dato de prueba es progreso real.
 Punto recuperable anterior: etiqueta local `ux-cuaderno-repasos-2026-10-11`.
 
-La goal existente fue reanudada por el usuario/sistema y `get_goal` confirmó
-`active`; conserva objetivo y avances. La revisión 0556063 está recibida y su P2
-responsive está implementado y verificado; falta revisión acotada de la corrección
-y auditoría final de alcance. Resolver hallazgos y repetir solo lo afectado.
+La última consulta de la goal existente confirmó `active`; Sol confirmará el estado
+del gestor al terminar la integración documental. La revisión `138c481` cerró la auditoría
+técnica del responsive sin hallazgos P0–P3 dentro de su alcance. No extender esta
+conclusión a los límites humanos/editoriales indicados abajo.
 No repetir A/B ni investigación. IME real, lector/zoom nativos y revisión lingüística
 siguen pendientes. Todo el material de muestra permanece borrador.
 

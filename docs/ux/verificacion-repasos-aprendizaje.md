@@ -111,12 +111,22 @@ Las comprobaciones anteriores de 37/9 no se repitieron. La prueba anterior basad
 solo en `scrollWidth <= innerWidth` con barras ocultas no acreditaba barra clásica
 visible; esta evidencia añade esa condición. No se ejecutó `npm test`.
 
-La revisión 0556063 queda recibida; este P2 está corregido y verificado. Falta una
-revisión acotada independiente de la corrección y la auditoría final de alcance.
-El usuario eligió expresamente la dirección Cuaderno; estos refinamientos todavía
-no tienen aprobación final.
+## Revisión independiente de la versión 138c481
 
-IME japonés real, lector de pantalla y zoom nativo siguen sin comprobar. No hay
-workflow de dictamen humano, ledger individual de ayudas/audio, migración general,
-elegibilidad curricular ni sincronización. Ninguna muestra o WAV pasa de borrador.
-La goal global permanece activa: no se declara completa por estas pruebas.
+La revisión independiente comprobó el preview estable en 320/390 px con barra
+clásica, cuatro botones completos, Tab/Enter a los destinos y retorno de foco tras
+Escape. No encontró defectos P0–P3 dentro de ese alcance. Su perfil aislado conservó
+ocho intentos sintéticos antes y después; el revisor no envió respuestas ni generó
+eventos. Es un perfil distinto de la fixture del ejecutor, que contenía siete
+eventos sin cambios. El dictamen está en `informe-luna.md`, SHA-256 actual
+`ada98f7e2d2efcdfb8a1b74cf43eadd8ea9f168756d312b0321469a8b3ce07ae`.
+
+El alcance técnico local de esta entrega queda implementado y auditado; la revisión
+La revisión `138c481` no repitió los 24 casos de dev/preview, pruebas, build ni generadores. El usuario
+eligió Cuaderno expresamente; los refinamientos no tienen aprobación final.
+
+Siguen pendientes IME japonés real, lector de pantalla, zoom nativo, revisión humana
+de japonés/audio, valoración final de refinamientos, ledger ampliado, migración,
+elegibilidad curricular y sincronización. Ninguna muestra o WAV pasa de borrador.
+El cierre técnico no convierte el piloto en curso completo ni aprobación editorial;
+Sol confirmará el estado del gestor de goal tras la integración documental.

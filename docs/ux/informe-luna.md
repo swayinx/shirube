@@ -168,3 +168,18 @@ Las observaciones de cada entrada distinguen pantallas abiertas en navegador de 
 Las capturas de Repasos y Mi aprendizaje a 320 px se inspeccionaron con el navegador real; no se guardaron como archivos porque el alcance permite modificar únicamente este informe. El perfil aislado contiene datos sintéticos y una respuesta de prueba enviada para ver feedback; no es progreso real. No volví a inyectar fallos de persistencia/carga ni repetí generadores o pruebas: la evidencia automatizada existente está referenciada en `verificacion-repasos-aprendizaje.md` y `verificacion-cuaderno.md`. IME japonés real, lector de pantalla, zoom y dispositivos físicos no se comprobaron.
 
 **Resultado priorizado:** un defecto responsive P2 reproducible en Repasos y Mi aprendizaje a 320 px. El hallazgo P2 de foco al restablecer búsqueda en Curso quedó resuelto y se confirmó en el recorrido. No encontré defectos nuevos en conservación de respuestas, pausa/recarga, retorno tras feedback, filtros, Escape ni estados editoriales. No se modificaron código, datos reales, configuración ni archivos ajenos a `informe-luna.md`.
+
+## Revisión independiente de la corrección P2 responsive
+
+**Fecha:** 2026-10-12. **Versión revisada:** `138c48119384ea46a600c1e4a485700d273faca6` (`ux-cuaderno-responsive-2026-10-12`). Leí el cambio final de [`proposal.css`](../../src/proposal.css#L231) y comprobé el criterio directamente en el preview `http://127.0.0.1:5174/` con viewport controlado y scrollbar vertical clásico visible (`clientWidth < innerWidth`). El estado del perfil aislado mostró ocho intentos sintéticos antes y después; no envié respuestas, no restauré datos y no generé eventos.
+
+### Resultado: el P2 queda resuelto en el alcance revisado
+
+- **Repasos y Mi aprendizaje a 320 px:** ambos mostraron `innerWidth=320`, `clientWidth=305`, `scrollWidth=305`. La navegación cambió a cuadrícula 2×2; los cuatro botones quedaron completos dentro de x=20–285, con altura de 44 px. Inspeccioné visualmente ambas pantallas y no vi etiquetas cortadas ni barra horizontal.
+- **Repasos y Mi aprendizaje a 390 px:** ambas conservaron la fila de navegación (`display:flex`), con `innerWidth=390`, `clientWidth=375`, `scrollWidth=375`. Los cuatro botones terminaron dentro del área útil y mantuvieron altura de 44 px.
+- **Teclado:** desde el botón de marca, `Tab` llegó a Inicio y avanzó por Curso, Repasos y Mi aprendizaje. `Enter` en cada botón abrió el destino correspondiente, confirmado por el encabezado de la página.
+- **Preferencias y Escape:** abrí el panel y pulsé `Escape`. Se cerró, y el foco volvió a «Preferencias y datos».
+
+La regla nueva de hasta 360 px cambia solo la disposición del `nav` a dos columnas; por encima del corte permanece la fila previa. No observé defectos reproducibles P0–P3 dentro de este alcance. Los registros `scrollbar-dev-green.txt` y `scrollbar-prod-green.txt` y sus capturas ya existentes concuerdan con esta comprobación; no repetí los 24 casos automatizados ni ejecuté pruebas, build o generadores.
+
+**Límites:** esto verifica el preview estable, anchos 320/390, navegación por teclado y Escape; no incluye otros tamaños/dispositivos, IME japonés real, lector de pantalla, zoom nativo ni audio revisado por persona. La inspección visual no equivale a aprobación de diseño o editorial. No modifiqué la aplicación ni los artefactos de prueba; solo añadí esta sección al informe.
