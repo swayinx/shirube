@@ -1,17 +1,37 @@
 # Estado y auditoría de alcance de la goal UX local
 
-2026-10-11, America/Lima. **Goal activa, objetivo completo no conseguido aún.**
-La continuación anterior fue progreso: código, documentación, commits y pruebas
-cambiaron el estado real. Esta continuación también es progreso: fallo de carga
-reproducido y corregido, verificación en desarrollo/producción y estado actualizado.
-No se cuenta una mera espera de respuesta como proceso en ejecución.
+2026-10-11, America/Lima. **Objetivo completo no conseguido. Dependencia de
+valoración visual revalidada; corresponde marcar la goal bloqueada al cerrar
+este turno.** El objetivo y todos sus pendientes se conservan.
+
+## Auditoría de bloqueo
+
+- Primer turno: propuestas A/B presentadas, pregunta de valoración enviada;
+  pendiente explícito antes de extender. Hubo progreso de integración/verificación.
+- Segunda continuación: la misma valoración seguía pendiente; se cerró trabajo
+  independiente real (carga del temario), commit `805fcae`.
+- Tercera comprobación, este turno: Git limpio, sin cambios nuevos en el informe,
+  sin respuesta A/B ni cambios solicitados en los mensajes recibidos. Localhost
+  5173 responde HTTP 200. No hay trabajo auxiliar ni proceso de investigación en
+  curso al que esperar; el servidor de vista previa no constituye avance del diseño.
+
+Clasificación del turno anterior: **progreso**. Clasificación de este turno:
+**sin progreso de implementación; bloqueo revalidado**. No se llama progreso a
+actualizar este registro. La misma dependencia se ha repetido en tres turnos y
+las correcciones independientes conocidas ya están verificadas.
+
+Falta la valoración que pidió expresamente el usuario: «Presenta un resultado
+concreto en localhost para valoración visual antes de extenderlo a todas las
+pantallas» y «No declares aprobación por silencio». Continuaciones automáticas
+no aportan esa valoración. No es una restricción de una skill ni un rechazo de
+aprobación automática. El próximo acabado necesita elegir A/B o recibir cambios.
 
 ## Requisitos frente a evidencia actual
 
 | Requisito del encargo | Evidencia autoritativa | Estado / siguiente acción |
 |---|---|---|
 | Trabajar en Shirube, leer continuidad y reutilizar investigación/catálogos | `AGENTS.md`, continuidad, documentos de proceso/P1, historial Git; no extracción nueva | Hecho para este tramo. Mantener esas fuentes. |
-| Goal explícita, un escritor, Luna solo informe, sin otros chats/modelos/skills UI | Goal activa; `informe-luna.md`; cambios integrados por el principal | Organización respetada; no crear auxiliares nuevos. |
+| Goal explícita, un escritor, Luna solo informe, sin otros chats/modelos/skills UI | Goal solicitada explícitamente; `informe-luna.md`; cambios integrados por el principal | Organización respetada; no crear auxiliares nuevos. |
 | Historial recuperable antes de cambios amplios, sin publicación | `144e6ad` baseline; `b09862b` propuesta; `c4d3559` integración/auditoría; `fd480c9` artefactos | Git local establecido. Preservar esos puntos. |
 | Mapa de navegación, 15 recorridos, vacíos y fallos; tres planos editorial/material/evidencia | `mapa-y-criterios.md`, eventos y estados del contenido | Documento entregado y comunicado expresamente. Algunas superficies aún son piloto. |
 | Leer informe inicial y verificar referencias decisivas directamente | Informe Luna; comparación, fuentes/capturas Bunpro/WaniKani en `propuesta-y-decisiones.md` | Hecho; no reabrir búsqueda general. |

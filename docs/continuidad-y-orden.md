@@ -3,7 +3,7 @@
 Actualizado: 2026-10-11, America/Lima.
 
 
-**Goal UX local activa (encargo explícito):** mapa guardado y comunicado en
+**Goal UX local en puerta de valoración (encargo explícito; bloqueo revalidado):** mapa guardado y comunicado en
 [`ux/mapa-y-criterios.md`](ux/mapa-y-criterios.md). Informe inicial y auditoría de
 Luna leídos; referencias decisivas Bunpro/WaniKani contrastadas directamente.
 Dos composiciones navegables en localhost: `/?propuesta=cuaderno` y
@@ -31,6 +31,9 @@ dejaba la interfaz vacía. Error limitado al catálogo; retorno con texto/foco y
 recarga solo tras commit confirmados en dev y build de producción. Evidencia en
 `ux/carga-verificacion.txt`. Auditoría de alcance actual en
 [`ux/estado-goal.md`](ux/estado-goal.md); la valoración A/B sigue sin recibirse.
+
+Sin valoración nueva tras tres comprobaciones, corresponde marcar la goal
+bloqueada. Código y pruebas conservados en `805fcae`; no objetivo completo.
 
 Siguiente: valorar A/B o indicar cambios; integrar su acabado en las superficies
 restantes y probar solo lo afectado. No reiniciar investigación ni crear más agentes.
