@@ -7,6 +7,20 @@ palabras y expresiones/oraciones útiles, con fuentes y contexto, integrado
 progresivamente. Requisito añadido a ux/ajustes-estudio-directo.md; no existe
 todavía una lista de 1000 importada/revisada ni integración por frecuencia.
 
+**Ajuste de claridad posterior (2026-10-12, estable localmente):** tras la prueba del usuario,
+Inicio presenta una sola actividad y acción; el Laboratorio está dentro de Preferencias.
+Estudio identifica con claridad consigna y formato, conserva respuestas/ayuda/estados,
+y elimina el feedback «Bien» duplicado. `npm test` 19/19, build exit 0 y 32
+comprobaciones aisladas en el preview; detalles/capturas en
+[`ajustes de estudio`](ux/ajustes-estudio-directo.md) y
+`output/playwright/study-clarity-*`. Viewport 1280/320 sin desborde horizontal; el
+host resuelve Noto Sans CJK JP y la familia calculada coincide en contenido japonés,
+marca y navegación. Se preservan motor y contenido. Sol revisó el diff y las capturas
+y aceptó la integración técnica para auditoría independiente; esto no representa una
+aprobación visual. Versión estable local: commit y etiqueta
+`ux-estudio-claro-2026-10-12` (sin publicación). Valoración visual, IME/zoom nativos y
+revisión lingüística humana siguen pendientes. El contenido continúa como borrador.
+
 **Nueva valoración del usuario — estudio directo:** requisitos en
 [ux/ajustes-estudio-directo.md](ux/ajustes-estudio-directo.md). Retirar franja y
 jerga del feedback; hiragana automático para respuestas japonesas con selector

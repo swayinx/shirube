@@ -234,3 +234,39 @@ final siguen pendientes. La composición probada fue sintética y la medida estr
 usa viewport con barra vertical clásica. No declarar aprobación lingüística, dominio,
 ni disponibilidad del curso. La nueva unidad y el resto del material siguen en
 borrador con revisión pendiente.
+
+## Ajuste de claridad en Inicio y estudio (2026-10-12)
+
+Tras la nueva prueba del usuario, Inicio quedó en una sola tarjeta con el título
+real de la actividad, una explicación breve y una acción principal. «Empezar por las
+vocales» aparece al retomar otra muestra y usa la confirmación existente; cancelar
+conserva unidad, texto e intentos. Las muestras se abren desde Preferencias y datos →
+Laboratorio de pruebas, identificado como laboratorio y no como secuencia curricular.
+
+En estudio se ve actividad, fase, consigna y formato de respuesta junto al campo. Las
+vocales siguen pidiendo letras latinas; las respuestas japonesas usan hiragana por
+defecto y el selector explica que modo latino conserva el texto existente. La segunda
+presentación (`kana.1.*`) tiene una consigna neutral, sin cambiar contenido, IDs ni hashes.
+El feedback correcto muestra «Correcto» una vez; apoyo adicional aparece solo cuando
+el intento lo registra. Navegación, pausa, ayuda y estados de guardado/error siguen
+accesibles.
+
+Validación focalizada: `npm test` pasó 19/19; `npm run build` exit 0; el checker
+aislado sobre el preview 5174 pasó 32/32. Comprobó Inicio fresco y una sesión avanzada,
+cancelación desde Inicio y Laboratorio, respuesta latina, hiragana `ie → いえ`, modos
+Katakana/latino tras recarga, retorno al default en la siguiente pregunta, foco del
+feedback, pausa/recarga y ausencia de desbordamiento a 1280 y 320 px. Las familias
+calculadas de estímulo, apoyo, consigna, campo, encabezado japonés, glifo de marca y
+navegación son iguales: `Noto Sans CJK JP`, `Yu Gothic`, `Hiragino Kaku Gothic ProN`,
+`sans-serif`. `fc-match` resuelve `Noto Sans CJK JP` a `NotoSansCJK-Regular.ttc` en este
+host; esto acredita disponibilidad local, no cada glifo pintado por Chromium.
+
+Resultados y rectángulos: `output/playwright/study-clarity-results.json`; build:
+`output/playwright/study-clarity-build.txt`. Capturas:
+`study-clarity-home-final.png`, `study-clarity-explanation-final.png`,
+`study-clarity-vowels-final.png`, `study-clarity-feedback-final.png` y
+`study-clarity-round-one-final.png`. No se ejerció IME nativo ni zoom nativo; 320 px es
+una medida de viewport. Sol revisó el diff y las capturas y aceptó la integración
+técnica para auditoría independiente, sin aprobar la presentación visual. Versión
+estable local: commit y etiqueta `ux-estudio-claro-2026-10-12`, sin publicación. El
+contenido sigue en borrador y la valoración visual del usuario queda pendiente.

@@ -43,9 +43,12 @@ export default function ResponseInput({value,persistedResponse,mode,pendingLatin
     event.preventDefault();finalizePending();onSubmit();
   }
   function changeMode(next:InputMode){pending.current=undefined;queuedMode.current=next;setActiveMode(next);onModeChange(next);}
+  const responseLabel=language==='ja'?'Respuesta en japonés':language==='romaji'?'Respuesta en letras latinas':'Respuesta en español';
+  const conversionHint=language!=='ja'?undefined:activeMode==='hiragana'?'El romaji se convierte a hiragana al escribir.':activeMode==='katakana'?'El romaji se convierte a katakana al escribir.':'Modo latino: el texto existente se conserva.';
   return <>
+    <div className="response-heading"><label htmlFor="response">{responseLabel}</label>{conversionHint&&<span id="response-hint" className="input-hint">{conversionHint}</span>}</div>
     {language==='ja'&&<label className="input-mode">Modo de escritura <select aria-label="Modo de escritura" value={activeMode} disabled={disabled} onChange={event=>changeMode(event.target.value as InputMode)}><option value="hiragana">Hiragana</option><option value="katakana">Katakana</option><option value="latin">Letras latinas</option></select></label>}
-    <textarea id="response" ref={assign} lang={language==='ja'?'ja':'es'} aria-describedby={promptId} autoComplete="off" autoCapitalize="off" spellCheck={false} value={value} disabled={disabled} onChange={changed}
+    <textarea id="response" ref={assign} lang={language==='ja'?'ja':language==='romaji'?'ja-Latn':'es'} aria-describedby={conversionHint?`${promptId} response-hint`:promptId} autoComplete="off" autoCapitalize="off" spellCheck={false} value={value} disabled={disabled} onChange={changed}
       onCompositionStart={()=>{composing.current=true;onCompositionChange(true);}}
       onCompositionEnd={()=>{composing.current=false;ignoreFinalEnter.current=true;onCompositionChange(false);}}
       onKeyDown={keyDown} onKeyUp={event=>{if(event.key==='Enter'&&ignoreFinalEnter.current)ignoreFinalEnter.current=false;}}/>
