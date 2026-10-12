@@ -1,7 +1,36 @@
 # Propuesta navegable y decisiones — E2
 
-2026-10-11, America/Lima. **Propuesta sin aprobación visual**. Goal activa.
-No se amplía el diseño de todas las pantallas hasta recibir valoración explícita.
+2026-10-11, America/Lima. **Dirección Cuaderno elegida expresamente por el usuario.**
+Pidió mejorar opciones y separar Curso por niveles y unidades. La elección no
+aprueba automáticamente los refinamientos nuevos ni la revisión del contenido.
+
+## Revisión tras la elección de Cuaderno
+
+- Entrada principal: `http://127.0.0.1:5173/`. Se conserva el enlace A por compatibilidad.
+  B queda como comparación por URL; laboratorio anterior: `/?laboratorio=1`.
+- Opciones: panel lateral modal nativo sobre la pantalla actual, sin navegación
+  ni pestaña nueva. Cerrar/Escape devuelve el foco al botón; el fondo queda inerte.
+  Apariencia directa; respaldo/recuperación en desplegable secundario. Confirmación
+  de importación en otro dialog, retorno al selector y copia previa conservados.
+  El aviso y texto recuperable aparecen dentro del panel si falla el guardado.
+- Curso: seis niveles F–N1 y T separado. Al elegir un nivel se muestran solo sus
+  unidades editoriales; al elegir una, solo sus apartados. No se crea otro esquema
+  curricular ni se convierte el capítulo en una lección lista. IDs/orden/cantidades
+  provienen del índice existente; búsqueda por ID/título dentro del nivel y retorno
+  con búsqueda/foco conservados. Una consulta no registra intentos.
+- Detalle: Markdown y tablas mediante las dependencias ya instaladas, en carga
+  secundaria. Se conserva el contenido original, incluidos japonés e IDs. Las referencias internas
+  están en un desplegable secundario con rutas legibles, sin fingir URLs web del curso. Una unidad
+  que falla permite elegir otra o recargar tras el guardado; la recarga entra en Inicio
+  y se indica volver a Curso. No se promete una nueva descarga del mismo import fallido
+  sin recarga: Chromium conserva ese fallo de módulo durante la página.
+- Tipografía/espaciado/componentes/colores siguen la composición Cuaderno. Tarjetas
+  de niveles en tres columnas; dos en 390 px y una en 320 px; panel con margen visible
+  en pantalla estrecha y desplazamiento propio. No se produjeron imágenes ni audios.
+
+Evidencia nueva: `verificacion-cuaderno.md` y capturas `cuaderno-*` bajo
+`output/playwright/`. Las secciones A/B siguientes conservan el contraste inicial;
+su condición antigua de «pendiente de elegir» queda sustituida por esta decisión.
 
 ## Resultado que se puede valorar
 
@@ -11,7 +40,7 @@ No se amplía el diseño de todas las pantallas hasta recibir valoración explí
 - B, **Enfoque**: http://127.0.0.1:5173/?propuesta=enfoque . Cabecera centrada y bloque
   actual horizontal; muestras en filas compactas. Conserva la misma navegación,
   datos y estudio. Es una alternativa de composición, no otro producto.
-- Laboratorio anterior: http://127.0.0.1:5173/ . Se conserva para comparación funcional.
+- Laboratorio anterior: http://127.0.0.1:5173/?laboratorio=1 . Se conserva para comparación funcional.
 
 Inicio y estudio constituyen la propuesta representativa. Curso, muestras, repasos,
 registro y datos siguen siendo superficies funcionales del piloto, con adaptación
@@ -87,8 +116,8 @@ memoria. Es compatible con snapshots v1 anteriores y con exportación/restauraci
 No se introduce una migración general ni se renumeran IDs. Orden local y restauración de logs compatibles quedaron probados sin ordenar por
 UUID; ramas divergentes se rechazan. Migraciones generales siguen pendientes.
 
-Pendientes: valoración explícita A/B o cambios, prueba humana IME/lector de pantalla,
-revisión lingüística/pronunciación, migraciones/ledger ampliado, detalle editorial de Curso y acabado del historial.
+Pendientes: valoración de los refinamientos, prueba humana IME/lector de pantalla,
+revisión lingüística/pronunciación, migraciones/ledger ampliado, acabado de Repasos/Mi aprendizaje y posibles refinamientos del curso.
 Auditoría de contratos recibida; fallos y restauración comprobados en navegador.
 Resultados reproducibles se registran en `verificacion.md`; no aprobar puertas por
-este documento. Siguiente: cerrar pruebas locales independientes de la elección visual.
+este documento. Siguiente: continuar las superficies restantes con Cuaderno; no repetir la comparación general.

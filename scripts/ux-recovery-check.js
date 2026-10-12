@@ -37,11 +37,12 @@ async page => {
     check(await clock.evaluate(async()=>{const {load}=await import('/src/learning/store.ts');const {memoryFrom}=await import('/src/learning/engine.ts');return memoryFrom((await load()).events).length===0;}),'Reloj dudoso no crea memoria');
     await clock.evaluate(()=>window.Date=window.__date);
     const restore=await open();const original=await read(restore);await restore.getByRole('button',{name:'Preferencias y datos'}).click();
-    await restore.getByLabel('Restaurar respaldo JSON').setInputFiles('output/playwright/ux-respaldo-prueba.json');await restore.getByRole('dialog').waitFor();
-    check(await restore.getByRole('dialog').innerText().then(t=>t.includes('sustituirá')),'Perfil vacío distinto exige decisión explícita');
+    await restore.locator('.settings-panel summary').click();
+    await restore.getByLabel('Restaurar respaldo JSON').setInputFiles('output/playwright/ux-respaldo-prueba.json');await restore.getByRole('dialog',{name:'Revisar restauración'}).waitFor();
+    check(await restore.getByRole('dialog',{name:'Revisar restauración'}).innerText().then(t=>t.includes('sustituirá')),'Perfil vacío distinto exige decisión explícita');
     await restore.getByRole('button',{name:'Conservar sesión actual'}).click();check((await read(restore)).profileId===original.profileId,'Cancelar conserva identidad del perfil vacío');
-    await restore.getByLabel('Restaurar respaldo JSON').setInputFiles('output/playwright/ux-respaldo-prueba.json');await restore.getByRole('dialog').waitFor();
-    const previous=restore.waitForEvent('download');await restore.getByRole('button',{name:'Confirmar restauración'}).click();await (await previous).saveAs('output/playwright/ux-antes-restaurar-prueba.json');await restore.getByRole('dialog').waitFor({state:'hidden'});
+    await restore.getByLabel('Restaurar respaldo JSON').setInputFiles('output/playwright/ux-respaldo-prueba.json');await restore.getByRole('dialog',{name:'Revisar restauración'}).waitFor();
+    const previous=restore.waitForEvent('download');await restore.getByRole('button',{name:'Confirmar restauración'}).click();await (await previous).saveAs('output/playwright/ux-antes-restaurar-prueba.json');await restore.getByRole('dialog',{name:'Revisar restauración'}).waitFor({state:'hidden'});
     check((await read(restore)).profileId!==original.profileId&&(await read(restore)).events.length===47,'Confirmación restaura perfil elegido y conserva respaldo anterior descargado');
     await restore.getByLabel('Restaurar respaldo JSON').setInputFiles('output/playwright/ux-antes-restaurar-prueba.json');await restore.getByRole('alert').waitFor();
     check((await read(restore)).events.length===47,'Perfil con intentos rechaza respaldo de otra persona');

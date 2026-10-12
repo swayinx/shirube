@@ -1,8 +1,7 @@
 # Mapa de experiencia y criterios — Shirube local
 
-2026-10-11, America/Lima. Estado: propuesta de experiencia para E1; diseño visual,
-valoración del usuario y revisión competente pendientes; auditoría auxiliar recibida. Goal activa por petición
-explícita. Punto recuperable previo: commit local `144e6ad`; sin publicación.
+2026-10-11, America/Lima. Estado: mapa E1 con dirección Cuaderno elegida por el usuario; refinamientos y
+revisión competente pendientes; auditoría auxiliar recibida. Goal por petición explícita. Punto recuperable previo: commit local `144e6ad`; sin publicación.
 
 ## Propósito y alcance
 
@@ -26,18 +25,18 @@ El principal modifica código; Luna escribe exclusivamente su informe.
 
 | Destino | Pregunta del estudiante | Contenido y acción principal | Estado actual |
 |---|---|---|---|
-| Inicio | ¿Dónde sigo? | Bloque activo, fase y objetivo; continuar. Repasos pendientes separados; explorar como acción secundaria. | Inicio representativo en dos propuestas; pendiente de valoración visual. |
-| Estudio | ¿Qué hago y por qué? | Un objetivo, explicación pertinente, actividad, respuesta escrita y feedback. Pausar y regresar sin perder respuesta. | Propuesta representativa integrada; UI anterior rechazada, nueva valoración pendiente. |
-| Curso | ¿Qué hay y qué puedo usar? | Fundamentos/N5/N4/N3/N2/N1; T transversal. Capítulos de referencia y paquetes con estado editorial distinto. | Índice consultable; cinco muestras están aparte. |
+| Inicio | ¿Dónde sigo? | Bloque activo, fase y objetivo; continuar. Repasos pendientes separados; explorar como acción secundaria. | Cuaderno elegido; entrada principal. Enfoque conservado como comparación. |
+| Estudio | ¿Qué hago y por qué? | Un objetivo, explicación pertinente, actividad, respuesta escrita y feedback. Pausar y regresar sin perder respuesta. | Recorrido representativo integrado con Cuaderno; laboratorio anterior recuperable. |
+| Curso | ¿Qué hay y qué puedo usar? | Fundamentos/N5/N4/N3/N2/N1; T transversal. Capítulos de referencia y paquetes con estado editorial distinto. | Seis niveles, T aparte → unidades del nivel → detalle. Búsqueda por título/ID y retorno con foco; cinco muestras aparte. |
 | Aplicar | ¿Para qué sirve lo que conozco? | Situación concreta ofrecida cuando apoyos por modalidad estén disponibles. Puede integrarse en estudio, sin necesitar otra sección permanente. | Hay peticiones/avisos de muestra; no hay selector curricular global. |
 | Repasos | ¿Qué conviene recuperar? | Pendientes y próximos, por objetivo/modalidad; empezar uno y regresar al bloque pausado. | Cola fija provisional; no FSRS ni dominio calibrado. |
 | Mi aprendizaje | ¿Qué demostré y qué queda pendiente? | Intentos con condiciones, ayudas, respuestas pendientes y fechas. Detalle técnico en sección secundaria desplegable. | Resultados/condiciones traducidos; IDs visibles y acabado del detalle pendiente. |
-| Preferencias y datos | ¿Cómo lo veo y cómo conservo mi trabajo? | Tema, contexto local, descargar/restaurar respaldo y recuperar fallos. | Temas, confirmación de restauración y respaldo previo comprobados; acabado visual pendiente. |
+| Preferencias y datos | ¿Cómo lo veo y cómo conservo mi trabajo? | Tema, contexto local, descargar/restaurar respaldo y recuperar fallos. | Panel lateral sobre la vista actual; tema, recuperación secundaria, confirmación, respaldo previo y errores dentro del panel comprobados. |
 
 La arquitectura de información no obliga a siete botones principales. Propuesta:
 inicio, curso, repasos y aprendizaje como destinos; estudio se abre desde una tarea;
 preferencias/datos en acceso secundario; aplicación contextual dentro del recorrido.
-La composición final se decidirá tras valorar las alternativas contrastadas con referencias.
+El usuario eligió Cuaderno tras valorar las alternativas; se refina esa dirección.
 
 ## Recorridos y criterios comprobables
 
@@ -113,13 +112,13 @@ examinar pérdida de datos, reloj o atribución de evidencia.
 - E0: historial local establecido, baseline tests 11/11 en esta sesión; no UI aprobada.
 - E1: mapa inicial guardado y comunicado como punto para encargar auditoría a Luna.
 - E2: informe inicial leído, dos referencias contrastadas y alternativas locales
-  navegables implementadas. Valoración explícita pendiente.
+  navegables implementadas. Cuaderno elegido expresamente; refinamientos nuevos no aprobados por silencio.
 - E3: auditoría leída y correcciones necesarias verificadas: envío único, cambio de
   muestra, restauración explícita, orden local, reloj dudoso y errores. Política
   unknown conservada con matiz documentado. Migraciones generales siguen pendientes.
 - E4: integración representativa de cinco familias probada en Chromium, con guardado,
-  repaso y recuperación. Extensión visual a todas las pantallas pendiente de valoración.
-- E5: valoración visual del usuario, revisión competente y prueba humana pendientes.
+  repaso y recuperación. Curso y opciones extendidos a Cuaderno; Repasos/Mi aprendizaje requieren acabado.
+- E5: dirección visual elegida; refinamientos, revisión competente y prueba humana pendientes.
 
 Ninguna puerta se aprueba por redactar este mapa. Siguiente: preparar decisiones de
-composición tras valoración explícita; mantener los pendientes de auditoría documentados.
+acabado restante con Cuaderno; mantener los pendientes de auditoría documentados.

@@ -1,8 +1,9 @@
 # Verificación del tramo UX local
 
-2026-10-11, America/Lima. **Integración representativa comprobada; diseño sin
-aprobación visual.** Goal activa; siguiente dependencia: valoración explícita de
-las composiciones A/B antes de extender pantallas. No material nuevo disponible.
+2026-10-11, America/Lima. Registro del tramo inicial A/B y contratos. **Actualización:**
+el usuario ya eligió Cuaderno; Curso y opciones se refinaron. Resultados vigentes de
+ese cambio en `verificacion-cuaderno.md`. La condición antigua de «sin elección»
+de las secciones históricas siguientes queda sustituida; el material sigue borrador.
 
 ## Ejecución confirmada
 
@@ -84,7 +85,7 @@ permiso para múltiples descargas y el usuario debe conservar el archivo.
 
 ## Continuación concreta
 
-Leer `contratos-y-auditoria.md` y la valoración pendiente. Elegir o corregir la
-composición con el usuario, extender solo entonces a Curso/Repasos/Aprendizaje/Datos,
+Leer `contratos-y-auditoria.md` y `verificacion-cuaderno.md`. La dirección elegida
+es Cuaderno; Curso/opciones ya se refinaron. Continuar Repasos/Aprendizaje,
 repetir las comprobaciones afectadas y guardar otra versión local. Mantener las
 muestras en borrador. No reabrir investigación del curso ni extraer catálogos.
