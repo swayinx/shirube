@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "lessonId": "lesson.n5num.price-compound-quantification",
+  "lessonContent": {
+    "intro": "Expresa precios compuestos de artículos de mayor valor y utiliza たくさん para señalar abundancia o stock disponible sin requerir números específicos ni cálculo mental.",
+    "note": "Ocultar modelos durante la recuperación. たくさん expresa cantidad imprecisa, sin equivalencia matemática fija."
+  },
+  "items": [
+    {
+      "id": "pattern.n5num.price-answer-2900yen",
+      "form": "にせんきゅうひゃくえん",
+      "forms": [],
+      "reading": "nisenkyuuhyakuen",
+      "meaning": "2.900 yenes (precio compuesto con sufijo ～円)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Respuesta de precio uniendo el cardinal compuesto 2.900 con el sufijo えん.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5num.quantity-takusan",
+      "form": "たくさん",
+      "forms": [],
+      "reading": "takusan",
+      "meaning": "mucho / gran cantidad (cuantificación imprecisa sin valor exacto)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Cuantificación imprecisa en situaciones de compra o disponibilidad.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.n5num.price-answer-2900yen",
+      "itemId": "pattern.n5num.price-answer-2900yen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5num.price-answer-2900yen.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Te preguntan el precio de una prenda marcada en 2.900 円. Responde en hiragana combinando el cardinal compuesto previamente enseñado con el sufijo de moneda (えん).",
+      "stimulus": "2.900円",
+      "acceptedAnswers": [
+        "にせんきゅうひゃくえん"
+      ]
+    },
+    {
+      "id": "task.n5num.quantity-takusan",
+      "itemId": "pattern.n5num.quantity-takusan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5num.quantity-takusan.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "En una tienda preguntas si hay suficientes unidades de un producto y te indican que hay gran cantidad, sin especificar una cifra exacta. Escribe en hiragana el cuantificador impreciso para 'mucho / gran cantidad'.",
+      "stimulus": "gran cantidad",
+      "acceptedAnswers": [
+        "たくさん"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.n5num.price-answer-2900yen.written-structure-retrieval",
+      "itemId": "pattern.n5num.price-answer-2900yen",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana に."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana せ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.kyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y estructurar el yōon きゅ."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana う."
+        },
+        {
+          "objectiveId": "obj.kana.hya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y estructurar el yōon ひゃ."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana く."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana え."
+        },
+        {
+          "objectiveId": "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recupera primero el cardinal correspondiente antes de producir su precio con 円."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5num.quantity-takusan.written-structure-retrieval",
+      "itemId": "pattern.n5num.quantity-takusan",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たくさん exige decodificar y escribir el kana た."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たくさん exige decodificar y escribir el kana く."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たくさん exige decodificar y escribir el kana さ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たくさん exige decodificar y escribir el kana ん."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "lesson.n5num.price-compound-quantification",
+    "review": {
+      "status": "draft",
+      "note": "Revisión humana pendiente."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.shirube.temario.n5-numbers-prices",
+        "title": "Shirube, temario N5–N4, capítulo N5.05: Números, cantidad y contadores de uso inmediato",
+        "url": "temario-02-n5-n4.md#N5-05",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "N5.05 abarca cardinales (.1), contadores (.2-.5) y precios/cuantificación (.6).",
+          "Este paquete funcional aísla honestamente N5.05.1 y N5.05.6, dejando contadores .2-.5 formalmente diferidos."
+        ]
+      },
+      {
+        "id": "source.jpf.marugoto.starter.wordbook",
+        "title": "The Japan Foundation, Marugoto Starter A1, Wordbook",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterWordbook_EN.pdf",
+        "publishedAt": "2013",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "PDF p. 80: tabla de cardinales 1–9, decenas, centenas con irregularidades (300 さんびゃく, 600 ろっぴゃく, 800 はっぴゃく), millares con irregularidades (1.000 せん, 3.000 さんぜん, 8.000 はっせん) y unidades superiores (10.000 いちまん, 20.000 にまん).",
+          "PDF p. 74: compras, precios, interrogativo いくら y sufijo monetario ～円 (～えん).",
+          "PDF p. 79, tabla 「りょう」: たくさん (takusan), “a lot”; fuente del ítem de cuantificación imprecisa."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.starter.grammar",
+        "title": "The Japan Foundation, IRODORI Starter (入門), Grammar Notes (Grammar_all.pdf)",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "PDF p. 15 = L6-18: pedir y consultar cantidades y precios en situaciones de compra y mostrador."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "step.n5num.price-compound-quantification.explanation",
+        "kind": "explanation",
+        "title": "Precios compuestos y cuantificación imprecisa con たくさん",
+        "paragraphs": [
+          "Para precios mayores se aplican los compuestos cardinales aprendidos seguidos de えん. Un artículo marcado en 2.900 円 se lee directamente uniendo el compuesto 2.900 (にせんきゅうひゃく) y el sufijo monetario: にせんきゅうひゃくえん.",
+          "Cuando se desea expresar abundancia o existencia en gran cantidad sin indicar un número exacto, se utiliza el adverbio/cuantificador たくさん (mucho, en gran cantidad). Por ejemplo: たくさん あります (hay muchos). たくさん no equivale a ninguna cifra matemática concreta y no debe confundirse con un recuento exacto ni evaluarse mediante cálculo aritmético."
+        ],
+        "itemIds": [
+          "pattern.n5num.price-answer-2900yen",
+          "pattern.n5num.quantity-takusan"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n5num.price-answer-2900yen.written-structure-retrieval",
+          "obj.pattern.n5num.quantity-takusan.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.n5num.price.2900yen",
+            "itemId": "pattern.n5num.price-answer-2900yen",
+            "context": "Precio de prenda de vestir: 2.900円 se expresa にせんきゅうひゃくえん."
+          },
+          {
+            "id": "example.n5num.quantity.takusan",
+            "itemId": "pattern.n5num.quantity-takusan",
+            "context": "Disponibilidad en tienda: たくさん indica gran cantidad sin cifra específica."
+          }
+        ]
+      }
+    ]
+  }
+}

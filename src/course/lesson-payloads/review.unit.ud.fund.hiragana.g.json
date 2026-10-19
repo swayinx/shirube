@@ -1,0 +1,360 @@
+{
+  "schema": 1,
+  "lessonId": "review.unit.ud.fund.hiragana.g",
+  "review": true,
+  "lessonContent": {
+    "note": ""
+  },
+  "items": [
+    {
+      "id": "kana.ga",
+      "form": "が",
+      "reading": "ga",
+      "source": "temario-01-fundamentos.md#F-05",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.gi",
+      "form": "ぎ",
+      "reading": "gi",
+      "source": "temario-01-fundamentos.md#F-05",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.gu",
+      "form": "ぐ",
+      "reading": "gu",
+      "source": "temario-01-fundamentos.md#F-05",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.ge",
+      "form": "げ",
+      "reading": "ge",
+      "source": "temario-01-fundamentos.md#F-05",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.go",
+      "form": "ご",
+      "reading": "go",
+      "source": "temario-01-fundamentos.md#F-05",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "word.kagi",
+      "form": "かぎ",
+      "reading": "kagi",
+      "meaning": "llave",
+      "context": "En una etiqueta de objetos, かぎ nombra una llave de cerradura.",
+      "source": "https://kotobank.jp/word/%E9%8D%B5%28%E5%99%A8%E5%85%B7%29-1516403",
+      "componentIds": [
+        "kana.ka",
+        "kana.gi"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "Lectura y sentido cotejados en la referencia indicada; selección española/contexto pendientes de revisión humana."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "review.obj.kana.ga.kana-decoding",
+      "itemId": "kana.ga",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.ga.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.kana.gi.kana-decoding",
+      "itemId": "kana.gi",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.gi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.kana.gu.kana-decoding",
+      "itemId": "kana.gu",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.gu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.kana.ge.kana-decoding",
+      "itemId": "kana.ge",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.ge.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.kana.go.kana-decoding",
+      "itemId": "kana.go",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.go.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.word.kagi.kana-decoding",
+      "itemId": "word.kagi",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.word.kagi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.word.kagi.written-form-production",
+      "itemId": "word.kagi",
+      "kind": "writing",
+      "mode": "review",
+      "objectiveId": "obj.word.kagi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.word.kagi.lexical-meaning-retrieval",
+      "itemId": "word.kagi",
+      "kind": "meaning",
+      "mode": "review",
+      "objectiveId": "obj.word.kagi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.kana.ga.kana-decoding",
+      "itemId": "kana.ga",
+      "unitId": "ud.fund.hiragana.g",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperar de forma independiente el kana base ka antes de presentar su variante; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.gi.kana-decoding",
+      "itemId": "kana.gi",
+      "unitId": "ud.fund.hiragana.g",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperar de forma independiente el kana base ki antes de presentar su variante; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.gu.kana-decoding",
+      "itemId": "kana.gu",
+      "unitId": "ud.fund.hiragana.g",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperar de forma independiente el kana base ku antes de presentar su variante; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.ge.kana-decoding",
+      "itemId": "kana.ge",
+      "unitId": "ud.fund.hiragana.g",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperar de forma independiente el kana base ke antes de presentar su variante; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.go.kana-decoding",
+      "itemId": "kana.go",
+      "unitId": "ud.fund.hiragana.g",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperar de forma independiente el kana base ko antes de presentar su variante; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.kagi.kana-decoding",
+      "itemId": "word.kagi",
+      "unitId": "ud.fund.hiragana.g",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぎ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぎ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.kagi.written-form-production",
+      "itemId": "word.kagi",
+      "unitId": "ud.fund.hiragana.g",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぎ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぎ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.kagi.lexical-meaning-retrieval",
+      "itemId": "word.kagi",
+      "unitId": "ud.fund.hiragana.g",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぎ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぎ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ]
+}

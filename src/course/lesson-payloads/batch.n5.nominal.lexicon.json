@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.nominal.lexicon",
+  "lessonContent": {
+    "intro": "Aprende las palabras para estudiante y empleado/a de empresa antes de usarlas en frases.",
+    "note": "Alcance léxico parcial de N5.01.1. La recuperación de significado no evalúa pronunciación, escucha ni producción oral."
+  },
+  "items": [
+    {
+      "id": "word.n5.gakusei",
+      "form": "がくせい",
+      "reading": "gakusei",
+      "meaning": "estudiante",
+      "meanings": [
+        "estudiante",
+        "alumno/a"
+      ],
+      "context": "Palabra de ocupación en una ficha de presentación personal.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+      "componentIds": [
+        "kana.ga",
+        "kana.ku",
+        "kana.se",
+        "kana.i"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador de contenido y fuente; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.n5.kaishain",
+      "form": "かいしゃいん",
+      "reading": "kaishain",
+      "meaning": "empleado/a de una empresa",
+      "meanings": [
+        "empleado/a de una empresa",
+        "trabajador/a empleado/a por una empresa"
+      ],
+      "context": "Rol de empleado/a de una empresa en una ficha de presentación personal; no equivale a cualquier persona que trabaja en una empresa.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+      "componentIds": [
+        "kana.ka",
+        "kana.i",
+        "kana.sha",
+        "kana.i",
+        "kana.n"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador de contenido y fuente; revisión humana pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.meaning.word.n5.gakusei",
+      "itemId": "word.n5.gakusei",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.gakusei.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.n5.kaishain",
+      "itemId": "word.n5.kaishain",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.kaishain.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.gakusei.lexical-meaning-retrieval",
+      "itemId": "word.n5.gakusei",
+      "unitId": "ud.n5.nominal.identity",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma がくせい requiere reconocer este kana; no se infiere pronunciación."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma がくせい requiere reconocer este kana; no se infiere pronunciación."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma がくせい requiere reconocer este kana; no se infiere pronunciación."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma がくせい requiere reconocer este kana; no se infiere pronunciación."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerrequisitos propuestos; evidencia y contenido requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.kaishain.lexical-meaning-retrieval",
+      "itemId": "word.n5.kaishain",
+      "unitId": "ud.n5.nominal.identity",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma かいしゃいん requiere reconocer este kana; no se infiere pronunciación."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma かいしゃいん requiere reconocer este kana; no se infiere pronunciación."
+        },
+        {
+          "objectiveId": "obj.kana.sha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma かいしゃいん requiere reconocer este kana; no se infiere pronunciación."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma かいしゃいん requiere reconocer este kana; no se infiere pronunciación."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerrequisitos propuestos; evidencia y contenido requieren revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.nominal.lexicon",
+    "steps": [
+      {
+        "id": "n5.lexicon.context",
+        "kind": "explanation",
+        "title": "Dos roles personales",
+        "paragraphs": [
+          "La lista léxica de Marugoto incluye がくせい y かいしゃいん. En este lote se recupera su significado desde la forma escrita."
+        ],
+        "itemIds": [
+          "word.n5.gakusei",
+          "word.n5.kaishain"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.gakusei.lexical-meaning-retrieval",
+          "obj.word.n5.kaishain.lexical-meaning-retrieval"
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.marugoto.n5-nominal-lexicon",
+        "title": "The Japan Foundation, Marugoto Starter Activities: Vocabulary Index",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "pp. 1–2 incluyen がくせい, せんせい y かいしゃいん.",
+          "La entrada de lectura se usa para seleccionar vocabulario candidato; no se atribuye aprobación lingüística a Shirube ni se infiere pronunciación del romaji."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan propuesto; requiere revisión humana antes de publicar."
+    }
+  }
+}

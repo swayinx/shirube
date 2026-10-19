@@ -1,0 +1,332 @@
+{
+  "schema": 1,
+  "lessonId": "batch.hiragana.z-row",
+  "lessonContent": {
+    "intro": "Relaciona cada variante impresa con la lectura convencional en romaji.",
+    "note": "Solo lectura visual y respuesta por teclado. じ/ぢ se escriben ji y ず/づ zu en esta convención; sin aliases di/du, afirmación auditiva ni tarea de habla."
+  },
+  "items": [
+    {
+      "id": "kana.za",
+      "form": "ざ",
+      "reading": "za",
+      "source": "temario-01-fundamentos.md#F-05",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.ji",
+      "form": "じ",
+      "reading": "ji",
+      "source": "temario-01-fundamentos.md#F-05",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.zu",
+      "form": "ず",
+      "reading": "zu",
+      "source": "temario-01-fundamentos.md#F-05",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.ze",
+      "form": "ぜ",
+      "reading": "ze",
+      "source": "temario-01-fundamentos.md#F-05",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.zo",
+      "form": "ぞ",
+      "reading": "zo",
+      "source": "temario-01-fundamentos.md#F-05",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.kana.za",
+      "itemId": "kana.za",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.za.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.za",
+      "itemId": "kana.za",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.za.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.ji",
+      "itemId": "kana.ji",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.ji.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.ji",
+      "itemId": "kana.ji",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.ji.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.zu",
+      "itemId": "kana.zu",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.zu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.zu",
+      "itemId": "kana.zu",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.zu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.ze",
+      "itemId": "kana.ze",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.ze.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.ze",
+      "itemId": "kana.ze",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.ze.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.zo",
+      "itemId": "kana.zo",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.zo.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.zo",
+      "itemId": "kana.zo",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.zo.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.kana.za.kana-decoding",
+      "itemId": "kana.za",
+      "unitId": "ud.fund.hiragana.z",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperar de forma independiente el kana base sa antes de presentar su variante; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.ji.kana-decoding",
+      "itemId": "kana.ji",
+      "unitId": "ud.fund.hiragana.z",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperar de forma independiente el kana base shi antes de presentar su variante; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.zu.kana-decoding",
+      "itemId": "kana.zu",
+      "unitId": "ud.fund.hiragana.z",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperar de forma independiente el kana base su antes de presentar su variante; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.ze.kana-decoding",
+      "itemId": "kana.ze",
+      "unitId": "ud.fund.hiragana.z",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperar de forma independiente el kana base se antes de presentar su variante; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.zo.kana-decoding",
+      "itemId": "kana.zo",
+      "unitId": "ud.fund.hiragana.z",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperar de forma independiente el kana base so antes de presentar su variante; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.hiragana.z-row",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.mext.kana-chart",
+        "title": "文部科学省: ひらがなとカタカナ表",
+        "url": "https://www.nihongo-ews.mext.go.jp/contents_files/download/?cfid=403&content_id=861",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia institucional para formas kana y cuadro de dakuten/handakuten."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.hiragana.z-row.intro",
+        "kind": "explanation",
+        "title": "La marca modifica la fila base",
+        "paragraphs": [
+          "Cada variante conserva el kana base y añade dakuten. Se usa ji/zu convencionalmente para じ/ぢ y ず/づ; esas etiquetas no afirman distinción auditiva. La forma escrita permite identificar cuál kana se presenta.",
+          "Se presenta lectura de formas impresas; ni audio ni conversión de teclado acreditan habla o pronunciación."
+        ],
+        "itemIds": [
+          "kana.za",
+          "kana.ji",
+          "kana.zu",
+          "kana.ze",
+          "kana.zo"
+        ],
+        "introducedObjectiveIds": [
+          "obj.kana.za.kana-decoding",
+          "obj.kana.ji.kana-decoding",
+          "obj.kana.zu.kana-decoding",
+          "obj.kana.ze.kana-decoding",
+          "obj.kana.zo.kana-decoding"
+        ]
+      }
+    ]
+  }
+}

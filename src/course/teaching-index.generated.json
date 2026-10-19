@@ -1,0 +1,2822 @@
+{
+  "schema": 1,
+  "sourceSha256": "2a9246844d5f2f58bbf85fc251263c9e5dea931f2b4c5ec96e08e686a4b84f9e",
+  "teachingSourceSha256": "ddc763426174e58b5ad148f4d6bc4fa39defd7d7496362a33737f1b0d8ea0d30",
+  "lessonIds": [
+    "demo.vowels",
+    "demo.vowel-words",
+    "demo.review-vowels",
+    "demo.k-row",
+    "demo.k-words",
+    "demo.review-mixed",
+    "batch.hiragana.s-row",
+    "batch.hiragana.s-application",
+    "batch.hiragana.t-row",
+    "batch.hiragana.t-application",
+    "batch.hiragana.n-row",
+    "batch.hiragana.n-application",
+    "batch.hiragana.h-row",
+    "batch.hiragana.h-application",
+    "batch.hiragana.m-row",
+    "batch.hiragana.m-application",
+    "batch.hiragana.y-row",
+    "batch.hiragana.y-application",
+    "batch.hiragana.r-row",
+    "batch.hiragana.r-application",
+    "batch.hiragana.w-row",
+    "batch.hiragana.w-application",
+    "review.unit.ud.fund.hiragana.vocales",
+    "review.unit.ud.fund.mora-y-vocales-seguidas",
+    "review.unit.ud.fund.hiragana.k-y-aplicacion",
+    "review.unit.ud.fund.hiragana.s",
+    "review.unit.ud.fund.hiragana.t",
+    "review.unit.ud.fund.hiragana.n",
+    "review.unit.ud.fund.hiragana.h",
+    "review.unit.ud.fund.hiragana.m",
+    "review.unit.ud.fund.hiragana.y",
+    "review.unit.ud.fund.hiragana.r",
+    "review.unit.ud.fund.hiragana.w",
+    "review.all-introduced",
+    "batch.katakana.vowels-row",
+    "batch.katakana.k-row",
+    "batch.katakana.s-row",
+    "batch.katakana.t-row",
+    "batch.katakana.n-row",
+    "batch.katakana.h-row",
+    "batch.katakana.m-row",
+    "batch.katakana.y-row",
+    "batch.katakana.r-row",
+    "batch.katakana.w-n-row",
+    "batch.hiragana.g-row",
+    "batch.hiragana.z-row",
+    "batch.hiragana.d-row",
+    "batch.hiragana.b-row",
+    "batch.hiragana.p-row",
+    "batch.katakana.t-application",
+    "batch.katakana.n-application",
+    "batch.katakana.m-application",
+    "batch.katakana.h-application",
+    "batch.katakana.k-application",
+    "batch.katakana.s-application",
+    "batch.katakana.vowels-application",
+    "batch.hiragana.g-application",
+    "batch.hiragana.z-application",
+    "batch.hiragana.d-application",
+    "batch.hiragana.b-application",
+    "review.unit.ud.fund.katakana.vowels",
+    "review.unit.ud.fund.katakana.k",
+    "review.unit.ud.fund.katakana.s",
+    "review.unit.ud.fund.katakana.t",
+    "review.unit.ud.fund.katakana.n",
+    "review.unit.ud.fund.katakana.h",
+    "review.unit.ud.fund.katakana.m",
+    "review.unit.ud.fund.katakana.y",
+    "review.unit.ud.fund.katakana.r",
+    "review.unit.ud.fund.katakana.w-n",
+    "review.unit.ud.fund.hiragana.g",
+    "review.unit.ud.fund.hiragana.z",
+    "review.unit.ud.fund.hiragana.d",
+    "review.unit.ud.fund.hiragana.b",
+    "review.unit.ud.fund.hiragana.p",
+    "batch.yoon.f06-1",
+    "batch.yoon.f06-2-application",
+    "batch.yoon.f06-2",
+    "batch.yoon.f06-3",
+    "batch.yoon.f06-4",
+    "batch.yoon.f06-5",
+    "batch.yoon.f06-6",
+    "batch.yoon.f06-7",
+    "review.unit.ud.fund.hiragana.yoon-f06-1",
+    "review.unit.ud.fund.hiragana.yoon-f06-2",
+    "review.unit.ud.fund.hiragana.yoon-f06-3",
+    "review.unit.ud.fund.hiragana.yoon-f06-4",
+    "review.unit.ud.fund.hiragana.yoon-f06-5",
+    "review.unit.ud.fund.hiragana.yoon-f06-6",
+    "review.unit.ud.fund.hiragana.yoon-f06-7",
+    "batch.n5.nominal.lexicon",
+    "batch.n5.nominal.identity",
+    "batch.n5.nominal.polarity",
+    "batch.n5.nominal.title",
+    "review.unit.ud.n5.nominal.identity",
+    "review.unit.ud.n5.nominal.polarity",
+    "batch.f07.f07-1",
+    "batch.f07.f07-2",
+    "batch.f07.f07-3",
+    "batch.f07.f07-4",
+    "batch.f07.f07-5",
+    "batch.f07.f07-6",
+    "batch.f07.f07-7",
+    "review.unit.ud.fund.mora-f07-1",
+    "review.unit.ud.fund.mora-f07-2",
+    "review.unit.ud.fund.mora-f07-3",
+    "review.unit.ud.fund.mora-f07-4",
+    "review.unit.ud.fund.mora-f07-5",
+    "review.unit.ud.fund.mora-f07-6",
+    "review.unit.ud.fund.mora-f07-7",
+    "batch.n5.communication.identity",
+    "batch.n5.communication.nominal",
+    "batch.n5.communication.referents",
+    "batch.n5.communication.questions",
+    "batch.n5.communication.treatment",
+    "batch.n5.communication.greetings",
+    "batch.n5.communication.meeting",
+    "batch.n5.communication.courtesy",
+    "batch.n5.communication.repair",
+    "batch.n5.communication.ask-meaning",
+    "review.unit.ud.n5.communication",
+    "batch.n5.verb.affirmative",
+    "batch.n5.verb.negative",
+    "batch.n5.verb.past",
+    "batch.n5.verb.dictionary",
+    "batch.n5.inflection.godan-masu",
+    "batch.n5.inflection.ichidan-masu",
+    "batch.n5.inflection.irregular-masu",
+    "batch.n5.inflection.nai",
+    "batch.n5.inflection.ta",
+    "review.unit.ud.n5.verb-bridge",
+    "batch.f12.f12-1",
+    "batch.f12.f12-2",
+    "batch.f12.f12-3",
+    "review.unit.ud.fund.f12-1",
+    "review.unit.ud.fund.f12-2",
+    "review.unit.ud.fund.f12-3",
+    "review.unit.ud.fund.hiragana.k-recovery",
+    "review.unit.ud.fund.hiragana.k-ko-recovery",
+    "curriculum.hiragana.ko-recovery",
+    "curriculum.hiragana.k-recovery",
+    "lesson.n4sf.nonpast",
+    "lesson.n4sf.past",
+    "review.unit.ud.n4.short-forms.verbs",
+    "lesson.n5num.cardinal-compounds",
+    "lesson.n5num.cardinal-transfer",
+    "lesson.n5num.price-inquiry-response",
+    "lesson.n5num.price-compound-quantification",
+    "lesson.n5time.clock",
+    "lesson.n5time.calendar",
+    "lesson.n5time.duration-span",
+    "lesson.n5time.coordination",
+    "review.unit.ud.n5.numbers-prices",
+    "review.unit.ud.n5.time-agenda",
+    "lesson.n5counter.n5-05-2",
+    "lesson.n5counter.n5-05-3",
+    "lesson.n5counter.n5-05-4",
+    "lesson.n5counter.n5-05-5",
+    "review.unit.ud.n5.counters",
+    "lesson.n5journey.route",
+    "lesson.n5journey.route-actions",
+    "review.unit.ud.n5.journeys-action-place"
+  ],
+  "reviewLessonIds": [
+    "demo.review-vowels",
+    "demo.review-mixed",
+    "review.unit.ud.fund.hiragana.vocales",
+    "review.unit.ud.fund.mora-y-vocales-seguidas",
+    "review.unit.ud.fund.hiragana.k-y-aplicacion",
+    "review.unit.ud.fund.hiragana.s",
+    "review.unit.ud.fund.hiragana.t",
+    "review.unit.ud.fund.hiragana.n",
+    "review.unit.ud.fund.hiragana.h",
+    "review.unit.ud.fund.hiragana.m",
+    "review.unit.ud.fund.hiragana.y",
+    "review.unit.ud.fund.hiragana.r",
+    "review.unit.ud.fund.hiragana.w",
+    "review.all-introduced",
+    "review.unit.ud.fund.katakana.vowels",
+    "review.unit.ud.fund.katakana.k",
+    "review.unit.ud.fund.katakana.s",
+    "review.unit.ud.fund.katakana.t",
+    "review.unit.ud.fund.katakana.n",
+    "review.unit.ud.fund.katakana.h",
+    "review.unit.ud.fund.katakana.m",
+    "review.unit.ud.fund.katakana.y",
+    "review.unit.ud.fund.katakana.r",
+    "review.unit.ud.fund.katakana.w-n",
+    "review.unit.ud.fund.hiragana.g",
+    "review.unit.ud.fund.hiragana.z",
+    "review.unit.ud.fund.hiragana.d",
+    "review.unit.ud.fund.hiragana.b",
+    "review.unit.ud.fund.hiragana.p",
+    "review.unit.ud.fund.hiragana.yoon-f06-1",
+    "review.unit.ud.fund.hiragana.yoon-f06-2",
+    "review.unit.ud.fund.hiragana.yoon-f06-3",
+    "review.unit.ud.fund.hiragana.yoon-f06-4",
+    "review.unit.ud.fund.hiragana.yoon-f06-5",
+    "review.unit.ud.fund.hiragana.yoon-f06-6",
+    "review.unit.ud.fund.hiragana.yoon-f06-7",
+    "review.unit.ud.n5.nominal.identity",
+    "review.unit.ud.n5.nominal.polarity",
+    "review.unit.ud.fund.mora-f07-1",
+    "review.unit.ud.fund.mora-f07-2",
+    "review.unit.ud.fund.mora-f07-3",
+    "review.unit.ud.fund.mora-f07-4",
+    "review.unit.ud.fund.mora-f07-5",
+    "review.unit.ud.fund.mora-f07-6",
+    "review.unit.ud.fund.mora-f07-7",
+    "review.unit.ud.n5.communication",
+    "review.unit.ud.n5.verb-bridge",
+    "review.unit.ud.fund.f12-1",
+    "review.unit.ud.fund.f12-2",
+    "review.unit.ud.fund.f12-3",
+    "review.unit.ud.fund.hiragana.k-recovery",
+    "review.unit.ud.fund.hiragana.k-ko-recovery",
+    "review.unit.ud.n4.short-forms.verbs",
+    "review.unit.ud.n5.numbers-prices",
+    "review.unit.ud.n5.time-agenda",
+    "review.unit.ud.n5.counters",
+    "review.unit.ud.n5.journeys-action-place"
+  ],
+  "publicationIssueStrings": [
+    "El plan de enseñanza aún no tiene revisión aprobada."
+  ],
+  "plans": [
+    {
+      "lessonId": "demo.vowels",
+      "steps": [
+        {
+          "id": "vowels.correspondence",
+          "introducedObjectiveIds": [
+            "obj.kana.a.kana-decoding",
+            "obj.kana.i.kana-decoding",
+            "obj.kana.u.kana-decoding",
+            "obj.kana.e.kana-decoding",
+            "obj.kana.o.kana-decoding"
+          ]
+        },
+        {
+          "id": "vowels.contrast",
+          "introducedObjectiveIds": [
+            "obj.kana.a.kana-decoding",
+            "obj.kana.i.kana-decoding",
+            "obj.kana.u.kana-decoding",
+            "obj.kana.e.kana-decoding",
+            "obj.kana.o.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador de enseñanza; pendiente revisión humana del contenido y las fuentes."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "demo.vowel-words",
+      "steps": [
+        {
+          "id": "vowel-words.reading",
+          "introducedObjectiveIds": [
+            "obj.word.ie.kana-decoding",
+            "obj.word.ao.kana-decoding",
+            "obj.word.ai.kana-decoding"
+          ]
+        },
+        {
+          "id": "vowel-words.production",
+          "introducedObjectiveIds": [
+            "obj.word.ie.written-form-production",
+            "obj.word.ao.written-form-production",
+            "obj.word.ai.written-form-production"
+          ]
+        },
+        {
+          "id": "vowel-words.meaning",
+          "introducedObjectiveIds": [
+            "obj.word.ie.lexical-meaning-retrieval",
+            "obj.word.ao.lexical-meaning-retrieval",
+            "obj.word.ai.lexical-meaning-retrieval"
+          ]
+        },
+        {
+          "id": "vowel-words.contrast",
+          "introducedObjectiveIds": []
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador de enseñanza; pendiente revisión humana del contenido y las fuentes."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "demo.k-row",
+      "steps": [
+        {
+          "id": "k-row.pattern",
+          "introducedObjectiveIds": [
+            "obj.kana.ka.kana-decoding",
+            "obj.kana.ki.kana-decoding",
+            "obj.kana.ku.kana-decoding",
+            "obj.kana.ke.kana-decoding",
+            "obj.kana.ko.kana-decoding"
+          ]
+        },
+        {
+          "id": "k-row.contrast",
+          "introducedObjectiveIds": [
+            "obj.kana.ka.kana-decoding",
+            "obj.kana.ki.kana-decoding",
+            "obj.kana.ku.kana-decoding",
+            "obj.kana.ke.kana-decoding",
+            "obj.kana.ko.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador de enseñanza; pendiente revisión humana del contenido y las fuentes."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "demo.k-words",
+      "steps": [
+        {
+          "id": "k-words.reading",
+          "introducedObjectiveIds": [
+            "obj.word.kao.kana-decoding",
+            "obj.word.koe.kana-decoding",
+            "obj.word.ike.kana-decoding"
+          ]
+        },
+        {
+          "id": "k-words.production",
+          "introducedObjectiveIds": [
+            "obj.word.kao.written-form-production",
+            "obj.word.koe.written-form-production",
+            "obj.word.ike.written-form-production"
+          ]
+        },
+        {
+          "id": "k-words.meaning",
+          "introducedObjectiveIds": [
+            "obj.word.kao.lexical-meaning-retrieval",
+            "obj.word.koe.lexical-meaning-retrieval",
+            "obj.word.ike.lexical-meaning-retrieval"
+          ]
+        },
+        {
+          "id": "k-words.contrast",
+          "introducedObjectiveIds": []
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador de enseñanza; pendiente revisión humana del contenido y las fuentes."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.s-row",
+      "steps": [
+        {
+          "id": "batch.hiragana.s-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.sa.kana-decoding",
+            "obj.kana.shi.kana-decoding",
+            "obj.kana.su.kana-decoding",
+            "obj.kana.se.kana-decoding",
+            "obj.kana.so.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.s-application",
+      "steps": [
+        {
+          "id": "batch.hiragana.s-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.sushi.kana-decoding",
+            "obj.word.sushi.written-form-production",
+            "obj.word.sushi.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.t-row",
+      "steps": [
+        {
+          "id": "batch.hiragana.t-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.ta.kana-decoding",
+            "obj.kana.chi.kana-decoding",
+            "obj.kana.tsu.kana-decoding",
+            "obj.kana.te.kana-decoding",
+            "obj.kana.to.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.t-application",
+      "steps": [
+        {
+          "id": "batch.hiragana.t-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.tsuki.kana-decoding",
+            "obj.word.tsuki.written-form-production",
+            "obj.word.tsuki.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.n-row",
+      "steps": [
+        {
+          "id": "batch.hiragana.n-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.na.kana-decoding",
+            "obj.kana.ni.kana-decoding",
+            "obj.kana.nu.kana-decoding",
+            "obj.kana.ne.kana-decoding",
+            "obj.kana.no.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.n-application",
+      "steps": [
+        {
+          "id": "batch.hiragana.n-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.neko.kana-decoding",
+            "obj.word.neko.written-form-production",
+            "obj.word.neko.lexical-meaning-retrieval",
+            "obj.word.inu.kana-decoding",
+            "obj.word.inu.written-form-production",
+            "obj.word.inu.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.h-row",
+      "steps": [
+        {
+          "id": "batch.hiragana.h-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.ha.kana-decoding",
+            "obj.kana.hi.kana-decoding",
+            "obj.kana.fu.kana-decoding",
+            "obj.kana.he.kana-decoding",
+            "obj.kana.ho.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.h-application",
+      "steps": [
+        {
+          "id": "batch.hiragana.h-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.fune.kana-decoding",
+            "obj.word.fune.written-form-production",
+            "obj.word.fune.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.m-row",
+      "steps": [
+        {
+          "id": "batch.hiragana.m-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.ma.kana-decoding",
+            "obj.kana.mi.kana-decoding",
+            "obj.kana.mu.kana-decoding",
+            "obj.kana.me.kana-decoding",
+            "obj.kana.mo.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.m-application",
+      "steps": [
+        {
+          "id": "batch.hiragana.m-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.mushi.kana-decoding",
+            "obj.word.mushi.written-form-production",
+            "obj.word.mushi.lexical-meaning-retrieval",
+            "obj.word.mimi.kana-decoding",
+            "obj.word.mimi.written-form-production",
+            "obj.word.mimi.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.y-row",
+      "steps": [
+        {
+          "id": "batch.hiragana.y-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.ya.kana-decoding",
+            "obj.kana.yu.kana-decoding",
+            "obj.kana.yo.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.y-application",
+      "steps": [
+        {
+          "id": "batch.hiragana.y-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.yama.kana-decoding",
+            "obj.word.yama.written-form-production",
+            "obj.word.yama.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.r-row",
+      "steps": [
+        {
+          "id": "batch.hiragana.r-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.ra.kana-decoding",
+            "obj.kana.ri.kana-decoding",
+            "obj.kana.ru.kana-decoding",
+            "obj.kana.re.kana-decoding",
+            "obj.kana.ro.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.r-application",
+      "steps": [
+        {
+          "id": "batch.hiragana.r-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.risu.kana-decoding",
+            "obj.word.risu.written-form-production",
+            "obj.word.risu.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.w-row",
+      "steps": [
+        {
+          "id": "batch.hiragana.w-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.wa.kana-decoding",
+            "obj.kana.wo.kana-decoding",
+            "obj.kana.n.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.w-application",
+      "steps": [
+        {
+          "id": "batch.hiragana.w-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.watashi.kana-decoding",
+            "obj.word.watashi.written-form-production",
+            "obj.word.watashi.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.vowels-row",
+      "steps": [
+        {
+          "id": "batch.katakana.vowels-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.katakana.a.kana-decoding",
+            "obj.kana.katakana.i.kana-decoding",
+            "obj.kana.katakana.u.kana-decoding",
+            "obj.kana.katakana.e.kana-decoding",
+            "obj.kana.katakana.o.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.k-row",
+      "steps": [
+        {
+          "id": "batch.katakana.k-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.katakana.ka.kana-decoding",
+            "obj.kana.katakana.ki.kana-decoding",
+            "obj.kana.katakana.ku.kana-decoding",
+            "obj.kana.katakana.ke.kana-decoding",
+            "obj.kana.katakana.ko.kana-decoding"
+          ]
+        },
+        {
+          "id": "batch.katakana.k-row.contrast",
+          "introducedObjectiveIds": []
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.s-row",
+      "steps": [
+        {
+          "id": "batch.katakana.s-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.katakana.sa.kana-decoding",
+            "obj.kana.katakana.shi.kana-decoding",
+            "obj.kana.katakana.su.kana-decoding",
+            "obj.kana.katakana.se.kana-decoding",
+            "obj.kana.katakana.so.kana-decoding"
+          ]
+        },
+        {
+          "id": "batch.katakana.s-row.contrast",
+          "introducedObjectiveIds": []
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.t-row",
+      "steps": [
+        {
+          "id": "batch.katakana.t-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.katakana.ta.kana-decoding",
+            "obj.kana.katakana.chi.kana-decoding",
+            "obj.kana.katakana.tsu.kana-decoding",
+            "obj.kana.katakana.te.kana-decoding",
+            "obj.kana.katakana.to.kana-decoding"
+          ]
+        },
+        {
+          "id": "batch.katakana.t-row.contrast",
+          "introducedObjectiveIds": []
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.n-row",
+      "steps": [
+        {
+          "id": "batch.katakana.n-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.katakana.na.kana-decoding",
+            "obj.kana.katakana.ni.kana-decoding",
+            "obj.kana.katakana.nu.kana-decoding",
+            "obj.kana.katakana.ne.kana-decoding",
+            "obj.kana.katakana.no.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.h-row",
+      "steps": [
+        {
+          "id": "batch.katakana.h-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.katakana.ha.kana-decoding",
+            "obj.kana.katakana.hi.kana-decoding",
+            "obj.kana.katakana.fu.kana-decoding",
+            "obj.kana.katakana.he.kana-decoding",
+            "obj.kana.katakana.ho.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.m-row",
+      "steps": [
+        {
+          "id": "batch.katakana.m-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.katakana.ma.kana-decoding",
+            "obj.kana.katakana.mi.kana-decoding",
+            "obj.kana.katakana.mu.kana-decoding",
+            "obj.kana.katakana.me.kana-decoding",
+            "obj.kana.katakana.mo.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.y-row",
+      "steps": [
+        {
+          "id": "batch.katakana.y-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.katakana.ya.kana-decoding",
+            "obj.kana.katakana.yu.kana-decoding",
+            "obj.kana.katakana.yo.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.r-row",
+      "steps": [
+        {
+          "id": "batch.katakana.r-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.katakana.ra.kana-decoding",
+            "obj.kana.katakana.ri.kana-decoding",
+            "obj.kana.katakana.ru.kana-decoding",
+            "obj.kana.katakana.re.kana-decoding",
+            "obj.kana.katakana.ro.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.w-n-row",
+      "steps": [
+        {
+          "id": "batch.katakana.w-n-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.katakana.wa.kana-decoding",
+            "obj.kana.katakana.wo.kana-decoding",
+            "obj.kana.katakana.n.kana-decoding"
+          ]
+        },
+        {
+          "id": "batch.katakana.w-n-row.contrast",
+          "introducedObjectiveIds": []
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.g-row",
+      "steps": [
+        {
+          "id": "batch.hiragana.g-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.ga.kana-decoding",
+            "obj.kana.gi.kana-decoding",
+            "obj.kana.gu.kana-decoding",
+            "obj.kana.ge.kana-decoding",
+            "obj.kana.go.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.z-row",
+      "steps": [
+        {
+          "id": "batch.hiragana.z-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.za.kana-decoding",
+            "obj.kana.ji.kana-decoding",
+            "obj.kana.zu.kana-decoding",
+            "obj.kana.ze.kana-decoding",
+            "obj.kana.zo.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.d-row",
+      "steps": [
+        {
+          "id": "batch.hiragana.d-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.da.kana-decoding",
+            "obj.kana.di.kana-decoding",
+            "obj.kana.du.kana-decoding",
+            "obj.kana.de.kana-decoding",
+            "obj.kana.do.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.b-row",
+      "steps": [
+        {
+          "id": "batch.hiragana.b-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.ba.kana-decoding",
+            "obj.kana.bi.kana-decoding",
+            "obj.kana.bu.kana-decoding",
+            "obj.kana.be.kana-decoding",
+            "obj.kana.bo.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.p-row",
+      "steps": [
+        {
+          "id": "batch.hiragana.p-row.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.pa.kana-decoding",
+            "obj.kana.pi.kana-decoding",
+            "obj.kana.pu.kana-decoding",
+            "obj.kana.pe.kana-decoding",
+            "obj.kana.po.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.t-application",
+      "steps": [
+        {
+          "id": "batch.katakana.t-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.katakana.test.kana-decoding",
+            "obj.word.katakana.test.written-form-production",
+            "obj.word.katakana.test.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.n-application",
+      "steps": [
+        {
+          "id": "batch.katakana.n-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.katakana.nekutai.kana-decoding",
+            "obj.word.katakana.nekutai.written-form-production",
+            "obj.word.katakana.nekutai.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.m-application",
+      "steps": [
+        {
+          "id": "batch.katakana.m-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.katakana.memo.kana-decoding",
+            "obj.word.katakana.memo.written-form-production",
+            "obj.word.katakana.memo.lexical-meaning-retrieval",
+            "obj.word.katakana.maiku.kana-decoding",
+            "obj.word.katakana.maiku.written-form-production",
+            "obj.word.katakana.maiku.lexical-meaning-retrieval",
+            "obj.word.katakana.maiku.kana-decoding",
+            "obj.word.katakana.maiku.written-form-production",
+            "obj.word.katakana.maiku.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.h-application",
+      "steps": [
+        {
+          "id": "batch.katakana.h-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.katakana.hamu.kana-decoding",
+            "obj.word.katakana.hamu.written-form-production",
+            "obj.word.katakana.hamu.lexical-meaning-retrieval",
+            "obj.word.katakana.hoteru.kana-decoding",
+            "obj.word.katakana.hoteru.written-form-production",
+            "obj.word.katakana.hoteru.lexical-meaning-retrieval",
+            "obj.word.katakana.hoteru.kana-decoding",
+            "obj.word.katakana.hoteru.written-form-production",
+            "obj.word.katakana.hoteru.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.k-application",
+      "steps": [
+        {
+          "id": "batch.katakana.k-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.katakana.kamera.kana-decoding",
+            "obj.word.katakana.kamera.written-form-production",
+            "obj.word.katakana.kamera.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.s-application",
+      "steps": [
+        {
+          "id": "batch.katakana.s-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.katakana.sofuto.kana-decoding",
+            "obj.word.katakana.sofuto.written-form-production",
+            "obj.word.katakana.sofuto.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.katakana.vowels-application",
+      "steps": [
+        {
+          "id": "batch.katakana.vowels-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.katakana.amerika.kana-decoding",
+            "obj.word.katakana.amerika.written-form-production",
+            "obj.word.katakana.amerika.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.g-application",
+      "steps": [
+        {
+          "id": "batch.hiragana.g-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.kagi.kana-decoding",
+            "obj.word.kagi.written-form-production",
+            "obj.word.kagi.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.z-application",
+      "steps": [
+        {
+          "id": "batch.hiragana.z-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.mizu.kana-decoding",
+            "obj.word.mizu.written-form-production",
+            "obj.word.mizu.lexical-meaning-retrieval",
+            "obj.word.kaze.kana-decoding",
+            "obj.word.kaze.written-form-production",
+            "obj.word.kaze.lexical-meaning-retrieval",
+            "obj.word.kaze.kana-decoding",
+            "obj.word.kaze.written-form-production",
+            "obj.word.kaze.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.d-application",
+      "steps": [
+        {
+          "id": "batch.hiragana.d-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.karada.kana-decoding",
+            "obj.word.karada.written-form-production",
+            "obj.word.karada.lexical-meaning-retrieval",
+            "obj.word.ude.kana-decoding",
+            "obj.word.ude.written-form-production",
+            "obj.word.ude.lexical-meaning-retrieval",
+            "obj.word.ude.kana-decoding",
+            "obj.word.ude.written-form-production",
+            "obj.word.ude.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.b-application",
+      "steps": [
+        {
+          "id": "batch.hiragana.b-application.application",
+          "introducedObjectiveIds": [
+            "obj.word.kabe.kana-decoding",
+            "obj.word.kabe.written-form-production",
+            "obj.word.kabe.lexical-meaning-retrieval",
+            "obj.word.hebi.kana-decoding",
+            "obj.word.hebi.written-form-production",
+            "obj.word.hebi.lexical-meaning-retrieval",
+            "obj.word.hebi.kana-decoding",
+            "obj.word.hebi.written-form-production",
+            "obj.word.hebi.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.yoon.f06-1",
+      "steps": [
+        {
+          "id": "f06-1.pattern",
+          "introducedObjectiveIds": [
+            "obj.kana.kya.kana-decoding",
+            "obj.kana.kyu.kana-decoding",
+            "obj.kana.kyo.kana-decoding",
+            "obj.kana.gya.kana-decoding",
+            "obj.kana.gyu.kana-decoding",
+            "obj.kana.gyo.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.yoon.f06-2-application",
+      "steps": [
+        {
+          "id": "f06-2.application",
+          "introducedObjectiveIds": [
+            "obj.word.shashin.kana-decoding",
+            "obj.word.shashin.written-form-production",
+            "obj.word.shashin.lexical-meaning-retrieval",
+            "obj.word.shumi.kana-decoding",
+            "obj.word.shumi.written-form-production",
+            "obj.word.shumi.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.yoon.f06-2",
+      "steps": [
+        {
+          "id": "f06-2.pattern",
+          "introducedObjectiveIds": [
+            "obj.kana.sha.kana-decoding",
+            "obj.kana.shu.kana-decoding",
+            "obj.kana.sho.kana-decoding",
+            "obj.kana.ja.kana-decoding",
+            "obj.kana.ju.kana-decoding",
+            "obj.kana.jo.kana-decoding",
+            "obj.kana.cha.kana-decoding",
+            "obj.kana.chu.kana-decoding",
+            "obj.kana.cho.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.yoon.f06-3",
+      "steps": [
+        {
+          "id": "f06-3.pattern",
+          "introducedObjectiveIds": [
+            "obj.kana.nya.kana-decoding",
+            "obj.kana.nyu.kana-decoding",
+            "obj.kana.nyo.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.yoon.f06-4",
+      "steps": [
+        {
+          "id": "f06-4.pattern",
+          "introducedObjectiveIds": [
+            "obj.kana.hya.kana-decoding",
+            "obj.kana.hyu.kana-decoding",
+            "obj.kana.hyo.kana-decoding",
+            "obj.kana.bya.kana-decoding",
+            "obj.kana.byu.kana-decoding",
+            "obj.kana.byo.kana-decoding",
+            "obj.kana.pya.kana-decoding",
+            "obj.kana.pyu.kana-decoding",
+            "obj.kana.pyo.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.yoon.f06-5",
+      "steps": [
+        {
+          "id": "f06-5.pattern",
+          "introducedObjectiveIds": [
+            "obj.kana.mya.kana-decoding",
+            "obj.kana.myu.kana-decoding",
+            "obj.kana.myo.kana-decoding",
+            "obj.kana.rya.kana-decoding",
+            "obj.kana.ryu.kana-decoding",
+            "obj.kana.ryo.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.yoon.f06-6",
+      "steps": [
+        {
+          "id": "f06-6.standard",
+          "introducedObjectiveIds": [
+            "obj.structure.yoon-standard.base-vowel",
+            "obj.structure.yoon-standard.small-kana",
+            "obj.structure.yoon-exclusion.ku",
+            "obj.structure.yoon-exclusion.gu",
+            "obj.structure.yoon-exclusion.te",
+            "obj.structure.yoon-exclusion.de"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.yoon.f06-7",
+      "steps": [
+        {
+          "id": "f06-7.mora",
+          "introducedObjectiveIds": [
+            "obj.structure.yoon-mora-count",
+            "obj.structure.yoon-small-kana",
+            "obj.structure.yoon-readings"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.nominal.lexicon",
+      "steps": [
+        {
+          "id": "n5.lexicon.context",
+          "introducedObjectiveIds": [
+            "obj.word.n5.gakusei.lexical-meaning-retrieval",
+            "obj.word.n5.kaishain.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan propuesto; requiere revisión humana antes de publicar."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.nominal.identity",
+      "steps": [
+        {
+          "id": "n5.identity.structure",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.self-gakusei.written-form-production",
+            "obj.pattern.n5.self-kaishain.written-form-production"
+          ]
+        },
+        {
+          "id": "n5.identity.transfer",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.self-gakusei.written-form-production",
+            "obj.pattern.n5.self-kaishain.written-form-production"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan propuesto; requiere revisión humana antes de publicar."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.nominal.polarity",
+      "steps": [
+        {
+          "id": "n5.polarity.contrast",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.negative-gakusei.written-form-production",
+            "obj.pattern.n5.negative-kaishain.written-form-production",
+            "obj.pattern.n5.question-gakusei.written-form-production",
+            "obj.pattern.n5.question-kaishain.written-form-production"
+          ]
+        },
+        {
+          "id": "n5.polarity.context",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.negative-gakusei.written-form-production",
+            "obj.pattern.n5.negative-kaishain.written-form-production",
+            "obj.pattern.n5.question-gakusei.written-form-production",
+            "obj.pattern.n5.question-kaishain.written-form-production"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan propuesto; requiere revisión humana antes de publicar."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.nominal.title",
+      "steps": [
+        {
+          "id": "n5.title.context",
+          "introducedObjectiveIds": [
+            "obj.word.n5.sensei.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan propuesto; requiere revisión humana antes de publicar."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.f07.f07-1",
+      "steps": [
+        {
+          "id": "f07-1.teaching",
+          "introducedObjectiveIds": [
+            "obj.pattern.f07.sokuon.kana-structure-retrieval",
+            "obj.word.f07.kitte.kana-structure-retrieval",
+            "obj.pattern.f07.tsusmall.kana-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.f07.f07-2",
+      "steps": [
+        {
+          "id": "f07-2.teaching",
+          "introducedObjectiveIds": [
+            "obj.pattern.f07.sokuon-ptk.kana-structure-retrieval",
+            "obj.pattern.f07.sokuon-s.kana-structure-retrieval",
+            "obj.word.f07.gakkou.kana-structure-retrieval",
+            "obj.word.f07.zasshi.kana-structure-retrieval",
+            "obj.word.f07.kitte.kana-structure-retrieval.f07-2",
+            "obj.word.f07.kippu.kana-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.f07.f07-3",
+      "steps": [
+        {
+          "id": "f07-3.teaching",
+          "introducedObjectiveIds": [
+            "obj.pattern.f07.long-a-i-u.kana-structure-retrieval",
+            "obj.word.f07.oniisan.kana-structure-retrieval",
+            "obj.word.f07.koukou.kana-structure-retrieval",
+            "obj.pattern.f07.long-duration.kana-structure-retrieval",
+            "obj.pattern.f07.long-e.kana-structure-retrieval",
+            "obj.pattern.f07.long-o.kana-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.f07.f07-4",
+      "steps": [
+        {
+          "id": "f07-4.teaching",
+          "introducedObjectiveIds": [
+            "obj.word.f07.kohi.kana-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.f07.f07-5",
+      "steps": [
+        {
+          "id": "f07-5.teaching",
+          "introducedObjectiveIds": [
+            "obj.word.f07.hon.kana-structure-retrieval",
+            "obj.word.f07.shinbun.kana-structure-retrieval",
+            "obj.word.f07.tenpura.kana-structure-retrieval",
+            "obj.pattern.f07.nasal-context.kana-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.f07.f07-6",
+      "steps": [
+        {
+          "id": "f07-6.teaching",
+          "introducedObjectiveIds": [
+            "obj.word.f07.obasan.kana-structure-retrieval",
+            "obj.word.f07.obaasan.kana-structure-retrieval",
+            "obj.pattern.f07.obasan-contrast.kana-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.f07.f07-7",
+      "steps": [
+        {
+          "id": "f07-7.teaching",
+          "introducedObjectiveIds": [
+            "obj.word.ai.kana-structure-retrieval",
+            "obj.word.shashin.kana-structure-retrieval",
+            "obj.kana.kya.kana-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.communication.identity",
+      "steps": [
+        {
+          "id": "n5.communication.identity.model",
+          "introducedObjectiveIds": [
+            "obj.word.n5.namae.lexical-meaning-retrieval",
+            "obj.word.n5.namae.written-form-production",
+            "obj.word.n5.amerika.lexical-meaning-retrieval",
+            "obj.word.n5.amerika.written-form-production",
+            "obj.word.n5.nihon.lexical-meaning-retrieval",
+            "obj.word.n5.nihon.written-form-production",
+            "obj.word.n5.nihonjin.lexical-meaning-retrieval",
+            "obj.word.n5.nihonjin.written-form-production",
+            "obj.word.n5.nihongo.lexical-meaning-retrieval",
+            "obj.word.n5.nihongo.written-form-production",
+            "obj.word.n5.eigo.lexical-meaning-retrieval",
+            "obj.word.n5.eigo.written-form-production",
+            "obj.pattern.n5.self-name.written-structure-retrieval",
+            "obj.pattern.n5.origin-america.written-structure-retrieval",
+            "obj.pattern.n5.self-nihonjin.written-structure-retrieval",
+            "obj.pattern.n5.language-can.written-structure-retrieval",
+            "obj.pattern.n5.language-understand.written-structure-retrieval",
+            "obj.pattern.n5.language-answer.written-structure-retrieval"
+          ]
+        },
+        {
+          "id": "n5.communication.identity.application",
+          "introducedObjectiveIds": [
+            "obj.word.n5.namae.lexical-meaning-retrieval",
+            "obj.word.n5.namae.written-form-production",
+            "obj.word.n5.amerika.lexical-meaning-retrieval",
+            "obj.word.n5.amerika.written-form-production",
+            "obj.word.n5.nihon.lexical-meaning-retrieval",
+            "obj.word.n5.nihon.written-form-production",
+            "obj.word.n5.nihonjin.lexical-meaning-retrieval",
+            "obj.word.n5.nihonjin.written-form-production",
+            "obj.word.n5.nihongo.lexical-meaning-retrieval",
+            "obj.word.n5.nihongo.written-form-production",
+            "obj.word.n5.eigo.lexical-meaning-retrieval",
+            "obj.word.n5.eigo.written-form-production",
+            "obj.pattern.n5.self-name.written-structure-retrieval",
+            "obj.pattern.n5.origin-america.written-structure-retrieval",
+            "obj.pattern.n5.self-nihonjin.written-structure-retrieval",
+            "obj.pattern.n5.language-can.written-structure-retrieval",
+            "obj.pattern.n5.language-understand.written-structure-retrieval",
+            "obj.pattern.n5.language-answer.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.communication.nominal",
+      "steps": [
+        {
+          "id": "n5.communication.nominal.model",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.self-gakusei.written-structure-retrieval",
+            "obj.pattern.n5.self-kaishain.written-structure-retrieval",
+            "obj.pattern.n5.negative-gakusei.written-structure-retrieval",
+            "obj.pattern.n5.negative-kaishain.written-structure-retrieval",
+            "obj.pattern.n5.question-gakusei.written-structure-retrieval",
+            "obj.pattern.n5.question-kaishain.written-structure-retrieval"
+          ]
+        },
+        {
+          "id": "n5.communication.nominal.application",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.self-gakusei.written-structure-retrieval",
+            "obj.pattern.n5.self-kaishain.written-structure-retrieval",
+            "obj.pattern.n5.negative-gakusei.written-structure-retrieval",
+            "obj.pattern.n5.negative-kaishain.written-structure-retrieval",
+            "obj.pattern.n5.question-gakusei.written-structure-retrieval",
+            "obj.pattern.n5.question-kaishain.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.communication.referents",
+      "steps": [
+        {
+          "id": "n5.communication.referents.model",
+          "introducedObjectiveIds": [
+            "obj.word.n5.watashi.lexical-meaning-retrieval",
+            "obj.word.n5.watashi.written-form-production",
+            "obj.word.n5.kore.lexical-meaning-retrieval",
+            "obj.word.n5.kore.written-form-production",
+            "obj.word.n5.sore.lexical-meaning-retrieval",
+            "obj.word.n5.sore.written-form-production",
+            "obj.word.n5.are.lexical-meaning-retrieval",
+            "obj.word.n5.are.written-form-production",
+            "obj.word.n5.tomodachi.lexical-meaning-retrieval",
+            "obj.word.n5.tomodachi.written-form-production",
+            "obj.pattern.n5.kore-hon.written-structure-retrieval",
+            "obj.pattern.n5.sore-hon.written-structure-retrieval",
+            "obj.pattern.n5.are-hon.written-structure-retrieval",
+            "obj.pattern.n5.omitted-subject.written-structure-retrieval",
+            "obj.pattern.n5.particle-wa.written-structure-retrieval"
+          ]
+        },
+        {
+          "id": "n5.communication.referents.application",
+          "introducedObjectiveIds": [
+            "obj.word.n5.watashi.lexical-meaning-retrieval",
+            "obj.word.n5.watashi.written-form-production",
+            "obj.word.n5.kore.lexical-meaning-retrieval",
+            "obj.word.n5.kore.written-form-production",
+            "obj.word.n5.sore.lexical-meaning-retrieval",
+            "obj.word.n5.sore.written-form-production",
+            "obj.word.n5.are.lexical-meaning-retrieval",
+            "obj.word.n5.are.written-form-production",
+            "obj.word.n5.tomodachi.lexical-meaning-retrieval",
+            "obj.word.n5.tomodachi.written-form-production",
+            "obj.pattern.n5.kore-hon.written-structure-retrieval",
+            "obj.pattern.n5.sore-hon.written-structure-retrieval",
+            "obj.pattern.n5.are-hon.written-structure-retrieval",
+            "obj.pattern.n5.omitted-subject.written-structure-retrieval",
+            "obj.pattern.n5.particle-wa.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.communication.questions",
+      "steps": [
+        {
+          "id": "n5.communication.questions.model",
+          "introducedObjectiveIds": [
+            "obj.word.n5.dare.lexical-meaning-retrieval",
+            "obj.word.n5.dare.written-form-production",
+            "obj.word.n5.donata.lexical-meaning-retrieval",
+            "obj.word.n5.donata.written-form-production",
+            "obj.word.n5.nani.lexical-meaning-retrieval",
+            "obj.word.n5.nani.written-form-production",
+            "obj.word.n5.nan.lexical-meaning-retrieval",
+            "obj.word.n5.nan.written-form-production",
+            "obj.pattern.n5.who-question.written-structure-retrieval",
+            "obj.pattern.n5.who-polite-question.written-structure-retrieval",
+            "obj.pattern.n5.what-question.written-structure-retrieval",
+            "obj.pattern.n5.nani-activity.written-structure-retrieval"
+          ]
+        },
+        {
+          "id": "n5.communication.questions.application",
+          "introducedObjectiveIds": [
+            "obj.word.n5.dare.lexical-meaning-retrieval",
+            "obj.word.n5.dare.written-form-production",
+            "obj.word.n5.donata.lexical-meaning-retrieval",
+            "obj.word.n5.donata.written-form-production",
+            "obj.word.n5.nani.lexical-meaning-retrieval",
+            "obj.word.n5.nani.written-form-production",
+            "obj.word.n5.nan.lexical-meaning-retrieval",
+            "obj.word.n5.nan.written-form-production",
+            "obj.pattern.n5.who-question.written-structure-retrieval",
+            "obj.pattern.n5.who-polite-question.written-structure-retrieval",
+            "obj.pattern.n5.what-question.written-structure-retrieval",
+            "obj.pattern.n5.nani-activity.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.communication.treatment",
+      "steps": [
+        {
+          "id": "n5.communication.treatment.model",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.name-san.written-structure-retrieval",
+            "obj.pattern.n5.name-sensei.written-structure-retrieval"
+          ]
+        },
+        {
+          "id": "n5.communication.treatment.application",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.name-san.written-structure-retrieval",
+            "obj.pattern.n5.name-sensei.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.communication.greetings",
+      "steps": [
+        {
+          "id": "n5.communication.greetings.model",
+          "introducedObjectiveIds": [
+            "obj.word.n5.ohayou.lexical-meaning-retrieval",
+            "obj.word.n5.ohayou.written-form-production",
+            "obj.word.n5.konnichiwa.lexical-meaning-retrieval",
+            "obj.word.n5.konnichiwa.written-form-production",
+            "obj.word.n5.konbanwa.lexical-meaning-retrieval",
+            "obj.word.n5.konbanwa.written-form-production"
+          ]
+        },
+        {
+          "id": "n5.communication.greetings.application",
+          "introducedObjectiveIds": [
+            "obj.word.n5.ohayou.lexical-meaning-retrieval",
+            "obj.word.n5.ohayou.written-form-production",
+            "obj.word.n5.konnichiwa.lexical-meaning-retrieval",
+            "obj.word.n5.konnichiwa.written-form-production",
+            "obj.word.n5.konbanwa.lexical-meaning-retrieval",
+            "obj.word.n5.konbanwa.written-form-production"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.communication.meeting",
+      "steps": [
+        {
+          "id": "n5.communication.meeting.model",
+          "introducedObjectiveIds": [
+            "obj.word.n5.hajimemashite.lexical-meaning-retrieval",
+            "obj.word.n5.hajimemashite.written-form-production",
+            "obj.word.n5.yoroshiku.lexical-meaning-retrieval",
+            "obj.word.n5.yoroshiku.written-form-production",
+            "obj.word.n5.sayonara.lexical-meaning-retrieval",
+            "obj.word.n5.sayonara.written-form-production",
+            "obj.word.n5.arigatou.lexical-meaning-retrieval",
+            "obj.word.n5.arigatou.written-form-production",
+            "obj.word.n5.sumimasen.lexical-meaning-retrieval",
+            "obj.word.n5.sumimasen.written-form-production",
+            "obj.word.n5.gomen.lexical-meaning-retrieval",
+            "obj.word.n5.gomen.written-form-production"
+          ]
+        },
+        {
+          "id": "n5.communication.meeting.application",
+          "introducedObjectiveIds": [
+            "obj.word.n5.hajimemashite.lexical-meaning-retrieval",
+            "obj.word.n5.hajimemashite.written-form-production",
+            "obj.word.n5.yoroshiku.lexical-meaning-retrieval",
+            "obj.word.n5.yoroshiku.written-form-production",
+            "obj.word.n5.sayonara.lexical-meaning-retrieval",
+            "obj.word.n5.sayonara.written-form-production",
+            "obj.word.n5.arigatou.lexical-meaning-retrieval",
+            "obj.word.n5.arigatou.written-form-production",
+            "obj.word.n5.sumimasen.lexical-meaning-retrieval",
+            "obj.word.n5.sumimasen.written-form-production",
+            "obj.word.n5.gomen.lexical-meaning-retrieval",
+            "obj.word.n5.gomen.written-form-production"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.communication.courtesy",
+      "steps": [
+        {
+          "id": "n5.communication.courtesy.model",
+          "introducedObjectiveIds": [
+            "obj.word.n5.onegaishimasu.lexical-meaning-retrieval",
+            "obj.word.n5.onegaishimasu.written-form-production",
+            "obj.word.n5.wakarimashita.lexical-meaning-retrieval",
+            "obj.word.n5.wakarimashita.written-form-production"
+          ]
+        },
+        {
+          "id": "n5.communication.courtesy.application",
+          "introducedObjectiveIds": [
+            "obj.word.n5.onegaishimasu.lexical-meaning-retrieval",
+            "obj.word.n5.onegaishimasu.written-form-production",
+            "obj.word.n5.wakarimashita.lexical-meaning-retrieval",
+            "obj.word.n5.wakarimashita.written-form-production"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.communication.repair",
+      "steps": [
+        {
+          "id": "n5.communication.repair.model",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.repeat-request.written-structure-retrieval",
+            "obj.pattern.n5.slow-request.written-structure-retrieval",
+            "obj.pattern.n5.understanding-check.written-structure-retrieval",
+            "obj.pattern.n5.cannot-understand.written-structure-retrieval"
+          ]
+        },
+        {
+          "id": "n5.communication.repair.application",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.repeat-request.written-structure-retrieval",
+            "obj.pattern.n5.slow-request.written-structure-retrieval",
+            "obj.pattern.n5.understanding-check.written-structure-retrieval",
+            "obj.pattern.n5.cannot-understand.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.communication.ask-meaning",
+      "steps": [
+        {
+          "id": "n5.communication.ask-meaning.model",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.what-question.written-structure-retrieval",
+            "obj.pattern.n5.ask-equivalent.written-structure-retrieval"
+          ]
+        },
+        {
+          "id": "n5.communication.ask-meaning.application",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.what-question.written-structure-retrieval",
+            "obj.pattern.n5.ask-equivalent.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "curriculum.hiragana.k-recovery",
+      "steps": [
+        {
+          "id": "curriculum.hiragana.k-recovery.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.ka.kana-decoding",
+            "obj.kana.ki.kana-decoding",
+            "obj.kana.ku.kana-decoding",
+            "obj.kana.ke.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador; falta revisión lingüística y de fuente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "curriculum.hiragana.ko-recovery",
+      "steps": [
+        {
+          "id": "curriculum.hiragana.ko-recovery.intro",
+          "introducedObjectiveIds": [
+            "obj.kana.ko.kana-decoding"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador; falta revisión lingüística y de fuente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.f12.f12-1",
+      "steps": [
+        {
+          "id": "f12-1.teaching",
+          "introducedObjectiveIds": [
+            "obj.pattern.f12.particle-wa.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplo pendientes de revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.f12.f12-2",
+      "steps": [
+        {
+          "id": "f12-2.teaching",
+          "introducedObjectiveIds": [
+            "obj.pattern.f12.particle-e.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplo pendientes de revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.f12.f12-3",
+      "steps": [
+        {
+          "id": "f12-3.teaching",
+          "introducedObjectiveIds": [
+            "obj.pattern.f12.particle-o.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplo pendientes de revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.verb.affirmative",
+      "steps": [
+        {
+          "id": "n5.verb.affirmative.explain",
+          "introducedObjectiveIds": [
+            "obj.n5.verb.affirmative.nomu",
+            "obj.n5.verb.affirmative.taberu",
+            "obj.n5.verb.affirmative.iku",
+            "obj.n5.verb.affirmative.suru"
+          ]
+        },
+        {
+          "id": "n5.verb.affirmative.practice",
+          "introducedObjectiveIds": []
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Enseñanza original; requiere revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.verb.negative",
+      "steps": [
+        {
+          "id": "n5.verb.negative.explain",
+          "introducedObjectiveIds": [
+            "obj.n5.verb.negative.nomu",
+            "obj.n5.verb.negative.taberu",
+            "obj.n5.verb.negative.iku",
+            "obj.n5.verb.negative.suru"
+          ]
+        },
+        {
+          "id": "n5.verb.negative.practice",
+          "introducedObjectiveIds": []
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "La selección de ～ません frente a ～ないです es editorial y requiere validación."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.verb.past",
+      "steps": [
+        {
+          "id": "n5.verb.past.explain",
+          "introducedObjectiveIds": [
+            "obj.n5.verb.past.nomu",
+            "obj.n5.verb.past.taberu",
+            "obj.n5.verb.past.iku",
+            "obj.n5.verb.past.suru",
+            "obj.n5.verb.past-negative.nomu",
+            "obj.n5.verb.past-negative.taberu",
+            "obj.n5.verb.past-negative.iku",
+            "obj.n5.verb.past-negative.suru"
+          ]
+        },
+        {
+          "id": "n5.verb.past.practice",
+          "introducedObjectiveIds": []
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Referencia temporal y formas requieren revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.verb.dictionary",
+      "steps": [
+        {
+          "id": "n5.verb.dictionary.explain",
+          "introducedObjectiveIds": [
+            "obj.n5.verb.dictionary.nomu",
+            "obj.n5.verb.dictionary.taberu",
+            "obj.n5.verb.dictionary.iku",
+            "obj.n5.verb.dictionary.suru"
+          ]
+        },
+        {
+          "id": "n5.verb.dictionary.practice",
+          "introducedObjectiveIds": []
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "La lectura de lista se distingue de recuperación de significado y requiere verificación humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.inflection.godan-masu",
+      "steps": [
+        {
+          "id": "teach.n5.inflection.godan-masu.explanation",
+          "introducedObjectiveIds": [
+            "obj.form.godan-masu.hataraku.meaning",
+            "obj.form.godan-masu.hataraku.writing",
+            "obj.form.godan-masu.tsukuru.meaning",
+            "obj.form.godan-masu.tsukuru.writing",
+            "obj.form.godan-masu.nomu.meaning",
+            "obj.form.godan-masu.nomu.writing",
+            "obj.form.godan-masu.oyogu.meaning",
+            "obj.form.godan-masu.oyogu.writing",
+            "obj.form.godan-masu.hanasu.meaning",
+            "obj.form.godan-masu.hanasu.writing",
+            "obj.form.godan-masu.kau.meaning",
+            "obj.form.godan-masu.kau.writing"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.inflection.ichidan-masu",
+      "steps": [
+        {
+          "id": "teach.n5.inflection.ichidan-masu.explanation",
+          "introducedObjectiveIds": [
+            "obj.form.ichidan-masu.miru.meaning",
+            "obj.form.ichidan-masu.miru.writing",
+            "obj.form.ichidan-masu.taberu.meaning",
+            "obj.form.ichidan-masu.taberu.writing"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.inflection.irregular-masu",
+      "steps": [
+        {
+          "id": "teach.n5.inflection.irregular-masu.explanation",
+          "introducedObjectiveIds": [
+            "obj.form.irregular-masu.suru.meaning",
+            "obj.form.irregular-masu.suru.writing",
+            "obj.form.irregular-masu.kuru.meaning",
+            "obj.form.irregular-masu.kuru.writing"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.inflection.nai",
+      "steps": [
+        {
+          "id": "teach.n5.inflection.nai.explanation",
+          "introducedObjectiveIds": [
+            "obj.form.nai.kau.meaning",
+            "obj.form.nai.kau.writing",
+            "obj.form.nai.nomu.meaning",
+            "obj.form.nai.nomu.writing",
+            "obj.form.nai.tsukuru.meaning",
+            "obj.form.nai.tsukuru.writing",
+            "obj.form.nai.miru.meaning",
+            "obj.form.nai.miru.writing",
+            "obj.form.nai.taberu.meaning",
+            "obj.form.nai.taberu.writing",
+            "obj.form.nai.suru.meaning",
+            "obj.form.nai.suru.writing",
+            "obj.form.nai.kuru.meaning",
+            "obj.form.nai.kuru.writing",
+            "obj.form.nai.hataraku.meaning",
+            "obj.form.nai.hataraku.writing",
+            "obj.form.nai.oyogu.meaning",
+            "obj.form.nai.oyogu.writing",
+            "obj.form.nai.hanasu.meaning",
+            "obj.form.nai.hanasu.writing"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "batch.n5.inflection.ta",
+      "steps": [
+        {
+          "id": "teach.n5.inflection.ta.explanation",
+          "introducedObjectiveIds": [
+            "obj.form.ta.tsukuru.meaning",
+            "obj.form.ta.tsukuru.writing",
+            "obj.form.ta.nomu.meaning",
+            "obj.form.ta.nomu.writing",
+            "obj.form.ta.hataraku.meaning",
+            "obj.form.ta.hataraku.writing",
+            "obj.form.ta.oyogu.meaning",
+            "obj.form.ta.oyogu.writing",
+            "obj.form.ta.hanasu.meaning",
+            "obj.form.ta.hanasu.writing",
+            "obj.form.ta.miru.meaning",
+            "obj.form.ta.miru.writing",
+            "obj.form.ta.taberu.meaning",
+            "obj.form.ta.taberu.writing",
+            "obj.form.ta.suru.meaning",
+            "obj.form.ta.suru.writing",
+            "obj.form.ta.kuru.meaning",
+            "obj.form.ta.kuru.writing",
+            "obj.form.ta.iku.meaning",
+            "obj.form.ta.iku.writing",
+            "obj.form.ta.kau.meaning",
+            "obj.form.ta.kau.writing"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n4sf.nonpast",
+      "steps": [
+        {
+          "id": "lesson.n4sf.nonpast.explanation",
+          "introducedObjectiveIds": [
+            "obj.pattern.n4sf.nomu.written-structure-retrieval",
+            "obj.pattern.n4sf.taberu.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan didáctico borrador; revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n4sf.past",
+      "steps": [
+        {
+          "id": "lesson.n4sf.past.explanation",
+          "introducedObjectiveIds": [
+            "obj.pattern.n4sf.iku.written-structure-retrieval",
+            "obj.pattern.n4sf.suru.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan didáctico borrador; revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n5num.cardinal-compounds",
+      "steps": [
+        {
+          "id": "step.n5num.cardinals.explanation",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval",
+            "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n5num.cardinal-transfer",
+      "steps": [
+        {
+          "id": "step.n5num.cardinal-transfer.explanation",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5num.cardinal-transfer-9200.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n5num.price-inquiry-response",
+      "steps": [
+        {
+          "id": "step.n5num.price-inquiry-response.explanation",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5num.price-ask-ikura.written-structure-retrieval",
+            "obj.pattern.n5num.price-answer-300yen.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n5num.price-compound-quantification",
+      "steps": [
+        {
+          "id": "step.n5num.price-compound-quantification.explanation",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5num.price-answer-2900yen.written-structure-retrieval",
+            "obj.pattern.n5num.quantity-takusan.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n5time.clock",
+      "steps": [
+        {
+          "id": "step.n5time.clock.explanation",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5time.clock-half.written-structure-retrieval",
+            "obj.pattern.n5time.point-ni.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n5time.calendar",
+      "steps": [
+        {
+          "id": "step.n5time.calendar.explanation",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5time.calendar-day.written-structure-retrieval",
+            "obj.pattern.n5time.relative-day.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n5time.duration-span",
+      "steps": [
+        {
+          "id": "step.n5time.duration-span.explanation",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5time.duration-hours.written-structure-retrieval",
+            "obj.pattern.n5time.span-kara-made.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n5time.coordination",
+      "steps": [
+        {
+          "id": "step.n5time.coordination.explanation",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5time.coordination-agree.written-structure-retrieval",
+            "obj.pattern.n5time.coordination-decline.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n5journey.route",
+      "steps": [
+        {
+          "id": "lesson.n5journey.route.teach-before-recovery",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5journey.destination-ni.written-structure-retrieval",
+            "obj.pattern.n5journey.spatial-origin-kara.written-structure-retrieval",
+            "obj.pattern.n5journey.spatial-limit-made.written-structure-retrieval",
+            "obj.pattern.n5journey.transport-de.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Redacción original; revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n5journey.route-actions",
+      "steps": [
+        {
+          "id": "lesson.n5journey.route-actions.teach-before-recovery",
+          "introducedObjectiveIds": [
+            "obj.pattern.n5journey.object-wo.written-structure-retrieval",
+            "obj.pattern.n5journey.action-place-de.written-structure-retrieval"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Redacción original; revisión humana pendiente."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n5counter.n5-05-2",
+      "steps": [
+        {
+          "id": "teach.n5counter.people.1",
+          "introducedObjectiveIds": [
+            "obj.n5counter.people.1"
+          ]
+        },
+        {
+          "id": "teach.n5counter.people.2",
+          "introducedObjectiveIds": [
+            "obj.n5counter.people.2"
+          ]
+        },
+        {
+          "id": "teach.n5counter.age.3",
+          "introducedObjectiveIds": [
+            "obj.n5counter.age.3"
+          ]
+        },
+        {
+          "id": "teach.n5counter.age.10",
+          "introducedObjectiveIds": [
+            "obj.n5counter.age.10"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Enseñanza pendiente de revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n5counter.n5-05-3",
+      "steps": [
+        {
+          "id": "teach.n5counter.sheets.2",
+          "introducedObjectiveIds": [
+            "obj.n5counter.sheets.2"
+          ]
+        },
+        {
+          "id": "teach.n5counter.books.2",
+          "introducedObjectiveIds": [
+            "obj.n5counter.books.2"
+          ]
+        },
+        {
+          "id": "teach.n5counter.bottles.3",
+          "introducedObjectiveIds": [
+            "obj.n5counter.bottles.3"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Enseñanza pendiente de revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n5counter.n5-05-4",
+      "steps": [
+        {
+          "id": "teach.n5counter.apples.2",
+          "introducedObjectiveIds": [
+            "obj.n5counter.apples.2"
+          ]
+        },
+        {
+          "id": "teach.n5counter.question.ikutsu",
+          "introducedObjectiveIds": [
+            "obj.n5counter.question.ikutsu"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Enseñanza pendiente de revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    },
+    {
+      "lessonId": "lesson.n5counter.n5-05-5",
+      "steps": [
+        {
+          "id": "teach.n5counter.people.irregular.1",
+          "introducedObjectiveIds": [
+            "obj.n5counter.people.irregular.1"
+          ]
+        },
+        {
+          "id": "teach.n5counter.people.irregular.2",
+          "introducedObjectiveIds": [
+            "obj.n5counter.people.irregular.2"
+          ]
+        },
+        {
+          "id": "teach.n5counter.units.irregular.1",
+          "introducedObjectiveIds": [
+            "obj.n5counter.units.irregular.1"
+          ]
+        },
+        {
+          "id": "teach.n5counter.units.irregular.2",
+          "introducedObjectiveIds": [
+            "obj.n5counter.units.irregular.2"
+          ]
+        },
+        {
+          "id": "teach.n5counter.bottles.irregular.1",
+          "introducedObjectiveIds": [
+            "obj.n5counter.bottles.irregular.1"
+          ]
+        },
+        {
+          "id": "teach.n5counter.bottles.irregular.3",
+          "introducedObjectiveIds": [
+            "obj.n5counter.bottles.3"
+          ]
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Enseñanza pendiente de revisión humana."
+      },
+      "publicationIssueIndices": [
+        0
+      ]
+    }
+  ]
+}

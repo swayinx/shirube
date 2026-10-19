@@ -1,0 +1,464 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.communication.courtesy",
+  "lessonContent": {
+    "intro": "En esta lección practicas peticiones y confirmaciones corteses en contextos cotidianos.",
+    "note": "Todo el recorrido y la comprobación son escritos. No se evalúan escucha, habla, pronunciación ni trazo manual. Las pistas y correcciones no cuentan como recuperación independiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.onegaishimasu",
+      "form": "おねがいします",
+      "reading": "onegaishimasu",
+      "meaning": "por favor / se lo pido",
+      "meanings": [
+        "por favor",
+        "se lo pido"
+      ],
+      "context": "Petición breve en un intercambio de aula o trabajo.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.o",
+        "kana.ne",
+        "kana.ga",
+        "kana.i",
+        "kana.shi",
+        "kana.ma",
+        "kana.su"
+      ]
+    },
+    {
+      "id": "word.n5.wakarimashita",
+      "form": "わかりました",
+      "reading": "wakarimashita",
+      "meaning": "entendido/a",
+      "context": "Respuesta escrita para confirmar comprensión en un intercambio.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.wa",
+        "kana.ka",
+        "kana.ri",
+        "kana.ma",
+        "kana.shi",
+        "kana.ta"
+      ]
+    },
+    {
+      "id": "word.n5.arigatou",
+      "form": "ありがとうございます",
+      "reading": "arigatou gozaimasu",
+      "meaning": "muchas gracias",
+      "context": "Respuesta escrita tras recibir ayuda o un favor.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.a",
+        "kana.ri",
+        "kana.ga",
+        "kana.to",
+        "kana.u",
+        "kana.go",
+        "kana.za",
+        "kana.i",
+        "kana.ma",
+        "kana.su"
+      ]
+    },
+    {
+      "id": "word.n5.sumimasen",
+      "form": "すみません",
+      "reading": "sumimasen",
+      "meaning": "disculpe / lo siento",
+      "context": "Fórmula cuyo propósito depende de la situación.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.su",
+        "kana.mi",
+        "kana.ma",
+        "kana.se",
+        "kana.n"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.meaning.word.n5.onegaishimasu.courtesy",
+      "itemId": "word.n5.onegaishimasu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.onegaishimasu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma japonesa y escribe su significado según la situación indicada."
+    },
+    {
+      "id": "independent.writing.word.n5.onegaishimasu.courtesy",
+      "itemId": "word.n5.onegaishimasu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.onegaishimasu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Desde su función en la escena, escribe la expresión o palabra japonesa completa."
+    },
+    {
+      "id": "independent.meaning.word.n5.wakarimashita.courtesy",
+      "itemId": "word.n5.wakarimashita",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.wakarimashita.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma japonesa y escribe su significado según la situación indicada."
+    },
+    {
+      "id": "independent.writing.word.n5.wakarimashita.courtesy",
+      "itemId": "word.n5.wakarimashita",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.wakarimashita.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Desde su función en la escena, escribe la expresión o palabra japonesa completa."
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.onegaishimasu.lexical-meaning-retrieval",
+      "itemId": "word.n5.onegaishimasu",
+      "unitId": "ud.n5.communication",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おねがいします primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おねがいします primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おねがいします primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おねがいします primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おねがいします primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おねがいします primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おねがいします primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.onegaishimasu.written-form-production",
+      "itemId": "word.n5.onegaishimasu",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おねがいします primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おねがいします primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おねがいします primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おねがいします primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おねがいします primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おねがいします primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おねがいします primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.wakarimashita.lexical-meaning-retrieval",
+      "itemId": "word.n5.wakarimashita",
+      "unitId": "ud.n5.communication",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わかりました primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わかりました primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わかりました primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わかりました primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わかりました primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わかりました primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.wakarimashita.written-form-production",
+      "itemId": "word.n5.wakarimashita",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わかりました primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わかりました primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わかりました primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わかりました primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わかりました primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わかりました primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.communication.courtesy",
+    "steps": [
+      {
+        "id": "n5.communication.courtesy.model",
+        "kind": "explanation",
+        "title": "Contenido y modelos",
+        "paragraphs": [
+          "Usa petición y confirmación escritas según el intercambio, distinguiendo el propósito de すみません. Las expresiones se limitan a las formas que aparecen en el inventario de esta lección.",
+          "Lee el modelo en su contexto; cada tarea separa vocabulario y construcción para que un intento no reciba crédito doble. La respuesta debe salir de la función comunicativa indicada en la escena; la escritura no demuestra pronunciación ni comprensión auditiva."
+        ],
+        "itemIds": [
+          "word.n5.onegaishimasu",
+          "word.n5.wakarimashita",
+          "word.n5.arigatou",
+          "word.n5.sumimasen"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.onegaishimasu.lexical-meaning-retrieval",
+          "obj.word.n5.onegaishimasu.written-form-production",
+          "obj.word.n5.wakarimashita.lexical-meaning-retrieval",
+          "obj.word.n5.wakarimashita.written-form-production"
+        ],
+        "examples": [
+          {
+            "id": "example.batch.n5.communication.courtesy.onegaishimasu",
+            "itemId": "word.n5.onegaishimasu",
+            "context": "Petición breve en un intercambio de aula o trabajo."
+          },
+          {
+            "id": "example.batch.n5.communication.courtesy.wakarimashita",
+            "itemId": "word.n5.wakarimashita",
+            "context": "Respuesta escrita para confirmar comprensión en un intercambio."
+          },
+          {
+            "id": "example.batch.n5.communication.courtesy.arigatou",
+            "itemId": "word.n5.arigatou",
+            "context": "Respuesta escrita tras recibir ayuda o un favor."
+          },
+          {
+            "id": "example.batch.n5.communication.courtesy.sumimasen",
+            "itemId": "word.n5.sumimasen",
+            "context": "Fórmula cuyo propósito depende de la situación."
+          }
+        ]
+      },
+      {
+        "id": "n5.communication.courtesy.application",
+        "kind": "application",
+        "title": "Recupera por escrito en otra situación",
+        "paragraphs": [
+          "Escribe una respuesta breve a partir de la escena, sin elegir entre opciones. Usa la alternativa natural declarada cuando el contexto la permita.",
+          "Las tareas independientes y sus repasos conservan la consigna, la escena y las respuestas aceptadas. La ayuda y la corrección quedan separadas de la recuperación independiente."
+        ],
+        "itemIds": [
+          "word.n5.onegaishimasu",
+          "word.n5.wakarimashita",
+          "word.n5.arigatou",
+          "word.n5.sumimasen"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.onegaishimasu.lexical-meaning-retrieval",
+          "obj.word.n5.onegaishimasu.written-form-production",
+          "obj.word.n5.wakarimashita.lexical-meaning-retrieval",
+          "obj.word.n5.wakarimashita.written-form-production"
+        ],
+        "examples": [
+          {
+            "id": "example.batch.n5.communication.courtesy.application",
+            "itemId": "word.n5.onegaishimasu",
+            "context": "Aplica la misma forma en una escena nueva que indica propósito y relación entre interlocutores."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.n5-communication-l1",
+        "title": "The Japan Foundation, IRODORI Starter, Lesson 1",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L01.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L1-1 presenta saludos ligados a momentos del día; L1-7 incluye fórmulas de agradecimiento y disculpa en situaciones. Las expresiones no se tratan como sinónimos universales ni prueban pronunciación."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.n5-communication-l2",
+        "title": "The Japan Foundation, IRODORI Starter, Lesson 2",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L02.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L2-1 presenta fórmulas para pedir repetición o mayor lentitud y respuestas de aula. L2-4–6 pregunta por idiomas y comprensión/capacidad; L2-13 pregunta por un equivalente léxico en japonés. La evaluación de Shirube será escrita."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+    }
+  }
+}

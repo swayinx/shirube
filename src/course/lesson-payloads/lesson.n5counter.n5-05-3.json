@@ -1,0 +1,283 @@
+{
+  "schema": 1,
+  "lessonId": "lesson.n5counter.n5-05-3",
+  "lessonContent": {
+    "intro": "Estudia cada forma antes de recuperarla.",
+    "note": "Una respuesta por tarea; hiragana por teclado."
+  },
+  "items": [
+    {
+      "id": "pattern.n5counter.sheets.2",
+      "form": "にまい",
+      "reading": "にまい",
+      "meaning": "～枚",
+      "context": "Hay dos hojas de papel. Escribe la cantidad y el contador.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.books.2",
+      "form": "にさつ",
+      "reading": "にさつ",
+      "meaning": "～冊",
+      "context": "Hay dos libros. Escribe la cantidad y el contador.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.bottles.3",
+      "form": "さんぼん",
+      "reading": "さんぼん",
+      "meaning": "～本: contraste さんぼん",
+      "context": "Hay tres botellas de agua. Escribe la cantidad y el contador.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.n5counter.sheets.2",
+      "itemId": "pattern.n5counter.sheets.2",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.sheets.2",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Hay dos hojas de papel. Escribe la cantidad y el contador.",
+      "stimulus": "Hay dos hojas de papel. Escribe la cantidad y el contador.",
+      "acceptedAnswers": [
+        "にまい"
+      ]
+    },
+    {
+      "id": "task.n5counter.books.2",
+      "itemId": "pattern.n5counter.books.2",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.books.2",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Hay dos libros. Escribe la cantidad y el contador.",
+      "stimulus": "Hay dos libros. Escribe la cantidad y el contador.",
+      "acceptedAnswers": [
+        "にさつ"
+      ]
+    },
+    {
+      "id": "task.n5counter.bottles.3",
+      "itemId": "pattern.n5counter.bottles.3",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.bottles.3",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Hay tres botellas de agua. Escribe la cantidad y el contador.",
+      "stimulus": "Hay tres botellas de agua. Escribe la cantidad y el contador.",
+      "acceptedAnswers": [
+        "さんぼん"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.n5counter.sheets.2",
+      "itemId": "pattern.n5counter.sheets.2",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana に que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ま que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana い que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.books.2",
+      "itemId": "pattern.n5counter.books.2",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana に que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana さ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana つ que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.bottles.3",
+      "itemId": "pattern.n5counter.bottles.3",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana さ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ん que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.bo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ぼ que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "lesson.n5counter.n5-05-3",
+    "review": {
+      "status": "draft",
+      "note": "Enseñanza pendiente de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "marugoto-starter-a1-wordbook",
+        "title": "Marugoto Starter A1 Wordbook",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterWordbook_EN.pdf",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "Tabla impresa p.81, contadores seleccionados e interrogativos; referencia de alcance, no licencia."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.n5counter.sheets.2",
+        "kind": "explanation",
+        "title": "～枚",
+        "paragraphs": [
+          "Hay dos hojas de papel. Escribe la cantidad y el contador. La forma que se enseña es にまい."
+        ],
+        "itemIds": [
+          "pattern.n5counter.sheets.2"
+        ],
+        "introducedObjectiveIds": [
+          "obj.n5counter.sheets.2"
+        ],
+        "examples": [
+          {
+            "id": "teach.n5counter.sheets.2.example",
+            "itemId": "pattern.n5counter.sheets.2",
+            "context": "Hay dos hojas de papel. Escribe la cantidad y el contador.",
+            "note": "Modelo: にまい"
+          }
+        ]
+      },
+      {
+        "id": "teach.n5counter.books.2",
+        "kind": "explanation",
+        "title": "～冊",
+        "paragraphs": [
+          "Hay dos libros. Escribe la cantidad y el contador. La forma que se enseña es にさつ."
+        ],
+        "itemIds": [
+          "pattern.n5counter.books.2"
+        ],
+        "introducedObjectiveIds": [
+          "obj.n5counter.books.2"
+        ],
+        "examples": [
+          {
+            "id": "teach.n5counter.books.2.example",
+            "itemId": "pattern.n5counter.books.2",
+            "context": "Hay dos libros. Escribe la cantidad y el contador.",
+            "note": "Modelo: にさつ"
+          }
+        ]
+      },
+      {
+        "id": "teach.n5counter.bottles.3",
+        "kind": "explanation",
+        "title": "～本: contraste さんぼん",
+        "paragraphs": [
+          "Hay tres botellas de agua. Escribe la cantidad y el contador. La forma que se enseña es さんぼん."
+        ],
+        "itemIds": [
+          "pattern.n5counter.bottles.3"
+        ],
+        "introducedObjectiveIds": [
+          "obj.n5counter.bottles.3"
+        ],
+        "examples": [
+          {
+            "id": "teach.n5counter.bottles.3.example",
+            "itemId": "pattern.n5counter.bottles.3",
+            "context": "Hay tres botellas de agua. Escribe la cantidad y el contador.",
+            "note": "Modelo: さんぼん"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "schema": 1,
+  "lessonId": "review.unit.ud.fund.mora-f07-6",
+  "review": true,
+  "lessonContent": {
+    "note": ""
+  },
+  "items": [
+    {
+      "id": "word.f07.obasan",
+      "form": "おばさん",
+      "reading": "",
+      "meaning": "tía",
+      "context": "Término familiar dirigido a una tía o referido a otra persona, según el índice de Marugoto Elementary 1, p. 3.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.obaasan",
+      "form": "おばあさん",
+      "reading": "",
+      "meaning": "abuela",
+      "context": "Término familiar dirigido a una abuela o referido a otra persona, según el índice de Marugoto Elementary 1, p. 3.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.obasan-contrast",
+      "form": "おばさん／おばあさん",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "review.obj.word.f07.obasan.kana-structure-retrieval",
+      "itemId": "word.f07.obasan",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.f07.obasan.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Separa おばさん en moras con el separador ・.",
+      "acceptedAnswers": [
+        "お・ば・さ・ん",
+        "お ば さ ん"
+      ]
+    },
+    {
+      "id": "review.obj.word.f07.obaasan.kana-structure-retrieval",
+      "itemId": "word.f07.obaasan",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.f07.obaasan.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Separa おばあさん en moras con el separador ・.",
+      "acceptedAnswers": [
+        "お・ば・あ・さ・ん",
+        "お ば あ さ ん"
+      ]
+    },
+    {
+      "id": "review.obj.pattern.f07.obasan-contrast.kana-structure-retrieval",
+      "itemId": "pattern.f07.obasan-contrast",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.f07.obasan-contrast.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué kana aparece una vez más en おばあさん respecto de おばさん?",
+      "acceptedAnswers": [
+        "あ",
+        "あ。"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.f07.obasan.kana-structure-retrieval",
+      "itemId": "word.f07.obasan",
+      "unitId": "ud.fund.mora-f07-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.obaasan.kana-structure-retrieval",
+      "itemId": "word.f07.obaasan",
+      "unitId": "ud.fund.mora-f07-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.obasan-contrast.kana-structure-retrieval",
+      "itemId": "pattern.f07.obasan-contrast",
+      "unitId": "ud.fund.mora-f07-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    }
+  ]
+}

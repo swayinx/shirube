@@ -1,0 +1,201 @@
+{
+  "schema": 1,
+  "lessonId": "batch.yoon.f06-7",
+  "lessonContent": {
+    "intro": "き con ゃ pequeño forma una unidad de lectura; un や normal sigue a き como kana independiente.",
+    "note": "きゃ cuenta una mora y きや dos. Respuesta breve escrita; no evalúa velocidad, pronunciación ni escucha."
+  },
+  "items": [
+    {
+      "id": "kana.kya",
+      "form": "きゃ",
+      "reading": "kya",
+      "source": "temario-01-fundamentos.md#F-06",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.mora-count",
+      "itemId": "kana.kya",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.structure.yoon-mora-count",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el número de moras, en este orden: きゃ / きや.",
+      "stimulus": "きゃ / きや",
+      "acceptedAnswers": [
+        "1 / 2",
+        "1, 2",
+        "una / dos",
+        "una, dos",
+        "1/2",
+        "1,2",
+        "una/dos",
+        "una,dos"
+      ]
+    },
+    {
+      "id": "independent.short-answer.yoon-small-kana",
+      "itemId": "kana.kya",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.structure.yoon-small-kana",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿En cuál forma や es pequeño?",
+      "stimulus": "きゃ / きや",
+      "acceptedAnswers": [
+        "きゃ",
+        "en きゃ",
+        "la primera"
+      ]
+    },
+    {
+      "id": "independent.short-answer.readings",
+      "itemId": "kana.kya",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.structure.yoon-readings",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe las lecturas en romaji, en este orden: きゃ / きや.",
+      "stimulus": "きゃ / きや",
+      "acceptedAnswers": [
+        "kya / kiya",
+        "kya, kiya",
+        "kya/kiya",
+        "kya,kiya"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.structure.yoon-mora-count",
+      "itemId": "kana.kya",
+      "unitId": "ud.fund.hiragana.yoon-f06-7",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.structure.yoon-small-kana",
+      "itemId": "kana.kya",
+      "unitId": "ud.fund.hiragana.yoon-f06-7",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.structure.yoon-readings",
+      "itemId": "kana.kya",
+      "unitId": "ud.fund.hiragana.yoon-f06-7",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.yoon.f06-7",
+    "steps": [
+      {
+        "id": "f06-7.mora",
+        "kind": "contrast",
+        "title": "Pequeño ゃ cambia lectura y cuenta",
+        "paragraphs": [
+          "En きゃ, き se combina con ゃ pequeño y forma una mora: kya. En きや, き y や son kana normales y forman dos moras: kiya.",
+          "El conteo, tamaño y lectura se recuperan por escrito. No se evalúan pronunciación ni escucha."
+        ],
+        "itemIds": [
+          "kana.kya"
+        ],
+        "introducedObjectiveIds": [
+          "obj.structure.yoon-mora-count",
+          "obj.structure.yoon-small-kana",
+          "obj.structure.yoon-readings"
+        ],
+        "examples": [
+          {
+            "id": "example.f06-7.mora-count",
+            "itemId": "kana.kya",
+            "context": "Escribe el número de moras, en este orden: きゃ / きや. Respuesta estructural declarada en el contrato de tarea.",
+            "note": "Paráfrasis de la explicación TUFS; pendiente de revisión humana."
+          },
+          {
+            "id": "example.f06-7.small-kana",
+            "itemId": "kana.kya",
+            "context": "¿En cuál forma や es pequeño? Respuesta estructural declarada en el contrato de tarea.",
+            "note": "Paráfrasis de la explicación TUFS; pendiente de revisión humana."
+          },
+          {
+            "id": "example.f06-7.readings",
+            "itemId": "kana.kya",
+            "context": "Escribe las lecturas en romaji, en este orden: きゃ / きや. Respuesta estructural declarada en el contrato de tarea.",
+            "note": "Paráfrasis de la explicación TUFS; pendiente de revisión humana."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.coelang.yoon-mora",
+        "title": "Tokyo University of Foreign Studies — Yōon and mora",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-11-01.php",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Explica el contraste gráfico y de lectura entre きゃ y きや y su cuenta de mora; se parafrasea sin copiar texto."
+        ]
+      },
+      {
+        "id": "source.coelang.mora-basics",
+        "title": "Tokyo University of Foreign Studies — Mora",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-10-01.php",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Referencia para el concepto de mora; きゃ=1 frente a きや=2 sin calificar pronunciación."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.yoon-chart",
+        "title": "The Japan Foundation, IRODORI — Hiragana chart",
+        "url": "https://www.irodori-online.jpf.go.jp/a1/introduction/02-008-16-01/",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Tabla institucional para contrastar las 33 formas estándar de yōon y las filas base; ぢ queda fuera del conjunto estándar de este lote."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+    }
+  }
+}

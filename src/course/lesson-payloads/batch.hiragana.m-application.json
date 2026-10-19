@@ -1,0 +1,340 @@
+{
+  "schema": 1,
+  "lessonId": "batch.hiragana.m-application",
+  "lessonContent": {
+    "intro": "Lee cada palabra, produce su forma escrita y recupera su significado como objetivos separados.",
+    "note": "Esta aplicación solo se habilita cuando se han observado las recuperaciones independientes de todos los kana que requiere."
+  },
+  "items": [
+    {
+      "id": "word.mushi",
+      "form": "むし",
+      "reading": "mushi",
+      "meaning": "insecto",
+      "context": "En un glosario de animales, esta ficha usa el sentido candidato insecto.",
+      "source": "https://kotobank.jp/word/虫-567084",
+      "componentIds": [
+        "kana.mu",
+        "kana.shi"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "La entrada abarca sentidos amplios; seleccionar y revisar el sentido exacto antes de publicar."
+    },
+    {
+      "id": "word.mimi",
+      "form": "みみ",
+      "reading": "mimi",
+      "meaning": "oreja",
+      "context": "En una lista de partes del cuerpo, esta forma nombra la oreja.",
+      "source": "https://www.mext.go.jp/a_menu/nihongo_kyoiku/kyoiku/seikatsusha/h25_nihongo_program_a/pdf/a_8.pdf",
+      "componentIds": [
+        "kana.mi",
+        "kana.mi"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "Candidato léxico básico; verificación de acepción pendiente."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.reading.word.mushi",
+      "itemId": "word.mushi",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.mushi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.mushi",
+      "itemId": "word.mushi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.mushi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.mushi",
+      "itemId": "word.mushi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.mushi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.mimi",
+      "itemId": "word.mimi",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.mimi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.mimi",
+      "itemId": "word.mimi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.mimi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.mimi",
+      "itemId": "word.mimi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.mimi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.mushi.kana-decoding",
+      "itemId": "word.mushi",
+      "unitId": "ud.fund.hiragana.m",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.mushi: kana.mu; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.mushi: kana.shi; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.mushi.written-form-production",
+      "itemId": "word.mushi",
+      "unitId": "ud.fund.hiragana.m",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.mushi: kana.mu; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.mushi: kana.shi; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.mushi.lexical-meaning-retrieval",
+      "itemId": "word.mushi",
+      "unitId": "ud.fund.hiragana.m",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.mushi: kana.mu; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.mushi: kana.shi; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.mimi.kana-decoding",
+      "itemId": "word.mimi",
+      "unitId": "ud.fund.hiragana.m",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.mimi: kana.mi; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.mimi.written-form-production",
+      "itemId": "word.mimi",
+      "unitId": "ud.fund.hiragana.m",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.mimi: kana.mi; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.mimi.lexical-meaning-retrieval",
+      "itemId": "word.mimi",
+      "unitId": "ud.fund.hiragana.m",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.mimi: kana.mi; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.hiragana.m-application",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jpf.kana-intro",
+        "title": "日本語かな入門（英語版）",
+        "url": "https://www.jpf.go.jp/j/urawa/j_rsorcs/m_book03.html",
+        "publishedAt": "2023",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Fuente de secuencia: lecciones 2 y 3 presentan filas S/T/N/H/M/Y/R/W, を y ん; no se copian páginas ni ejercicios."
+        ]
+      },
+      {
+        "id": "source.mext.hiragana-chart",
+        "title": "文部科学省: 生活者としての外国人のための日本語教育プログラム ひらがな表",
+        "url": "https://www.mext.go.jp/a_menu/nihongo_kyoiku/kyoiku/seikatsusha/h25_nihongo_program_a/pdf/a_8.pdf",
+        "publishedAt": "2013",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia primaria para grafías kana y como banco de candidatos léxicos visibles en el cuadro; cada acepción sigue pendiente de revisión."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.mushi",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.mushi",
+        "url": "https://kotobank.jp/word/虫-567084",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia lexicográfica para comprobar lectura y sentidos de word.mushi; uso didáctico pendiente de revisión humana."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.mimi",
+        "title": "MEXT hiragana chart candidate: word.mimi",
+        "url": "https://www.mext.go.jp/a_menu/nihongo_kyoiku/kyoiku/seikatsusha/h25_nihongo_program_a/pdf/a_8.pdf",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Candidato referenciado por el cuadro básico; no verifica por sí solo la acepción de word.mimi; uso didáctico pendiente de revisión humana."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.hiragana.m-application.application",
+        "kind": "application",
+        "title": "Lee y aplica en palabras",
+        "paragraphs": [
+          "Combina los signos que conoces para leer estas palabras. Observa también su significado y el contexto; después responderás sobre la lectura, la forma y el significado por separado.",
+          "Cuando se pida la forma, escribe la palabra en hiragana: el teclado convierte el romaji. Cuando se pida el significado, responde en español."
+        ],
+        "itemIds": [
+          "word.mushi",
+          "word.mimi"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.mushi.kana-decoding",
+          "obj.word.mushi.written-form-production",
+          "obj.word.mushi.lexical-meaning-retrieval",
+          "obj.word.mimi.kana-decoding",
+          "obj.word.mimi.written-form-production",
+          "obj.word.mimi.lexical-meaning-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.word.mushi.context",
+            "itemId": "word.mushi",
+            "context": "En un glosario de animales, esta ficha usa el sentido candidato insecto."
+          },
+          {
+            "id": "example.word.mimi.context",
+            "itemId": "word.mimi",
+            "context": "En una lista de partes del cuerpo, esta forma nombra la oreja."
+          }
+        ]
+      }
+    ]
+  }
+}

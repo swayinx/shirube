@@ -1,0 +1,215 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f07.f07-1",
+  "lessonContent": {
+    "intro": "Identifica la mora de cierre escrita y segmenta una forma lexical verificada. Observa los ejemplos y practica las respuestas indicadas.",
+    "note": "Alcance parcial; escucha, habla y revisión editorial pendientes."
+  },
+  "items": [
+    {
+      "id": "pattern.f07.sokuon",
+      "form": "っ／ッ",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.kitte",
+      "form": "きって",
+      "reading": "",
+      "meaning": "sello",
+      "context": "Sello postal, entrada de vocabulario de Marugoto Elementary 1, p. 4.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.tsusmall",
+      "form": "つ／っ",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.pattern.f07.sokuon.f07-1",
+      "itemId": "pattern.f07.sokuon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f07.sokuon.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuántas moras cuenta っ／ッ? Responde con un número.",
+      "acceptedAnswers": [
+        "1"
+      ]
+    },
+    {
+      "id": "independent.short-answer.word.f07.kitte.f07-1",
+      "itemId": "word.f07.kitte",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Separa きって en moras con el separador ・.",
+      "acceptedAnswers": [
+        "き・っ・て",
+        "き・っ・て。",
+        "き っ て"
+      ]
+    },
+    {
+      "id": "independent.short-answer.pattern.f07.tsusmall.f07-1",
+      "itemId": "pattern.f07.tsusmall",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f07.tsusmall.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuál de estos dos signos es pequeño y cuenta como mora propia en el patrón de sokuon: つ o っ?",
+      "acceptedAnswers": [
+        "っ",
+        "っ。"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.f07.sokuon.kana-structure-retrieval",
+      "itemId": "pattern.f07.sokuon",
+      "unitId": "ud.fund.mora-f07-1",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.kitte.kana-structure-retrieval",
+      "itemId": "word.f07.kitte",
+      "unitId": "ud.fund.mora-f07-1",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.tsusmall.kana-structure-retrieval",
+      "itemId": "pattern.f07.tsusmall",
+      "unitId": "ud.fund.mora-f07-1",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f07.f07-1",
+    "steps": [
+      {
+        "id": "f07-1.teaching",
+        "kind": "explanation",
+        "title": "Pequeño っ／ッ: una mora propia",
+        "paragraphs": [
+          "La serie つ tiene un kana grande つ y una forma pequeña っ; no son intercambiables.",
+          "En estos patrones, っ pequeño cuenta como una mora propia. En きって se separa き・っ・て."
+        ],
+        "itemIds": [
+          "pattern.f07.sokuon",
+          "word.f07.kitte",
+          "pattern.f07.tsusmall"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.f07.sokuon.kana-structure-retrieval",
+          "obj.word.f07.kitte.kana-structure-retrieval",
+          "obj.pattern.f07.tsusmall.kana-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.f07.1.1.1",
+            "itemId": "pattern.f07.sokuon",
+            "context": "Forma escrita de referencia: っ／ッ. っ/ッ cuenta como una mora; los ejemplos yōon o léxicos se analizan por separado. Ejemplo de referencia: っ.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+          },
+          {
+            "id": "example.f07.1.1.2",
+            "itemId": "pattern.f07.sokuon",
+            "context": "Forma escrita de referencia: っ／ッ. っ/ッ cuenta como una mora; los ejemplos yōon o léxicos se analizan por separado. Ejemplo de referencia: ッ.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+          },
+          {
+            "id": "example.f07.1.2.1",
+            "itemId": "word.f07.kitte",
+            "context": "きって significa sello. Sello postal, entrada de vocabulario de Marugoto Elementary 1, p. 4.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+            "segments": [
+              "き",
+              "っ",
+              "て"
+            ]
+          },
+          {
+            "id": "example.f07.1.4",
+            "itemId": "pattern.f07.tsusmall",
+            "context": "Forma escrita de referencia: つ／っ. El signo pequeño っ se distingue de つ grande y ocupa una mora en estos patrones. Ejemplo: つ grande frente a っ pequeño.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.coelang.f07-obstruent",
+        "title": "Tokyo University of Foreign Studies — Mora obstruent",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-01-01.php",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Describe っ como una mora; para p/t/k corresponde a cierre y silencio durante esa mora, mientras que en la fila s se prolonga la consonante siguiente."
+        ]
+      },
+      {
+        "id": "source.jpf.marugoto.f07-elementary",
+        "title": "The Japan Foundation, Marugoto Elementary 1 Activities — Vocabulary Index",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "p. 3 registra おばさん y おばあさん en contexto familiar; p. 4 registra きって y きっぷ; p. 5 registra こうこう."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan y ejemplos requieren revisión humana."
+    }
+  }
+}

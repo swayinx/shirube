@@ -1,0 +1,408 @@
+{
+  "schema": 1,
+  "lessonId": "demo.review-mixed",
+  "review": true,
+  "lessonContent": {
+    "intro": "Alterna signos y palabras. Unas veces leerás hiragana y otras escribirás desde el significado.",
+    "note": "Puedes pausar, pedir ayuda o indicar que no lo recuerdas. Ninguna actividad se califica por velocidad. Terminar este recorrido no equivale a dominar el hiragana."
+  },
+  "items": [
+    {
+      "id": "kana.o",
+      "form": "お",
+      "reading": "o",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "kana.ki",
+      "form": "き",
+      "reading": "ki",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "kana.ke",
+      "form": "け",
+      "reading": "ke",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "word.ao",
+      "form": "あお",
+      "reading": "ao",
+      "meaning": "azul",
+      "context": "El nombre del color en una lista.",
+      "source": "https://www.japandict.com/青",
+      "componentIds": [
+        "kana.a",
+        "kana.o"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "word.kao",
+      "form": "かお",
+      "reading": "kao",
+      "meaning": "cara",
+      "meanings": [
+        "cara",
+        "rostro"
+      ],
+      "context": "La cara de una persona.",
+      "source": "https://www.japandict.com/顔",
+      "componentIds": [
+        "kana.ka",
+        "kana.o"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "word.ike",
+      "form": "いけ",
+      "reading": "ike",
+      "meaning": "estanque",
+      "context": "Un estanque en un jardín.",
+      "source": "https://www.japandict.com/池",
+      "componentIds": [
+        "kana.i",
+        "kana.ke"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "word.ai",
+      "form": "あい",
+      "reading": "ai",
+      "meaning": "amor",
+      "context": "El nombre de un sentimiento.",
+      "source": "https://www.japandict.com/愛",
+      "componentIds": [
+        "kana.a",
+        "kana.i"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "word.koe",
+      "form": "こえ",
+      "reading": "koe",
+      "meaning": "voz",
+      "context": "La voz de una persona.",
+      "source": "https://www.japandict.com/声",
+      "componentIds": [
+        "kana.ko",
+        "kana.e"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "review.reading.kana.ki",
+      "itemId": "kana.ki",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.ki.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.writing.word.ao",
+      "itemId": "word.ao",
+      "kind": "writing",
+      "mode": "review",
+      "objectiveId": "obj.word.ao.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.reading.kana.o",
+      "itemId": "kana.o",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.o.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.writing.word.kao",
+      "itemId": "word.kao",
+      "kind": "writing",
+      "mode": "review",
+      "objectiveId": "obj.word.kao.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.reading.kana.ke",
+      "itemId": "kana.ke",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.ke.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.writing.word.ike",
+      "itemId": "word.ike",
+      "kind": "writing",
+      "mode": "review",
+      "objectiveId": "obj.word.ike.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.reading.word.ai",
+      "itemId": "word.ai",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.word.ai.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.writing.word.koe",
+      "itemId": "word.koe",
+      "kind": "writing",
+      "mode": "review",
+      "objectiveId": "obj.word.koe.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.kana.ki.kana-decoding",
+      "itemId": "kana.ki",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La fila K combina la consonante K con la vocal correspondiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ao.written-form-production",
+      "itemId": "word.ao",
+      "unitId": "ud.fund.mora-y-vocales-seguidas",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ao contiene あ."
+        },
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ao contiene お."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.kana.o.kana-decoding",
+      "itemId": "kana.o",
+      "unitId": "ud.fund.hiragana.vocales",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.kao.written-form-production",
+      "itemId": "word.kao",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.kao contiene か."
+        },
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.kao contiene お."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.kana.ke.kana-decoding",
+      "itemId": "kana.ke",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La fila K combina la consonante K con la vocal correspondiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ike.written-form-production",
+      "itemId": "word.ike",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ike contiene い."
+        },
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ike contiene け."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ai.kana-decoding",
+      "itemId": "word.ai",
+      "unitId": "ud.fund.mora-y-vocales-seguidas",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ai contiene あ."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ai contiene い."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.koe.written-form-production",
+      "itemId": "word.koe",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.koe contiene こ."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.koe contiene え."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    }
+  ]
+}

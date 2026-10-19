@@ -1,0 +1,561 @@
+{
+  "schema": 1,
+  "lessonId": "demo.k-words",
+  "lessonContent": {
+    "intro": "Ahora combina los signos de la fila K con las vocales que ya conoces. Son tres palabras nuevas, cada una con su significado.",
+    "note": "No necesitas terminar todo el hiragana para usar estas palabras. Practicarás su forma en hiragana y su significado por separado; no se pide memorizar kanji."
+  },
+  "items": [
+    {
+      "id": "word.kao",
+      "form": "かお",
+      "reading": "kao",
+      "meaning": "cara",
+      "meanings": [
+        "cara",
+        "rostro"
+      ],
+      "context": "La cara de una persona.",
+      "source": "https://www.japandict.com/顔",
+      "componentIds": [
+        "kana.ka",
+        "kana.o"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "word.koe",
+      "form": "こえ",
+      "reading": "koe",
+      "meaning": "voz",
+      "context": "La voz de una persona.",
+      "source": "https://www.japandict.com/声",
+      "componentIds": [
+        "kana.ko",
+        "kana.e"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "word.ike",
+      "form": "いけ",
+      "reading": "ike",
+      "meaning": "estanque",
+      "context": "Un estanque en un jardín.",
+      "source": "https://www.japandict.com/池",
+      "componentIds": [
+        "kana.i",
+        "kana.ke"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.writing.word.kao",
+      "itemId": "word.kao",
+      "kind": "writing",
+      "mode": "guided",
+      "objectiveId": "obj.word.kao.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.kao",
+      "itemId": "word.kao",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.kao.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.koe",
+      "itemId": "word.koe",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.koe.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.ike",
+      "itemId": "word.ike",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.ike.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.kao",
+      "itemId": "word.kao",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.kao.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.koe",
+      "itemId": "word.koe",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.koe.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.ike",
+      "itemId": "word.ike",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.ike.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.kao.kana-decoding",
+      "itemId": "word.kao",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.kao contiene か."
+        },
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.kao contiene お."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.kao.written-form-production",
+      "itemId": "word.kao",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.kao contiene か."
+        },
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.kao contiene お."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.kao.lexical-meaning-retrieval",
+      "itemId": "word.kao",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.kao contiene か."
+        },
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.kao contiene お."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.koe.kana-decoding",
+      "itemId": "word.koe",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.koe contiene こ."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.koe contiene え."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.koe.written-form-production",
+      "itemId": "word.koe",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.koe contiene こ."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.koe contiene え."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.koe.lexical-meaning-retrieval",
+      "itemId": "word.koe",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.koe contiene こ."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.koe contiene え."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ike.kana-decoding",
+      "itemId": "word.ike",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ike contiene い."
+        },
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ike contiene け."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ike.written-form-production",
+      "itemId": "word.ike",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ike contiene い."
+        },
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ike contiene け."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ike.lexical-meaning-retrieval",
+      "itemId": "word.ike",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ike contiene い."
+        },
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ike contiene け."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "demo.k-words",
+    "review": {
+      "status": "draft",
+      "note": "Borrador de enseñanza; pendiente revisión humana del contenido y las fuentes."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.starter-2022",
+        "title": "The Japan Foundation, IRODORI Japanese Online Course: Starter (A1)",
+        "url": "https://www.jpf.go.jp/e/project/japanese/teach/tsushin/news/202211.html",
+        "publishedAt": "2023-08",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "La introducción presenta cinco vocales japonesas y organiza los sonidos básicos mediante consonante + vocal.",
+          "IRODORI separa presentación/práctica de kana y muestra una tarea de escribir una palabra en hiragana con una imagen de casa; se usa como referencia de secuencia, no se copia su actividad."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.kao",
+        "title": "JapanDict: entrada de word.kao",
+        "url": "https://www.japandict.com/顔",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia para revisar lectura y sentidos candidatos de word.kao; no constituye aprobación lingüística ni licencia de contenido."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.koe",
+        "title": "JapanDict: entrada de word.koe",
+        "url": "https://www.japandict.com/声",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia para revisar lectura y sentidos candidatos de word.koe; no constituye aprobación lingüística ni licencia de contenido."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.ike",
+        "title": "JapanDict: entrada de word.ike",
+        "url": "https://www.japandict.com/池",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia para revisar lectura y sentidos candidatos de word.ike; no constituye aprobación lingüística ni licencia de contenido."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "k-words.reading",
+        "kind": "model",
+        "title": "Combina signos ya presentados",
+        "paragraphs": [
+          "Sigue cada signo de la palabra y usa la lectura de sus componentes conocidos. La aplicación usa vocales y parte de la familia K; no hace falta terminar el capítulo ni completar la fila S.",
+          "La lectura kana de la palabra es independiente de saber leer la grafía kanji que podría representarla."
+        ],
+        "itemIds": [
+          "word.kao",
+          "word.koe",
+          "word.ike"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.kao.kana-decoding",
+          "obj.word.koe.kana-decoding",
+          "obj.word.ike.kana-decoding"
+        ],
+        "examples": [
+          {
+            "id": "example.word.kao.k-word-reading",
+            "itemId": "word.kao",
+            "context": "Lee la palabra recorriendo los signos que la componen."
+          },
+          {
+            "id": "example.word.koe.k-word-reading",
+            "itemId": "word.koe",
+            "context": "Lee la palabra recorriendo los signos que la componen."
+          },
+          {
+            "id": "example.word.ike.k-word-reading",
+            "itemId": "word.ike",
+            "context": "Lee la palabra recorriendo los signos que la componen."
+          }
+        ]
+      },
+      {
+        "id": "k-words.production",
+        "kind": "application",
+        "title": "Escribe la forma en hiragana",
+        "paragraphs": [
+          "Parte de la lectura del modelo para producir la palabra completa en hiragana. La tarea observa forma escrita con teclado; no mide trazo ni lectura del kanji de referencia.",
+          "Después compara la secuencia con el modelo para localizar qué signo cambió."
+        ],
+        "itemIds": [
+          "word.kao",
+          "word.koe",
+          "word.ike"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.kao.written-form-production",
+          "obj.word.koe.written-form-production",
+          "obj.word.ike.written-form-production"
+        ],
+        "examples": [
+          {
+            "id": "example.word.kao.k-word-production-kao",
+            "itemId": "word.kao",
+            "context": "Escribe la forma kana correspondiente a la lectura de la ficha."
+          },
+          {
+            "id": "example.word.koe.k-word-production-koe",
+            "itemId": "word.koe",
+            "context": "Compara ambos signos de la forma al terminar."
+          }
+        ]
+      },
+      {
+        "id": "k-words.meaning",
+        "kind": "explanation",
+        "title": "Relaciona cada palabra con su sentido",
+        "paragraphs": [
+          "Lee el sentido candidato y su contexto antes de intentar recuperarlo. No deduzcas el significado únicamente a partir de que puedes leer los kana.",
+          "Las notas de contexto y traducciones de estas tres palabras siguen pendientes de revisión léxica humana."
+        ],
+        "itemIds": [
+          "word.kao",
+          "word.koe",
+          "word.ike"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.kao.lexical-meaning-retrieval",
+          "obj.word.koe.lexical-meaning-retrieval",
+          "obj.word.ike.lexical-meaning-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.word.kao.k-word-meaning",
+            "itemId": "word.kao",
+            "context": "La entrada presenta el sentido candidato de la parte del cuerpo que llamamos cara o rostro.",
+            "note": "Traducción/contexto candidatos; verificar antes de publicar."
+          },
+          {
+            "id": "example.word.koe.k-word-meaning",
+            "itemId": "word.koe",
+            "context": "La ficha trabaja el lexema escrito con el sentido candidato voz; no pide reconocer ni escuchar un audio.",
+            "note": "Traducción/contexto candidatos; verificar antes de publicar."
+          },
+          {
+            "id": "example.word.ike.k-word-meaning",
+            "itemId": "word.ike",
+            "context": "La ficha trabaja el sentido candidato estanque solo mediante texto; no requiere localizar un objeto en una imagen.",
+            "note": "Traducción/contexto candidatos; verificar antes de publicar."
+          }
+        ]
+      },
+      {
+        "id": "k-words.contrast",
+        "kind": "contrast",
+        "title": "Separar forma, lectura y sentido",
+        "paragraphs": [
+          "Forma en kana, lectura escrita y significado son datos relacionados, pero no intercambiables. Un acierto escribiendo desde el sentido no acredita lectura visual, y descifrar kana no acredita conocimiento del kanji."
+        ],
+        "itemIds": [
+          "word.kao",
+          "word.koe",
+          "word.ike"
+        ],
+        "introducedObjectiveIds": [],
+        "examples": [
+          {
+            "id": "example.word.ike.k-word-lexical-contrast",
+            "itemId": "word.ike",
+            "context": "Compara la forma en hiragana, su lectura y el significado de la ficha.",
+            "note": "La respuesta usa hiragana; no se pide producir 池."
+          }
+        ]
+      }
+    ]
+  }
+}

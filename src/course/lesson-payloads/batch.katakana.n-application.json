@@ -1,0 +1,281 @@
+{
+  "schema": 1,
+  "lessonId": "batch.katakana.n-application",
+  "lessonContent": {
+    "intro": "Observa el contexto y el modelo; después practica lectura, producción escrita y significado como objetivos distintos.",
+    "note": "Cada palabra requiere recuperación independiente de todos sus kana componentes. Práctica guiada con apoyo e independiente se guardan aparte; no se incluyen kana pequeños, ー ni ッ."
+  },
+  "items": [
+    {
+      "id": "word.katakana.nekutai",
+      "form": "ネクタイ",
+      "reading": "nekutai",
+      "meaning": "corbata",
+      "context": "En una lista de prendas, ネクタイ nombra una corbata que se lleva alrededor del cuello.",
+      "source": "https://kotobank.jp/word/%E3%81%AD%E3%81%8F%E3%81%9F%E3%81%84-3162695",
+      "componentIds": [
+        "kana.katakana.ne",
+        "kana.katakana.ku",
+        "kana.katakana.ta",
+        "kana.katakana.i"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "Lectura y sentido cotejados en la referencia indicada; selección española/contexto pendientes de revisión humana."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.word.katakana.nekutai",
+      "itemId": "word.katakana.nekutai",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.word.katakana.nekutai.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.writing.word.katakana.nekutai",
+      "itemId": "word.katakana.nekutai",
+      "kind": "writing",
+      "mode": "guided",
+      "objectiveId": "obj.word.katakana.nekutai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.meaning.word.katakana.nekutai",
+      "itemId": "word.katakana.nekutai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.katakana.nekutai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.katakana.nekutai",
+      "itemId": "word.katakana.nekutai",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.katakana.nekutai.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.katakana.nekutai",
+      "itemId": "word.katakana.nekutai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.katakana.nekutai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.katakana.nekutai",
+      "itemId": "word.katakana.nekutai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.katakana.nekutai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.katakana.nekutai.kana-decoding",
+      "itemId": "word.katakana.nekutai",
+      "unitId": "ud.fund.katakana.n",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de ネクタイ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de ネクタイ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de ネクタイ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de ネクタイ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.katakana.nekutai.written-form-production",
+      "itemId": "word.katakana.nekutai",
+      "unitId": "ud.fund.katakana.n",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de ネクタイ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de ネクタイ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de ネクタイ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de ネクタイ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.katakana.nekutai.lexical-meaning-retrieval",
+      "itemId": "word.katakana.nekutai",
+      "unitId": "ud.fund.katakana.n",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de ネクタイ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de ネクタイ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de ネクタイ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de ネクタイ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.katakana.n-application",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jicc.katakana-chart",
+        "title": "Embassy of Japan, JICC: Katakana Chart",
+        "url": "https://www.us.emb-japan.go.jp/jicc/doc/Library/JICC_Katakana%20Chart.pdf",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia primaria para formas/lecturas básicas de katakana y filas modificadas."
+        ]
+      },
+      {
+        "id": "source.mext.kana-chart",
+        "title": "文部科学省: ひらがなとカタカナ表",
+        "url": "https://www.nihongo-ews.mext.go.jp/contents_files/download/?cfid=403&content_id=861",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia institucional para formas kana y cuadro de dakuten/handakuten."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.katakana.nekutai",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.katakana.nekutai",
+        "url": "https://kotobank.jp/word/%E3%81%AD%E3%81%8F%E3%81%9F%E3%81%84-3162695",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia consultada para lectura/sentido de ネクタイ; el contexto es redacción propia y requiere revisión humana."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.katakana.n-application.application",
+        "kind": "application",
+        "title": "Aplicación léxica en contexto",
+        "paragraphs": [
+          "Primero relaciona cada secuencia impresa con su lectura. Usa significado y contexto como apoyo; practica lectura, forma escrita y significado por separado.",
+          "La práctica guiada presenta apoyo; la tarea independiente se registra aparte. El teclado de romaji es un medio de entrada, no la respuesta escrita solicitada."
+        ],
+        "itemIds": [
+          "word.katakana.nekutai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.katakana.nekutai.kana-decoding",
+          "obj.word.katakana.nekutai.written-form-production",
+          "obj.word.katakana.nekutai.lexical-meaning-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.nekutai.context",
+            "itemId": "word.katakana.nekutai",
+            "context": "En una lista de prendas, ネクタイ nombra una corbata que se lleva alrededor del cuello."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,24 +1,25 @@
 # Shirube: estado vigente
 
-**Paso actual (2026-10-19): Fase 0 — higiene, clase M.** El [plan maestro](plan-maestro/README.md) fija el orden y las [reglas de ejecución](plan-maestro/reglas-de-ejecucion.md) fijan el ritmo. La salida de Fase 0 sigue pendiente: separar commits, retirar del índice solo artefactos ignorados y dejar el árbol limpio. Por petición expresa se trabajará F2-T1 como tarea aislada; esto no declara cerradas Fase 0/1 ni autoriza F2-T2.
+**Paso actual (2026-10-19): Fase 0 — higiene, clase M.** La salida de Fase 0 sigue pendiente: separar cambios previos, retirar del índice solo artefactos ignorados y dejar el árbol limpio. Por petición expresa, F2-T1 se completó como tarea aislada; esto no cierra Fase 0/1 ni inicia F2-T2. La siguiente tarea de Fase 2 es F2-T2, pendiente de instrucción del usuario y de cumplir la salida de Fase 0. Rigen el [plan maestro](plan-maestro/README.md) y las [reglas de ejecución](plan-maestro/reglas-de-ejecucion.md).
 
 **Meta vigente:** «N5 usable de principio a fin». El último corte documentado antes de esta fase registra 162 lecciones, 54 unidades, 357 ítems, 500 objetivos y 1.683 tareas (`npm run check:course`); son cifras de ese corte, no una medición nueva de uso o revisión. Audio publicable, revisión humana del contenido y uso real: pendientes. [Contexto y límites del corte](historial/estado-2026-10-19.md) · [historial de continuidad](continuidad-y-orden.md).
 
-**Línea base (2026-10-19, America/Lima):** `npm run build` terminó con código 0; CSS y JavaScript iniciales: **199.920 bytes gzip / 204.800**, margen 4.880; no incluye ilustraciones ni medios. Vite avisó de chunks >500 kB y de un import dinámico ineficaz; el build no acredita QA de navegador, revisión lingüística ni uso real.
+**Línea base previa a F2-T1 (2026-10-19, America/Lima):** `npm run build` terminó con código 0; CSS y JavaScript iniciales: **199.920 bytes gzip / 204.800**, margen 4.880; no incluye ilustraciones ni medios. El cierre F2-T1 midió 179.646 bytes gzip; Vite aún avisa de chunks >500 kB y de un import dinámico ineficaz. El build no acredita revisión lingüística ni uso real.
 
 ## Pendientes con ID
 
 | ID | Estado y siguiente acción | Fuente / evidencia |
 |---|---|---|
 | F0-GIT | Separar el trabajo previo en commits temáticos; confirmar propuesta y retirar del índice únicamente los artefactos ignorados. No borrar archivos del disco. | `git status`, `.gitignore`, [Fase 0](plan-maestro/README.md#fase-0--higiene-primero-corta). |
-| F0-BASE | Comprobado el 2026-10-19: `npm run build`, código 0 y 199.920 bytes gzip iniciales. | `package.json`, `scripts/check-budget.mjs`. |
+| F0-BASE | Línea base previa a F2-T1: `npm run build`, código 0 y 199.920 bytes gzip iniciales. | `package.json`, `scripts/check-budget.mjs`. |
 | D1–D7 | Aprobadas para guiar Fase 2/3; ajustes de especificación solicitados por Argon registrados en sus documentos. | [Decisiones](plan-maestro/decisiones.md) · [revisión Argon](plan-maestro/revision-argon.md). |
 | ARGON-OPT-10 | Pendiente para F2-T5/T7: el audio debe poder quedar `planned` si VOICEVOX local no está disponible y pasar a `available` solo con archivo y SHA-256 comprobados. | [Hallazgo opcional 10](plan-maestro/revision-argon.md#seguimiento-de-hallazgos). |
 | MAT-01 | Autoría/cobertura curricular completa pendiente; conservar IDs y modalidades. | [Plan de construcción](construccion-del-curso-completo.md), `docs/material/`. |
 | MAT-02 | Revisión humana del japonés/audio y permisos de publicación pendientes. | `docs/material/revision-linguistica.md`, `docs/material/licencias-y-carencias.md`. |
 | VIS-01 | Portadas vinculadas a contenido real, revisión y recursos pendientes; no asignar relleno. | `src/course/cover-plan.json`, [PORTADA-02](funcionalidades/portadas-relacionadas.md). |
 | DAT-01 | Cinco perfiles locales y backup integrados en el corte anterior; faltan acceso remoto y casos de restauración. | [Contrato y límites](funcionalidades/perfiles-y-compatibilidad.md). |
-| PERF-01 | Medir el presupuesto gzip en el build de esta fase y conservar el límite. | `scripts/check-budget.mjs`, [ficha](funcionalidades/carga-del-curso.md). |
+| PERF-01 | F2-T1 comprobada: build completo 179.646/204.800 bytes gzip, 354 bytes bajo el criterio de 180.000; 162 IDs y bancos de repaso preservados. Checks focales y `typecheck` pasan. Navegación visual pendiente por timeout de preview y ausencia de navegador CUA. | `scripts/check-budget.mjs`, [ficha](funcionalidades/carga-del-curso.md). |
+| F2-T2 | No iniciada; requiere la salida de Fase 0 y una instrucción expresa antes de empezar. | [Plan de tareas](plan-maestro/fase-2-tareas.md#5-orden-de-ejecución-y-criterios-de-salida). |
 | QA-01 | IME físico, Safari/Firefox, lector de pantalla y dispositivos reales pendientes. | [Historial y límites](historial/estado-2026-10-19.md#pendientes-vigentes). |
 | OPS-01 | Manifiesto y frescura automática de verificaciones: propuesta, sin implementación. | [Protocolo](plan-recursos-y-trabajo/README.md). |
 

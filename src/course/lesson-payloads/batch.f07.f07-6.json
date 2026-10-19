@@ -1,0 +1,219 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f07.f07-6",
+  "lessonContent": {
+    "intro": "Compara dos términos familiares verificados y cuenta la mora añadida. Observa los ejemplos y practica las respuestas indicadas.",
+    "note": "Alcance parcial; escucha, habla y revisión editorial pendientes."
+  },
+  "items": [
+    {
+      "id": "word.f07.obasan",
+      "form": "おばさん",
+      "reading": "",
+      "meaning": "tía",
+      "context": "Término familiar dirigido a una tía o referido a otra persona, según el índice de Marugoto Elementary 1, p. 3.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.obaasan",
+      "form": "おばあさん",
+      "reading": "",
+      "meaning": "abuela",
+      "context": "Término familiar dirigido a una abuela o referido a otra persona, según el índice de Marugoto Elementary 1, p. 3.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.obasan-contrast",
+      "form": "おばさん／おばあさん",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.word.f07.obasan.f07-6",
+      "itemId": "word.f07.obasan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f07.obasan.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Separa おばさん en moras con el separador ・.",
+      "acceptedAnswers": [
+        "お・ば・さ・ん",
+        "お ば さ ん"
+      ]
+    },
+    {
+      "id": "independent.short-answer.word.f07.obaasan.f07-6",
+      "itemId": "word.f07.obaasan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f07.obaasan.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Separa おばあさん en moras con el separador ・.",
+      "acceptedAnswers": [
+        "お・ば・あ・さ・ん",
+        "お ば あ さ ん"
+      ]
+    },
+    {
+      "id": "independent.short-answer.pattern.f07.obasan-contrast.f07-6",
+      "itemId": "pattern.f07.obasan-contrast",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f07.obasan-contrast.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué kana aparece una vez más en おばあさん respecto de おばさん?",
+      "acceptedAnswers": [
+        "あ",
+        "あ。"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.f07.obasan.kana-structure-retrieval",
+      "itemId": "word.f07.obasan",
+      "unitId": "ud.fund.mora-f07-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.obaasan.kana-structure-retrieval",
+      "itemId": "word.f07.obaasan",
+      "unitId": "ud.fund.mora-f07-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.obasan-contrast.kana-structure-retrieval",
+      "itemId": "pattern.f07.obasan-contrast",
+      "unitId": "ud.fund.mora-f07-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f07.f07-6",
+    "steps": [
+      {
+        "id": "f07-6.teaching",
+        "kind": "explanation",
+        "title": "Contrastes de cantidad escrita",
+        "paragraphs": [
+          "Compara おばさん (tía) con おばあさん (abuela), en el contexto familiar registrado por Marugoto.",
+          "La segunda forma contiene una mora más: se añade あ. Segmenta cada forma antes de contrastarlas."
+        ],
+        "itemIds": [
+          "word.f07.obasan",
+          "word.f07.obaasan",
+          "pattern.f07.obasan-contrast"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.f07.obasan.kana-structure-retrieval",
+          "obj.word.f07.obaasan.kana-structure-retrieval",
+          "obj.pattern.f07.obasan-contrast.kana-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.f07.6.1.1",
+            "itemId": "word.f07.obasan",
+            "context": "tía: forma candidata del término familiar en el índice de Marugoto.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+            "segments": [
+              "お",
+              "ば",
+              "さ",
+              "ん"
+            ]
+          },
+          {
+            "id": "example.f07.6.2.1",
+            "itemId": "word.f07.obaasan",
+            "context": "abuela: forma candidata del término familiar en el índice de Marugoto.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+            "segments": [
+              "お",
+              "ば",
+              "あ",
+              "さ",
+              "ん"
+            ]
+          },
+          {
+            "id": "example.f07.6.3.1",
+            "itemId": "pattern.f07.obasan-contrast",
+            "context": "Forma escrita de referencia: おばさん／おばあさん. El contraste escrito añade あ en おばあさん. Ejemplo de referencia: おばさん / おばあさん.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.coelang.f07-long-vowels",
+        "title": "Tokyo University of Foreign Studies — Long vowels",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-02-01.php",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Una vocal larga ocupa dos moras; katakana usa ー y las vocales largas en hiragana siguen patrones de escritura por vocal. La ortografía no permite inferir siempre la pronunciación y e/o admiten alternativas."
+        ]
+      },
+      {
+        "id": "source.jpf.marugoto.f07-elementary",
+        "title": "The Japan Foundation, Marugoto Elementary 1 Activities — Vocabulary Index",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "p. 3 registra おばさん y おばあさん en contexto familiar; p. 4 registra きって y きっぷ; p. 5 registra こうこう."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan y ejemplos requieren revisión humana."
+    }
+  }
+}

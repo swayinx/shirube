@@ -1,0 +1,359 @@
+{
+  "schema": 1,
+  "lessonId": "review.unit.ud.fund.hiragana.t",
+  "review": true,
+  "lessonContent": {
+    "note": ""
+  },
+  "items": [
+    {
+      "id": "kana.ta",
+      "form": "た",
+      "reading": "ta",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.chi",
+      "form": "ち",
+      "reading": "chi",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.tsu",
+      "form": "つ",
+      "reading": "tsu",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.te",
+      "form": "て",
+      "reading": "te",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.to",
+      "form": "と",
+      "reading": "to",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "word.tsuki",
+      "form": "つき",
+      "reading": "tsuki",
+      "meaning": "luna",
+      "context": "En un glosario de naturaleza, esta forma nombra la luna.",
+      "source": "https://kotobank.jp/word/月-99088",
+      "componentIds": [
+        "kana.tsu",
+        "kana.ki"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "review.obj.kana.ta.kana-decoding",
+      "itemId": "kana.ta",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.ta.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.kana.chi.kana-decoding",
+      "itemId": "kana.chi",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.chi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.kana.tsu.kana-decoding",
+      "itemId": "kana.tsu",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.tsu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.kana.te.kana-decoding",
+      "itemId": "kana.te",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.te.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.kana.to.kana-decoding",
+      "itemId": "kana.to",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.to.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.word.tsuki.kana-decoding",
+      "itemId": "word.tsuki",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.word.tsuki.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.word.tsuki.written-form-production",
+      "itemId": "word.tsuki",
+      "kind": "writing",
+      "mode": "review",
+      "objectiveId": "obj.word.tsuki.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.word.tsuki.lexical-meaning-retrieval",
+      "itemId": "word.tsuki",
+      "kind": "meaning",
+      "mode": "review",
+      "objectiveId": "obj.word.tsuki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.kana.ta.kana-decoding",
+      "itemId": "kana.ta",
+      "unitId": "ud.fund.hiragana.t",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal a; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.chi.kana-decoding",
+      "itemId": "kana.chi",
+      "unitId": "ud.fund.hiragana.t",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal i; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.tsu.kana-decoding",
+      "itemId": "kana.tsu",
+      "unitId": "ud.fund.hiragana.t",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal u; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.te.kana-decoding",
+      "itemId": "kana.te",
+      "unitId": "ud.fund.hiragana.t",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal e; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.to.kana-decoding",
+      "itemId": "kana.to",
+      "unitId": "ud.fund.hiragana.t",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal o; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.tsuki.kana-decoding",
+      "itemId": "word.tsuki",
+      "unitId": "ud.fund.hiragana.t",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.tsuki: kana.tsu; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.tsuki: kana.ki; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.tsuki.written-form-production",
+      "itemId": "word.tsuki",
+      "unitId": "ud.fund.hiragana.t",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.tsuki: kana.tsu; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.tsuki: kana.ki; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.tsuki.lexical-meaning-retrieval",
+      "itemId": "word.tsuki",
+      "unitId": "ud.fund.hiragana.t",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.tsuki: kana.tsu; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.tsuki: kana.ki; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ]
+}

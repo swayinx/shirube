@@ -1,0 +1,165 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'vite';
+
+const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+try {
+  const catalog = await server.ssrLoadModule('/src/course/catalog.ts');
+  const batch = await server.ssrLoadModule('/src/course/fundamentals-batch.ts');
+  const extension = await server.ssrLoadModule('/src/course/kana-extension.ts');
+  const yoon = await server.ssrLoadModule('/src/course/yoon-batch.ts');
+  const n5 = await server.ssrLoadModule('/src/course/n5-nominal-batch.ts');
+  const f07 = await server.ssrLoadModule('/src/course/f07-batch.ts');
+  const n5Communication = await server.ssrLoadModule('/src/course/n5-communication-batch.ts');
+  const n5Small = await server.ssrLoadModule('/src/course/n5-small-batches.ts');
+  const f12 = await server.ssrLoadModule('/src/course/f12-particles-batch.ts');
+  const sessionApi = await server.ssrLoadModule('/src/course/session.ts');
+  const { loadCourseDescriptions, loadUnitNotes } = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
+  const { courseRoute, unitRoute } = await server.ssrLoadModule('/src/course/route.ts');
+  const { prerequisiteDetails } = await server.ssrLoadModule('/src/course/overview.ts');
+  const access = { access: 'preview' };
+  const empty = sessionApi.freshSession();
+  const fresh = courseRoute(empty, access);
+  const descriptions = await loadCourseDescriptions();
+  const routeView = await readFile(new URL('../prototipo-ui/course-route.tsx', import.meta.url), 'utf8');
+  assert.equal(fresh.units.length, 54);
+  assert.deepEqual(fresh.reviews.map(review => review.id), [...catalog.reviewLessonIds]);
+  assert.ok(fresh.units.every(unit => unit.lessons.every(lesson => !catalog.reviewLessonIds.includes(lesson.id))));
+  const n502Unit = fresh.units.find(unit => unit.unit.id === 'ud.n5.nominal.polarity');
+  const n502Ids = ['batch.n5.nominal.polarity', 'batch.n5.communication.nominal'];
+  assert.deepEqual(n502Unit?.unit.lessons, n502Ids, 'Unidad N5.01.2 conserva sus dos actividades curriculares diferenciadas.');
+  assert.deepEqual(n502Unit?.lessons.map(lesson => lesson.id), n502Ids, 'Cada control proyecta su lessonId correspondiente en orden.');
+  assert.equal(new Set(n502Unit?.lessons.map(lesson => lesson.id)).size, n502Ids.length, 'Las actividades homónimas no se colapsan ni duplican.');
+  assert.equal(new Set(n502Ids.map(id => descriptions.lessons[id])).size, n502Ids.length, 'Las descripciones diferidas de las actividades homónimas distinguen su alcance real.');
+  assert.ok(fresh.units.every(unit => unit.unit.description === '' && unit.lessons.every(lesson => lesson.description === '')), 'La proyección síncrona omite descripciones y las conserva en el runtime diferido.');
+  assert.deepEqual(descriptions.units, Object.fromEntries(catalog.didacticUnits.map(unit => [unit.id, unit.description])));
+  assert.deepEqual(descriptions.lessons, Object.fromEntries(catalog.lessons.map(lesson => [lesson.id, lesson.description])));
+  assert.match(routeView, /data-lesson-id=\{entry\.id\}/u, 'El control expone el ID estable desde RouteLesson.');
+  assert.match(routeView, /aria-describedby=\{descriptionId\}/u, 'El control asocia su descripción visible.');
+  assert.equal(fresh.units[0].access.state, 'available');
+  assert.equal(fresh.units[1].access.state, 'blocked');
+  assert.equal(fresh.units[2].access.state, 'blocked');
+  assert.equal(fresh.units[0].progress.state, 'not-started');
+  assert.equal(fresh.units[0].editorialStatus, 'draft');
+  assert.ok(fresh.units.every(unit => unit.evidenceByObjective.every(evidence => !evidence.introduced.length && !evidence.independentRecall.length && !evidence.attempts.length)));
+  assert.ok(fresh.units.every(unit => unit.lessons.every(lesson => lesson.evidenceByObjective.every(evidence => !evidence.introduced.length && !evidence.independentRecall.length && !evidence.attempts.length))));
+  assert.deepEqual(fresh.units.slice(3).map(unit => unit.unit.id), [...batch.batchUnits, ...extension.kanaExtensionUnits, ...yoon.yoonEditorialSource.units, ...n5.n5NominalSource.units, ...f07.f07EditorialSource.units, ...n5Communication.n5CommunicationSource.units].map(unit => unit.id).concat('ud.n5.verb-bridge', ...f12.f12EditorialSource.units.map(unit => unit.id), 'ud.fund.hiragana.k-recovery', 'ud.fund.hiragana.k-ko-recovery', 'ud.n4.short-forms.verbs', ...n5Small.buildN5SmallBatches().units.map(unit => unit.id)), 'Las dos unidades N5 pequeñas se anexan después del prefijo existente, incluido N4.');
+  const n5VerbUnit = fresh.units.find(unit => unit.unit.id === 'ud.n5.verb-bridge');
+  assert.deepEqual(n5VerbUnit?.unit.editorialIds, ['N5.07.1','N5.07.2','N5.07.3','N5.07.4','N5.08.1','N5.08.2','N5.08.3','N5.08.4','N5.08.5']);
+  assert.equal(n5VerbUnit?.unit.lessons.length, 9);
+  const n4Unit = fresh.units.find(unit => unit.unit.id === 'ud.n4.short-forms.verbs');
+  assert.deepEqual(n4Unit?.unit.editorialIds, ['N4.01.1', 'N4.01.2']);
+  assert.equal(n4Unit?.unit.lessons.length, 2);
+  assert.equal(n4Unit?.access.state, 'blocked', 'La unidad N4 está bloqueada con sesión inicial vacía.');
+  assert.equal(prerequisiteDetails([{ objectiveId: 'obj.kana.ko.kana-decoding', modality: 'reading', reason: 'F.03.2' }])[0].lessonId, 'curriculum.hiragana.ko-recovery', 'El enlace contextual a la base こ prioriza la unidad curricular, aunque el orden histórico mantenga demo.k-row antes.');
+  assert.equal(prerequisiteDetails([{ objectiveId: 'obj.kana.ka.kana-decoding', modality: 'reading', reason: 'F.03.2' }])[0].lessonId, 'curriculum.hiragana.k-recovery', 'El enlace contextual a las bases かきくけ prioriza la unidad curricular, sin usar demo.k-row.');
+  assert.ok(fresh.units.slice(3,26).every(unit => unit.editorialStatus === 'draft' && unit.unit.parts.every(part => part.status === 'partial')));
+  assert.ok(fresh.units.slice(26,33).every(unit => unit.editorialStatus === 'draft' && unit.unit.parts.every(part => part.status === 'implemented')));
+  assert.ok(fresh.units.slice(33).every(unit => unit.editorialStatus === 'draft' && unit.unit.parts.every(part => part.status === 'partial')));
+  for (const key of ['s','t','n','h','m','y','r','w']) {
+    const unit = fresh.units.find(entry => entry.unit.id === `ud.fund.hiragana.${key}`);
+    const row = `batch.hiragana.${key}-row`;
+    const application = `batch.hiragana.${key}-application`;
+    assert.deepEqual(unit.unit.lessons, [row, application], `${unit.unit.id} separa fila y aplicación en orden.`);
+    const rowLesson = catalog.lessons.find(lesson => lesson.id === row);
+    const appLesson = catalog.lessons.find(lesson => lesson.id === application);
+    assert.ok(rowLesson.tasks.every(task => task.itemId.startsWith('kana.')));
+    assert.ok(appLesson.tasks.every(task => !task.itemId.startsWith('kana.')));
+    assert.ok(unit.lessons.find(lesson => lesson.id === row));
+    assert.ok(unit.lessons.find(lesson => lesson.id === application));
+  }
+  assert.equal(fresh.units.slice(3).flatMap(unit => unit.unit.cover.mediaId ? [unit.unit.cover.mediaId] : []).length, 8, 'Las ocho unidades tienen preview propio asociado.');
+
+  const covers = fresh.units.map(unit => unit.unit.cover);
+  assert.deepEqual(covers.slice(0, 3).map(cover => cover.mediaId), [
+    'cover.reference.thematic.ud.fund.hiragana.vocales',
+    'cover.reference.thematic.ud.fund.mora-y-vocales-seguidas',
+    'cover.reference.thematic.ud.fund.hiragana.k-y-aplicacion',
+  ]);
+  assert.ok(covers.slice(0, 11).every(cover => cover.status === 'selected-preview' && cover.unique && !('note' in cover)));
+  const coverNotes = await Promise.all(fresh.units.slice(0, 11).map(unit => loadUnitNotes(unit.unit.id).then(notes => notes.coverNote)));
+  assert.ok(coverNotes.every(note => /vista previa/u.test(note)), 'Las notas de portada se conservan en la proyección diferida por unidad.');
+  assert.ok(covers.slice(11).every(cover => cover.status === 'pending-selection' && cover.unique && !cover.mediaId), 'El lote extendido mantiene portadas pendientes sin relleno.');
+  for (const unit of fresh.units) {
+    assert.deepEqual(unit.unit.editorialIds, [...new Set(unit.unit.parts.map(part => part.editorialId))]);
+    assert.ok(unit.unit.parts.every(part => {
+      const [band, chapter] = part.editorialId.split('.');
+      const source = band === 'F' ? 'temario-01-fundamentos.md' : 'temario-02-n5-n4.md';
+      return part.sourceHref === `${source}#${band}-${chapter}`;
+    }));
+  }
+  assert.ok(fresh.units.every(unit => unit.editorialStatus === 'draft'));
+  assert.ok(fresh.units[0].unit.parts.filter(part => part.editorialId.startsWith('F.02.')).every(part => part.status === 'planned' && part.lessonIds.length === 0));
+  const kPart = fresh.units[2].unit.parts.find(part => part.id === 'part.f03.2.k-row');
+  assert.equal(kPart.status, 'partial');
+  const kPartScope = (await loadUnitNotes(fresh.units[2].unit.id)).partScopes[kPart.id];
+  assert.match(kPartScope, /Solo か行/u);
+  assert.match(kPartScope, /No declara cubiertas.*さ行/u);
+  assert.deepEqual(kPart.lessonIds, ['demo.k-row']);
+  const kRecoveryUnit = fresh.units.find(unit => unit.unit.id === 'ud.fund.hiragana.k-recovery');
+  assert.deepEqual(kRecoveryUnit.unit.lessons, ['curriculum.hiragana.k-recovery']);
+  assert.deepEqual(kRecoveryUnit.unit.supportObjectiveIds, ['obj.kana.ka.kana-decoding','obj.kana.ki.kana-decoding','obj.kana.ku.kana-decoding','obj.kana.ke.kana-decoding']);
+  assert.equal(kRecoveryUnit.unit.cover.status, 'pending-selection');
+  assert.equal(kRecoveryUnit.lessons[0].title, 'か・き・く・け: signos y lectura');
+  assert.deepEqual(catalog.lessons.find(lesson => lesson.id === 'curriculum.hiragana.k-recovery').tasks.map(task => task.mode), ['guided','independent','guided','independent','guided','independent','guided','independent']);
+  const koUnit = fresh.units.find(unit => unit.unit.id === 'ud.fund.hiragana.k-ko-recovery');
+  assert.deepEqual(koUnit.unit.lessons, ['curriculum.hiragana.ko-recovery']);
+  assert.deepEqual(koUnit.unit.supportObjectiveIds, ['obj.kana.ko.kana-decoding']);
+  assert.equal(koUnit.unit.cover.status, 'pending-selection');
+  assert.equal(koUnit.lessons[0].title, 'こ: signo y lectura');
+  assert.deepEqual(catalog.lessons.find(lesson => lesson.id === 'curriculum.hiragana.ko-recovery').tasks.map(task => task.mode), ['guided','independent']);
+  assert.equal(unitRoute(fresh.units[0].unit.id, empty, access).unit.id, fresh.units[0].unit.id);
+  assert.throws(() => unitRoute('unknown-unit', empty, access), RangeError);
+
+  const presentedWords = sessionApi.beginLessonPractice({ ...empty, lessonIndex: 1 });
+  const readingEvidence = unitRoute('ud.fund.mora-y-vocales-seguidas', presentedWords, access).lessons[0].evidenceByObjective
+    .find(evidence => evidence.objectiveId === 'obj.word.ai.kana-decoding');
+  assert.equal(readingEvidence.introduced.length, 1, 'La parte presenta lectura aunque no la evalúe como tarea.');
+  assert.equal(readingEvidence.independentRecall.length, 0);
+
+  const completed = courseRoute({ ...empty, completed: ['demo.vowels'] }, access).units[0];
+  assert.equal(completed.progress.state, 'completed');
+  const replay = sessionApi.openLesson({ ...empty, started: true, phase: 'complete', completed: ['demo.vowels'] }, 'demo.vowels');
+  const replayRoute = courseRoute(replay, access).units[0];
+  assert.equal(replayRoute.progress.state, 'in-progress', 'Repetir una lección recorrida se muestra como actividad actual.');
+  assert.deepEqual(replayRoute.progress.completedLessonIds, ['demo.vowels'], 'La repetición conserva el conteo histórico del tramo.');
+  const replayPaused = sessionApi.openLesson(replay, 'demo.k-row');
+  const replayPausedRoute = courseRoute(replayPaused, access).units[0];
+  assert.equal(replayPausedRoute.progress.state, 'in-progress');
+  assert.deepEqual(replayPausedRoute.progress.completedLessonIds, ['demo.vowels'], 'Pausar la repetición no borra la finalización previa.');
+  assert.deepEqual(replayPausedRoute.progress.pausedLessonIds, ['demo.vowels']);
+  assert.equal(completed.lessons[0].evidenceByObjective.every(evidence => !evidence.independentRecall.length), true,
+    'Completar recorrido no fabrica recuperación independiente.');
+
+  const active = sessionApi.beginLessonPractice(empty);
+  const paused = sessionApi.openLesson(active, 'demo.k-row');
+  const pausedRoute = courseRoute(paused, access);
+  assert.deepEqual(pausedRoute.units[0].progress.pausedLessonIds, ['demo.vowels']);
+  assert.equal(pausedRoute.units[2].progress.activeLessonId, 'demo.k-row');
+
+  const targetTask = catalog.lessons[0].tasks.find(task => task.mode === 'independent');
+  const assistedAttempt = {
+    id: 'route-assisted', at: '2026-10-15T12:00:00.000Z', lessonId: 'demo.vowels', taskId: targetTask.id,
+    itemId: targetTask.itemId, kind: targetTask.kind, mode: targetTask.mode,
+    answer: sessionApi.expectedAnswer(catalog.itemFor(targetTask.itemId), targetTask.kind), outcome: 'correct',
+    assisted: true, correction: false, round: 0,
+  };
+  const assistedRoute = courseRoute({ ...empty, attempts: [assistedAttempt] }, access).units[0].lessons[0];
+  const assistedEvidence = assistedRoute.evidenceByObjective.find(evidence => evidence.objectiveId === targetTask.objectiveId);
+  assert.equal(assistedEvidence.attempts.length, 1);
+  assert.equal(assistedEvidence.independentRecall.length, 0, 'Ayuda se conserva como intento pero no como recuperación independiente.');
+
+  const invalidPart = catalog.didacticUnits[0].parts[0];
+  const originalHref = invalidPart.sourceHref;
+  invalidPart.sourceHref = 'unknown.md#missing';
+  const invalidCatalog = catalog.validateCatalog();
+  assert.equal(invalidCatalog.valid, false);
+  assert.equal(invalidCatalog.checks.find(check => check.id === 'unit-route-data').passed, false);
+  invalidPart.sourceHref = originalHref;
+
+  const catalogReport = catalog.validateCatalog();
+  assert.equal(catalogReport.valid, true, JSON.stringify(catalogReport.checks.filter(check => !check.passed)));
+  process.stdout.write(`${JSON.stringify({ units: fresh.units.map(unit => unit.unit.id), parts: catalogReport.counts.parts, reviews: fresh.reviews.map(review => review.id), checks: ['fresh-route', 'legacy-prefix-preserved', 'batch-units-and-row-application-pairs', 'parts-and-sources', 'preview-covers', 'reviews-separated', 'pause-projection', 'replay-keeps-completion-count', 'help-not-recall', 'completion-not-mastery', 'invalid-catalog-rejected'] }, null, 2)}\n`);
+} finally {
+  await server.close();
+}

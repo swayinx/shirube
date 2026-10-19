@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "lessonId": "batch.hiragana.y-row",
+  "lessonContent": {
+    "intro": "Observa los tres signos de la fila Y y sus lecturas: ya, yu y yo.",
+    "note": "Solo se incluyen los tres kana básicos de esta fila. Yōon y otros signos pequeños quedan fuera."
+  },
+  "items": [
+    {
+      "id": "kana.ya",
+      "form": "や",
+      "reading": "ya",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.yu",
+      "form": "ゆ",
+      "reading": "yu",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.yo",
+      "form": "よ",
+      "reading": "yo",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.kana.ya",
+      "itemId": "kana.ya",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.ya.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.ya",
+      "itemId": "kana.ya",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.ya.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.yu",
+      "itemId": "kana.yu",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.yu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.yu",
+      "itemId": "kana.yu",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.yu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.yo",
+      "itemId": "kana.yo",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.yo.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.yo",
+      "itemId": "kana.yo",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.yo.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.kana.ya.kana-decoding",
+      "itemId": "kana.ya",
+      "unitId": "ud.fund.hiragana.y",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal a; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.yu.kana-decoding",
+      "itemId": "kana.yu",
+      "unitId": "ud.fund.hiragana.y",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal u; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.yo.kana-decoding",
+      "itemId": "kana.yo",
+      "unitId": "ud.fund.hiragana.y",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal o; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.hiragana.y-row",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jpf.kana-intro",
+        "title": "日本語かな入門（英語版）",
+        "url": "https://www.jpf.go.jp/j/urawa/j_rsorcs/m_book03.html",
+        "publishedAt": "2023",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Fuente de secuencia: lecciones 2 y 3 presentan filas S/T/N/H/M/Y/R/W, を y ん; no se copian páginas ni ejercicios."
+        ]
+      },
+      {
+        "id": "source.mext.hiragana-chart",
+        "title": "文部科学省: 生活者としての外国人のための日本語教育プログラム ひらがな表",
+        "url": "https://www.mext.go.jp/a_menu/nihongo_kyoiku/kyoiku/seikatsusha/h25_nihongo_program_a/pdf/a_8.pdf",
+        "publishedAt": "2013",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia primaria para grafías kana y como banco de candidatos léxicos visibles en el cuadro; cada acepción sigue pendiente de revisión."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.hiragana.y-row.intro",
+        "kind": "explanation",
+        "title": "Fila Y: signo y lectura",
+        "paragraphs": [
+          "La fila básica Y de este tramo contiene や, ゆ y よ. El conjunto no incluye ゃ・ゅ・ょ ni enseña combinaciones yōon; esas formas necesitan un bloque y una explicación propios.",
+          "Recorre los signos con sus lecturas escritas. Esta presentación no acredita recuperación independiente ni enseña pronunciación, escucha o trazo."
+        ],
+        "itemIds": [
+          "kana.ya",
+          "kana.yu",
+          "kana.yo"
+        ],
+        "introducedObjectiveIds": [
+          "obj.kana.ya.kana-decoding",
+          "obj.kana.yu.kana-decoding",
+          "obj.kana.yo.kana-decoding"
+        ],
+        "examples": [
+          {
+            "id": "example.kana.ya.identify",
+            "itemId": "kana.ya",
+            "context": "Relaciona el signo や con la etiqueta de lectura ya."
+          },
+          {
+            "id": "example.kana.yu.identify",
+            "itemId": "kana.yu",
+            "context": "Relaciona el signo ゆ con la etiqueta de lectura yu."
+          },
+          {
+            "id": "example.kana.yo.identify",
+            "itemId": "kana.yo",
+            "context": "Relaciona el signo よ con la etiqueta de lectura yo."
+          }
+        ]
+      }
+    ]
+  }
+}

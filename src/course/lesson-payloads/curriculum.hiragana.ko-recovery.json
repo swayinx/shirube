@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "lessonId": "curriculum.hiragana.ko-recovery",
+  "lessonContent": {
+    "intro": "Observa こ y ko; después recupera la lectura sin modelo.",
+    "note": "Lectura visual de こ por teclado; no cubre か行 ni F.03.2."
+  },
+  "items": [
+    {
+      "id": "kana.ko",
+      "form": "こ",
+      "reading": "ko",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.kana.ko.f032-ko",
+      "itemId": "kana.ko",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.ko.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.ko.f032-ko",
+      "itemId": "kana.ko",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.ko.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.kana.ko.kana-decoding",
+      "itemId": "kana.ko",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La fila K combina la consonante K con la vocal correspondiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "curriculum.hiragana.ko-recovery",
+    "review": {
+      "status": "draft",
+      "note": "Borrador; falta revisión lingüística y de fuente."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.starter-2022",
+        "title": "The Japan Foundation, IRODORI Japanese Online Course: Starter (A1)",
+        "url": "https://www.jpf.go.jp/e/project/japanese/teach/tsushin/news/202211.html",
+        "publishedAt": "2023-08",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "La introducción presenta cinco vocales japonesas y organiza los sonidos básicos mediante consonante + vocal.",
+          "IRODORI separa presentación/práctica de kana y muestra una tarea de escribir una palabra en hiragana con una imagen de casa; se usa como referencia de secuencia, no se copia su actividad."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "curriculum.hiragana.ko-recovery.intro",
+        "kind": "explanation",
+        "title": "こ → ko",
+        "paragraphs": [
+          "こ se lee ko. Obsérvalo y después recupera ko sin modelo. La tarea mide lectura visual por teclado, no escucha, pronunciación ni trazo."
+        ],
+        "itemIds": [
+          "kana.ko"
+        ],
+        "introducedObjectiveIds": [
+          "obj.kana.ko.kana-decoding"
+        ],
+        "examples": [
+          {
+            "id": "example.kana.ko.identify.f032",
+            "itemId": "kana.ko",
+            "context": "Lee こ como ko."
+          }
+        ]
+      }
+    ]
+  }
+}

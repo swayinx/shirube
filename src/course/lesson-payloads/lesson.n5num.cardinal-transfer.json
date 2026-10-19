@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "lessonId": "lesson.n5num.cardinal-transfer",
+  "lessonContent": {
+    "intro": "Aplica las unidades de millar y centena ya enseñadas a una combinación nueva dentro del rango inicial.",
+    "note": "Ocultar modelos durante la recuperación. El alcance cardinal se mantiene en ≤10.000."
+  },
+  "items": [
+    {
+      "id": "pattern.n5num.cardinal-transfer-9200",
+      "form": "きゅうせんにひゃく",
+      "forms": [],
+      "reading": "kyuusennihyaku",
+      "meaning": "9.200 (nueve mil doscientos; millar + centena)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Numeral compuesto nuevo dentro del techo inicial de 10.000, formado con millares y centenas ya enseñados.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5num.cardinal-compound-2900",
+      "form": "にせんきゅうひゃく",
+      "forms": [],
+      "reading": "nisenkyuuhyaku",
+      "meaning": "2.900 (dos mil novecientos; millar + centena)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Numeral compuesto regular de millares (にせん) y centenas (きゅうひゃく).",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.n5num.cardinal-transfer-9200",
+      "itemId": "pattern.n5num.cardinal-transfer-9200",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5num.cardinal-transfer-9200.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana el número cardinal 9.200 (nueve mil doscientos), aplicando la millar y centena para contrastarlo con 2.900.",
+      "stimulus": "9.200",
+      "acceptedAnswers": [
+        "きゅうせんにひゃく"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.n5num.cardinal-transfer-9200.written-structure-retrieval",
+      "itemId": "pattern.n5num.cardinal-transfer-9200",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana に."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana ま."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.kyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y estructurar el yōon きゅ."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana う."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana せ."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "lesson.n5num.cardinal-transfer",
+    "review": {
+      "status": "draft",
+      "note": "Revisión humana pendiente."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.shirube.temario.n5-numbers-prices",
+        "title": "Shirube, temario N5–N4, capítulo N5.05: Números, cantidad y contadores de uso inmediato",
+        "url": "temario-02-n5-n4.md#N5-05",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "N5.05 abarca cardinales (.1), contadores (.2-.5) y precios/cuantificación (.6).",
+          "Este paquete funcional aísla honestamente N5.05.1 y N5.05.6, dejando contadores .2-.5 formalmente diferidos."
+        ]
+      },
+      {
+        "id": "source.jpf.marugoto.starter.wordbook",
+        "title": "The Japan Foundation, Marugoto Starter A1, Wordbook",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterWordbook_EN.pdf",
+        "publishedAt": "2013",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "PDF p. 80: tabla de cardinales 1–9, decenas, centenas con irregularidades (300 さんびゃく, 600 ろっぴゃく, 800 はっぴゃく), millares con irregularidades (1.000 せん, 3.000 さんぜん, 8.000 はっせん) y unidades superiores (10.000 いちまん, 20.000 にまん).",
+          "PDF p. 74: compras, precios, interrogativo いくら y sufijo monetario ～円 (～えん).",
+          "PDF p. 79, tabla 「りょう」: たくさん (takusan), “a lot”; fuente del ítem de cuantificación imprecisa."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.starter.grammar",
+        "title": "The Japan Foundation, IRODORI Starter (入門), Grammar Notes (Grammar_all.pdf)",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "PDF p. 15 = L6-18: pedir y consultar cantidades y precios en situaciones de compra y mostrador."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "step.n5num.cardinal-transfer.explanation",
+        "kind": "explanation",
+        "title": "Transferencia cardinal hasta 10.000",
+        "paragraphs": [
+          "El rango cardinal de este lote termina en 10.000. Para formar una cantidad compuesta, nombra sus órdenes de mayor a menor; ya conoces 2.900 (にせんきゅうひゃく). Usa las lecturas enseñadas de millares y centenas para resolver una combinación distinta. No se evalúan cantidades mayores de 10.000."
+        ],
+        "itemIds": [
+          "pattern.n5num.cardinal-transfer-9200",
+          "pattern.n5num.cardinal-compound-2900"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n5num.cardinal-transfer-9200.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.n5num.transfer.9200",
+            "itemId": "pattern.n5num.cardinal-compound-2900",
+            "context": "Ejemplo previo de combinación de órdenes: 2.900 = 2.000 + 900. La tarea de transferencia usa otra combinación dentro del techo de 10.000."
+          }
+        ]
+      }
+    ]
+  }
+}

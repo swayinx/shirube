@@ -1,0 +1,94 @@
+{
+  "schema": 1,
+  "lessonId": "review.unit.ud.fund.f12-2",
+  "review": true,
+  "lessonContent": {
+    "note": ""
+  },
+  "items": [
+    {
+      "id": "pattern.f12.particle-e",
+      "type": "pattern",
+      "form": "へ",
+      "reading": "え",
+      "meaning": "Partícula direccional: se escribe へ y se lee e en este uso.",
+      "context": "Uso escrito citado en えきへいきます; la tarea observa únicamente la partícula objetivo.",
+      "source": "temario-01-fundamentos.md#F-12",
+      "license": "Autoría curricular propia; fuentes y ejemplos internos citados por ID.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana y elegibilidad curricular pendientes."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "review.obj.pattern.f12.particle-e.written-structure-retrieval",
+      "itemId": "pattern.f12.particle-e",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.f12.particle-e.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "acceptedAnswers": [
+        "へ"
+      ],
+      "prompt": "En えき＿いきます, escribe la partícula enseñada. La recuperación observa solo su grafía, no comprensión léxica. No omitas la partícula."
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.f12.particle-e.written-structure-retrieval",
+      "itemId": "pattern.f12.particle-e",
+      "unitId": "ud.fund.f12-2",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Recuperación escrita por teclado; exige recuperar cada kana del modelo. No mide comprensión léxica ni lectura oral."
+      }
+    }
+  ]
+}

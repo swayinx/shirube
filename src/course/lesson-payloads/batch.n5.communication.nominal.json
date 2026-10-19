@@ -1,0 +1,851 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.communication.nominal",
+  "lessonContent": {
+    "intro": "En esta lección comparas afirmaciones, negaciones y preguntas nominales en intercambios breves.",
+    "note": "Todo el recorrido y la comprobación son escritos. No se evalúan escucha, habla, pronunciación ni trazo manual. Las pistas y correcciones no cuentan como recuperación independiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.gakusei",
+      "form": "がくせい",
+      "reading": "gakusei",
+      "meaning": "estudiante",
+      "meanings": [
+        "estudiante",
+        "alumno/a"
+      ],
+      "context": "Palabra de ocupación en una ficha de presentación personal.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+      "componentIds": [
+        "kana.ga",
+        "kana.ku",
+        "kana.se",
+        "kana.i"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador de contenido y fuente; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.n5.kaishain",
+      "form": "かいしゃいん",
+      "reading": "kaishain",
+      "meaning": "empleado/a de una empresa",
+      "meanings": [
+        "empleado/a de una empresa",
+        "trabajador/a empleado/a por una empresa"
+      ],
+      "context": "Rol de empleado/a de una empresa en una ficha de presentación personal; no equivale a cualquier persona que trabaja en una empresa.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+      "componentIds": [
+        "kana.ka",
+        "kana.i",
+        "kana.sha",
+        "kana.i",
+        "kana.n"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador de contenido y fuente; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5.self-gakusei",
+      "form": "わたしはがくせいです",
+      "reading": "",
+      "meaning": "Presentación propia: eres estudiante.",
+      "context": "Te presentas a ti misma/o y dices que eres estudiante.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L03_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de contenido y fuente; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5.self-kaishain",
+      "form": "わたしはかいしゃいんです",
+      "reading": "",
+      "meaning": "Presentación propia: eres empleado/a de una empresa.",
+      "context": "Te presentas a ti misma/o y dices que trabajas en una empresa.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L03_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de contenido y fuente; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5.negative-gakusei",
+      "form": "わたしはがくせいじゃありません",
+      "forms": [
+        "わたしはがくせいではありません"
+      ],
+      "reading": "",
+      "meaning": "Presentación propia: no eres estudiante.",
+      "context": "Te presentas a ti misma/o y aclaras que no eres estudiante; responde con hiragana.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L03_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de contenido y fuente; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5.negative-kaishain",
+      "form": "わたしはかいしゃいんじゃありません",
+      "forms": [
+        "わたしはかいしゃいんではありません"
+      ],
+      "reading": "",
+      "meaning": "Presentación propia: no eres empleado/a de una empresa.",
+      "context": "Te presentas a ti misma/o y aclaras que no trabajas en una empresa; responde con hiragana.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L03_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de contenido y fuente; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5.question-gakusei",
+      "form": "がくせいですか",
+      "reading": "",
+      "meaning": "Pregunta contextual: ¿eres estudiante?",
+      "context": "En una conversación de presentaciones, preguntas a tu interlocutor si es estudiante; el referente está dado por el contexto.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L03_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de contenido y fuente; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5.question-kaishain",
+      "form": "かいしゃいんですか",
+      "reading": "",
+      "meaning": "Pregunta contextual: ¿trabajas en una empresa?",
+      "context": "En una conversación de presentaciones, preguntas a tu interlocutor si trabaja en una empresa; el referente está dado por el contexto.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L03_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de contenido y fuente; revisión humana pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.structure.pattern.n5.self-gakusei.nominal",
+      "itemId": "pattern.n5.self-gakusei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.self-gakusei.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la frase nominal completa que corresponde a la escena.",
+      "stimulus": "Tu perfil dice estudiante; preséntate como tal.",
+      "acceptedAnswers": [
+        "わたしはがくせいです"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.self-kaishain.nominal",
+      "itemId": "pattern.n5.self-kaishain",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.self-kaishain.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la frase nominal completa que corresponde a la escena.",
+      "stimulus": "Tu perfil indica que trabajas en una empresa; preséntate con el tema explícito.",
+      "acceptedAnswers": [
+        "わたしはかいしゃいんです"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.negative-gakusei.nominal",
+      "itemId": "pattern.n5.negative-gakusei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.negative-gakusei.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la frase nominal completa que corresponde a la escena.",
+      "stimulus": "Corrige la ficha: no eres estudiante. Mantén わたし como tema explícito.",
+      "acceptedAnswers": [
+        "わたしはがくせいじゃありません",
+        "わたしはがくせいではありません"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.negative-kaishain.nominal",
+      "itemId": "pattern.n5.negative-kaishain",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.negative-kaishain.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la frase nominal completa que corresponde a la escena.",
+      "stimulus": "Corrige la ficha: no trabajas en una empresa. Mantén わたし como tema explícito.",
+      "acceptedAnswers": [
+        "わたしはかいしゃいんじゃありません",
+        "わたしはかいしゃいんではありません"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.question-gakusei.nominal",
+      "itemId": "pattern.n5.question-gakusei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.question-gakusei.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la frase nominal completa que corresponde a la escena.",
+      "stimulus": "En un diálogo de presentaciones, pregunta a la otra persona si es estudiante.",
+      "acceptedAnswers": [
+        "がくせいですか"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.question-kaishain.nominal",
+      "itemId": "pattern.n5.question-kaishain",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.question-kaishain.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la frase nominal completa que corresponde a la escena.",
+      "stimulus": "En un diálogo de presentaciones, pregunta a la otra persona si trabaja en una empresa.",
+      "acceptedAnswers": [
+        "かいしゃいんですか"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.n5.self-gakusei.written-structure-retrieval",
+      "itemId": "pattern.n5.self-gakusei",
+      "unitId": "ud.n5.nominal.polarity",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.gakusei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいです requiere recuperar el rol nominal de la ficha."
+        },
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいです se recupera por escrito con kana ya practicado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.self-kaishain.written-structure-retrieval",
+      "itemId": "pattern.n5.self-kaishain",
+      "unitId": "ud.n5.nominal.polarity",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.kaishain.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんです requiere recuperar el rol nominal de la ficha."
+        },
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんです se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんです se recupera por escrito con kana ya practicado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.negative-gakusei.written-structure-retrieval",
+      "itemId": "pattern.n5.negative-gakusei",
+      "unitId": "ud.n5.nominal.polarity",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.gakusei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません requiere recuperar el rol nominal de la ficha."
+        },
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはがくせいじゃありません se recupera por escrito con kana ya practicado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.negative-kaishain.written-structure-retrieval",
+      "itemId": "pattern.n5.negative-kaishain",
+      "unitId": "ud.n5.nominal.polarity",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.kaishain.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんじゃありません requiere recuperar el rol nominal de la ficha."
+        },
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんじゃありません se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción わたしはかいしゃいんじゃありません se recupera por escrito con kana ya practicado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.question-gakusei.written-structure-retrieval",
+      "itemId": "pattern.n5.question-gakusei",
+      "unitId": "ud.n5.nominal.polarity",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.gakusei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción がくせいですか requiere recuperar el rol nominal de la ficha."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción がくせいですか se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción がくせいですか se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción がくせいですか se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción がくせいですか se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción がくせいですか se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción がくせいですか se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción がくせいですか se recupera por escrito con kana ya practicado."
+        }
+      ],
+      "supportEditorialIds": [
+        "N5.04.4"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.question-kaishain.written-structure-retrieval",
+      "itemId": "pattern.n5.question-kaishain",
+      "unitId": "ud.n5.nominal.polarity",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.kaishain.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción かいしゃいんですか requiere recuperar el rol nominal de la ficha."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción かいしゃいんですか se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción かいしゃいんですか se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción かいしゃいんですか se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción かいしゃいんですか se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción かいしゃいんですか se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción かいしゃいんですか se recupera por escrito con kana ya practicado."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La construcción かいしゃいんですか se recupera por escrito con kana ya practicado."
+        }
+      ],
+      "supportEditorialIds": [
+        "N5.04.4"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.communication.nominal",
+    "steps": [
+      {
+        "id": "n5.communication.nominal.model",
+        "kind": "explanation",
+        "title": "Contenido y modelos",
+        "paragraphs": [
+          "Contrasta las fórmulas nominales que ya aparecieron y recupéralas en intercambios breves. Las expresiones se limitan a las formas que aparecen en el inventario de esta lección.",
+          "Lee el modelo en su contexto; cada tarea separa vocabulario y construcción para que un intento no reciba crédito doble. La respuesta debe salir de la función comunicativa indicada en la escena; la escritura no demuestra pronunciación ni comprensión auditiva."
+        ],
+        "itemIds": [
+          "word.n5.gakusei",
+          "word.n5.kaishain",
+          "pattern.n5.self-gakusei",
+          "pattern.n5.self-kaishain",
+          "pattern.n5.negative-gakusei",
+          "pattern.n5.negative-kaishain",
+          "pattern.n5.question-gakusei",
+          "pattern.n5.question-kaishain"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n5.self-gakusei.written-structure-retrieval",
+          "obj.pattern.n5.self-kaishain.written-structure-retrieval",
+          "obj.pattern.n5.negative-gakusei.written-structure-retrieval",
+          "obj.pattern.n5.negative-kaishain.written-structure-retrieval",
+          "obj.pattern.n5.question-gakusei.written-structure-retrieval",
+          "obj.pattern.n5.question-kaishain.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.batch.n5.communication.nominal.gakusei",
+            "itemId": "word.n5.gakusei",
+            "context": "Recupera esta fórmula nominal en el intercambio indicado."
+          },
+          {
+            "id": "example.batch.n5.communication.nominal.kaishain",
+            "itemId": "word.n5.kaishain",
+            "context": "Recupera esta fórmula nominal en el intercambio indicado."
+          },
+          {
+            "id": "example.batch.n5.communication.nominal.self-gakusei",
+            "itemId": "pattern.n5.self-gakusei",
+            "context": "Recupera esta fórmula nominal en el intercambio indicado."
+          },
+          {
+            "id": "example.batch.n5.communication.nominal.self-kaishain",
+            "itemId": "pattern.n5.self-kaishain",
+            "context": "Recupera esta fórmula nominal en el intercambio indicado."
+          },
+          {
+            "id": "example.batch.n5.communication.nominal.negative-gakusei",
+            "itemId": "pattern.n5.negative-gakusei",
+            "context": "Recupera esta fórmula nominal en el intercambio indicado."
+          }
+        ]
+      },
+      {
+        "id": "n5.communication.nominal.application",
+        "kind": "application",
+        "title": "Recupera por escrito en otra situación",
+        "paragraphs": [
+          "Escribe una respuesta breve a partir de la escena, sin elegir entre opciones. Usa la alternativa natural declarada cuando el contexto la permita.",
+          "Las tareas independientes y sus repasos conservan la consigna, la escena y las respuestas aceptadas. La ayuda y la corrección quedan separadas de la recuperación independiente."
+        ],
+        "itemIds": [
+          "word.n5.gakusei",
+          "word.n5.kaishain",
+          "pattern.n5.self-gakusei",
+          "pattern.n5.self-kaishain",
+          "pattern.n5.negative-gakusei",
+          "pattern.n5.negative-kaishain",
+          "pattern.n5.question-gakusei",
+          "pattern.n5.question-kaishain"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n5.self-gakusei.written-structure-retrieval",
+          "obj.pattern.n5.self-kaishain.written-structure-retrieval",
+          "obj.pattern.n5.negative-gakusei.written-structure-retrieval",
+          "obj.pattern.n5.negative-kaishain.written-structure-retrieval",
+          "obj.pattern.n5.question-gakusei.written-structure-retrieval",
+          "obj.pattern.n5.question-kaishain.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.batch.n5.communication.nominal.application",
+            "itemId": "word.n5.gakusei",
+            "context": "Aplica la misma forma en una escena nueva que indica propósito y relación entre interlocutores."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.n5-communication-l3",
+        "title": "The Japan Foundation, IRODORI Starter, Lesson 3",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L03.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L3-10–16 trabaja presentación, datos personales, procedencia, nombre, omisión contextual y la relación entre la partícula は escrita y su lectura wa. L3-12 (PDF p.11) modela 私はマルシアです; L3-14 está en p.13 y L3-15 en p.14. Este modelo sustenta el patrón de presentación; no demuestra pronunciación."
+        ]
+      },
+      {
+        "id": "source.jpf.marugoto.n5-nominal-lexicon",
+        "title": "The Japan Foundation, Marugoto Starter Activities: Vocabulary Index",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "pp.1–2 incluyen がくせい, せんせい y かいしゃいん; reutilizados desde el catálogo canónico existente, sin duplicar sus IDs."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+    }
+  }
+}

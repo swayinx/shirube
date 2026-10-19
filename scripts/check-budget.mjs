@@ -7,5 +7,8 @@ function visit(key) { const entry=manifest[key]; if(!entry||files.has(entry.file
 Object.entries(manifest).filter(([,v])=>v.isEntry).forEach(([key])=>visit(key));
 let initial = 0;
 for(const file of files) initial += gzipSync(await readFile(`dist/${file}`)).byteLength;
-assert(initial <= 200*1024, `Entrada demasiado grande: ${(initial/1024).toFixed(1)} KiB gzip > 200 KiB`);
-console.log(`Presupuesto inicial: ${(initial/1024).toFixed(1)} KiB gzip / 200 KiB. Los capítulos y vistas secundarias se cargan a demanda.`);
+const budgetKiB = 200;
+const budgetBytes = budgetKiB * 1024;
+const marginBytes = budgetBytes - initial;
+assert(initial <= budgetBytes, `Entrada demasiado grande: ${initial} bytes gzip (${(initial/1024).toFixed(1)} KiB); excede el límite de ${budgetBytes} bytes por ${-marginBytes} bytes.`);
+console.log(`CSS y JavaScript iniciales: ${initial} bytes gzip (${(initial/1024).toFixed(1)} KiB) / ${budgetBytes} bytes; margen ${marginBytes} bytes. No incluye ilustraciones ni medios.`);

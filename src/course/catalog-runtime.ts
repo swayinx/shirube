@@ -1,0 +1,207 @@
+import index from './lesson-payloads/catalog-index.json';
+import { buildUnitReviews } from './review-catalog';
+import { shortAnswerResponseSupported } from './response-contract';
+import type { DidacticUnit, EditorialReview, EditorialReviewScope, Item, Lesson, ModalityRequirement, Objective, ResponseSpec, Task } from './catalog';
+export type * from './catalog';
+
+type CatalogIndex = {
+  schema: 3;
+  modalities: Objective['modality'][];
+  dimensions: Objective['dimension'][];
+  prerequisiteRelations: Objective['prerequisites'][number]['relation'][];
+  prerequisiteReasons: string[];
+  globalReviewExcludedUnitIndices: number[];
+  items: unknown[][];
+  objectives: unknown[][];
+  lessons: unknown[][];
+  didacticUnits: unknown[][];
+  learningPathLessonIds: number[];
+  responseSpecs: ResponseSpec[];
+  taskKinds: Task['kind'][];
+  taskModes: Task['mode'][];
+};
+const catalog = index as CatalogIndex;
+if (catalog.schema !== 3) throw new TypeError('Unsupported generated catalog index.');
+export type DidacticUnitSummary = Omit<DidacticUnit, 'requirements'|'parts'|'cover'|'review'> & {
+  parts: Array<Omit<DidacticUnit['parts'][number], 'scope'>>;
+  cover: Omit<DidacticUnit['cover'], 'note'>;
+  review: Pick<DidacticUnit['review'], 'status'>;
+};
+
+const optional = (key: string, value: unknown) => value == null ? {} : { [key]: value };
+const itemIds = catalog.items.map(row => row[0] as string);
+const objectiveIds = catalog.objectives.map(row => row[0] as string);
+const lessonIds = catalog.lessons.map(row => row[0] as string);
+const unitIds = catalog.didacticUnits.map(row => row[0] as string);
+const itemEntries = catalog.items.map(([id, form, reading, meaning, meanings, forms, type, license, reviewStatus, review, extra]) => ({
+  ...(extra as object), id, form, reading, ...optional('meaning', meaning), ...optional('meanings', meanings), ...optional('forms', forms),
+  ...optional('type', type), ...optional('license', license),
+  review: review ?? { status: reviewStatus },
+})) as unknown as Array<Item & { reviewStatus?: 'draft' }>;
+const items = itemEntries as Item[];
+const objectiveEntries = catalog.objectives.map(([id, itemIndex, unitIndex, modalityIndex, dimensionIndex, status, prerequisites, reviewStatus, review, supportEditorialIds, editorialId, extra]) => ({
+  ...(extra as object), id, itemId: itemIds[itemIndex as number], unitId: unitIds[unitIndex as number],
+  modality: catalog.modalities[modalityIndex as number], dimension: catalog.dimensions[dimensionIndex as number], status,
+  prerequisites: (prerequisites as unknown[][]).map(([objectiveIndex, prerequisiteModalityIndex, relationIndex, reasonIndex]) => ({
+    objectiveId: objectiveIds[objectiveIndex as number], modality: catalog.modalities[prerequisiteModalityIndex as number],
+    relation: catalog.prerequisiteRelations[relationIndex as number], reason: catalog.prerequisiteReasons[reasonIndex as number],
+  })),
+  review: review ?? { status: reviewStatus }, ...optional('supportEditorialIds', supportEditorialIds), ...optional('editorialId', editorialId),
+})) as unknown as Array<Objective & { reviewStatus?: 'draft' }>;
+const objectives = objectiveEntries as Objective[];
+const lessonSlots = catalog.lessons.map(row => {
+  if (row.length === 3) return undefined;
+  const [id, reference, title, coverMediaId, introducedIndices, coverTone, tasks, itemIndices, payloadLoading, review, unitIndex, status, artAlias, extra, taskOnlyObjectiveIndices] = row;
+  const lessonItemIds = (itemIndices as number[]).map(index => itemIds[index]);
+  const taskObjectiveIds = [...(introducedIndices as number[]), ...((taskOnlyObjectiveIndices ?? []) as number[])].map(index => objectiveIds[index]);
+  return ({
+    ...(extra as object), id, reference, title, description: '', ...optional('coverMediaId', coverMediaId),
+    introducedObjectiveIds: (introducedIndices as number[]).map(index => objectiveIds[index]), coverTone,
+    tasks: (tasks as unknown[][]).map(([taskId, itemIndex, objectiveIndex, kindIndex, modeIndex, responseSpecIndex]) => ({
+      id: taskId, itemId: lessonItemIds[itemIndex as number], objectiveId: taskObjectiveIds[objectiveIndex as number],
+      kindIndex, modeIndex, responseSpecIndex, payloadLoading: 'deferred' as const,
+    })),
+    itemIds: lessonItemIds, ...optional('payloadLoading', payloadLoading), ...optional('review', review),
+    ...optional('unitId', unitIndex == null ? undefined : unitIds[unitIndex as number]), ...optional('status', status), ...optional('artAlias', artAlias),
+  });
+}) as Array<Lesson | undefined>;
+const didacticUnits = catalog.didacticUnits.map(([id, title, coverTone, status, rawParts, lessonIndices, cover, review, payloadLoading, supportObjectiveIndices, extra]) => {
+  const parts = rawParts as unknown[][];
+  return ({
+  ...(extra as object), id, title, description: '', coverTone, status,
+  editorialIds: [...new Set(parts.map(part => part[1] as string))],
+  parts: parts.map(([partId, editorialId, sourceHref, _scope, partStatus, partLessonIndices, partExtra]) => ({
+    ...(partExtra as object), id: partId, editorialId, sourceHref, status: partStatus,
+    lessonIds: (partLessonIndices as number[]).map(index => lessonIds[index]),
+  })),
+  lessons: (lessonIndices as number[]).map(index => lessonIds[index]),
+  objectiveIds: objectives.filter(objective => objective.unitId === id).map(objective => objective.id), cover, review,
+  ...optional('payloadLoading', payloadLoading),
+  ...optional('supportObjectiveIds', supportObjectiveIndices == null ? undefined : (supportObjectiveIndices as number[]).map(index => objectiveIds[index])),
+  });
+}) as unknown as DidacticUnitSummary[];
+const itemById = new Map(items.map(item => [item.id, item]));
+for (const lesson of lessonSlots) if (lesson) {
+  lesson.tasks = (lesson.tasks as Array<Task & { kindIndex: number; modeIndex: number; responseSpecIndex: number }>).map(({ kindIndex, modeIndex, responseSpecIndex, ...task }) => {
+    const responseSpec = catalog.responseSpecs[responseSpecIndex];
+    const kind = catalog.taskKinds[kindIndex], mode = catalog.taskModes[modeIndex];
+    if (!responseSpec || !kind || !mode) throw new RangeError(`Unknown task contract in generated catalog: ${task.id}`);
+    return { ...task, kind, mode, responseSpec };
+  });
+  lesson.items = (lesson as unknown as { itemIds: string[] }).itemIds.map(id => {
+    const item = itemById.get(id);
+    if (!item) throw new RangeError(`Unknown lesson item in generated catalog: ${id}`);
+    return item;
+  });
+  delete (lesson as unknown as { itemIds?: string[] }).itemIds;
+}
+const curricularLessons = lessonSlots.filter((lesson): lesson is Lesson => !!lesson && !lesson.review);
+const generatedUnitReviews = buildUnitReviews(didacticUnits, curricularLessons, objectives, items);
+const excludedGlobalReviewUnits = catalog.globalReviewExcludedUnitIndices;
+if (!Array.isArray(excludedGlobalReviewUnits) || excludedGlobalReviewUnits.some(index => !Number.isInteger(index) || index < 0 || index >= unitIds.length) || new Set(excludedGlobalReviewUnits).size !== excludedGlobalReviewUnits.length) throw new RangeError('Invalid unit exclusions for global review bank.');
+const excludedGlobalReviewUnitIds = new Set(excludedGlobalReviewUnits.map(index => unitIds[index]));
+const generatedGlobalReview = buildUnitReviews([], curricularLessons, objectives.filter(objective => !excludedGlobalReviewUnitIds.has(objective.unitId)), items).at(-1);
+if (!generatedGlobalReview?.reviewBank) throw new RangeError('Generated global review bank is missing.');
+const unitReviewById = new Map(generatedUnitReviews.filter(lesson => lesson.reviewForUnitId).map(lesson => [lesson.id, lesson]));
+const completedLessons = lessonSlots.map((lesson, index) => {
+  if (lesson) return lesson;
+  const row = catalog.lessons[index];
+  const [id, reviewForUnitIndex, reviewBank] = row;
+  const generated = reviewBank === true ? generatedGlobalReview : unitReviewById.get(id as string);
+  if (!generated || generated.id !== id) throw new RangeError(`Cannot reconstruct compact review slot: ${String(id)}`);
+  if (reviewBank === true ? reviewForUnitIndex != null : unitIds[reviewForUnitIndex as number] !== generated.reviewForUnitId) throw new RangeError(`Review slot metadata mismatch: ${String(id)}`);
+  return { ...generated, description: '', payloadLoading: 'deferred' as const, tasks: generated.tasks.map(task => ({ ...task, payloadLoading: 'deferred' as const })) };
+});
+const lessons = completedLessons;
+const resolvedLearningPathLessonIds = catalog.learningPathLessonIds.map(index => lessonIds[index]);
+
+export { items };
+export const vowels = items.filter(item => ['kana.a', 'kana.i', 'kana.u', 'kana.e', 'kana.o'].includes(item.id));
+export const kRow = items.filter(item => ['kana.ka', 'kana.ki', 'kana.ku', 'kana.ke', 'kana.ko'].includes(item.id));
+export { objectives };
+export { lessons };
+export { didacticUnits };
+export const learningPathLessonIds: readonly string[] = resolvedLearningPathLessonIds;
+export type UnitRuntimeNotes = { coverNote: string; reviewNote: string; partScopes: Record<string, string> };
+type UnitRuntimeRecord = { requirements: ModalityRequirement[]; description: string } & UnitRuntimeNotes;
+type UnitRuntimeIndex = { units: Record<string, UnitRuntimeRecord>; lessons: Record<string, string> };
+let unitRuntimePromise: Promise<UnitRuntimeIndex> | undefined;
+async function unitRuntimeFor(unitId: string): Promise<UnitRuntimeRecord> {
+  unitRuntimePromise ??= import('./unit-requirements.runtime.json').then(module => module.default as unknown as UnitRuntimeIndex);
+  const record = (await unitRuntimePromise).units[unitId];
+  if (!record) throw new RangeError(`Unknown didactic unit: ${unitId}`);
+  return record;
+}
+export async function loadUnitRequirements(unitId: string): Promise<ModalityRequirement[]> {
+  return (await unitRuntimeFor(unitId)).requirements;
+}
+export async function loadUnitNotes(unitId: string): Promise<UnitRuntimeNotes> {
+  const { coverNote, reviewNote, partScopes } = await unitRuntimeFor(unitId);
+  return { coverNote, reviewNote, partScopes };
+}
+export async function loadCourseDescriptions(): Promise<{ units: Record<string, string>; lessons: Record<string, string> }> {
+  unitRuntimePromise ??= import('./unit-requirements.runtime.json').then(module => module.default as unknown as UnitRuntimeIndex);
+  const runtime = await unitRuntimePromise;
+  return { units: Object.fromEntries(Object.entries(runtime.units).map(([id, unit]) => [id, unit.description])), lessons: runtime.lessons };
+}
+export const catalogVersion = 'shirube-course-demo-v2';
+export const reviewLessonIds: readonly string[] = lessons.filter(lesson => lesson.review).map(lesson => lesson.id);
+
+const objectiveById = new Map(objectives.map(objective => [objective.id, objective]));
+export function itemFor(id: string): Item {
+  const item = itemById.get(id);
+  if (!item) throw new RangeError(`Unknown course item: ${id}`);
+  return item;
+}
+export function inputModeForResponse(spec: ResponseSpec): 'latin' | 'hiragana' | 'katakana' {
+  if (spec.input !== 'keyboard') throw new Error(`Unsupported response input: ${spec.input}`);
+  if (spec.system === 'romaji' || spec.system === 'free-text') return 'latin';
+  if (spec.system === 'hiragana' || spec.system === 'katakana') return spec.system;
+  throw new Error(`Unsupported keyboard response system: ${spec.system}`);
+}
+export function objectiveForTask(task: Task): Objective {
+  const objective = objectiveById.get(task.objectiveId);
+  if (!objective) throw new RangeError(`Unknown objective for task: ${task.objectiveId}`);
+  return objective;
+}
+export function validateTaskContract(task: Task): void {
+  if (task.payloadLoading === 'deferred') return;
+  inputModeForResponse(task.responseSpec);
+  if (task.kind === 'short-answer' && (!task.prompt?.trim() || !Array.isArray(task.acceptedAnswers) || !task.acceptedAnswers.length || task.acceptedAnswers.some(answer => typeof answer !== 'string' || !answer.trim()))) throw new TypeError(`Short answer requires a prompt and declared answers: ${task.id}`);
+  if (task.kind === 'open-response' && (!task.prompt?.trim() || !task.stimulus?.trim() || !task.rubricRef?.trim() || task.acceptedAnswers !== undefined || task.responseSpec.input !== 'keyboard' || task.responseSpec.language !== 'ja' || task.responseSpec.system !== 'free-text')) throw new TypeError(`Open response requires a prompt, stimulus, rubric reference, and Japanese keyboard free text: ${task.id}`);
+  const objective = objectiveForTask(task);
+  const compatible = objective.itemId === task.itemId && (
+    task.kind === 'reading'
+      ? objective.dimension === 'kana-decoding' && objective.modality === 'reading' && task.responseSpec.language === 'ja' && task.responseSpec.system === 'romaji'
+      : task.kind === 'writing'
+        ? objective.dimension === 'written-form-production' && objective.modality === 'written-production' && task.responseSpec.language === 'ja' && ['hiragana', 'katakana'].includes(task.responseSpec.system)
+        : task.kind === 'meaning'
+          ? objective.dimension === 'lexical-meaning-retrieval' && objective.modality === 'reading' && task.responseSpec.language === 'es' && task.responseSpec.system === 'free-text'
+          : task.kind === 'short-answer'
+            ? (objective.dimension === 'kana-structure-retrieval' && objective.modality === 'reading' || objective.dimension === 'written-structure-retrieval' && objective.modality === 'written-production') && shortAnswerResponseSupported(task.responseSpec, objective.dimension === 'written-structure-retrieval') && !!task.prompt && Array.isArray(task.acceptedAnswers) && task.acceptedAnswers.length > 0
+            : task.kind === 'open-response' && (objective.dimension === 'inferential-comprehension' && objective.modality === 'reading' || objective.dimension === 'register-production' && objective.modality === 'written-production'));
+  if (!compatible) throw new TypeError(`Task response/objective mismatch: ${task.id}`);
+}
+
+const reviewScopes: EditorialReviewScope[] = ['objective', 'prerequisites', 'form', 'reading', 'meaning', 'structure', 'source'];
+export function isValidEditorialReview(value: unknown): value is EditorialReview {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false;
+  const review = value as Record<string, unknown>;
+  if (review.status === 'draft') return typeof review.note === 'string' && !!review.note.trim();
+  if (review.status !== 'approved' || typeof review.reviewer !== 'string' || !review.reviewer.trim() || typeof review.reviewedAt !== 'string' ||
+      !Number.isFinite(Date.parse(review.reviewedAt)) || new Date(review.reviewedAt).toISOString() !== review.reviewedAt || !Array.isArray(review.scope) ||
+      review.scope.length === 0 || !review.scope.every(scope => typeof scope === 'string' && reviewScopes.includes(scope as EditorialReviewScope))) return false;
+  return new Set(review.scope).size === review.scope.length;
+}
+const approvedFor = (review: unknown, required: EditorialReviewScope[]) => isValidEditorialReview(review) && review.status === 'approved' && required.every(scope => review.scope.includes(scope));
+export function objectivePublicationIssues(objective: Objective): string[] {
+  const item = itemById.get(objective.itemId);
+  if (!item) return ['missing-content'];
+  const contentScope: EditorialReviewScope = objective.dimension === 'kana-decoding' ? 'reading'
+    : objective.dimension === 'written-form-production' ? 'form' : objective.dimension === 'kana-structure-retrieval' || objective.dimension === 'written-structure-retrieval' ? 'structure' : 'meaning';
+  return [
+    objective.status !== 'published' ? 'objective-unpublished' : '',
+    !approvedFor(objective.review, ['objective', 'prerequisites']) ? 'objective-review-incomplete' : '',
+    !approvedFor(item.review, [contentScope, 'source']) ? 'content-review-incomplete' : '',
+  ].filter(Boolean);
+}

@@ -1,0 +1,430 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f07.f07-3",
+  "lessonContent": {
+    "intro": "Relaciona patrones ortográficos con moras y segmenta ejemplos verificados. Observa los ejemplos y practica las respuestas indicadas.",
+    "note": "Alcance parcial; escucha, habla y revisión editorial pendientes."
+  },
+  "items": [
+    {
+      "id": "pattern.f07.long-a-i-u",
+      "form": "あ／い／う",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.oniisan",
+      "form": "おにいさん",
+      "reading": "",
+      "meaning": "hermano mayor",
+      "context": "Término familiar, entrada de vocabulario de Marugoto Starter, p. 3.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_c/MarugotoStarterCompetencesVocabularyIndex2_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.koukou",
+      "form": "こうこう",
+      "reading": "",
+      "meaning": "escuela secundaria superior",
+      "context": "Escuela secundaria superior, entrada de Marugoto Elementary 1, p. 5.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.n5.sensei",
+      "form": "せんせい",
+      "reading": "sensei",
+      "meaning": "docente",
+      "meanings": [
+        "docente",
+        "profesor/a"
+      ],
+      "context": "En una clase, la palabra identifica a otra persona docente o funciona como título; no es la autopresentación de quien responde.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+      "componentIds": [
+        "kana.se",
+        "kana.n",
+        "kana.se",
+        "kana.i"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador de contenido y fuente; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.long-duration",
+      "form": "おばあさん・コーヒー",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.long-e",
+      "form": "え＋い／え",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.long-o",
+      "form": "お＋う／お",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.pattern.f07.long-a-i-u.f07-3",
+      "itemId": "pattern.f07.long-a-i-u",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f07.long-a-i-u.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "En el cuadro de vocales largas de TUFS, ¿qué kana se añade en hiragana para alargar a, i y u, en ese orden?",
+      "acceptedAnswers": [
+        "あ・い・う",
+        "あ い う",
+        "あいう"
+      ]
+    },
+    {
+      "id": "independent.short-answer.word.f07.oniisan.f07-3",
+      "itemId": "word.f07.oniisan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f07.oniisan.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Separa おにいさん en moras con el separador ・.",
+      "acceptedAnswers": [
+        "お・に・い・さ・ん",
+        "お に い さ ん"
+      ]
+    },
+    {
+      "id": "independent.short-answer.word.f07.koukou.f07-3",
+      "itemId": "word.f07.koukou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f07.koukou.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Separa こうこう en moras con el separador ・.",
+      "acceptedAnswers": [
+        "こ・う・こ・う",
+        "こ う こ う"
+      ]
+    },
+    {
+      "id": "independent.short-answer.pattern.f07.long-duration.f07-3",
+      "itemId": "pattern.f07.long-duration",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f07.long-duration.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuántas moras ocupa una vocal larga escrita?",
+      "acceptedAnswers": [
+        "dos moras",
+        "2 moras",
+        "dos"
+      ]
+    },
+    {
+      "id": "independent.short-answer.pattern.f07.long-e.f07-3",
+      "itemId": "pattern.f07.long-e",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f07.long-e.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué dos kana pueden escribirse tras la fila え para representar una vocal larga? Respóndelos con ・.",
+      "acceptedAnswers": [
+        "い・え",
+        "え・い"
+      ]
+    },
+    {
+      "id": "independent.short-answer.pattern.f07.long-o.f07-3",
+      "itemId": "pattern.f07.long-o",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f07.long-o.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué dos kana pueden escribirse tras la fila お para representar una vocal larga? Respóndelos con ・.",
+      "acceptedAnswers": [
+        "う・お",
+        "お・う"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.f07.long-a-i-u.kana-structure-retrieval",
+      "itemId": "pattern.f07.long-a-i-u",
+      "unitId": "ud.fund.mora-f07-3",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.oniisan.kana-structure-retrieval",
+      "itemId": "word.f07.oniisan",
+      "unitId": "ud.fund.mora-f07-3",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.koukou.kana-structure-retrieval",
+      "itemId": "word.f07.koukou",
+      "unitId": "ud.fund.mora-f07-3",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.long-duration.kana-structure-retrieval",
+      "itemId": "pattern.f07.long-duration",
+      "unitId": "ud.fund.mora-f07-3",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.long-e.kana-structure-retrieval",
+      "itemId": "pattern.f07.long-e",
+      "unitId": "ud.fund.mora-f07-3",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.long-o.kana-structure-retrieval",
+      "itemId": "pattern.f07.long-o",
+      "unitId": "ud.fund.mora-f07-3",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f07.f07-3",
+    "steps": [
+      {
+        "id": "f07-3.teaching",
+        "kind": "explanation",
+        "title": "Vocales largas en hiragana",
+        "paragraphs": [
+          "Una vocal larga ocupa dos moras. En hiragana, a/i/u suelen llevar la vocal correspondiente; después de la fila e pueden aparecer い o え, y después de la fila o pueden aparecer う u お.",
+          "También hay escrituras con え y お. La secuencia escrita ei u ou no basta por sí sola para afirmar que siempre haya una vocal larga. Compara おにいさん, こうこう y せんせい."
+        ],
+        "itemIds": [
+          "pattern.f07.long-a-i-u",
+          "word.f07.oniisan",
+          "word.f07.koukou",
+          "word.n5.sensei",
+          "pattern.f07.long-duration",
+          "pattern.f07.long-e",
+          "pattern.f07.long-o"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.f07.long-a-i-u.kana-structure-retrieval",
+          "obj.word.f07.oniisan.kana-structure-retrieval",
+          "obj.word.f07.koukou.kana-structure-retrieval",
+          "obj.pattern.f07.long-duration.kana-structure-retrieval",
+          "obj.pattern.f07.long-e.kana-structure-retrieval",
+          "obj.pattern.f07.long-o.kana-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.f07.3.1.1",
+            "itemId": "pattern.f07.long-a-i-u",
+            "context": "Forma escrita de referencia: あ／い／う. En hiragana se usa la vocal correspondiente en los patrones de a/i/u; esta pregunta recupera las tres grafías de forma escrita. Ejemplo de referencia: a+a → ああ.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+          },
+          {
+            "id": "example.f07.3.1.2",
+            "itemId": "pattern.f07.long-a-i-u",
+            "context": "Forma escrita de referencia: あ／い／う. En hiragana se usa la vocal correspondiente en los patrones de a/i/u; esta pregunta recupera las tres grafías de forma escrita. Ejemplo de referencia: i+i → いい.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+          },
+          {
+            "id": "example.f07.3.1.3",
+            "itemId": "pattern.f07.long-a-i-u",
+            "context": "Forma escrita de referencia: あ／い／う. En hiragana se usa la vocal correspondiente en los patrones de a/i/u; esta pregunta recupera las tres grafías de forma escrita. Ejemplo de referencia: u+u → うう.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+          },
+          {
+            "id": "example.f07.3.3.1",
+            "itemId": "word.f07.oniisan",
+            "context": "おにいさん significa hermano mayor. Término familiar, entrada de vocabulario de Marugoto Starter, p. 3.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+            "segments": [
+              "お",
+              "に",
+              "い",
+              "さ",
+              "ん"
+            ]
+          },
+          {
+            "id": "example.f07.3.4.1",
+            "itemId": "word.f07.koukou",
+            "context": "こうこう significa escuela secundaria superior. Escuela secundaria superior, entrada de Marugoto Elementary 1, p. 5.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+            "segments": [
+              "こ",
+              "う",
+              "こ",
+              "う"
+            ]
+          },
+          {
+            "id": "example.f07.3.5.1",
+            "itemId": "word.n5.sensei",
+            "context": "せんせい significa docente. Palabra de ocupación, fuente Marugoto Starter.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+            "segments": [
+              "せ",
+              "ん",
+              "せ",
+              "い"
+            ]
+          },
+          {
+            "id": "example.f07.3.7",
+            "itemId": "pattern.f07.long-duration",
+            "context": "Forma escrita de referencia: おばあさん・コーヒー. Cada vocal larga ocupa dos moras. En la secuencia escrita, conserva la vocal y el signo o kana que la acompaña. Ejemplo: おばあさん y コーヒー.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+          },
+          {
+            "id": "example.f07.3.8",
+            "itemId": "pattern.f07.long-e",
+            "context": "Forma escrita de referencia: え＋い／え. La vocal larga de la fila え suele escribirse añadiendo い, aunque también hay palabras con え. Ejemplo: fila え + い.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+          },
+          {
+            "id": "example.f07.3.9",
+            "itemId": "pattern.f07.long-o",
+            "context": "Forma escrita de referencia: お＋う／お. La vocal larga de la fila お suele escribirse añadiendo う, aunque también hay palabras con お. Ejemplo: fila お + う.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.coelang.f07-long-vowels",
+        "title": "Tokyo University of Foreign Studies — Long vowels",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-02-01.php",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Una vocal larga ocupa dos moras; katakana usa ー y las vocales largas en hiragana siguen patrones de escritura por vocal. La ortografía no permite inferir siempre la pronunciación y e/o admiten alternativas."
+        ]
+      },
+      {
+        "id": "source.jpf.marugoto.f07-starter",
+        "title": "The Japan Foundation, Marugoto Starter — Competences and Vocabulary Index 2",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_c/MarugotoStarterCompetencesVocabularyIndex2_EN.pdf",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "p. 1 registra ざっし, てんぷら, ほん y コーヒー; p. 3 registra おにいさん; p. 5 registra がっこう y しんぶん. Se reutilizan solo como ejemplos de formas, sin añadir objetivos de significado."
+        ]
+      },
+      {
+        "id": "source.jpf.marugoto.f07-elementary",
+        "title": "The Japan Foundation, Marugoto Elementary 1 Activities — Vocabulary Index",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "p. 3 registra おばさん y おばあさん en contexto familiar; p. 4 registra きって y きっぷ; p. 5 registra こうこう."
+        ]
+      },
+      {
+        "id": "source.jpf.marugoto.f07-starter-activities",
+        "title": "The Japan Foundation, Marugoto Starter Activities — Vocabulary Index 2",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "El índice de vocabulario incluye せんせい como lexema candidato; se usa solo como ejemplo ortográfico, sin añadir una evaluación de significado."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan y ejemplos requieren revisión humana."
+    }
+  }
+}

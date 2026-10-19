@@ -1,0 +1,538 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.communication.repair",
+  "lessonContent": {
+    "intro": "En esta lección distingues cómo pedir repetición, más lentitud o confirmación.",
+    "note": "Todo el recorrido y la comprobación son escritos. No se evalúan escucha, habla, pronunciación ni trazo manual. Las pistas y correcciones no cuentan como recuperación independiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.onegaishimasu",
+      "form": "おねがいします",
+      "reading": "onegaishimasu",
+      "meaning": "por favor / se lo pido",
+      "meanings": [
+        "por favor",
+        "se lo pido"
+      ],
+      "context": "Petición breve en un intercambio de aula o trabajo.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.o",
+        "kana.ne",
+        "kana.ga",
+        "kana.i",
+        "kana.shi",
+        "kana.ma",
+        "kana.su"
+      ]
+    },
+    {
+      "id": "word.n5.wakarimashita",
+      "form": "わかりました",
+      "reading": "wakarimashita",
+      "meaning": "entendido/a",
+      "context": "Respuesta escrita para confirmar comprensión en un intercambio.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.wa",
+        "kana.ka",
+        "kana.ri",
+        "kana.ma",
+        "kana.shi",
+        "kana.ta"
+      ]
+    },
+    {
+      "id": "pattern.n5.repeat-request",
+      "form": "もういちどおねがいします",
+      "reading": "",
+      "meaning": "Otra vez, por favor.",
+      "context": "En un intercambio escrito, no entendiste una instrucción y pides que la repitan.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      }
+    },
+    {
+      "id": "pattern.n5.slow-request",
+      "form": "もうすこしゆっくりいってください",
+      "reading": "",
+      "meaning": "Dígalo un poco más despacio, por favor.",
+      "context": "En un intercambio escrito, pides que repitan más lentamente; no se evalúa la escucha.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      }
+    },
+    {
+      "id": "pattern.n5.understanding-check",
+      "form": "わかりましたか",
+      "reading": "",
+      "meaning": "¿Entendió? / ¿Quedó claro?",
+      "context": "Pregunta por confirmación después de una explicación escrita.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      }
+    },
+    {
+      "id": "pattern.n5.cannot-understand",
+      "form": "わかりません",
+      "reading": "",
+      "meaning": "No entiendo / no lo sé.",
+      "context": "Respuesta escrita para indicar que la explicación no quedó clara.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.structure.pattern.n5.repeat-request.repair",
+      "itemId": "pattern.n5.repeat-request",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.repeat-request.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe una respuesta breve que encaje con la situación. Se acepta una variante declarada si conserva la misma función.",
+      "stimulus": "En un intercambio escrito, no entendiste una instrucción y pides que la repitan.",
+      "acceptedAnswers": [
+        "もういちどおねがいします",
+        "もう一度お願いします"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.slow-request.repair",
+      "itemId": "pattern.n5.slow-request",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.slow-request.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe una respuesta breve que encaje con la situación. Se acepta una variante declarada si conserva la misma función.",
+      "stimulus": "En un intercambio escrito, pides que repitan más lentamente; no se evalúa la escucha.",
+      "acceptedAnswers": [
+        "もうすこしゆっくりいってください",
+        "もう少しゆっくり言ってください"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.understanding-check.repair",
+      "itemId": "pattern.n5.understanding-check",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.understanding-check.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe una respuesta breve que encaje con la situación. Se acepta una variante declarada si conserva la misma función.",
+      "stimulus": "Pregunta por confirmación después de una explicación escrita.",
+      "acceptedAnswers": [
+        "わかりましたか"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.cannot-understand.repair",
+      "itemId": "pattern.n5.cannot-understand",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.cannot-understand.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe una respuesta breve que encaje con la situación. Se acepta una variante declarada si conserva la misma función.",
+      "stimulus": "Respuesta escrita para indicar que la explicación no quedó clara.",
+      "acceptedAnswers": [
+        "わかりません"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.n5.repeat-request.written-structure-retrieval",
+      "itemId": "pattern.n5.repeat-request",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もういちどおねがいします requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もういちどおねがいします requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もういちどおねがいします requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もういちどおねがいします requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もういちどおねがいします requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もういちどおねがいします requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もういちどおねがいします requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もういちどおねがいします requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もういちどおねがいします requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もういちどおねがいします requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もういちどおねがいします requiere reconocer su vocabulario y kana escritos."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.slow-request.written-structure-retrieval",
+      "itemId": "pattern.n5.slow-request",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もうすこしゆっくりいってください requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もうすこしゆっくりいってください requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もうすこしゆっくりいってください requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もうすこしゆっくりいってください requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もうすこしゆっくりいってください requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.yu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もうすこしゆっくりいってください requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もうすこしゆっくりいってください requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もうすこしゆっくりいってください requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もうすこしゆっくりいってください requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もうすこしゆっくりいってください requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もうすこしゆっくりいってください requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción もうすこしゆっくりいってください requiere reconocer su vocabulario y kana escritos."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.understanding-check.written-structure-retrieval",
+      "itemId": "pattern.n5.understanding-check",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción わかりましたか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción わかりましたか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción わかりましたか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción わかりましたか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción わかりましたか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción わかりましたか requiere reconocer su vocabulario y kana escritos."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.cannot-understand.written-structure-retrieval",
+      "itemId": "pattern.n5.cannot-understand",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción わかりません requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción わかりません requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción わかりません requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción わかりません requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción わかりません requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción わかりません requiere reconocer su vocabulario y kana escritos."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.communication.repair",
+    "steps": [
+      {
+        "id": "n5.communication.repair.model",
+        "kind": "explanation",
+        "title": "Contenido y modelos",
+        "paragraphs": [
+          "Distingue pedir repetición, pedir que hablen más despacio, indicar falta de comprensión y confirmar. Las expresiones se limitan a las formas que aparecen en el inventario de esta lección.",
+          "Lee el modelo en su contexto; cada tarea separa vocabulario y construcción para que un intento no reciba crédito doble. La respuesta debe salir de la función comunicativa indicada en la escena; la escritura no demuestra pronunciación ni comprensión auditiva."
+        ],
+        "itemIds": [
+          "word.n5.onegaishimasu",
+          "word.n5.wakarimashita",
+          "pattern.n5.repeat-request",
+          "pattern.n5.slow-request",
+          "pattern.n5.understanding-check",
+          "pattern.n5.cannot-understand"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n5.repeat-request.written-structure-retrieval",
+          "obj.pattern.n5.slow-request.written-structure-retrieval",
+          "obj.pattern.n5.understanding-check.written-structure-retrieval",
+          "obj.pattern.n5.cannot-understand.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.batch.n5.communication.repair.onegaishimasu",
+            "itemId": "word.n5.onegaishimasu",
+            "context": "Petición breve en un intercambio de aula o trabajo."
+          },
+          {
+            "id": "example.batch.n5.communication.repair.wakarimashita",
+            "itemId": "word.n5.wakarimashita",
+            "context": "Respuesta escrita para confirmar comprensión en un intercambio."
+          },
+          {
+            "id": "example.batch.n5.communication.repair.repeat-request",
+            "itemId": "pattern.n5.repeat-request",
+            "context": "En un intercambio escrito, no entendiste una instrucción y pides que la repitan."
+          },
+          {
+            "id": "example.batch.n5.communication.repair.slow-request",
+            "itemId": "pattern.n5.slow-request",
+            "context": "En un intercambio escrito, pides que repitan más lentamente; no se evalúa la escucha."
+          },
+          {
+            "id": "example.batch.n5.communication.repair.understanding-check",
+            "itemId": "pattern.n5.understanding-check",
+            "context": "Pregunta por confirmación después de una explicación escrita."
+          }
+        ]
+      },
+      {
+        "id": "n5.communication.repair.application",
+        "kind": "application",
+        "title": "Recupera por escrito en otra situación",
+        "paragraphs": [
+          "Escribe una respuesta breve a partir de la escena, sin elegir entre opciones. Usa la alternativa natural declarada cuando el contexto la permita.",
+          "Las tareas independientes y sus repasos conservan la consigna, la escena y las respuestas aceptadas. La ayuda y la corrección quedan separadas de la recuperación independiente."
+        ],
+        "itemIds": [
+          "word.n5.onegaishimasu",
+          "word.n5.wakarimashita",
+          "pattern.n5.repeat-request",
+          "pattern.n5.slow-request",
+          "pattern.n5.understanding-check",
+          "pattern.n5.cannot-understand"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n5.repeat-request.written-structure-retrieval",
+          "obj.pattern.n5.slow-request.written-structure-retrieval",
+          "obj.pattern.n5.understanding-check.written-structure-retrieval",
+          "obj.pattern.n5.cannot-understand.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.batch.n5.communication.repair.application",
+            "itemId": "word.n5.onegaishimasu",
+            "context": "Aplica la misma forma en una escena nueva que indica propósito y relación entre interlocutores."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.n5-communication-l2",
+        "title": "The Japan Foundation, IRODORI Starter, Lesson 2",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L02.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L2-1 presenta fórmulas para pedir repetición o mayor lentitud y respuestas de aula. L2-4–6 pregunta por idiomas y comprensión/capacidad; L2-13 pregunta por un equivalente léxico en japonés. La evaluación de Shirube será escrita."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+    }
+  }
+}

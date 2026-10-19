@@ -1,0 +1,288 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.verb.dictionary",
+  "lessonContent": {
+    "intro": "Cada verbo aparece emparejado con su forma en ～ます. Aquí reconoces la entrada y su significado; no deduces una conjugación ni produces una forma corta.",
+    "note": "Respuesta escrita en español desde la forma japonesa en hiragana; kana requerido limitado al lexema visible."
+  },
+  "items": [
+    {
+      "id": "pattern.n5.verb-dictionary.nomu",
+      "form": "のむ",
+      "meaning": "beber",
+      "context": "Entrada de diccionario のむ.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "nomu"
+    },
+    {
+      "id": "pattern.n5.verb-dictionary.taberu",
+      "form": "たべる",
+      "meaning": "comer",
+      "context": "Entrada de diccionario たべる.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "taberu"
+    },
+    {
+      "id": "pattern.n5.verb-dictionary.iku",
+      "form": "いく",
+      "meaning": "ir",
+      "context": "Entrada de diccionario いく.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "iku"
+    },
+    {
+      "id": "pattern.n5.verb-dictionary.suru",
+      "form": "する",
+      "meaning": "hacer",
+      "context": "Entrada de diccionario する.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "suru"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.dictionary.verb-dictionary.nomu",
+      "itemId": "pattern.n5.verb-dictionary.nomu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.dictionary.nomu",
+      "prompt": "¿Qué significa? Responde en español.",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.dictionary.verb-dictionary.taberu",
+      "itemId": "pattern.n5.verb-dictionary.taberu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.dictionary.taberu",
+      "prompt": "¿Qué significa? Responde en español.",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.dictionary.verb-dictionary.iku",
+      "itemId": "pattern.n5.verb-dictionary.iku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.dictionary.iku",
+      "prompt": "¿Qué significa? Responde en español.",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.dictionary.verb-dictionary.suru",
+      "itemId": "pattern.n5.verb-dictionary.suru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.dictionary.suru",
+      "prompt": "¿Qué significa? Responde en español.",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.n5.verb.dictionary.nomu",
+      "itemId": "pattern.n5.verb-dictionary.nomu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のむ contiene の; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のむ contiene む; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de dictionary para のむ; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.dictionary.taberu",
+      "itemId": "pattern.n5.verb-dictionary.taberu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべる contiene た; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべる contiene べ; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべる contiene る; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de dictionary para たべる; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.dictionary.iku",
+      "itemId": "pattern.n5.verb-dictionary.iku",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いく contiene い; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いく contiene く; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de dictionary para いく; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.dictionary.suru",
+      "itemId": "pattern.n5.verb-dictionary.suru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma する contiene す; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma する contiene る; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de dictionary para する; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.verb.dictionary",
+    "steps": [
+      {
+        "id": "n5.verb.dictionary.explain",
+        "kind": "explanation",
+        "title": "Forma de diccionario como entrada",
+        "paragraphs": [
+          "Aprende juntos estos pares: のむ→のみます (beber), たべる→たべます (comer), いく→いきます (ir), する→します (hacer). La forma de diccionario se reconoce como entrada; este lote no enseña reglas para derivar la forma en ～ます.",
+          "Practica localizar el significado con los pares visibles y luego responde en español sin que aparezca el significado asociado a la entrada consultada."
+        ],
+        "itemIds": [
+          "pattern.n5.verb-dictionary.nomu",
+          "pattern.n5.verb-dictionary.taberu",
+          "pattern.n5.verb-dictionary.iku",
+          "pattern.n5.verb-dictionary.suru"
+        ],
+        "introducedObjectiveIds": [
+          "obj.n5.verb.dictionary.nomu",
+          "obj.n5.verb.dictionary.taberu",
+          "obj.n5.verb.dictionary.iku",
+          "obj.n5.verb.dictionary.suru"
+        ]
+      },
+      {
+        "id": "n5.verb.dictionary.practice",
+        "kind": "application",
+        "title": "Práctica con pares",
+        "paragraphs": [
+          "Lee los pares de entrada y significado; después oculta la columna de significado para la recuperación independiente."
+        ],
+        "itemIds": [
+          "pattern.n5.verb-dictionary.nomu",
+          "pattern.n5.verb-dictionary.taberu",
+          "pattern.n5.verb-dictionary.iku",
+          "pattern.n5.verb-dictionary.suru"
+        ],
+        "introducedObjectiveIds": []
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.n5-verb-forms",
+        "title": "The Japan Foundation, IRODORI Starter, Grammar Notes, 入門 L5-25–26",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+        "license": "© The Japan Foundation; fuente de consulta. El paquete redacta explicaciones propias y no redistribuye páginas, audio ni ejercicios del PDF.",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L5-25 trata la forma マス como forma cortés y asocia el verbo 飲む (forma de diccionario) con 飲みます (forma マス); prioriza マス y recomienda aprender ambas formas juntas.",
+          "L5-26 presenta ～ません y ～ないです como formas negativas corteses. En este paquete se elige ～ません para conservar un paradigma acotado.",
+          "La nota pospone las reglas de conversión entre forma de diccionario y forma マス a 初級1; este paquete no evalúa esas reglas como conversión productiva.",
+          "La regla general de conversión forma de diccionario→forma マス no se evalúa en N5.07.4; する solo aparece como ejemplo aislado del repertorio cortés."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "La lectura de lista se distingue de recuperación de significado y requiere verificación humana."
+    }
+  }
+}

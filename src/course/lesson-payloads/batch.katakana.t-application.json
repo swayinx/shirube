@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "lessonId": "batch.katakana.t-application",
+  "lessonContent": {
+    "intro": "Observa el contexto y el modelo; después practica lectura, producción escrita y significado como objetivos distintos.",
+    "note": "Cada palabra requiere recuperación independiente de todos sus kana componentes. Práctica guiada con apoyo e independiente se guardan aparte; no se incluyen kana pequeños, ー ni ッ."
+  },
+  "items": [
+    {
+      "id": "word.katakana.test",
+      "form": "テスト",
+      "reading": "tesuto",
+      "meaning": "examen o prueba",
+      "context": "En una agenda de estudio, テスト nombra un examen.",
+      "source": "https://kotobank.jp/word/%E3%81%A6%E3%81%99%E3%81%A8-3159837",
+      "componentIds": [
+        "kana.katakana.te",
+        "kana.katakana.su",
+        "kana.katakana.to"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "Lectura y sentido cotejados en la referencia indicada; selección española/contexto pendientes de revisión humana."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.word.katakana.test",
+      "itemId": "word.katakana.test",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.word.katakana.test.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.writing.word.katakana.test",
+      "itemId": "word.katakana.test",
+      "kind": "writing",
+      "mode": "guided",
+      "objectiveId": "obj.word.katakana.test.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.meaning.word.katakana.test",
+      "itemId": "word.katakana.test",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.katakana.test.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.katakana.test",
+      "itemId": "word.katakana.test",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.katakana.test.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.katakana.test",
+      "itemId": "word.katakana.test",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.katakana.test.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.katakana.test",
+      "itemId": "word.katakana.test",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.katakana.test.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.katakana.test.kana-decoding",
+      "itemId": "word.katakana.test",
+      "unitId": "ud.fund.katakana.t",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de テスト; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de テスト; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de テスト; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.katakana.test.written-form-production",
+      "itemId": "word.katakana.test",
+      "unitId": "ud.fund.katakana.t",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de テスト; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de テスト; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de テスト; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.katakana.test.lexical-meaning-retrieval",
+      "itemId": "word.katakana.test",
+      "unitId": "ud.fund.katakana.t",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de テスト; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de テスト; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de テスト; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.katakana.t-application",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jicc.katakana-chart",
+        "title": "Embassy of Japan, JICC: Katakana Chart",
+        "url": "https://www.us.emb-japan.go.jp/jicc/doc/Library/JICC_Katakana%20Chart.pdf",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia primaria para formas/lecturas básicas de katakana y filas modificadas."
+        ]
+      },
+      {
+        "id": "source.mext.kana-chart",
+        "title": "文部科学省: ひらがなとカタカナ表",
+        "url": "https://www.nihongo-ews.mext.go.jp/contents_files/download/?cfid=403&content_id=861",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia institucional para formas kana y cuadro de dakuten/handakuten."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.katakana.test",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.katakana.test",
+        "url": "https://kotobank.jp/word/%E3%81%A6%E3%81%99%E3%81%A8-3159837",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia consultada para lectura/sentido de テスト; el contexto es redacción propia y requiere revisión humana."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.katakana.t-application.application",
+        "kind": "application",
+        "title": "Aplicación léxica en contexto",
+        "paragraphs": [
+          "Primero relaciona cada secuencia impresa con su lectura. Usa significado y contexto como apoyo; practica lectura, forma escrita y significado por separado.",
+          "La práctica guiada presenta apoyo; la tarea independiente se registra aparte. El teclado de romaji es un medio de entrada, no la respuesta escrita solicitada."
+        ],
+        "itemIds": [
+          "word.katakana.test"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.katakana.test.kana-decoding",
+          "obj.word.katakana.test.written-form-production",
+          "obj.word.katakana.test.lexical-meaning-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.test.context",
+            "itemId": "word.katakana.test",
+            "context": "En una agenda de estudio, テスト nombra un examen."
+          }
+        ]
+      }
+    ]
+  }
+}

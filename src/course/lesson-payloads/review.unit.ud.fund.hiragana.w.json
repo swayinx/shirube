@@ -1,0 +1,287 @@
+{
+  "schema": 1,
+  "lessonId": "review.unit.ud.fund.hiragana.w",
+  "review": true,
+  "lessonContent": {
+    "note": ""
+  },
+  "items": [
+    {
+      "id": "kana.wa",
+      "form": "わ",
+      "reading": "wa",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.wo",
+      "form": "を",
+      "reading": "wo",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": [],
+      "readingNote": "Etiqueta de identificación del kana; no es alias de la lectura contextual o de partícula o."
+    },
+    {
+      "id": "kana.n",
+      "form": "ん",
+      "reading": "n",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "word.watashi",
+      "form": "わたし",
+      "reading": "watashi",
+      "meaning": "yo",
+      "context": "En un glosario de pronombres, esta forma se presenta como yo; su uso depende del contexto.",
+      "source": "https://kotobank.jp/word/私-425153",
+      "componentIds": [
+        "kana.wa",
+        "kana.ta",
+        "kana.shi"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "El sentido básico está documentado; uso pragmático y traducción requieren revisión."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "review.obj.kana.wa.kana-decoding",
+      "itemId": "kana.wa",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.wa.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.kana.wo.kana-decoding",
+      "itemId": "kana.wo",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.wo.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.kana.n.kana-decoding",
+      "itemId": "kana.n",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.n.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.word.watashi.kana-decoding",
+      "itemId": "word.watashi",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.word.watashi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.word.watashi.written-form-production",
+      "itemId": "word.watashi",
+      "kind": "writing",
+      "mode": "review",
+      "objectiveId": "obj.word.watashi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.word.watashi.lexical-meaning-retrieval",
+      "itemId": "word.watashi",
+      "kind": "meaning",
+      "mode": "review",
+      "objectiveId": "obj.word.watashi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.kana.wa.kana-decoding",
+      "itemId": "kana.wa",
+      "unitId": "ud.fund.hiragana.w",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal a; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.wo.kana-decoding",
+      "itemId": "kana.wo",
+      "unitId": "ud.fund.hiragana.w",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal o; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.n.kana-decoding",
+      "itemId": "kana.n",
+      "unitId": "ud.fund.hiragana.w",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.watashi.kana-decoding",
+      "itemId": "word.watashi",
+      "unitId": "ud.fund.hiragana.w",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.wa; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.ta; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.shi; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.watashi.written-form-production",
+      "itemId": "word.watashi",
+      "unitId": "ud.fund.hiragana.w",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.wa; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.ta; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.shi; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.watashi.lexical-meaning-retrieval",
+      "itemId": "word.watashi",
+      "unitId": "ud.fund.hiragana.w",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.wa; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.ta; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.shi; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ]
+}

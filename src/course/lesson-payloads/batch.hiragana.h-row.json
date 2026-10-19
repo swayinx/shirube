@@ -1,0 +1,370 @@
+{
+  "schema": 1,
+  "lessonId": "batch.hiragana.h-row",
+  "lessonContent": {
+    "intro": "Observa cada signo H junto con su lectura escrita. ふ se representa como fu en este sistema.",
+    "note": "La ficha evalúa lectura visual y no afirma una revisión de pronunciación."
+  },
+  "items": [
+    {
+      "id": "kana.ha",
+      "form": "は",
+      "reading": "ha",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.hi",
+      "form": "ひ",
+      "reading": "hi",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.fu",
+      "form": "ふ",
+      "reading": "fu",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.he",
+      "form": "へ",
+      "reading": "he",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.ho",
+      "form": "ほ",
+      "reading": "ho",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.kana.ha",
+      "itemId": "kana.ha",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.ha.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.ha",
+      "itemId": "kana.ha",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.ha.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.hi",
+      "itemId": "kana.hi",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.hi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.hi",
+      "itemId": "kana.hi",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.hi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.fu",
+      "itemId": "kana.fu",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.fu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.fu",
+      "itemId": "kana.fu",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.fu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.he",
+      "itemId": "kana.he",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.he.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.he",
+      "itemId": "kana.he",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.he.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.ho",
+      "itemId": "kana.ho",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.ho.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.ho",
+      "itemId": "kana.ho",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.ho.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.kana.ha.kana-decoding",
+      "itemId": "kana.ha",
+      "unitId": "ud.fund.hiragana.h",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal a; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.hi.kana-decoding",
+      "itemId": "kana.hi",
+      "unitId": "ud.fund.hiragana.h",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal i; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.fu.kana-decoding",
+      "itemId": "kana.fu",
+      "unitId": "ud.fund.hiragana.h",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal u; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.he.kana-decoding",
+      "itemId": "kana.he",
+      "unitId": "ud.fund.hiragana.h",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal e; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.ho.kana-decoding",
+      "itemId": "kana.ho",
+      "unitId": "ud.fund.hiragana.h",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal o; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.hiragana.h-row",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jpf.kana-intro",
+        "title": "日本語かな入門（英語版）",
+        "url": "https://www.jpf.go.jp/j/urawa/j_rsorcs/m_book03.html",
+        "publishedAt": "2023",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Fuente de secuencia: lecciones 2 y 3 presentan filas S/T/N/H/M/Y/R/W, を y ん; no se copian páginas ni ejercicios."
+        ]
+      },
+      {
+        "id": "source.mext.hiragana-chart",
+        "title": "文部科学省: 生活者としての外国人のための日本語教育プログラム ひらがな表",
+        "url": "https://www.mext.go.jp/a_menu/nihongo_kyoiku/kyoiku/seikatsusha/h25_nihongo_program_a/pdf/a_8.pdf",
+        "publishedAt": "2013",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia primaria para grafías kana y como banco de candidatos léxicos visibles en el cuadro; cada acepción sigue pendiente de revisión."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.hiragana.h-row.intro",
+        "kind": "explanation",
+        "title": "Fila H: signo y lectura",
+        "paragraphs": [
+          "Las correspondencias de esta parte son ha, hi, fu, he y ho. ふ se etiqueta fu en el sistema de romanización del curso. Cuando は o へ aparecen en otros usos gramaticales pueden tener lecturas contextuales; esta ficha solo trabaja los signos aislados y no enseña esas reglas.",
+          "Recorre los signos con sus lecturas escritas. Esta presentación no acredita recuperación independiente ni enseña pronunciación, escucha o trazo."
+        ],
+        "itemIds": [
+          "kana.ha",
+          "kana.hi",
+          "kana.fu",
+          "kana.he",
+          "kana.ho"
+        ],
+        "introducedObjectiveIds": [
+          "obj.kana.ha.kana-decoding",
+          "obj.kana.hi.kana-decoding",
+          "obj.kana.fu.kana-decoding",
+          "obj.kana.he.kana-decoding",
+          "obj.kana.ho.kana-decoding"
+        ],
+        "examples": [
+          {
+            "id": "example.kana.ha.identify",
+            "itemId": "kana.ha",
+            "context": "Relaciona el signo は con la etiqueta de lectura ha."
+          },
+          {
+            "id": "example.kana.hi.identify",
+            "itemId": "kana.hi",
+            "context": "Relaciona el signo ひ con la etiqueta de lectura hi."
+          },
+          {
+            "id": "example.kana.fu.identify",
+            "itemId": "kana.fu",
+            "context": "Relaciona el signo ふ con la etiqueta de lectura fu."
+          },
+          {
+            "id": "example.kana.he.identify",
+            "itemId": "kana.he",
+            "context": "Relaciona el signo へ con la etiqueta de lectura he."
+          },
+          {
+            "id": "example.kana.ho.identify",
+            "itemId": "kana.ho",
+            "context": "Relaciona el signo ほ con la etiqueta de lectura ho."
+          }
+        ]
+      }
+    ]
+  }
+}
