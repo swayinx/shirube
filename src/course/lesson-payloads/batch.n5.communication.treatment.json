@@ -1,0 +1,444 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.communication.treatment",
+  "lessonContent": {
+    "intro": "En esta lección nombras a otras personas con さん o 先生 y practicas cuándo no añadir さん.",
+    "note": "Todo el recorrido y la comprobación son escritos. No se evalúan escucha, habla, pronunciación ni trazo manual. Las pistas y correcciones no cuentan como recuperación independiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.sensei",
+      "form": "せんせい",
+      "reading": "sensei",
+      "meaning": "docente",
+      "meanings": [
+        "docente",
+        "profesor/a"
+      ],
+      "context": "En una clase, la palabra identifica a otra persona docente o funciona como título; no es la autopresentación de quien responde.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+      "componentIds": [
+        "kana.se",
+        "kana.n",
+        "kana.se",
+        "kana.i"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador de contenido y fuente; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.n5.watashi",
+      "form": "わたし",
+      "reading": "watashi",
+      "meaning": "yo",
+      "context": "Referencia a quien habla en una presentación.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.wa",
+        "kana.ta",
+        "kana.shi"
+      ]
+    },
+    {
+      "id": "pattern.n5.name-san",
+      "form": "たなかさんです",
+      "reading": "",
+      "meaning": "Es Tanaka-san.",
+      "context": "Identifica a otra persona por su nombre en una foto; el contexto ya da el nombre.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      }
+    },
+    {
+      "id": "pattern.n5.name-sensei",
+      "form": "たなかせんせいです",
+      "reading": "",
+      "meaning": "Es el/la docente Tanaka.",
+      "context": "Presenta a otra persona docente, usando su nombre y título.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      }
+    },
+    {
+      "id": "pattern.n5.self-name",
+      "form": "わたしはマルシアです",
+      "reading": "",
+      "meaning": "Soy Marcia.",
+      "context": "Tarjeta de presentación propia: presenta el nombre extranjero Marcia con una frase nominal; el nombre se escribe en katakana como en el modelo citado.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.structure.pattern.n5.name-san.treatment",
+      "itemId": "pattern.n5.name-san",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.name-san.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe una respuesta breve que encaje con la situación. Se acepta una variante declarada si conserva la misma función.",
+      "stimulus": "En la foto aparece たなか, tu colega. Preséntalo/a a otra persona usando さん.",
+      "acceptedAnswers": [
+        "たなかさんです"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.name-sensei.treatment",
+      "itemId": "pattern.n5.name-sensei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.name-sensei.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe una respuesta breve que encaje con la situación. Se acepta una variante declarada si conserva la misma función.",
+      "stimulus": "La persona de la foto es たなかせんせい, quien te enseña en clase. Identifícalo/a a otra persona con el título 先生.",
+      "acceptedAnswers": [
+        "たなかせんせいです",
+        "たなか先生です"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.self-name.treatment",
+      "itemId": "pattern.n5.self-name",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.self-name.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe una respuesta breve que encaje con la situación. Se acepta una variante declarada si conserva la misma función.",
+      "stimulus": "Tarjeta de presentación propia: presenta el nombre Marcia con una frase nominal.",
+      "acceptedAnswers": [
+        "わたしはマルシアです",
+        "マルシアです"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.n5.name-san.written-structure-retrieval",
+      "itemId": "pattern.n5.name-san",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかさんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかさんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかさんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかさんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかさんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかさんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかさんです requiere reconocer su vocabulario y kana escritos."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.name-sensei.written-structure-retrieval",
+      "itemId": "pattern.n5.name-sensei",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.sensei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかせんせいです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかせんせいです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかせんせいです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかせんせいです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかせんせいです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかせんせいです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかせんせいです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかせんせいです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción たなかせんせいです requiere reconocer su vocabulario y kana escritos."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.self-name.written-structure-retrieval",
+      "itemId": "pattern.n5.self-name",
+      "unitId": "ud.n5.nominal.identity",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la presentación propia requiere reconocer la frase y sus kana, incluido el nombre extranjero en katakana."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la presentación propia requiere reconocer la frase y sus kana, incluido el nombre extranjero en katakana."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la presentación propia requiere reconocer la frase y sus kana, incluido el nombre extranjero en katakana."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la presentación propia requiere reconocer la frase y sus kana, incluido el nombre extranjero en katakana."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la presentación propia requiere reconocer la frase y sus kana, incluido el nombre extranjero en katakana."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la presentación propia requiere reconocer la frase y sus kana, incluido el nombre extranjero en katakana."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la presentación propia requiere reconocer la frase y sus kana, incluido el nombre extranjero en katakana."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la presentación propia requiere reconocer la frase y sus kana, incluido el nombre extranjero en katakana."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la presentación propia requiere reconocer la frase y sus kana, incluido el nombre extranjero en katakana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.communication.treatment",
+    "steps": [
+      {
+        "id": "n5.communication.treatment.model",
+        "kind": "explanation",
+        "title": "Contenido y modelos",
+        "paragraphs": [
+          "Identifica a otra persona con nombre y さん o con el título 先生; el propio nombre no lleva さん. Las expresiones se limitan a las formas que aparecen en el inventario de esta lección.",
+          "Lee el modelo en su contexto; cada tarea separa vocabulario y construcción para que un intento no reciba crédito doble. La escena debe mostrar quién habla, quién escucha y qué dato se comparte; acepta la omisión solo cuando el referente ya esté claro."
+        ],
+        "itemIds": [
+          "word.n5.sensei",
+          "word.n5.watashi",
+          "pattern.n5.name-san",
+          "pattern.n5.name-sensei",
+          "pattern.n5.self-name"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n5.name-san.written-structure-retrieval",
+          "obj.pattern.n5.name-sensei.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.batch.n5.communication.treatment.sensei",
+            "itemId": "word.n5.sensei",
+            "context": "Recupera esta fórmula nominal en el intercambio indicado."
+          },
+          {
+            "id": "example.batch.n5.communication.treatment.watashi",
+            "itemId": "word.n5.watashi",
+            "context": "Referencia a quien habla en una presentación."
+          },
+          {
+            "id": "example.batch.n5.communication.treatment.name-san",
+            "itemId": "pattern.n5.name-san",
+            "context": "Identifica a otra persona por su nombre en una foto; el contexto ya da el nombre."
+          },
+          {
+            "id": "example.batch.n5.communication.treatment.name-sensei",
+            "itemId": "pattern.n5.name-sensei",
+            "context": "Presenta a otra persona docente, usando su nombre y título."
+          },
+          {
+            "id": "example.batch.n5.communication.treatment.self-name",
+            "itemId": "pattern.n5.self-name",
+            "context": "Tarjeta de presentación propia: presenta el nombre Marcia con una frase nominal."
+          }
+        ]
+      },
+      {
+        "id": "n5.communication.treatment.application",
+        "kind": "application",
+        "title": "Recupera por escrito en otra situación",
+        "paragraphs": [
+          "Escribe una respuesta breve a partir de la escena, sin elegir entre opciones. Usa la alternativa natural declarada cuando el contexto la permita.",
+          "Las tareas independientes y sus repasos conservan la consigna, la escena y las respuestas aceptadas. La ayuda y la corrección quedan separadas de la recuperación independiente."
+        ],
+        "itemIds": [
+          "word.n5.sensei",
+          "word.n5.watashi",
+          "pattern.n5.name-san",
+          "pattern.n5.name-sensei",
+          "pattern.n5.self-name"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n5.name-san.written-structure-retrieval",
+          "obj.pattern.n5.name-sensei.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.batch.n5.communication.treatment.application",
+            "itemId": "word.n5.sensei",
+            "context": "Aplica la misma forma en una escena nueva que indica propósito y relación entre interlocutores."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.n5-communication-l3",
+        "title": "The Japan Foundation, IRODORI Starter, Lesson 3",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L03.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L3-10–16 trabaja presentación, datos personales, procedencia, nombre, omisión contextual y la relación entre la partícula は escrita y su lectura wa. L3-12 (PDF p.11) modela 私はマルシアです; L3-14 está en p.13 y L3-15 en p.14. Este modelo sustenta el patrón de presentación; no demuestra pronunciación."
+        ]
+      },
+      {
+        "id": "source.jpf.marugoto.n5-nominal-lexicon",
+        "title": "The Japan Foundation, Marugoto Starter Activities: Vocabulary Index",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "pp.1–2 incluyen がくせい, せんせい y かいしゃいん; reutilizados desde el catálogo canónico existente, sin duplicar sus IDs."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.n5-communication-l4",
+        "title": "The Japan Foundation, IRODORI Starter, Lesson 4",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L04.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L4-12 (PDF p.11) muestra これ、だれですか con 友だちです como respuesta; L4-3 (PDF p.3) usa el tratamiento ～先生. Son ejemplos concretos, no reglas generales."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+    }
+  }
+}

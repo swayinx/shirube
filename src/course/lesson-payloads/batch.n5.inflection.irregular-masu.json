@@ -1,0 +1,276 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.inflection.irregular-masu",
+  "lessonContent": {
+    "note": "Producción por teclado de las formas presentadas; no incluye compuestos de する."
+  },
+  "items": [
+    {
+      "id": "form.irregular-masu.suru",
+      "form": "します",
+      "reading": "shimasu",
+      "meaning": "hacer",
+      "context": "する",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "form.irregular-masu.kuru",
+      "form": "きます",
+      "reading": "kimasu",
+      "meaning": "venir",
+      "context": "くる",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.batch.n5.inflection.irregular-masu.meaning.suru",
+      "itemId": "form.irregular-masu.suru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.form.irregular-masu.suru.meaning",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma conjugada y escribe en español el significado del verbo.",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.batch.n5.inflection.irregular-masu.meaning.kuru",
+      "itemId": "form.irregular-masu.kuru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.form.irregular-masu.kuru.meaning",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma conjugada y escribe en español el significado del verbo.",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.batch.n5.inflection.irregular-masu.writing.suru",
+      "itemId": "form.irregular-masu.suru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.form.irregular-masu.suru.writing",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la forma ～ます del verbo indicado.",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.batch.n5.inflection.irregular-masu.writing.kuru",
+      "itemId": "form.irregular-masu.kuru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.form.irregular-masu.kuru.writing",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la forma ～ます del verbo indicado.",
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.form.irregular-masu.suru.meaning",
+      "itemId": "form.irregular-masu.suru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma します contiene し; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma します contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma します contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.form.irregular-masu.kuru.meaning",
+      "itemId": "form.irregular-masu.kuru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きます contiene き; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きます contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きます contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.form.irregular-masu.suru.writing",
+      "itemId": "form.irregular-masu.suru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma します contiene し; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma します contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma します contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.form.irregular-masu.kuru.writing",
+      "itemId": "form.irregular-masu.kuru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きます contiene き; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きます contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きます contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.inflection.irregular-masu",
+    "review": {
+      "status": "draft",
+      "note": "Forma, significado y fuente requieren revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.elementary1.grammar-all",
+        "title": "The Japan Foundation, IRODORI Elementary 1, Grammar_all, L1-18",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_all.pdf",
+        "sha256": "7ab9a18ee37abcc0466d6f6c1b63278d19e72ef464d815992a8ef244132759f2",
+        "license": "© The Japan Foundation. Fuente primaria consultada; este lote contiene notas y ejemplos propios, no reproduce páginas ni ejercicios.",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L1-18 clasifica los verbos en tres grupos y muestra 働く→働きます, 作る→作ります, 見る→見ます, 食べる→食べます, する→します, 勉強する→勉強します y 来る→来ます.",
+          "La tabla How to make the タ-form, 初級1 L8-17, define la conversión de テ形 a タ形 y muestra los patrones de grupos 1-3, incluidos 働く→働いた, 飲む→飲んだ, 見る→見た, する→した, 来る→来た y la excepción 行く→行った.",
+          "La tabla How to make the ナイ-form, 初級1 L13-18, presenta patrones de grupos 1-3, incluida la alternancia う→わない y los modelos 見る→見ない, 食べる→食べない, する→しない y 来る→来ない.",
+          "Las tablas respaldan reglas y modelos, pero no certifican cada lectura/significado del inventario ni completitud editorial de N5.08.1-.5; la revisión humana sigue pendiente."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.n5.inflection.irregular-masu.explanation",
+        "kind": "explanation",
+        "title": "する／くる: ～ます",
+        "paragraphs": [
+          "Presentar como formas irregulares cerradas する→します y くる→きます; compuestos productivos quedan fuera."
+        ],
+        "itemIds": [
+          "form.irregular-masu.suru",
+          "form.irregular-masu.kuru"
+        ],
+        "introducedObjectiveIds": [
+          "obj.form.irregular-masu.suru.meaning",
+          "obj.form.irregular-masu.suru.writing",
+          "obj.form.irregular-masu.kuru.meaning",
+          "obj.form.irregular-masu.kuru.writing"
+        ],
+        "examples": [
+          {
+            "id": "example.form.irregular-masu.suru.0",
+            "itemId": "form.irregular-masu.suru",
+            "context": "する → します"
+          },
+          {
+            "id": "example.form.irregular-masu.kuru.1",
+            "itemId": "form.irregular-masu.kuru",
+            "context": "くる → きます"
+          }
+        ]
+      }
+    ]
+  }
+}

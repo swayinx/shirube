@@ -1,0 +1,450 @@
+{
+  "schema": 1,
+  "lessonId": "batch.katakana.m-application",
+  "lessonContent": {
+    "intro": "Observa el contexto y el modelo; después practica lectura, producción escrita y significado como objetivos distintos.",
+    "note": "Cada palabra requiere recuperación independiente de todos sus kana componentes. Práctica guiada con apoyo e independiente se guardan aparte; no se incluyen kana pequeños, ー ni ッ."
+  },
+  "items": [
+    {
+      "id": "word.katakana.memo",
+      "form": "メモ",
+      "reading": "memo",
+      "meaning": "nota breve",
+      "context": "En una reunión, メモ es una nota breve para recordar un dato.",
+      "source": "https://kotobank.jp/word/%E3%82%81%E3%82%82-3219667",
+      "componentIds": [
+        "kana.katakana.me",
+        "kana.katakana.mo"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "Lectura y sentido cotejados en la referencia indicada; selección española/contexto pendientes de revisión humana."
+    },
+    {
+      "id": "word.katakana.maiku",
+      "form": "マイク",
+      "reading": "maiku",
+      "meaning": "micrófono",
+      "context": "En una mesa de sonido, マイク nombra un micrófono.",
+      "source": "https://kotobank.jp/word/%E3%81%BE%E3%81%84%E3%81%8F%E3%82%8D%E3%81%BB%E3%82%93-3170905",
+      "componentIds": [
+        "kana.katakana.ma",
+        "kana.katakana.i",
+        "kana.katakana.ku"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "Lectura y sentido cotejados en la referencia indicada; selección española/contexto pendientes de revisión humana."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.word.katakana.memo",
+      "itemId": "word.katakana.memo",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.word.katakana.memo.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.writing.word.katakana.memo",
+      "itemId": "word.katakana.memo",
+      "kind": "writing",
+      "mode": "guided",
+      "objectiveId": "obj.word.katakana.memo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.meaning.word.katakana.memo",
+      "itemId": "word.katakana.memo",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.katakana.memo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.katakana.memo",
+      "itemId": "word.katakana.memo",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.katakana.memo.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.katakana.memo",
+      "itemId": "word.katakana.memo",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.katakana.memo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.katakana.memo",
+      "itemId": "word.katakana.memo",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.katakana.memo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.word.katakana.maiku",
+      "itemId": "word.katakana.maiku",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.word.katakana.maiku.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.writing.word.katakana.maiku",
+      "itemId": "word.katakana.maiku",
+      "kind": "writing",
+      "mode": "guided",
+      "objectiveId": "obj.word.katakana.maiku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.meaning.word.katakana.maiku",
+      "itemId": "word.katakana.maiku",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.katakana.maiku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.katakana.maiku",
+      "itemId": "word.katakana.maiku",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.katakana.maiku.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.katakana.maiku",
+      "itemId": "word.katakana.maiku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.katakana.maiku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.katakana.maiku",
+      "itemId": "word.katakana.maiku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.katakana.maiku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.katakana.memo.kana-decoding",
+      "itemId": "word.katakana.memo",
+      "unitId": "ud.fund.katakana.m",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de メモ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de メモ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.katakana.memo.written-form-production",
+      "itemId": "word.katakana.memo",
+      "unitId": "ud.fund.katakana.m",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de メモ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de メモ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.katakana.memo.lexical-meaning-retrieval",
+      "itemId": "word.katakana.memo",
+      "unitId": "ud.fund.katakana.m",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de メモ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de メモ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.katakana.maiku.kana-decoding",
+      "itemId": "word.katakana.maiku",
+      "unitId": "ud.fund.katakana.m",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de マイク; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de マイク; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de マイク; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.katakana.maiku.written-form-production",
+      "itemId": "word.katakana.maiku",
+      "unitId": "ud.fund.katakana.m",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de マイク; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de マイク; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de マイク; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.katakana.maiku.lexical-meaning-retrieval",
+      "itemId": "word.katakana.maiku",
+      "unitId": "ud.fund.katakana.m",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de マイク; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de マイク; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de マイク; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.katakana.m-application",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jicc.katakana-chart",
+        "title": "Embassy of Japan, JICC: Katakana Chart",
+        "url": "https://www.us.emb-japan.go.jp/jicc/doc/Library/JICC_Katakana%20Chart.pdf",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia primaria para formas/lecturas básicas de katakana y filas modificadas."
+        ]
+      },
+      {
+        "id": "source.mext.kana-chart",
+        "title": "文部科学省: ひらがなとカタカナ表",
+        "url": "https://www.nihongo-ews.mext.go.jp/contents_files/download/?cfid=403&content_id=861",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia institucional para formas kana y cuadro de dakuten/handakuten."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.katakana.maiku",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.katakana.maiku",
+        "url": "https://kotobank.jp/word/%E3%81%BE%E3%81%84%E3%81%8F%E3%82%8D%E3%81%BB%E3%82%93-3170905",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia consultada para lectura/sentido de マイク; el contexto es redacción propia y requiere revisión humana."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.katakana.memo",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.katakana.memo",
+        "url": "https://kotobank.jp/word/%E3%82%81%E3%82%82-3219667",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia consultada para lectura/sentido de メモ; el contexto es redacción propia y requiere revisión humana."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.katakana.m-application.application",
+        "kind": "application",
+        "title": "Aplicación léxica en contexto",
+        "paragraphs": [
+          "Primero relaciona cada secuencia impresa con su lectura. Usa significado y contexto como apoyo; practica lectura, forma escrita y significado por separado.",
+          "La práctica guiada presenta apoyo; la tarea independiente se registra aparte. El teclado de romaji es un medio de entrada, no la respuesta escrita solicitada."
+        ],
+        "itemIds": [
+          "word.katakana.memo",
+          "word.katakana.maiku"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.katakana.memo.kana-decoding",
+          "obj.word.katakana.memo.written-form-production",
+          "obj.word.katakana.memo.lexical-meaning-retrieval",
+          "obj.word.katakana.maiku.kana-decoding",
+          "obj.word.katakana.maiku.written-form-production",
+          "obj.word.katakana.maiku.lexical-meaning-retrieval",
+          "obj.word.katakana.maiku.kana-decoding",
+          "obj.word.katakana.maiku.written-form-production",
+          "obj.word.katakana.maiku.lexical-meaning-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.memo.context",
+            "itemId": "word.katakana.memo",
+            "context": "En una reunión, メモ es una nota breve para recordar un dato."
+          },
+          {
+            "id": "example.maiku.context",
+            "itemId": "word.katakana.maiku",
+            "context": "En una mesa de sonido, マイク nombra un micrófono."
+          }
+        ]
+      }
+    ]
+  }
+}

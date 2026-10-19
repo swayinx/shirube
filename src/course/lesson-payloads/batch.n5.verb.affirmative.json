@@ -1,0 +1,324 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.verb.affirmative",
+  "lessonContent": {
+    "intro": "Observa cuatro verbos del inventario, sus formas en ～ます y ejemplos propios. En esta muestra ～ます aparece en contextos de rutina; el sufijo por sí solo no determina presente o futuro.",
+    "note": "Escritura por teclado en hiragana. No se evalúa habla, escucha ni kanji."
+  },
+  "items": [
+    {
+      "id": "pattern.n5.verb-affirmative.nomu",
+      "form": "のみます",
+      "meaning": "afirmativo cortés de beber",
+      "context": "Rutina: beber.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "nomimasu"
+    },
+    {
+      "id": "pattern.n5.verb-affirmative.taberu",
+      "form": "たべます",
+      "meaning": "afirmativo cortés de comer",
+      "context": "Rutina: comer.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "tabemasu"
+    },
+    {
+      "id": "pattern.n5.verb-affirmative.iku",
+      "form": "いきます",
+      "meaning": "afirmativo cortés de ir",
+      "context": "Rutina: ir.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "ikimasu"
+    },
+    {
+      "id": "pattern.n5.verb-affirmative.suru",
+      "form": "します",
+      "meaning": "afirmativo cortés de hacer",
+      "context": "Rutina: hacer.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "shimasu"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.affirmative.verb-affirmative.nomu",
+      "itemId": "pattern.n5.verb-affirmative.nomu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.affirmative.nomu",
+      "prompt": "Escribe la forma cortés afirmativa del verbo en hiragana.",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.affirmative.verb-affirmative.taberu",
+      "itemId": "pattern.n5.verb-affirmative.taberu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.affirmative.taberu",
+      "prompt": "Escribe la forma cortés afirmativa del verbo en hiragana.",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.affirmative.verb-affirmative.iku",
+      "itemId": "pattern.n5.verb-affirmative.iku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.affirmative.iku",
+      "prompt": "Escribe la forma cortés afirmativa del verbo en hiragana.",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.affirmative.verb-affirmative.suru",
+      "itemId": "pattern.n5.verb-affirmative.suru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.affirmative.suru",
+      "prompt": "Escribe la forma cortés afirmativa del verbo en hiragana.",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.n5.verb.affirmative.nomu",
+      "itemId": "pattern.n5.verb-affirmative.nomu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみます contiene の; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみます contiene み; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみます contiene ま; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみます contiene す; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de affirmative para のむ; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.affirmative.taberu",
+      "itemId": "pattern.n5.verb-affirmative.taberu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべます contiene た; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべます contiene べ; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべます contiene ま; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべます contiene す; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de affirmative para たべる; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.affirmative.iku",
+      "itemId": "pattern.n5.verb-affirmative.iku",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきます contiene い; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきます contiene き; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきます contiene ま; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきます contiene す; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de affirmative para いく; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.affirmative.suru",
+      "itemId": "pattern.n5.verb-affirmative.suru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma します contiene し; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma します contiene ま; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma します contiene す; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de affirmative para する; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.verb.affirmative",
+    "steps": [
+      {
+        "id": "n5.verb.affirmative.explain",
+        "kind": "explanation",
+        "title": "Afirmativo cortés",
+        "paragraphs": [
+          "El inventario enseña juntos cuatro pares de entrada y forma cortés: のむ→のみます, たべる→たべます, いく→いきます y する→します.",
+          "～ます no marca por sí solo presente o futuro. La etiqueta escrita de rutina determina el contexto. Practica con apoyo y luego responde la consigna independiente sin ver el modelo."
+        ],
+        "itemIds": [
+          "pattern.n5.verb-affirmative.nomu",
+          "pattern.n5.verb-affirmative.taberu",
+          "pattern.n5.verb-affirmative.iku",
+          "pattern.n5.verb-affirmative.suru"
+        ],
+        "introducedObjectiveIds": [
+          "obj.n5.verb.affirmative.nomu",
+          "obj.n5.verb.affirmative.taberu",
+          "obj.n5.verb.affirmative.iku",
+          "obj.n5.verb.affirmative.suru"
+        ]
+      },
+      {
+        "id": "n5.verb.affirmative.practice",
+        "kind": "application",
+        "title": "Práctica con modelo",
+        "paragraphs": [
+          "Con la tabla visible, escribe la forma en ～ます del verbo señalado; después oculta la tabla para la recuperación independiente."
+        ],
+        "itemIds": [
+          "pattern.n5.verb-affirmative.nomu",
+          "pattern.n5.verb-affirmative.taberu",
+          "pattern.n5.verb-affirmative.iku",
+          "pattern.n5.verb-affirmative.suru"
+        ],
+        "introducedObjectiveIds": []
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.n5-verb-forms",
+        "title": "The Japan Foundation, IRODORI Starter, Grammar Notes, 入門 L5-25–26",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+        "license": "© The Japan Foundation; fuente de consulta. El paquete redacta explicaciones propias y no redistribuye páginas, audio ni ejercicios del PDF.",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L5-25 trata la forma マス como forma cortés y asocia el verbo 飲む (forma de diccionario) con 飲みます (forma マス); prioriza マス y recomienda aprender ambas formas juntas.",
+          "L5-26 presenta ～ません y ～ないです como formas negativas corteses. En este paquete se elige ～ません para conservar un paradigma acotado.",
+          "La nota pospone las reglas de conversión entre forma de diccionario y forma マス a 初級1; este paquete no evalúa esas reglas como conversión productiva.",
+          "La regla general de conversión forma de diccionario→forma マス no se evalúa en N5.07.4; する solo aparece como ejemplo aislado del repertorio cortés."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Enseñanza original; requiere revisión humana."
+    }
+  }
+}

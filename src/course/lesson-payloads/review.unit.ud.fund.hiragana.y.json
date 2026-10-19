@@ -1,0 +1,273 @@
+{
+  "schema": 1,
+  "lessonId": "review.unit.ud.fund.hiragana.y",
+  "review": true,
+  "lessonContent": {
+    "note": ""
+  },
+  "items": [
+    {
+      "id": "kana.ya",
+      "form": "や",
+      "reading": "ya",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.yu",
+      "form": "ゆ",
+      "reading": "yu",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.yo",
+      "form": "よ",
+      "reading": "yo",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "word.yama",
+      "form": "やま",
+      "reading": "yama",
+      "meaning": "montaña",
+      "context": "En un mapa, esta forma nombra una montaña.",
+      "source": "https://kotobank.jp/word/山-143996",
+      "componentIds": [
+        "kana.ya",
+        "kana.ma"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "review.obj.kana.ya.kana-decoding",
+      "itemId": "kana.ya",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.ya.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.kana.yu.kana-decoding",
+      "itemId": "kana.yu",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.yu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.kana.yo.kana-decoding",
+      "itemId": "kana.yo",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.yo.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.word.yama.kana-decoding",
+      "itemId": "word.yama",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.word.yama.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.word.yama.written-form-production",
+      "itemId": "word.yama",
+      "kind": "writing",
+      "mode": "review",
+      "objectiveId": "obj.word.yama.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.obj.word.yama.lexical-meaning-retrieval",
+      "itemId": "word.yama",
+      "kind": "meaning",
+      "mode": "review",
+      "objectiveId": "obj.word.yama.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.kana.ya.kana-decoding",
+      "itemId": "kana.ya",
+      "unitId": "ud.fund.hiragana.y",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal a; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.yu.kana-decoding",
+      "itemId": "kana.yu",
+      "unitId": "ud.fund.hiragana.y",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal u; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.yo.kana-decoding",
+      "itemId": "kana.yo",
+      "unitId": "ud.fund.hiragana.y",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal o; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.yama.kana-decoding",
+      "itemId": "word.yama",
+      "unitId": "ud.fund.hiragana.y",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.yama: kana.ya; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.yama: kana.ma; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.yama.written-form-production",
+      "itemId": "word.yama",
+      "unitId": "ud.fund.hiragana.y",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.yama: kana.ya; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.yama: kana.ma; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.yama.lexical-meaning-retrieval",
+      "itemId": "word.yama",
+      "unitId": "ud.fund.hiragana.y",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.yama: kana.ya; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.yama: kana.ma; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ]
+}

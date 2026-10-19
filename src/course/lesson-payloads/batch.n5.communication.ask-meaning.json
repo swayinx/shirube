@@ -1,0 +1,403 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.communication.ask-meaning",
+  "lessonContent": {
+    "intro": "En esta lección preguntas qué es un objeto o cómo se dice en japonés.",
+    "note": "Todo el recorrido y la comprobación son escritos. No se evalúan escucha, habla, pronunciación ni trazo manual. Las pistas y correcciones no cuentan como recuperación independiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.kore",
+      "form": "これ",
+      "reading": "kore",
+      "meaning": "esto",
+      "context": "Objeto próximo a quien habla, en una escena con dos personas.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.ko",
+        "kana.re"
+      ]
+    },
+    {
+      "id": "word.n5.nihongo",
+      "form": "にほんご",
+      "reading": "nihongo",
+      "meaning": "idioma japonés",
+      "context": "Idioma indicado en una conversación inicial.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "meanings": [
+        "japonés",
+        "idioma japonés"
+      ],
+      "componentIds": [
+        "kana.ni",
+        "kana.ho",
+        "kana.n",
+        "kana.go"
+      ]
+    },
+    {
+      "id": "word.n5.nan",
+      "form": "なん",
+      "reading": "nan",
+      "meaning": "qué",
+      "context": "Lectura documentada en preguntas como 何ですか; depende de la expresión.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.na",
+        "kana.n"
+      ]
+    },
+    {
+      "id": "pattern.n5.what-question",
+      "form": "これはなんですか",
+      "reading": "",
+      "meaning": "¿Qué es esto?",
+      "context": "Señala un objeto que ambos interlocutores ven y cuyo nombre desconoces.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      }
+    },
+    {
+      "id": "pattern.n5.ask-equivalent",
+      "form": "これはにほんごでなんといいますか",
+      "reading": "",
+      "meaning": "¿Cómo se dice esto en japonés?",
+      "context": "Quieres el equivalente japonés de una palabra conocida en otra lengua; la escena aclara ese propósito.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.structure.pattern.n5.what-question.ask-meaning",
+      "itemId": "pattern.n5.what-question",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.what-question.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe una respuesta breve que encaje con la situación. Se acepta una variante declarada si conserva la misma función.",
+      "stimulus": "Señala un objeto que ambos interlocutores ven y cuyo nombre desconoces.",
+      "acceptedAnswers": [
+        "これはなんですか",
+        "これは何ですか"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.ask-equivalent.ask-meaning",
+      "itemId": "pattern.n5.ask-equivalent",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.ask-equivalent.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe una respuesta breve que encaje con la situación. Se acepta una variante declarada si conserva la misma función.",
+      "stimulus": "Conoces la palabra española «reloj» y quieres preguntar cómo se dice en japonés.",
+      "acceptedAnswers": [
+        "これはにほんごでなんといいますか",
+        "これは日本語で何と言いますか"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.n5.what-question.written-structure-retrieval",
+      "itemId": "pattern.n5.what-question",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはなんですか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはなんですか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはなんですか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはなんですか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはなんですか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはなんですか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはなんですか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはなんですか requiere reconocer su vocabulario y kana escritos."
+        }
+      ],
+      "supportEditorialIds": [
+        "N5.04.1",
+        "N5.04.2",
+        "N5.04.4"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.ask-equivalent.written-structure-retrieval",
+      "itemId": "pattern.n5.ask-equivalent",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.nihongo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはにほんごでなんといいますか requiere reconocer su vocabulario y kana escritos."
+        }
+      ],
+      "supportEditorialIds": [
+        "N5.04.1",
+        "N5.04.2",
+        "N5.04.4"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.communication.ask-meaning",
+    "steps": [
+      {
+        "id": "n5.communication.ask-meaning.model",
+        "kind": "explanation",
+        "title": "Contenido y modelos",
+        "paragraphs": [
+          "Distingue identificar un objeto de pedir su equivalente en japonés; la lectura de kanji queda para una ampliación posterior. Las expresiones se limitan a las formas que aparecen en el inventario de esta lección.",
+          "Lee el modelo en su contexto; cada tarea separa vocabulario y construcción para que un intento no reciba crédito doble. La respuesta debe salir de la función comunicativa indicada en la escena; la escritura no demuestra pronunciación ni comprensión auditiva."
+        ],
+        "itemIds": [
+          "word.n5.kore",
+          "word.n5.nihongo",
+          "word.n5.nan",
+          "pattern.n5.what-question",
+          "pattern.n5.ask-equivalent"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n5.what-question.written-structure-retrieval",
+          "obj.pattern.n5.ask-equivalent.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.batch.n5.communication.ask-meaning.kore",
+            "itemId": "word.n5.kore",
+            "context": "Objeto próximo a quien habla, en una escena con dos personas."
+          },
+          {
+            "id": "example.batch.n5.communication.ask-meaning.nihongo",
+            "itemId": "word.n5.nihongo",
+            "context": "Idioma indicado en una conversación inicial."
+          },
+          {
+            "id": "example.batch.n5.communication.ask-meaning.nan",
+            "itemId": "word.n5.nan",
+            "context": "Lectura documentada en preguntas como 何ですか; depende de la expresión."
+          },
+          {
+            "id": "example.batch.n5.communication.ask-meaning.what-question",
+            "itemId": "pattern.n5.what-question",
+            "context": "Señala un objeto que ambos interlocutores ven y cuyo nombre desconoces."
+          },
+          {
+            "id": "example.batch.n5.communication.ask-meaning.ask-equivalent",
+            "itemId": "pattern.n5.ask-equivalent",
+            "context": "Quieres el equivalente japonés de una palabra conocida en otra lengua; la escena aclara ese propósito."
+          }
+        ]
+      },
+      {
+        "id": "n5.communication.ask-meaning.application",
+        "kind": "application",
+        "title": "Recupera por escrito en otra situación",
+        "paragraphs": [
+          "Escribe una respuesta breve a partir de la escena, sin elegir entre opciones. Usa la alternativa natural declarada cuando el contexto la permita.",
+          "Las tareas independientes y sus repasos conservan la consigna, la escena y las respuestas aceptadas. La ayuda y la corrección quedan separadas de la recuperación independiente."
+        ],
+        "itemIds": [
+          "word.n5.kore",
+          "word.n5.nihongo",
+          "word.n5.nan",
+          "pattern.n5.what-question",
+          "pattern.n5.ask-equivalent"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n5.what-question.written-structure-retrieval",
+          "obj.pattern.n5.ask-equivalent.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.batch.n5.communication.ask-meaning.application",
+            "itemId": "word.n5.kore",
+            "context": "Aplica la misma forma en una escena nueva que indica propósito y relación entre interlocutores."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.n5-communication-l2",
+        "title": "The Japan Foundation, IRODORI Starter, Lesson 2",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L02.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L2-1 presenta fórmulas para pedir repetición o mayor lentitud y respuestas de aula. L2-4–6 pregunta por idiomas y comprensión/capacidad; L2-13 pregunta por un equivalente léxico en japonés. La evaluación de Shirube será escrita."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.n5-communication-grammar",
+        "title": "The Japan Foundation, IRODORI Starter, Grammar Notes",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "PDF pp.51–52 (L16-23–24) explican demostrativos; p.56 (L17-21) incluye 何 con lecturas なに／なん. Son referencias de apoyo, no reglas universales por un solo ejemplo."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+    }
+  }
+}

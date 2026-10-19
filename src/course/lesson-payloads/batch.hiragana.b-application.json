@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "lessonId": "batch.hiragana.b-application",
+  "lessonContent": {
+    "intro": "Observa el contexto y el modelo; después practica lectura, producción escrita y significado como objetivos distintos.",
+    "note": "Cada palabra requiere recuperación independiente de todos sus kana componentes. Práctica guiada con apoyo e independiente se guardan aparte; no se incluyen kana pequeños, ー ni ッ."
+  },
+  "items": [
+    {
+      "id": "word.kabe",
+      "form": "かべ",
+      "reading": "kabe",
+      "meaning": "pared",
+      "context": "En un plano sencillo, かべ nombra una pared de una habitación.",
+      "source": "https://kotobank.jp/word/%E5%A3%81-46364",
+      "componentIds": [
+        "kana.ka",
+        "kana.be"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "Lectura y sentido cotejados en la referencia indicada; selección española/contexto pendientes de revisión humana."
+    },
+    {
+      "id": "word.hebi",
+      "form": "へび",
+      "reading": "hebi",
+      "meaning": "serpiente",
+      "context": "En una guía de animales, へび nombra una serpiente.",
+      "source": "https://kotobank.jp/word/%E8%9B%87-484137",
+      "componentIds": [
+        "kana.he",
+        "kana.bi"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "Lectura y sentido cotejados en la referencia indicada; selección española/contexto pendientes de revisión humana."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.word.kabe",
+      "itemId": "word.kabe",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.word.kabe.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.writing.word.kabe",
+      "itemId": "word.kabe",
+      "kind": "writing",
+      "mode": "guided",
+      "objectiveId": "obj.word.kabe.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.meaning.word.kabe",
+      "itemId": "word.kabe",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.kabe.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.kabe",
+      "itemId": "word.kabe",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.kabe.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.kabe",
+      "itemId": "word.kabe",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.kabe.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.kabe",
+      "itemId": "word.kabe",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.kabe.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.word.hebi",
+      "itemId": "word.hebi",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.word.hebi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.writing.word.hebi",
+      "itemId": "word.hebi",
+      "kind": "writing",
+      "mode": "guided",
+      "objectiveId": "obj.word.hebi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.meaning.word.hebi",
+      "itemId": "word.hebi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.hebi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.hebi",
+      "itemId": "word.hebi",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.hebi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.hebi",
+      "itemId": "word.hebi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.hebi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.hebi",
+      "itemId": "word.hebi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.hebi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.kabe.kana-decoding",
+      "itemId": "word.kabe",
+      "unitId": "ud.fund.hiragana.b",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かべ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かべ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.kabe.written-form-production",
+      "itemId": "word.kabe",
+      "unitId": "ud.fund.hiragana.b",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かべ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かべ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.kabe.lexical-meaning-retrieval",
+      "itemId": "word.kabe",
+      "unitId": "ud.fund.hiragana.b",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かべ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かべ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.hebi.kana-decoding",
+      "itemId": "word.hebi",
+      "unitId": "ud.fund.hiragana.b",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de へび; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de へび; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.hebi.written-form-production",
+      "itemId": "word.hebi",
+      "unitId": "ud.fund.hiragana.b",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de へび; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de へび; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.hebi.lexical-meaning-retrieval",
+      "itemId": "word.hebi",
+      "unitId": "ud.fund.hiragana.b",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de へび; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de へび; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.hiragana.b-application",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.mext.kana-chart",
+        "title": "文部科学省: ひらがなとカタカナ表",
+        "url": "https://www.nihongo-ews.mext.go.jp/contents_files/download/?cfid=403&content_id=861",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia institucional para formas kana y cuadro de dakuten/handakuten."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.hebi",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.hebi",
+        "url": "https://kotobank.jp/word/%E8%9B%87-484137",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia consultada para lectura/sentido de へび; el contexto es redacción propia y requiere revisión humana."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.kabe",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.kabe",
+        "url": "https://kotobank.jp/word/%E5%A3%81-46364",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia consultada para lectura/sentido de かべ; el contexto es redacción propia y requiere revisión humana."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.hiragana.b-application.application",
+        "kind": "application",
+        "title": "Aplicación léxica en contexto",
+        "paragraphs": [
+          "Primero relaciona cada secuencia impresa con su lectura. Usa significado y contexto como apoyo; practica lectura, forma escrita y significado por separado.",
+          "La práctica guiada presenta apoyo; la tarea independiente se registra aparte. El teclado de romaji es un medio de entrada, no la respuesta escrita solicitada."
+        ],
+        "itemIds": [
+          "word.kabe",
+          "word.hebi"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.kabe.kana-decoding",
+          "obj.word.kabe.written-form-production",
+          "obj.word.kabe.lexical-meaning-retrieval",
+          "obj.word.hebi.kana-decoding",
+          "obj.word.hebi.written-form-production",
+          "obj.word.hebi.lexical-meaning-retrieval",
+          "obj.word.hebi.kana-decoding",
+          "obj.word.hebi.written-form-production",
+          "obj.word.hebi.lexical-meaning-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.kabe.context",
+            "itemId": "word.kabe",
+            "context": "En un plano sencillo, かべ nombra una pared de una habitación."
+          },
+          {
+            "id": "example.hebi.context",
+            "itemId": "word.hebi",
+            "context": "En una guía de animales, へび nombra una serpiente."
+          }
+        ]
+      }
+    ]
+  }
+}

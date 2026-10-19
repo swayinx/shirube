@@ -1,0 +1,228 @@
+{
+  "schema": 1,
+  "lessonId": "batch.hiragana.w-application",
+  "lessonContent": {
+    "intro": "Lee cada palabra, produce su forma escrita y recupera su significado como objetivos separados.",
+    "note": "Esta aplicación solo se habilita cuando se han observado las recuperaciones independientes de todos los kana que requiere."
+  },
+  "items": [
+    {
+      "id": "word.watashi",
+      "form": "わたし",
+      "reading": "watashi",
+      "meaning": "yo",
+      "context": "En un glosario de pronombres, esta forma se presenta como yo; su uso depende del contexto.",
+      "source": "https://kotobank.jp/word/私-425153",
+      "componentIds": [
+        "kana.wa",
+        "kana.ta",
+        "kana.shi"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "El sentido básico está documentado; uso pragmático y traducción requieren revisión."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.reading.word.watashi",
+      "itemId": "word.watashi",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.watashi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.watashi",
+      "itemId": "word.watashi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.watashi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.watashi",
+      "itemId": "word.watashi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.watashi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.watashi.kana-decoding",
+      "itemId": "word.watashi",
+      "unitId": "ud.fund.hiragana.w",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.wa; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.ta; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.shi; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.watashi.written-form-production",
+      "itemId": "word.watashi",
+      "unitId": "ud.fund.hiragana.w",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.wa; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.ta; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.shi; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.watashi.lexical-meaning-retrieval",
+      "itemId": "word.watashi",
+      "unitId": "ud.fund.hiragana.w",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.wa; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.ta; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.watashi: kana.shi; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.hiragana.w-application",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jpf.kana-intro",
+        "title": "日本語かな入門（英語版）",
+        "url": "https://www.jpf.go.jp/j/urawa/j_rsorcs/m_book03.html",
+        "publishedAt": "2023",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Fuente de secuencia: lecciones 2 y 3 presentan filas S/T/N/H/M/Y/R/W, を y ん; no se copian páginas ni ejercicios."
+        ]
+      },
+      {
+        "id": "source.mext.hiragana-chart",
+        "title": "文部科学省: 生活者としての外国人のための日本語教育プログラム ひらがな表",
+        "url": "https://www.mext.go.jp/a_menu/nihongo_kyoiku/kyoiku/seikatsusha/h25_nihongo_program_a/pdf/a_8.pdf",
+        "publishedAt": "2013",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia primaria para grafías kana y como banco de candidatos léxicos visibles en el cuadro; cada acepción sigue pendiente de revisión."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.watashi",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.watashi",
+        "url": "https://kotobank.jp/word/私-425153",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia lexicográfica para comprobar lectura y sentidos de word.watashi; uso didáctico pendiente de revisión humana."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.hiragana.w-application.application",
+        "kind": "application",
+        "title": "Lee y aplica en palabras",
+        "paragraphs": [
+          "Combina los signos que conoces para leer estas palabras. Observa también su significado y el contexto; después responderás sobre la lectura, la forma y el significado por separado.",
+          "Cuando se pida la forma, escribe la palabra en hiragana: el teclado convierte el romaji. Cuando se pida el significado, responde en español."
+        ],
+        "itemIds": [
+          "word.watashi"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.watashi.kana-decoding",
+          "obj.word.watashi.written-form-production",
+          "obj.word.watashi.lexical-meaning-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.word.watashi.context",
+            "itemId": "word.watashi",
+            "context": "En un glosario de pronombres, esta forma se presenta como yo; su uso depende del contexto."
+          }
+        ]
+      }
+    ]
+  }
+}

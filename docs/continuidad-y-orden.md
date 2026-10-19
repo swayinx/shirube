@@ -345,3 +345,7 @@ Este documento guarda la propuesta. No crea una goal activa ni otro chat.
   sus plazos de proyectos públicos a Shirube.
 - [W3C: planificar accesibilidad](https://www.w3.org/WAI/planning-and-managing/plan/).
   Evaluar desde las decisiones iniciales y continuar durante el desarrollo.
+
+## Registro de ejecución (2026-10-19)
+
+- F2-T1 (L) completada: esquema 3, descripciones diferidas y 162 IDs/repasos preservados; build completo: 179.646/204.800 bytes gzip. QA visual pendiente por falta de navegador. F2-T2 no iniciada. [Tarea](plan-maestro/fase-2-tareas.md#5-orden-de-ejecución-y-criterios-de-salida) · [estado](estado-actual.md) · [ficha](funcionalidades/carga-del-curso.md).

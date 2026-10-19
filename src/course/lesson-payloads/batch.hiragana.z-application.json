@@ -1,0 +1,422 @@
+{
+  "schema": 1,
+  "lessonId": "batch.hiragana.z-application",
+  "lessonContent": {
+    "intro": "Observa el contexto y el modelo; después practica lectura, producción escrita y significado como objetivos distintos.",
+    "note": "Cada palabra requiere recuperación independiente de todos sus kana componentes. Práctica guiada con apoyo e independiente se guardan aparte; no se incluyen kana pequeños, ー ni ッ."
+  },
+  "items": [
+    {
+      "id": "word.mizu",
+      "form": "みず",
+      "reading": "mizu",
+      "meaning": "agua",
+      "context": "En una etiqueta de botella, みず nombra agua; no se usa el homógrafo de una planta.",
+      "source": "https://kotobank.jp/word/%E6%B0%B4-5553",
+      "componentIds": [
+        "kana.mi",
+        "kana.zu"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "Lectura y sentido cotejados en la referencia indicada; selección española/contexto pendientes de revisión humana."
+    },
+    {
+      "id": "word.kaze",
+      "form": "かぜ",
+      "reading": "kaze",
+      "meaning": "viento",
+      "context": "En un informe del tiempo, かぜ nombra el viento; no se enseña aquí el homófono “resfriado”.",
+      "source": "https://kotobank.jp/word/%E9%A2%A8-44718",
+      "componentIds": [
+        "kana.ka",
+        "kana.ze"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "Lectura y sentido cotejados en la referencia indicada; selección española/contexto pendientes de revisión humana."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.word.mizu",
+      "itemId": "word.mizu",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.word.mizu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.writing.word.mizu",
+      "itemId": "word.mizu",
+      "kind": "writing",
+      "mode": "guided",
+      "objectiveId": "obj.word.mizu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.meaning.word.mizu",
+      "itemId": "word.mizu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.mizu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.mizu",
+      "itemId": "word.mizu",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.mizu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.mizu",
+      "itemId": "word.mizu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.mizu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.mizu",
+      "itemId": "word.mizu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.mizu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.word.kaze",
+      "itemId": "word.kaze",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.word.kaze.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.writing.word.kaze",
+      "itemId": "word.kaze",
+      "kind": "writing",
+      "mode": "guided",
+      "objectiveId": "obj.word.kaze.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.meaning.word.kaze",
+      "itemId": "word.kaze",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.kaze.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.kaze",
+      "itemId": "word.kaze",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.kaze.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.kaze",
+      "itemId": "word.kaze",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.kaze.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.kaze",
+      "itemId": "word.kaze",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.kaze.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.mizu.kana-decoding",
+      "itemId": "word.mizu",
+      "unitId": "ud.fund.hiragana.z",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de みず; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de みず; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.mizu.written-form-production",
+      "itemId": "word.mizu",
+      "unitId": "ud.fund.hiragana.z",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de みず; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de みず; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.mizu.lexical-meaning-retrieval",
+      "itemId": "word.mizu",
+      "unitId": "ud.fund.hiragana.z",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de みず; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de みず; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.kaze.kana-decoding",
+      "itemId": "word.kaze",
+      "unitId": "ud.fund.hiragana.z",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぜ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.ze.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぜ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.kaze.written-form-production",
+      "itemId": "word.kaze",
+      "unitId": "ud.fund.hiragana.z",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぜ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.ze.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぜ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.kaze.lexical-meaning-retrieval",
+      "itemId": "word.kaze",
+      "unitId": "ud.fund.hiragana.z",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぜ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.ze.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぜ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.hiragana.z-application",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.mext.kana-chart",
+        "title": "文部科学省: ひらがなとカタカナ表",
+        "url": "https://www.nihongo-ews.mext.go.jp/contents_files/download/?cfid=403&content_id=861",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia institucional para formas kana y cuadro de dakuten/handakuten."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.kaze",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.kaze",
+        "url": "https://kotobank.jp/word/%E9%A2%A8-44718",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia consultada para lectura/sentido de かぜ; el contexto es redacción propia y requiere revisión humana."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.mizu",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.mizu",
+        "url": "https://kotobank.jp/word/%E6%B0%B4-5553",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia consultada para lectura/sentido de みず; el contexto es redacción propia y requiere revisión humana."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.hiragana.z-application.application",
+        "kind": "application",
+        "title": "Aplicación léxica en contexto",
+        "paragraphs": [
+          "Primero relaciona cada secuencia impresa con su lectura. Usa significado y contexto como apoyo; practica lectura, forma escrita y significado por separado.",
+          "La práctica guiada presenta apoyo; la tarea independiente se registra aparte. El teclado de romaji es un medio de entrada, no la respuesta escrita solicitada."
+        ],
+        "itemIds": [
+          "word.mizu",
+          "word.kaze"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.mizu.kana-decoding",
+          "obj.word.mizu.written-form-production",
+          "obj.word.mizu.lexical-meaning-retrieval",
+          "obj.word.kaze.kana-decoding",
+          "obj.word.kaze.written-form-production",
+          "obj.word.kaze.lexical-meaning-retrieval",
+          "obj.word.kaze.kana-decoding",
+          "obj.word.kaze.written-form-production",
+          "obj.word.kaze.lexical-meaning-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.mizu.context",
+            "itemId": "word.mizu",
+            "context": "En una etiqueta de botella, みず nombra agua; no se usa el homógrafo de una planta."
+          },
+          {
+            "id": "example.kaze.context",
+            "itemId": "word.kaze",
+            "context": "En un informe del tiempo, かぜ nombra el viento; no se enseña aquí el homófono “resfriado”."
+          }
+        ]
+      }
+    ]
+  }
+}

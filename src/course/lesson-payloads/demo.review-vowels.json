@@ -1,0 +1,232 @@
+{
+  "schema": 1,
+  "lessonId": "demo.review-vowels",
+  "review": true,
+  "lessonContent": {
+    "intro": "Vuelve a recuperar algunas formas y palabras que ya viste. La respuesta se oculta hasta que la escribas o pidas una pista.",
+    "note": "Este es un repaso dentro del recorrido inicial. No simula que hayan pasado días ni inventa vencimientos."
+  },
+  "items": [
+    {
+      "id": "kana.e",
+      "form": "え",
+      "reading": "e",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "kana.a",
+      "form": "あ",
+      "reading": "a",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "kana.u",
+      "form": "う",
+      "reading": "u",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "word.ie",
+      "form": "いえ",
+      "reading": "ie",
+      "meaning": "casa",
+      "meanings": [
+        "casa",
+        "vivienda"
+      ],
+      "context": "Una vivienda en un plano.",
+      "source": "https://www.japandict.com/家",
+      "componentIds": [
+        "kana.i",
+        "kana.e"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "word.ao",
+      "form": "あお",
+      "reading": "ao",
+      "meaning": "azul",
+      "context": "El nombre del color en una lista.",
+      "source": "https://www.japandict.com/青",
+      "componentIds": [
+        "kana.a",
+        "kana.o"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "review.reading.kana.e",
+      "itemId": "kana.e",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.e.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.writing.word.ie",
+      "itemId": "word.ie",
+      "kind": "writing",
+      "mode": "review",
+      "objectiveId": "obj.word.ie.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.reading.kana.a",
+      "itemId": "kana.a",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.a.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.writing.word.ao",
+      "itemId": "word.ao",
+      "kind": "writing",
+      "mode": "review",
+      "objectiveId": "obj.word.ao.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "review.reading.kana.u",
+      "itemId": "kana.u",
+      "kind": "reading",
+      "mode": "review",
+      "objectiveId": "obj.kana.u.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.kana.e.kana-decoding",
+      "itemId": "kana.e",
+      "unitId": "ud.fund.hiragana.vocales",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ie.written-form-production",
+      "itemId": "word.ie",
+      "unitId": "ud.fund.mora-y-vocales-seguidas",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ie contiene い."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ie contiene え."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.kana.a.kana-decoding",
+      "itemId": "kana.a",
+      "unitId": "ud.fund.hiragana.vocales",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ao.written-form-production",
+      "itemId": "word.ao",
+      "unitId": "ud.fund.mora-y-vocales-seguidas",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ao contiene あ."
+        },
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ao contiene お."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.kana.u.kana-decoding",
+      "itemId": "kana.u",
+      "unitId": "ud.fund.hiragana.vocales",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    }
+  ]
+}

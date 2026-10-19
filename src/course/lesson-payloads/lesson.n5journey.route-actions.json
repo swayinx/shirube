@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "lessonId": "lesson.n5journey.route-actions",
+  "lessonContent": {
+    "intro": "La escena usa una frase léxica glosada y una actividad presentada antes de responder.",
+    "note": "Cada respuesta observa una sola partícula."
+  },
+  "items": [
+    {
+      "id": "pattern.n5journey.action-place-de",
+      "form": "で",
+      "forms": [],
+      "reading": "で",
+      "meaning": "lugar donde ocurre la actividad; no destino ni medio",
+      "context": "Escena: estudiar en la escuela.",
+      "source": "source.jpf.irodori.starter.grammar",
+      "review": {
+        "status": "draft",
+        "note": "Escena/redacción propias; revisión japonesa pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5journey.object-wo",
+      "form": "を",
+      "forms": [],
+      "reading": "を",
+      "meaning": "objeto directo en un sintagma verbal ya enseñado",
+      "context": "En un mensaje de estudio: «libro ___ leer».",
+      "source": "source.jpf.irodori.starter.grammar",
+      "review": {
+        "status": "draft",
+        "note": "Escena/redacción propias; revisión japonesa pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.n5journey.object-wo",
+      "itemId": "pattern.n5journey.object-wo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5journey.object-wo.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la partícula de objeto que falta. ほん = libro; よみます = leer.",
+      "stimulus": "ほん＿よみます",
+      "acceptedAnswers": [
+        "を"
+      ]
+    },
+    {
+      "id": "task.n5journey.action-place",
+      "itemId": "pattern.n5journey.action-place-de",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5journey.action-place-de.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la partícula que marca dónde se realiza la actividad: がっこう = escuela; べんきょうします = estudiar.",
+      "stimulus": "がっこう＿べんきょうします",
+      "acceptedAnswers": [
+        "で"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.n5journey.object-wo.written-structure-retrieval",
+      "itemId": "pattern.n5journey.object-wo",
+      "unitId": "ud.n5.journeys-action-place",
+      "editorialId": "N5.09.1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana ほ del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana ん del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana よ del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana み del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana ま del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana す del estímulo y vocabulario ya presentado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Observa únicamente la partícula marcada; no acredita lectura, habla ni escritura manual."
+      }
+    },
+    {
+      "id": "obj.pattern.n5journey.action-place-de.written-structure-retrieval",
+      "itemId": "pattern.n5journey.action-place-de",
+      "unitId": "ud.n5.journeys-action-place",
+      "editorialId": "N5.10.1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana こ del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana う del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana ん del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana き del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana し del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana ま del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana す del estímulo y vocabulario ya presentado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Observa únicamente la partícula marcada; no acredita lectura, habla ni escritura manual."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "lesson.n5journey.route-actions",
+    "review": {
+      "status": "draft",
+      "note": "Redacción original; revisión humana pendiente."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.shirube.temario.n5-trayectos",
+        "title": "Shirube, temario N5–N4, N5.09–N5.10",
+        "url": "temario-02-n5-n4.md#N5-09",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "N5.09.1 objeto を; .2 dirección/llegada に／へ; .3 origen y límite から／まで; .4 transporte で; .5 contraste; N5.10.1 lugar de actividad で."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.starter.grammar",
+        "title": "The Japan Foundation, IRODORI Starter (入門), Grammar Notes, L13 pp.23–27 y L8 p.23",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "L13 PDF p.23 presenta に de destino; pp.25–26 presenta で para medio, ejemplos con バス/電車/学校, y から/まで espaciales en trayectos.",
+          "L8 PDF p.23 fundamenta で como lugar de una acción."
+        ]
+      },
+      {
+        "id": "source.jpf.marugoto.starter.cando35",
+        "title": "The Japan Foundation, Marugoto Starter A1, Can-do 35, trayecto a un destino",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/teacher/resource/starter_a/starter_activities_teachers_notes_EN.pdf",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "Can-do 35 sitúa el trayecto a un destino con apoyo contextual/visual; se usa solo para validar el tipo de situación comunicativa, no como fuente de respuesta ni material reproducido."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "lesson.n5journey.route-actions.teach-before-recovery",
+        "kind": "explanation",
+        "title": "Vocabulario y escena antes de responder",
+        "paragraphs": [
+          "Vocabulario presentado en hiragana: えき (estación), がっこう (escuela), でんしゃ (tren), べんきょうします (estudiar). Modelo original de ruta: えきからがっこうまで、でんしゃでいきます (de la estación a la escuela, voy en tren).",
+          "から marca el origen espacial; まで, el punto final. に marca el destino de いきます. で marca el medio de transporte en でんしゃでいきます y también el lugar de una actividad en がっこうでべんきょうします. Para objeto: en ほんをよみます (leer un libro), を marca lo que se lee; ほん y よみます aparecen aquí solo en la consigna glosada, no se declaran lexemas enseñados aparte.",
+          "Cada tarea pide exclusivamente la partícula indicada. No se evalúa escritura de la frase completa ni comparación general entre に／へ／で／を."
+        ],
+        "itemIds": [
+          "pattern.n5journey.object-wo",
+          "pattern.n5journey.action-place-de"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n5journey.object-wo.written-structure-retrieval",
+          "obj.pattern.n5journey.action-place-de.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "lesson.n5journey.route-actions.example.1",
+            "itemId": "pattern.n5journey.object-wo",
+            "context": "En un mensaje de estudio: «libro ___ leer».",
+            "note": "Ejemplo propio con glosa contextual; revisión japonesa pendiente."
+          },
+          {
+            "id": "lesson.n5journey.route-actions.example.2",
+            "itemId": "pattern.n5journey.action-place-de",
+            "context": "Escena: estudiar en la escuela.",
+            "note": "Ejemplo propio con glosa contextual; revisión japonesa pendiente."
+          }
+        ]
+      }
+    ]
+  }
+}

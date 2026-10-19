@@ -1,0 +1,566 @@
+{
+  "schema": 1,
+  "lessonId": "demo.vowel-words",
+  "lessonContent": {
+    "intro": "Con las vocales que acabas de practicar ya puedes formar palabras. Aprende también qué significa cada una.",
+    "note": "Lee cada signo seguido del siguiente: い + え → ie. あお es el nombre «azul»; no es la forma adjetival あおい. En la práctica escribirás la palabra completa en hiragana y recuperarás su significado en español por separado."
+  },
+  "items": [
+    {
+      "id": "word.ie",
+      "form": "いえ",
+      "reading": "ie",
+      "meaning": "casa",
+      "meanings": [
+        "casa",
+        "vivienda"
+      ],
+      "context": "Una vivienda en un plano.",
+      "source": "https://www.japandict.com/家",
+      "componentIds": [
+        "kana.i",
+        "kana.e"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "word.ao",
+      "form": "あお",
+      "reading": "ao",
+      "meaning": "azul",
+      "context": "El nombre del color en una lista.",
+      "source": "https://www.japandict.com/青",
+      "componentIds": [
+        "kana.a",
+        "kana.o"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "word.ai",
+      "form": "あい",
+      "reading": "ai",
+      "meaning": "amor",
+      "context": "El nombre de un sentimiento.",
+      "source": "https://www.japandict.com/愛",
+      "componentIds": [
+        "kana.a",
+        "kana.i"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.writing.word.ie",
+      "itemId": "word.ie",
+      "kind": "writing",
+      "mode": "guided",
+      "objectiveId": "obj.word.ie.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.ie",
+      "itemId": "word.ie",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.ie.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.ao",
+      "itemId": "word.ao",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.ao.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.ai",
+      "itemId": "word.ai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.ai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.ie",
+      "itemId": "word.ie",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.ie.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.ao",
+      "itemId": "word.ao",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.ao.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.ai",
+      "itemId": "word.ai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.ai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.ie.kana-decoding",
+      "itemId": "word.ie",
+      "unitId": "ud.fund.mora-y-vocales-seguidas",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ie contiene い."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ie contiene え."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ie.written-form-production",
+      "itemId": "word.ie",
+      "unitId": "ud.fund.mora-y-vocales-seguidas",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ie contiene い."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ie contiene え."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ie.lexical-meaning-retrieval",
+      "itemId": "word.ie",
+      "unitId": "ud.fund.mora-y-vocales-seguidas",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ie contiene い."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ie contiene え."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ao.kana-decoding",
+      "itemId": "word.ao",
+      "unitId": "ud.fund.mora-y-vocales-seguidas",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ao contiene あ."
+        },
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ao contiene お."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ao.written-form-production",
+      "itemId": "word.ao",
+      "unitId": "ud.fund.mora-y-vocales-seguidas",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ao contiene あ."
+        },
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ao contiene お."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ao.lexical-meaning-retrieval",
+      "itemId": "word.ao",
+      "unitId": "ud.fund.mora-y-vocales-seguidas",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ao contiene あ."
+        },
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ao contiene お."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ai.kana-decoding",
+      "itemId": "word.ai",
+      "unitId": "ud.fund.mora-y-vocales-seguidas",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ai contiene あ."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ai contiene い."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ai.written-form-production",
+      "itemId": "word.ai",
+      "unitId": "ud.fund.mora-y-vocales-seguidas",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ai contiene あ."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ai contiene い."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.ai.lexical-meaning-retrieval",
+      "itemId": "word.ai",
+      "unitId": "ud.fund.mora-y-vocales-seguidas",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ai contiene あ."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La palabra word.ai contiene い."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "demo.vowel-words",
+    "review": {
+      "status": "draft",
+      "note": "Borrador de enseñanza; pendiente revisión humana del contenido y las fuentes."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.starter-2022",
+        "title": "The Japan Foundation, IRODORI Japanese Online Course: Starter (A1)",
+        "url": "https://www.jpf.go.jp/e/project/japanese/teach/tsushin/news/202211.html",
+        "publishedAt": "2023-08",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "La introducción presenta cinco vocales japonesas y organiza los sonidos básicos mediante consonante + vocal.",
+          "IRODORI separa presentación/práctica de kana y muestra una tarea de escribir una palabra en hiragana con una imagen de casa; se usa como referencia de secuencia, no se copia su actividad."
+        ]
+      },
+      {
+        "id": "source.jpf.sydney.mora-2016",
+        "title": "The Japan Foundation, Sydney — Teachers’ notes on mora",
+        "url": "https://classroomresources.sydney.jpf.go.jp/jpfmedia/Teacher%27s%20notes%20on%20mora.pdf",
+        "publishedAt": "2016",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "La nota cuenta あい como dos haku/moras; este plan cita el límite para evitar presentar la secuencia como una sola unidad, pero no enseña ni evalúa el contraste mora/sílaba."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.ie",
+        "title": "JapanDict: entrada de word.ie",
+        "url": "https://www.japandict.com/家",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia para revisar lectura y sentidos candidatos de word.ie; no constituye aprobación lingüística ni licencia de contenido."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.ao",
+        "title": "JapanDict: entrada de word.ao",
+        "url": "https://www.japandict.com/青",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia para revisar lectura y sentidos candidatos de word.ao; no constituye aprobación lingüística ni licencia de contenido."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.ai",
+        "title": "JapanDict: entrada de word.ai",
+        "url": "https://www.japandict.com/愛",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia para revisar lectura y sentidos candidatos de word.ai; no constituye aprobación lingüística ni licencia de contenido."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "vowel-words.reading",
+        "kind": "model",
+        "title": "Sigue los signos de cada palabra",
+        "paragraphs": [
+          "Lee cada forma kana signo por signo usando las correspondencias que acabas de ver. Aquí las vocales aparecen seguidas en palabras; conserva la secuencia escrita y no la sustituyas por una sola vocal.",
+          "El ejemplo de あい en la nota de referencia tiene dos haku, pero esta lección no enseña ni comprueba el conteo de moras o la diferencia entre mora y sílaba."
+        ],
+        "itemIds": [
+          "word.ie",
+          "word.ao",
+          "word.ai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.ie.kana-decoding",
+          "obj.word.ao.kana-decoding",
+          "obj.word.ai.kana-decoding"
+        ],
+        "examples": [
+          {
+            "id": "example.word.ie.reading-ie",
+            "itemId": "word.ie",
+            "context": "Lee la forma completa recorriendo sus dos signos."
+          },
+          {
+            "id": "example.word.ai.reading-ai",
+            "itemId": "word.ai",
+            "context": "Conserva la secuencia de ambos signos al escribir su lectura."
+          }
+        ]
+      },
+      {
+        "id": "vowel-words.production",
+        "kind": "application",
+        "title": "Forma la palabra en hiragana",
+        "paragraphs": [
+          "Parte de la lectura y compón la forma kana completa. Escribir en hiragana con el teclado es producción de forma escrita; no es trazo manual ni una prueba de escucha.",
+          "Compara tu escritura signo por signo con el modelo cuando termines."
+        ],
+        "itemIds": [
+          "word.ie",
+          "word.ao",
+          "word.ai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.ie.written-form-production",
+          "obj.word.ao.written-form-production",
+          "obj.word.ai.written-form-production"
+        ],
+        "examples": [
+          {
+            "id": "example.word.ie.production-ie",
+            "itemId": "word.ie",
+            "context": "Escribe en hiragana la palabra cuya lectura acompaña el modelo."
+          },
+          {
+            "id": "example.word.ao.production-ao",
+            "itemId": "word.ao",
+            "context": "Comprueba que la ficha conserva los signos del modelo."
+          }
+        ]
+      },
+      {
+        "id": "vowel-words.meaning",
+        "kind": "explanation",
+        "title": "El significado es otra información",
+        "paragraphs": [
+          "Aprende cada sentido junto con el contexto propuesto en su ficha. La lectura permite decir cómo se lee la forma; no basta por sí sola para recuperar qué significa.",
+          "En particular, あお se presenta como nombre del color en esta muestra. No lo conviertas automáticamente en あおい, forma adjetival que requeriría enseñanza propia. 愛 puede mostrarse como referencia del lexema あい, pero no se pide leer ni escribir ese kanji."
+        ],
+        "itemIds": [
+          "word.ie",
+          "word.ao",
+          "word.ai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.ie.lexical-meaning-retrieval",
+          "obj.word.ao.lexical-meaning-retrieval",
+          "obj.word.ai.lexical-meaning-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.word.ie.meaning-context",
+            "itemId": "word.ie",
+            "context": "La ficha propone el sentido de una vivienda u hogar; no requiere una imagen para entender la tarea.",
+            "note": "El sentido y el contexto de esta palabra son candidatos editoriales pendientes de revisión."
+          },
+          {
+            "id": "example.word.ao.meaning-context",
+            "itemId": "word.ao",
+            "context": "En esta ficha, el sentido candidato es azul como nombre de color; no se enseña el adjetivo あおい.",
+            "note": "El sentido y el contexto de esta palabra son candidatos editoriales pendientes de revisión."
+          },
+          {
+            "id": "example.word.ai.meaning-context",
+            "itemId": "word.ai",
+            "context": "La entrada asocia esta forma con un sentimiento llamado amor; no se pregunta por su grafía en kanji.",
+            "note": "El sentido y el contexto de esta palabra son candidatos editoriales pendientes de revisión."
+          }
+        ]
+      },
+      {
+        "id": "vowel-words.contrast",
+        "kind": "contrast",
+        "title": "No confundas lectura y significado",
+        "paragraphs": [
+          "Una lectura escrita correcta y un significado correcto son respuestas distintas. Si te preguntan el significado, responde el sentido de la ficha; si te piden leer la palabra, escribe su lectura. Un acierto en una dirección no registra por sí mismo la otra habilidad."
+        ],
+        "itemIds": [
+          "word.ie",
+          "word.ao",
+          "word.ai"
+        ],
+        "introducedObjectiveIds": [],
+        "examples": [
+          {
+            "id": "example.word.ai.meaning-contrast",
+            "itemId": "word.ai",
+            "context": "Contrasta la lectura romanizada con el sentido español.",
+            "note": "El sentido es información aparte de la lectura."
+          }
+        ]
+      }
+    ]
+  }
+}

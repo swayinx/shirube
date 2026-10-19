@@ -1,0 +1,356 @@
+{
+  "schema": 1,
+  "lessonId": "batch.hiragana.n-application",
+  "lessonContent": {
+    "intro": "Lee cada palabra, produce su forma escrita y recupera su significado como objetivos separados.",
+    "note": "Esta aplicación solo se habilita cuando se han observado las recuperaciones independientes de todos los kana que requiere."
+  },
+  "items": [
+    {
+      "id": "word.neko",
+      "form": "ねこ",
+      "reading": "neko",
+      "meaning": "gato",
+      "context": "En una lista de animales, esta forma nombra un gato.",
+      "source": "https://kotobank.jp/word/猫-594782",
+      "componentIds": [
+        "kana.ne",
+        "kana.ko"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "word.inu",
+      "form": "いぬ",
+      "reading": "inu",
+      "meaning": "perro",
+      "context": "En una lista de animales, esta forma nombra un perro.",
+      "source": "https://kotobank.jp/word/犬-435259",
+      "componentIds": [
+        "kana.i",
+        "kana.nu"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.reading.word.neko",
+      "itemId": "word.neko",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.neko.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.neko",
+      "itemId": "word.neko",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.neko.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.neko",
+      "itemId": "word.neko",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.neko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.inu",
+      "itemId": "word.inu",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.inu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.inu",
+      "itemId": "word.inu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.inu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.inu",
+      "itemId": "word.inu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.inu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.neko.kana-decoding",
+      "itemId": "word.neko",
+      "unitId": "ud.fund.hiragana.n",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.neko: kana.ne; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.neko: kana.ko; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.neko.written-form-production",
+      "itemId": "word.neko",
+      "unitId": "ud.fund.hiragana.n",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.neko: kana.ne; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.neko: kana.ko; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.neko.lexical-meaning-retrieval",
+      "itemId": "word.neko",
+      "unitId": "ud.fund.hiragana.n",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.neko: kana.ne; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.neko: kana.ko; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.inu.kana-decoding",
+      "itemId": "word.inu",
+      "unitId": "ud.fund.hiragana.n",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.inu: kana.i; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.nu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.inu: kana.nu; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.inu.written-form-production",
+      "itemId": "word.inu",
+      "unitId": "ud.fund.hiragana.n",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.inu: kana.i; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.nu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.inu: kana.nu; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.inu.lexical-meaning-retrieval",
+      "itemId": "word.inu",
+      "unitId": "ud.fund.hiragana.n",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.inu: kana.i; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.nu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.inu: kana.nu; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.hiragana.n-application",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jpf.kana-intro",
+        "title": "日本語かな入門（英語版）",
+        "url": "https://www.jpf.go.jp/j/urawa/j_rsorcs/m_book03.html",
+        "publishedAt": "2023",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Fuente de secuencia: lecciones 2 y 3 presentan filas S/T/N/H/M/Y/R/W, を y ん; no se copian páginas ni ejercicios."
+        ]
+      },
+      {
+        "id": "source.mext.hiragana-chart",
+        "title": "文部科学省: 生活者としての外国人のための日本語教育プログラム ひらがな表",
+        "url": "https://www.mext.go.jp/a_menu/nihongo_kyoiku/kyoiku/seikatsusha/h25_nihongo_program_a/pdf/a_8.pdf",
+        "publishedAt": "2013",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia primaria para grafías kana y como banco de candidatos léxicos visibles en el cuadro; cada acepción sigue pendiente de revisión."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.neko",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.neko",
+        "url": "https://kotobank.jp/word/猫-594782",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia lexicográfica para comprobar lectura y sentidos de word.neko; uso didáctico pendiente de revisión humana."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.inu",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.inu",
+        "url": "https://kotobank.jp/word/犬-435259",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia lexicográfica para comprobar lectura y sentidos de word.inu; uso didáctico pendiente de revisión humana."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.hiragana.n-application.application",
+        "kind": "application",
+        "title": "Lee y aplica en palabras",
+        "paragraphs": [
+          "Combina los signos que conoces para leer estas palabras. Observa también su significado y el contexto; después responderás sobre la lectura, la forma y el significado por separado.",
+          "Cuando se pida la forma, escribe la palabra en hiragana: el teclado convierte el romaji. Cuando se pida el significado, responde en español."
+        ],
+        "itemIds": [
+          "word.neko",
+          "word.inu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.neko.kana-decoding",
+          "obj.word.neko.written-form-production",
+          "obj.word.neko.lexical-meaning-retrieval",
+          "obj.word.inu.kana-decoding",
+          "obj.word.inu.written-form-production",
+          "obj.word.inu.lexical-meaning-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.word.neko.context",
+            "itemId": "word.neko",
+            "context": "En una lista de animales, esta forma nombra un gato."
+          },
+          {
+            "id": "example.word.inu.context",
+            "itemId": "word.inu",
+            "context": "En una lista de animales, esta forma nombra un perro."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "schema": 1,
+  "lessonId": "lesson.n5num.cardinal-compounds",
+  "lessonContent": {
+    "intro": "Aprende los números cardinales básicos y las alteraciones fonéticas obligatorias al formar centenas y millares.",
+    "note": "Ocultar modelos durante la recuperación. Se evalúa producción escrita en hiragana por teclado."
+  },
+  "items": [
+    {
+      "id": "pattern.n5num.cardinal-sanbyaku",
+      "form": "さんびゃく",
+      "forms": [],
+      "reading": "sanbyaku",
+      "meaning": "300 (trescientos; irregular de centena con rendaku)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Numeral cardinal 300 con alteración fonética obligatoria びゃく.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5num.cardinal-compound-2900",
+      "form": "にせんきゅうひゃく",
+      "forms": [],
+      "reading": "nisenkyuuhyaku",
+      "meaning": "2.900 (dos mil novecientos; millar + centena)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Numeral compuesto regular de millares (にせん) y centenas (きゅうひゃく).",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.n5num.cardinal-sanbyaku",
+      "itemId": "pattern.n5num.cardinal-sanbyaku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana el número cardinal 300, aplicando la alteración fonética obligatoria (びゃく).",
+      "stimulus": "300",
+      "acceptedAnswers": [
+        "さんびゃく"
+      ]
+    },
+    {
+      "id": "task.n5num.cardinal-compound-2900",
+      "itemId": "pattern.n5num.cardinal-compound-2900",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana el número cardinal 2.900 (dos mil novecientos), combinando millares y centenas.",
+      "stimulus": "2.900",
+      "acceptedAnswers": [
+        "にせんきゅうひゃく"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval",
+      "itemId": "pattern.n5num.cardinal-sanbyaku",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃく exige decodificar y escribir el kana さ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃく exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃく exige decodificar y escribir el kana sonorizado び."
+        },
+        {
+          "objectiveId": "obj.kana.bya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃく exige decodificar y estructurar el yōon びゃ."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃく exige decodificar y escribir el kana く."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval",
+      "itemId": "pattern.n5num.cardinal-compound-2900",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana に."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana せ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.kyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y estructurar el yōon きゅ."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana う."
+        },
+        {
+          "objectiveId": "obj.kana.hya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y estructurar el yōon ひゃ."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana く."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "lesson.n5num.cardinal-compounds",
+    "review": {
+      "status": "draft",
+      "note": "Revisión humana pendiente."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.shirube.temario.n5-numbers-prices",
+        "title": "Shirube, temario N5–N4, capítulo N5.05: Números, cantidad y contadores de uso inmediato",
+        "url": "temario-02-n5-n4.md#N5-05",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "N5.05 abarca cardinales (.1), contadores (.2-.5) y precios/cuantificación (.6).",
+          "Este paquete funcional aísla honestamente N5.05.1 y N5.05.6, dejando contadores .2-.5 formalmente diferidos."
+        ]
+      },
+      {
+        "id": "source.jpf.marugoto.starter.wordbook",
+        "title": "The Japan Foundation, Marugoto Starter A1, Wordbook",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterWordbook_EN.pdf",
+        "publishedAt": "2013",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "PDF p. 80: tabla de cardinales 1–9, decenas, centenas con irregularidades (300 さんびゃく, 600 ろっぴゃく, 800 はっぴゃく), millares con irregularidades (1.000 せん, 3.000 さんぜん, 8.000 はっせん) y unidades superiores (10.000 いちまん, 20.000 にまん).",
+          "PDF p. 74: compras, precios, interrogativo いくら y sufijo monetario ～円 (～えん).",
+          "PDF p. 79, tabla 「りょう」: たくさん (takusan), “a lot”; fuente del ítem de cuantificación imprecisa."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.starter.grammar",
+        "title": "The Japan Foundation, IRODORI Starter (入門), Grammar Notes (Grammar_all.pdf)",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "PDF p. 15 = L6-18: pedir y consultar cantidades y precios en situaciones de compra y mostrador."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "step.n5num.cardinals.explanation",
+        "kind": "explanation",
+        "title": "Numerales cardinales e irregularidades de centenas",
+        "paragraphs": [
+          "Los números cardinales en japonés siguen un sistema decimal regular: 1 いち, 2 に, 3 さん, 4 よん, 5 ご, 6 ろく, 7 なな, 8 はち, 9 きゅう, 10 じゅう. Las decenas se forman uniendo el multiplicador y じゅう: 20 にじゅう, 30 さんじゅう.",
+          "Para las centenas se usa 百 (ひゃく). Atención a las alteraciones fonéticas obligatorias (rendaku): 300 es さんびゃく (con びゃく en lugar de ひゃく), 600 es ろっぴゃく y 800 es はっぴゃく. Las demás centenas son regulares: 100 ひゃく, 200 にひゃく, 900 きゅうひゃく.",
+          "Para los millares se usa 千 (せん): 1.000 せん, 2.000 にせん, 3.000 さんぜん (irregular), 8.000 はっせん (irregular). Los números compuestos se forman sumando los órdenes en secuencia descendente: 2.900 se compone de 2.000 (にせん) y 900 (きゅうひゃく), formando にせんきゅうひゃく."
+        ],
+        "itemIds": [
+          "pattern.n5num.cardinal-sanbyaku",
+          "pattern.n5num.cardinal-compound-2900"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval",
+          "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.n5num.cardinal.300",
+            "itemId": "pattern.n5num.cardinal-sanbyaku",
+            "context": "Cantidad cardinal: 300 se pronuncia y escribe さんびゃく."
+          },
+          {
+            "id": "example.n5num.cardinal.2900",
+            "itemId": "pattern.n5num.cardinal-compound-2900",
+            "context": "Compuesto de millar y centena: 2.900 se expresa にせんきゅうひゃく."
+          }
+        ]
+      }
+    ]
+  }
+}

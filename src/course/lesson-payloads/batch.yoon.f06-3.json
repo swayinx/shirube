@@ -1,0 +1,262 @@
+{
+  "schema": 1,
+  "lessonId": "batch.yoon.f06-3",
+  "lessonContent": {
+    "intro": "Una base de la fila い se combina con ゃ, ゅ o ょ pequeños. Observa la forma y su lectura; después recupera por escrito la lectura en romaji.",
+    "note": "La respuesta escrita con teclado evalúa lectura visual en romaji; no prueba competencia de teclado, producción ortográfica, pronunciación, escucha ni trazo manual."
+  },
+  "items": [
+    {
+      "id": "kana.nya",
+      "form": "にゃ",
+      "reading": "nya",
+      "source": "temario-01-fundamentos.md#F-06",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "kana.nyu",
+      "form": "にゅ",
+      "reading": "nyu",
+      "source": "temario-01-fundamentos.md#F-06",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "kana.nyo",
+      "form": "にょ",
+      "reading": "nyo",
+      "source": "temario-01-fundamentos.md#F-06",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.kana.nya",
+      "itemId": "kana.nya",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.nya.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.nya",
+      "itemId": "kana.nya",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.nya.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.nyu",
+      "itemId": "kana.nyu",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.nyu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.nyu",
+      "itemId": "kana.nyu",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.nyu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.nyo",
+      "itemId": "kana.nyo",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.nyo.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.nyo",
+      "itemId": "kana.nyo",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.nyo.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.kana.nya.kana-decoding",
+      "itemId": "kana.nya",
+      "unitId": "ud.fund.hiragana.yoon-f06-3",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.ni; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.ya; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.kana.nyu.kana-decoding",
+      "itemId": "kana.nyu",
+      "unitId": "ud.fund.hiragana.yoon-f06-3",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.ni; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.yu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.yu; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.kana.nyo.kana-decoding",
+      "itemId": "kana.nyo",
+      "unitId": "ud.fund.hiragana.yoon-f06-3",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.ni; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.yo; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.yoon.f06-3",
+    "steps": [
+      {
+        "id": "f06-3.pattern",
+        "kind": "explanation",
+        "title": "Yōon con N",
+        "paragraphs": [
+          "La base de vocal い se combina con ゃ, ゅ o ょ de tamaño pequeño para formar una lectura.",
+          "Recupera por escrito la lectura visual en romaji. La tarea no pide producir kana ni demostrar destreza de teclado."
+        ],
+        "itemIds": [
+          "kana.nya",
+          "kana.nyu",
+          "kana.nyo"
+        ],
+        "introducedObjectiveIds": [
+          "obj.kana.nya.kana-decoding",
+          "obj.kana.nyu.kana-decoding",
+          "obj.kana.nyo.kana-decoding"
+        ],
+        "examples": [
+          {
+            "id": "example.kana.nya.shape",
+            "itemId": "kana.nya",
+            "context": "Compara にゃ: una base en い seguida de kana pequeño; lectura nya.",
+            "note": "Inventario institucional parafraseado; pendiente de revisión."
+          },
+          {
+            "id": "example.kana.nyu.shape",
+            "itemId": "kana.nyu",
+            "context": "Compara にゅ: una base en い seguida de kana pequeño; lectura nyu.",
+            "note": "Inventario institucional parafraseado; pendiente de revisión."
+          },
+          {
+            "id": "example.kana.nyo.shape",
+            "itemId": "kana.nyo",
+            "context": "Compara にょ: una base en い seguida de kana pequeño; lectura nyo.",
+            "note": "Inventario institucional parafraseado; pendiente de revisión."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.yoon-chart",
+        "title": "The Japan Foundation, IRODORI — Hiragana chart",
+        "url": "https://www.irodori-online.jpf.go.jp/a1/introduction/02-008-16-01/",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Tabla institucional para contrastar las 33 formas estándar de yōon y las filas base; ぢ queda fuera del conjunto estándar de este lote."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.kana-pdf",
+        "title": "The Japan Foundation, IRODORI — Kana table",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/Kana_all.pdf",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Referencia primaria visual del inventario kana y combinaciones con ゃ/ゅ/ょ; no se afirma que sean los únicos usos extendidos posibles."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+    }
+  }
+}

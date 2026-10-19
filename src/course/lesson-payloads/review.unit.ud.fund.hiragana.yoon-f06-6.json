@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "lessonId": "review.unit.ud.fund.hiragana.yoon-f06-6",
+  "review": true,
+  "lessonContent": {
+    "note": ""
+  },
+  "items": [
+    {
+      "id": "kana.kya",
+      "form": "きゃ",
+      "reading": "kya",
+      "source": "temario-01-fundamentos.md#F-06",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "kana.sha",
+      "form": "しゃ",
+      "reading": "sha",
+      "source": "temario-01-fundamentos.md#F-06",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "kana.ku",
+      "form": "く",
+      "reading": "ku",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "kana.gu",
+      "form": "ぐ",
+      "reading": "gu",
+      "source": "temario-01-fundamentos.md#F-05",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.te",
+      "form": "て",
+      "reading": "te",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.de",
+      "form": "で",
+      "reading": "de",
+      "source": "temario-01-fundamentos.md#F-05",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "review.obj.structure.yoon-standard.base-vowel",
+      "itemId": "kana.kya",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.structure.yoon-standard.base-vowel",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué vocal tiene la base estándar antes de ゃ/ゅ/ょ?",
+      "stimulus": "い + ゃ/ゅ/ょ",
+      "acceptedAnswers": [
+        "i",
+        "vocal i",
+        "い"
+      ]
+    },
+    {
+      "id": "review.obj.structure.yoon-standard.small-kana",
+      "itemId": "kana.sha",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.structure.yoon-standard.small-kana",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué tamaño tienen ゃ/ゅ/ょ dentro del yōon estándar?",
+      "stimulus": "ゃ/ゅ/ょ",
+      "acceptedAnswers": [
+        "pequeños",
+        "pequeño",
+        "kana pequeño"
+      ]
+    },
+    {
+      "id": "review.obj.structure.yoon-exclusion.ku",
+      "itemId": "kana.ku",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.structure.yoon-exclusion.ku",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué vocal tiene la base く, que queda fuera de este patrón estándar?",
+      "stimulus": "く + ゃ/ゅ/ょ",
+      "acceptedAnswers": [
+        "u",
+        "vocal u",
+        "う"
+      ]
+    },
+    {
+      "id": "review.obj.structure.yoon-exclusion.gu",
+      "itemId": "kana.gu",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.structure.yoon-exclusion.gu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué vocal tiene la base ぐ, que queda fuera de este patrón estándar?",
+      "stimulus": "ぐ + ゃ/ゅ/ょ",
+      "acceptedAnswers": [
+        "u",
+        "vocal u",
+        "う"
+      ]
+    },
+    {
+      "id": "review.obj.structure.yoon-exclusion.te",
+      "itemId": "kana.te",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.structure.yoon-exclusion.te",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué vocal tiene la base て, que queda fuera de este patrón estándar?",
+      "stimulus": "て + ゃ/ゅ/ょ",
+      "acceptedAnswers": [
+        "e",
+        "vocal e",
+        "え"
+      ]
+    },
+    {
+      "id": "review.obj.structure.yoon-exclusion.de",
+      "itemId": "kana.de",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.structure.yoon-exclusion.de",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué vocal tiene la base で, que queda fuera de este patrón estándar?",
+      "stimulus": "で + ゃ/ゅ/ょ",
+      "acceptedAnswers": [
+        "e",
+        "vocal e",
+        "え"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.structure.yoon-standard.base-vowel",
+      "itemId": "kana.kya",
+      "unitId": "ud.fund.hiragana.yoon-f06-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.structure.yoon-standard.small-kana",
+      "itemId": "kana.sha",
+      "unitId": "ud.fund.hiragana.yoon-f06-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.structure.yoon-exclusion.ku",
+      "itemId": "kana.ku",
+      "unitId": "ud.fund.hiragana.yoon-f06-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.structure.yoon-exclusion.gu",
+      "itemId": "kana.gu",
+      "unitId": "ud.fund.hiragana.yoon-f06-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.structure.yoon-exclusion.te",
+      "itemId": "kana.te",
+      "unitId": "ud.fund.hiragana.yoon-f06-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.structure.yoon-exclusion.de",
+      "itemId": "kana.de",
+      "unitId": "ud.fund.hiragana.yoon-f06-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    }
+  ]
+}

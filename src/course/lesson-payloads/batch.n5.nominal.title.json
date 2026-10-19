@@ -1,0 +1,116 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.nominal.title",
+  "lessonContent": {
+    "intro": "En una ficha de clase, せんせい identifica a otra persona docente o funciona como título.",
+    "note": "Apoyo léxico separado para que sus requisitos no bloqueen las fórmulas con los otros dos roles. No enseña pronombres, tratamientos honoríficos ni autopresentación como sensei."
+  },
+  "items": [
+    {
+      "id": "word.n5.sensei",
+      "form": "せんせい",
+      "reading": "sensei",
+      "meaning": "docente",
+      "meanings": [
+        "docente",
+        "profesor/a"
+      ],
+      "context": "En una clase, la palabra identifica a otra persona docente o funciona como título; no es la autopresentación de quien responde.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+      "componentIds": [
+        "kana.se",
+        "kana.n",
+        "kana.se",
+        "kana.i"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador de contenido y fuente; revisión humana pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.meaning.word.n5.sensei",
+      "itemId": "word.n5.sensei",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.sensei.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.sensei.lexical-meaning-retrieval",
+      "itemId": "word.n5.sensei",
+      "unitId": "ud.n5.nominal.identity",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma せんせい requiere reconocer este kana; no se infiere pronunciación."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma せんせい requiere reconocer este kana; no se infiere pronunciación."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma せんせい requiere reconocer este kana; no se infiere pronunciación."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerrequisitos propuestos; evidencia y contenido requieren revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.nominal.title",
+    "steps": [
+      {
+        "id": "n5.title.context",
+        "kind": "explanation",
+        "title": "Un título en contexto",
+        "paragraphs": [
+          "せんせい aparece en el índice léxico de Marugoto. Aquí nombra a otra persona docente o funciona como título; no se propone como autopresentación.",
+          "Este apoyo tiene sus propios requisitos y no bloquea la práctica de los otros dos roles."
+        ],
+        "itemIds": [
+          "word.n5.sensei"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.sensei.lexical-meaning-retrieval"
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.marugoto.n5-nominal-lexicon",
+        "title": "The Japan Foundation, Marugoto Starter Activities: Vocabulary Index",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "pp. 1–2 incluyen がくせい, せんせい y かいしゃいん.",
+          "La entrada de lectura se usa para seleccionar vocabulario candidato; no se atribuye aprobación lingüística a Shirube ni se infiere pronunciación del romaji."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan propuesto; requiere revisión humana antes de publicar."
+    }
+  }
+}

@@ -1,0 +1,282 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f07.f07-7",
+  "lessonContent": {
+    "intro": "Segmenta secuencias reales y conserva cada mora escrita, incluida una combinación pequeña. Observa los ejemplos y practica las respuestas indicadas.",
+    "note": "Alcance parcial; escucha, habla y revisión editorial pendientes."
+  },
+  "items": [
+    {
+      "id": "word.ai",
+      "form": "あい",
+      "reading": "ai",
+      "meaning": "amor",
+      "context": "El nombre de un sentimiento.",
+      "source": "https://www.japandict.com/愛",
+      "componentIds": [
+        "kana.a",
+        "kana.i"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "word.shashin",
+      "form": "しゃしん",
+      "reading": "shashin",
+      "meaning": "foto",
+      "meanings": [
+        "foto",
+        "fotografía"
+      ],
+      "context": "Imagen tomada con una cámara.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_c/MarugotoElementary1CompetencesVocabularyIndex2_EN.pdf",
+      "componentIds": [
+        "kana.sha",
+        "kana.shi",
+        "kana.n"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "kana.kya",
+      "form": "きゃ",
+      "reading": "kya",
+      "source": "temario-01-fundamentos.md#F-06",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.word.ai.f07-7",
+      "itemId": "word.ai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.ai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Separa あい en moras con el separador ・.",
+      "acceptedAnswers": [
+        "あ・い",
+        "あ い"
+      ]
+    },
+    {
+      "id": "independent.short-answer.word.shashin.f07-7",
+      "itemId": "word.shashin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.shashin.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Separa しゃしん en moras con el separador ・.",
+      "acceptedAnswers": [
+        "しゃ・し・ん",
+        "しゃ し ん"
+      ]
+    },
+    {
+      "id": "independent.short-answer.kana.kya.f07-7",
+      "itemId": "kana.kya",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.kana.kya.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuántas moras ocupa きゃ? Es una combinación yōon con kana pequeño.",
+      "acceptedAnswers": [
+        "una mora",
+        "1 mora",
+        "cuenta una mora"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.ai.kana-structure-retrieval",
+      "itemId": "word.ai",
+      "unitId": "ud.fund.mora-f07-7",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.ai.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de la lectura visual de la forma fuente antes de segmentarla; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.shashin.kana-structure-retrieval",
+      "itemId": "word.shashin",
+      "unitId": "ud.fund.mora-f07-7",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.shashin.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de la lectura visual de la forma fuente antes de segmentarla; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.kana.kya.kana-structure-retrieval",
+      "itemId": "kana.kya",
+      "unitId": "ud.fund.mora-f07-7",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.kya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de la lectura visual de la forma fuente antes de segmentarla; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f07.f07-7",
+    "steps": [
+      {
+        "id": "f07-7.teaching",
+        "kind": "explanation",
+        "title": "Vocales seguidas y deslizamientos",
+        "paragraphs": [
+          "あい conserva dos vocales seguidas y se segmenta あ・い.",
+          "En しゃしん, しゃ ocupa una mora aunque tenga dos kana; después se cuentan し y ん. En きゃ, la combinación con ゃ pequeño cuenta como una mora.",
+          "Al segmentar, conserva todos los signos escritos y no insertes kana intermedios."
+        ],
+        "itemIds": [
+          "word.ai",
+          "word.shashin",
+          "kana.kya"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.ai.kana-structure-retrieval",
+          "obj.word.shashin.kana-structure-retrieval",
+          "obj.kana.kya.kana-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.f07.7.1.1",
+            "itemId": "word.ai",
+            "context": "あい significa amor. Forma canónica del catálogo.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+            "segments": [
+              "あ",
+              "い"
+            ]
+          },
+          {
+            "id": "example.f07.7.2.1",
+            "itemId": "word.shashin",
+            "context": "しゃしん significa fotografía. Forma canónica del catálogo.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+            "segments": [
+              "しゃ",
+              "し",
+              "ん"
+            ]
+          },
+          {
+            "id": "example.f07.7.3.1",
+            "itemId": "kana.kya",
+            "context": "Forma escrita de referencia: きゃ. En きゃ, la combinación de kana base más ゃ pequeño se cuenta como una mora; no se agrega una vocal intermedia. Ejemplo de referencia: きゃ.",
+            "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+            "segments": [
+              "きゃ"
+            ]
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.coelang.f07-long-vowels",
+        "title": "Tokyo University of Foreign Studies — Long vowels",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-02-01.php",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Una vocal larga ocupa dos moras; katakana usa ー y las vocales largas en hiragana siguen patrones de escritura por vocal. La ortografía no permite inferir siempre la pronunciación y e/o admiten alternativas."
+        ]
+      },
+      {
+        "id": "source.coelang.f07-nasal",
+        "title": "Tokyo University of Foreign Studies — Mora nasal 1",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-03-01.php",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "ん es una mora y su realización fonética varía según el sonido que sigue; ofrece ejemplos como さんま, みんな y げんき."
+        ]
+      },
+      {
+        "id": "source.jpf.marugoto-yoon-lexicon",
+        "title": "The Japan Foundation, Marugoto Elementary 1 — Vocabulary Index, part 2",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_c/MarugotoElementary1CompetencesVocabularyIndex2_EN.pdf",
+        "publishedAt": "2024-07-17",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "El índice, p. 4, registra しゃしん; aquí se reutiliza el ítem canónico para mostrar segmentación moraica, sin volver a evaluar significado."
+        ]
+      },
+      {
+        "id": "source.coelang.yoon-mora",
+        "title": "Tokyo University of Foreign Studies — Yōon and mora",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-11-01.php",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Compara combinaciones de yōon con kana pequeños y su cuenta de mora; se parafrasea sin evaluar pronunciación."
+        ]
+      },
+      {
+        "id": "source.coelang.mora-basics",
+        "title": "Tokyo University of Foreign Studies — Mora",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-10-01.php",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Explica el conteo de mora; se usa para distinguir きゃ de la secuencia de kana grandes, sin evaluar pronunciación."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan y ejemplos requieren revisión humana."
+    }
+  }
+}

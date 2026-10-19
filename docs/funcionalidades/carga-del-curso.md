@@ -1,0 +1,312 @@
+# PERF-01 · Índice didáctico ligero y carga de contenido
+
+**Estado (2026-10-19, F2-T1 comprobada):** el índice pasa a esquema 3 y mide
+**179.646 bytes gzip / 204.800** en `npm run build` (354 bytes bajo el objetivo
+específico de 180.000; 20.274 menos que la línea base). Se conservan los 162 IDs
+históricos, tareas de repaso, gates, Session v1 y procedencia/licencia runtime.
+Descripción de unidades/lecciones se carga al abrir Inicio o Recorrido. Pasan
+`check:lesson-payloads`, `check:media`, `check:course-route` y `typecheck`, además
+del build completo. La navegación visual no se pudo comprobar: el preview agotó
+dos veces el tiempo de captura y CUA no expuso un navegador; queda pendiente QA
+visual con un navegador disponible. Vite mantiene avisos no bloqueantes de chunks
+asíncronos >500 kB y de un import dinámico ineficaz.
+
+**Estado (2026-10-18):** F12 conserva seis payloads diferidos y N5.07/.08
+conserva nueve. El índice global mantiene ruta, revisión, Session v1 y elegibilidad
+síncronas con esquema 2: referencias numéricas y tuplas generadas desde el catálogo,
+rehidratadas por `catalog-runtime.ts`. Los requisitos de modalidad de unidad son
+metadata generada separada y se solicitan al abrir evidencia de unidad; los gates y
+sus fundamentos permanecen completos. Tras N5.05.2–.5 contadores, el build raíz
+mide **198.627 bytes gzip / 204.800**, margen **6.173 bytes**; 196.932 bytes
+corresponde al corte anterior. Ahorra 10.706 bytes frente a la corrida bloqueada
+de 209.333 y queda 5.109 bytes por debajo de N4 (203.736). No cambia el límite,
+Session v1 ni los gates; los nuevos IDs son append-only. [Manifiesto, hashes y
+logs](../../output/verification/n5-counters-package-20261018/build-manifest.json).
+
+La lectura lazy de payload ausente ahora falla de forma tipada con el ID de
+lección; Estudio muestra el error visible en lugar de conservar «Verificando el
+contenido…». La comprobación focal verifica el contrato de `undefined`; no altera
+Session v1 ni agrega excepciones por lección.
+
+La verificación Chromium se completó en Incognito con una fixture QA aislada:
+N5.07.1 y N5.08.1 cargaron por HTTP (200), recorrieron enseñanza y práctica,
+registraron un acierto apoyado tras abrir/cerrar Ayuda sin pista y el siguiente
+acierto como independiente. La evaluación que antes no pudo importar un módulo
+no falló al repetirla con servidor Vite estable; su causa anterior no queda
+atribuida. [Reporte Chromium](../../output/playwright/n5-catalog-index-qa-20261018/report.json).
+Esto no es aprendizaje humano, revisión editorial ni cierre de N5. Los apartados
+siguientes describen el contrato compartido; las cifras anteriores al corte de
+índice global son historia de sus corridas y no medición vigente.
+
+En el cierre del 2026-10-18, `build:ui` y `build` salieron 0 con **196.932 bytes
+gzip y 7.868 de margen**. El cierre estático suma 96.004 bytes JS de entrada,
+28.685 CSS y chunks compartidos, incluido el índice compacto (49.665 gzip). El
+chunk diferido de requisitos de unidad mide 2.973 gzip y queda fuera del cierre
+inicial de PERF-01. Chromium Incognito abrió `#curso`, mostró las 52 unidades y
+la sección de modalidades tras solicitar ese recurso. QA sintético de carga, no
+aprendizaje humano ni revisión editorial. [Manifiesto y hashes](../../output/verification/n5-bundle-compaction-20261018/budget-manifest.json) ·
+[QA](../../output/playwright/n5-bundle-compaction-20261018/report.json).
+
+## Contrato
+
+La sesión y el gate de publicación consumen un índice síncrono sin importar
+párrafos, ejemplos o referencias bibliográficas:
+
+```ts
+teachingIndexForLesson(lessonId): TeachingPlanIndex | undefined
+teachingPublicationIssuesFromIndex(lessonId): string[]
+```
+
+`TeachingPlanIndex` conserva `lessonId`, los IDs de paso y los
+`introducedObjectiveIds`, la revisión completa y el resultado local del gate.
+El gate se genera desde `teachingPublicationIssues()` después de
+`validateTeaching()`: una revisión aprobada no puede ocultar errores del plan;
+un borrador bloquea, un repaso conocido devuelve `[]` y una actividad desconocida
+devuelve el error de catálogo. `publicationReady` es verdadero solo cuando la
+lista de objeciones derivada está vacía.
+
+El ejemplo de consumidor es la sesión: itera `plan.steps`, registra los IDs vistos
+y calcula los objetivos presentados sin importar el texto de estudio. El panel
+`StudyIntroduction` carga enseñanza completa al abrirse el estudio. La API
+síncrona `teachingForLesson()` contiene solo planes eager; N5.07/.08 vive en
+`n5-verb-teaching.ts` y payloads, mientras `teaching-index.generated.json`
+conserva sus cursores y gates sin párrafos, ejemplos ni fuentes extensas. Los
+stubs N5 del catálogo retienen IDs, forma/lectura vacías y revisión; el payload
+seleccionado restaura ítem completo antes de práctica.
+
+### Índice global y payload de lección
+
+`scripts/generate-lesson-payloads.mjs` proyecta `src/course/catalog.ts` a
+`src/course/lesson-payloads/catalog-index.json` y genera los payloads por ID de
+lección. `src/course/catalog-runtime.ts` rehidrata el contrato síncrono consumido
+por `route.ts`, `eligibility.ts`, `session.ts`, `reviews.ts`, resúmenes y vistas.
+No se mantiene una segunda lista manual. El índice conserva orden/título/objetivos,
+IDs de ítem y tarea, `kind`, `mode` y `responseSpec`, prerrequisitos/gates y la
+estructura necesaria para ruta y repaso. La Session sigue siendo v1; la ruta
+histórica 110 y los bancos de repaso no se reindexan ni migran.
+
+El esquema 3 compacta IDs de ítem, objetivo, lección y unidad como índices a sus
+tablas; las tareas usan referencias locales a las listas de su lección y las
+unidades derivan sus objetivos desde `unitId`. Los repasos se reconstruyen en el
+orden canónico, con exclusiones por unidad. La guardia compara proyección,
+objetivos, tareas, respuestas y payloads con la fuente. Requisitos, notas y
+descripciones de unidad/lección se generan en `unit-requirements.runtime.json`;
+`loadCourseDescriptions()` las carga para Inicio y Recorrido, y
+`loadUnitRequirements()` las solicita al mostrar evidencia. `check:lesson-payloads`
+verifica contenido y paridad exacta con el catálogo autoritativo.
+
+El índice omite campos que no se requieren antes de abrir una actividad. Los
+datos largos de enseñanza, prompts, estímulos, respuestas aceptadas y contexto,
+procedencia o componentes del ítem se cargan del payload SHA-256 de esa lección.
+Los valores compactos de tipo/modo/especificación también se derivan en tablas
+desde la misma fuente y se reconstruyen en runtime. La
+procedencia de ítems para Ajustes se deriva en `catalog-sources.json` y solo se
+importa con la vista diferida de Ajustes.
+
+La guardia `check:lesson-payloads` compara cobertura, orden e IDs entre catálogo,
+índice y payloads, verifica SHA-256, tareas/respuestas, objetivos/requisitos y
+referencias de ítems. `check:content-boundary` evita imports síncronos del catálogo fuente
+autoritativo por consumidores runtime. Una carga de ID ausente devuelve
+`undefined`; práctica lo convierte en un error visible con `requireLessonPayload`,
+igual que ante fallo de hash/módulo, y conserva la sesión. `check:lesson-payloads`
+verifica ese caso para evitar carga indefinida.
+
+## Fuente y derivados
+
+`fundamentals-batch.json` sigue siendo la fuente editable completa. El generador
+produce cuatro derivados versionados por hash de fuente:
+
+- `fundamentals-batch.runtime.json`: catálogo curricular necesario para Inicio,
+  incluyendo tareas, objetivos, unidades y recorrido, sin cuerpos didácticos.
+- `fundamentals-batch.teaching.json`: referencias y planes extensos que consume
+  `teaching.ts`.
+- `teaching-index.generated.json`: resumen de los planes y gate construido al
+  cargar `teaching.ts` por Vite SSR y ejecutar su validador real.
+- `media-runtime.json`: cubiertas curriculares, medios usados por lecciones
+  (incluidos repasos) y candidatos de audio. Los 31 Doodles históricos no
+  asignados se conservan en `media-catalog.json`, pero no se empaquetan como
+  metadatos de la entrada principal.
+
+El generador primero separa el lote autoritativo y luego carga los módulos con
+Vite SSR; así no deriva un índice del plan anterior ni mantiene un segundo
+validador de publicación. `fundamentals-batch.ts` solo importa la proyección del
+curso. `fundamentals-teaching.ts` resuelve `batchTeachingPlans` y se importa desde
+la enseñanza completa. `validateFundamentalsBatch()` verifica la proyección
+estructural; referencias, ejemplos y cobertura didáctica se validan en
+`validateTeaching()`.
+
+Para N5.07/.08, `n5-verb-teaching.ts` adapta el plan de N5.07 y el builder de
+N5.08 materializa la enseñanza completa para el índice/payloads; la enseñanza
+compartida no importa esos JSON al entrar. `n5-content.runtime.json` mantiene
+los IDs y referencias necesarios en sincronía y omite metadatos de ítems que el
+payload aporta al estudiar. El validador de plan no vuelve a asociar fuentes a
+ítems stub sin `source`; la guardia N5 y la verificación íntegra del payload
+conservan autoría y procedencia completas.
+
+El índice global se genera del catálogo existente, no de nuevos JSON de
+contenido. Los stubs retienen `form`, alternativas, lectura y significado que
+necesitan vistas y repaso; contextos, fuentes y detalles editoriales diferidos
+vienen del payload al estudiar. `catalog-runtime.ts` es el adaptador síncrono; no
+reemplace consumidores por acceso parcial a `catalog.ts` ni cambie los gates para
+reducir el bundle. Para añadir campos, clasifique primero si el consumidor los
+necesita al construir ruta/elegibilidad/revisión o solo al abrir el estudio, y
+actualice la paridad del generador y su guardia.
+
+## Modificación y comprobación
+
+1. Editar planes, fuentes y contenido únicamente en `fundamentals-batch.json` o
+   `teaching.ts`, según su propietario.
+2. Ejecutar `node scripts/generate-teaching-runtime.mjs` para actualizar las
+   proyecciones y el índice. El generador separa las fuentes completas, carga el
+   catálogo por Vite SSR y escribe las proyecciones filtradas de runtime.
+3. Ejecutar `node scripts/check-teaching-index.mjs`,
+   `node scripts/check-fundamentals-batch.mjs`,
+   `node scripts/check-course-teaching.mjs` y `npm run typecheck`.
+4. El comando `generate-teaching-runtime.mjs --check` detecta derivados ausentes
+   o desactualizados comparando el contenido completo esperado, incluidos los
+   SHA-256 de las fuentes. El checker confirma que los gates del índice coinciden
+con el validador de enseñanza para cada lección.
+5. Para cambiar la proyección global, ejecutar `node scripts/generate-lesson-payloads.mjs`
+   y su comprobación `--check`; después `npm run check:lesson-payloads`,
+   `npm run check:content-boundary`, `npm run check:course`,
+   `npm run check:eligibility`, `npm run check:course-route`,
+   `npm run check:reviews`, `npm run check:profiles` y los checks focales de
+   tareas/respuestas afectados. Medir la raíz con `npm run build`; `build:ui`
+   conserva su guardia de autoría.
+
+## Evidencia y límites
+
+En `n5-catalog-index-final2-20261018`, tomado el 2026-10-18 a 15:30:59
+America/Lima, el cierre inicial fue 202.402 bytes gzip / 200 KiB; log,
+`dist.sha256` y `.vite/manifest.json` corresponden a esa misma salida. La reducción
+frente a la línea base 212.403 fue de 10.001 bytes. Se conservó el tope de
+204.800 bytes; el límite incluye CSS y JavaScript iniciales, no medios ni portadas.
+La primera pasada del índice todavía midió 206.008 bytes y excedía 1.208; el
+manifiesto de [esa compilación](../../output/verification/n5-catalog-index-budget-retry-20261018/)
+localizó el resto de redundancia en strings
+repetidas de `kind`/`mode`/`responseSpec` y objetos de ítem dentro de la lección.
+Se generaron tablas indexadas y referencias por ID desde la misma fuente, sin
+quitar contratos ni respuestas del payload. La optimización final pasó en una
+repetición trazable.
+La compilación informó un chunk asíncrono mayor a 500 KB y una importación dinámica
+inefectiva del índice compartido de payloads; no causaron fallo en esta QA, pero
+conviene revisar la segmentación si cambia su grafo.
+
+La QA cubrió una lección representativa por N5.07 y N5.08 en Incognito. Las 23
+bases transitivas requeridas se presentaron y recuperaron en Session v1 sintética,
+guardada por `saveProfileState`; los 16 gates pasaron en preview y desde sesión
+vacía faltaban 15 y 29 bases respectivamente. En UI, Ayuda se abrió/cerró sin
+pista; `helpUsed` produjo un acierto apoyado/no independiente y la siguiente
+respuesta fue independiente en ambas lecciones. `nomimasu` se convirtió a
+`のみます`; el IME físico no estaba disponible. Los checks de perfiles aprobaron;
+la exportación de recuperación bruta del perfil QA capturó 5 stores en 152.882
+bytes y conserva `validated:false`, por lo que no es un backup importable. El
+loader devolvió `undefined` para un ID inexistente; `check:lesson-payloads`
+verificó todos los hashes, cobertura y paridad. No se alteró ningún perfil de
+alumno. [Reporte Chromium](../../output/playwright/n5-catalog-index-qa-20261018/report.json).
+
+Los checks de enseñanza conservan 16 planes curriculares y cuatro legacy; el
+módulo full conserva 20 planes, 28 pasos y 76 ejemplos. El índice generado solo
+incluye pasos usados por la sesión y revisión/gate. En una compilación directa
+Vite del 15/10, el texto didáctico aparece en el chunk dinámico de
+`StudyIntroduction` y está ausente de todos los JS/CSS de entrada. El runtime vigente contiene 47 medios frente a 78 en la fuente. Las grabaciones y portadas siguen siendo archivos; el presupuesto no mide sus bytes ni representa Core Web Vitals. La entrada principal medida pasó de 221,5 a 152,5 KiB gzip tras separar enseñanza, historial, ajustes y la cola visual de repasos, y derivar el CSS utilizado. No se elevó el límite de 200 KiB.
+
+### Medición anterior a F12 (corte histórico)
+
+La implementación de F.03.2 añadió una unidad, una lección y dos tareas al catálogo
+(sin nuevo nodo de objetivo). La corrida de integración anterior reportó 200,6 KiB y
+se ajustó entonces el tope a 201 KiB; ese umbral no es el vigente. El límite se restauró
+a 200 KiB y el build controlado actual mide 205497 bytes gzip (200.6807 KiB), excede
+por 697 bytes y termina con código 1. Se mantiene el umbral de 200 KiB. No se encontró
+una partición acotada segura del grafo compartido; diferir F12 con import lazy es la
+dependencia pendiente para la siguiente integración. La nueva lección comparte el
+objetivo existente con su unidad propietaria; guardias focales preservan índices e IDs.
+El [log exacto](../../output/verification/f03-2-close-20261018/build.log) conserva la corrida.
+
+La integración F12 posterior difirió los seis payloads y dejó la entrada inicial
+en 199,1/200 KiB gzip; el nuevo resultado está en el log F12 enlazado arriba.
+
+La generación exige Node/Vite ya instalados; no incorpora dependencias. Cambiar
+la estructura del catálogo requiere regenerar los derivados antes del build.
+
+## CSS de plantilla y componentes por demanda
+
+- Fuente MIT intacta: `prototipo-ui/vendor/tabler-1.6.1.min.css`. Derivado:
+  `tabler-used-1.6.1.css`; ambas entradas importan este último.
+- `scripts/generate-tabler-css.mjs` usa PurgeCSS para conservar selectores encontrados
+  en TS/TSX/JSON/HTML, variantes dinámicas de botones/alertas y estados interactivos.
+  No elimina variables, fuentes o keyframes. Conserva atribución MIT.
+- Editar los componentes y CSS propios; ejecutar `npm run generate:tabler`.
+  `npm run check:tabler` rechaza un derivado desactualizado. Si aparece una clase
+  construida dinámicamente, añadir un patrón acotado al safelist y comprobar sus estados.
+- `dev`, `build` y `build:ui` regeneran índice/proyecciones/CSS antes de usarlos.
+  `check:teaching-index` compara el gate de las 34 actividades con enseñanza completa.
+- Historial, Ajustes y resumen de Repasos se cargan desde `learning-history.tsx`,
+  `app-settings.tsx` y `review-hub.tsx`; conservar funciones/datos centrales al mover UI.
+
+PurgeCSS 8.0.0 introdujo cuatro avisos altos por la cadena fast-glob/braces. Se
+eligió 7.0.2 con override acotado de `postcss-selector-parser` 7.1.6, cuyo aviso
+moderado afecta versiones anteriores. `npm audit` final informa cero avisos en
+este lockfile; no es una auditoría de seguridad del producto. Fuentes primarias:
+[API](https://purgecss.com/api.html),
+[safelist](https://purgecss.com/safelisting.html),
+[dependencias de 7.0.2](https://github.com/FullHuman/purgecss/blob/v7.0.2/packages/purgecss/package.json),
+[aviso del parser](https://github.com/advisories/GHSA-rj75-hqrm-r3gf) y
+[aviso de braces](https://github.com/advisories/GHSA-vfj7-8cjw-p6xm).
+El override requiere comprobar compatibilidad al actualizar; no ejecutar `audit fix --force`.
+
+Evidencia: CSS original 79 741 → derivado 21 116 bytes gzip. Las propiedades
+computadas coincidieron exactamente en 120 estados (seis vistas × cinco tamaños
+× cuatro temas) antes del ajuste explícito del espaciado móvil de Repasos.
+Resultados completos en `output/playwright/repasos-objetivos/css-antes.json` y
+`css-despues.json`; sin desborde horizontal. Esa comparación no cubre todos los
+estados interactivos ni otros motores; las preguntas/resultados se verifican aparte.
+
+Builds finales (`build-final.log`, `build-ui-final.log`) finalizaron con código 0
+tras el ajuste móvil. Comandos y hashes: [resumen](../../output/playwright/repasos-objetivos/resumen.json).
+El servidor de desarrollo 5173 respondió 200 con once portadas cargadas y sin
+errores de página; el preview 5175 se usó para comprobación y no es la dirección
+de trabajo del usuario.
+
+Corte posterior Mi aprendizaje/Temario/preferencias: ambos builds pasan;
+153,5/200 KiB gzip iniciales. Las comprobaciones anteriores de CSS son históricas;
+las nuevas vistas/estados tienen [evidencia propia](mi-aprendizaje.md) en
+`output/playwright/mi-aprendizaje/`. Se conserva la misma derivación y tope.
+
+
+## Corte N5 nominal (2026-10-17)
+
+Índice editorial ampliado con fuente/subtemas canónicos y conteo derivado, sin
+cuerpos de capítulos en entrada inicial; nuevo lote mantiene proyecciones de
+runtime/enseñanza. `build:ui`/`build` y guardia pasaron:180,6/200KiB gzip iniciales.
+Editar fuente/generador, no derivados; consumidores conservan `subtopicCount`.
+[Metadatos y límites](../plan-curso-final/lote-n5-nominal.md). No es presupuesto
+de imágenes/audio ni prueba de todos los dispositivos.
+
+
+## Freeze de comunicación inicial N5 (2026-10-17)
+
+Auditoría del coordinador al congelar: `build` y `build:ui` terminaron con salida 0
+(ejecuciones `exec-772beb0a-f72a-4e63-bfd4-764b218e3650` y
+`exec-1fa65879-2147-4fd4-af70-8bde73736d0b` del chat de implementación).
+El límite original de 200 KiB y la medición de CSS/JS del cierre estático de entradas
+se conservan en `check-budget.mjs`; el líder informa 199,9 KiB. No se recortan
+objetivos ni contenido para aprobar. QA de navegador de este freeze sigue en curso.
+
+`generate-teaching-runtime.mjs` deriva las fuentes de ítems de comunicación N5
+a `n5-communication-sources.runtime.json` desde su JSON autoritativo; su runtime
+inicial omite esas URLs. Enseñanza y `app-settings.tsx` consumen la proyección
+diferida. Las fuentes siguen disponibles y el checker compara la proyección
+con la autoría; 48 ítems de autoría tienen procedencia no vacía. Los adaptadores
+seleccionan propiedades responsables en lugar de propagar metadatos por spread.
+
+`app-settings.css` se carga con la vista diferida de Ajustes; la galería conserva
+su importación propia. QA debe comprobar estilo/responsive y enlaces reales al
+abrir Ajustes, además del recorrido N5. No afirmar equivalencia visual ni
+funcionamiento completo por el presupuesto únicamente.
+
+Para modificar: editar el catálogo dueño/generador o el módulo responsable de
+la vista; no editar las proyecciones. Mantener frescura y procedencia completa,
+volver a medir tras cambios de carga y ejecutar navegación afectada. La carga
+diferida no implica borrar fuentes ni cambiar versiones/IDs de datos anteriores.
+[Informe vivo del bloque](../plan-curso-final/bloque-comunicacion-inicial-n5.md).

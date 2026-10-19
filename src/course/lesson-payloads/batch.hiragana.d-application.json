@@ -1,0 +1,441 @@
+{
+  "schema": 1,
+  "lessonId": "batch.hiragana.d-application",
+  "lessonContent": {
+    "intro": "Observa el contexto y el modelo; después practica lectura, producción escrita y significado como objetivos distintos.",
+    "note": "Cada palabra requiere recuperación independiente de todos sus kana componentes. Práctica guiada con apoyo e independiente se guardan aparte; no se incluyen kana pequeños, ー ni ッ."
+  },
+  "items": [
+    {
+      "id": "word.karada",
+      "form": "からだ",
+      "reading": "karada",
+      "meaning": "cuerpo",
+      "context": "En una ficha del cuerpo, からだ nombra el cuerpo de una persona.",
+      "source": "https://kotobank.jp/word/%E4%BD%93-90708",
+      "componentIds": [
+        "kana.ka",
+        "kana.ra",
+        "kana.da"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "Lectura y sentido cotejados en la referencia indicada; selección española/contexto pendientes de revisión humana."
+    },
+    {
+      "id": "word.ude",
+      "form": "うで",
+      "reading": "ude",
+      "meaning": "brazo",
+      "context": "En un esquema del cuerpo, うで nombra el brazo.",
+      "source": "https://kotobank.jp/word/%E8%85%95-34946",
+      "componentIds": [
+        "kana.u",
+        "kana.de"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "Lectura y sentido cotejados en la referencia indicada; selección española/contexto pendientes de revisión humana."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.word.karada",
+      "itemId": "word.karada",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.word.karada.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.writing.word.karada",
+      "itemId": "word.karada",
+      "kind": "writing",
+      "mode": "guided",
+      "objectiveId": "obj.word.karada.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.meaning.word.karada",
+      "itemId": "word.karada",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.karada.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.karada",
+      "itemId": "word.karada",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.karada.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.karada",
+      "itemId": "word.karada",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.karada.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.karada",
+      "itemId": "word.karada",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.karada.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.word.ude",
+      "itemId": "word.ude",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.word.ude.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.writing.word.ude",
+      "itemId": "word.ude",
+      "kind": "writing",
+      "mode": "guided",
+      "objectiveId": "obj.word.ude.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.meaning.word.ude",
+      "itemId": "word.ude",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.ude.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.ude",
+      "itemId": "word.ude",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.ude.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.ude",
+      "itemId": "word.ude",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.ude.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.ude",
+      "itemId": "word.ude",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.ude.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.karada.kana-decoding",
+      "itemId": "word.karada",
+      "unitId": "ud.fund.hiragana.d",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de からだ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de からだ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de からだ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.karada.written-form-production",
+      "itemId": "word.karada",
+      "unitId": "ud.fund.hiragana.d",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de からだ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de からだ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de からだ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.karada.lexical-meaning-retrieval",
+      "itemId": "word.karada",
+      "unitId": "ud.fund.hiragana.d",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de からだ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de からだ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de からだ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.ude.kana-decoding",
+      "itemId": "word.ude",
+      "unitId": "ud.fund.hiragana.d",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de うで; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de うで; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.ude.written-form-production",
+      "itemId": "word.ude",
+      "unitId": "ud.fund.hiragana.d",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de うで; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de うで; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.ude.lexical-meaning-retrieval",
+      "itemId": "word.ude",
+      "unitId": "ud.fund.hiragana.d",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de うで; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de うで; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.hiragana.d-application",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.mext.kana-chart",
+        "title": "文部科学省: ひらがなとカタカナ表",
+        "url": "https://www.nihongo-ews.mext.go.jp/contents_files/download/?cfid=403&content_id=861",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia institucional para formas kana y cuadro de dakuten/handakuten."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.ude",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.ude",
+        "url": "https://kotobank.jp/word/%E8%85%95-34946",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia consultada para lectura/sentido de うで; el contexto es redacción propia y requiere revisión humana."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.karada",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.karada",
+        "url": "https://kotobank.jp/word/%E4%BD%93-90708",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia consultada para lectura/sentido de からだ; el contexto es redacción propia y requiere revisión humana."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.hiragana.d-application.application",
+        "kind": "application",
+        "title": "Aplicación léxica en contexto",
+        "paragraphs": [
+          "Primero relaciona cada secuencia impresa con su lectura. Usa significado y contexto como apoyo; practica lectura, forma escrita y significado por separado.",
+          "La práctica guiada presenta apoyo; la tarea independiente se registra aparte. El teclado de romaji es un medio de entrada, no la respuesta escrita solicitada."
+        ],
+        "itemIds": [
+          "word.karada",
+          "word.ude"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.karada.kana-decoding",
+          "obj.word.karada.written-form-production",
+          "obj.word.karada.lexical-meaning-retrieval",
+          "obj.word.ude.kana-decoding",
+          "obj.word.ude.written-form-production",
+          "obj.word.ude.lexical-meaning-retrieval",
+          "obj.word.ude.kana-decoding",
+          "obj.word.ude.written-form-production",
+          "obj.word.ude.lexical-meaning-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.karada.context",
+            "itemId": "word.karada",
+            "context": "En una ficha del cuerpo, からだ nombra el cuerpo de una persona."
+          },
+          {
+            "id": "example.ude.context",
+            "itemId": "word.ude",
+            "context": "En un esquema del cuerpo, うで nombra el brazo."
+          }
+        ]
+      }
+    ]
+  }
+}

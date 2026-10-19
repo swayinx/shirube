@@ -1,0 +1,272 @@
+{
+  "schema": 1,
+  "lessonId": "curriculum.hiragana.k-recovery",
+  "lessonContent": {
+    "intro": "Observa か, き, く, け y sus lecturas; después recupera cada lectura sin modelo.",
+    "note": "Lectura visual de か・き・く・け por teclado; no cubre la fila K completa ni F.03.2."
+  },
+  "items": [
+    {
+      "id": "kana.ka",
+      "form": "か",
+      "reading": "ka",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "kana.ki",
+      "form": "き",
+      "reading": "ki",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "kana.ku",
+      "form": "く",
+      "reading": "ku",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "kana.ke",
+      "form": "け",
+      "reading": "ke",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.kana.ka.f032-k-recovery",
+      "itemId": "kana.ka",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.ka.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.ka.f032-k-recovery",
+      "itemId": "kana.ka",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.ka.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.ki.f032-k-recovery",
+      "itemId": "kana.ki",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.ki.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.ki.f032-k-recovery",
+      "itemId": "kana.ki",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.ki.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.ku.f032-k-recovery",
+      "itemId": "kana.ku",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.ku.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.ku.f032-k-recovery",
+      "itemId": "kana.ku",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.ku.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.ke.f032-k-recovery",
+      "itemId": "kana.ke",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.ke.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.ke.f032-k-recovery",
+      "itemId": "kana.ke",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.ke.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.kana.ka.kana-decoding",
+      "itemId": "kana.ka",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La fila K combina la consonante K con la vocal correspondiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.kana.ki.kana-decoding",
+      "itemId": "kana.ki",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La fila K combina la consonante K con la vocal correspondiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.kana.ku.kana-decoding",
+      "itemId": "kana.ku",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La fila K combina la consonante K con la vocal correspondiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    },
+    {
+      "id": "obj.kana.ke.kana-decoding",
+      "itemId": "kana.ke",
+      "unitId": "ud.fund.hiragana.k-y-aplicacion",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La fila K combina la consonante K con la vocal correspondiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; evidencia y contenido requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "curriculum.hiragana.k-recovery",
+    "review": {
+      "status": "draft",
+      "note": "Borrador; falta revisión lingüística y de fuente."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.starter-2022",
+        "title": "The Japan Foundation, IRODORI Japanese Online Course: Starter (A1)",
+        "url": "https://www.jpf.go.jp/e/project/japanese/teach/tsushin/news/202211.html",
+        "publishedAt": "2023-08",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "La introducción presenta cinco vocales japonesas y organiza los sonidos básicos mediante consonante + vocal.",
+          "IRODORI separa presentación/práctica de kana y muestra una tarea de escribir una palabra en hiragana con una imagen de casa; se usa como referencia de secuencia, no se copia su actividad."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "curriculum.hiragana.k-recovery.intro",
+        "kind": "explanation",
+        "title": "か・き・く・け → ka, ki, ku, ke",
+        "paragraphs": [
+          "か, き, く, け se leen ka, ki, ku, ke. Obsérvalos y después recupera sus lecturas sin modelo. La tarea mide lectura visual por teclado, no escucha, pronunciación ni trazo."
+        ],
+        "itemIds": [
+          "kana.ka",
+          "kana.ki",
+          "kana.ku",
+          "kana.ke"
+        ],
+        "introducedObjectiveIds": [
+          "obj.kana.ka.kana-decoding",
+          "obj.kana.ki.kana-decoding",
+          "obj.kana.ku.kana-decoding",
+          "obj.kana.ke.kana-decoding"
+        ]
+      }
+    ]
+  }
+}

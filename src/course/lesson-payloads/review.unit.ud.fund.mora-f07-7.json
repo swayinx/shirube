@@ -1,0 +1,173 @@
+{
+  "schema": 1,
+  "lessonId": "review.unit.ud.fund.mora-f07-7",
+  "review": true,
+  "lessonContent": {
+    "note": ""
+  },
+  "items": [
+    {
+      "id": "word.ai",
+      "form": "あい",
+      "reading": "ai",
+      "meaning": "amor",
+      "context": "El nombre de un sentimiento.",
+      "source": "https://www.japandict.com/愛",
+      "componentIds": [
+        "kana.a",
+        "kana.i"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "word.shashin",
+      "form": "しゃしん",
+      "reading": "shashin",
+      "meaning": "foto",
+      "meanings": [
+        "foto",
+        "fotografía"
+      ],
+      "context": "Imagen tomada con una cámara.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_c/MarugotoElementary1CompetencesVocabularyIndex2_EN.pdf",
+      "componentIds": [
+        "kana.sha",
+        "kana.shi",
+        "kana.n"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "kana.kya",
+      "form": "きゃ",
+      "reading": "kya",
+      "source": "temario-01-fundamentos.md#F-06",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "review.obj.word.ai.kana-structure-retrieval",
+      "itemId": "word.ai",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.ai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Separa あい en moras con el separador ・.",
+      "acceptedAnswers": [
+        "あ・い",
+        "あ い"
+      ]
+    },
+    {
+      "id": "review.obj.word.shashin.kana-structure-retrieval",
+      "itemId": "word.shashin",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.shashin.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Separa しゃしん en moras con el separador ・.",
+      "acceptedAnswers": [
+        "しゃ・し・ん",
+        "しゃ し ん"
+      ]
+    },
+    {
+      "id": "review.obj.kana.kya.kana-structure-retrieval",
+      "itemId": "kana.kya",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.kana.kya.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuántas moras ocupa きゃ? Es una combinación yōon con kana pequeño.",
+      "acceptedAnswers": [
+        "una mora",
+        "1 mora",
+        "cuenta una mora"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.ai.kana-structure-retrieval",
+      "itemId": "word.ai",
+      "unitId": "ud.fund.mora-f07-7",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.ai.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de la lectura visual de la forma fuente antes de segmentarla; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.shashin.kana-structure-retrieval",
+      "itemId": "word.shashin",
+      "unitId": "ud.fund.mora-f07-7",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.shashin.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de la lectura visual de la forma fuente antes de segmentarla; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.kana.kya.kana-structure-retrieval",
+      "itemId": "kana.kya",
+      "unitId": "ud.fund.mora-f07-7",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.kya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de la lectura visual de la forma fuente antes de segmentarla; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    }
+  ]
+}

@@ -1,0 +1,254 @@
+{
+  "schema": 1,
+  "lessonId": "lesson.n5num.price-inquiry-response",
+  "lessonContent": {
+    "intro": "Aprende a consultar el precio de artículos en mostrador y a expresar cantidades monetarias uniendo el cardinal con el sufijo えん.",
+    "note": "Ocultar modelos durante la recuperación. Se reutilizan exclusivamente números enseñados previamente sin cálculo mental."
+  },
+  "items": [
+    {
+      "id": "pattern.n5num.price-ask-ikura",
+      "form": "いくらですか",
+      "forms": [],
+      "reading": "ikuradesuka",
+      "meaning": "¿cuánto cuesta? (consulta de precio)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Fórmula cortés estándar para consultar el precio de un producto en mostrador.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5num.price-answer-300yen",
+      "form": "さんびゃくえん",
+      "forms": [],
+      "reading": "sanbyakuen",
+      "meaning": "300 yenes (precio con sufijo ～円)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Respuesta de precio uniendo el cardinal irregular 300 con el sufijo えん.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.n5num.price-ask-ikura",
+      "itemId": "pattern.n5num.price-ask-ikura",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5num.price-ask-ikura.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "En una tienda, ante el vendedor y usando trato cortés, pregunta en hiragana cuánto cuesta este cuaderno.",
+      "stimulus": "Cuaderno en una tienda; el vendedor espera una pregunta cortés de precio.",
+      "acceptedAnswers": [
+        "いくらですか"
+      ]
+    },
+    {
+      "id": "task.n5num.price-answer-300yen",
+      "itemId": "pattern.n5num.price-answer-300yen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5num.price-answer-300yen.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Te preguntan el precio de un cuaderno marcado en 300 円. Responde en hiragana combinando el cardinal irregular con el sufijo de moneda (えん).",
+      "stimulus": "300円",
+      "acceptedAnswers": [
+        "さんびゃくえん"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.n5num.price-ask-ikura.written-structure-retrieval",
+      "itemId": "pattern.n5num.price-ask-ikura",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana い."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana く."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana ら."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana sonoro で."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana す."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana か."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5num.price-answer-300yen.written-structure-retrieval",
+      "itemId": "pattern.n5num.price-answer-300yen",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana さ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana sonoro び."
+        },
+        {
+          "objectiveId": "obj.kana.bya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y estructurar el yōon びゃ."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana く."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana え."
+        },
+        {
+          "objectiveId": "obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recupera primero el cardinal correspondiente antes de producir su precio con 円."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "lesson.n5num.price-inquiry-response",
+    "review": {
+      "status": "draft",
+      "note": "Revisión humana pendiente."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.shirube.temario.n5-numbers-prices",
+        "title": "Shirube, temario N5–N4, capítulo N5.05: Números, cantidad y contadores de uso inmediato",
+        "url": "temario-02-n5-n4.md#N5-05",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "N5.05 abarca cardinales (.1), contadores (.2-.5) y precios/cuantificación (.6).",
+          "Este paquete funcional aísla honestamente N5.05.1 y N5.05.6, dejando contadores .2-.5 formalmente diferidos."
+        ]
+      },
+      {
+        "id": "source.jpf.marugoto.starter.wordbook",
+        "title": "The Japan Foundation, Marugoto Starter A1, Wordbook",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterWordbook_EN.pdf",
+        "publishedAt": "2013",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "PDF p. 80: tabla de cardinales 1–9, decenas, centenas con irregularidades (300 さんびゃく, 600 ろっぴゃく, 800 はっぴゃく), millares con irregularidades (1.000 せん, 3.000 さんぜん, 8.000 はっせん) y unidades superiores (10.000 いちまん, 20.000 にまん).",
+          "PDF p. 74: compras, precios, interrogativo いくら y sufijo monetario ～円 (～えん).",
+          "PDF p. 79, tabla 「りょう」: たくさん (takusan), “a lot”; fuente del ítem de cuantificación imprecisa."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.starter.grammar",
+        "title": "The Japan Foundation, IRODORI Starter (入門), Grammar Notes (Grammar_all.pdf)",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "PDF p. 15 = L6-18: pedir y consultar cantidades y precios en situaciones de compra y mostrador."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "step.n5num.price-inquiry-response.explanation",
+        "kind": "explanation",
+        "title": "Preguntar y responder precios con いくら y ～円",
+        "paragraphs": [
+          "Para preguntar el precio de un artículo en una tienda o restaurante se usa el interrogativo いくら. En el intercambio cortés con un vendedor se usa いくらですか (¿cuánto cuesta?). Este borrador solo evalúa esa forma completa; no acepta el fragmento いくら sin contexto que lo justifique.",
+          "Para indicar el precio se toma el número cardinal y se le añade el sufijo de moneda 円 (えん). Si el artículo cuesta 300 円, combinamos el cardinal irregular 300 (さんびゃく) con えん, obteniendo さんびゃくえん. No se requiere cálculo mental ni operaciones adicionales."
+        ],
+        "itemIds": [
+          "pattern.n5num.price-ask-ikura",
+          "pattern.n5num.price-answer-300yen"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n5num.price-ask-ikura.written-structure-retrieval",
+          "obj.pattern.n5num.price-answer-300yen.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.n5num.price.ask",
+            "itemId": "pattern.n5num.price-ask-ikura",
+            "context": "Pregunta cortés al vendedor de una tienda: いくらですか。"
+          },
+          {
+            "id": "example.n5num.price.300yen",
+            "itemId": "pattern.n5num.price-answer-300yen",
+            "context": "Precio de cuaderno: 300円 se expresa さんびゃくえん."
+          }
+        ]
+      }
+    ]
+  }
+}

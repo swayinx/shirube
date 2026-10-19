@@ -1,0 +1,208 @@
+{
+  "schema": 1,
+  "lessonId": "batch.hiragana.r-application",
+  "lessonContent": {
+    "intro": "Lee cada palabra, produce su forma escrita y recupera su significado como objetivos separados.",
+    "note": "Esta aplicación solo se habilita cuando se han observado las recuperaciones independientes de todos los kana que requiere."
+  },
+  "items": [
+    {
+      "id": "word.risu",
+      "form": "りす",
+      "reading": "risu",
+      "meaning": "ardilla",
+      "context": "En una lista de animales, esta forma nombra una ardilla.",
+      "source": "https://kotobank.jp/word/栗鼠-486242",
+      "componentIds": [
+        "kana.ri",
+        "kana.su"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.reading.word.risu",
+      "itemId": "word.risu",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.risu.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.risu",
+      "itemId": "word.risu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.risu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.risu",
+      "itemId": "word.risu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.risu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.risu.kana-decoding",
+      "itemId": "word.risu",
+      "unitId": "ud.fund.hiragana.r",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.risu: kana.ri; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.risu: kana.su; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.risu.written-form-production",
+      "itemId": "word.risu",
+      "unitId": "ud.fund.hiragana.r",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.risu: kana.ri; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.risu: kana.su; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.risu.lexical-meaning-retrieval",
+      "itemId": "word.risu",
+      "unitId": "ud.fund.hiragana.r",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.risu: kana.ri; compuerta provisional de lectura observada."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Componente escrito de word.risu: kana.su; compuerta provisional de lectura observada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.hiragana.r-application",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jpf.kana-intro",
+        "title": "日本語かな入門（英語版）",
+        "url": "https://www.jpf.go.jp/j/urawa/j_rsorcs/m_book03.html",
+        "publishedAt": "2023",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Fuente de secuencia: lecciones 2 y 3 presentan filas S/T/N/H/M/Y/R/W, を y ん; no se copian páginas ni ejercicios."
+        ]
+      },
+      {
+        "id": "source.mext.hiragana-chart",
+        "title": "文部科学省: 生活者としての外国人のための日本語教育プログラム ひらがな表",
+        "url": "https://www.mext.go.jp/a_menu/nihongo_kyoiku/kyoiku/seikatsusha/h25_nihongo_program_a/pdf/a_8.pdf",
+        "publishedAt": "2013",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia primaria para grafías kana y como banco de candidatos léxicos visibles en el cuadro; cada acepción sigue pendiente de revisión."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.risu",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.risu",
+        "url": "https://kotobank.jp/word/栗鼠-486242",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia lexicográfica para comprobar lectura y sentidos de word.risu; uso didáctico pendiente de revisión humana."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.hiragana.r-application.application",
+        "kind": "application",
+        "title": "Lee y aplica en palabras",
+        "paragraphs": [
+          "Combina los signos que conoces para leer estas palabras. Observa también su significado y el contexto; después responderás sobre la lectura, la forma y el significado por separado.",
+          "Cuando se pida la forma, escribe la palabra en hiragana: el teclado convierte el romaji. Cuando se pida el significado, responde en español."
+        ],
+        "itemIds": [
+          "word.risu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.risu.kana-decoding",
+          "obj.word.risu.written-form-production",
+          "obj.word.risu.lexical-meaning-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.word.risu.context",
+            "itemId": "word.risu",
+            "context": "En una lista de animales, esta forma nombra una ardilla."
+          }
+        ]
+      }
+    ]
+  }
+}

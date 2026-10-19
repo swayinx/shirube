@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "lessonId": "lesson.n5time.calendar",
+  "lessonContent": {
+    "intro": "Ubica días en el calendario y distingue entre días fijos y expresiones relativas que no llevan partícula に.",
+    "note": "Ocultar modelos durante la recuperación. No se exige kanji en esta fase de producción kana."
+  },
+  "items": [
+    {
+      "id": "pattern.n5time.calendar-day",
+      "form": "すいようび",
+      "forms": [],
+      "reading": "suiyoubi",
+      "meaning": "miércoles",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Día de la semana fijado en una entrada de calendario.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.relative-day",
+      "form": "あした",
+      "forms": [],
+      "reading": "ashita",
+      "meaning": "mañana (día siguiente)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Adverbio temporal relativo que se usa sin partícula de tiempo に.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.n5time.calendar-day",
+      "itemId": "pattern.n5time.calendar-day",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5time.calendar-day.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana el día de la semana correspondiente al miércoles en el calendario.",
+      "stimulus": "miercoles",
+      "acceptedAnswers": [
+        "すいようび"
+      ]
+    },
+    {
+      "id": "task.n5time.relative-day",
+      "itemId": "pattern.n5time.relative-day",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5time.relative-day.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la referencia temporal para 'mañana', sin añadir ninguna partícula.",
+      "stimulus": "manana",
+      "acceptedAnswers": [
+        "あした"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.n5time.calendar-day.written-structure-retrieval",
+      "itemId": "pattern.n5time.calendar-day",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.2",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana す."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana い."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana よ."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana う."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana び."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.relative-day.written-structure-retrieval",
+      "itemId": "pattern.n5time.relative-day",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.2",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma あした exige decodificar y escribir el kana あ."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma あした exige decodificar y escribir el kana し."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma あした exige decodificar y escribir el kana た."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "lesson.n5time.calendar",
+    "review": {
+      "status": "draft",
+      "note": "Revisión humana pendiente."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.shirube.temario.n5-time-agenda",
+        "title": "Shirube, temario N5–N4, capítulo N5.06: Tiempo, calendario y horarios",
+        "url": "temario-02-n5-n4.md#N5-06",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "N5.06 abarca reloj y minutos (.1), calendario y días relativos (.2), partícula に puntual (.3), duración sin に (.4), secuencia から/まで y ごろ (.5), y concertación de horarios (.6).",
+          "Los identificadores editoriales constituyen un índice analítico y no imponen lecciones unitarias rígidas."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.starter.grammar",
+        "title": "The Japan Foundation, IRODORI Starter (入門), Grammar Notes (Grammar_all.pdf)",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "PDF p. 26 = L9-16, nota 1: marcación de punto temporal con partícula に (7時に起きます; 5時に起きます).",
+          "PDF p. 26 = L9-16, nota 2: aproximación horaria con ごろ sin partícula に (consultada como contraste gramatical; ごろ queda formalmente excluido de la evaluación de este lote).",
+          "PDF p. 26 = L9-16, nota 3: intervalo temporal con から y まで (12時から1時まで).",
+          "PDF p. 27 = L9-17: acuerdo sobre día y hora con いいです / いいですよ y rechazo cortés indirecto con ちょっと…."
+        ]
+      },
+      {
+        "id": "source.jpf.marugoto.starter.wordbook",
+        "title": "The Japan Foundation, Marugoto Starter A1, Wordbook",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterWordbook_EN.pdf",
+        "publishedAt": "2013",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "PDF p. 76: días de la semana (げつようび〜にちようび) y expresiones relativas (おととい, きのう, きょう, あした, あさって, まいにち).",
+          "PDF p. 77: meses del año (1月〜12月) y semanas relativas (せんしゅう, こんしゅう, らいしゅう).",
+          "PDF p. 78: horas 1〜12 (con lecturas irregulares よじ, しちじ, くじ), media hora ～はん y pregunta なんじ."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.elementary1.grammar",
+        "title": "The Japan Foundation, IRODORI Elementary 1 (初級1), Textbook (Y_all.pdf)",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_all.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "Lección 7 (pp. 98–110, Can-do 20–21): acuerdo y consulta de horarios de encuentro (待ち合わせの時間、6時はどうですか？); uso del sustantivo y contador 時間 para gestión de tiempo.",
+          "Distinción sistemática entre momento puntual con に y construcciones temporales de duración/adverbiales directas sin partícula に."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "step.n5time.calendar.explanation",
+        "kind": "explanation",
+        "title": "Días de la semana y referencias relativas",
+        "paragraphs": [
+          "Los días de la semana terminan en 曜日 (ようび): げつようび (lunes), かようび (martes), すいようび (miércoles), もくようび (jueves), きんようび (viernes), どようび (sábado), にちようび (domingo).",
+          "Las referencias temporales relativas al momento del habla, como 今日 (きょう), 明日 (あした), 昨日 (きのう) y 毎日 (まいにち), actúan como adverbios directos y NO llevan la partícula に."
+        ],
+        "itemIds": [
+          "pattern.n5time.calendar-day",
+          "pattern.n5time.relative-day"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n5time.calendar-day.written-structure-retrieval",
+          "obj.pattern.n5time.relative-day.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.n5time.calendar.suiyoubi",
+            "itemId": "pattern.n5time.calendar-day",
+            "context": "Entrada de reunión: miércoles se expresa すいようび."
+          },
+          {
+            "id": "example.n5time.calendar.ashita",
+            "itemId": "pattern.n5time.relative-day",
+            "context": "Referencia relativa: mañana se expresa あした sin partícula に."
+          }
+        ]
+      }
+    ]
+  }
+}

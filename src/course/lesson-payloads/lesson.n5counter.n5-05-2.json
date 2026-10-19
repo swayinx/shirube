@@ -1,0 +1,372 @@
+{
+  "schema": 1,
+  "lessonId": "lesson.n5counter.n5-05-2",
+  "lessonContent": {
+    "intro": "Estudia cada forma antes de recuperarla.",
+    "note": "Una respuesta por tarea; hiragana por teclado."
+  },
+  "items": [
+    {
+      "id": "pattern.n5counter.people.1",
+      "form": "ひとり",
+      "reading": "ひとり",
+      "meaning": "～人: una persona",
+      "context": "Una persona está en el grupo. Escribe cuántas personas son.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.people.2",
+      "form": "ふたり",
+      "reading": "ふたり",
+      "meaning": "～人: dos personas",
+      "context": "Dos amistades están en el grupo. Escribe cuántas personas son.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.age.3",
+      "form": "さんさい",
+      "reading": "さんさい",
+      "meaning": "～さい: tres años",
+      "context": "La persona tiene tres años. Escribe la edad con contador.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.age.10",
+      "form": "じゅっさい",
+      "reading": "じゅっさい",
+      "meaning": "～さい: diez años",
+      "context": "La persona tiene diez años. Escribe la edad con contador.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.n5counter.people.1",
+      "itemId": "pattern.n5counter.people.1",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.people.1",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Una persona está en el grupo. Escribe cuántas personas son.",
+      "stimulus": "Una persona está en el grupo. Escribe cuántas personas son.",
+      "acceptedAnswers": [
+        "ひとり"
+      ]
+    },
+    {
+      "id": "task.n5counter.people.2",
+      "itemId": "pattern.n5counter.people.2",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.people.2",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Dos amistades están en el grupo. Escribe cuántas personas son.",
+      "stimulus": "Dos amistades están en el grupo. Escribe cuántas personas son.",
+      "acceptedAnswers": [
+        "ふたり"
+      ]
+    },
+    {
+      "id": "task.n5counter.age.3",
+      "itemId": "pattern.n5counter.age.3",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.age.3",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "La persona tiene tres años. Escribe la edad con contador.",
+      "stimulus": "La persona tiene tres años. Escribe la edad con contador.",
+      "acceptedAnswers": [
+        "さんさい"
+      ]
+    },
+    {
+      "id": "task.n5counter.age.10",
+      "itemId": "pattern.n5counter.age.10",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.age.10",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "La persona tiene diez años. Escribe la edad con contador.",
+      "stimulus": "La persona tiene diez años. Escribe la edad con contador.",
+      "acceptedAnswers": [
+        "じゅっさい"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.n5counter.people.1",
+      "itemId": "pattern.n5counter.people.1",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ひ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana と que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana り que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.people.2",
+      "itemId": "pattern.n5counter.people.2",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.fu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ふ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana た que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana り que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.age.3",
+      "itemId": "pattern.n5counter.age.3",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana さ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ん que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana い que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.age.10",
+      "itemId": "pattern.n5counter.age.10",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ju.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana じゅ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.pattern.f07.tsusmall.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Reconoce el sokuon っ incluido en la forma escrita."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana さ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana い que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "lesson.n5counter.n5-05-2",
+    "review": {
+      "status": "draft",
+      "note": "Enseñanza pendiente de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "marugoto-starter-a1-wordbook",
+        "title": "Marugoto Starter A1 Wordbook",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterWordbook_EN.pdf",
+        "accessedAt": "2026-10-18",
+        "claims": [
+          "Tabla impresa p.81, contadores seleccionados e interrogativos; referencia de alcance, no licencia."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.n5counter.people.1",
+        "kind": "explanation",
+        "title": "～人: una persona",
+        "paragraphs": [
+          "Una persona está en el grupo. Escribe cuántas personas son. La forma que se enseña es ひとり."
+        ],
+        "itemIds": [
+          "pattern.n5counter.people.1"
+        ],
+        "introducedObjectiveIds": [
+          "obj.n5counter.people.1"
+        ],
+        "examples": [
+          {
+            "id": "teach.n5counter.people.1.example",
+            "itemId": "pattern.n5counter.people.1",
+            "context": "Una persona está en el grupo. Escribe cuántas personas son.",
+            "note": "Modelo: ひとり"
+          }
+        ]
+      },
+      {
+        "id": "teach.n5counter.people.2",
+        "kind": "explanation",
+        "title": "～人: dos personas",
+        "paragraphs": [
+          "Dos amistades están en el grupo. Escribe cuántas personas son. La forma que se enseña es ふたり."
+        ],
+        "itemIds": [
+          "pattern.n5counter.people.2"
+        ],
+        "introducedObjectiveIds": [
+          "obj.n5counter.people.2"
+        ],
+        "examples": [
+          {
+            "id": "teach.n5counter.people.2.example",
+            "itemId": "pattern.n5counter.people.2",
+            "context": "Dos amistades están en el grupo. Escribe cuántas personas son.",
+            "note": "Modelo: ふたり"
+          }
+        ]
+      },
+      {
+        "id": "teach.n5counter.age.3",
+        "kind": "explanation",
+        "title": "～さい: tres años",
+        "paragraphs": [
+          "La persona tiene tres años. Escribe la edad con contador. La forma que se enseña es さんさい."
+        ],
+        "itemIds": [
+          "pattern.n5counter.age.3"
+        ],
+        "introducedObjectiveIds": [
+          "obj.n5counter.age.3"
+        ],
+        "examples": [
+          {
+            "id": "teach.n5counter.age.3.example",
+            "itemId": "pattern.n5counter.age.3",
+            "context": "La persona tiene tres años. Escribe la edad con contador.",
+            "note": "Modelo: さんさい"
+          }
+        ]
+      },
+      {
+        "id": "teach.n5counter.age.10",
+        "kind": "explanation",
+        "title": "～さい: diez años",
+        "paragraphs": [
+          "La persona tiene diez años. Escribe la edad con contador. La forma que se enseña es じゅっさい."
+        ],
+        "itemIds": [
+          "pattern.n5counter.age.10"
+        ],
+        "introducedObjectiveIds": [
+          "obj.n5counter.age.10"
+        ],
+        "examples": [
+          {
+            "id": "teach.n5counter.age.10.example",
+            "itemId": "pattern.n5counter.age.10",
+            "context": "La persona tiene diez años. Escribe la edad con contador.",
+            "note": "Modelo: じゅっさい"
+          }
+        ]
+      }
+    ]
+  }
+}

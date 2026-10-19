@@ -1,0 +1,539 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.communication.greetings",
+  "lessonContent": {
+    "intro": "En esta lección eliges saludos escritos según el momento del día.",
+    "note": "Todo el recorrido y la comprobación son escritos. No se evalúan escucha, habla, pronunciación ni trazo manual. Las pistas y correcciones no cuentan como recuperación independiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.ohayou",
+      "form": "おはようございます",
+      "reading": "ohayou gozaimasu",
+      "meaning": "saludo de la mañana",
+      "context": "Respuesta escrita al llegar por la mañana.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.o",
+        "kana.ha",
+        "kana.yo",
+        "kana.u",
+        "kana.go",
+        "kana.za",
+        "kana.i",
+        "kana.ma",
+        "kana.su"
+      ]
+    },
+    {
+      "id": "word.n5.konnichiwa",
+      "form": "こんにちは",
+      "reading": "konnichiwa",
+      "meaning": "saludo de día",
+      "context": "Saludo escrito en un encuentro diurno.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.ko",
+        "kana.n",
+        "kana.ni",
+        "kana.chi",
+        "kana.ha"
+      ]
+    },
+    {
+      "id": "word.n5.konbanwa",
+      "form": "こんばんは",
+      "reading": "konbanwa",
+      "meaning": "saludo de la tarde/noche",
+      "context": "Saludo escrito en un encuentro por la noche.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.ko",
+        "kana.n",
+        "kana.ba",
+        "kana.n",
+        "kana.ha"
+      ]
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.meaning.word.n5.ohayou.greetings",
+      "itemId": "word.n5.ohayou",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.ohayou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma japonesa y escribe su significado según la situación indicada."
+    },
+    {
+      "id": "independent.writing.word.n5.ohayou.greetings",
+      "itemId": "word.n5.ohayou",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.ohayou.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Desde su función en la escena, escribe la expresión o palabra japonesa completa."
+    },
+    {
+      "id": "independent.meaning.word.n5.konnichiwa.greetings",
+      "itemId": "word.n5.konnichiwa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.konnichiwa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma japonesa y escribe su significado según la situación indicada."
+    },
+    {
+      "id": "independent.writing.word.n5.konnichiwa.greetings",
+      "itemId": "word.n5.konnichiwa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.konnichiwa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Desde su función en la escena, escribe la expresión o palabra japonesa completa."
+    },
+    {
+      "id": "independent.meaning.word.n5.konbanwa.greetings",
+      "itemId": "word.n5.konbanwa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.konbanwa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma japonesa y escribe su significado según la situación indicada."
+    },
+    {
+      "id": "independent.writing.word.n5.konbanwa.greetings",
+      "itemId": "word.n5.konbanwa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.konbanwa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Desde su función en la escena, escribe la expresión o palabra japonesa completa."
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.ohayou.lexical-meaning-retrieval",
+      "itemId": "word.n5.ohayou",
+      "unitId": "ud.n5.communication",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.za.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.ohayou.written-form-production",
+      "itemId": "word.n5.ohayou",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.za.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar おはようございます primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.konnichiwa.lexical-meaning-retrieval",
+      "itemId": "word.n5.konnichiwa",
+      "unitId": "ud.n5.communication",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんにちは primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんにちは primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんにちは primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんにちは primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんにちは primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.konnichiwa.written-form-production",
+      "itemId": "word.n5.konnichiwa",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんにちは primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんにちは primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんにちは primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんにちは primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんにちは primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.konbanwa.lexical-meaning-retrieval",
+      "itemId": "word.n5.konbanwa",
+      "unitId": "ud.n5.communication",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんばんは primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんばんは primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんばんは primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんばんは primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.konbanwa.written-form-production",
+      "itemId": "word.n5.konbanwa",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんばんは primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんばんは primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんばんは primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar こんばんは primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.communication.greetings",
+    "steps": [
+      {
+        "id": "n5.communication.greetings.model",
+        "kind": "explanation",
+        "title": "Contenido y modelos",
+        "paragraphs": [
+          "Elige una fórmula escrita para saludarse; el escenario debe dejar claro el momento del día. Las expresiones se limitan a las formas que aparecen en el inventario de esta lección.",
+          "Lee el modelo en su contexto; cada tarea separa vocabulario y construcción para que un intento no reciba crédito doble. La respuesta debe salir de la función comunicativa indicada en la escena; la escritura no demuestra pronunciación ni comprensión auditiva."
+        ],
+        "itemIds": [
+          "word.n5.ohayou",
+          "word.n5.konnichiwa",
+          "word.n5.konbanwa"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.ohayou.lexical-meaning-retrieval",
+          "obj.word.n5.ohayou.written-form-production",
+          "obj.word.n5.konnichiwa.lexical-meaning-retrieval",
+          "obj.word.n5.konnichiwa.written-form-production",
+          "obj.word.n5.konbanwa.lexical-meaning-retrieval",
+          "obj.word.n5.konbanwa.written-form-production"
+        ],
+        "examples": [
+          {
+            "id": "example.batch.n5.communication.greetings.ohayou",
+            "itemId": "word.n5.ohayou",
+            "context": "Respuesta escrita al llegar por la mañana."
+          },
+          {
+            "id": "example.batch.n5.communication.greetings.konnichiwa",
+            "itemId": "word.n5.konnichiwa",
+            "context": "Saludo escrito en un encuentro diurno."
+          },
+          {
+            "id": "example.batch.n5.communication.greetings.konbanwa",
+            "itemId": "word.n5.konbanwa",
+            "context": "Saludo escrito en un encuentro por la noche."
+          }
+        ]
+      },
+      {
+        "id": "n5.communication.greetings.application",
+        "kind": "application",
+        "title": "Recupera por escrito en otra situación",
+        "paragraphs": [
+          "Escribe una respuesta breve a partir de la escena, sin elegir entre opciones. Usa la alternativa natural declarada cuando el contexto la permita.",
+          "Las tareas independientes y sus repasos conservan la consigna, la escena y las respuestas aceptadas. La ayuda y la corrección quedan separadas de la recuperación independiente."
+        ],
+        "itemIds": [
+          "word.n5.ohayou",
+          "word.n5.konnichiwa",
+          "word.n5.konbanwa"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.ohayou.lexical-meaning-retrieval",
+          "obj.word.n5.ohayou.written-form-production",
+          "obj.word.n5.konnichiwa.lexical-meaning-retrieval",
+          "obj.word.n5.konnichiwa.written-form-production",
+          "obj.word.n5.konbanwa.lexical-meaning-retrieval",
+          "obj.word.n5.konbanwa.written-form-production"
+        ],
+        "examples": [
+          {
+            "id": "example.batch.n5.communication.greetings.application",
+            "itemId": "word.n5.ohayou",
+            "context": "Aplica la misma forma en una escena nueva que indica propósito y relación entre interlocutores."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.n5-communication-l1",
+        "title": "The Japan Foundation, IRODORI Starter, Lesson 1",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L01.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L1-1 presenta saludos ligados a momentos del día; L1-7 incluye fórmulas de agradecimiento y disculpa en situaciones. Las expresiones no se tratan como sinónimos universales ni prueban pronunciación."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+    }
+  }
+}

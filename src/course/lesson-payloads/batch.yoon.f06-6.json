@@ -1,0 +1,361 @@
+{
+  "schema": 1,
+  "lessonId": "batch.yoon.f06-6",
+  "lessonContent": {
+    "intro": "El inventario estándar combina bases de la fila い con ゃ/ゅ/ょ pequeñas. Comprueba también secuencias que quedan fuera.",
+    "note": "く/ぐ y て/で no forman yōon estándar en esta clasificación. No se afirma imposibilidad absoluta para usos extendidos o préstamos."
+  },
+  "items": [
+    {
+      "id": "kana.ku",
+      "form": "く",
+      "reading": "ku",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "kana.gu",
+      "form": "ぐ",
+      "reading": "gu",
+      "source": "temario-01-fundamentos.md#F-05",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.te",
+      "form": "て",
+      "reading": "te",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.de",
+      "form": "で",
+      "reading": "de",
+      "source": "temario-01-fundamentos.md#F-05",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.kya",
+      "form": "きゃ",
+      "reading": "kya",
+      "source": "temario-01-fundamentos.md#F-06",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "kana.sha",
+      "form": "しゃ",
+      "reading": "sha",
+      "source": "temario-01-fundamentos.md#F-06",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.base-vowel",
+      "itemId": "kana.kya",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.structure.yoon-standard.base-vowel",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué vocal tiene la base estándar antes de ゃ/ゅ/ょ?",
+      "stimulus": "い + ゃ/ゅ/ょ",
+      "acceptedAnswers": [
+        "i",
+        "vocal i",
+        "い"
+      ]
+    },
+    {
+      "id": "independent.short-answer.small-kana",
+      "itemId": "kana.sha",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.structure.yoon-standard.small-kana",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué tamaño tienen ゃ/ゅ/ょ dentro del yōon estándar?",
+      "stimulus": "ゃ/ゅ/ょ",
+      "acceptedAnswers": [
+        "pequeños",
+        "pequeño",
+        "kana pequeño"
+      ]
+    },
+    {
+      "id": "independent.short-answer.ku",
+      "itemId": "kana.ku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.structure.yoon-exclusion.ku",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué vocal tiene la base く, que queda fuera de este patrón estándar?",
+      "stimulus": "く + ゃ/ゅ/ょ",
+      "acceptedAnswers": [
+        "u",
+        "vocal u",
+        "う"
+      ]
+    },
+    {
+      "id": "independent.short-answer.gu",
+      "itemId": "kana.gu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.structure.yoon-exclusion.gu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué vocal tiene la base ぐ, que queda fuera de este patrón estándar?",
+      "stimulus": "ぐ + ゃ/ゅ/ょ",
+      "acceptedAnswers": [
+        "u",
+        "vocal u",
+        "う"
+      ]
+    },
+    {
+      "id": "independent.short-answer.te",
+      "itemId": "kana.te",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.structure.yoon-exclusion.te",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué vocal tiene la base て, que queda fuera de este patrón estándar?",
+      "stimulus": "て + ゃ/ゅ/ょ",
+      "acceptedAnswers": [
+        "e",
+        "vocal e",
+        "え"
+      ]
+    },
+    {
+      "id": "independent.short-answer.de",
+      "itemId": "kana.de",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.structure.yoon-exclusion.de",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué vocal tiene la base で, que queda fuera de este patrón estándar?",
+      "stimulus": "で + ゃ/ゅ/ょ",
+      "acceptedAnswers": [
+        "e",
+        "vocal e",
+        "え"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.structure.yoon-standard.base-vowel",
+      "itemId": "kana.kya",
+      "unitId": "ud.fund.hiragana.yoon-f06-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.structure.yoon-standard.small-kana",
+      "itemId": "kana.sha",
+      "unitId": "ud.fund.hiragana.yoon-f06-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.structure.yoon-exclusion.ku",
+      "itemId": "kana.ku",
+      "unitId": "ud.fund.hiragana.yoon-f06-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.structure.yoon-exclusion.gu",
+      "itemId": "kana.gu",
+      "unitId": "ud.fund.hiragana.yoon-f06-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.structure.yoon-exclusion.te",
+      "itemId": "kana.te",
+      "unitId": "ud.fund.hiragana.yoon-f06-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.structure.yoon-exclusion.de",
+      "itemId": "kana.de",
+      "unitId": "ud.fund.hiragana.yoon-f06-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.yoon.f06-6",
+    "steps": [
+      {
+        "id": "f06-6.standard",
+        "kind": "contrast",
+        "title": "Base estándar y exclusiones",
+        "paragraphs": [
+          "El patrón estándar combina bases de la fila い con ゃ/ゅ/ょ de tamaño pequeño. Recupera la vocal de la base y el tamaño de esos kana.",
+          "く/ぐ tienen base en u y て/で en e; esos grupos quedan fuera del inventario estándar de yōon. Esto no declara imposibles todos los usos extendidos o préstamos."
+        ],
+        "itemIds": [
+          "kana.ku",
+          "kana.gu",
+          "kana.te",
+          "kana.de",
+          "kana.kya",
+          "kana.sha"
+        ],
+        "introducedObjectiveIds": [
+          "obj.structure.yoon-standard.base-vowel",
+          "obj.structure.yoon-standard.small-kana",
+          "obj.structure.yoon-exclusion.ku",
+          "obj.structure.yoon-exclusion.gu",
+          "obj.structure.yoon-exclusion.te",
+          "obj.structure.yoon-exclusion.de"
+        ],
+        "examples": [
+          {
+            "id": "example.f06-6.base-vowel",
+            "itemId": "kana.kya",
+            "context": "きゃ: base relacionada con い, clasificada frente al patrón estándar.",
+            "note": "La regla describe el inventario estándar; no afirma imposibilidad absoluta para usos extendidos o préstamos."
+          },
+          {
+            "id": "example.f06-6.small-kana",
+            "itemId": "kana.sha",
+            "context": "しゃ: base relacionada con pequeños, clasificada frente al patrón estándar.",
+            "note": "La regla describe el inventario estándar; no afirma imposibilidad absoluta para usos extendidos o préstamos."
+          },
+          {
+            "id": "example.f06-6.ku",
+            "itemId": "kana.ku",
+            "context": "く: base relacionada con u, clasificada frente al patrón estándar.",
+            "note": "La regla describe el inventario estándar; no afirma imposibilidad absoluta para usos extendidos o préstamos."
+          },
+          {
+            "id": "example.f06-6.gu",
+            "itemId": "kana.gu",
+            "context": "ぐ: base relacionada con u, clasificada frente al patrón estándar.",
+            "note": "La regla describe el inventario estándar; no afirma imposibilidad absoluta para usos extendidos o préstamos."
+          },
+          {
+            "id": "example.f06-6.te",
+            "itemId": "kana.te",
+            "context": "て: base relacionada con e, clasificada frente al patrón estándar.",
+            "note": "La regla describe el inventario estándar; no afirma imposibilidad absoluta para usos extendidos o préstamos."
+          },
+          {
+            "id": "example.f06-6.de",
+            "itemId": "kana.de",
+            "context": "で: base relacionada con e, clasificada frente al patrón estándar.",
+            "note": "La regla describe el inventario estándar; no afirma imposibilidad absoluta para usos extendidos o préstamos."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.yoon-chart",
+        "title": "The Japan Foundation, IRODORI — Hiragana chart",
+        "url": "https://www.irodori-online.jpf.go.jp/a1/introduction/02-008-16-01/",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Tabla institucional para contrastar las 33 formas estándar de yōon y las filas base; ぢ queda fuera del conjunto estándar de este lote."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.kana-pdf",
+        "title": "The Japan Foundation, IRODORI — Kana table",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/Kana_all.pdf",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Referencia primaria visual del inventario kana y combinaciones con ゃ/ゅ/ょ; no se afirma que sean los únicos usos extendidos posibles."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+    }
+  }
+}

@@ -1,0 +1,395 @@
+{
+  "schema": 1,
+  "lessonId": "batch.yoon.f06-2-application",
+  "lessonContent": {
+    "intro": "Estas palabras del índice léxico de Marugoto contienen ゃ/ゅ pequeños. Lee las formas y aprende sus sentidos candidatos en español.",
+    "note": "Las traducciones foto/fotografía y pasatiempo/afición son paráfrasis candidatas pendientes de revisión. No se pregunta por los kanji. Teclado como medio no acredita destreza."
+  },
+  "items": [
+    {
+      "id": "word.shashin",
+      "form": "しゃしん",
+      "reading": "shashin",
+      "meaning": "foto",
+      "meanings": [
+        "foto",
+        "fotografía"
+      ],
+      "context": "Imagen tomada con una cámara.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_c/MarugotoElementary1CompetencesVocabularyIndex2_EN.pdf",
+      "componentIds": [
+        "kana.sha",
+        "kana.shi",
+        "kana.n"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "word.shumi",
+      "form": "しゅみ",
+      "reading": "shumi",
+      "meaning": "pasatiempo",
+      "meanings": [
+        "pasatiempo",
+        "afición",
+        "hobby"
+      ],
+      "context": "Actividad que alguien disfruta en su tiempo libre.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_c/MarugotoElementary1CompetencesVocabularyIndex2_EN.pdf",
+      "componentIds": [
+        "kana.shu",
+        "kana.mi"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.word.shashin",
+      "itemId": "word.shashin",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.word.shashin.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.shashin",
+      "itemId": "word.shashin",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.shashin.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.shashin",
+      "itemId": "word.shashin",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.shashin.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la palabra a partir de su significado.",
+      "stimulus": "foto"
+    },
+    {
+      "id": "independent.meaning.word.shashin",
+      "itemId": "word.shashin",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.shashin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.word.shumi",
+      "itemId": "word.shumi",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.word.shumi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.shumi",
+      "itemId": "word.shumi",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.shumi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.shumi",
+      "itemId": "word.shumi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.shumi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la palabra a partir de su significado.",
+      "stimulus": "pasatiempo"
+    },
+    {
+      "id": "independent.meaning.word.shumi",
+      "itemId": "word.shumi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.shumi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.shashin.kana-decoding",
+      "itemId": "word.shashin",
+      "unitId": "ud.fund.hiragana.yoon-f06-2",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.sha; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.shi; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.n; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.word.shashin.written-form-production",
+      "itemId": "word.shashin",
+      "unitId": "ud.fund.hiragana.yoon-f06-2",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.sha; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.shi; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.n; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.word.shashin.lexical-meaning-retrieval",
+      "itemId": "word.shashin",
+      "unitId": "ud.fund.hiragana.yoon-f06-2",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.sha; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.shi; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.n; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.word.shumi.kana-decoding",
+      "itemId": "word.shumi",
+      "unitId": "ud.fund.hiragana.yoon-f06-2",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.shu; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.mi; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.word.shumi.written-form-production",
+      "itemId": "word.shumi",
+      "unitId": "ud.fund.hiragana.yoon-f06-2",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.shu; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.mi; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "id": "obj.word.shumi.lexical-meaning-retrieval",
+      "itemId": "word.shumi",
+      "unitId": "ud.fund.hiragana.yoon-f06-2",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.shu; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente observada de kana.mi; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.yoon.f06-2-application",
+    "steps": [
+      {
+        "id": "f06-2.application",
+        "kind": "application",
+        "title": "Usa ゃ y ゅ en palabras",
+        "paragraphs": [
+          "しゃしん y しゅみ aparecen en el índice de vocabulario de Marugoto Elementary 1. Sus sentidos se parafrasean como candidatos, pendientes de revisión.",
+          "Lee la forma, escríbela desde su sentido y recupera el significado por separado. No se pide escribir 写真 ni 趣味."
+        ],
+        "itemIds": [
+          "word.shashin",
+          "word.shumi"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.shashin.kana-decoding",
+          "obj.word.shashin.written-form-production",
+          "obj.word.shashin.lexical-meaning-retrieval",
+          "obj.word.shumi.kana-decoding",
+          "obj.word.shumi.written-form-production",
+          "obj.word.shumi.lexical-meaning-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.word.shashin.lexical",
+            "itemId": "word.shashin",
+            "context": "Imagen tomada con una cámara.",
+            "note": "Sentido candidato con referencia léxica institucional; pendiente de revisión humana."
+          },
+          {
+            "id": "example.word.shumi.lexical",
+            "itemId": "word.shumi",
+            "context": "Actividad que alguien disfruta en su tiempo libre.",
+            "note": "Sentido candidato con referencia léxica institucional; pendiente de revisión humana."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.marugoto-yoon-lexicon",
+        "title": "The Japan Foundation, Marugoto Elementary 1 — Vocabulary Index, part 2",
+        "url": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_c/MarugotoElementary1CompetencesVocabularyIndex2_EN.pdf",
+        "publishedAt": "2024-07-17",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "El índice de vocabulario, p. 4, registra しゃしん (photograph) y しゅみ (hobby/interest); se parafrasean los sentidos en español como candidatos para aplicar ゃ/ゅ, pendientes de revisión humana."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.yoon-chart",
+        "title": "The Japan Foundation, IRODORI — Hiragana chart",
+        "url": "https://www.irodori-online.jpf.go.jp/a1/introduction/02-008-16-01/",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Tabla institucional para contrastar las 33 formas estándar de yōon y las filas base; ぢ queda fuera del conjunto estándar de este lote."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+    }
+  }
+}

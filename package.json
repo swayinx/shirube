@@ -4,13 +4,17 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "npm run generate:curriculum && vite --host 127.0.0.1 --port 5173 --strictPort",
+    "dev": "npm run generate:curriculum && npm run generate:lesson-payloads && npm run generate:teaching-runtime && vite --host 127.0.0.1 --port 5173 --strictPort",
     "generate:curriculum": "node scripts/curriculum.mjs",
     "check:themes": "node scripts/check-themes.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "npm run generate:curriculum && npm run check:themes && npm run typecheck && vite build && node scripts/check-budget.mjs",
-    "preview": "vite preview --host 127.0.0.1 --port 5173 --strictPort"
+    "build": "npm run generate:curriculum && npm run generate:lesson-payloads && npm run generate:teaching-runtime && npm run check:lesson-payloads && npm run check:course-route && npm run check:themes && npm run typecheck && vite build && node scripts/check-budget.mjs",
+    "preview": "vite preview --host 127.0.0.1 --port 5173 --strictPort",
+    "generate:lesson-payloads": "node scripts/generate-lesson-payloads.mjs",
+    "check:lesson-payloads": "node scripts/generate-lesson-payloads.mjs --check && node scripts/check-lesson-payloads.mjs",
+    "generate:teaching-runtime": "node scripts/generate-teaching-runtime.mjs",
+    "check:course-route": "node scripts/check-course-route.mjs"
   },
   "dependencies": {
     "cmdk": "^1.1.1",

@@ -1,0 +1,174 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f12.f12-1",
+  "lessonContent": {
+    "intro": "Modelo en kana: わたしはにほんじんです. La explicación presenta el uso escrito de は; la recuperación observa solo esa grafía, no comprensión léxica ni lectura oral.",
+    "note": "Borrador parcial. Requisitos de kana explícitos; revisión humana y cobertura restante de F.12 pendientes."
+  },
+  "items": [
+    {
+      "id": "pattern.f12.particle-wa",
+      "type": "pattern",
+      "form": "は",
+      "reading": "わ",
+      "meaning": "Partícula de tema: se escribe は y se lee wa en este uso.",
+      "context": "Uso escrito citado en わたしはにほんじんです; la tarea observa únicamente la partícula objetivo.",
+      "source": "temario-01-fundamentos.md#F-12",
+      "license": "Autoría curricular propia; fuentes y ejemplos internos citados por ID.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana y elegibilidad curricular pendientes."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.pattern.f12.particle-wa.f12-1",
+      "itemId": "pattern.f12.particle-wa",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f12.particle-wa.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "En わたし＿にほんじんです, escribe la partícula enseñada. La recuperación observa solo su grafía, no comprensión léxica. No omitas la partícula.",
+      "acceptedAnswers": [
+        "は"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.f12.particle-wa.written-structure-retrieval",
+      "itemId": "pattern.f12.particle-wa",
+      "unitId": "ud.fund.f12-1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Recuperación escrita por teclado; exige recuperar cada kana del modelo. No mide comprensión léxica ni lectura oral."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f12.f12-1",
+    "steps": [
+      {
+        "id": "f12-1.teaching",
+        "kind": "explanation",
+        "title": "は como partícula de tema",
+        "paragraphs": [
+          "En わたしはにほんじんです, は se escribe は y en este uso se lee wa.",
+          "La recuperación pide escribir は en la posición visible. La omisión/elipsis no cuenta como acierto de este objetivo."
+        ],
+        "itemIds": [
+          "pattern.f12.particle-wa"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.f12.particle-wa.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.f12.1.1",
+            "itemId": "pattern.f12.particle-wa",
+            "context": "Uso citado: わたしはにほんじんです; se enseña y recupera explícitamente la partícula は.",
+            "note": "Ejemplo de referencia propia; revisión humana pendiente."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.f12.fundamentals",
+        "title": "Shirube — Fundamentos F.12",
+        "url": "temario-01-fundamentos.md#F-12",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "F.12.1: la partícula de tema se escribe は y se pronuncia wa.",
+          "F.12.2: la partícula direccional se escribe へ y se pronuncia e.",
+          "F.12.3: la partícula de objeto se escribe を y se realiza generalmente o en japonés estándar contemporáneo."
+        ],
+        "license": "Internal curricular reference; not a license to reproduce third-party material."
+      },
+      {
+        "id": "source.f12.n5-communication",
+        "title": "Shirube — Comunicación inicial N5, patrones nominales",
+        "url": "src/course/n5-communication-batch.json",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "El catálogo N5 contiene el modelo en kana わたしはにほんじんです, con uso explícito de は."
+        ],
+        "license": "Internal curricular reference; not a license to reproduce third-party material."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan y ejemplo pendientes de revisión humana."
+    }
+  }
+}

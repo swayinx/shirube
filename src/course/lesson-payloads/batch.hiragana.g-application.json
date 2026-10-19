@@ -1,0 +1,234 @@
+{
+  "schema": 1,
+  "lessonId": "batch.hiragana.g-application",
+  "lessonContent": {
+    "intro": "Observa el contexto y el modelo; después practica lectura, producción escrita y significado como objetivos distintos.",
+    "note": "Cada palabra requiere recuperación independiente de todos sus kana componentes. Práctica guiada con apoyo e independiente se guardan aparte; no se incluyen kana pequeños, ー ni ッ."
+  },
+  "items": [
+    {
+      "id": "word.kagi",
+      "form": "かぎ",
+      "reading": "kagi",
+      "meaning": "llave",
+      "context": "En una etiqueta de objetos, かぎ nombra una llave de cerradura.",
+      "source": "https://kotobank.jp/word/%E9%8D%B5%28%E5%99%A8%E5%85%B7%29-1516403",
+      "componentIds": [
+        "kana.ka",
+        "kana.gi"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceNote": "Lectura y sentido cotejados en la referencia indicada; selección española/contexto pendientes de revisión humana."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.word.kagi",
+      "itemId": "word.kagi",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.word.kagi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.writing.word.kagi",
+      "itemId": "word.kagi",
+      "kind": "writing",
+      "mode": "guided",
+      "objectiveId": "obj.word.kagi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.meaning.word.kagi",
+      "itemId": "word.kagi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.kagi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.word.kagi",
+      "itemId": "word.kagi",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.word.kagi.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.writing.word.kagi",
+      "itemId": "word.kagi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.kagi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.meaning.word.kagi",
+      "itemId": "word.kagi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.kagi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.kagi.kana-decoding",
+      "itemId": "word.kagi",
+      "unitId": "ud.fund.hiragana.g",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぎ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぎ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.kagi.written-form-production",
+      "itemId": "word.kagi",
+      "unitId": "ud.fund.hiragana.g",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぎ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぎ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.word.kagi.lexical-meaning-retrieval",
+      "itemId": "word.kagi",
+      "unitId": "ud.fund.hiragana.g",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぎ; no estima dominio."
+        },
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de cada kana componente de かぎ; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.hiragana.g-application",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.mext.kana-chart",
+        "title": "文部科学省: ひらがなとカタカナ表",
+        "url": "https://www.nihongo-ews.mext.go.jp/contents_files/download/?cfid=403&content_id=861",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia institucional para formas kana y cuadro de dakuten/handakuten."
+        ]
+      },
+      {
+        "id": "source.dictionary.word.kagi",
+        "title": "Kotobank / Shogakukan Digital Daijisen: word.kagi",
+        "url": "https://kotobank.jp/word/%E9%8D%B5%28%E5%99%A8%E5%85%B7%29-1516403",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia consultada para lectura/sentido de かぎ; el contexto es redacción propia y requiere revisión humana."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.hiragana.g-application.application",
+        "kind": "application",
+        "title": "Aplicación léxica en contexto",
+        "paragraphs": [
+          "Primero relaciona cada secuencia impresa con su lectura. Usa significado y contexto como apoyo; practica lectura, forma escrita y significado por separado.",
+          "La práctica guiada presenta apoyo; la tarea independiente se registra aparte. El teclado de romaji es un medio de entrada, no la respuesta escrita solicitada."
+        ],
+        "itemIds": [
+          "word.kagi"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.kagi.kana-decoding",
+          "obj.word.kagi.written-form-production",
+          "obj.word.kagi.lexical-meaning-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.kagi.context",
+            "itemId": "word.kagi",
+            "context": "En una etiqueta de objetos, かぎ nombra una llave de cerradura."
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1070 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.communication.referents",
+  "lessonContent": {
+    "intro": "En esta lección eliges el referente adecuado y omites lo que el contexto ya deja claro.",
+    "note": "Todo el recorrido y la comprobación son escritos. No se evalúan escucha, habla, pronunciación ni trazo manual. Las pistas y correcciones no cuentan como recuperación independiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.watashi",
+      "form": "わたし",
+      "reading": "watashi",
+      "meaning": "yo",
+      "context": "Referencia a quien habla en una presentación.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.wa",
+        "kana.ta",
+        "kana.shi"
+      ]
+    },
+    {
+      "id": "word.n5.kore",
+      "form": "これ",
+      "reading": "kore",
+      "meaning": "esto",
+      "context": "Objeto próximo a quien habla, en una escena con dos personas.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.ko",
+        "kana.re"
+      ]
+    },
+    {
+      "id": "word.n5.sore",
+      "form": "それ",
+      "reading": "sore",
+      "meaning": "eso",
+      "context": "Objeto próximo a quien escucha, en una escena con dos personas.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.so",
+        "kana.re"
+      ]
+    },
+    {
+      "id": "word.n5.are",
+      "form": "あれ",
+      "reading": "are",
+      "meaning": "aquello",
+      "context": "Objeto alejado de ambas personas, en una escena compartida.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.a",
+        "kana.re"
+      ]
+    },
+    {
+      "id": "word.n5.tomodachi",
+      "form": "ともだち",
+      "reading": "tomodachi",
+      "meaning": "amigo o amiga",
+      "context": "Persona con quien existe una relación de amistad; respuesta modelo 友だちです en una escena de identificación.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      },
+      "componentIds": [
+        "kana.to",
+        "kana.mo",
+        "kana.da",
+        "kana.chi"
+      ]
+    },
+    {
+      "id": "pattern.n5.kore-hon",
+      "form": "これはほんです",
+      "reading": "",
+      "meaning": "Esto es un libro.",
+      "context": "La persona que habla sostiene el libro; la otra persona está enfrente.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      }
+    },
+    {
+      "id": "pattern.n5.sore-hon",
+      "form": "それはほんです",
+      "reading": "",
+      "meaning": "Eso es un libro.",
+      "context": "El libro está junto a quien escucha, no junto a quien habla.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      }
+    },
+    {
+      "id": "pattern.n5.are-hon",
+      "form": "あれはほんです",
+      "reading": "",
+      "meaning": "Aquello es un libro.",
+      "context": "El libro está lejos de ambas personas en una escena compartida.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      }
+    },
+    {
+      "id": "pattern.n5.omitted-subject",
+      "form": "ともだちです",
+      "reading": "",
+      "meaning": "Es mi amigo/a.",
+      "context": "Acaban de preguntar quién es la persona señalada en una foto; el referente ya está claro.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      }
+    },
+    {
+      "id": "pattern.n5.particle-wa",
+      "form": "は／わ",
+      "reading": "",
+      "meaning": "La partícula de tema se escribe は y se lee wa.",
+      "context": "Compara わたしはマルシアです con la palabra はな: dentro de la palabra, は no es la partícula. Recupera la escritura y la lectura de la partícula en ese contexto.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador: requiere revisión humana de lengua, fuente y alcance antes de publicar."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.meaning.word.n5.watashi.referents",
+      "itemId": "word.n5.watashi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.watashi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma japonesa y escribe su significado según la situación indicada."
+    },
+    {
+      "id": "independent.writing.word.n5.watashi.referents",
+      "itemId": "word.n5.watashi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.watashi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Desde su función en la escena, escribe la expresión o palabra japonesa completa."
+    },
+    {
+      "id": "independent.meaning.word.n5.kore.referents",
+      "itemId": "word.n5.kore",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.kore.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma japonesa y escribe su significado según la situación indicada."
+    },
+    {
+      "id": "independent.writing.word.n5.kore.referents",
+      "itemId": "word.n5.kore",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.kore.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Desde su función en la escena, escribe la expresión o palabra japonesa completa."
+    },
+    {
+      "id": "independent.meaning.word.n5.sore.referents",
+      "itemId": "word.n5.sore",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.sore.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma japonesa y escribe su significado según la situación indicada."
+    },
+    {
+      "id": "independent.writing.word.n5.sore.referents",
+      "itemId": "word.n5.sore",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.sore.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Desde su función en la escena, escribe la expresión o palabra japonesa completa."
+    },
+    {
+      "id": "independent.meaning.word.n5.are.referents",
+      "itemId": "word.n5.are",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.are.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma japonesa y escribe su significado según la situación indicada."
+    },
+    {
+      "id": "independent.writing.word.n5.are.referents",
+      "itemId": "word.n5.are",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.are.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Desde su función en la escena, escribe la expresión o palabra japonesa completa."
+    },
+    {
+      "id": "independent.meaning.word.n5.tomodachi.referents",
+      "itemId": "word.n5.tomodachi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.tomodachi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma japonesa y escribe su significado según la situación indicada."
+    },
+    {
+      "id": "independent.writing.word.n5.tomodachi.referents",
+      "itemId": "word.n5.tomodachi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.tomodachi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Desde su función en la escena, escribe la expresión o palabra japonesa completa."
+    },
+    {
+      "id": "independent.structure.pattern.n5.kore-hon.referents",
+      "itemId": "pattern.n5.kore-hon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.kore-hon.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe una respuesta breve que encaje con la situación. Se acepta una variante declarada si conserva la misma función.",
+      "stimulus": "La persona que habla sostiene el libro; la otra persona está enfrente.",
+      "acceptedAnswers": [
+        "これはほんです",
+        "これは本です"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.sore-hon.referents",
+      "itemId": "pattern.n5.sore-hon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.sore-hon.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe una respuesta breve que encaje con la situación. Se acepta una variante declarada si conserva la misma función.",
+      "stimulus": "El libro está junto a quien escucha, no junto a quien habla.",
+      "acceptedAnswers": [
+        "それはほんです",
+        "それは本です"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.are-hon.referents",
+      "itemId": "pattern.n5.are-hon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.are-hon.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe una respuesta breve que encaje con la situación. Se acepta una variante declarada si conserva la misma función.",
+      "stimulus": "El libro está lejos de ambas personas en una escena compartida.",
+      "acceptedAnswers": [
+        "あれはほんです",
+        "あれは本です"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.omitted-subject.referents",
+      "itemId": "pattern.n5.omitted-subject",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.omitted-subject.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Responde por escrito sin repetir el sujeto que ya se recupera del contexto.",
+      "stimulus": "En una foto señalas a tu amigo/a, presentado/a justo antes. Te preguntan quién es; responde sin repetir el sujeto que el contexto permite recuperar.",
+      "acceptedAnswers": [
+        "ともだちです"
+      ]
+    },
+    {
+      "id": "independent.structure.pattern.n5.particle-wa.referents",
+      "itemId": "pattern.n5.particle-wa",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n5.particle-wa.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe una respuesta breve que encaje con la situación. Se acepta una variante declarada si conserva la misma función.",
+      "stimulus": "Compara わたしはマルシアです con la palabra はな: dentro de la palabra, は no es la partícula. Recupera la escritura y la lectura de la partícula en ese contexto.",
+      "acceptedAnswers": [
+        "は=わ"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.watashi.lexical-meaning-retrieval",
+      "itemId": "word.n5.watashi",
+      "unitId": "ud.n5.communication",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わたし primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わたし primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わたし primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.watashi.written-form-production",
+      "itemId": "word.n5.watashi",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わたし primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わたし primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar わたし primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.kore.lexical-meaning-retrieval",
+      "itemId": "word.n5.kore",
+      "unitId": "ud.n5.communication",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar これ primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar これ primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.kore.written-form-production",
+      "itemId": "word.n5.kore",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar これ primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar これ primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.sore.lexical-meaning-retrieval",
+      "itemId": "word.n5.sore",
+      "unitId": "ud.n5.communication",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar それ primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar それ primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.sore.written-form-production",
+      "itemId": "word.n5.sore",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar それ primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar それ primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.are.lexical-meaning-retrieval",
+      "itemId": "word.n5.are",
+      "unitId": "ud.n5.communication",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar あれ primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar あれ primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.are.written-form-production",
+      "itemId": "word.n5.are",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar あれ primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar あれ primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.tomodachi.lexical-meaning-retrieval",
+      "itemId": "word.n5.tomodachi",
+      "unitId": "ud.n5.communication",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar ともだち primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar ともだち primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar ともだち primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar ともだち primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.word.n5.tomodachi.written-form-production",
+      "itemId": "word.n5.tomodachi",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar ともだち primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar ともだち primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar ともだち primero reconoce sus kana."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Para recuperar ともだち primero reconoce sus kana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.kore-hon.written-structure-retrieval",
+      "itemId": "pattern.n5.kore-hon",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción これはほんです requiere reconocer su vocabulario y kana escritos."
+        }
+      ],
+      "supportEditorialIds": [
+        "N5.04.2"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.sore-hon.written-structure-retrieval",
+      "itemId": "pattern.n5.sore-hon",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción それはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción それはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción それはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción それはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción それはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción それはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción それはほんです requiere reconocer su vocabulario y kana escritos."
+        }
+      ],
+      "supportEditorialIds": [
+        "N5.04.2"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.are-hon.written-structure-retrieval",
+      "itemId": "pattern.n5.are-hon",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción あれはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción あれはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción あれはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción あれはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción あれはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción あれはほんです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción あれはほんです requiere reconocer su vocabulario y kana escritos."
+        }
+      ],
+      "supportEditorialIds": [
+        "N5.04.2"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.omitted-subject.written-structure-retrieval",
+      "itemId": "pattern.n5.omitted-subject",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción ともだちです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción ともだちです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción ともだちです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción ともだちです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción ともだちです requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción ともだちです requiere reconocer su vocabulario y kana escritos."
+        }
+      ],
+      "supportEditorialIds": [
+        "N5.04.5"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.n5.particle-wa.written-structure-retrieval",
+      "itemId": "pattern.n5.particle-wa",
+      "unitId": "ud.n5.communication",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción は／わ requiere reconocer su vocabulario y kana escritos."
+        },
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La recuperación de la construcción は／わ requiere reconocer su vocabulario y kana escritos."
+        }
+      ],
+      "supportEditorialIds": [
+        "F.12.1"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.communication.referents",
+    "steps": [
+      {
+        "id": "n5.communication.referents.model",
+        "kind": "explanation",
+        "title": "Contenido y modelos",
+        "paragraphs": [
+          "Distingue quién habla y dónde están los referentes; omite lo que el contexto ya deja claro. Las expresiones se limitan a las formas que aparecen en el inventario de esta lección.",
+          "Lee el modelo en su contexto; cada tarea separa vocabulario y construcción para que un intento no reciba crédito doble. La escena debe mostrar quién habla, quién escucha y qué dato se comparte; acepta la omisión solo cuando el referente ya esté claro."
+        ],
+        "itemIds": [
+          "word.n5.watashi",
+          "word.n5.kore",
+          "word.n5.sore",
+          "word.n5.are",
+          "word.n5.tomodachi",
+          "pattern.n5.kore-hon",
+          "pattern.n5.sore-hon",
+          "pattern.n5.are-hon",
+          "pattern.n5.omitted-subject",
+          "pattern.n5.particle-wa"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.watashi.lexical-meaning-retrieval",
+          "obj.word.n5.watashi.written-form-production",
+          "obj.word.n5.kore.lexical-meaning-retrieval",
+          "obj.word.n5.kore.written-form-production",
+          "obj.word.n5.sore.lexical-meaning-retrieval",
+          "obj.word.n5.sore.written-form-production",
+          "obj.word.n5.are.lexical-meaning-retrieval",
+          "obj.word.n5.are.written-form-production",
+          "obj.word.n5.tomodachi.lexical-meaning-retrieval",
+          "obj.word.n5.tomodachi.written-form-production",
+          "obj.pattern.n5.kore-hon.written-structure-retrieval",
+          "obj.pattern.n5.sore-hon.written-structure-retrieval",
+          "obj.pattern.n5.are-hon.written-structure-retrieval",
+          "obj.pattern.n5.omitted-subject.written-structure-retrieval",
+          "obj.pattern.n5.particle-wa.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.batch.n5.communication.referents.watashi",
+            "itemId": "word.n5.watashi",
+            "context": "Referencia a quien habla en una presentación."
+          },
+          {
+            "id": "example.batch.n5.communication.referents.kore",
+            "itemId": "word.n5.kore",
+            "context": "Objeto próximo a quien habla, en una escena con dos personas."
+          },
+          {
+            "id": "example.batch.n5.communication.referents.sore",
+            "itemId": "word.n5.sore",
+            "context": "Objeto próximo a quien escucha, en una escena con dos personas."
+          },
+          {
+            "id": "example.batch.n5.communication.referents.are",
+            "itemId": "word.n5.are",
+            "context": "Objeto alejado de ambas personas, en una escena compartida."
+          },
+          {
+            "id": "example.batch.n5.communication.referents.tomodachi",
+            "itemId": "word.n5.tomodachi",
+            "context": "Relación que puede identificar a una persona en una fotografía."
+          }
+        ]
+      },
+      {
+        "id": "n5.communication.referents.application",
+        "kind": "application",
+        "title": "Recupera por escrito en otra situación",
+        "paragraphs": [
+          "Escribe una respuesta breve a partir de la escena, sin elegir entre opciones. Usa la alternativa natural declarada cuando el contexto la permita.",
+          "Las tareas independientes y sus repasos conservan la consigna, la escena y las respuestas aceptadas. La ayuda y la corrección quedan separadas de la recuperación independiente."
+        ],
+        "itemIds": [
+          "word.n5.watashi",
+          "word.n5.kore",
+          "word.n5.sore",
+          "word.n5.are",
+          "word.n5.tomodachi",
+          "pattern.n5.kore-hon",
+          "pattern.n5.sore-hon",
+          "pattern.n5.are-hon",
+          "pattern.n5.omitted-subject",
+          "pattern.n5.particle-wa"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.watashi.lexical-meaning-retrieval",
+          "obj.word.n5.watashi.written-form-production",
+          "obj.word.n5.kore.lexical-meaning-retrieval",
+          "obj.word.n5.kore.written-form-production",
+          "obj.word.n5.sore.lexical-meaning-retrieval",
+          "obj.word.n5.sore.written-form-production",
+          "obj.word.n5.are.lexical-meaning-retrieval",
+          "obj.word.n5.are.written-form-production",
+          "obj.word.n5.tomodachi.lexical-meaning-retrieval",
+          "obj.word.n5.tomodachi.written-form-production",
+          "obj.pattern.n5.kore-hon.written-structure-retrieval",
+          "obj.pattern.n5.sore-hon.written-structure-retrieval",
+          "obj.pattern.n5.are-hon.written-structure-retrieval",
+          "obj.pattern.n5.omitted-subject.written-structure-retrieval",
+          "obj.pattern.n5.particle-wa.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.batch.n5.communication.referents.application",
+            "itemId": "word.n5.watashi",
+            "context": "Aplica la misma forma en una escena nueva que indica propósito y relación entre interlocutores."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.n5-communication-l3",
+        "title": "The Japan Foundation, IRODORI Starter, Lesson 3",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L03.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L3-10–16 trabaja presentación, datos personales, procedencia, nombre, omisión contextual y la relación entre la partícula は escrita y su lectura wa. L3-12 (PDF p.11) modela 私はマルシアです; L3-14 está en p.13 y L3-15 en p.14. Este modelo sustenta el patrón de presentación; no demuestra pronunciación."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.n5-communication-grammar",
+        "title": "The Japan Foundation, IRODORI Starter, Grammar Notes",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "PDF pp.51–52 (L16-23–24) explican demostrativos; p.56 (L17-21) incluye 何 con lecturas なに／なん. Son referencias de apoyo, no reglas universales por un solo ejemplo."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.n5-communication-l4",
+        "title": "The Japan Foundation, IRODORI Starter, Lesson 4",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L04.pdf",
+        "publishedAt": "2020",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L4-12 (PDF p.11) muestra これ、だれですか con 友だちです como respuesta; L4-3 (PDF p.3) usa el tratamiento ～先生. Son ejemplos concretos, no reglas generales."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan de enseñanza en borrador; revisión humana pendiente."
+    }
+  }
+}

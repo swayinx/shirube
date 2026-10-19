@@ -1,0 +1,692 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.verb.past",
+  "lessonContent": {
+    "intro": "La referencia temporal «ayer» funciona como anclaje pasado. Compara ～ました y ～ませんでした; todo el estímulo japonés está en hiragana.",
+    "note": "Objetivo restringido a la terminación verbal escrita en kana."
+  },
+  "items": [
+    {
+      "id": "pattern.n5.verb-past.nomu",
+      "form": "のみました",
+      "meaning": "pasado cortés de beber",
+      "context": "Ayer: beber.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "nomimashita"
+    },
+    {
+      "id": "pattern.n5.verb-past.taberu",
+      "form": "たべました",
+      "meaning": "pasado cortés de comer",
+      "context": "Ayer: comer.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "tabemashita"
+    },
+    {
+      "id": "pattern.n5.verb-past.iku",
+      "form": "いきました",
+      "meaning": "pasado cortés de ir",
+      "context": "Ayer: ir.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "ikimashita"
+    },
+    {
+      "id": "pattern.n5.verb-past.suru",
+      "form": "しました",
+      "meaning": "pasado cortés de hacer",
+      "context": "Ayer: hacer.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "shimashita"
+    },
+    {
+      "id": "pattern.n5.verb-past-negative.nomu",
+      "form": "のみませんでした",
+      "meaning": "past-negativo cortés de beber",
+      "context": "Ayer: no beber.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "nomimasendeshita"
+    },
+    {
+      "id": "pattern.n5.verb-past-negative.taberu",
+      "form": "たべませんでした",
+      "meaning": "past-negativo cortés de comer",
+      "context": "Ayer: no comer.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "tabemasendeshita"
+    },
+    {
+      "id": "pattern.n5.verb-past-negative.iku",
+      "form": "いきませんでした",
+      "meaning": "past-negativo cortés de ir",
+      "context": "Ayer: no ir.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "ikimasendeshita"
+    },
+    {
+      "id": "pattern.n5.verb-past-negative.suru",
+      "form": "しませんでした",
+      "meaning": "past-negativo cortés de hacer",
+      "context": "Ayer: no hacer.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Paquete integrado como preview; revisión humana pendiente."
+      },
+      "reading": "shimasendeshita"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.past.verb-past.nomu",
+      "itemId": "pattern.n5.verb-past.nomu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.past.nomu",
+      "prompt": "Escribe la forma cortés pasada afirmativa del verbo en hiragana.",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.past.verb-past.taberu",
+      "itemId": "pattern.n5.verb-past.taberu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.past.taberu",
+      "prompt": "Escribe la forma cortés pasada afirmativa del verbo en hiragana.",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.past.verb-past.iku",
+      "itemId": "pattern.n5.verb-past.iku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.past.iku",
+      "prompt": "Escribe la forma cortés pasada afirmativa del verbo en hiragana.",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.past.verb-past.suru",
+      "itemId": "pattern.n5.verb-past.suru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.past.suru",
+      "prompt": "Escribe la forma cortés pasada afirmativa del verbo en hiragana.",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.past.verb-past-negative.nomu",
+      "itemId": "pattern.n5.verb-past-negative.nomu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.past-negative.nomu",
+      "prompt": "Escribe la forma cortés pasada negativa completa del verbo en hiragana.",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.past.verb-past-negative.taberu",
+      "itemId": "pattern.n5.verb-past-negative.taberu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.past-negative.taberu",
+      "prompt": "Escribe la forma cortés pasada negativa completa del verbo en hiragana.",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.past.verb-past-negative.iku",
+      "itemId": "pattern.n5.verb-past-negative.iku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.past-negative.iku",
+      "prompt": "Escribe la forma cortés pasada negativa completa del verbo en hiragana.",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.past.verb-past-negative.suru",
+      "itemId": "pattern.n5.verb-past-negative.suru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.n5.verb.past-negative.suru",
+      "prompt": "Escribe la forma cortés pasada negativa completa del verbo en hiragana.",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.n5.verb.past.nomu",
+      "itemId": "pattern.n5.verb-past.nomu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみました contiene の; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみました contiene み; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみました contiene ま; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみました contiene し; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみました contiene た; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past para のむ; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past.taberu",
+      "itemId": "pattern.n5.verb-past.taberu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべました contiene た; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべました contiene べ; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべました contiene ま; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべました contiene し; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past para たべる; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past.iku",
+      "itemId": "pattern.n5.verb-past.iku",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきました contiene い; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきました contiene き; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきました contiene ま; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきました contiene し; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきました contiene た; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past para いく; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past.suru",
+      "itemId": "pattern.n5.verb-past.suru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しました contiene し; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しました contiene ま; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しました contiene た; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past para する; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past-negative.nomu",
+      "itemId": "pattern.n5.verb-past-negative.nomu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみませんでした contiene の; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみませんでした contiene み; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみませんでした contiene ま; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみませんでした contiene せ; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみませんでした contiene ん; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみませんでした contiene で; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみませんでした contiene し; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみませんでした contiene た; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past-negative para のむ; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past-negative.taberu",
+      "itemId": "pattern.n5.verb-past-negative.taberu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべませんでした contiene た; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべませんでした contiene べ; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべませんでした contiene ま; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべませんでした contiene せ; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべませんでした contiene ん; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべませんでした contiene で; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たべませんでした contiene し; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past-negative para たべる; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past-negative.iku",
+      "itemId": "pattern.n5.verb-past-negative.iku",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきませんでした contiene い; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきませんでした contiene き; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきませんでした contiene ま; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきませんでした contiene せ; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきませんでした contiene ん; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきませんでした contiene で; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきませんでした contiene し; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いきませんでした contiene た; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past-negative para いく; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past-negative.suru",
+      "itemId": "pattern.n5.verb-past-negative.suru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しませんでした contiene し; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しませんでした contiene ま; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しませんでした contiene せ; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しませんでした contiene ん; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しませんでした contiene で; se requiere su recuperación independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しませんでした contiene た; se requiere su recuperación independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past-negative para する; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.verb.past",
+    "steps": [
+      {
+        "id": "n5.verb.past.explain",
+        "kind": "explanation",
+        "title": "Pasado cortés",
+        "paragraphs": [
+          "Con la referencia temporal «ayer», presenta pares propios: のみます→のみました y のみません→のみませんでした; los otros lexemas del inventario siguen el mismo contraste en las formas declaradas.",
+          "Compara modelos con apoyo y después recupera cada terminación sin la tabla. No se mide conocimiento de kanji."
+        ],
+        "itemIds": [
+          "pattern.n5.verb-past.nomu",
+          "pattern.n5.verb-past.taberu",
+          "pattern.n5.verb-past.iku",
+          "pattern.n5.verb-past.suru",
+          "pattern.n5.verb-past-negative.nomu",
+          "pattern.n5.verb-past-negative.taberu",
+          "pattern.n5.verb-past-negative.iku",
+          "pattern.n5.verb-past-negative.suru"
+        ],
+        "introducedObjectiveIds": [
+          "obj.n5.verb.past.nomu",
+          "obj.n5.verb.past.taberu",
+          "obj.n5.verb.past.iku",
+          "obj.n5.verb.past.suru",
+          "obj.n5.verb.past-negative.nomu",
+          "obj.n5.verb.past-negative.taberu",
+          "obj.n5.verb.past-negative.iku",
+          "obj.n5.verb.past-negative.suru"
+        ]
+      },
+      {
+        "id": "n5.verb.past.practice",
+        "kind": "application",
+        "title": "Práctica con modelo",
+        "paragraphs": [
+          "Con el verbo y la referencia temporal dados, escribe primero el pasado afirmativo y luego el negativo; oculta los modelos antes de la recuperación independiente."
+        ],
+        "itemIds": [
+          "pattern.n5.verb-past.nomu",
+          "pattern.n5.verb-past.taberu",
+          "pattern.n5.verb-past.iku",
+          "pattern.n5.verb-past.suru",
+          "pattern.n5.verb-past-negative.nomu",
+          "pattern.n5.verb-past-negative.taberu",
+          "pattern.n5.verb-past-negative.iku",
+          "pattern.n5.verb-past-negative.suru"
+        ],
+        "introducedObjectiveIds": []
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.n5-verb-forms",
+        "title": "The Japan Foundation, IRODORI Starter, Grammar Notes, 入門 L5-25–26",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+        "license": "© The Japan Foundation; fuente de consulta. El paquete redacta explicaciones propias y no redistribuye páginas, audio ni ejercicios del PDF.",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L5-25 trata la forma マス como forma cortés y asocia el verbo 飲む (forma de diccionario) con 飲みます (forma マス); prioriza マス y recomienda aprender ambas formas juntas.",
+          "L5-26 presenta ～ません y ～ないです como formas negativas corteses. En este paquete se elige ～ません para conservar un paradigma acotado.",
+          "La nota pospone las reglas de conversión entre forma de diccionario y forma マス a 初級1; este paquete no evalúa esas reglas como conversión productiva.",
+          "La regla general de conversión forma de diccionario→forma マス no se evalúa en N5.07.4; する solo aparece como ejemplo aislado del repertorio cortés."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.starter-past",
+        "title": "The Japan Foundation, IRODORI Starter, Lesson 17, 映画を見に行きました",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+        "license": "© The Japan Foundation; fuente de consulta. El paquete redacta explicaciones propias y no redistribuye páginas, audio ni ejercicios del PDF.",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L17-24 presenta ～ました／～ませんでした: el afirmativo cambia ～ます a ～ました, el negativo cambia ～ません a ～ませんでした; además explicita que el no pasado cubre hábitos/hechos presentes y futuro. La tarea de Shirube se limita a escritura contextual en hiragana y no copia ejercicios."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Referencia temporal y formas requieren revisión humana."
+    }
+  }
+}

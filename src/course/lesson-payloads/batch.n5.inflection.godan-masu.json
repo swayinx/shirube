@@ -1,0 +1,859 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.inflection.godan-masu",
+  "lessonContent": {
+    "note": "Producción por teclado en hiragana tras enseñanza/modelos; conversor/IME deben validarse al integrar."
+  },
+  "items": [
+    {
+      "id": "form.godan-masu.hataraku",
+      "form": "はたらきます",
+      "reading": "hatarakimasu",
+      "meaning": "trabajar",
+      "context": "はたらく",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "form.godan-masu.tsukuru",
+      "form": "つくります",
+      "reading": "tsukurimasu",
+      "meaning": "hacer",
+      "meanings": [
+        "fabricar"
+      ],
+      "context": "つくる",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "form.godan-masu.nomu",
+      "form": "のみます",
+      "reading": "nomimasu",
+      "meaning": "beber",
+      "context": "のむ",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "form.godan-masu.oyogu",
+      "form": "およぎます",
+      "reading": "oyogimasu",
+      "meaning": "nadar",
+      "context": "およぐ",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "form.godan-masu.hanasu",
+      "form": "はなします",
+      "reading": "hanashimasu",
+      "meaning": "hablar",
+      "context": "はなす",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "form.godan-masu.kau",
+      "form": "かいます",
+      "reading": "kaimasu",
+      "meaning": "comprar",
+      "context": "かう",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.batch.n5.inflection.godan-masu.meaning.hataraku",
+      "itemId": "form.godan-masu.hataraku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.form.godan-masu.hataraku.meaning",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma conjugada y escribe en español el significado del verbo.",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.batch.n5.inflection.godan-masu.meaning.tsukuru",
+      "itemId": "form.godan-masu.tsukuru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.form.godan-masu.tsukuru.meaning",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma conjugada y escribe en español el significado del verbo.",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.batch.n5.inflection.godan-masu.meaning.nomu",
+      "itemId": "form.godan-masu.nomu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.form.godan-masu.nomu.meaning",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma conjugada y escribe en español el significado del verbo.",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.batch.n5.inflection.godan-masu.meaning.oyogu",
+      "itemId": "form.godan-masu.oyogu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.form.godan-masu.oyogu.meaning",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma conjugada y escribe en español el significado del verbo.",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.batch.n5.inflection.godan-masu.meaning.hanasu",
+      "itemId": "form.godan-masu.hanasu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.form.godan-masu.hanasu.meaning",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma conjugada y escribe en español el significado del verbo.",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.batch.n5.inflection.godan-masu.meaning.kau",
+      "itemId": "form.godan-masu.kau",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.form.godan-masu.kau.meaning",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Lee la forma conjugada y escribe en español el significado del verbo.",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.batch.n5.inflection.godan-masu.writing.hataraku",
+      "itemId": "form.godan-masu.hataraku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.form.godan-masu.hataraku.writing",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la forma ～ます del verbo indicado.",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.batch.n5.inflection.godan-masu.writing.tsukuru",
+      "itemId": "form.godan-masu.tsukuru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.form.godan-masu.tsukuru.writing",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la forma ～ます del verbo indicado.",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.batch.n5.inflection.godan-masu.writing.nomu",
+      "itemId": "form.godan-masu.nomu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.form.godan-masu.nomu.writing",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la forma ～ます del verbo indicado.",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.batch.n5.inflection.godan-masu.writing.oyogu",
+      "itemId": "form.godan-masu.oyogu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.form.godan-masu.oyogu.writing",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la forma ～ます del verbo indicado.",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.batch.n5.inflection.godan-masu.writing.hanasu",
+      "itemId": "form.godan-masu.hanasu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.form.godan-masu.hanasu.writing",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la forma ～ます del verbo indicado.",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "independent.batch.n5.inflection.godan-masu.writing.kau",
+      "itemId": "form.godan-masu.kau",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.form.godan-masu.kau.writing",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la forma ～ます del verbo indicado.",
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.form.godan-masu.hataraku.meaning",
+      "itemId": "form.godan-masu.hataraku",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はたらきます contiene は; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はたらきます contiene た; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はたらきます contiene ら; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はたらきます contiene き; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はたらきます contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はたらきます contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.form.godan-masu.tsukuru.meaning",
+      "itemId": "form.godan-masu.tsukuru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma つくります contiene つ; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma つくります contiene く; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma つくります contiene り; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma つくります contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma つくります contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.form.godan-masu.nomu.meaning",
+      "itemId": "form.godan-masu.nomu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみます contiene の; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみます contiene み; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみます contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみます contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.form.godan-masu.oyogu.meaning",
+      "itemId": "form.godan-masu.oyogu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma およぎます contiene お; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma およぎます contiene よ; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma およぎます contiene ぎ; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma およぎます contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma およぎます contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.form.godan-masu.hanasu.meaning",
+      "itemId": "form.godan-masu.hanasu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はなします contiene は; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はなします contiene な; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はなします contiene し; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はなします contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はなします contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.form.godan-masu.kau.meaning",
+      "itemId": "form.godan-masu.kau",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma かいます contiene か; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma かいます contiene い; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma かいます contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma かいます contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.form.godan-masu.hataraku.writing",
+      "itemId": "form.godan-masu.hataraku",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はたらきます contiene は; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はたらきます contiene た; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はたらきます contiene ら; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はたらきます contiene き; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はたらきます contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はたらきます contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.form.godan-masu.tsukuru.writing",
+      "itemId": "form.godan-masu.tsukuru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma つくります contiene つ; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma つくります contiene く; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma つくります contiene り; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma つくります contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma つくります contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.form.godan-masu.nomu.writing",
+      "itemId": "form.godan-masu.nomu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみます contiene の; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみます contiene み; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみます contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma のみます contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.form.godan-masu.oyogu.writing",
+      "itemId": "form.godan-masu.oyogu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma およぎます contiene お; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma およぎます contiene よ; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma およぎます contiene ぎ; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma およぎます contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma およぎます contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.form.godan-masu.hanasu.writing",
+      "itemId": "form.godan-masu.hanasu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はなします contiene は; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はなします contiene な; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はなします contiene し; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はなします contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma はなします contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.form.godan-masu.kau.writing",
+      "itemId": "form.godan-masu.kau",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma かいます contiene か; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma かいます contiene い; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma かいます contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma かいます contiene す; requiere lectura independiente."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Forma, significado y fuente requieren revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.inflection.godan-masu",
+    "review": {
+      "status": "draft",
+      "note": "Forma, significado y fuente requieren revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jpf.irodori.elementary1.grammar-all",
+        "title": "The Japan Foundation, IRODORI Elementary 1, Grammar_all, L1-18",
+        "url": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_all.pdf",
+        "sha256": "7ab9a18ee37abcc0466d6f6c1b63278d19e72ef464d815992a8ef244132759f2",
+        "license": "© The Japan Foundation. Fuente primaria consultada; este lote contiene notas y ejemplos propios, no reproduce páginas ni ejercicios.",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "L1-18 clasifica los verbos en tres grupos y muestra 働く→働きます, 作る→作ります, 見る→見ます, 食べる→食べます, する→します, 勉強する→勉強します y 来る→来ます.",
+          "La tabla How to make the タ-form, 初級1 L8-17, define la conversión de テ形 a タ形 y muestra los patrones de grupos 1-3, incluidos 働く→働いた, 飲む→飲んだ, 見る→見た, する→した, 来る→来た y la excepción 行く→行った.",
+          "La tabla How to make the ナイ-form, 初級1 L13-18, presenta patrones de grupos 1-3, incluida la alternancia う→わない y los modelos 見る→見ない, 食べる→食べない, する→しない y 来る→来ない.",
+          "Las tablas respaldan reglas y modelos, pero no certifican cada lectura/significado del inventario ni completitud editorial de N5.08.1-.5; la revisión humana sigue pendiente."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.n5.inflection.godan-masu.explanation",
+        "kind": "explanation",
+        "title": "Godan: ～ます",
+        "paragraphs": [
+          "En el inventario mostrado, cambia la mora final de diccionario a la mora de la fila い y añade ます. Se enseña con modelos antes de retirar la tabla."
+        ],
+        "itemIds": [
+          "form.godan-masu.hataraku",
+          "form.godan-masu.tsukuru",
+          "form.godan-masu.nomu",
+          "form.godan-masu.oyogu",
+          "form.godan-masu.hanasu",
+          "form.godan-masu.kau"
+        ],
+        "introducedObjectiveIds": [
+          "obj.form.godan-masu.hataraku.meaning",
+          "obj.form.godan-masu.hataraku.writing",
+          "obj.form.godan-masu.tsukuru.meaning",
+          "obj.form.godan-masu.tsukuru.writing",
+          "obj.form.godan-masu.nomu.meaning",
+          "obj.form.godan-masu.nomu.writing",
+          "obj.form.godan-masu.oyogu.meaning",
+          "obj.form.godan-masu.oyogu.writing",
+          "obj.form.godan-masu.hanasu.meaning",
+          "obj.form.godan-masu.hanasu.writing",
+          "obj.form.godan-masu.kau.meaning",
+          "obj.form.godan-masu.kau.writing"
+        ],
+        "examples": [
+          {
+            "id": "example.form.godan-masu.hataraku.0",
+            "itemId": "form.godan-masu.hataraku",
+            "context": "はたらく → はたらきます"
+          },
+          {
+            "id": "example.form.godan-masu.tsukuru.1",
+            "itemId": "form.godan-masu.tsukuru",
+            "context": "つくる → つくります"
+          },
+          {
+            "id": "example.form.godan-masu.nomu.2",
+            "itemId": "form.godan-masu.nomu",
+            "context": "のむ → のみます"
+          },
+          {
+            "id": "example.form.godan-masu.oyogu.3",
+            "itemId": "form.godan-masu.oyogu",
+            "context": "およぐ → およぎます"
+          },
+          {
+            "id": "example.form.godan-masu.hanasu.4",
+            "itemId": "form.godan-masu.hanasu",
+            "context": "はなす → はなします"
+          },
+          {
+            "id": "example.form.godan-masu.kau.runtime",
+            "itemId": "form.godan-masu.kau",
+            "context": "かう → かいます"
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,266 @@
+{
+  "schema": 1,
+  "lessonId": "lesson.n4sf.nonpast",
+  "lessonContent": {
+    "intro": "La práctica propone transformar formas corteses a kana en forma corta. No evalúa lectura independiente ni contexto de registro.",
+    "note": "La enseñanza previa y los prerrequisitos de kana deben completarse antes de presentar estas tareas."
+  },
+  "items": [
+    {
+      "id": "pattern.n4sf.nomu",
+      "form": "のむ",
+      "forms": [],
+      "reading": "nomu",
+      "meaning": "beber",
+      "context": "Verbo del conjunto cerrado de ejemplos; forma corta afirmativa de no pasado.",
+      "source": "temario-02-n5-n4.md#N4-01",
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana de forma, lectura, sentido y fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n4sf.taberu",
+      "form": "たべる",
+      "forms": [],
+      "reading": "taberu",
+      "meaning": "comer",
+      "context": "Verbo del conjunto cerrado de ejemplos; forma corta negativa de no pasado.",
+      "source": "temario-02-n5-n4.md#N4-01",
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana de forma, lectura, sentido y fuente pendiente."
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.n4sf.nomu.nonpast-positive",
+      "itemId": "pattern.n4sf.nomu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n4sf.nomu.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Transforma のみます a la forma corta afirmativa de no pasado.",
+      "stimulus": "のみます",
+      "acceptedAnswers": [
+        "のむ"
+      ]
+    },
+    {
+      "id": "task.n4sf.taberu.nonpast-negative",
+      "itemId": "pattern.n4sf.taberu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.n4sf.taberu.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Transforma たべません a la forma corta negativa de no pasado.",
+      "stimulus": "たべません",
+      "acceptedAnswers": [
+        "たべない"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.n4sf.nomu.written-structure-retrieval",
+      "itemId": "pattern.n4sf.nomu",
+      "unitId": "ud.n4.short-forms.verbs",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma contiene の; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma contiene み; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma contiene す; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma contiene む; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.n5.verb.affirmative.nomu",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Requiere la producción cortés previa de のみます enseñada en N5.07.1."
+        },
+        {
+          "objectiveId": "obj.n5.verb.dictionary.nomu",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere comprensión previa del significado de la forma de diccionario のむ introducida en N5.07.4."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.n4sf.taberu.written-structure-retrieval",
+      "itemId": "pattern.n4sf.taberu",
+      "unitId": "ud.n4.short-forms.verbs",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma contiene た; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma contiene べ; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma contiene ま; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma contiene せ; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma contiene ん; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma contiene な; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma contiene い; requiere lectura independiente."
+        },
+        {
+          "objectiveId": "obj.n5.verb.negative.taberu",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Requiere la producción cortés previa de たべません enseñada en N5.07.2."
+        },
+        {
+          "objectiveId": "obj.form.nai.taberu.writing",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Requiere producción previa de la forma corta negativa たべない introducida en N5.08.4."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo y prerequisitos propuestos; revisión humana pendiente."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "lesson.n4sf.nonpast",
+    "review": {
+      "status": "draft",
+      "note": "Plan didáctico borrador; revisión humana pendiente."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.shirube.temario.n4-short-forms",
+        "title": "Shirube, temario N5–N4, N4.01",
+        "url": "temario-02-n5-n4.md#N4-01",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "N4.01.1 cubre formas cortas verbales no pasadas afirmativa y negativa; N4.01.2 cubre pasado afirmativo y negativo."
+        ]
+      },
+      {
+        "id": "source.jpf.irodori.elementary1.grammar-all",
+        "title": "Japan Foundation, IRODORI Elementary 1, Grammar Notes",
+        "url": "https://www.irodori.jpf.go.jp/en/elementary01/pdf.html",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Referencia de contraste para la progresión de patrones elementales; no demuestra cobertura de cada objetivo de este paquete."
+        ]
+      },
+      {
+        "id": "source.jpf.genki3-syllabus",
+        "title": "The Japan Times, GENKI 3rd Edition syllabus",
+        "url": "https://bookclub2.japantimes.co.jp/download/files/genki3/genki-3rd_syllabus_E.pdf",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "Contraste de progresión editorial; el paquete no copia ejercicios, ejemplos ni tablas."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "lesson.n4sf.nonpast.explanation",
+        "kind": "explanation",
+        "title": "Formas cortas de no pasado: afirmativa y negativa",
+        "paragraphs": [
+          "En el habla informal, la forma corta afirmativa de no pasado coincide con la forma de diccionario del verbo.",
+          "La forma corta negativa de no pasado corresponde a la forma en 〜ない que ya conoces de N5.08.",
+          "Observa los modelos presentados; durante la recuperación independiente se ocultarán para evaluar tu producción sin apoyos."
+        ],
+        "itemIds": [
+          "pattern.n4sf.nomu",
+          "pattern.n4sf.taberu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.n4sf.nomu.written-structure-retrieval",
+          "obj.pattern.n4sf.taberu.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "example.n4sf.nomu.nonpast",
+            "itemId": "pattern.n4sf.nomu",
+            "context": "のみます → のむ"
+          },
+          {
+            "id": "example.n4sf.taberu.nonpast",
+            "itemId": "pattern.n4sf.taberu",
+            "context": "たべません → たべない"
+          }
+        ]
+      }
+    ]
+  }
+}

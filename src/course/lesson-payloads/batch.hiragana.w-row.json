@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "lessonId": "batch.hiragana.w-row",
+  "lessonContent": {
+    "intro": "Este tramo muestra わ y を, además del signo nasal ん.",
+    "note": "を se etiqueta wo para identificar el kana en la tabla. Cuando se usa como partícula, su lectura actual suele representarse como o; el curso no acepta wo y o como variantes equivalentes de una misma respuesta. ん se aprende como signo nasal independiente, sin una vocal añadida."
+  },
+  "items": [
+    {
+      "id": "kana.wa",
+      "form": "わ",
+      "reading": "wa",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    },
+    {
+      "id": "kana.wo",
+      "form": "を",
+      "reading": "wo",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": [],
+      "readingNote": "Etiqueta de identificación del kana; no es alias de la lectura contextual o de partícula o."
+    },
+    {
+      "id": "kana.n",
+      "form": "ん",
+      "reading": "n",
+      "source": "temario-01-fundamentos.md#F-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "componentIds": []
+    }
+  ],
+  "tasks": [
+    {
+      "id": "guided.reading.kana.wa",
+      "itemId": "kana.wa",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.wa.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.wa",
+      "itemId": "kana.wa",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.wa.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.wo",
+      "itemId": "kana.wo",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.wo.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.wo",
+      "itemId": "kana.wo",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.wo.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "guided.reading.kana.n",
+      "itemId": "kana.n",
+      "kind": "reading",
+      "mode": "guided",
+      "objectiveId": "obj.kana.n.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    },
+    {
+      "id": "independent.reading.kana.n",
+      "itemId": "kana.n",
+      "kind": "reading",
+      "mode": "independent",
+      "objectiveId": "obj.kana.n.kana-decoding",
+      "responseSpec": {
+        "language": "ja",
+        "system": "romaji",
+        "input": "keyboard"
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.kana.wa.kana-decoding",
+      "itemId": "kana.wa",
+      "unitId": "ud.fund.hiragana.w",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal a; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.wo.kana-decoding",
+      "itemId": "kana.wo",
+      "unitId": "ud.fund.hiragana.w",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Compuerta provisional: recuperación independiente observada de la vocal o; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    },
+    {
+      "id": "obj.kana.n.kana-decoding",
+      "itemId": "kana.n",
+      "unitId": "ud.fund.hiragana.w",
+      "modality": "reading",
+      "dimension": "kana-decoding",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.hiragana.w-row",
+    "review": {
+      "status": "draft",
+      "note": "Borrador curricular y lingüístico; sin aprobación humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.jpf.kana-intro",
+        "title": "日本語かな入門（英語版）",
+        "url": "https://www.jpf.go.jp/j/urawa/j_rsorcs/m_book03.html",
+        "publishedAt": "2023",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Fuente de secuencia: lecciones 2 y 3 presentan filas S/T/N/H/M/Y/R/W, を y ん; no se copian páginas ni ejercicios."
+        ]
+      },
+      {
+        "id": "source.mext.hiragana-chart",
+        "title": "文部科学省: 生活者としての外国人のための日本語教育プログラム ひらがな表",
+        "url": "https://www.mext.go.jp/a_menu/nihongo_kyoiku/kyoiku/seikatsusha/h25_nihongo_program_a/pdf/a_8.pdf",
+        "publishedAt": "2013",
+        "accessedAt": "2026-10-15",
+        "claims": [
+          "Referencia primaria para grafías kana y como banco de candidatos léxicos visibles en el cuadro; cada acepción sigue pendiente de revisión."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "batch.hiragana.w-row.intro",
+        "kind": "explanation",
+        "title": "わ・を・ん: signo y lectura",
+        "paragraphs": [
+          "わ se relaciona con wa. を aparece en cuadros de kana con la etiqueta wo; esa etiqueta identifica el signo. En su uso como partícula, la lectura se representa como o, un caso contextual distinto que esta práctica no pregunta ni convierte en alias de la lectura de identificación. ん es una mora nasal escrita con un signo propio: no se combina con una vocal en este lote. No se incluyen ゐ ni ゑ, que pertenecen a F.03.7 histórico.",
+          "Recorre los signos con sus lecturas escritas. Esta presentación no acredita recuperación independiente ni enseña pronunciación, escucha o trazo."
+        ],
+        "itemIds": [
+          "kana.wa",
+          "kana.wo",
+          "kana.n"
+        ],
+        "introducedObjectiveIds": [
+          "obj.kana.wa.kana-decoding",
+          "obj.kana.wo.kana-decoding",
+          "obj.kana.n.kana-decoding"
+        ],
+        "examples": [
+          {
+            "id": "example.kana.wa.identify",
+            "itemId": "kana.wa",
+            "context": "Relaciona el signo わ con la etiqueta de lectura wa."
+          },
+          {
+            "id": "example.kana.wo.identify",
+            "itemId": "kana.wo",
+            "context": "Relaciona el signo を con la etiqueta de lectura wo."
+          },
+          {
+            "id": "example.kana.n.identify",
+            "itemId": "kana.n",
+            "context": "Relaciona el signo ん con la etiqueta de lectura n."
+          }
+        ]
+      }
+    ]
+  }
+}
