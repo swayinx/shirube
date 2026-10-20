@@ -8,6 +8,17 @@ Métricas y cierre quedaron registrados; Fase 3 sigue activa. `build:ui`, valida
 focales y build completo pasan.
 Vite mantiene avisos no bloqueantes de chunks >500 kB e import dinámico ineficaz.
 
+**Fase 3, D02 (2026-10-20):** el índice pasa a esquema 7: el valor diferido de
+ítems y lecciones se representa con el marcador numérico `1` y se rehidrata como
+`payloadLoading: 'deferred'`; el estado `draft` continúa siendo el default. El
+índice omite contenido léxico de ítems diferidos y conserva el payload completo,
+fuentes, licencias y hashes por lección. `check:lesson-payloads` compara la
+proyección rehidratada y el payload con sus fuentes, y conserva el orden/IDs
+históricos. `validate-content-batches`, `check:content-batches`,
+`check:lesson-payloads`, `build:ui` y `npm run build` pasan; entrada inicial
+**204.773/204.800 bytes gzip**, margen de 27. No cambia Session v1. Vite mantiene
+los avisos no bloqueantes de chunks grandes e import dinámico ineficaz.
+
 **Estado histórico (2026-10-19, F2-T4 comprobada):** en esquema 4, `audioRef`
 se serializaba solo en las tareas auditivas y no agregaba ranuras `null` a las
 demás. `npm run build` completo pasó: **179.553/204.800 bytes gzip**, margen

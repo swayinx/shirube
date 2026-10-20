@@ -29,11 +29,12 @@ let absentPayloadRejected = false;
 try { payloadContract.requireLessonPayload(undefined, 'lesson.missing'); } catch (error) { absentPayloadRejected = error instanceof RangeError; }
 if (!absentPayloadRejected) fail('Undefined lesson payload must become a visible-consumer error, not a loading state.');
 const sourceIndex = JSON.parse(await readFile('src/course/catalog-sources.json', 'utf8'));
+const sourceItems = new Map(sourceCatalog.items.map(item => [item.id, item]));
 if (index.schema !== 1 || !Array.isArray(index.catalogLessonIds) || !Array.isArray(index.lessonIds) || !index.payloads || typeof index.payloads !== 'object') fail('Invalid payload index contract.');
 if (JSON.stringify(index.catalogLessonIds) !== JSON.stringify(catalogIndex.lessonIds)) fail('Catalog projection does not preserve complete catalog lesson order.');
 if (new Set(index.lessonIds).size !== index.lessonIds.length) fail('Duplicate lesson IDs in payload index.');
 if (index.lessonIds.some(id => !index.catalogLessonIds.includes(id))) fail('Deferred payload ID is absent from complete catalog index.');
-if (runtimeIndex.schema !== 6 || JSON.stringify(runtimeCatalog.lessons.map(lesson => lesson.id)) !== JSON.stringify(index.catalogLessonIds)) fail('Compact runtime lesson index does not preserve source catalog identity/order.');
+if (runtimeIndex.schema !== 7 || JSON.stringify(runtimeCatalog.lessons.map(lesson => lesson.id)) !== JSON.stringify(index.catalogLessonIds)) fail('Compact runtime lesson index does not preserve source catalog identity/order.');
 const historicalLessonCount = 162;
 const canonicalHistoricalIds = sourceCatalog.lessons.slice(0, historicalLessonCount).map(lesson => lesson.id);
 const compactHistoricalIds = runtimeCatalog.lessons.slice(0, historicalLessonCount).map(lesson => lesson.id);
@@ -94,7 +95,25 @@ for (const lessonId of index.lessonIds) {
     const full = payload.items.find(candidate => candidate.id === itemId);
     const indexedReview = item?.review ?? (item?.reviewStatus ? { status: item.reviewStatus } : undefined);
     const payloadReview = full?.review?.status === 'draft' ? { status: 'draft' } : full?.review;
-    if (!item || !full || ['id', 'form', 'forms', 'reading', 'readings', 'meaning', 'meanings'].some(field => JSON.stringify(item[field]) !== JSON.stringify(full[field])) || JSON.stringify(indexedReview) !== JSON.stringify(payloadReview) || ['context', 'componentIds', 'source'].some(field => field in item)) fail(`${lessonId}/${itemId}: item identity/content projection differs between index and payload.`);
+    const canonical = sourceItems.get(itemId);
+    const contentIsDeferred = item?.payloadLoading === 'deferred';
+    const identityFields = ['id', 'form', 'reading'];
+    const identityMatches = !!item && !!full && identityFields.every(field => JSON.stringify(item[field]) === JSON.stringify(full[field]));
+    const contentMatches = contentIsDeferred
+      ? item?.forms === undefined && item?.meaning === undefined && item?.meanings === undefined && item?.readings === undefined && item?.type === undefined && item?.license === undefined && item?.payloadLoading === 'deferred'
+      : !!item && !!full && ['forms', 'meaning', 'meanings', 'type', 'license'].every(field => JSON.stringify(item[field]) === JSON.stringify(full[field]));
+    const canonicalHasContent = !!canonical && (canonical.form !== '' || canonical.reading !== '');
+    const deferredSourceContentMatches = !contentIsDeferred || !canonicalHasContent ||
+      ['form', 'reading', 'forms', 'readings', 'meaning', 'meanings', 'type', 'license'].every(field => JSON.stringify(full?.[field]) === JSON.stringify(canonical[field]));
+    const contentFields = contentIsDeferred
+      ? ['forms', 'meaning', 'meanings', 'readings', 'type', 'license', 'payloadLoading']
+      : ['forms', 'meaning', 'meanings', 'type', 'license'];
+    const contentDifferences = contentFields.filter(field => contentIsDeferred
+      ? item?.[field] !== undefined
+      : JSON.stringify(item?.[field]) !== JSON.stringify(full?.[field]));
+    const reviewMatches = JSON.stringify(indexedReview) === JSON.stringify(payloadReview);
+    const forbiddenFields = ['context', 'componentIds', 'source'].filter(field => field in (item ?? {}));
+    if (!item || !full || !identityMatches || !contentMatches || !deferredSourceContentMatches || !reviewMatches || forbiddenFields.length) fail(`${lessonId}/${itemId}: item projection differs (identity=${identityMatches}, content=${contentMatches}:${contentDifferences.join(',') || 'none'}, source=${deferredSourceContentMatches}, review=${reviewMatches}, canonicalDeferred=${contentIsDeferred}, forbidden=${forbiddenFields.join(',') || 'none'}).`);
     if (full.source) payloadSources[itemId] = full.source;
   }
 }

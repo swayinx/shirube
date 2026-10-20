@@ -1,0 +1,1231 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d02.l01",
+  "lessonContent": {
+    "intro": "Observa primero el lugar y algunos seres y objetos que pueden estar allí.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d02.ie",
+      "form": "家",
+      "reading": "いえ",
+      "meaning": "casa",
+      "meanings": [
+        "casa",
+        "vivienda"
+      ],
+      "forms": [
+        "いえ"
+      ],
+      "context": "Se usa para una casa o vivienda; el curso parte de いえ y presenta aquí la grafía 家.",
+      "source": "JMdict:1191730 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.heya",
+      "form": "部屋",
+      "reading": "へや",
+      "meaning": "habitación",
+      "meanings": [
+        "habitación",
+        "cuarto",
+        "sala"
+      ],
+      "forms": [
+        "へや"
+      ],
+      "context": "Nombra una habitación o cuarto dentro de una vivienda o edificio.",
+      "source": "JMdict:1499320 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.mono",
+      "form": "物",
+      "reading": "もの",
+      "meaning": "cosa",
+      "meanings": [
+        "cosa",
+        "objeto"
+      ],
+      "forms": [
+        "もの"
+      ],
+      "context": "Nombra una cosa u objeto sin especificar su tipo.",
+      "source": "JMdict:1502390 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.hon",
+      "form": "本",
+      "reading": "ほん",
+      "meaning": "libro",
+      "meanings": [
+        "libro",
+        "volumen"
+      ],
+      "forms": [
+        "ほん"
+      ],
+      "context": "Se presenta la grafía 本 para el significado de ほん ya conocido.",
+      "source": "JMdict:1522150 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.neko",
+      "form": "猫",
+      "reading": "ねこ",
+      "meaning": "gato",
+      "meanings": [
+        "gato",
+        "felino"
+      ],
+      "forms": [
+        "ねこ"
+      ],
+      "context": "Nombra un gato; se puede usar como referente animado con いる.",
+      "source": "JMdict:1467640 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d02.ie.meaning.guided",
+      "itemId": "word.n5.d02.ie",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 家 y escribe su significado.",
+      "stimulus": "家",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ie.meaning.isolated",
+      "itemId": "word.n5.d02.ie",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 家.",
+      "stimulus": "家",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ie.meaning.context",
+      "itemId": "word.n5.d02.ie",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "家",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ie.form.gloss",
+      "itemId": "word.n5.d02.ie",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ie.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "casa",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ie.form.context",
+      "itemId": "word.n5.d02.ie",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ie.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "家",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ie.reading.guided",
+      "itemId": "word.n5.d02.ie",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.ie.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "家",
+      "acceptedAnswers": [
+        "いえ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ie.reading.isolated",
+      "itemId": "word.n5.d02.ie",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ie.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "家",
+      "acceptedAnswers": [
+        "いえ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ie.reading.context",
+      "itemId": "word.n5.d02.ie",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ie.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "家",
+      "acceptedAnswers": [
+        "いえ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ie.listening.word",
+      "itemId": "word.n5.d02.ie",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ie.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.ie",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "casa",
+        "vivienda"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ie.listening.example.ex.word.n5.d02.ie.1",
+      "itemId": "word.n5.d02.ie",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ie.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.ie",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "casa"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.heya.meaning.guided",
+      "itemId": "word.n5.d02.heya",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.heya.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 部屋 y escribe su significado.",
+      "stimulus": "部屋",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.heya.meaning.isolated",
+      "itemId": "word.n5.d02.heya",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.heya.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 部屋.",
+      "stimulus": "部屋",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.heya.meaning.context",
+      "itemId": "word.n5.d02.heya",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.heya.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "部屋",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.heya.form.gloss",
+      "itemId": "word.n5.d02.heya",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.heya.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "habitación",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.heya.form.context",
+      "itemId": "word.n5.d02.heya",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.heya.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "部屋",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.heya.listening.word",
+      "itemId": "word.n5.d02.heya",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.heya.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.heya",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "habitación",
+        "cuarto",
+        "sala"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.heya.listening.example.ex.word.n5.d02.heya.1",
+      "itemId": "word.n5.d02.heya",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.heya.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.heya",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "habitación"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mono.meaning.guided",
+      "itemId": "word.n5.d02.mono",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.mono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 物 y escribe su significado.",
+      "stimulus": "物",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mono.meaning.isolated",
+      "itemId": "word.n5.d02.mono",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 物.",
+      "stimulus": "物",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mono.meaning.context",
+      "itemId": "word.n5.d02.mono",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "物",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mono.form.gloss",
+      "itemId": "word.n5.d02.mono",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mono.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cosa",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mono.form.context",
+      "itemId": "word.n5.d02.mono",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mono.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "物",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mono.listening.word",
+      "itemId": "word.n5.d02.mono",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mono.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.mono",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cosa",
+        "objeto"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mono.listening.example.ex.word.n5.d02.mono.1",
+      "itemId": "word.n5.d02.mono",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mono.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.mono",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cosa"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.hon.meaning.guided",
+      "itemId": "word.n5.d02.hon",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 本 y escribe su significado.",
+      "stimulus": "本",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.hon.meaning.isolated",
+      "itemId": "word.n5.d02.hon",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 本.",
+      "stimulus": "本",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.hon.meaning.context",
+      "itemId": "word.n5.d02.hon",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "本",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.hon.form.gloss",
+      "itemId": "word.n5.d02.hon",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.hon.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "libro",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.hon.form.context",
+      "itemId": "word.n5.d02.hon",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.hon.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "本",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.hon.listening.word",
+      "itemId": "word.n5.d02.hon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.hon.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.hon",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "libro",
+        "volumen"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.hon.listening.example.ex.word.n5.d02.hon.1",
+      "itemId": "word.n5.d02.hon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.hon.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.hon",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "libro"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.neko.meaning.guided",
+      "itemId": "word.n5.d02.neko",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.neko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 猫 y escribe su significado.",
+      "stimulus": "猫",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.neko.meaning.isolated",
+      "itemId": "word.n5.d02.neko",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.neko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 猫.",
+      "stimulus": "猫",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.neko.meaning.context",
+      "itemId": "word.n5.d02.neko",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.neko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "猫",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.neko.form.gloss",
+      "itemId": "word.n5.d02.neko",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.neko.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "gato",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.neko.form.context",
+      "itemId": "word.n5.d02.neko",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.neko.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "猫",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.neko.listening.word",
+      "itemId": "word.n5.d02.neko",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.neko.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.neko",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "gato",
+        "felino"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.neko.listening.example.ex.word.n5.d02.neko.1",
+      "itemId": "word.n5.d02.neko",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.neko.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.neko",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "gato"
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.ie",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d02.ie."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d02.ie."
+        },
+        {
+          "objectiveId": "obj.word.ie.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.ie antes de word.n5.d02.ie."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.ie.written-form-production",
+      "itemId": "word.n5.d02.ie",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 家 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.ie.kana-structure-retrieval",
+      "itemId": "word.n5.d02.ie",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d02.ie."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d02.ie."
+        },
+        {
+          "objectiveId": "obj.word.ie.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.ie antes de word.n5.d02.ie."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.ie.listening-comprehension",
+      "itemId": "word.n5.d02.ie",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 家 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.heya.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.heya",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de word.n5.d02.heya."
+        },
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d02.heya."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.heya.written-form-production",
+      "itemId": "word.n5.d02.heya",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.heya.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 部屋 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.heya.listening-comprehension",
+      "itemId": "word.n5.d02.heya",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.heya.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 部屋 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.mono.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.mono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n5.d02.mono."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d02.mono."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.mono.written-form-production",
+      "itemId": "word.n5.d02.mono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.mono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 物 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.mono.listening-comprehension",
+      "itemId": "word.n5.d02.mono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.mono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 物 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.hon",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de word.n5.d02.hon."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d02.hon."
+        },
+        {
+          "objectiveId": "obj.word.f07.hon.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.hon antes de word.n5.d02.hon."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.hon.written-form-production",
+      "itemId": "word.n5.d02.hon",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 本 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.hon.listening-comprehension",
+      "itemId": "word.n5.d02.hon",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 本 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.neko.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.neko",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de word.n5.d02.neko."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d02.neko."
+        },
+        {
+          "objectiveId": "obj.word.neko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.neko antes de word.n5.d02.neko."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.neko.written-form-production",
+      "itemId": "word.n5.d02.neko",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.neko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 猫 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.neko.listening-comprehension",
+      "itemId": "word.n5.d02.neko",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.neko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 猫 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d02.l01",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1191730",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 家; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 部屋; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 物; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 本; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 猫; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d02.l01.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Se usa para una casa o vivienda; el curso parte de いえ y presenta aquí la grafía 家.",
+          "Nombra una habitación o cuarto dentro de una vivienda o edificio.",
+          "Nombra una cosa u objeto sin especificar su tipo."
+        ],
+        "itemIds": [
+          "word.n5.d02.ie",
+          "word.n5.d02.heya",
+          "word.n5.d02.mono"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+          "obj.word.n5.d02.ie.written-form-production",
+          "obj.word.n5.d02.ie.kana-structure-retrieval",
+          "obj.word.n5.d02.ie.listening-comprehension",
+          "obj.word.n5.d02.heya.lexical-meaning-retrieval",
+          "obj.word.n5.d02.heya.written-form-production",
+          "obj.word.n5.d02.heya.listening-comprehension",
+          "obj.word.n5.d02.mono.lexical-meaning-retrieval",
+          "obj.word.n5.d02.mono.written-form-production",
+          "obj.word.n5.d02.mono.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d02.ie.1",
+            "itemId": "word.n5.d02.ie",
+            "context": "家",
+            "note": "casa",
+            "segments": [
+              "家"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.heya.1",
+            "itemId": "word.n5.d02.heya",
+            "context": "部屋",
+            "note": "habitación",
+            "segments": [
+              "部屋"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.mono.1",
+            "itemId": "word.n5.d02.mono",
+            "context": "物",
+            "note": "cosa",
+            "segments": [
+              "物"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d02.l01.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Se presenta la grafía 本 para el significado de ほん ya conocido.",
+          "Nombra un gato; se puede usar como referente animado con いる."
+        ],
+        "itemIds": [
+          "word.n5.d02.hon",
+          "word.n5.d02.neko"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+          "obj.word.n5.d02.hon.written-form-production",
+          "obj.word.n5.d02.hon.listening-comprehension",
+          "obj.word.n5.d02.neko.lexical-meaning-retrieval",
+          "obj.word.n5.d02.neko.written-form-production",
+          "obj.word.n5.d02.neko.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d02.hon.1",
+            "itemId": "word.n5.d02.hon",
+            "context": "本",
+            "note": "libro",
+            "segments": [
+              "本"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.neko.1",
+            "itemId": "word.n5.d02.neko",
+            "context": "猫",
+            "note": "gato",
+            "segments": [
+              "猫"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

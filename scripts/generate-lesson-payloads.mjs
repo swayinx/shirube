@@ -129,7 +129,11 @@ try {
     files.set(name, content);
     payloadIndex[lesson.id] = { path: `./lesson-payloads/${name}`, sha256: hash(content) };
   }
-  const catalogItems = items.map(({ context, componentIds, source, review, ...item }) => ({ ...item, ...(review.status === 'draft' ? { reviewStatus: 'draft' } : { review }) }));
+  const catalogItems = items.map(({ context, componentIds, source, review, ...item }) => ({
+    ...item,
+    ...(item.payloadLoading === 'deferred' ? { forms: undefined, meaning: undefined, meanings: undefined, readings: undefined, type: undefined, license: undefined } : {}),
+    ...(review.status === 'draft' ? { reviewStatus: 'draft' } : { review }),
+  }));
   const catalogObjectives = objectives.map(({ review, ...objective }) => ({ ...objective, ...(review.status === 'draft' ? { reviewStatus: 'draft' } : { review }) }));
   const responseSpecs = [], responseSpecIds = new Map(), taskKinds = [], taskKindIds = new Map(), taskModes = [], taskModeIds = new Map();
   const responseSpecIndex = responseSpec => {
@@ -142,7 +146,7 @@ try {
   const catalogLessons = lessons.map(({ intro, note, art, coverStatus, description: _description, items: lessonItems, ...lesson }) => ({
     ...lesson,
     itemIds: lessonItems.map(item => item.id),
-    payloadLoading: 'deferred',
+    payloadLoading: 1,
     tasks: lesson.tasks.map(({ prompt, stimulus, acceptedAnswers, responseSpec, kind, mode, ...task }) => ({
       ...task, kindIndex: taskKindIndex(kind), modeIndex: taskModeIndex(mode), responseSpecIndex: responseSpecIndex(responseSpec), payloadLoading: 'deferred',
     })),
@@ -185,23 +189,25 @@ try {
     globalReviewIncluded.has(objective.id) ? [] : [index],
   );
   const compactCatalog = {
-    schema: 6,
+    schema: 7,
     modalities,
     dimensions,
     prerequisiteRelations,
     prerequisiteReasons,
     globalReviewExcludedObjectiveIndices,
-    items: catalogItems.map(({ id, form, reading, meaning, meanings, forms, type, license, sourceNote: _sourceNote, readingNote: _readingNote, reviewStatus, review, ...extra }) => {
-      const row = [id, form, reading, meaning, meanings, forms, type, license, reviewStatus, review, emptyObject(extra) ? null : extra];
-      if (reviewStatus === 'draft' && review == null && emptyObject(extra)) row.length = 8;
-      else if (emptyObject(extra)) row.length = 10;
+    items: catalogItems.map(({ id, form, reading, readings, meaning, meanings, forms, type, license, sourceNote: _sourceNote, readingNote: _readingNote, reviewStatus, review, payloadLoading, ...extra }) => {
+      const itemExtra = payloadLoading === 'deferred' || readings === undefined ? extra : { ...extra, readings };
+      const compactExtra = payloadLoading === 'deferred' && emptyObject(itemExtra) ? 1 : emptyObject(itemExtra) ? null : itemExtra;
+      const row = [id, form, reading, meaning, meanings, forms, type, license, reviewStatus === 'draft' ? null : reviewStatus, review, compactExtra];
+      if (reviewStatus === 'draft' && review == null && emptyObject(itemExtra) && payloadLoading !== 'deferred') row.length = 8;
+      else if (emptyObject(itemExtra) && payloadLoading !== 'deferred') row.length = 10;
       return row;
     }),
     objectives: catalogObjectives.map(({ id, itemId, unitId, modality, dimension, status, prerequisites, reviewStatus, review, supportEditorialIds, editorialId, ...extra }) => {
       const row = [id === `obj.${itemId}.${dimension}` ? null : id, itemIds.get(itemId), unitIds.get(unitId), modalities.indexOf(modality), dimensions.indexOf(dimension), status === 'draft' ? null : status,
         prerequisites.map(edge => [objectiveIds.get(edge.objectiveId), modalities.indexOf(edge.modality), prerequisiteRelations.indexOf(edge.relation),
           reasonTemplateCode(edge.reason, { itemId }, edge) ?? prerequisiteReasons.indexOf(edge.reason)]),
-        reviewStatus, review, supportEditorialIds, editorialId, emptyObject(extra) ? null : extra];
+        reviewStatus === 'draft' ? null : reviewStatus, review, supportEditorialIds, editorialId, emptyObject(extra) ? null : extra];
       if (reviewStatus === 'draft' && review == null && supportEditorialIds == null && editorialId == null && emptyObject(extra)) row.length = 7;
       return row;
     }),

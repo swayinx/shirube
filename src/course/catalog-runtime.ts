@@ -5,7 +5,7 @@ import type { DidacticUnit, EditorialReview, EditorialReviewScope, Item, Lesson,
 export type * from './catalog';
 
 type CatalogIndex = {
-  schema: 6;
+  schema: 7;
   modalities: Objective['modality'][];
   dimensions: Objective['dimension'][];
   prerequisiteRelations: Objective['prerequisites'][number]['relation'][];
@@ -21,7 +21,7 @@ type CatalogIndex = {
   taskModes: Task['mode'][];
 };
 const catalog = index as CatalogIndex;
-if (catalog.schema !== 6) throw new TypeError('Unsupported generated catalog index.');
+if (catalog.schema !== 7) throw new TypeError('Unsupported generated catalog index.');
 export type DidacticUnitSummary = Omit<DidacticUnit, 'requirements'|'parts'|'cover'|'review'> & {
   parts: Array<Omit<DidacticUnit['parts'][number], 'scope'>>;
   cover: Omit<DidacticUnit['cover'], 'note'>;
@@ -42,7 +42,8 @@ const objectiveIds = catalog.objectives.map(row => {
 const lessonIds = catalog.lessons.map(row => row[0] as string);
 const unitIds = catalog.didacticUnits.map(row => row[0] as string);
 const itemEntries = catalog.items.map(([id, form, reading, meaning, meanings, forms, type, license, reviewStatus, review, extra]) => ({
-  ...(extra as object), id, form, reading, ...optional('meaning', meaning), ...optional('meanings', meanings), ...optional('forms', forms),
+  ...(extra === 1 ? { payloadLoading: 'deferred' as const } : extra as object), id, form, reading,
+  ...optional('meaning', meaning), ...optional('meanings', meanings), ...optional('forms', forms),
   ...optional('type', type), ...optional('license', license),
   review: review ?? { status: reviewStatus ?? 'draft' },
 })) as unknown as Array<Item & { reviewStatus?: 'draft' }>;
@@ -100,7 +101,7 @@ const lessonSlots = catalog.lessons.map(row => {
       id: taskIdFor(taskId, itemIndex as number, kindIndex as number, modeIndex as number), itemId: lessonItemIds[itemIndex as number], objectiveId: taskObjectiveIds[objectiveIndex as number],
       kindIndex, modeIndex, responseSpecIndex, ...optional('audioRef', audioRef), payloadLoading: 'deferred' as const,
     })),
-    itemIds: lessonItemIds, ...optional('payloadLoading', payloadLoading), ...optional('review', review),
+    itemIds: lessonItemIds, ...optional('payloadLoading', payloadLoading === 1 ? 'deferred' : payloadLoading), ...optional('review', review),
     ...optional('unitId', unitIndex == null ? undefined : unitIds[unitIndex as number]), ...optional('status', status), ...optional('artAlias', artAlias),
   });
 }) as Array<Lesson | undefined>;

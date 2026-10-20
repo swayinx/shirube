@@ -1,0 +1,836 @@
+{
+  "schema": 1,
+  "domainId": "d02-demostrativos-existencia",
+  "level": "N5",
+  "unitId": "ud.n5.d02.existence-location",
+  "patterns": [
+    {
+      "id": "pat.n5.d02.position-nouns",
+      "lessonId": "batch.n5.d02.l04",
+      "editorialIds": [
+        "N5.11.3",
+        "N5.12.1"
+      ],
+      "pattern": "N の 上／下／中／前／後ろ／外",
+      "reading": "のうえしたなかまえうしろそと",
+      "functionEs": "Expresar dónde está algo respecto de un objeto o lugar.",
+      "structure": "Sustantivo de referencia + の + palabra de posición.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.f07.hon",
+        "word.n5.d02.tsukue",
+        "word.n5.d02.ue",
+        "word.n5.d02.neko",
+        "word.ie",
+        "word.n5.d02.soto",
+        "word.n5.d02.naka",
+        "word.n5.d02.mae",
+        "word.n5.d02.ushiro",
+        "kana.no",
+        "kana.u",
+        "kana.e",
+        "kana.shi",
+        "kana.ta",
+        "kana.na",
+        "kana.ka",
+        "kana.ma",
+        "kana.ro",
+        "kana.so",
+        "kana.to",
+        "kana.ho",
+        "kana.n",
+        "kana.ha",
+        "kana.tsu",
+        "kana.ku",
+        "kana.de",
+        "kana.su",
+        "kana.ne",
+        "kana.ko",
+        "kana.i",
+        "word.neko"
+      ],
+      "explanationEs": [
+        "の enlaza el referente con la posición: つくえのうえ significa «encima del escritorio».",
+        "La palabra de posición viene después del referente; puede combinarse con una partícula o con です."
+      ],
+      "contrastNoteEs": "La posición se expresa con el sustantivo espacial; の por sí sola no marca el lugar donde ocurre una acción.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d02.position-nouns.1",
+          "ja": "ほんはつくえのうえです。",
+          "reading": "ほんはつくえのうえです。",
+          "segments": [
+            "ほん",
+            "は",
+            "つくえ",
+            "の",
+            "うえ",
+            "です。"
+          ],
+          "es": "El libro está encima del escritorio.",
+          "audioRef": "audio.n5.d02.ex.position-nouns.1"
+        },
+        {
+          "id": "ex.pat.n5.d02.position-nouns.2",
+          "ja": "ねこはいえのそとです。",
+          "reading": "ねこはいえのそとです。",
+          "segments": [
+            "ねこ",
+            "は",
+            "いえ",
+            "の",
+            "そと",
+            "です。"
+          ],
+          "es": "El gato está fuera de la casa.",
+          "audioRef": "audio.n5.d02.ex.position-nouns.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d02.position-nouns.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Completa «encima del escritorio»: つくえの＿＿。",
+          "stimulus": "つくえの＿＿。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "うえ"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d02.position-nouns.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en hiragana «el libro está encima del escritorio».",
+          "stimulus": "El libro está encima del escritorio.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ほんはつくえのうえです",
+            "ほんはつくえのうえです。"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d02.position-nouns.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en hiragana «el gato está fuera de la casa».",
+          "stimulus": "El gato está fuera de la casa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ねこはいえのそとです",
+            "ねこはいえのそとです。"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d02.pattern.position-nouns",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-11",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales; pendiente de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n5.d02.aru-iru",
+      "lessonId": "batch.n5.d02.l08",
+      "editorialIds": [
+        "N5.11.1",
+        "N5.11.2"
+      ],
+      "pattern": "N に N が あります／います",
+      "reading": "にがありますいます",
+      "functionEs": "Expresar que hay o está un referente en un lugar, distinguiendo objetos y seres animados.",
+      "structure": "Lugar + に + referente + が + あります (inanimado) / います (animado).",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.ie",
+        "word.f07.hon",
+        "word.n5.d02.aru",
+        "word.neko",
+        "word.n5.d02.iru",
+        "word.n5.d02.inu",
+        "kana.ni",
+        "kana.ga",
+        "kana.a",
+        "kana.ri",
+        "kana.ma",
+        "kana.su",
+        "kana.i",
+        "kana.e",
+        "kana.ho",
+        "kana.n",
+        "kana.ne",
+        "kana.ko"
+      ],
+      "explanationEs": [
+        "あります se usa con cosas y lugares; います se usa con personas y animales.",
+        "En forma cortés no pasada, ある e いる aparecen como あります e います."
+      ],
+      "contrastNoteEs": "No intercambies あります e います según el lugar: la elección depende del tipo de referente.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d02.aru-iru.1",
+          "ja": "いえにほんがあります。",
+          "reading": "いえにほんがあります。",
+          "segments": [
+            "いえ",
+            "に",
+            "ほん",
+            "が",
+            "あります。"
+          ],
+          "es": "Hay un libro en la casa.",
+          "audioRef": "audio.n5.d02.ex.aru-iru.1"
+        },
+        {
+          "id": "ex.pat.n5.d02.aru-iru.2",
+          "ja": "いえにねこがいます。",
+          "reading": "いえにねこがいます。",
+          "segments": [
+            "いえ",
+            "に",
+            "ねこ",
+            "が",
+            "います。"
+          ],
+          "es": "Hay un gato en la casa.",
+          "audioRef": "audio.n5.d02.ex.aru-iru.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d02.aru-iru.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Completa con la existencia de una cosa: いえにほんが＿＿。",
+          "stimulus": "いえにほんが＿＿。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "あります"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d02.aru-iru.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en hiragana «Hay un libro en la casa».",
+          "stimulus": "Hay un libro en la casa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いえにほんがあります",
+            "いえにほんがあります。"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d02.aru-iru.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en hiragana «Hay un perro en la casa».",
+          "stimulus": "Hay un perro en la casa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いえにいぬがいます",
+            "いえにいぬがいます。"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d02.pattern.aru-iru",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-11",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales; pendiente de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n5.d02.place-demonstratives",
+      "lessonId": "batch.n5.d02.l09",
+      "editorialIds": [
+        "N5.04.1",
+        "N5.04.2"
+      ],
+      "pattern": "ここ／そこ／あそこ／どこ",
+      "reading": "ここそこあそこどこ",
+      "functionEs": "Señalar un lugar próximo, conocido o preguntado.",
+      "structure": "ここ (cerca de quien habla) / そこ (cerca de quien escucha) / あそこ (lejos de ambos) / どこ (pregunta).",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d02.koko",
+        "word.n5.d02.soko",
+        "word.n5.d02.asoko",
+        "word.n5.d02.doko",
+        "word.f07.hon",
+        "word.n5.d02.isu",
+        "kana.ko",
+        "kana.so",
+        "kana.a",
+        "kana.do",
+        "kana.ho",
+        "kana.n",
+        "kana.ha",
+        "kana.de",
+        "kana.su",
+        "kana.i",
+        "kana.ka"
+      ],
+      "explanationEs": [
+        "La serie こ・そ・あ・ど sitúa el referente desde el punto de vista de los interlocutores.",
+        "どこ pregunta por el lugar y suele combinarse con una partícula o con ですか."
+      ],
+      "contrastNoteEs": "どこ pregunta; ここ, そこ y あそこ afirman o señalan un lugar.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d02.place-demonstratives.1",
+          "ja": "ほんはここです。",
+          "reading": "ほんはここです。",
+          "segments": [
+            "ほん",
+            "は",
+            "ここ",
+            "です。"
+          ],
+          "es": "El libro está aquí.",
+          "audioRef": "audio.n5.d02.ex.place-demonstratives.1"
+        },
+        {
+          "id": "ex.pat.n5.d02.place-demonstratives.2",
+          "ja": "いすはどこですか。",
+          "reading": "いすはどこですか。",
+          "segments": [
+            "いす",
+            "は",
+            "どこ",
+            "です",
+            "か。"
+          ],
+          "es": "¿Dónde está la silla?",
+          "audioRef": "audio.n5.d02.ex.place-demonstratives.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d02.place-demonstratives.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Completa la pregunta por lugar: いすは＿＿ですか。",
+          "stimulus": "いすは＿＿ですか。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "どこ"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d02.place-demonstratives.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en hiragana «El libro está aquí».",
+          "stimulus": "El libro está aquí.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ほんはここです",
+            "ほんはここです。"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d02.place-demonstratives.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en hiragana «¿Dónde está la silla?».",
+          "stimulus": "¿Dónde está la silla?",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いすはどこですか",
+            "いすはどこですか。"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d02.pattern.place-demonstratives",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-11",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales; pendiente de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n5.d02.polite-direction",
+      "lessonId": "batch.n5.d02.l09",
+      "editorialIds": [
+        "N5.04.2",
+        "N5.12.2"
+      ],
+      "pattern": "こちら／そちら／あちら／どちら",
+      "reading": "こちらそちらあちらどちら",
+      "functionEs": "Indicar una dirección o preguntar por ella con formas corteses.",
+      "structure": "こちら (este lado/dirección) / そちら (lado del interlocutor) / あちら (lejos) / どちら (pregunta).",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d02.kochira",
+        "word.n5.d02.sochira",
+        "word.n5.d02.achira",
+        "word.n5.d02.dochira",
+        "word.n5.d02.ie",
+        "word.n5.d02.eki",
+        "kana.ko",
+        "kana.chi",
+        "kana.ra",
+        "kana.so",
+        "kana.a",
+        "kana.do",
+        "kana.i",
+        "kana.e",
+        "kana.ha",
+        "kana.de",
+        "kana.su",
+        "kana.ki",
+        "kana.ka",
+        "word.ie"
+      ],
+      "explanationEs": [
+        "Estas formas corteses también pueden referirse a una dirección o a un lugar.",
+        "どちら pregunta cuál dirección o lugar; las otras formas señalan uno."
+      ],
+      "contrastNoteEs": "どちら es interrogativo; こちら, そちら y あちら son referencias afirmativas.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d02.polite-direction.1",
+          "ja": "いえはこちらです。",
+          "reading": "いえはこちらです。",
+          "segments": [
+            "いえ",
+            "は",
+            "こちら",
+            "です。"
+          ],
+          "es": "La casa está por aquí.",
+          "audioRef": "audio.n5.d02.ex.polite-direction.1"
+        },
+        {
+          "id": "ex.pat.n5.d02.polite-direction.2",
+          "ja": "えきはどちらですか。",
+          "reading": "えきはどちらですか。",
+          "segments": [
+            "えき",
+            "は",
+            "どちら",
+            "です",
+            "か。"
+          ],
+          "es": "¿Por dónde queda la estación?",
+          "audioRef": "audio.n5.d02.ex.polite-direction.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d02.polite-direction.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Completa «¿Por dónde queda la estación?»: えきは＿＿ですか。",
+          "stimulus": "えきは＿＿ですか。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "どちら"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d02.polite-direction.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en hiragana «La casa está por aquí».",
+          "stimulus": "La casa está por aquí.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いえはこちらです",
+            "いえはこちらです。"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d02.polite-direction.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en hiragana «¿Por dónde queda la estación?».",
+          "stimulus": "¿Por dónde queda la estación?",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "えきはどちらですか",
+            "えきはどちらですか。"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d02.pattern.polite-direction",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-11",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales; pendiente de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n5.d02.demonstrative-pronouns",
+      "lessonId": "batch.n5.d02.l10",
+      "editorialIds": [
+        "N5.03.1",
+        "N5.04.1"
+      ],
+      "pattern": "これ／それ／あれ／どれ",
+      "reading": "これそれあれどれ",
+      "functionEs": "Señalar o preguntar por un objeto sin repetir su nombre.",
+      "structure": "これ (cerca de quien habla) / それ (cerca de quien escucha) / あれ (lejos) / どれ (pregunta cuál).",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.kore",
+        "word.n5.sore",
+        "word.n5.are",
+        "word.n5.d02.dore",
+        "word.f07.hon",
+        "word.n5.d02.kagi",
+        "kana.ko",
+        "kana.re",
+        "kana.so",
+        "kana.a",
+        "kana.do",
+        "kana.ha",
+        "kana.ho",
+        "kana.n",
+        "kana.de",
+        "kana.su",
+        "kana.ka",
+        "kana.gi",
+        "word.kagi"
+      ],
+      "explanationEs": [
+        "Los pronombres pueden aparecer solos, sin el sustantivo que identifican.",
+        "La serie こ・そ・あ・ど conserva el punto de vista espacial de los demostrativos."
+      ],
+      "contrastNoteEs": "Usa この／その／あの／どの delante de un sustantivo; これ／それ／あれ／どれ funcionan de forma independiente.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d02.demonstrative-pronouns.1",
+          "ja": "これはほんです。",
+          "reading": "これはほんです。",
+          "segments": [
+            "これ",
+            "は",
+            "ほん",
+            "です。"
+          ],
+          "es": "Esto es un libro.",
+          "audioRef": "audio.n5.d02.ex.demonstrative-pronouns.1"
+        },
+        {
+          "id": "ex.pat.n5.d02.demonstrative-pronouns.2",
+          "ja": "それはかぎです。",
+          "reading": "それはかぎです。",
+          "segments": [
+            "それ",
+            "は",
+            "かぎ",
+            "です。"
+          ],
+          "es": "Eso es una llave.",
+          "audioRef": "audio.n5.d02.ex.demonstrative-pronouns.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d02.demonstrative-pronouns.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Completa la pregunta «¿Cuál es?»: ＿＿ですか。",
+          "stimulus": "¿Cuál es?",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "どれ"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d02.demonstrative-pronouns.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en hiragana «Esto es un libro».",
+          "stimulus": "Esto es un libro.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "これはほんです",
+            "これはほんです。"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d02.demonstrative-pronouns.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en hiragana «Eso es una llave».",
+          "stimulus": "Eso es una llave.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "それはかぎです",
+            "それはかぎです。"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d02.pattern.demonstrative-pronouns",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-11",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales; pendiente de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n5.d02.demonstrative-modifiers",
+      "lessonId": "batch.n5.d02.l10",
+      "editorialIds": [
+        "N5.03.1",
+        "N5.04.1"
+      ],
+      "pattern": "この／その／あの／どの + sustantivo",
+      "reading": "このそのあのどの",
+      "functionEs": "Señalar o preguntar qué sustantivo se elige.",
+      "structure": "この／その／あの／どの + sustantivo.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d02.kono",
+        "word.n5.d02.sono",
+        "word.n5.d02.ano",
+        "word.n5.d02.dono",
+        "word.f07.hon",
+        "word.n5.d02.kagi",
+        "word.n5.d02.isu",
+        "kana.ko",
+        "kana.no",
+        "kana.so",
+        "kana.a",
+        "kana.do",
+        "kana.ka",
+        "kana.gi",
+        "kana.ha",
+        "kana.de",
+        "kana.su",
+        "kana.i",
+        "word.kagi",
+        "word.n5.d02.koko",
+        "word.n5.d02.soko"
+      ],
+      "explanationEs": [
+        "El demostrativo va directamente antes del sustantivo.",
+        "どの pregunta cuál de varias opciones y también necesita un sustantivo después."
+      ],
+      "contrastNoteEs": "No se usa この de forma independiente: para señalar un objeto sin nombrarlo se usa これ.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d02.demonstrative-modifiers.1",
+          "ja": "このかぎはここです。",
+          "reading": "このかぎはここです。",
+          "segments": [
+            "この",
+            "かぎ",
+            "は",
+            "ここ",
+            "です。"
+          ],
+          "es": "Esta llave está aquí.",
+          "audioRef": "audio.n5.d02.ex.demonstrative-modifiers.1"
+        },
+        {
+          "id": "ex.pat.n5.d02.demonstrative-modifiers.2",
+          "ja": "あのいすはそこです。",
+          "reading": "あのいすはそこです。",
+          "segments": [
+            "あの",
+            "いす",
+            "は",
+            "そこ",
+            "です。"
+          ],
+          "es": "Aquella silla está ahí.",
+          "audioRef": "audio.n5.d02.ex.demonstrative-modifiers.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d02.demonstrative-modifiers.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Completa antes de un sustantivo: ＿＿かぎはここです。",
+          "stimulus": "＿＿かぎはここです。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "この"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d02.demonstrative-modifiers.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en hiragana «Esta llave está aquí».",
+          "stimulus": "Esta llave está aquí.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このかぎはここです",
+            "このかぎはここです。"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d02.demonstrative-modifiers.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en hiragana «¿Cuál silla está ahí?» usando どの.",
+          "stimulus": "¿Cuál silla está ahí?",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "どのいすはそこですか",
+            "どのいすがそこですか",
+            "どのいすはそこですか。",
+            "どのいすがそこですか。"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d02.pattern.demonstrative-modifiers",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-11",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales; pendiente de revisión humana."
+      }
+    }
+  ]
+}

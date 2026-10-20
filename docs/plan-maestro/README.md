@@ -1,7 +1,7 @@
 # Plan maestro de Shirube
 
 **Fecha:** 2026-10-20. **Estado:** vigente; Fases 0–2 cerradas y Fase 3 en curso.
-VIS-01 base está cerrado y D01 validado (50 lemas, 4 patrones, 9 lecciones); sigue D02. **Autoridad:**
+VIS-01 base, D01 y D02 están cerrados; D02 validado (50 lemas, 6 patrones, 10 lecciones); sigue D03. **Autoridad:**
 manda sobre el orden de trabajo. Los temarios mandan sobre el contenido. Las reglas de ejecución están en
 [reglas-de-ejecucion.md](reglas-de-ejecucion.md).
 
@@ -104,8 +104,9 @@ Prompts listos en [prompts-planificacion.md](prompts-planificacion.md).
 ### Fase 3 — Producir N5 por dominios (el grueso del trabajo)
 
 **Inicio (2026-10-19); corte (2026-10-20):** VIS-01 base quedó cerrado con 41
-destinos `pending` justificados. D01 se amplió y validó con 50 lemas, 4 patrones,
-9 lecciones y portadas propias; el siguiente dominio es D02. Producir `D02`–`D12`
+destinos `pending` justificados. D01 está validado con 50 lemas, 4 patrones y 9
+lecciones; D02 está validado con 50 lemas, 6 patrones, 10 lecciones y 11 portadas
+propias. El siguiente dominio es D03. Producir `D03`–`D12`
 en el orden de prioridad documentado.
 
 Dominios de ≈ 10–15 lecciones: katakana, kanji N5 por campos, vocabulario por

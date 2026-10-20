@@ -1,6 +1,6 @@
 # VIS-02 — Portadas relacionadas con el contenido
 
-- **Finalidad y estado:** registrar y validar que la portada propia de cada unidad y subunidad curricular esté asociada a contenido real. Tras completar D01, el plan cubre 169 destinos (55 unidades + 114 lecciones curriculares; excluye repasos): 128 seleccionados y 41 pendientes con razón registrada. La asociación es explícita y verificable por IDs. No determina por sí sola que la imagen sea pedagógicamente adecuada. Las ilustraciones continúan en vista previa hasta revisión humana.
+- **Finalidad y estado:** registrar y validar que la portada propia de cada unidad y subunidad curricular esté asociada a contenido real. Tras completar D02, el plan cubre 180 destinos (56 unidades + 124 lecciones curriculares; excluye repasos): 139 seleccionados y 41 pendientes con razón registrada. La asociación es explícita y verificable por IDs. No determina por sí sola que la imagen sea pedagógicamente adecuada. Las ilustraciones continúan en vista previa hasta revisión humana.
 - **Contrato:** `src/course/cover-plan.json` usa `shirube.cover-plan.v1` y contiene una entrada por destino, con `id`, `targetId`, `kind`, listas de kana/patrones/palabras y `note`. Los tipos son `unit-overview`, `kana-detail`, `lexical-scene` y `pattern-scene`. El plan cubre exactamente unidades y lecciones curriculares; los repasos no reciben cubiertas. Un panorama mixto puede combinar glifos enseñados y referentes léxicos de la unidad; las escenas de patrón vinculan estructuras y, si corresponde, palabras enseñadas. No se permite decoración de relleno.
 - **Relación con medios:** cada recurso de cubierta declara `coverFor: [targetId]` y `semantic: { planId, itemIds, relation, note }`. `planId` corresponde al ID del plan; `itemIds` enumera exactamente los IDs de contenido relacionados; `relation` coincide con `kind`, y `note` con la nota editorial. Una obra/archivo/hash no puede reutilizarse entre destinos. Los medios sin semántica, con referencias ajenas al contenido, o procedentes de Open Doodles no satisfacen el contrato de cubierta relacionada. No se añade aprobación, revisión lingüística ni licencia por pasar el checker.
 - **Fuente responsable:** `src/course/cover-plan.json` declara los objetivos de cada imagen; `src/course/catalog.ts` aporta las unidades, lecciones y los ítems disponibles; `src/course/media-catalog.json` registra recursos y procedencia. El checker no accede a sesión ni a UI. No intenta inferir significado desde una ilustración o su nombre de archivo.
@@ -68,3 +68,12 @@ propios. `npm run check:covers`, `npm run check:media` y `build:ui` pasan con
 [`d01-katakana-usos.png`](../../output/cover-sheets/d01-katakana-usos.png) se
 inspeccionó y las cinco lecciones de muestra se recorrieron en navegador. Es una
 comprobación técnica; adecuación didáctica y revisión humana siguen pendientes.
+
+**D02 (2026-10-20):** una cubierta de unidad y diez escenas de lección se
+seleccionaron por contenido, generaron como SVG propios y enlazaron por ID. La
+hoja [`d02-demostrativos-existencia.png`](../../output/cover-sheets/d02-demostrativos-existencia.png)
+se inspeccionó técnicamente: combina los trazos de `中・上・下` con vivienda,
+seres animados y objetos; las escenas de lección distinguen posición, existencia,
+proximidad y referentes enseñados. `check:covers` confirma 139/180 asignaciones y
+41 pendientes justificados. Las cubiertas siguen en vista previa; la inspección
+técnica no reemplaza revisión humana lingüística o didáctica.

@@ -46,7 +46,12 @@
         "pattern.n5.are-hon",
         "word.ai",
         "word.f07.obaasan",
-        "word.n5.arigatou"
+        "word.n5.arigatou",
+        "pat.n5.d02.aru-iru",
+        "pat.n5.d02.place-demonstratives",
+        "pat.n5.d02.polite-direction",
+        "pat.n5.d02.demonstrative-pronouns",
+        "pat.n5.d02.demonstrative-modifiers"
       ],
       "form": "あ",
       "codepoint": "U+3042",
@@ -76,7 +81,8 @@
         "pattern.f07.long-e",
         "pattern.n5.repeat-request",
         "word.ai",
-        "word.n5.kaishain"
+        "word.n5.kaishain",
+        "pat.n5.d02.aru-iru"
       ],
       "form": "い",
       "codepoint": "U+3044",
@@ -310,7 +316,11 @@
         "word.f07.gakkou",
         "word.f07.koukou",
         "word.n5.konbanwa",
-        "word.n5.konnichiwa"
+        "word.n5.konnichiwa",
+        "pat.n5.d02.place-demonstratives",
+        "pat.n5.d02.polite-direction",
+        "pat.n5.d02.demonstrative-pronouns",
+        "pat.n5.d02.demonstrative-modifiers"
       ],
       "form": "こ",
       "codepoint": "U+3053",
@@ -455,7 +465,10 @@
       "licenseId": "CC BY-SA 3.0",
       "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
       "itemIds": [
-        "kana.so"
+        "kana.so",
+        "pat.n5.d02.place-demonstratives",
+        "pat.n5.d02.demonstrative-pronouns",
+        "pat.n5.d02.demonstrative-modifiers"
       ],
       "form": "そ",
       "codepoint": "U+305D",
@@ -514,7 +527,8 @@
       "licenseId": "CC BY-SA 3.0",
       "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
       "itemIds": [
-        "kana.chi"
+        "kana.chi",
+        "pat.n5.d02.polite-direction"
       ],
       "form": "ち",
       "codepoint": "U+3061",
@@ -1331,7 +1345,9 @@
       "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "itemIds": [
         "word.ie",
-        "word.n5.d01.apaato"
+        "word.n5.d01.apaato",
+        "word.n5.d02.ie",
+        "word.n5.d02.soto"
       ],
       "hexcode": "1F3E0",
       "annotation": "house",
@@ -1513,7 +1529,9 @@
       "licenseId": "CC BY-SA 4.0",
       "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "itemIds": [
-        "word.neko"
+        "word.neko",
+        "word.n5.d02.neko",
+        "word.n5.d02.iru"
       ],
       "hexcode": "1F408",
       "annotation": "cat",
@@ -1539,7 +1557,8 @@
       "licenseId": "CC BY-SA 4.0",
       "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "itemIds": [
-        "word.inu"
+        "word.inu",
+        "word.n5.d02.inu"
       ],
       "hexcode": "1F415",
       "annotation": "dog",
@@ -1875,7 +1894,8 @@
       "licenseId": "CC BY-SA 4.0",
       "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "itemIds": [
-        "word.n5.d01.konbini"
+        "word.n5.d01.konbini",
+        "word.n5.d02.mise"
       ],
       "hexcode": "1F3EA",
       "annotation": "convenience store",
@@ -1979,7 +1999,8 @@
       "licenseId": "CC BY-SA 4.0",
       "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "itemIds": [
-        "word.katakana.hoteru"
+        "word.katakana.hoteru",
+        "word.n5.d02.byouin"
       ],
       "hexcode": "1F3E8",
       "annotation": "hotel",
@@ -4125,7 +4146,9 @@
       "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "itemIds": [
         "word.f07.hon",
-        "word.n5.d01.manga"
+        "word.n5.d01.manga",
+        "word.n5.d02.hon",
+        "word.n5.d02.aru"
       ],
       "hexcode": "1F4D6",
       "annotation": "open book",
@@ -4333,7 +4356,8 @@
       "licenseId": "CC BY-SA 4.0",
       "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "itemIds": [
-        "word.kagi"
+        "word.kagi",
+        "word.n5.d02.kagi"
       ],
       "hexcode": "1F511",
       "annotation": "key",
@@ -4646,7 +4670,8 @@
       "licenseId": "CC BY-SA 4.0",
       "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
       "itemIds": [
-        "word.n5.kaishain"
+        "word.n5.kaishain",
+        "word.n5.d02.uketsuke"
       ],
       "hexcode": "1F9D1-200D-1F4BC",
       "annotation": "office worker",
@@ -5232,6 +5257,1184 @@
         "status": "pending",
         "scope": "Claridad visual y adecuación contextual para la palabra asignada; no implica aprobación didáctica."
       }
+    },
+    "openmoji.1f3e2": {
+      "path": "prototipo-ui/assets/sources/openmoji-17.0.0/1F3E2.svg",
+      "sha256": "0b77ea25b244907302be4ac60128fe02ce8fe23b35a174b27b034b12a4d6a382",
+      "sourceId": "openmoji",
+      "sourceURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F3E2.svg",
+      "downloadURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F3E2.svg",
+      "version": "17.0.0",
+      "creator": "Martin Wehl",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "itemIds": [
+        "word.n5.d02.kaisha",
+        "word.n5.d02.tatemono"
+      ],
+      "hexcode": "1F3E2",
+      "annotation": "office building",
+      "provenanceDataURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/data/openmoji.json",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG, matching codepoint/annotation/creator against the release metadata, local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "Relación contextual y claridad visual del icono en la unidad; la procedencia no implica aprobación didáctica."
+      }
+    },
+    "openmoji.2753": {
+      "path": "prototipo-ui/assets/sources/openmoji-17.0.0/2753.svg",
+      "sha256": "6685c94f4fb135cc368e6aafb9afd152143995a74316ef58283dfe252a1309eb",
+      "sourceId": "openmoji",
+      "sourceURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/2753.svg",
+      "downloadURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/2753.svg",
+      "version": "17.0.0",
+      "creator": "Selina Lange",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "itemIds": [
+        "word.n5.d02.doko",
+        "word.n5.d02.dore"
+      ],
+      "hexcode": "2753",
+      "annotation": "red question mark",
+      "provenanceDataURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/data/openmoji.json",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG, matching codepoint/annotation/creator against the release metadata, local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "Relación contextual y claridad visual del icono en la unidad; la procedencia no implica aprobación didáctica."
+      }
+    },
+    "openmoji.1f3e6": {
+      "path": "prototipo-ui/assets/sources/openmoji-17.0.0/1F3E6.svg",
+      "sha256": "83c3f48f749099fbd3a523c25e551df55ee4e17bd4e94f971f3652d79ae969b1",
+      "sourceId": "openmoji",
+      "sourceURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F3E6.svg",
+      "downloadURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F3E6.svg",
+      "version": "17.0.0",
+      "creator": "Martin Wehl",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "itemIds": [
+        "word.n5.d02.ginkou"
+      ],
+      "hexcode": "1F3E6",
+      "annotation": "bank",
+      "provenanceDataURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/data/openmoji.json",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG, matching codepoint/annotation/creator against the release metadata, local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "Relación contextual y claridad visual del icono en la unidad; la procedencia no implica aprobación didáctica."
+      }
+    },
+    "openmoji.1f686": {
+      "path": "prototipo-ui/assets/sources/openmoji-17.0.0/1F686.svg",
+      "sha256": "b959daf27a4605bfd7fe05e43aad0333fc4c9d82a2c972cf419ab16c6ba16beb",
+      "sourceId": "openmoji",
+      "sourceURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F686.svg",
+      "downloadURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F686.svg",
+      "version": "17.0.0",
+      "creator": "Nadja Grün",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "itemIds": [
+        "word.n5.d02.eki"
+      ],
+      "hexcode": "1F686",
+      "annotation": "train",
+      "provenanceDataURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/data/openmoji.json",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG, matching codepoint/annotation/creator against the release metadata, local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "Relación contextual y claridad visual del icono en la unidad; la procedencia no implica aprobación didáctica."
+      }
+    },
+    "openmoji.1f446": {
+      "path": "prototipo-ui/assets/sources/openmoji-17.0.0/1F446.svg",
+      "sha256": "0f7389e5b9cfbb38c71eb744ded322b2e12b50233aa2b1070bdbdf2ef3e43d12",
+      "sourceId": "openmoji",
+      "sourceURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F446.svg",
+      "downloadURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F446.svg",
+      "version": "17.0.0",
+      "creator": "Julian Grüneberg",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "itemIds": [
+        "word.n5.d02.kono"
+      ],
+      "hexcode": "1F446",
+      "annotation": "backhand index pointing up",
+      "provenanceDataURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/data/openmoji.json",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG, matching codepoint/annotation/creator against the release metadata, local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "Relación contextual y claridad visual del icono en la unidad; la procedencia no implica aprobación didáctica."
+      }
+    },
+    "openmoji.1f6aa": {
+      "path": "prototipo-ui/assets/sources/openmoji-17.0.0/1F6AA.svg",
+      "sha256": "01cf0a7caa1c41aa37d8d33c44e7a6dad0eb07b8a03b781f84debfbe9ae218d3",
+      "sourceId": "openmoji",
+      "sourceURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F6AA.svg",
+      "downloadURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F6AA.svg",
+      "version": "17.0.0",
+      "creator": "Lisa Schulz",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "itemIds": [
+        "word.n5.d02.iriguchi"
+      ],
+      "hexcode": "1F6AA",
+      "annotation": "door",
+      "provenanceDataURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/data/openmoji.json",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG, matching codepoint/annotation/creator against the release metadata, local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "Relación contextual y claridad visual del icono en la unidad; la procedencia no implica aprobación didáctica."
+      }
+    },
+    "openmoji.2b07": {
+      "path": "prototipo-ui/assets/sources/openmoji-17.0.0/2B07.svg",
+      "sha256": "11279c7f6a73989dff9fe8d5022b7c401ec709061afb176dc6f88dcb0d4f07ed",
+      "sourceId": "openmoji",
+      "sourceURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/2B07.svg",
+      "downloadURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/2B07.svg",
+      "version": "17.0.0",
+      "creator": "Guemil Project",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "itemIds": [
+        "word.n5.d02.ushiro",
+        "word.n5.d02.mukou",
+        "word.n5.d02.achira",
+        "word.n5.d02.ano",
+        "word.n5.d02.shita"
+      ],
+      "hexcode": "2B07",
+      "annotation": "down arrow",
+      "provenanceDataURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/data/openmoji.json",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG, matching codepoint/annotation/creator against the release metadata, local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "Relación contextual y claridad visual del icono en la unidad; la procedencia no implica aprobación didáctica."
+      }
+    },
+    "openmoji.1f4cd": {
+      "path": "prototipo-ui/assets/sources/openmoji-17.0.0/1F4CD.svg",
+      "sha256": "a24f24e9b06e25591de0a42a37b4b0794c8d50f4c34ca6adaac7092ff6dfc5a2",
+      "sourceId": "openmoji",
+      "sourceURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F4CD.svg",
+      "downloadURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F4CD.svg",
+      "version": "17.0.0",
+      "creator": "Sina Schulz",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "itemIds": [
+        "word.n5.d02.chikaku",
+        "word.n5.d02.basho",
+        "word.n5.d02.koko"
+      ],
+      "hexcode": "1F4CD",
+      "annotation": "round pushpin",
+      "provenanceDataURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/data/openmoji.json",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG, matching codepoint/annotation/creator against the release metadata, local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "Relación contextual y claridad visual del icono en la unidad; la procedencia no implica aprobación didáctica."
+      }
+    },
+    "openmoji.1f3de": {
+      "path": "prototipo-ui/assets/sources/openmoji-17.0.0/1F3DE.svg",
+      "sha256": "d5b736be48ecbbcfddf5da5d5f42749df104f8614b51ebce86869d63e2f6df0e",
+      "sourceId": "openmoji",
+      "sourceURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F3DE.svg",
+      "downloadURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F3DE.svg",
+      "version": "17.0.0",
+      "creator": "Martin Wehl",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "itemIds": [
+        "word.n5.d02.kouen"
+      ],
+      "hexcode": "1F3DE",
+      "annotation": "national park",
+      "provenanceDataURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/data/openmoji.json",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG, matching codepoint/annotation/creator against the release metadata, local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "Relación contextual y claridad visual del icono en la unidad; la procedencia no implica aprobación didáctica."
+      }
+    },
+    "openmoji.2b06": {
+      "path": "prototipo-ui/assets/sources/openmoji-17.0.0/2B06.svg",
+      "sha256": "ddf909ac8df4f2d426deeb12f19a493eb9cd94980e99b09fe4bfff293e774025",
+      "sourceId": "openmoji",
+      "sourceURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/2B06.svg",
+      "downloadURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/2B06.svg",
+      "version": "17.0.0",
+      "creator": "Guemil Project",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "itemIds": [
+        "word.n5.d02.ue",
+        "word.n5.d02.kaidan",
+        "word.n5.d02.kochira"
+      ],
+      "hexcode": "2B06",
+      "annotation": "up arrow",
+      "provenanceDataURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/data/openmoji.json",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG, matching codepoint/annotation/creator against the release metadata, local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "Relación contextual y claridad visual del icono en la unidad; la procedencia no implica aprobación didáctica."
+      }
+    },
+    "openmoji.1f4e6": {
+      "path": "prototipo-ui/assets/sources/openmoji-17.0.0/1F4E6.svg",
+      "sha256": "39a2b6ed185c127b0f100397bd95ceaf6a0c12233c0533a0c43916be384fcf52",
+      "sourceId": "openmoji",
+      "sourceURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F4E6.svg",
+      "downloadURL": "https://raw.githubusercontent.com/hfg-gmuend/openmoji/f9fc506a3f913be9897ab0181d611d4c910a4104/color/svg/1F4E6.svg",
+      "version": "17.0.0",
+      "creator": "Liz Bravo",
+      "licenseId": "CC BY-SA 4.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "itemIds": [
+        "word.n5.d02.hako",
+        "word.n5.d02.naka"
+      ],
+      "hexcode": "1F4E6",
+      "annotation": "package",
+      "provenanceDataURL": "https://github.com/hfg-gmuend/openmoji/blob/f9fc506a3f913be9897ab0181d611d4c910a4104/data/openmoji.json",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG, matching codepoint/annotation/creator against the release metadata, local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "Relación contextual y claridad visual del icono en la unidad; la procedencia no implica aprobación didáctica."
+      }
+    },
+    "kanjivg.kanji.05bb6": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/05bb6.svg",
+      "sha256": "79bafc1906d57df8159392978a4433dd848bfc2cb85895422bd45a5cb71f7545",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05bb6.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05bb6.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.ie"
+      ],
+      "form": "家",
+      "codepoint": "U+5BB6",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.0732b": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/0732b.svg",
+      "sha256": "237fc454b47486282ff0caf947a87be9a3311ed34543c4fa57456ff64f8e7b4a",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0732b.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0732b.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.neko"
+      ],
+      "form": "猫",
+      "codepoint": "U+732B",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.0672c": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/0672c.svg",
+      "sha256": "5b8f91858d37c8b97c9c81e8e1f60d039af2110492d65bc58af156e0a8215528",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0672c.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0672c.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.hon"
+      ],
+      "form": "本",
+      "codepoint": "U+672C",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.072ac": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/072ac.svg",
+      "sha256": "6a4dd08801e607b00e49905db253159c25c064445668d4463f49fe937dd616a7",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/072ac.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/072ac.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.inu"
+      ],
+      "form": "犬",
+      "codepoint": "U+72AC",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.09375": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/09375.svg",
+      "sha256": "69f3bcf60092bc288d1cbfead5593b9d06f4b288e116df651fb7ea6c06f92bab",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/09375.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/09375.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.kagi"
+      ],
+      "form": "鍵",
+      "codepoint": "U+9375",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.07bb1": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/07bb1.svg",
+      "sha256": "a0af1578c016d5fdced9b012c9108c1631a0f019cd4f7d4af8a6096d2e1ee873",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/07bb1.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/07bb1.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.hako"
+      ],
+      "form": "箱",
+      "codepoint": "U+7BB1",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.04e2d": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/04e2d.svg",
+      "sha256": "535eced72b855b9c9a9b9817c438ca2c14f82352b83e137080e2e645cd3cf282",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/04e2d.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/04e2d.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.naka",
+        "pat.n5.d02.position-nouns"
+      ],
+      "form": "中",
+      "codepoint": "U+4E2D",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.04e0a": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/04e0a.svg",
+      "sha256": "cb85f5459cc82cbc900c3fee78a1a419b4b910cbd9816da2d1424419de3cabd2",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/04e0a.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/04e0a.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.ue",
+        "pat.n5.d02.position-nouns"
+      ],
+      "form": "上",
+      "codepoint": "U+4E0A",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.04e0b": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/04e0b.svg",
+      "sha256": "93c13f7be9580adf48424c6578ac58e466e9f16bca819514a07224ff4e749603",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/04e0b.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/04e0b.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.shita",
+        "pat.n5.d02.position-nouns"
+      ],
+      "form": "下",
+      "codepoint": "U+4E0B",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.0524d": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/0524d.svg",
+      "sha256": "a01c5bb3a33046d85bb73147ecaa0eb06e9281636643e775846412593d1175a9",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0524d.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0524d.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.mae"
+      ],
+      "form": "前",
+      "codepoint": "U+524D",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.05f8c": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/05f8c.svg",
+      "sha256": "0e020bd9a1c567fcaa257fab34653fab47e5178e92365741dfe572279ea0bead",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05f8c.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05f8c.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.ushiro"
+      ],
+      "form": "後",
+      "codepoint": "U+5F8C",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.05916": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/05916.svg",
+      "sha256": "e0c7247af84ffa5198c97258a63fdec6c097530ea7698525452eee8c9bad5bc2",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05916.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05916.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.soto"
+      ],
+      "form": "外",
+      "codepoint": "U+5916",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.08fd1": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/08fd1.svg",
+      "sha256": "bcc4f0dc752289d42ffc49d12cf03df1f21c761df7fcf088f0e3a33075f5a3e5",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/08fd1.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/08fd1.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.chikaku"
+      ],
+      "form": "近",
+      "codepoint": "U+8FD1",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.096a3": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/096a3.svg",
+      "sha256": "19a2dd76031d116464d66fc809851036ea8dfb45434caea94cb6046e0e1cc962",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/096a3.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/096a3.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.tonari"
+      ],
+      "form": "隣",
+      "codepoint": "U+96A3",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.05411": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/05411.svg",
+      "sha256": "9fbda620cb95dacddf8c5c5b4480d19152edb284871a33d329e7f7e6066eab5b",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05411.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05411.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.mukou"
+      ],
+      "form": "向",
+      "codepoint": "U+5411",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.05834": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/05834.svg",
+      "sha256": "a962b951a431e3090aa6a216b3fbee41eb7e0e75b059256ff77b6e970c96aea1",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05834.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05834.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.basho"
+      ],
+      "form": "場",
+      "codepoint": "U+5834",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.06240": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/06240.svg",
+      "sha256": "e3d418e892e5995241809e48357567fe2be97cddd5dec99da4892a4f40e071b7",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/06240.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/06240.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.basho",
+        "word.n5.d02.tokoro"
+      ],
+      "form": "所",
+      "codepoint": "U+6240",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.05e97": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/05e97.svg",
+      "sha256": "86de6ccfd4c835a9840cfd5816cf4ba318266bce0a064a24bb8b9d310909d6a1",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05e97.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05e97.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.mise"
+      ],
+      "form": "店",
+      "codepoint": "U+5E97",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.099c5": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/099c5.svg",
+      "sha256": "a3eec84d7f07d22db7b6f81725ddb52d1a1395b8fb25d5a93d910ed83731e559",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/099c5.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/099c5.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.eki"
+      ],
+      "form": "駅",
+      "codepoint": "U+99C5",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.05165": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/05165.svg",
+      "sha256": "8643a6c320d581a984a9b1a4eaa7e70f6b83eb24186dbec72ad2aef581166c2b",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05165.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05165.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.iriguchi"
+      ],
+      "form": "入",
+      "codepoint": "U+5165",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.053e3": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/053e3.svg",
+      "sha256": "4b0e8e8dde56d671ea38c2ea68a1aa57c301b127ee9c65151914858881b5c929",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/053e3.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/053e3.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.iriguchi",
+        "word.n5.d02.deguchi"
+      ],
+      "form": "口",
+      "codepoint": "U+53E3",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.053d7": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/053d7.svg",
+      "sha256": "998be8ba7fc470702073b531427cddef7d94f6871ba6b3be185d3fb1ce3fe64e",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/053d7.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/053d7.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.uketsuke"
+      ],
+      "form": "受",
+      "codepoint": "U+53D7",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.04ed8": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/04ed8.svg",
+      "sha256": "42f2ceaac780fe237529dc002f1dcdcfb459f7e305de8ebd376906383b75fe50",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/04ed8.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/04ed8.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.uketsuke"
+      ],
+      "form": "付",
+      "codepoint": "U+4ED8",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.09280": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/09280.svg",
+      "sha256": "c5f7a23102c2785a03ec78bce44dc3d10ed8ba6f36c2ae1e06bcb45a451db6ae",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/09280.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/09280.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.ginkou"
+      ],
+      "form": "銀",
+      "codepoint": "U+9280",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.0884c": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/0884c.svg",
+      "sha256": "d2b00d9b528cf08c7c9060a58f26ddb153e02f47dd5af763cd3e1b9ee0a42974",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0884c.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0884c.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.ginkou"
+      ],
+      "form": "行",
+      "codepoint": "U+884C",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.075c5": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/075c5.svg",
+      "sha256": "1d556e128e02dc8940dc3aa7550405dba23ea2e3412ae7ead3b07a31cb857519",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/075c5.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/075c5.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.byouin"
+      ],
+      "form": "病",
+      "codepoint": "U+75C5",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.09662": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/09662.svg",
+      "sha256": "018631e4f64246b5e40fc764762d0b67b4a5f8927e597faff449184dd68a5361",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/09662.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/09662.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.byouin"
+      ],
+      "form": "院",
+      "codepoint": "U+9662",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.0516c": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/0516c.svg",
+      "sha256": "03d84e8a58682e64d7afd7d4883de5cb2d59b8c7705b64f16b0ea735bb631e0c",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0516c.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0516c.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.kouen"
+      ],
+      "form": "公",
+      "codepoint": "U+516C",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.05712": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/05712.svg",
+      "sha256": "20da0d8cdd0b94953ef9295eb8e5c8e6255b05e643251384a953760b107b9f15",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05712.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05712.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.kouen"
+      ],
+      "form": "園",
+      "codepoint": "U+5712",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.04f1a": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/04f1a.svg",
+      "sha256": "9736942c2647fa9d4f926d56a82eab813165a2e64c32820f566513a00a70e2fc",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/04f1a.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/04f1a.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.kaisha"
+      ],
+      "form": "会",
+      "codepoint": "U+4F1A",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.0793e": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/0793e.svg",
+      "sha256": "6546de28b743a423685292e19810a3de7df1dfef40f4161a6c2647e9befb3cf9",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0793e.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0793e.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.kaisha"
+      ],
+      "form": "社",
+      "codepoint": "U+793E",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.05efa": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/05efa.svg",
+      "sha256": "7e05f0ac6b2c9d159adfc157b6dc9ebf6d57ebeb7c1c1484a1e67d0582bf433b",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05efa.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/05efa.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.tatemono"
+      ],
+      "form": "建",
+      "codepoint": "U+5EFA",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.07269": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/07269.svg",
+      "sha256": "b2b2f030cb11f15b16a6b152d811ff1cad1348f82cb32a7768f37dbbc99f879c",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/07269.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/07269.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.mono",
+        "word.n5.d02.tatemono"
+      ],
+      "form": "物",
+      "codepoint": "U+7269",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.0968e": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/0968e.svg",
+      "sha256": "654873b55a328c739ad7201b2ab95cb2f0711656ae7868caeec31d17f57cac66",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0968e.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/0968e.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.kaidan"
+      ],
+      "form": "階",
+      "codepoint": "U+968E",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
+    },
+    "kanjivg.kanji.06bb5": {
+      "path": "prototipo-ui/assets/sources/kanjivg-kanji/06bb5.svg",
+      "sha256": "25a03b8b67295166487d9bf3eb2aac515f95c05ab29d0300115b2cc77f3f647a",
+      "sourceId": "kanjivg",
+      "sourceURL": "https://github.com/KanjiVG/kanjivg/blob/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/06bb5.svg",
+      "downloadURL": "https://raw.githubusercontent.com/KanjiVG/kanjivg/d95a97627fd9fe5b2c8d06ca81e38149609c0c1e/kanji/06bb5.svg",
+      "version": "r20260714",
+      "creator": "Ulrich Apel and KanjiVG contributors",
+      "licenseId": "CC BY-SA 3.0",
+      "licenseURL": "https://creativecommons.org/licenses/by-sa/3.0/",
+      "itemIds": [
+        "word.n5.d02.kaidan"
+      ],
+      "form": "段",
+      "codepoint": "U+6BB5",
+      "provenanceCheck": {
+        "status": "checked",
+        "checkedAt": "2026-10-20",
+        "method": "Release-pinned SVG with matching Unicode codepoint and local SHA-256."
+      },
+      "semanticReview": {
+        "status": "pending",
+        "scope": "El trazo representa la forma escrita; la revisión visual del curso se registra por hoja de contacto."
+      }
     }
   },
   "itemMedia": {
@@ -5363,7 +6566,40 @@
     "word.n5.d01.karaoke": "openmoji.1f3a4",
     "word.n5.d01.manga": "openmoji.1f4d6",
     "word.n5.d01.koohii-shoppu": "openmoji.2615",
-    "word.n5.d01.naifu": "openmoji.1f37d"
+    "word.n5.d01.naifu": "openmoji.1f37d",
+    "word.n5.d02.ie": "openmoji.1f3e0",
+    "word.n5.d02.neko": "openmoji.1f408",
+    "word.n5.d02.hon": "openmoji.1f4d6",
+    "word.n5.d02.inu": "openmoji.1f415",
+    "word.n5.d02.kagi": "openmoji.1f511",
+    "word.n5.d02.hako": "openmoji.1f4e6",
+    "word.n5.d02.naka": "openmoji.1f4e6",
+    "word.n5.d02.ue": "openmoji.2b06",
+    "word.n5.d02.ushiro": "openmoji.2b07",
+    "word.n5.d02.soto": "openmoji.1f3e0",
+    "word.n5.d02.chikaku": "openmoji.1f4cd",
+    "word.n5.d02.mukou": "openmoji.2b07",
+    "word.n5.d02.basho": "openmoji.1f4cd",
+    "word.n5.d02.mise": "openmoji.1f3ea",
+    "word.n5.d02.eki": "openmoji.1f686",
+    "word.n5.d02.iriguchi": "openmoji.1f6aa",
+    "word.n5.d02.uketsuke": "openmoji.1f9d1-200d-1f4bc",
+    "word.n5.d02.ginkou": "openmoji.1f3e6",
+    "word.n5.d02.aru": "openmoji.1f4d6",
+    "word.n5.d02.iru": "openmoji.1f408",
+    "word.n5.d02.byouin": "openmoji.1f3e8",
+    "word.n5.d02.kouen": "openmoji.1f3de",
+    "word.n5.d02.kaisha": "openmoji.1f3e2",
+    "word.n5.d02.tatemono": "openmoji.1f3e2",
+    "word.n5.d02.kaidan": "openmoji.2b06",
+    "word.n5.d02.koko": "openmoji.1f4cd",
+    "word.n5.d02.doko": "openmoji.2753",
+    "word.n5.d02.kochira": "openmoji.2b06",
+    "word.n5.d02.achira": "openmoji.2b07",
+    "word.n5.d02.kono": "openmoji.1f446",
+    "word.n5.d02.ano": "openmoji.2b07",
+    "word.n5.d02.dore": "openmoji.2753",
+    "word.n5.d02.shita": "openmoji.2b07"
   },
   "kanaForms": {
     "あ": "kanjivg.hiragana.03042",
@@ -5569,7 +6805,42 @@
     "ぞ": "kanjivg.hiragana.0305e",
     "シ": "kanjivg.katakana.030b7",
     "カ": "kanjivg.katakana.030ab",
-    "ぎ": "kanjivg.hiragana.0304e"
+    "ぎ": "kanjivg.hiragana.0304e",
+    "家": "kanjivg.kanji.05bb6",
+    "猫": "kanjivg.kanji.0732b",
+    "本": "kanjivg.kanji.0672c",
+    "犬": "kanjivg.kanji.072ac",
+    "鍵": "kanjivg.kanji.09375",
+    "箱": "kanjivg.kanji.07bb1",
+    "中": "kanjivg.kanji.04e2d",
+    "上": "kanjivg.kanji.04e0a",
+    "下": "kanjivg.kanji.04e0b",
+    "前": "kanjivg.kanji.0524d",
+    "後": "kanjivg.kanji.05f8c",
+    "外": "kanjivg.kanji.05916",
+    "近": "kanjivg.kanji.08fd1",
+    "隣": "kanjivg.kanji.096a3",
+    "向": "kanjivg.kanji.05411",
+    "場": "kanjivg.kanji.05834",
+    "所": "kanjivg.kanji.06240",
+    "店": "kanjivg.kanji.05e97",
+    "駅": "kanjivg.kanji.099c5",
+    "入": "kanjivg.kanji.05165",
+    "口": "kanjivg.kanji.053e3",
+    "受": "kanjivg.kanji.053d7",
+    "付": "kanjivg.kanji.04ed8",
+    "銀": "kanjivg.kanji.09280",
+    "行": "kanjivg.kanji.0884c",
+    "病": "kanjivg.kanji.075c5",
+    "院": "kanjivg.kanji.09662",
+    "公": "kanjivg.kanji.0516c",
+    "園": "kanjivg.kanji.05712",
+    "会": "kanjivg.kanji.04f1a",
+    "社": "kanjivg.kanji.0793e",
+    "建": "kanjivg.kanji.05efa",
+    "物": "kanjivg.kanji.07269",
+    "階": "kanjivg.kanji.0968e",
+    "段": "kanjivg.kanji.06bb5"
   },
   "itemGlyphs": {
     "word.n5.d01.basu": [
@@ -5979,6 +7250,35 @@
     ],
     "word.n5.d01.meeru": [
       "kanjivg.katakana.030e1"
+    ],
+    "pat.n5.d02.position-nouns": [
+      "kanjivg.kanji.04e0a",
+      "kanjivg.kanji.04e0b",
+      "kanjivg.kanji.04e2d"
+    ],
+    "pat.n5.d02.aru-iru": [
+      "kanjivg.hiragana.03042",
+      "kanjivg.hiragana.03044"
+    ],
+    "pat.n5.d02.place-demonstratives": [
+      "kanjivg.hiragana.03053",
+      "kanjivg.hiragana.0305d",
+      "kanjivg.hiragana.03042"
+    ],
+    "pat.n5.d02.polite-direction": [
+      "kanjivg.hiragana.03053",
+      "kanjivg.hiragana.03061",
+      "kanjivg.hiragana.03042"
+    ],
+    "pat.n5.d02.demonstrative-pronouns": [
+      "kanjivg.hiragana.03053",
+      "kanjivg.hiragana.0305d",
+      "kanjivg.hiragana.03042"
+    ],
+    "pat.n5.d02.demonstrative-modifiers": [
+      "kanjivg.hiragana.03053",
+      "kanjivg.hiragana.0305d",
+      "kanjivg.hiragana.03042"
     ]
   }
 }

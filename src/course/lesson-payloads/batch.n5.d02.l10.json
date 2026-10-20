@@ -1,0 +1,1777 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d02.l10",
+  "lessonContent": {
+    "intro": "Compara una referencia independiente con otra que especifica qué objeto se señala.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d02.kono",
+      "form": "この",
+      "reading": "この",
+      "meaning": "este / esta + sustantivo",
+      "meanings": [
+        "este",
+        "esta",
+        "estos",
+        "estas"
+      ],
+      "context": "Modifica un sustantivo y señala algo próximo a quien habla.",
+      "source": "JMdict:1582920 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.sono",
+      "form": "その",
+      "reading": "その",
+      "meaning": "ese / esa + sustantivo",
+      "meanings": [
+        "ese",
+        "esa",
+        "esos",
+        "esas"
+      ],
+      "context": "Modifica un sustantivo y señala algo próximo al interlocutor o ya mencionado.",
+      "source": "JMdict:1006830 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.ano",
+      "form": "あの",
+      "reading": "あの",
+      "meaning": "aquel / aquella + sustantivo",
+      "meanings": [
+        "aquel",
+        "aquella",
+        "aquellos",
+        "aquellas"
+      ],
+      "context": "Modifica un sustantivo y señala algo distante de ambos interlocutores.",
+      "source": "JMdict:1000420 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.dono",
+      "form": "どの",
+      "reading": "どの",
+      "meaning": "qué / cuál + sustantivo",
+      "meanings": [
+        "qué",
+        "cuál",
+        "cuál de"
+      ],
+      "context": "Modifica un sustantivo y pregunta cuál de varias opciones.",
+      "source": "JMdict:1920240 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.dore",
+      "form": "どれ",
+      "reading": "どれ",
+      "meaning": "cuál (entre tres o más)",
+      "meanings": [
+        "cuál",
+        "cuál de estos",
+        "cuál de aquellos"
+      ],
+      "context": "Pregunta cuál objeto se elige cuando hay tres o más referentes.",
+      "source": "JMdict:1009290 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "pat.n5.d02.demonstrative-pronouns",
+      "form": "これ／それ／あれ／どれ",
+      "reading": "これそれあれどれ",
+      "meaning": "Señalar o preguntar por un objeto sin repetir su nombre.",
+      "context": "これ (cerca de quien habla) / それ (cerca de quien escucha) / あれ (lejos) / どれ (pregunta cuál).",
+      "source": "temario-02-n5-n4.md#N5-11",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "pat.n5.d02.demonstrative-modifiers",
+      "form": "この／その／あの／どの + sustantivo",
+      "reading": "このそのあのどの",
+      "meaning": "Señalar o preguntar qué sustantivo se elige.",
+      "context": "この／その／あの／どの + sustantivo.",
+      "source": "temario-02-n5-n4.md#N5-11",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d02.kono.meaning.guided",
+      "itemId": "word.n5.d02.kono",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.kono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa この y escribe su significado.",
+      "stimulus": "この",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kono.meaning.isolated",
+      "itemId": "word.n5.d02.kono",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de この.",
+      "stimulus": "この",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kono.meaning.context",
+      "itemId": "word.n5.d02.kono",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "この",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kono.form.gloss",
+      "itemId": "word.n5.d02.kono",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kono.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "este / esta + sustantivo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kono.form.context",
+      "itemId": "word.n5.d02.kono",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kono.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "この",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kono.listening.word",
+      "itemId": "word.n5.d02.kono",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kono.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.kono",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "este",
+        "esta",
+        "estos",
+        "estas"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kono.listening.example.ex.word.n5.d02.kono.1",
+      "itemId": "word.n5.d02.kono",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kono.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.kono",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "este / esta + sustantivo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.sono.meaning.guided",
+      "itemId": "word.n5.d02.sono",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.sono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa その y escribe su significado.",
+      "stimulus": "その",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.sono.meaning.isolated",
+      "itemId": "word.n5.d02.sono",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.sono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de その.",
+      "stimulus": "その",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.sono.meaning.context",
+      "itemId": "word.n5.d02.sono",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.sono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "その",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.sono.form.gloss",
+      "itemId": "word.n5.d02.sono",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.sono.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "ese / esa + sustantivo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.sono.form.context",
+      "itemId": "word.n5.d02.sono",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.sono.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "その",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.sono.listening.word",
+      "itemId": "word.n5.d02.sono",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.sono.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.sono",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "ese",
+        "esa",
+        "esos",
+        "esas"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.sono.listening.example.ex.word.n5.d02.sono.1",
+      "itemId": "word.n5.d02.sono",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.sono.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.sono",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "ese / esa + sustantivo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ano.meaning.guided",
+      "itemId": "word.n5.d02.ano",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.ano.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa あの y escribe su significado.",
+      "stimulus": "あの",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ano.meaning.isolated",
+      "itemId": "word.n5.d02.ano",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ano.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de あの.",
+      "stimulus": "あの",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ano.meaning.context",
+      "itemId": "word.n5.d02.ano",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ano.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "あの",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ano.form.gloss",
+      "itemId": "word.n5.d02.ano",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ano.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "aquel / aquella + sustantivo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ano.form.context",
+      "itemId": "word.n5.d02.ano",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ano.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "あの",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ano.listening.word",
+      "itemId": "word.n5.d02.ano",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ano.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.ano",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "aquel",
+        "aquella",
+        "aquellos",
+        "aquellas"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ano.listening.example.ex.word.n5.d02.ano.1",
+      "itemId": "word.n5.d02.ano",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ano.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.ano",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "aquel / aquella + sustantivo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.dono.meaning.guided",
+      "itemId": "word.n5.d02.dono",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.dono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa どの y escribe su significado.",
+      "stimulus": "どの",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.dono.meaning.isolated",
+      "itemId": "word.n5.d02.dono",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.dono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de どの.",
+      "stimulus": "どの",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.dono.meaning.context",
+      "itemId": "word.n5.d02.dono",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.dono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "どの",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.dono.form.gloss",
+      "itemId": "word.n5.d02.dono",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.dono.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "qué / cuál + sustantivo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.dono.form.context",
+      "itemId": "word.n5.d02.dono",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.dono.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "どの",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.dono.listening.word",
+      "itemId": "word.n5.d02.dono",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.dono.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.dono",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "qué",
+        "cuál",
+        "cuál de"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.dono.listening.example.ex.word.n5.d02.dono.1",
+      "itemId": "word.n5.d02.dono",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.dono.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.dono",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "qué / cuál + sustantivo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.dore.meaning.guided",
+      "itemId": "word.n5.d02.dore",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.dore.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa どれ y escribe su significado.",
+      "stimulus": "どれ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.dore.meaning.isolated",
+      "itemId": "word.n5.d02.dore",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.dore.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de どれ.",
+      "stimulus": "どれ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.dore.meaning.context",
+      "itemId": "word.n5.d02.dore",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.dore.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "どれ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.dore.form.gloss",
+      "itemId": "word.n5.d02.dore",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.dore.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cuál (entre tres o más)",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.dore.form.context",
+      "itemId": "word.n5.d02.dore",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.dore.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "どれ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.dore.listening.word",
+      "itemId": "word.n5.d02.dore",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.dore.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.dore",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cuál",
+        "cuál de estos",
+        "cuál de aquellos"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.dore.listening.example.ex.word.n5.d02.dore.1",
+      "itemId": "word.n5.d02.dore",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.dore.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.dore",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cuál (entre tres o más)"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d02.demonstrative-pronouns.guided",
+      "itemId": "pat.n5.d02.demonstrative-pronouns",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n5.d02.demonstrative-pronouns.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Completa la pregunta «¿Cuál es?»: ＿＿ですか。",
+      "stimulus": "¿Cuál es?",
+      "acceptedAnswers": [
+        "どれ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d02.demonstrative-pronouns.independent.1",
+      "itemId": "pat.n5.d02.demonstrative-pronouns",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.demonstrative-pronouns.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana «Esto es un libro».",
+      "stimulus": "Esto es un libro.",
+      "acceptedAnswers": [
+        "これはほんです",
+        "これはほんです。"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d02.demonstrative-pronouns.independent.2",
+      "itemId": "pat.n5.d02.demonstrative-pronouns",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.demonstrative-pronouns.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana «Eso es una llave».",
+      "stimulus": "Eso es una llave.",
+      "acceptedAnswers": [
+        "それはかぎです",
+        "それはかぎです。"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d02.demonstrative-pronouns.listening.pattern",
+      "itemId": "pat.n5.d02.demonstrative-pronouns",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.demonstrative-pronouns.listening-comprehension",
+      "audioRef": "audio.n5.d02.pattern.demonstrative-pronouns",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el patrón y escribe qué expresa en español.",
+      "acceptedAnswers": [
+        "Señalar o preguntar por un objeto sin repetir su nombre."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d02.demonstrative-pronouns.listening.example.ex.pat.n5.d02.demonstrative-pronouns.1",
+      "itemId": "pat.n5.d02.demonstrative-pronouns",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.demonstrative-pronouns.listening-comprehension",
+      "audioRef": "audio.n5.d02.ex.demonstrative-pronouns.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Esto es un libro."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d02.demonstrative-pronouns.listening.example.ex.pat.n5.d02.demonstrative-pronouns.2",
+      "itemId": "pat.n5.d02.demonstrative-pronouns",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.demonstrative-pronouns.listening-comprehension",
+      "audioRef": "audio.n5.d02.ex.demonstrative-pronouns.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Eso es una llave."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d02.demonstrative-modifiers.guided",
+      "itemId": "pat.n5.d02.demonstrative-modifiers",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n5.d02.demonstrative-modifiers.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Completa antes de un sustantivo: ＿＿かぎはここです。",
+      "stimulus": "＿＿かぎはここです。",
+      "acceptedAnswers": [
+        "この"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d02.demonstrative-modifiers.independent.1",
+      "itemId": "pat.n5.d02.demonstrative-modifiers",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.demonstrative-modifiers.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana «Esta llave está aquí».",
+      "stimulus": "Esta llave está aquí.",
+      "acceptedAnswers": [
+        "このかぎはここです",
+        "このかぎはここです。"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d02.demonstrative-modifiers.independent.2",
+      "itemId": "pat.n5.d02.demonstrative-modifiers",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.demonstrative-modifiers.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana «¿Cuál silla está ahí?» usando どの.",
+      "stimulus": "¿Cuál silla está ahí?",
+      "acceptedAnswers": [
+        "どのいすはそこですか",
+        "どのいすがそこですか",
+        "どのいすはそこですか。",
+        "どのいすがそこですか。"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d02.demonstrative-modifiers.listening.pattern",
+      "itemId": "pat.n5.d02.demonstrative-modifiers",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.demonstrative-modifiers.listening-comprehension",
+      "audioRef": "audio.n5.d02.pattern.demonstrative-modifiers",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el patrón y escribe qué expresa en español.",
+      "acceptedAnswers": [
+        "Señalar o preguntar qué sustantivo se elige."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d02.demonstrative-modifiers.listening.example.ex.pat.n5.d02.demonstrative-modifiers.1",
+      "itemId": "pat.n5.d02.demonstrative-modifiers",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.demonstrative-modifiers.listening-comprehension",
+      "audioRef": "audio.n5.d02.ex.demonstrative-modifiers.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Esta llave está aquí."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d02.demonstrative-modifiers.listening.example.ex.pat.n5.d02.demonstrative-modifiers.2",
+      "itemId": "pat.n5.d02.demonstrative-modifiers",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.demonstrative-modifiers.listening-comprehension",
+      "audioRef": "audio.n5.d02.ex.demonstrative-modifiers.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Aquella silla está ahí."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d02.kono.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.kono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d02.kono."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d02.kono."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.kono.written-form-production",
+      "itemId": "word.n5.d02.kono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.kono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de この antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.kono.listening-comprehension",
+      "itemId": "word.n5.d02.kono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.kono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de この antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.sono.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.sono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.so antes de word.n5.d02.sono."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d02.sono."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.sono.written-form-production",
+      "itemId": "word.n5.d02.sono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.sono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de その antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.sono.listening-comprehension",
+      "itemId": "word.n5.d02.sono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.sono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de その antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.ano.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.ano",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d02.ano."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d02.ano."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.ano.written-form-production",
+      "itemId": "word.n5.d02.ano",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.ano.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de あの antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.ano.listening-comprehension",
+      "itemId": "word.n5.d02.ano",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.ano.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de あの antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.dono.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.dono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d02.dono."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d02.dono."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.dono.written-form-production",
+      "itemId": "word.n5.d02.dono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.dono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de どの antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.dono.listening-comprehension",
+      "itemId": "word.n5.d02.dono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.dono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de どの antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.dore.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.dore",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d02.dore."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.re antes de word.n5.d02.dore."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.dore.written-form-production",
+      "itemId": "word.n5.d02.dore",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.dore.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de どれ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.dore.listening-comprehension",
+      "itemId": "word.n5.d02.dore",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.dore.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de どれ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d02.demonstrative-pronouns.written-structure-retrieval",
+      "itemId": "pat.n5.d02.demonstrative-pronouns",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.kore.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.kore antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.word.n5.sore.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.sore antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.word.n5.are.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.are antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.dore.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.dore antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.word.f07.hon.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.hon antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.kagi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.kagi antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.re antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.so antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gi antes de pat.n5.d02.demonstrative-pronouns."
+        },
+        {
+          "objectiveId": "obj.word.kagi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.kagi antes de pat.n5.d02.demonstrative-pronouns."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d02.demonstrative-modifiers.written-structure-retrieval",
+      "itemId": "pat.n5.d02.demonstrative-modifiers",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.kono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.kono antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.sono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.sono antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.ano.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.ano antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.dono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.dono antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.word.f07.hon.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.hon antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.kagi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.kagi antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.isu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.isu antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.so antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gi antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.word.kagi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.kagi antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.koko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.koko antes de pat.n5.d02.demonstrative-modifiers."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.soko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.soko antes de pat.n5.d02.demonstrative-modifiers."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d02.demonstrative-pronouns.listening-comprehension",
+      "itemId": "pat.n5.d02.demonstrative-pronouns",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d02.demonstrative-pronouns.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de これ／それ／あれ／どれ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d02.demonstrative-modifiers.listening-comprehension",
+      "itemId": "pat.n5.d02.demonstrative-modifiers",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d02.demonstrative-modifiers.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de この／その／あの／どの + sustantivo antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d02.l10",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1582920",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para この; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para その; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para あの; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para どの; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para どれ; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      },
+      {
+        "id": "source.content.da1c181f2b39",
+        "title": "temario-02-n5-n4.md#N5-11",
+        "url": "temario-02-n5-n4.md#N5-11",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n5.d02.demonstrative-pronouns; el patrón sigue pendiente de revisión editorial.",
+          "Referencia declarada para pat.n5.d02.demonstrative-modifiers; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d02.l10.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Modifica un sustantivo y señala algo próximo a quien habla.",
+          "Modifica un sustantivo y señala algo próximo al interlocutor o ya mencionado.",
+          "Modifica un sustantivo y señala algo distante de ambos interlocutores."
+        ],
+        "itemIds": [
+          "word.n5.d02.kono",
+          "word.n5.d02.sono",
+          "word.n5.d02.ano"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d02.kono.lexical-meaning-retrieval",
+          "obj.word.n5.d02.kono.written-form-production",
+          "obj.word.n5.d02.kono.listening-comprehension",
+          "obj.word.n5.d02.sono.lexical-meaning-retrieval",
+          "obj.word.n5.d02.sono.written-form-production",
+          "obj.word.n5.d02.sono.listening-comprehension",
+          "obj.word.n5.d02.ano.lexical-meaning-retrieval",
+          "obj.word.n5.d02.ano.written-form-production",
+          "obj.word.n5.d02.ano.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d02.kono.1",
+            "itemId": "word.n5.d02.kono",
+            "context": "この",
+            "note": "este / esta + sustantivo",
+            "segments": [
+              "この"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.sono.1",
+            "itemId": "word.n5.d02.sono",
+            "context": "その",
+            "note": "ese / esa + sustantivo",
+            "segments": [
+              "その"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.ano.1",
+            "itemId": "word.n5.d02.ano",
+            "context": "あの",
+            "note": "aquel / aquella + sustantivo",
+            "segments": [
+              "あの"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d02.l10.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Modifica un sustantivo y pregunta cuál de varias opciones.",
+          "Pregunta cuál objeto se elige cuando hay tres o más referentes."
+        ],
+        "itemIds": [
+          "word.n5.d02.dono",
+          "word.n5.d02.dore"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d02.dono.lexical-meaning-retrieval",
+          "obj.word.n5.d02.dono.written-form-production",
+          "obj.word.n5.d02.dono.listening-comprehension",
+          "obj.word.n5.d02.dore.lexical-meaning-retrieval",
+          "obj.word.n5.d02.dore.written-form-production",
+          "obj.word.n5.d02.dore.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d02.dono.1",
+            "itemId": "word.n5.d02.dono",
+            "context": "どの",
+            "note": "qué / cuál + sustantivo",
+            "segments": [
+              "どの"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.dore.1",
+            "itemId": "word.n5.d02.dore",
+            "context": "どれ",
+            "note": "cuál (entre tres o más)",
+            "segments": [
+              "どれ"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d02.l10.grammar.pat.n5.d02.demonstrative-pronouns",
+        "kind": "explanation",
+        "title": "これ／それ／あれ／どれ",
+        "paragraphs": [
+          "Los pronombres pueden aparecer solos, sin el sustantivo que identifican.",
+          "La serie こ・そ・あ・ど conserva el punto de vista espacial de los demostrativos.",
+          "Usa この／その／あの／どの delante de un sustantivo; これ／それ／あれ／どれ funcionan de forma independiente."
+        ],
+        "itemIds": [
+          "pat.n5.d02.demonstrative-pronouns"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n5.d02.demonstrative-pronouns.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n5.d02.demonstrative-pronouns.1",
+            "itemId": "pat.n5.d02.demonstrative-pronouns",
+            "context": "これはほんです。",
+            "note": "Esto es un libro.",
+            "segments": [
+              "これ",
+              "は",
+              "ほん",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.pat.n5.d02.demonstrative-pronouns.2",
+            "itemId": "pat.n5.d02.demonstrative-pronouns",
+            "context": "それはかぎです。",
+            "note": "Eso es una llave.",
+            "segments": [
+              "それ",
+              "は",
+              "かぎ",
+              "です。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d02.l10.grammar.pat.n5.d02.demonstrative-modifiers",
+        "kind": "explanation",
+        "title": "この／その／あの／どの + sustantivo",
+        "paragraphs": [
+          "El demostrativo va directamente antes del sustantivo.",
+          "どの pregunta cuál de varias opciones y también necesita un sustantivo después.",
+          "No se usa この de forma independiente: para señalar un objeto sin nombrarlo se usa これ."
+        ],
+        "itemIds": [
+          "pat.n5.d02.demonstrative-modifiers"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n5.d02.demonstrative-modifiers.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n5.d02.demonstrative-modifiers.1",
+            "itemId": "pat.n5.d02.demonstrative-modifiers",
+            "context": "このかぎはここです。",
+            "note": "Esta llave está aquí.",
+            "segments": [
+              "この",
+              "かぎ",
+              "は",
+              "ここ",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.pat.n5.d02.demonstrative-modifiers.2",
+            "itemId": "pat.n5.d02.demonstrative-modifiers",
+            "context": "あのいすはそこです。",
+            "note": "Aquella silla está ahí.",
+            "segments": [
+              "あの",
+              "いす",
+              "は",
+              "そこ",
+              "です。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

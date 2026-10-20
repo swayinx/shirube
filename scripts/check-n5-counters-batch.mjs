@@ -104,5 +104,7 @@ try {
     'batch.n5.d01.l07','batch.n5.d01.l08','batch.n5.d01.l09',
   ], 'las nueve lecciones D01 se anexan tras el prefijo integrado');
   assert.equal(catalog.lessons[171].id, 'review.unit.ud.n5.d01.katakana-usos', 'el repaso D01 sigue a sus nueve lecciones');
+  assert.deepEqual(catalog.lessons.slice(172, 182).map(lesson => lesson.id), Array.from({length: 10}, (_, index) => `batch.n5.d02.l${String(index + 1).padStart(2, '0')}`), 'D02 se anexa después del repaso D01 en el orden declarado');
+  assert.equal(catalog.lessons[182].id, 'review.unit.ud.n5.d02.existence-location', 'el repaso D02 sigue a sus diez lecciones');
 } finally { await server.close(); }
 console.log('N5 counters integrado: OK (4 IDs; 15 tareas; 14 objetivos únicos; 5 negativos; catálogo, kana canónico, gates y payload lazy).');

@@ -1,0 +1,1156 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d02.l07",
+  "lessonContent": {
+    "intro": "Primero separa la existencia de objetos de la presencia de personas o animales.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d02.aru",
+      "form": "ある",
+      "reading": "ある",
+      "meaning": "haber / existir (cosas)",
+      "meanings": [
+        "haber",
+        "existir",
+        "estar (inanimado)",
+        "haber (inanimado)"
+      ],
+      "context": "Expresa que existe o está algo inanimado; en uso cortés aparece como あります.",
+      "source": "JMdict:1296400 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.iru",
+      "form": "いる",
+      "reading": "いる",
+      "meaning": "haber / estar (seres animados)",
+      "meanings": [
+        "haber (animado)",
+        "estar (animado)",
+        "existir (seres animados)"
+      ],
+      "context": "Expresa que hay o está una persona o animal; en uso cortés aparece como います.",
+      "source": "JMdict:1577980 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.byouin",
+      "form": "病院",
+      "reading": "びょういん",
+      "meaning": "hospital",
+      "meanings": [
+        "hospital",
+        "clínica"
+      ],
+      "forms": [
+        "びょういん"
+      ],
+      "context": "Nombra un hospital o clínica, un servicio cuyo acceso se puede localizar.",
+      "source": "JMdict:1490220 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.kouen",
+      "form": "公園",
+      "reading": "こうえん",
+      "meaning": "parque",
+      "meanings": [
+        "parque",
+        "parque público"
+      ],
+      "forms": [
+        "こうえん"
+      ],
+      "context": "Nombra un parque público o espacio abierto.",
+      "source": "JMdict:1273270 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.kaisha",
+      "form": "会社",
+      "reading": "かいしゃ",
+      "meaning": "empresa",
+      "meanings": [
+        "empresa",
+        "compañía",
+        "oficina"
+      ],
+      "forms": [
+        "かいしゃ"
+      ],
+      "context": "Nombra una compañía o empresa; puede referirse al lugar de trabajo.",
+      "source": "JMdict:1198550 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d02.aru.meaning.guided",
+      "itemId": "word.n5.d02.aru",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.aru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa ある y escribe su significado.",
+      "stimulus": "ある",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.aru.meaning.isolated",
+      "itemId": "word.n5.d02.aru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.aru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ある.",
+      "stimulus": "ある",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.aru.meaning.context",
+      "itemId": "word.n5.d02.aru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.aru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "ある",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.aru.form.gloss",
+      "itemId": "word.n5.d02.aru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.aru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "haber / existir (cosas)",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.aru.form.context",
+      "itemId": "word.n5.d02.aru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.aru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "ある",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.aru.listening.word",
+      "itemId": "word.n5.d02.aru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.aru.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.aru",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "haber",
+        "existir",
+        "estar (inanimado)",
+        "haber (inanimado)"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.aru.listening.example.ex.word.n5.d02.aru.1",
+      "itemId": "word.n5.d02.aru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.aru.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.aru",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "haber / existir (cosas)"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.iru.meaning.guided",
+      "itemId": "word.n5.d02.iru",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.iru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa いる y escribe su significado.",
+      "stimulus": "いる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.iru.meaning.isolated",
+      "itemId": "word.n5.d02.iru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.iru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de いる.",
+      "stimulus": "いる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.iru.meaning.context",
+      "itemId": "word.n5.d02.iru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.iru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "いる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.iru.form.gloss",
+      "itemId": "word.n5.d02.iru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.iru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "haber / estar (seres animados)",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.iru.form.context",
+      "itemId": "word.n5.d02.iru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.iru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "いる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.iru.listening.word",
+      "itemId": "word.n5.d02.iru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.iru.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.iru",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "haber (animado)",
+        "estar (animado)",
+        "existir (seres animados)"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.iru.listening.example.ex.word.n5.d02.iru.1",
+      "itemId": "word.n5.d02.iru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.iru.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.iru",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "haber / estar (seres animados)"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.byouin.meaning.guided",
+      "itemId": "word.n5.d02.byouin",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.byouin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 病院 y escribe su significado.",
+      "stimulus": "病院",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.byouin.meaning.isolated",
+      "itemId": "word.n5.d02.byouin",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.byouin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 病院.",
+      "stimulus": "病院",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.byouin.meaning.context",
+      "itemId": "word.n5.d02.byouin",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.byouin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "病院",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.byouin.form.gloss",
+      "itemId": "word.n5.d02.byouin",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.byouin.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "hospital",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.byouin.form.context",
+      "itemId": "word.n5.d02.byouin",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.byouin.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "病院",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.byouin.listening.word",
+      "itemId": "word.n5.d02.byouin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.byouin.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.byouin",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "hospital",
+        "clínica"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.byouin.listening.example.ex.word.n5.d02.byouin.1",
+      "itemId": "word.n5.d02.byouin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.byouin.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.byouin",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "hospital"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kouen.meaning.guided",
+      "itemId": "word.n5.d02.kouen",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.kouen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 公園 y escribe su significado.",
+      "stimulus": "公園",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kouen.meaning.isolated",
+      "itemId": "word.n5.d02.kouen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kouen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 公園.",
+      "stimulus": "公園",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kouen.meaning.context",
+      "itemId": "word.n5.d02.kouen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kouen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "公園",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kouen.form.gloss",
+      "itemId": "word.n5.d02.kouen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kouen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "parque",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kouen.form.context",
+      "itemId": "word.n5.d02.kouen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kouen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "公園",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kouen.listening.word",
+      "itemId": "word.n5.d02.kouen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kouen.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.kouen",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "parque",
+        "parque público"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kouen.listening.example.ex.word.n5.d02.kouen.1",
+      "itemId": "word.n5.d02.kouen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kouen.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.kouen",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "parque"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kaisha.meaning.guided",
+      "itemId": "word.n5.d02.kaisha",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.kaisha.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 会社 y escribe su significado.",
+      "stimulus": "会社",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kaisha.meaning.isolated",
+      "itemId": "word.n5.d02.kaisha",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kaisha.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 会社.",
+      "stimulus": "会社",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kaisha.meaning.context",
+      "itemId": "word.n5.d02.kaisha",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kaisha.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "会社",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kaisha.form.gloss",
+      "itemId": "word.n5.d02.kaisha",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kaisha.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "empresa",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kaisha.form.context",
+      "itemId": "word.n5.d02.kaisha",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kaisha.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "会社",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kaisha.listening.word",
+      "itemId": "word.n5.d02.kaisha",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kaisha.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.kaisha",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "empresa",
+        "compañía",
+        "oficina"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kaisha.listening.example.ex.word.n5.d02.kaisha.1",
+      "itemId": "word.n5.d02.kaisha",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kaisha.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.kaisha",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "empresa"
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d02.aru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.aru",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d02.aru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d02.aru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.aru.written-form-production",
+      "itemId": "word.n5.d02.aru",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.aru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ある antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.aru.listening-comprehension",
+      "itemId": "word.n5.d02.aru",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.aru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de ある antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.iru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.iru",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d02.iru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d02.iru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.iru.written-form-production",
+      "itemId": "word.n5.d02.iru",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.iru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de いる antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.iru.listening-comprehension",
+      "itemId": "word.n5.d02.iru",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.iru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de いる antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.byouin.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.byouin",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.byo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.byo antes de word.n5.d02.byouin."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d02.byouin."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d02.byouin."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d02.byouin."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.byouin.written-form-production",
+      "itemId": "word.n5.d02.byouin",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.byouin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 病院 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.byouin.listening-comprehension",
+      "itemId": "word.n5.d02.byouin",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.byouin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 病院 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.kouen.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.kouen",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d02.kouen."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d02.kouen."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d02.kouen."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d02.kouen."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.kouen.written-form-production",
+      "itemId": "word.n5.d02.kouen",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.kouen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 公園 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.kouen.listening-comprehension",
+      "itemId": "word.n5.d02.kouen",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.kouen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 公園 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.kaisha.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.kaisha",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d02.kaisha."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d02.kaisha."
+        },
+        {
+          "objectiveId": "obj.kana.sha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sha antes de word.n5.d02.kaisha."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.kaisha.written-form-production",
+      "itemId": "word.n5.d02.kaisha",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.kaisha.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 会社 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.kaisha.listening-comprehension",
+      "itemId": "word.n5.d02.kaisha",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.kaisha.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 会社 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d02.l07",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1296400",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para ある; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para いる; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 病院; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 公園; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 会社; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d02.l07.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Expresa que existe o está algo inanimado; en uso cortés aparece como あります.",
+          "Expresa que hay o está una persona o animal; en uso cortés aparece como います.",
+          "Nombra un hospital o clínica, un servicio cuyo acceso se puede localizar."
+        ],
+        "itemIds": [
+          "word.n5.d02.aru",
+          "word.n5.d02.iru",
+          "word.n5.d02.byouin"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d02.aru.lexical-meaning-retrieval",
+          "obj.word.n5.d02.aru.written-form-production",
+          "obj.word.n5.d02.aru.listening-comprehension",
+          "obj.word.n5.d02.iru.lexical-meaning-retrieval",
+          "obj.word.n5.d02.iru.written-form-production",
+          "obj.word.n5.d02.iru.listening-comprehension",
+          "obj.word.n5.d02.byouin.lexical-meaning-retrieval",
+          "obj.word.n5.d02.byouin.written-form-production",
+          "obj.word.n5.d02.byouin.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d02.aru.1",
+            "itemId": "word.n5.d02.aru",
+            "context": "ある",
+            "note": "haber / existir (cosas)",
+            "segments": [
+              "ある"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.iru.1",
+            "itemId": "word.n5.d02.iru",
+            "context": "いる",
+            "note": "haber / estar (seres animados)",
+            "segments": [
+              "いる"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.byouin.1",
+            "itemId": "word.n5.d02.byouin",
+            "context": "病院",
+            "note": "hospital",
+            "segments": [
+              "病院"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d02.l07.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Nombra un parque público o espacio abierto.",
+          "Nombra una compañía o empresa; puede referirse al lugar de trabajo."
+        ],
+        "itemIds": [
+          "word.n5.d02.kouen",
+          "word.n5.d02.kaisha"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d02.kouen.lexical-meaning-retrieval",
+          "obj.word.n5.d02.kouen.written-form-production",
+          "obj.word.n5.d02.kouen.listening-comprehension",
+          "obj.word.n5.d02.kaisha.lexical-meaning-retrieval",
+          "obj.word.n5.d02.kaisha.written-form-production",
+          "obj.word.n5.d02.kaisha.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d02.kouen.1",
+            "itemId": "word.n5.d02.kouen",
+            "context": "公園",
+            "note": "parque",
+            "segments": [
+              "公園"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.kaisha.1",
+            "itemId": "word.n5.d02.kaisha",
+            "context": "会社",
+            "note": "empresa",
+            "segments": [
+              "会社"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
