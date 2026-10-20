@@ -1,6 +1,7 @@
 import { teachingPublicationIssuesFromIndex as teachingPublicationIssues } from './teaching-index';
 import { didacticUnits, learningPathLessonIds, lessons, objectives, objectivePublicationIssues, reviewLessonIds, type Modality, type Task } from './catalog-runtime';
 import { activeLesson, evaluateAttempt, independent, type Session } from './session';
+import { listeningPracticeUsable } from './media';
 
 export type CourseAccess = { access: 'preview' | 'published' };
 export type MissingPrerequisite = { objectiveId: string; modality: Modality; reason: string };
@@ -93,7 +94,14 @@ function eligibilityForObjectives(objectiveIds: string[], session: Session, opti
 
 /** Evalúa una única tarea futura; habilita colas parciales sin atribuir al resto de una lección sus bases. */
 export function eligibilityForTask(task: Task, session: Session, options: CourseAccess): LessonEligibility {
-  return eligibilityForObjectives([task.objectiveId], session, options, task.mode === 'review');
+  const result = eligibilityForObjectives([task.objectiveId], session, options, task.mode === 'review');
+  if (objectiveById.get(task.objectiveId)?.dimension !== 'listening-comprehension') return result;
+  const media = listeningPracticeUsable(task.audioRef, options.access);
+  return media.usable ? result : {
+    ...result,
+    eligible: false,
+    reasons: unique([...result.reasons, `Escucha bloqueada: ${media.reasons.join('; ')}.`]),
+  };
 }
 
 /** Una lección se ofrece como un todo solo cuando cada tarea que renderiza satisface sus requisitos. */

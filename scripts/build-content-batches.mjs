@@ -69,6 +69,20 @@ function examplesForTeaching(examples, itemId) {
   }));
 }
 
+function audioTasksForEntry(entry) {
+  const tasks = [];
+  if (entry.audioRef) tasks.push({ suffix: 'word', audioRef: entry.audioRef, prompt: 'Escucha la palabra y escribe su significado en español.', acceptedAnswers: entry.acceptedMeaningsEs });
+  for (const example of entry.examples ?? []) if (example.audioRef) tasks.push({ suffix: `example.${example.id}`, audioRef: example.audioRef, prompt: 'Escucha la oración y escribe su significado en español.', acceptedAnswers: [example.es] });
+  return [...new Map(tasks.map(task => [task.audioRef, task])).values()];
+}
+
+function audioTasksForPattern(pattern) {
+  const tasks = [];
+  if (pattern.audioRef) tasks.push({ suffix: 'pattern', audioRef: pattern.audioRef, prompt: 'Escucha el patrón y escribe qué expresa en español.', acceptedAnswers: [pattern.functionEs] });
+  for (const example of pattern.examples ?? []) if (example.audioRef) tasks.push({ suffix: `example.${example.id}`, audioRef: example.audioRef, prompt: 'Escucha la oración y escribe su significado en español.', acceptedAnswers: [example.es] });
+  return [...new Map(tasks.map(task => [task.audioRef, task])).values()];
+}
+
 function sourceHrefFor(editorialId, editorialIndex) {
   const chapter = editorialIndex.find(entry => entry.subtopics?.includes(editorialId));
   if (!chapter) throw new Error(`${editorialId}: no existe en src/generated/curriculum-index.json`);
@@ -101,6 +115,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
   const objectiveRows = [];
   const objectiveForItem = new Map();
   const objectiveForPattern = new Map();
+  const listeningObjectiveForPattern = new Map();
   const lessonRows = [];
   const unitRows = [];
   const teachingPlans = [];
@@ -111,6 +126,9 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
     const grammar = grammars.get(domainId).batch;
     batchRows.push({ domainId, batch, grammar });
     for (const entry of batch.entries) {
+      const audioTasks = audioTasksForEntry(entry);
+      if (entry.reusesCanonicalItemId && audioTasks.length) throw new Error(`${lexicons.get(domainId).file}: ${entry.id}: los audios y objetivos de escucha pertenecen a la fila canónica, no a un alias.`);
+      if (audioTasks.length === 1) throw new Error(`${lexicons.get(domainId).file}: ${entry.id}: una tarea de escucha requiere al menos dos audioRef distintos para ofrecer dos recuperaciones independientes.`);
       const itemId = entry.reusesCanonicalItemId ?? entry.id;
       if (entry.reusesCanonicalItemId) aliases.set(entry.id, entry.reusesCanonicalItemId);
       else itemRows.push({
@@ -129,13 +147,17 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         meaning: `obj.${entry.id}.lexical-meaning-retrieval`,
         form: `obj.${entry.id}.written-form-production`,
         kanji: entry.kanji.some(value => value.role === 'recognition') && entry.lemma !== entry.reading ? `obj.${entry.id}.kana-structure-retrieval` : undefined,
+        listening: audioTasks.length ? `obj.${entry.id}.listening-comprehension` : undefined,
         itemId,
         entry,
       });
     }
     for (const pattern of grammar.patterns) {
+      const audioTasks = audioTasksForPattern(pattern);
+      if (audioTasks.length === 1) throw new Error(`${grammars.get(domainId).file}: ${pattern.id}: una tarea de escucha requiere al menos dos audioRef distintos para ofrecer dos recuperaciones independientes.`);
       const objectiveId = `obj.${pattern.id}.written-structure-retrieval`;
       objectiveForPattern.set(pattern.id, objectiveId);
+      if (audioTasks.length) listeningObjectiveForPattern.set(pattern.id, `obj.${pattern.id}.listening-comprehension`);
       itemRows.push({
         id: pattern.id,
         form: pattern.pattern,
@@ -154,8 +176,10 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
     allObjectivesById.set(ids.meaning, { id: ids.meaning, itemId: ids.itemId, modality: 'reading' });
     allObjectivesById.set(ids.form, { id: ids.form, itemId: ids.itemId, modality: 'written-production' });
     if (ids.kanji) allObjectivesById.set(ids.kanji, { id: ids.kanji, itemId: ids.itemId, modality: 'reading' });
+    if (ids.listening) allObjectivesById.set(ids.listening, { id: ids.listening, itemId: ids.itemId, modality: 'listening' });
   }
   for (const [itemId, id] of objectiveForPattern) allObjectivesById.set(id, { id, itemId, modality: 'written-production' });
+  for (const [itemId, id] of listeningObjectiveForPattern) allObjectivesById.set(id, { id, itemId, modality: 'listening' });
   const objectiveRefForItem = (sourceId, file, pathValue, preferredDimension) => {
     const canonicalId = aliases.get(sourceId) ?? sourceId;
     const generated = objectiveForItem.get(sourceId) ?? objectiveForItem.get(canonicalId);
@@ -222,7 +246,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         review: { status: 'draft', note: 'Objetivo generado; contenido y prerrequisitos requieren revisión.' },
       };
       const objectives = [meaning, form];
-      if (ids.kanji) objectives.push({
+      const kanji = ids.kanji ? {
         id: ids.kanji,
         itemId: ids.itemId,
         unitId: batch.unitId,
@@ -231,10 +255,22 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         status: 'draft',
         prerequisites: prerequisiteEdges(prerequisiteItemIds, lexicons.get(domainId).file, `entries.${entry.id}.prerequisiteItemIds`, entry.id, explicitStructureSupportIds),
         review: { status: 'draft', note: 'Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión.' },
-      });
+      } : undefined;
+      if (kanji) objectives.push(kanji);
+      const listening = ids.listening ? {
+        id: ids.listening,
+        itemId: ids.itemId,
+        unitId: batch.unitId,
+        modality: 'listening',
+        dimension: 'listening-comprehension',
+        status: 'draft',
+        prerequisites: [{ objectiveId: meaning.id, modality: 'reading', relation: 'introduced', reason: `Presentar el significado escrito de ${entry.lemma} antes de recuperar su comprensión auditiva.` }],
+        review: { status: 'draft', note: 'Objetivo auditivo generado; audio y pronunciación requieren revisión.' },
+      } : undefined;
+      if (listening) objectives.push(listening);
       objectiveRows.push(...objectives);
       unitObjectiveIds.push(...objectives.map(objective => objective.id));
-      objectivesByEntry.set(entry.id, objectives);
+      objectivesByEntry.set(entry.id, { meaning, form, kanji, listening });
     }
     for (const pattern of grammar.patterns) {
       const id = objectiveForPattern.get(pattern.id);
@@ -250,6 +286,21 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       };
       objectiveRows.push(objective);
       unitObjectiveIds.push(id);
+      const listeningObjectiveId = listeningObjectiveForPattern.get(pattern.id);
+      if (listeningObjectiveId) {
+        const listeningObjective = {
+          id: listeningObjectiveId,
+          itemId: pattern.id,
+          unitId: batch.unitId,
+          modality: 'listening',
+          dimension: 'listening-comprehension',
+          status: 'draft',
+          prerequisites: [{ objectiveId: id, modality: 'written-production', relation: 'introduced', reason: `Presentar la estructura de ${pattern.pattern} antes de recuperar su comprensión auditiva.` }],
+          review: { status: 'draft', note: 'Objetivo auditivo generado; audio y pronunciación requieren revisión.' },
+        };
+        objectiveRows.push(listeningObjective);
+        unitObjectiveIds.push(listeningObjectiveId);
+      }
     }
 
     const unitLessonIds = batch.lessons.map(lesson => lesson.id);
@@ -279,7 +330,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       payloadLoading: 'deferred',
       requirements: [
         { modality: 'reading', status: unitObjectiveIds.some(id => allObjectivesById.get(id)?.modality === 'reading') ? 'present-demo' : 'not-applicable', basis: 'La lectura comprende recuperación escrita de significado o kana; el contenido sigue en borrador.' },
-        { modality: 'listening', status: 'proposed', basis: 'La escucha requiere medios y contrato de F2-T4; no se infiere desde texto.' },
+        { modality: 'listening', status: unitObjectiveIds.some(id => allObjectivesById.get(id)?.modality === 'listening') ? 'present-demo' : 'proposed', basis: unitObjectiveIds.some(id => allObjectivesById.get(id)?.modality === 'listening') ? 'Tareas con audioRef y objetivo de comprensión auditiva; acceso sujeto al contrato de medios.' : 'La escucha requiere medios y contrato de F2-T4; no se infiere desde texto.' },
         { modality: 'keyboard', status: 'proposed', basis: 'El teclado es el medio de entrada, no un objetivo de dominio separado en este lote.' },
         { modality: 'handwriting', status: 'not-applicable', basis: 'Este lote no evalúa trazo manual.' },
         { modality: 'written-production', status: unitObjectiveIds.some(id => allObjectivesById.get(id)?.modality === 'written-production') ? 'present-demo' : 'not-applicable', basis: 'El lote declara producción escrita solo cuando tiene objetivos y tareas compatibles; su revisión editorial sigue pendiente.' },
@@ -301,8 +352,8 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       itemIdsByLesson.get(entry.lessonId).add(itemId);
       const objectiveSet = objectivesByEntry.get(entry.id);
       if (!objectiveSet) continue;
-      const [meaning, form, kanji] = objectiveSet;
-      introducedByLesson.get(entry.lessonId).push(meaning.id, form.id, ...(kanji ? [kanji.id] : []));
+      const { meaning, form, kanji, listening } = objectiveSet;
+      introducedByLesson.get(entry.lessonId).push(meaning.id, form.id, ...(kanji ? [kanji.id] : []), ...(listening ? [listening.id] : []));
       const formSystem = /[\u30a1-\u30fa\u30fc]/u.test(entry.lemma) ? 'katakana' : 'hiragana';
       const firstExample = entry.examples[0];
       addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.guided`, itemId, kind: 'meaning', mode: 'guided', objectiveId: meaning.id,
@@ -323,6 +374,19 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         ]) addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.reading.${suffix}`, itemId, kind: 'short-answer', mode, objectiveId: kanji.id,
           responseSpec: { language: 'ja', system: 'hiragana', input: 'keyboard' }, prompt: 'Escribe en hiragana la lectura de la palabra.', stimulus, acceptedAnswers: [entry.reading], payloadLoading: 'deferred' });
       }
+      if (listening) for (const audioTask of audioTasksForEntry(entry)) addTask({
+        lessonId: entry.lessonId,
+        id: `content.${entry.id}.listening.${audioTask.suffix}`,
+        itemId,
+        kind: 'short-answer',
+        mode: 'independent',
+        objectiveId: listening.id,
+        audioRef: audioTask.audioRef,
+        responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' },
+        prompt: audioTask.prompt,
+        acceptedAnswers: audioTask.acceptedAnswers,
+        payloadLoading: 'deferred',
+      });
     }
     for (const pattern of grammar.patterns) {
       const itemId = pattern.id;
@@ -331,6 +395,20 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       introducedByLesson.get(pattern.lessonId).push(objectiveId);
       for (const drill of pattern.drills) addTask({ lessonId: pattern.lessonId, id: drill.id, itemId, kind: 'short-answer', mode: drill.mode, objectiveId,
         responseSpec: drill.responseSpec, prompt: drill.prompt, stimulus: drill.stimulus, acceptedAnswers: drill.acceptedAnswers, payloadLoading: 'deferred' });
+      const listeningObjectiveId = listeningObjectiveForPattern.get(pattern.id);
+      if (listeningObjectiveId) for (const audioTask of audioTasksForPattern(pattern)) addTask({
+        lessonId: pattern.lessonId,
+        id: `content.${pattern.id}.listening.${audioTask.suffix}`,
+        itemId,
+        kind: 'short-answer',
+        mode: 'independent',
+        objectiveId: listeningObjectiveId,
+        audioRef: audioTask.audioRef,
+        responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' },
+        prompt: audioTask.prompt,
+        acceptedAnswers: audioTask.acceptedAnswers,
+        payloadLoading: 'deferred',
+      });
     }
 
     const sourceItem = id => sourceItemMap.get(id) ?? catalogItems.get(id);
@@ -366,7 +444,10 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         for (const [index, group] of [entryRows.slice(0, midpoint), entryRows.slice(midpoint)].entries()) {
           if (!group.length) continue;
           const groupItemIds = group.map(entry => entry.reusesCanonicalItemId ?? entry.id);
-          const groupObjectives = group.flatMap(entry => (objectivesByEntry.get(entry.id) ?? []).map(objective => objective.id));
+          const groupObjectives = group.flatMap(entry => {
+            const objectives = objectivesByEntry.get(entry.id);
+            return objectives ? [objectives.meaning, objectives.form, objectives.kanji, objectives.listening].filter(Boolean).map(objective => objective.id) : [];
+          });
           steps.push({
             id: `teach.${lesson.id}.lexicon.${index + 1}`,
             kind: index === 0 ? 'model' : 'application',
@@ -436,13 +517,14 @@ function fixtureFiles() {
   const chars = [
     ['家','いえ','ie',['kana.i','kana.e']], ['い','い','i',['kana.i']], ['う','う','u',['kana.u']],
     ['キャッシュ','キャッシュ','kyasshu',['kana.kya','kana.shu','pattern.f07.sokuon']],
-    ['コーヒー','コーヒー','koohii',['kana.katakana.ko','kana.katakana.hi','word.f07.kohi']],
+    ['コーヒー','コーヒー','koohii',['kana.katakana.ko','kana.katakana.hi','word.f07.kohi'],'audio.fixture.coffee','audio.fixture.coffee.example'],
   ];
-  const entries = chars.map(([lemma, reading, romaji, prerequisiteItemIds], index) => ({
+  const entries = chars.map(([lemma, reading, romaji, prerequisiteItemIds, audioRef, exampleAudioRef], index) => ({
     id: `word.fixture.${index + 1}`, lessonId, lemma, reading, romaji,
     meaningEs: `significado ${index + 1}`, acceptedMeaningsEs: [`significado ${index + 1}`], pos: 'noun', level: 'N5',
     editorialIds: [editorialId], kanji: index === 0 ? [{ char: '家', role: 'recognition', readingInWord: 'いえ' }] : [], prerequisiteItemIds, registerBand: 'consenso-registros',
-    contextNoteEs: `Contexto de fixture ${index + 1}.`, examples: [{ id: `example.fixture.${index + 1}`, ja: lemma, reading, segments: [lemma], es: `significado ${index + 1}` }],
+    contextNoteEs: `Contexto de fixture ${index + 1}.`, examples: [{ id: `example.fixture.${index + 1}`, ja: lemma, reading, segments: [lemma], es: `significado ${index + 1}`, ...(exampleAudioRef ? { audioRef: exampleAudioRef } : {}) }],
+    ...(audioRef ? { audioRef } : {}),
     source: { lexicon: 'Fixture', url: 'https://example.org/fixture', accessedAt: '2026-10-19', examplesAuthor: 'Fixture' },
     license: { lexicon: 'Fixture-1.0', examples: 'Fixture-1.0' }, status: 'generado', review: { status: 'draft', note: 'Fixture estructural.' },
   }));
@@ -475,7 +557,7 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
   const projection = buildProjection(fixture.lexiconFiles, fixture.grammarFiles, catalog, editorialIndex, coverPlan, schema, emptyArtifact);
   const generated = projection.artifact;
   assert.equal(generated.items.length, 6, '5 lexemas y 1 patrón deben generar seis ítems.');
-  assert.equal(generated.objectives.length, 12, 'una palabra con kanji, cuatro palabras y un patrón generan doce objetivos.');
+  assert.equal(generated.objectives.length, 13, 'una palabra con kanji, cuatro palabras, un patrón y una tarea auditiva generan trece objetivos.');
   assert.equal(generated.lessons.length, 1);
   assert.equal(generated.units.length, 1);
   assert.equal(generated.teachingPlans[0].steps.length, 3, 'dos pasos léxicos y uno gramatical.');
@@ -486,6 +568,9 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
   assert(cacheMeaning.prerequisites.some(edge => edge.objectiveId === 'obj.pattern.f07.sokuon.kana-structure-retrieval'), 'el sokuon debe proyectar su objetivo de estructura');
   const coffeeMeaning = generated.objectives.find(objective => objective.id === 'obj.word.fixture.5.lexical-meaning-retrieval');
   assert(coffeeMeaning.prerequisites.some(edge => edge.objectiveId === 'obj.word.f07.kohi.kana-structure-retrieval'), 'la marca larga debe proyectar un soporte de estructura enseñado');
+  const coffeeListening = generated.objectives.find(objective => objective.id === 'obj.word.fixture.5.listening-comprehension');
+  assert.equal(coffeeListening.modality, 'listening');
+  assert(generated.lessons[0].tasks.some(task => task.objectiveId === coffeeListening.id && task.audioRef === 'audio.fixture.coffee'));
   assert(generated.lessons[0].tasks.filter(task => task.mode === 'independent').length >= generated.objectives.length * 2);
   assert.equal(projection.coverPlan.covers.filter(cover => ['ud.fixture.content', 'lesson.fixture.content'].includes(cover.targetId)).length, 2);
 
@@ -496,11 +581,12 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
     await writeFile(coverPlanPath, pretty(projection.coverPlan));
     const server = await createServer({ root, configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
     try {
-      const [catalog, teaching, reviewCatalog, coverChecker, mediaCatalog] = await Promise.all([
+      const [catalog, teaching, reviewCatalog, coverChecker, mediaChecker, mediaCatalog] = await Promise.all([
         server.ssrLoadModule('/src/course/catalog.ts'),
         server.ssrLoadModule('/src/course/teaching.ts'),
         server.ssrLoadModule('/src/course/review-catalog.ts'),
         import('./check-semantic-covers.mjs'),
+        import('./check-course-media.mjs'),
         readJson('src/course/media-catalog.json'),
       ]);
       const courseReport = catalog.validateCatalog();
@@ -508,9 +594,12 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
       const teachingReport = teaching.validateTeaching();
       assert.equal(teachingReport.valid, true, teachingReport.errors.join('\n'));
       const unitReview = catalog.lessons.find(lesson => lesson.id === 'review.unit.ud.fixture.content');
-      assert.equal(unitReview?.tasks.length, generated.objectives.length);
+      assert.equal(unitReview?.tasks.length, generated.objectives.length - 1, 'la escucha queda exenta de los bancos hasta que exista una plantilla de repaso compatible.');
       const globalReview = catalog.lessons.find(lesson => lesson.id === 'review.all-introduced');
-      assert(generated.objectives.every(objective => globalReview.tasks.some(task => task.objectiveId === objective.id)));
+      assert(generated.objectives.filter(objective => objective.dimension !== 'listening-comprehension').every(objective => globalReview.tasks.some(task => task.objectiveId === objective.id)));
+      for (const id of ['audio.fixture.coffee', 'audio.fixture.coffee.example']) mediaCatalog.resources.push({ id, kind: 'audio', status: 'planned', source: { proposal: 'fixture' }, license: null,
+        itemIds: ['word.fixture.5'], uses: ['listening-practice-unverified'], reviews: { asset: { status: 'pending' }, didactic: { status: 'pending' }, pronunciation: { status: 'pending' } } });
+      assert.deepEqual(mediaChecker.validateCourseReferences(catalog, mediaCatalog), []);
       const regeneratedReviews = reviewCatalog.buildUnitReviews(catalog.didacticUnits, catalog.lessons, catalog.objectives, catalog.items);
       assert.equal(regeneratedReviews.length, catalog.didacticUnits.length + 1);
       const errors = coverChecker.validateSemanticCovers(catalog, projection.coverPlan, mediaCatalog.resources);

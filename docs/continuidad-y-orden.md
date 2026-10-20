@@ -6,6 +6,8 @@
 
 2026-10-19 — F2-T3 (L) cerrada: generador JSON directo a catálogo/enseñanza/repasos, con payload diferido, portada pendiente por destino y fixture para yōon/sokuon/marca larga; sin lote productivo. `npm run check:content-batches` y `npm run build` pasan (179.644/204.800 bytes gzip); siguiente F2-T4. [Plan y evidencia](plan-maestro/ejecucion-f2-t3.md) · [ficha](funcionalidades/contenido-grafo-y-repasos.md#implementación-del-generador-de-lotes-f2-t3) · [estado](estado-actual.md).
 
+2026-10-19 — F2-T4 (L) cerrada: tarea auditiva gated por pronunciación/uso, reproducción completa antes de responder y transcripción revelada después; sin recursos curriculares nuevos. Checks focales, `typecheck:ui`, QA de navegador y build completo pasan (179.553/204.800 bytes gzip). Siguiente F2-T5. [Plan y evidencia](plan-maestro/ejecucion-f2-t4.md) · [AUDIO-01](funcionalidades/audio-de-ensenanza.md) · [estado](estado-actual.md).
+
 ## Candidatos de frecuencia léxica — 2026-10-19
 
 Se hizo un cotejo exploratorio de BCCWJ1 SUW (escritura por géneros) y

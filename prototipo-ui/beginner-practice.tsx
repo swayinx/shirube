@@ -5,12 +5,15 @@ import { convertBeginnerEdit, feedbackFor, finalizeBeginnerAnswer, inputModeForT
 import { responseLanguageTag } from '../src/course/response-contract';
 import { lessons as courseLessons, objectiveForTask } from '../src/course/catalog-runtime';
 import { loadLessonPayload, requireLessonPayload, taskFromLessonPayload, type LessonPayload } from '../src/course/lesson-payload-contract';
+import { listeningAudioFor } from './listening-practice-audio';
+import ListeningPracticeAudio from './listening-practice-audio';
 import './beginner-practice.css';
 
 type Props = {
   session:Session;
   lesson:Lesson;
   task:Task;
+  access:'preview'|'published';
   setSession:Dispatch<SetStateAction<Session>>;
   onAdvance:()=>void;
 };
@@ -21,7 +24,7 @@ function japaneseAwareText(text:string) {
 }
 
 /** Una misma interacción para práctica y repaso; contenido y resultado se conservan en Session. */
-export default function BeginnerPractice({session,lesson,task:taskInput,setSession,onAdvance}:Props) {
+export default function BeginnerPractice({session,lesson,task:taskInput,access,setSession,onAdvance}:Props) {
   const field=useRef<HTMLInputElement|HTMLTextAreaElement>(null),continueButton=useRef<HTMLButtonElement>(null);
   const dialog=useRef<HTMLDialogElement>(null),helpButton=useRef<HTMLButtonElement>(null);
   const composing=useRef(false),imeEnter=useRef(false);
@@ -30,10 +33,13 @@ export default function BeginnerPractice({session,lesson,task:taskInput,setSessi
   const deferred=taskInput.payloadLoading==='deferred';
   const payloadLesson=lesson.payloadLoading==='deferred'?lesson:courseLessons.find(candidate=>candidate.reviewForUnitId===objectiveForTask(taskInput).unitId&&candidate.payloadLoading==='deferred');
   const payloadId=deferred?payloadLesson?.id:undefined;
-  const [empty,setEmpty]=useState(false),[hint,setHint]=useState(false),[pad,setPad]=useState(false),[payload,setPayload]=useState<LessonPayload>(),[payloadError,setPayloadError]=useState(false);
+  const [empty,setEmpty]=useState(false),[hint,setHint]=useState(false),[pad,setPad]=useState(false),[payload,setPayload]=useState<LessonPayload>(),[payloadError,setPayloadError]=useState(false),[audioFailed,setAudioFailed]=useState(false),[audioHeard,setAudioHeard]=useState(false);
   useEffect(()=>{let active=true;setPayload(undefined);setPayloadError(false);if(!deferred)return()=>{active=false;};if(!payloadId){setPayloadError(true);return()=>{active=false;};}loadLessonPayload(payloadId).then(value=>{if(active){try{setPayload(requireLessonPayload(value,payloadId));}catch{setPayloadError(true);}}}).catch(()=>{if(active)setPayloadError(true);});return()=>{active=false;};},[deferred,payloadId]);
   const payloadTask=payload?.tasks.find(candidate=>candidate.itemId===taskInput.itemId&&candidate.objectiveId===taskInput.objectiveId&&candidate.kind===taskInput.kind),task=payload&&payloadTask&&deferred?taskFromLessonPayload(payload,taskInput):taskInput;
   const payloadItem=payload?.items.find(candidate=>candidate.id===taskInput.itemId),item=payloadItem??itemFor(task.itemId),writing=task.kind==='writing',meaning=task.kind==='meaning',shortAnswer=task.kind==='short-answer',openResponse=task.kind==='open-response',mode=inputModeForTask(task);
+  const listening=objectiveForTask(task).dimension==='listening-comprehension';
+  const listeningAudio=listeningAudioFor(task.audioRef,access);
+  const listeningReady=!!listeningAudio&&!audioFailed&&audioHeard;
   const structuredAnswer=shortAnswer&&objectiveForTask(task).dimension==='written-structure-retrieval';
   const result=session.feedback?feedbackFor(session,item,task):null;
   const introducedKanaIds=new Set([...(session.presentations??[]).flatMap(event=>event.objectiveIds),...lesson.introducedObjectiveIds]);
@@ -55,6 +61,7 @@ export default function BeginnerPractice({session,lesson,task:taskInput,setSessi
   if(deferred&&payload&&(!payloadTask||!payloadItem||payload.lessonId!==payloadId)) return <section className="card practice-card" role="alert"><div className="card-body">El payload no contiene la pregunta seleccionada. Tu sesión permanece guardada.</div></section>;
   function submit(omitted=false,explicitButton=false) {
     if(composing.current||(!explicitButton&&imeEnter.current)||session.feedback)return;
+    if(listening&&!listeningReady)return;
     if(explicitButton)imeEnter.current=false;
     const rawAnswer=field.current?.value??session.answer;
     const answer=openResponse?rawAnswer:finalizeBeginnerAnswer(rawAnswer,task,session.pendingLatin);
@@ -64,6 +71,7 @@ export default function BeginnerPractice({session,lesson,task:taskInput,setSessi
   }
   function retry() {
     imeEnter.current=false;
+    if(listening)setAudioHeard(false);
     setSession(s=>({...s,feedback:null,answer:'',pendingLatin:undefined,correctionUsed:true}));
   }
   function openHelp() { setSession(s=>({...s,helpUsed:true})); dialog.current?.showModal(); }
@@ -119,17 +127,20 @@ export default function BeginnerPractice({session,lesson,task:taskInput,setSessi
 
   return <section className="card practice-card" aria-label={lesson.review?'Actividad de repaso':'Actividad de práctica'}>
     <div className="card-body">
-    <div className="task-meta"><span><Keyboard size={16}/>{meaning?'Significado · español':shortAnswer?structuredAnswer?'Construcción escrita':'Respuesta breve':mode==='latin'?'Lectura · letras latinas':mode==='katakana'?'Producción por teclado · katakana':'Producción por teclado · hiragana'}</span><span>{task.mode==='guided'?'Con apoyo':task.mode==='review'?'Repaso':'Por tu cuenta'}</span></div>
+    <div className="task-meta"><span><Keyboard size={16}/>{listening?'Comprensión auditiva · español':meaning?'Significado · español':shortAnswer?structuredAnswer?'Construcción escrita':'Respuesta breve':mode==='latin'?'Lectura · letras latinas':mode==='katakana'?'Producción por teclado · katakana':'Producción por teclado · hiragana'}</span><span>{task.mode==='guided'?'Con apoyo':task.mode==='review'?'Repaso':'Por tu cuenta'}</span></div>
       {!result?<>
         <div className="practice-prompt" id="practice-prompt">
           <p>{task.prompt??(writing?`Escribe la palabra en ${mode==='katakana'?'katakana':'hiragana'}.`:meaning?'Escribe su significado en español.':'Escribe la lectura con letras latinas; por ejemplo, あ → a.')}</p>
-          <h2 lang={writing||shortAnswer?'es':meaning?'ja':'ja'} className={writing||meaning||shortAnswer?'meaning-stimulus':'kana-stimulus'}>{shortAnswer?japaneseAwareText(task.stimulus??item.form):task.stimulus??(writing?item.meaning:item.form)}</h2>
+          {listening ? listeningAudio
+            ? <ListeningPracticeAudio media={listeningAudio.media} url={listeningAudio.url} onError={()=>setAudioFailed(true)} onEnded={()=>setAudioHeard(true)}/>
+            : <p className="listening-audio-status" role="status">Audio no disponible o pendiente de revisión. Esta pregunta todavía no se puede responder.</p>
+            : <h2 lang={writing||shortAnswer?'es':meaning?'ja':'ja'} className={writing||meaning||shortAnswer?'meaning-stimulus':'kana-stimulus'}>{shortAnswer?japaneseAwareText(task.stimulus??item.form):task.stimulus??(writing?item.meaning:item.form)}</h2>}
           {writing&&!task.stimulus&&<span>{item.context}</span>}
         </div>
         {task.mode==='guided'&&<p className="practice-guided"><span>Ejemplo con apoyo: </span><strong lang="ja">{item.form}</strong> → {writing||meaning?item.meaning:item.reading}</p>}
         <form onSubmit={event=>{event.preventDefault();submit();}} data-task-id={task.id}>
-          <label className="form-label" htmlFor="beginner-answer">{writing?`Respuesta en ${mode==='katakana'?'katakana':'hiragana'}`:meaning?'Significado en español':shortAnswer?task.responseSpec.language==='ja'&&task.responseSpec.system==='free-text'?'Respuesta breve en japonés':task.responseSpec.system==='romaji'?'Respuesta breve en letras latinas':task.responseSpec.system==='hiragana'?'Respuesta breve en hiragana':task.responseSpec.system==='katakana'?'Respuesta breve en katakana':'Respuesta breve':'Lectura en letras latinas'}</label>
-          <input id="beginner-answer" ref={node=>{field.current=node;}} type="text" className="form-control beginner-answer" lang={responseLanguageTag(task.responseSpec)} value={session.answer}
+          <label className="form-label" htmlFor="beginner-answer">{listening?'Respuesta en español':writing?`Respuesta en ${mode==='katakana'?'katakana':'hiragana'}`:meaning?'Significado en español':shortAnswer?task.responseSpec.language==='ja'&&task.responseSpec.system==='free-text'?'Respuesta breve en japonés':task.responseSpec.system==='romaji'?'Respuesta breve en letras latinas':task.responseSpec.system==='hiragana'?'Respuesta breve en hiragana':task.responseSpec.system==='katakana'?'Respuesta breve en katakana':'Respuesta breve':'Lectura en letras latinas'}</label>
+          <input id="beginner-answer" ref={node=>{field.current=node;}} type="text" className="form-control beginner-answer" lang={responseLanguageTag(task.responseSpec)} value={session.answer} disabled={listening&&!listeningReady}
             aria-describedby={`practice-prompt input-instruction${empty?' empty-answer':''}`} aria-invalid={empty||undefined}
             autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="done"
             placeholder={writing?'Escribe con tu teclado habitual…':meaning?'Escribe el significado…':shortAnswer?'Escribe tu respuesta…':'Escribe la lectura…'}
@@ -144,19 +155,20 @@ export default function BeginnerPractice({session,lesson,task:taskInput,setSessi
             onCompositionEnd={()=>{composing.current=false;imeEnter.current=true;}}
             onKeyDown={handleAnswerKeyDown}
             onKeyUp={event=>{if(event.key==='Enter')imeEnter.current=false;}}/>
-          <p id="input-instruction" className="input-instruction">{writing?`Romaji → ${mode==='katakana'?'katakana':'hiragana'} automáticamente.`:shortAnswer?task.responseSpec.language==='ja'&&task.responseSpec.system==='free-text'?'Responde en japonés; se aceptan las variantes declaradas.':task.responseSpec.system==='hiragana'?'Responde en hiragana.':task.responseSpec.system==='katakana'?'Responde en katakana.':task.responseSpec.language==='es'?'Responde en español.':'Responde según el sistema indicado.':'Aquí la respuesta se conserva en letras latinas.'} <kbd>Enter</kbd> comprueba.</p>
+          <p id="input-instruction" className="input-instruction">{listening?listeningReady?'Responde en español. Puedes reproducir el audio de nuevo.':'Primero reproduce el audio completo; luego podrás responder en español.':writing?`Romaji → ${mode==='katakana'?'katakana':'hiragana'} automáticamente.`:shortAnswer?task.responseSpec.language==='ja'&&task.responseSpec.system==='free-text'?'Responde en japonés; se aceptan las variantes declaradas.':task.responseSpec.system==='hiragana'?'Responde en hiragana.':task.responseSpec.system==='katakana'?'Responde en katakana.':task.responseSpec.language==='es'?'Responde en español.':'Responde según el sistema indicado.':'Aquí la respuesta se conserva en letras latinas.'} {!listening&&<><kbd>Enter</kbd> comprueba.</>}</p>
           {empty&&<p id="empty-answer" className="empty-answer" role="status">Escribe una respuesta o elige «No lo recuerdo».</p>}
           <div className="practice-actions">
-            <button className="btn btn-link" type="button" onClick={()=>submit(true,true)}>No lo recuerdo</button>
-            <button className="btn btn-primary" type="button" onClick={()=>submit(false,true)}>Comprobar <ArrowRight size={16}/></button>
+            <button className="btn btn-link" type="button" disabled={listening&&!listeningReady} onClick={()=>submit(true,true)}>No lo recuerdo</button>
+            <button className="btn btn-primary" type="button" disabled={listening&&!listeningReady} onClick={()=>submit(false,true)}>Comprobar <ArrowRight size={16}/></button>
           </div>
         </form>
-        <div className="practice-support"><button ref={helpButton} type="button" className="btn btn-outline-secondary" onClick={openHelp}><CircleHelp size={16}/>Ayuda</button><small>{session.correctionUsed?'Ya viste la corrección de esta pregunta.':session.helpUsed?'La ayuda que abriste queda registrada.':task.mode==='guided'?'Esta pregunta tiene el ejemplo a la vista.':'Puedes responder sin abrir ayuda.'}</small></div>
+        {!listening&&<div className="practice-support"><button ref={helpButton} type="button" className="btn btn-outline-secondary" onClick={openHelp}><CircleHelp size={16}/>Ayuda</button><small>{session.correctionUsed?'Ya viste la corrección de esta pregunta.':session.helpUsed?'La ayuda que abriste queda registrada.':task.mode==='guided'?'Esta pregunta tiene el ejemplo a la vista.':'Puedes responder sin abrir ayuda.'}</small></div>}
       </>:<div className={`practice-feedback result-${result.visualResult}`} role="status" aria-atomic="true">
         <span className="practice-result-icon">{result.outcome==='correct'||result.kind==='redirected'?<Check size={25}/>:<RotateCcw size={25}/>}</span>
         <h2>{result.title}</h2>
         <p className="practice-expected"><span lang="ja">{item.form}</span><span>{meaning?'Significado':writing?'Forma esperada':shortAnswer?'Respuesta esperada':'Lectura esperada'}: <strong lang={shortAnswer?responseLanguageTag(task.responseSpec):writing?'ja':meaning?'es':'ja-Latn'}>{result.expected}</strong></span></p>
         <p className="practice-your-answer">Tu respuesta: <span lang={shortAnswer?responseLanguageTag(task.responseSpec):writing?'ja':meaning||result.kind==='redirected'?'es':'ja-Latn'}>{session.answer||'No lo recuerdo'}</span></p>
+        {listening&&listeningAudio?.media.transcript&&<div className="listening-transcript"><h3>Transcripción</h3><p lang="ja">{listeningAudio.media.transcript}</p></div>}
         <p>{result.explanation}</p><small>{result.evidenceText}</small>
         <div className="practice-actions">
           {result.outcome!=='correct'&&<button type="button" className="btn btn-outline-secondary" onClick={retry}>{result.kind==='redirected'?'Practicar la lectura':'Reintentar'}</button>}

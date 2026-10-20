@@ -6,7 +6,13 @@ try {
   const catalog = await server.ssrLoadModule('/src/course/catalog.ts');
   const runtimeCatalog = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
   const sessionApi = await server.ssrLoadModule('/src/course/session.ts');
+  const listeningObjective = {
+    id: 'obj.fixture.listening', itemId: 'kana.a', unitId: 'ud.fund.hiragana.vocales', modality: 'listening',
+    dimension: 'listening-comprehension', status: 'draft', prerequisites: [], review: { status: 'draft', note: 'Fixture de elegibilidad.' },
+  };
+  runtimeCatalog.objectives.push(listeningObjective);
   const eligibility = await server.ssrLoadModule('/src/course/eligibility.ts');
+  const media = await server.ssrLoadModule('/src/course/media.ts');
   const report = catalog.validateCatalog();
   const pathReport = eligibility.validateLearningPath();
   assert.equal(report.valid, true, JSON.stringify(report.checks.filter(check => !check.passed)));
@@ -28,6 +34,50 @@ try {
   assert.equal(eligibility.eligibilityForLesson('demo.vowels', empty, { access: 'published' }).eligible, false);
   assert.equal(eligibility.eligibilityForTask(catalog.lessons[0].tasks[0], empty, { access: 'published' }).newObjectiveIds.length, 0);
   assert.match(eligibility.eligibilityForLesson('demo.vowels', empty, { access: 'preview' }).reasons.join(' '), /borrador/u);
+
+  const baseListeningAudio = media.mediaResources.find(candidate => candidate.id === 'audio.modelo.kana.a');
+  assert.ok(baseListeningAudio, 'Fixture necesita un audio local disponible.');
+  const listeningAudio = structuredClone(baseListeningAudio);
+  listeningAudio.id = 'audio.fixture.listening';
+  listeningAudio.uses = ['listening-practice-unverified'];
+  listeningAudio.production = { method: 'synthesized', engine: 'fixture', engineVersion: '1', voiceId: 'fixture', voiceVersion: '1' };
+  listeningAudio.reviews = {
+    asset: { status: 'checked', reviewer: 'Fixture', reviewedAt: '2026-10-19', scope: 'Archivo y hash.' },
+    didactic: { status: 'checked', reviewer: 'Fixture', reviewedAt: '2026-10-19', scope: 'Consigna de escucha.' },
+    pronunciation: { status: 'pending', note: 'Pendiente en fixture.' },
+  };
+  const runtimeMediaCount = media.mediaResources.length;
+  media.mediaResources.push(listeningAudio);
+  const listeningTask = { id: 'task.fixture.listening', itemId: listeningObjective.itemId, kind: 'short-answer', mode: 'independent', objectiveId: listeningObjective.id,
+    responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, audioRef: listeningAudio.id };
+  const originalItemReview = runtimeCatalog.itemFor('kana.a').review;
+  const originalObjectiveStatus = listeningObjective.status;
+  const originalObjectiveReview = listeningObjective.review;
+  try {
+    assert.equal(eligibility.eligibilityForTask(listeningTask, empty, { access: 'preview' }).eligible, true,
+      'TTS con pronunciación pendiente permite práctica elegible solo en preview.');
+    assert.equal(eligibility.eligibilityForTask(listeningTask, empty, { access: 'published' }).eligible, false,
+      'TTS con pronunciación pendiente no habilita tarea publicada.');
+    assert.match(eligibility.eligibilityForTask(listeningTask, empty, { access: 'published' }).reasons.join(' '), /preview/u);
+    listeningAudio.uses = ['listening-model'];
+    assert.equal(eligibility.eligibilityForTask(listeningTask, empty, { access: 'preview' }).eligible, false,
+      'listening-model queda bloqueado mientras pronunciation no esté aprobado.');
+    listeningAudio.reviews = {
+      asset: { status: 'approved', reviewer: 'Fixture', reviewedAt: '2026-10-19', scope: 'Archivo y hash.' },
+      didactic: { status: 'approved', reviewer: 'Fixture', reviewedAt: '2026-10-19', scope: 'Consigna de escucha.' },
+      pronunciation: { status: 'approved', reviewer: 'Fixture', reviewedAt: '2026-10-19', scope: 'Pronunciación del audio.' },
+    };
+    listeningObjective.status = 'published';
+    listeningObjective.review = { status: 'approved', reviewer: 'Fixture', reviewedAt: '2026-10-19T00:00:00.000Z', scope: ['objective', 'prerequisites'] };
+    runtimeCatalog.itemFor('kana.a').review = { status: 'approved', reviewer: 'Fixture', reviewedAt: '2026-10-19T00:00:00.000Z', scope: ['meaning', 'source'] };
+    assert.equal(eligibility.eligibilityForTask(listeningTask, empty, { access: 'published' }).eligible, true,
+      'listening-model aprobado puede abrirse en published si también lo está su objetivo/contenido.');
+  } finally {
+    runtimeCatalog.itemFor('kana.a').review = originalItemReview;
+    listeningObjective.status = originalObjectiveStatus;
+    listeningObjective.review = originalObjectiveReview;
+    media.mediaResources.splice(runtimeMediaCount);
+  }
 
   const presented = sessionApi.beginLessonPractice(empty);
   assert.equal(presented.phase, 'practice');
@@ -146,7 +196,7 @@ try {
     cycles: report.prerequisiteCycles.length,
     references: report.missingReferences.length,
     learningPath: pathReport.valid,
-    checks: ['fresh-access', 'draft-publication-gate', 'approved-review-publication-gate', 'active-published-block', 'human-readable-resume', 'review-introduction-gate', 'presentation-roundtrip', 'duplicate-presentation-rejected', 'legacy-no-date', 'declared-introductions', 'final-review-intro-coverage', 'assistance-excluded', 'partial-word-applications', 'redirected-meaning-excluded'],
+    checks: ['fresh-access', 'draft-publication-gate', 'audio-publication-gates', 'approved-review-publication-gate', 'active-published-block', 'human-readable-resume', 'review-introduction-gate', 'presentation-roundtrip', 'duplicate-presentation-rejected', 'legacy-no-date', 'declared-introductions', 'final-review-intro-coverage', 'assistance-excluded', 'partial-word-applications', 'redirected-meaning-excluded'],
   };
   process.stdout.write(`${JSON.stringify(reportLine, null, 2)}\n`);
 } finally {

@@ -38,7 +38,7 @@ export type AudioProduction = {
   modelVersion?: string;
   settings?: Record<string, string | number>;
 };
-export type MediaPurpose = 'decorative-cover' | 'course-cover' | 'didactic' | 'teaching-audio' | 'listening-model';
+export type MediaPurpose = 'decorative-cover' | 'course-cover' | 'didactic' | 'teaching-audio' | 'listening-practice-unverified' | 'listening-model';
 export type MediaAccess = 'preview' | 'published';
 
 export const mediaResources = catalog.resources as CourseMedia[];
@@ -54,11 +54,32 @@ export function mediaFor(id: string): CourseMedia {
   return media;
 }
 
+/** Elige el propósito de escucha compatible con el estado real de pronunciación. */
+export function listeningPurposeFor(media: CourseMedia): Extract<MediaPurpose, 'listening-practice-unverified' | 'listening-model'> | undefined {
+  if (media.reviews.pronunciation?.status === 'approved' && media.uses?.includes('listening-model')) return 'listening-model';
+  if (media.uses?.includes('listening-practice-unverified')) return 'listening-practice-unverified';
+  if (media.uses?.includes('listening-model')) return 'listening-model';
+  return undefined;
+}
+
+/** Contrato común para elegibilidad y UI; una pregunta no se responde sin audio usable. */
+export function listeningPracticeUsable(id: string | undefined, access: MediaAccess): { usable: boolean; reasons: string[] } {
+  if (!id) return { usable: false, reasons: ['falta una referencia de audio'] };
+  const media = mediaResources.find(resource => resource.id === id);
+  if (!media) return { usable: false, reasons: ['el audio no está disponible en el runtime'] };
+  const purpose = listeningPurposeFor(media);
+  if (!purpose) return { usable: false, reasons: ['el medio no declara un propósito de escucha'] };
+  return mediaUsable(id, { purpose, access });
+}
+
 export function mediaUsable(id: string, options: { purpose: MediaPurpose; access: MediaAccess }): { usable: boolean; reasons: string[] } {
   const media = mediaFor(id);
   const reasons: string[] = [];
   const review = (key: keyof CourseMedia['reviews'], purpose: string) => {
     if (media.reviews[key]?.status !== 'approved') reasons.push(`${purpose}: revisión ${key} pendiente o no aprobada`);
+  };
+  const checked = (key: keyof CourseMedia['reviews']) => {
+    if (!['checked', 'approved'].includes(media.reviews[key]?.status ?? '')) reasons.push(`${options.purpose}: revisión ${key} requiere comprobación identificada`);
   };
   if (media.status !== 'available' || !media.file || !media.sha256) reasons.push('archivo disponible con hash requerido');
   if (!media.license?.id || !media.license.name || !media.license.redistribution || !media.source.url) reasons.push('licencia y procedencia verificables requeridas');
@@ -81,9 +102,22 @@ export function mediaUsable(id: string, options: { purpose: MediaPurpose; access
   } else {
     if (media.kind !== 'audio') reasons.push('se requiere audio');
     if (!media.language || !media.transcript || !media.system || !media.objective?.id) reasons.push('idioma, transcripción, sistema y objetivo requeridos');
-    if (options.purpose === 'teaching-audio' && options.access === 'preview') {
+    if (!media.uses?.includes(options.purpose)) reasons.push(`el medio no declara el propósito ${options.purpose}`);
+    if (options.purpose === 'listening-practice-unverified') {
+      if (options.access !== 'preview') reasons.push('la escucha sin pronunciación aprobada solo se permite en preview');
+      if (media.production?.method !== 'synthesized') reasons.push('la práctica no verificada requiere audio sintetizado con producción declarada');
+      if (media.reviews.pronunciation?.status === 'approved') reasons.push('la pronunciación aprobada debe usar listening-model');
+      checked('asset');
+      checked('didactic');
+      if (![media.source.provider, media.source.title, media.source.creator, media.source.speaker, media.source.recordedAt, media.source.licenseUrl].every(value => typeof value === 'string' && value.trim())) reasons.push('atribución completa de la grabación requerida');
+    } else if (options.purpose === 'teaching-audio' && options.access === 'preview') {
       if (!['checked', 'approved'].includes(media.reviews.asset?.status ?? '')) reasons.push('metadatos y archivo requieren comprobación técnica para enseñar');
       if (![media.source.provider, media.source.title, media.source.creator, media.source.speaker, media.source.recordedAt, media.source.licenseUrl].every(value => typeof value === 'string' && value.trim())) reasons.push('atribución completa de la grabación requerida');
+    } else if (options.purpose === 'listening-model') {
+      review('pronunciation', options.access);
+      review('didactic', options.access);
+      if (options.access === 'published') review('asset', 'publicación');
+      else checked('asset');
     } else {
       review('pronunciation', options.access);
       review('didactic', options.access);
