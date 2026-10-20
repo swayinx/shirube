@@ -1,8 +1,8 @@
-import { didacticUnits, itemFor, lessons, objectives, type Lesson } from './catalog-runtime';
+import { didacticUnits, itemFor, lessonById, lessons, objectiveById, taskByLessonAndId, type Lesson } from './catalog-runtime';
 import {modalityLabels} from './labels';
 export {modalityLabels} from './labels';
 import { eligibilityForActiveLesson, eligibilityForLesson, learningFacts, nextLearningStep, type CourseAccess, type MissingPrerequisite } from './eligibility';
-import { activeLesson, evaluateAttempt, independent, type Session } from './session';
+import { activeLesson, evaluatedAttempts, independent, type Session } from './session';
 import policy from './selection-policy.json';
 
 if (policy.access !== 'preview' && policy.access !== 'published') throw new TypeError('Acceso curricular no reconocido.');
@@ -10,14 +10,16 @@ if (!Number.isSafeInteger(policy.maxSuggestions) || policy.maxSuggestions < 1) t
 if (!Number.isSafeInteger(policy.maxPreviewItems) || policy.maxPreviewItems < 1) throw new TypeError('Límite de ejemplos no válido.');
 export const courseAccess: CourseAccess = { access: policy.access };
 export const selectionPolicyVersion = policy.id;
+const unitByLessonId = new Map(didacticUnits.flatMap(unit => unit.lessons.map(lessonId => [lessonId, unit] as const)));
+const supportUnitByObjective = new Map(didacticUnits.flatMap(unit => (unit.supportObjectiveIds ?? []).map(objectiveId => [objectiveId, unit] as const)));
 
 export function prerequisiteDetails(requirements: MissingPrerequisite[]) {
   return [...new Map(requirements.map(requirement=>[requirement.objectiveId,requirement])).values()].map(requirement=>{
-    const objective=objectives.find(candidate=>candidate.id===requirement.objectiveId);
+    const objective=objectiveById.get(requirement.objectiveId);
     if(!objective)throw new Error('El requisito no tiene un objetivo declarado.');
     const item=itemFor(objective.itemId);
-    const supportUnit=didacticUnits.find(unit=>unit.supportObjectiveIds?.includes(objective.id));
-    const lesson=supportUnit?.lessons.map(id=>lessons.find(candidate=>candidate.id===id)).find((candidate):candidate is Lesson=>!!candidate&&candidate.introducedObjectiveIds.includes(objective.id))
+    const supportUnit=supportUnitByObjective.get(objective.id);
+    const lesson=supportUnit?.lessons.map(id=>lessonById.get(id)).find((candidate):candidate is Lesson=>!!candidate&&candidate.introducedObjectiveIds.includes(objective.id))
       ??lessons.find(candidate=>!candidate.review&&candidate.introducedObjectiveIds.includes(objective.id));
     return {objectiveId:objective.id,form:item.form,reading:item.reading,label:modalityLabels[objective.modality],lessonId:lesson?.id};
   });
@@ -27,31 +29,36 @@ export function prerequisiteDetails(requirements: MissingPrerequisite[]) {
 export function courseOverview(session: Session, options: CourseAccess = courseAccess) {
   const active = activeLesson(session);
   const next = nextLearningStep(session, options);
-  const target = next.kind==='resume'?active:lessons.find(lesson => lesson.id === next.lessonId) ?? active;
+  const target = next.kind==='resume'?active:next.lessonId ? lessonById.get(next.lessonId) ?? active : active;
   const facts = learningFacts(session);
   const practiced = new Set<string>();
   const recovered = new Set(facts.independentRecall.map(fact => fact.objectiveId));
-  for (const attempt of session.attempts) {
-    if (evaluateAttempt(attempt).outcome === 'redirected') continue;
-    const task = lessons.find(lesson => lesson.id === attempt.lessonId)?.tasks.find(task => task.id === attempt.taskId);
-    if (task) practiced.add(task.objectiveId);
+  const completed = new Set(session.completed);
+  let independentCorrectAttempts = 0, reviewAttempts = 0;
+  for (const { attempt, outcome } of evaluatedAttempts(session)) {
+    if (outcome !== 'redirected') {
+      const task = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
+      if (task) practiced.add(task.objectiveId);
+    }
+    if (outcome === 'correct' && independent(attempt)) independentCorrectAttempts++;
+    if (attempt.mode === 'review') reviewAttempts++;
   }
-  const candidates = lessons.filter(lesson => !session.completed.includes(lesson.id) && lesson.id !== next.lessonId)
+  const candidates = lessons.filter(lesson => !completed.has(lesson.id) && lesson.id !== next.lessonId)
     .map(lesson => ({ lesson, availability: eligibilityForLesson(lesson.id, session, options) }))
     .filter(candidate => candidate.availability.eligible)
     .slice(0, policy.maxSuggestions);
-  const currentUnit = didacticUnits.find(unit => unit.lessons.includes(target.id));
+  const currentUnit = unitByLessonId.get(target.id);
   const counts = {
     attempts: session.attempts.length,
     practicedObjectives: practiced.size,
     independentCorrectObjectives: recovered.size,
-    independentCorrectAttempts: session.attempts.filter(attempt => evaluateAttempt(attempt).outcome === 'correct' && independent(attempt)).length,
-    reviewAttempts: session.attempts.filter(attempt => attempt.mode === 'review').length,
+    independentCorrectAttempts,
+    reviewAttempts,
     introducedObjectives: new Set(facts.introduced.map(fact => fact.objectiveId)).size,
     courseUnits: didacticUnits.length,
     courseLessons: lessons.filter(lesson => !lesson.review).length,
     courseReviews: lessons.filter(lesson => lesson.review).length,
-    completedLessons: new Set(session.completed).size,
+    completedLessons: completed.size,
   };
   return {
     active, target, next, candidates, currentUnit, counts,

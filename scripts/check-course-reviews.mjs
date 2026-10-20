@@ -52,7 +52,43 @@ try {
   assert.equal(flatten(freshOverview.blocked).length, reviewableObjectives.length, 'Los objetivos con tarea de repaso compatible no presentados aparecen bloqueados.');
   assert.equal(freshOverview.mixedDue, undefined);
   assert.equal(freshOverview.mixedAvailable, undefined);
+  assert.deepEqual(freshOverview.dailyQueue, []);
   assert.equal(JSON.stringify(empty), originalEmpty, 'Consultar repasos no muta la sesión.');
+
+  const independentByObjective = new Map();
+  for (const lesson of catalog.lessons) for (const task of lesson.tasks) {
+    if (!lesson.review && task.mode === 'independent' && !independentByObjective.has(task.objectiveId)) independentByObjective.set(task.objectiveId, { lessonId: lesson.id, task });
+  }
+  const simpleReviewable = catalog.objectives.filter(objective => !objective.prerequisites.length && independentByObjective.has(objective.id) &&
+    !reviewPolicy.unsupportedReviewExemptions.includes(objective.dimension));
+  assert.ok(simpleReviewable.length >= 35, 'El fixture necesita suficientes objetivos base para llenar la cola diaria sin prerrequisitos.');
+  const makeAttempt = (lessonId, task, id, outcome, at) => ({
+    id, at, lessonId, taskId: task.id, itemId: task.itemId, objectiveId: task.objectiveId,
+    kind: task.kind, mode: task.mode,
+    answer: outcome === 'correct' ? sessionApi.expectedAnswer(catalog.itemFor(task.itemId), task.kind, task) : 'respuesta-inexistente',
+    outcome, assisted: false, correction: false, round: 0,
+  });
+  const bulkAttempts = [...independentByObjective.entries()].map(([objectiveId, source], index) =>
+    makeAttempt(source.lessonId, source.task, `review-bulk-correct-${index}`, 'correct', `2026-10-20T10:${String(index % 60).padStart(2, '0')}:00.000Z`));
+  for (const [index, objective] of simpleReviewable.slice(0, 35).entries()) {
+    const source = independentByObjective.get(objective.id);
+    bulkAttempts.push(makeAttempt(source.lessonId, source.task, `review-bulk-failure-${index}`, 'wrong', `2026-10-20T12:${String(index).padStart(2, '0')}:00.000Z`));
+  }
+  const scaleObjective = simpleReviewable[0];
+  const scaleSource = independentByObjective.get(scaleObjective.id);
+  bulkAttempts.push(...Array.from({ length: 20_000 }, (_, index) =>
+    makeAttempt(scaleSource.lessonId, scaleSource.task, `review-bulk-submitted-${String(index).padStart(5, '0')}`, 'submitted-for-review', '2026-10-20T13:00:00.000Z')));
+  const bulkSession = { ...sessionApi.freshSession(), completed: [...catalog.learningPathLessonIds], attempts: bulkAttempts };
+  assert.equal(bulkSession.attempts.length, 20_000 + independentByObjective.size + 35, 'La corrida incluye 20.000 eventos sintéticos además de sus casos de repaso.');
+  const bulkOverview = reviews.reviewOverview(bulkSession, { now: '2026-10-21T00:00:00.000Z', access: 'preview' });
+  assert.equal(flatten(bulkOverview.due).length, 35, 'La cola diaria no recorta la lista completa de tareas vencidas.');
+  assert.equal(bulkOverview.mixedDue?.tasks.length, 35, 'El banco transversal conserva todos los vencimientos.');
+  assert.ok(flatten(bulkOverview.available).length > 25, 'El fixture contiene más tareas voluntarias que el tope diario.');
+  assert.ok((bulkOverview.mixedAvailable?.tasks.length ?? 0) > 25, 'El banco transversal voluntario no se recorta al tope diario.');
+  assert.equal(flatten(bulkOverview.dailyQueue).length, reviewPolicy.dailyQueueLimit);
+  assert.ok(flatten(bulkOverview.dailyQueue).every(task => task.dueAt), 'Las tareas vencidas se priorizan y conservan solo sus fechas observadas.');
+  assert.ok(flatten(bulkOverview.dailyQueue).every((task, index, tasks) => index === 0 || Date.parse(tasks[index - 1].dueAt) <= Date.parse(task.dueAt)));
+  assert.ok([...bulkOverview.available, ...bulkOverview.dailyQueue].flatMap(group => group.tasks).some(task => task.lastExposureAt === undefined), 'Las presentaciones legacy siguen sin fecha inventada.');
 
   const f12Objective = catalog.objectives.find(objective => objective.id === 'obj.pattern.f12.particle-wa.written-structure-retrieval');
   const f12Presentation = { id: 'review-check-f12-presentation', at: '2026-10-15T11:00:00.000Z', lessonId: 'batch.f12.f12-1', objectiveIds: [f12Objective.id], source: 'lesson-introduction' };
@@ -173,7 +209,7 @@ try {
   const report = {
     valid: true,
     counts: { objectives: catalog.objectives.length, unitReviewLessons: generated.length - 1, globalReviewLessons: 1, reviewTasks: generatedTasks.length },
-    checks: ['review-per-unit', 'global-mixed-bank', 'all-objectives-covered-once-per-bank', 'original-reviews-preserved', 'not-in-learning-path', 'empty-session-blocked', 'append-order-failure-resolution', 'assisted-does-not-resolve', 'omission-priority', 'partial-prerequisites', 'published-draft-gate', 'redirect-remains-voluntary', 'mixed-queue-unit-filter', 'legacy-no-fabricated-date', 'read-only-projection', 'f12-presentation-gate', 'f12-payload-task-objective-item-identity', 'f12-payload-identity-failure'],
+    checks: ['review-per-unit', 'global-mixed-bank', 'all-objectives-covered-once-per-bank', 'original-reviews-preserved', 'not-in-learning-path', 'empty-session-blocked', 'append-order-failure-resolution', 'assisted-does-not-resolve', 'omission-priority', 'partial-prerequisites', 'published-draft-gate', 'redirect-remains-voluntary', 'mixed-queue-unit-filter', 'daily-queue-25-cap-with-20000-events', 'due-and-available-queues-untruncated', 'legacy-no-fabricated-date', 'read-only-projection', 'f12-presentation-gate', 'f12-payload-task-objective-item-identity', 'f12-payload-identity-failure'],
   };
   process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
 } finally {

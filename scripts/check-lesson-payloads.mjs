@@ -15,6 +15,7 @@ const server = await createServer({ configFile: false, logLevel: 'silent', appTy
 const runtimeCatalog = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
 const sourceCatalog = await server.ssrLoadModule('/src/course/catalog.ts');
 const payloadContract = await server.ssrLoadModule('/src/course/lesson-payload-contract.ts');
+const shards = await server.ssrLoadModule('/src/course/course-shards.ts');
 await server.close();
 const audioPayload = { schema: 1, lessonId: 'lesson.fixture.audio', lessonContent: { note: '' }, items: [], objectives: [], tasks: [
   { id: 'task.fixture.audio', itemId: 'word.fixture.audio', objectiveId: 'obj.fixture.audio', kind: 'short-answer', mode: 'independent',
@@ -34,6 +35,13 @@ if (JSON.stringify(index.catalogLessonIds) !== JSON.stringify(sourceCatalog.less
 if (new Set(index.lessonIds).size !== index.lessonIds.length) fail('Duplicate lesson IDs in payload index.');
 if (index.lessonIds.some(id => !index.catalogLessonIds.includes(id))) fail('Deferred payload ID is absent from complete catalog index.');
 if (runtimeIndex.schema !== 8 || JSON.stringify(runtimeCatalog.lessons.map(lesson => lesson.id)) !== JSON.stringify(index.catalogLessonIds)) fail('Compact runtime lesson index does not preserve source catalog identity/order.');
+assert.deepStrictEqual(shards.loadedCourseLevels, ['F', 'N5', 'N4', 'N3', 'N2', 'N1'], 'All complete shards must hydrate before session/profile decoding.');
+const indexedItemIds = runtimeIndex.items.map(row => row[0]);
+const indexedObjectiveIds = runtimeIndex.objectives.map(row => row[0] ?? `obj.${indexedItemIds[row[1]]}.${runtimeIndex.dimensions[row[4]]}`);
+assert.deepStrictEqual(runtimeCatalog.items.map(item => item.id), indexedItemIds, 'Shards preserve the complete generated item identity order.');
+assert.deepStrictEqual(runtimeCatalog.objectives.map(objective => objective.id), indexedObjectiveIds, 'Shards preserve the complete generated objective identity order.');
+assert.deepStrictEqual(runtimeCatalog.didacticUnits.map(unit => unit.id), runtimeIndex.didacticUnits.map(row => row[0]), 'Shards preserve the complete generated unit identity order.');
+assert.deepStrictEqual(runtimeCatalog.lessons.map(lesson => lesson.id), runtimeIndex.lessons.map(row => row[0]), 'Shards preserve every Session v1 lesson position, not only the historical prefix.');
 const historicalLessonCount = 162;
 const canonicalHistoricalIds = sourceCatalog.lessons.slice(0, historicalLessonCount).map(lesson => lesson.id);
 const compactHistoricalIds = runtimeCatalog.lessons.slice(0, historicalLessonCount).map(lesson => lesson.id);

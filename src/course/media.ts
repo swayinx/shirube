@@ -1,4 +1,4 @@
-import catalog from './media-runtime.json';
+import { mediaIndex } from './course-shards';
 
 export type MediaReview = { status: 'pending' | 'checked' | 'approved' | 'rejected' | 'not-required'; reviewer?: string; reviewedAt?: string; scope?: string; note?: string };
 export type CourseMedia = {
@@ -51,7 +51,7 @@ type CompactMediaCatalog = {
   voicevoxProductions?: Array<[engineVersion: string, voiceVersion: string]>;
   voicevoxDates?: string[];
 };
-const compactCatalog = catalog as unknown as CompactMediaCatalog;
+const compactCatalog = mediaIndex as unknown as CompactMediaCatalog;
 const voicevoxSettings = { container: 'ogg', codec: 'libopus', sampleRateHz: 24000, channels: 1, bitrateKbps: 32 };
 
 export function decodeCompactVoicevoxAudio(resource: unknown, tables: CompactMediaCatalog = compactCatalog): CourseMedia {

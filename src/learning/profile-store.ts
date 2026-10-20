@@ -538,4 +538,4 @@ export async function exportRawRecovery(): Promise<string> {
   return text;
 }
 
-export const profileLimits = { maxProfiles: contract.maxProfiles, nameLength: contract.nameLength, maxBackupBytes: contract.maxBackupBytes };
+export const profileLimits = { maxProfiles: contract.maxProfiles, nameLength: contract.nameLength, maxSessionBytes: contract.maxSessionBytes, maxBackupBytes: contract.maxBackupBytes };

@@ -1,7 +1,7 @@
 import { teachingPublicationIssuesFromIndex as teachingPublicationIssues } from './teaching-index';
-import { didacticUnits, lessons, objectivePublicationIssues, objectives, reviewLessonIds, type DidacticUnitSummary } from './catalog-runtime';
+import { didacticUnits, lessonById, lessonIndexById, objectiveById, objectivePublicationIssues, reviewLessonIds, taskByLessonAndId, unitById, type DidacticUnitSummary } from './catalog-runtime';
 import { eligibilityForLesson, learningFacts, type CourseAccess, type LessonEligibility } from './eligibility';
-import { evaluateAttempt, type Attempt, type Session } from './session';
+import { evaluatedAttempts, type Attempt, type EvaluatedSessionAttempt, type Session } from './session';
 
 export type RouteProgress = 'not-started'|'active'|'paused'|'completed';
 export type ObjectiveEvidence = {
@@ -35,45 +35,75 @@ export type CourseRoute = { access: CourseAccess['access']; units: UnitRoute[]; 
 
 const unique = <T,>(values: T[]) => [...new Set(values)];
 const objectiveIdsForLesson = (lessonId: string) => {
-  const lesson = lessons.find(candidate => candidate.id === lessonId);
+  const lesson = lessonById.get(lessonId);
   return unique([...(lesson?.introducedObjectiveIds ?? []), ...(lesson?.tasks.map(task => task.objectiveId) ?? [])]);
 };
 
-function progressForLesson(lessonId: string, session: Session): RouteProgress {
-  if (session.started && session.phase !== 'complete' && lessons[session.lessonIndex]?.id === lessonId) return 'active';
-  if (session.pausedActivities?.some(checkpoint => checkpoint.lessonId === lessonId)) return 'paused';
-  return session.completed.includes(lessonId) ? 'completed' : 'not-started';
+type RouteContext = {
+  completed: Set<string>;
+  paused: Set<string>;
+  attemptsByObjective: Map<string, EvaluatedSessionAttempt[]>;
+  introducedByObjective: Map<string, ObjectiveEvidence['introduced']>;
+  recalledByObjective: Map<string, ObjectiveEvidence['independentRecall']>;
+};
+
+function routeContext(session: Session): RouteContext {
+  const facts = learningFacts(session);
+  const introducedByObjective = new Map<string, ObjectiveEvidence['introduced']>();
+  const recalledByObjective = new Map<string, ObjectiveEvidence['independentRecall']>();
+  const attemptsByObjective = new Map<string, EvaluatedSessionAttempt[]>();
+  const add = <T,>(map: Map<string, T[]>, key: string, value: T) => {
+    const current = map.get(key);
+    if (current) current.push(value);
+    else map.set(key, [value]);
+  };
+  for (const fact of facts.introduced) add(introducedByObjective, fact.objectiveId, fact);
+  for (const fact of facts.independentRecall) add(recalledByObjective, fact.objectiveId, fact);
+  for (const evaluated of evaluatedAttempts(session)) {
+    const { attempt } = evaluated;
+    const task = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
+    if (!task || task.itemId !== attempt.itemId || task.kind !== attempt.kind || task.mode !== attempt.mode) continue;
+    add(attemptsByObjective, task.objectiveId, evaluated);
+  }
+  return {
+    completed: new Set(session.completed),
+    paused: new Set((session.pausedActivities ?? []).map(checkpoint => checkpoint.lessonId)),
+    attemptsByObjective,
+    introducedByObjective,
+    recalledByObjective,
+  };
+}
+
+function progressForLesson(lessonId: string, session: Session, context: RouteContext): RouteProgress {
+  if (session.started && session.phase !== 'complete' && lessonIndexById.get(lessonId) === session.lessonIndex) return 'active';
+  if (context.paused.has(lessonId)) return 'paused';
+  return context.completed.has(lessonId) ? 'completed' : 'not-started';
 }
 
 function lessonEditorialStatus(lessonId: string): 'draft'|'published' {
   const ids = objectiveIdsForLesson(lessonId);
   return teachingPublicationIssues(lessonId).length===0 && ids.length > 0 && ids.every(id => {
-    const objective = objectives.find(candidate => candidate.id === id);
+    const objective = objectiveById.get(id);
     return !!objective && objectivePublicationIssues(objective).length === 0;
   }) ? 'published' : 'draft';
 }
 
-function evidenceFor(objectiveIds: string[], session: Session): ObjectiveEvidence[] {
-  const facts = learningFacts(session);
+function evidenceFor(objectiveIds: string[], context: RouteContext): ObjectiveEvidence[] {
   return objectiveIds.map(objectiveId => {
-    const attempts = session.attempts.flatMap(attempt => {
-      const task = lessons.find(lesson => lesson.id === attempt.lessonId)?.tasks.find(candidate =>
-        candidate.id === attempt.taskId && candidate.itemId === attempt.itemId && candidate.kind === attempt.kind && candidate.mode === attempt.mode);
-      if (task?.objectiveId !== objectiveId) return [];
-      const evaluated = evaluateAttempt(attempt);
-      return [{ id: attempt.id, at: attempt.at, lessonId: attempt.lessonId, taskId: attempt.taskId, mode: attempt.mode, assisted: attempt.assisted, correction: attempt.correction, round: attempt.round, outcome: evaluated.outcome }];
+    const attempts = (context.attemptsByObjective.get(objectiveId) ?? []).map(({ attempt, outcome }) => {
+      return { id: attempt.id, at: attempt.at, lessonId: attempt.lessonId, taskId: attempt.taskId, mode: attempt.mode, assisted: attempt.assisted, correction: attempt.correction, round: attempt.round, outcome };
     });
     return {
       objectiveId,
-      introduced: facts.introduced.filter(fact => fact.objectiveId === objectiveId),
-      independentRecall: facts.independentRecall.filter(fact => fact.objectiveId === objectiveId),
+      introduced: context.introducedByObjective.get(objectiveId) ?? [],
+      independentRecall: context.recalledByObjective.get(objectiveId) ?? [],
       attempts,
     };
   });
 }
 
-function projectLesson(lessonId: string, session: Session, options: CourseAccess): RouteLesson {
-  const lesson = lessons.find(candidate => candidate.id === lessonId);
+function projectLesson(lessonId: string, session: Session, options: CourseAccess, context: RouteContext): RouteLesson {
+  const lesson = lessonById.get(lessonId);
   if (!lesson) throw new RangeError(`Unknown course lesson: ${lessonId}`);
   const objectiveIds = objectiveIdsForLesson(lessonId);
   return {
@@ -84,16 +114,16 @@ function projectLesson(lessonId: string, session: Session, options: CourseAccess
     coverMediaId:lesson.coverMediaId,
     editorialStatus: lessonEditorialStatus(lessonId),
     access: eligibilityForLesson(lessonId, session, options),
-    progress: progressForLesson(lessonId, session),
+    progress: progressForLesson(lessonId, session, context),
     objectiveIds,
-    evidenceByObjective: evidenceFor(objectiveIds, session),
+    evidenceByObjective: evidenceFor(objectiveIds, context),
   };
 }
 
-function projectUnit(unit: DidacticUnitSummary, session: Session, options: CourseAccess): UnitRoute {
-  const projectedLessons = unit.lessons.map(lessonId => projectLesson(lessonId, session, options));
+function projectUnit(unit: DidacticUnitSummary, session: Session, options: CourseAccess, context: RouteContext): UnitRoute {
+  const projectedLessons = unit.lessons.map(lessonId => projectLesson(lessonId, session, options, context));
   // Este conteo es histórico: repetir o pausar un tramo no borra su finalización previa.
-  const completedLessonIds = unit.lessons.filter(lessonId => session.completed.includes(lessonId));
+  const completedLessonIds = unit.lessons.filter(lessonId => context.completed.has(lessonId));
   const activeLesson = projectedLessons.find(lesson => lesson.progress === 'active');
   const pausedLessonIds = projectedLessons.filter(lesson => lesson.progress === 'paused').map(lesson => lesson.id);
   const state = activeLesson || pausedLessonIds.length ? 'in-progress'
@@ -110,23 +140,24 @@ function projectUnit(unit: DidacticUnitSummary, session: Session, options: Cours
       blockedLessons: projectedLessons.filter(lesson => !lesson.access.eligible).map(lesson => ({ lessonId: lesson.id, reasons: lesson.access.reasons, missingPrerequisites: lesson.access.missingPrerequisites })),
     },
     progress: { state, completedLessonIds, ...(activeLesson ? { activeLessonId: activeLesson.id } : {}), pausedLessonIds },
-    evidenceByObjective: evidenceFor([...unit.objectiveIds, ...(unit.supportObjectiveIds ?? [])], session),
+    evidenceByObjective: evidenceFor([...unit.objectiveIds, ...(unit.supportObjectiveIds ?? [])], context),
     lessons: projectedLessons,
   };
 }
 
 /** Read-model de unidades reales; no muta sesión y mantiene los repasos en una lista aparte. */
 export function courseRoute(session: Session, options: CourseAccess): CourseRoute {
+  const context = routeContext(session);
   return {
     access: options.access,
-    units: didacticUnits.map(unit => projectUnit(unit, session, options)),
-    reviews: reviewLessonIds.map(lessonId => projectLesson(lessonId, session, options)),
+    units: didacticUnits.map(unit => projectUnit(unit, session, options, context)),
+    reviews: reviewLessonIds.map(lessonId => projectLesson(lessonId, session, options, context)),
   };
 }
 
 /** Proyecta una unidad concreta sin convertir su recorrido en dominio ni incluir rutas de repaso. */
 export function unitRoute(unitId: string, session: Session, options: CourseAccess): UnitRoute {
-  const unit = didacticUnits.find(candidate => candidate.id === unitId);
+  const unit = unitById.get(unitId);
   if (!unit) throw new RangeError(`Unknown didactic unit: ${unitId}`);
-  return projectUnit(unit, session, options);
+  return projectUnit(unit, session, options, routeContext(session));
 }

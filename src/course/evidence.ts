@@ -1,4 +1,4 @@
-import { didacticUnits, itemFor, lessons, objectives, type Lesson, type Modality, type ModalityRequirement, type ObjectiveDimension } from './catalog-runtime';
+import { itemFor, objectiveById, taskByLessonAndId, unitById, type Lesson, type Modality, type ModalityRequirement, type ObjectiveDimension } from './catalog-runtime';
 import { evaluateAttempt, independent, type Attempt, type Session } from './session';
 
 export type ObjectiveEvidence = {
@@ -38,7 +38,6 @@ const emptyCounts = (): Counts => ({ correct: 0, total: 0, helped: 0, redirected
 const percent = ({ correct, total }: Counts) => total ? correct / total * 100 : null;
 
 function evidenceForObjectiveSet(objectiveIds: readonly string[], session: Pick<Session, 'attempts'>): EvidenceRow[] {
-  const objectiveById = new Map(objectives.map(objective => [objective.id, objective]));
   const selected = [...new Set(objectiveIds)];
   const unitObjectives = selected.map(id => {
     const objective = objectiveById.get(id);
@@ -46,26 +45,20 @@ function evidenceForObjectiveSet(objectiveIds: readonly string[], session: Pick<
     return objective;
   });
   const objectiveSet = new Set(selected);
-  const tasks = new Map<string, { objectiveId: string; itemId: string }>();
-  for (const lesson of lessons) for (const task of lesson.tasks) {
-    tasks.set(`${lesson.id}\u0000${task.id}`, { objectiveId: task.objectiveId, itemId: task.itemId });
-  }
-
   // Los intentos son append-only: el orden del arreglo registra el orden de ocurrencia.
   // `at` conserva la fecha real, pero un reloj local puede retroceder y no ordena intentos.
   const first = new Map<string, Attempt>();
   for (const attempt of session.attempts) {
-    const identity = `${attempt.lessonId}\u0000${attempt.taskId}`;
-    const task = tasks.get(identity);
+    const task = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
     const objectiveId = attempt.objectiveId ?? task?.objectiveId;
     if (!task || task.itemId !== attempt.itemId || !objectiveById.has(objectiveId!) || !objectiveSet.has(objectiveId!) || !Number.isSafeInteger(attempt.round) || attempt.round < 0 || !Number.isFinite(Date.parse(attempt.at))) continue;
-    const key = `${identity}\u0000${attempt.round}`;
+    const key = `${attempt.lessonId}\u0000${attempt.taskId}\u0000${attempt.round}`;
     if (!first.has(key)) first.set(key, attempt);
   }
 
   const statsByObjective = new Map<string, Counts>(unitObjectives.map(objective => [objective.id, emptyCounts()]));
   for (const attempt of first.values()) {
-    const task = tasks.get(`${attempt.lessonId}\u0000${attempt.taskId}`)!;
+    const task = taskByLessonAndId.get(attempt.lessonId)!.get(attempt.taskId)!;
     const objectiveId = attempt.objectiveId ?? task.objectiveId;
     const stats = statsByObjective.get(objectiveId)!;
     const evaluated = evaluateAttempt(attempt);
@@ -122,7 +115,7 @@ export function evidenceForLesson(lesson: Lesson, session: Pick<Session, 'attemp
 
 /** Proyecta solo evidencia de los objetivos explícitos de una unidad. Los repasos se incluyen por objectiveId. */
 export function evidenceForUnit(unitId: string, session: Session, requirements: ModalityRequirement[]): UnitEvidence {
-  const unit = didacticUnits.find(candidate => candidate.id === unitId);
+  const unit = unitById.get(unitId);
   if (!unit) throw new RangeError(`Unknown didactic unit: ${unitId}`);
   return {
     unitId,

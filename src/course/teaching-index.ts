@@ -1,4 +1,4 @@
-import generated from './teaching-index.generated.json';
+import { teachingIndex as generated } from './course-shards';
 import { lessons, objectives, reviewLessonIds } from './catalog-runtime';
 
 export type TeachingIndexReview =

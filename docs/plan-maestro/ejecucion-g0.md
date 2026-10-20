@@ -1,6 +1,6 @@
 # Ejecución G0 — F + N5 usable en preview
 
-**Fecha:** 2026-10-20. **Clase:** L. **Alcance:** salida G0; detenerse aquí y no abrir G1.
+**Fecha:** 2026-10-20. **Clase:** L. **Alcance:** salida G0; su cierre habilitó G1 después de comprobar la navegación en preview.
 
 ## Salidas técnicas comprobadas
 
@@ -57,9 +57,12 @@
 - `node scripts/metrics.mjs` — 614/646 (95,0 %); revisión humana 0/816.
 - `npm run simulate:learner` — 217 lecciones, 5.691 tareas, cero bloqueos.
 
+**Cierre de salida G0, navegación real (2026-10-20):** en preview T3 se comprobó
+el render de Inicio y el recorrido `Inicio → Tu recorrido → Inicio`; la consola
+quedó sin errores. No se enviaron respuestas ni se escribieron eventos de sesión.
+El perfil persistente quedó como línea base para G1: 376 B, cero intentos,
+Session v1, SHA-256
+`400da374e1b8abec359e3125b523f4b227e3083a79354395a933c81410282495`.
 **Estado de contenido:** **«F+N5 usable en preview, sin revisión nativa»**.
-Las salidas de build, audio y simulador están comprobadas. Falta validar el render
-y la navegación en un navegador real antes de declarar G0 cerrada: el preview
-respondió HTTP 200, pero CUA informó que no hay navegador disponible (`apps` y
-`browsers` vacíos; `iab` y `chrome` no disponibles). No iniciar G1 ni declarar
-los audios `revisados` o `usados`.
+La comprobación técnica de audio no acredita pronunciación revisada ni recursos
+`usados`; la revisión humana permanece pendiente.

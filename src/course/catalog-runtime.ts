@@ -1,5 +1,4 @@
-import index from './lesson-payloads/catalog-index.json';
-import teachingIndex from './teaching-index.generated.json';
+import { catalogIndex, teachingIndex, unitRequirementsIndex } from './course-shards';
 import { buildUnitReviews } from './review-catalog';
 import { shortAnswerResponseSupported } from './response-contract';
 import type { DidacticUnit, EditorialReview, EditorialReviewScope, Item, Lesson, ModalityRequirement, Objective, ResponseSpec, Task } from './catalog';
@@ -23,7 +22,7 @@ type CatalogIndex = {
   taskKinds: Task['kind'][];
   taskModes: Task['mode'][];
 };
-const catalog = index as CatalogIndex;
+const catalog = catalogIndex as unknown as CatalogIndex;
   if (catalog.schema !== 8) throw new TypeError('Unsupported generated catalog index.');
 export type DidacticUnitSummary = Omit<DidacticUnit, 'requirements'|'parts'|'cover'|'review'> & {
   parts: Array<Omit<DidacticUnit['parts'][number], 'scope'>>;
@@ -90,7 +89,7 @@ const objectiveEntries = catalog.objectives.map((row, objectiveIndex) => {
   });
 }) as unknown as Array<Objective & { reviewStatus?: 'draft' }>;
 const objectives = objectiveEntries as Objective[];
-const objectiveById = new Map(objectives.map(objective => [objective.id, objective]));
+export const objectiveById = new Map(objectives.map(objective => [objective.id, objective]));
 const teachingProjection = teachingIndex as unknown as { plans: unknown[][] };
 const introducedByLessonIndex = new Map<number, number[]>();
 for (const plan of teachingProjection.plans) {
@@ -165,7 +164,7 @@ const didacticUnits = catalog.didacticUnits.map(([id, title, coverTone, status, 
   ...optional('supportObjectiveIds', supportObjectiveIndices == null ? undefined : (supportObjectiveIndices as number[]).map(index => objectiveIds[index])),
   });
 }) as unknown as DidacticUnitSummary[];
-const itemById = new Map(items.map(item => [item.id, item]));
+export const itemById = new Map(items.map(item => [item.id, item]));
 for (const lesson of lessonSlots) if (lesson) {
   lesson.tasks = (lesson.tasks as Array<Task & { kindIndex: number; modeIndex: number; responseSpecIndex: number }>).map(({ kindIndex, modeIndex, responseSpecIndex, ...task }) => {
     const responseSpec = catalog.responseSpecs[responseSpecIndex];
@@ -207,13 +206,16 @@ export { objectives };
 export { lessons };
 export { didacticUnits };
 export const learningPathLessonIds: readonly string[] = resolvedLearningPathLessonIds;
+export const lessonById = new Map(lessons.map(lesson => [lesson.id, lesson]));
+export const lessonIndexById = new Map(lessons.map((lesson, index) => [lesson.id, index]));
+export const taskByLessonAndId = new Map(lessons.map(lesson => [lesson.id, new Map(lesson.tasks.map(task => [task.id, task]))]));
+export const unitById = new Map(didacticUnits.map(unit => [unit.id, unit]));
 export type UnitRuntimeNotes = { coverNote: string; reviewNote: string; partScopes: Record<string, string> };
 type UnitRuntimeRecord = { requirements: ModalityRequirement[]; description: string } & UnitRuntimeNotes;
 type UnitRuntimeIndex = { units: Record<string, UnitRuntimeRecord>; lessons: Record<string, string> };
-let unitRuntimePromise: Promise<UnitRuntimeIndex> | undefined;
+const unitRuntime = unitRequirementsIndex as UnitRuntimeIndex;
 async function unitRuntimeFor(unitId: string): Promise<UnitRuntimeRecord> {
-  unitRuntimePromise ??= import('./unit-requirements.runtime.json').then(module => module.default as unknown as UnitRuntimeIndex);
-  const record = (await unitRuntimePromise).units[unitId];
+  const record = unitRuntime.units[unitId];
   if (!record) throw new RangeError(`Unknown didactic unit: ${unitId}`);
   return record;
 }
@@ -225,8 +227,7 @@ export async function loadUnitNotes(unitId: string): Promise<UnitRuntimeNotes> {
   return { coverNote, reviewNote, partScopes };
 }
 export async function loadCourseDescriptions(): Promise<{ units: Record<string, string>; lessons: Record<string, string> }> {
-  unitRuntimePromise ??= import('./unit-requirements.runtime.json').then(module => module.default as unknown as UnitRuntimeIndex);
-  const runtime = await unitRuntimePromise;
+  const runtime = unitRuntime;
   return { units: Object.fromEntries(Object.entries(runtime.units).map(([id, unit]) => [id, unit.description])), lessons: runtime.lessons };
 }
 export const catalogVersion = 'shirube-course-demo-v2';
