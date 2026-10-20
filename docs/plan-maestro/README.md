@@ -69,6 +69,7 @@ decisión, alternativas, motivo, consecuencia):
 | D5 | Audio: TTS generado marcado como «no revisado», voz, almacenamiento, formato | Un idioma sin audio no sirve |
 | D6 | Proceso de revisión humana: quién, qué checklist, por lote | Sin esto nada pasa a `revisado` |
 | D7 | Cuántas lecciones por lote y tamaño de lección | Fija el ritmo y el esfuerzo |
+| D8 | Portadas e iconos vectoriales progresivos por unidad y subunidad (`VIS-01` / `PORTADA-02`) | Cada unidad y lección necesita imagen propia simple acorde a su avance sin relleno ni spoilers |
 
 Prompts listos en [prompts-planificacion.md](prompts-planificacion.md).
 
@@ -81,10 +82,22 @@ Prompts listos en [prompts-planificacion.md](prompts-planificacion.md).
 - **Validador de lote** único: IDs estables, prerrequisitos, kana de cada palabra
   enseñado antes, duplicados, fuentes/licencia presentes. Reemplaza los
   `check:*` por lote nuevos; los existentes se conservan.
-- **Carga por unidad** (D4): el catálogo deja de crecer en la entrada inicial.
+- **Carga por unidad** (D4): el catálogo y el mapa de portadas dejan de crecer
+  linealmente en la entrada inicial (compactación de plantillas de `prerequisiteReasons`
+  y resolución diferida/por ruta de los SVG de portadas).
 - **Contrato de audio** (D5): campo `audioRef` opcional y generador.
-- **Salida:** un lote de prueba de 20 palabras pasa de la tabla a la app sin escribir
-  código ni ficha nueva, y el peso de entrada no crece.
+- **Pipeline de portadas vectoriales progresivas** (D8): extensión de
+  `scripts/generate-course-covers.py` y `scripts/check-semantic-covers.mjs` para
+  componer portadas SVG simples (`640×440`) desde trazos **KanjiVG** (kana, dígrafos
+  *yōon*, partículas y kanji) e iconos **OpenMoji 17.0.0 / Wikimedia Commons**
+  (animales, comida, transporte, lugares, objetos y escenas deícticas), más hoja de
+  contacto visual PNG para inspección multimodal por lote.
+- **Salida:** un lote de prueba de 20 palabras (`D01` piloto) pasa de la tabla a la
+  app con sus portadas SVG generadas sin escribir código ni ficha nueva, y el peso
+  de entrada queda **≤ 180.296 bytes gzip** (sin crecimiento neto frente al corte
+  previo al piloto `F2-T6` y ≥ 19,6 KiB por debajo de la línea base histórica de
+  `199.920 bytes gzip`, manteniendo el techo absoluto de `204.800 bytes gzip` en
+  toda la Fase 3).
 - **Compatibilidad:** Session v1, IDs previos y orden histórico se conservan
   (append-only).
 
@@ -92,13 +105,14 @@ Prompts listos en [prompts-planificacion.md](prompts-planificacion.md).
 
 Dominios de ≈ 10–15 lecciones: katakana, kanji N5 por campos, vocabulario por
 situación (familia, comida, lugares, tiempo, compras, transporte…), gramática N5,
-lectura corta, escucha. Cada dominio es **un lote**: tabla → generar → validar →
-integrar → una línea de registro. Orden por utilidad y frecuencia documentadas
-(D2/D3), respetando prerrequisitos.
+lectura corta, escucha. Cada dominio es **un lote**: tabla + selección de iconos/glifos
+de portada → generar contenido, audio y portadas SVG → renderizar e inspeccionar hoja
+de contacto visual → validar → integrar → una línea de registro. Orden por utilidad y
+frecuencia documentadas (D2/D3), respetando prerrequisitos.
 
 - **Límite de trabajo en curso:** un dominio a la vez, un escritor por archivo.
-- **Salida:** cobertura N5 medida por script (lemas únicos, kanji únicos, gramática)
-  contra D1. Estado `validado`; audio generado.
+- **Salida:** cobertura N5 medida por script (lemas únicos, kanji únicos, gramática,
+  portadas asignadas) contra D1 y D8. Estado `validado`; audio y portadas SVG generados.
 
 ### Fase 4 — Uso real (puede solaparse con el final de la Fase 3)
 

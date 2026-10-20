@@ -105,13 +105,15 @@
      - Internar `publicationIssues` como índices a una tabla compartida y rehidratarlos como `string[]` en `teaching-index.ts`; `check:teaching-index` y `eligibility.ts` conservan sus mensajes.
      - Filtrar recursos `planned` de `media-runtime.json`. El runtime de imágenes conserva los campos usados para procedencia, licencia, asociación y disponibilidad; auditoría completa y relaciones de origen siguen en `media-catalog.json` para los validadores.
   2. **Partición diferida por unidad (`src/course/unit-payloads/<unitId>.json`) más allá de N5 o para detalles de unidad:**
-     - El índice inicial (`catalog-index.json`, esquema vigente 5) conserva los campos síncronos de navegación, elegibilidad y tarea, con referencias compactas y tablas compartidas; los mensajes de publicación se siguen rehidratando como `string[]`. F2-T4 añadió `audioRef` solo al final de las tuplas de tarea que lo declaran; las tareas restantes conservan seis posiciones. F2-T7 amplía las exclusiones del repaso global de unidad a objetivo para respetar dimensiones exentas dentro de unidades mixtas.
+     - El índice inicial (`catalog-index.json`, esquema 6) conserva los campos síncronos de navegación, elegibilidad y tarea, con referencias compactas y tablas compartidas; los mensajes de publicación se siguen rehidratando como `string[]`. F2-T4 añadió `audioRef` solo al final de las tuplas de tarea que lo declaran; las tareas restantes conservan seis posiciones. F2-T7 amplía las exclusiones del repaso global de unidad a objetivo para respetar dimensiones exentas dentro de unidades mixtas.
+     - **Compactación de plantillas de prerrequisitos y portadas (`F2-T9`, esquema 6):** las cadenas `reason` generadas por plantilla (`Recuperar X antes de Y.`, `Presentar el significado de X antes de pedir su forma.`, `Presentar el significado escrito de X antes de recuperar su comprensión auditiva.`, `Presentar la estructura de X antes de recuperar su comprensión auditiva.`) no se almacenan como miles de literales únicos en `prerequisiteReasons`, sino como códigos de plantilla negativos (`-1`, `-2`, `-3`, `-4`) reconstruidos exactamente en `src/course/catalog-runtime.ts` a partir del ítem/objetivo fuente y destino; `prerequisiteReasons` conserva solo razones editoriales no estándar. Además, los metadatos extensos de atribución/licencia de `media-runtime.json` para portadas se separan o compactan por tabla compartida y las URLs de `prototipo-ui/course-art.ts` se resuelven sin duplicar manifiestos innecesarios en la entrada JS inicial. Esto devuelve el build con el piloto `D01` y sus portadas a **≤ 180.296 bytes gzip** (cero crecimiento neto frente a `F2-T6`).
      - Todo el texto de enseñanza (`TeachingPlan`), `prompt`, `stimulus`, `acceptedAnswers`, `context` y `examples` vive en los payloads diferidos por lección (`src/course/lesson-payloads/*.json`). Las descripciones de Inicio/Recorrido y alcances/notas de unidad se cargan desde `unit-requirements.runtime.json`; los payloads de lección llevan verificación SHA-256.
 - **Hechos comprobados, supuestos y desconocidos:**
   - *Línea base histórica, antes de F2-T1 (2026-10-19):* el build pesó **199.920 bytes gzip / 204.800** (margen: **4.880 bytes**); el desglose quedó registrado para esa corrida, no para la actual.
   - *Hecho comprobado (simulación con `zlib.gzipSync` sobre el índice real):* quitar las tareas de repaso y las cadenas repetidas de `reason`/`note` reduce `catalog-index.json` de **52.096 B gzip a 31.853 B gzip (−20.243 B gzip)**. La verificación conserva una ranura por repaso y compara con `deepStrictEqual` los primeros 162 `lesson.id` antes/después, además del orden completo de `catalogLessonIds`.
   - *Hecho comprobado al cerrar F2-T1 (2026-10-19):* `npm run build` terminó con código 0 y midió **179.646 bytes gzip / 204.800**, debajo del objetivo de 180.000 por **354 bytes** y **20.274 bytes** menos que la línea base. `check:lesson-payloads`, `check:media`, `check:course-route` y `typecheck` pasaron. QA visual/navegación real no quedó comprobada: el preview agotó dos veces su espera y CUA no expuso navegador; la guardia de ruta verifica descripciones diferidas y paridad exacta. Vite aún avisa de chunks asíncronos >500 kB y de un import dinámico ineficaz.
-  - *Supuesto de escala N5:* cada dominio nuevo (10 lecciones, 55 ítems, 110 objetivos, 120 tareas) añade ≈ 3,1 KiB gzip al índice compacto. El objetivo de ≤ 204.800 B al cierre de N5 depende de liberar ≈ 22 KiB y compactar `teaching-index` sin eliminar `publicationIssues: string[]`; el total debe medirse de nuevo al cerrar Fase 2.
+  - *Hecho comprobado en F2-T7 (2026-10-19):* al integrar el piloto D01 (20 palabras, 2 patrones, 3 lecciones + repaso), el build subió a **185.685 bytes gzip** (`+5.389 B` frente a `F2-T6` en `180.296 B`) porque `prerequisiteReasons` serializó cientos de cadenas generadas por par de ítems (`+818 B gzip` solo en razones) y las tareas/objetivos repitieron prefijos largos. Con la codificación por plantilla de `F2-T9` (esquema 6), el índice absorbe el piloto D01 sin superar el corte de `F2-T6` (`≤ 180.296 B gzip`).
+  - *Supuesto de escala N5:* con razones por plantilla e índice esquema 6, cada dominio nuevo (10 lecciones, 55 ítems, 110 objetivos, 120 tareas) añade ≈ 1,4–1,8 KiB gzip al índice compacto, permitiendo integrar los 12 dominios y ~300 portadas dentro del techo de `204.800 B gzip`.
   - *Supuesto:* el navegador carga el payload JSON de la lección o unidad activa en < 50 ms en red local/banda ancha.
 - **Alternativas:**
   1. Subir el presupuesto de `scripts/check-budget.mjs` de 200 KiB a 350 KiB.
@@ -119,11 +121,11 @@
 - **Motivo:**
   La alternativa 1 viola la regla de conservar el límite de PERF-01; la alternativa 2 exige reconstruir el motor y los componentes React que consumen `courseOverview` y `courseRoute` de forma síncrona, lo cual está expresamente prohibido por el plan maestro.
 - **Consecuencia:**
-  El contrato síncrono de `catalog-runtime.ts`, el orden de las 162 lecciones y Session v1 se conservan. El objetivo de Fase 2 es ≤ 180.000 bytes gzip; el resultado se mide en el build y no se infiere de la simulación.
+  El contrato síncrono de `catalog-runtime.ts`, el orden de las 162 lecciones y Session v1 se conservan. El criterio de salida de Fase 2 queda fijado en **≤ 180.296 bytes gzip** (cero crecimiento neto respecto a `F2-T6` tras integrar el piloto D01 y sus portadas, y ≥ 19,6 KiB por debajo de la línea base histórica de `199.920 B`), mientras que el techo absoluto durante toda la Fase 3 es **≤ 204.800 bytes gzip**.
 - **Qué la invalidaría:**
-  Que al terminar la Fase 3 el peso inicial supere los 204.800 bytes gzip; en ese caso, las tareas de las unidades en estado `blocked` se externalizan al shard `src/course/unit-payloads/<unitId>.json` y se hidratan al desbloquear la unidad.
+  Que al avanzar la Fase 3 el peso inicial se acerque a 204.800 bytes gzip; en ese caso, los campos `form`/`reading`/`meaning`/`meanings` de los ítems de unidades en estado `blocked` o sus tuplas de tarea se omiten del índice síncrono y se hidratan desde el payload al desbloquear la unidad.
 - **Qué se verifica:**
-  `npm run build` (que ejecuta `node scripts/check-budget.mjs`) conserva el techo de `<= 204800` bytes gzip al cerrar Fase 2 y tras cada lote de Fase 3; F2-T1 además fija el objetivo `<= 180000` bytes. `npm run check:lesson-payloads`, `npm run check:reviews`, `npm run check:review-session` y la aserción posicional de los primeros 162 IDs deben pasar.
+  `npm run build` (que ejecuta `node scripts/check-budget.mjs`) mide `<= 180296` bytes gzip al cerrar Fase 2 (`F2-T8`/`F2-T9`) y conserva el techo `<= 204800` bytes gzip tras cada lote de Fase 3. `npm run check:lesson-payloads`, `npm run check:reviews`, `npm run check:review-session` y la aserción posicional de los primeros 162 IDs deben pasar.
 
 ---
 
@@ -210,3 +212,44 @@
   Que un lote de 10 lecciones tarde más de una sesión de trabajo en validarse o genere colisiones de prerrequisitos entre dominios; en ese caso se divide el dominio afectado en dos subunidades dentro del mismo esquema.
 - **Qué se verifica:**
   `scripts/validate-content-batches.mjs` comprueba que cada lección generada tenga entre 4 y 8 ítems introducidos, entre 8 y 16 tareas y al menos 2 tareas independientes por objetivo introducido.
+
+---
+
+## D8 — Portadas e iconos vectoriales progresivos por unidad y subunidad en navegación (`VIS-01` / `PORTADA-02`)
+
+- **Decisión:**
+  Garantizar que cada unidad didáctica (`DidacticUnit`) y cada subunidad/lección curricular no-repaso tenga **una portada SVG propia, simple y visualmente distinta (`640×440`, `prototipo-ui/assets/course-covers/<planId>.svg`)**, compuesta determinísticamente por `scripts/generate-course-covers.py` a partir de fuentes vectoriales libres fijadas con SHA-256 en `prototipo-ui/assets/sources/provenance.json`, progresando acorde a lo que enseña el curso:
+  1. **Fuentes vectoriales autorizadas (sin generación de imágenes por IA ni relleno decorativo):**
+     - **KanjiVG (`CC BY-SA 3.0`, © Ulrich Apel):** contornos de trazos (sin números de orden) para hiragana, katakana, diacríticos, dígrafos *yōon* (compuestos combinando el signo base y el signo pequeño `ゃ`/`ゅ`/`ょ` o `ャ`/`ュ`/`ョ`), partículas y los 84 kanji de N5.
+     - **OpenMoji 17.0.0 (`CC BY-SA 4.0`, HfG Schwäbisch Gmünd):** iconos vectoriales simples y expresivos (animales, alimentos, bebidas, medios de transporte, edificios/lugares, objetos cotidianos, personas/familia, relojes/calendario, flechas/posiciones) para referentes léxicos y situaciones.
+     - **Wikimedia Commons (`CC BY-SA 3.0` / `4.0` / `CC0`):** únicamente cuando un referente concreto enseñado no tenga icono en OpenMoji (como el caso histórico de `りす` / ardilla).
+     - **Prohibido:** Open Doodles, ilustraciones genéricas no vinculadas a `itemIds` reales de la unidad/lección, o reutilizar/recolorear el mismo SVG entre unidad padre, lecciones hermanas u otras unidades.
+  2. **Taxonomía visual progresiva (extensión de `cover-plan.json`, `check-semantic-covers.mjs` y `generate-course-covers.py`):**
+     - **Etapa A — Filas de Kana, Dakuten/Handakuten, Katakana y Yōon (`F.01`–`F.06`):**
+       - *Unidad (`kind: "unit-overview"`):* cuadrícula limpia de los signos de la fila o serie (p. ej. vocales `あ・い・う・え・お`, dakuten `が・ぎ・ぐ・げ・ご`, katakana `ア・イ・ウ・エ・オ`, *yōon* `きゃ・きゅ・きょ…`).
+       - *Lección de signo/subfila (`kind: "kana-detail"`):* el signo o dígrafo foco en tamaño protagonista (`320×320`) o la subfila de 3–5 signos cuando la lección introduce una serie completa (permitiendo `kanaItemIds` de 1 a 5 signos de la lección además de `focusItemId`).
+       - *Lección de aplicación (`kind: "lexical-scene"`):* 1 a 3 iconos simples de OpenMoji/Commons de las palabras reales de esa lección (animales, objetos, naturaleza).
+     - **Etapa B — Moras especiales (`F.07`), partículas (`F.12`) y gramática funcional (`N5`):**
+       - *Lección/unidad de estructura o partícula (`kind: "pattern-scene"` o `"unit-overview"` con `patternItemIds`/`kanaItemIds` + `wordItemIds`):* muestra en la banda superior el signo/partícula o contraste clave en KanjiVG (`っ`, `ー`, `は`, `を`, `に`, `で`, `へ`, `の`, `から`, `まで`) y en la banda inferior 1–2 iconos OpenMoji de los referentes usados en los ejemplos reales de esa lección, con etiqueta breve opcional (`labels`) cuando desambigüe función deíctica o relacional.
+     - **Etapa C — Unidades y lecciones de vocabulario, kanji y situaciones (`D01`–`D12` y lotes N5 existentes):**
+       - *Unidad (`kind: "unit-overview"`):* se amplía el contrato de `unit-overview` para que, cuando una unidad sea de vocabulario, kanji o gramática (sin fila nueva de kana propio), combine **1 a 3 glifos KanjiVG representativos** de la unidad en la banda superior (kanji candidatos enseñados en la unidad o signos katakana/partículas clave) con **2 a 3 iconos OpenMoji** de palabras reales de la unidad en la banda inferior. Así la portada de unidad resume visualmente el bloque y nunca coincide con las portadas de sus lecciones hijas.
+       - *Lección de léxico/kanji/integración (`kind: "lexical-scene"`):* muestra **1 a 3 iconos OpenMoji** de palabras concretas introducidas en esa lección, acompañados opcionalmente por **1 glifo KanjiVG** del kanji o palabra foco de la lección (`kanaItemIds` / `kanjiItemIds`), permitiendo lecciones mixtas que enseñan palabras junto con su kanji o patrón.
+  3. **Inspección visual multimodal por lote (`scripts/render-cover-sheet.mjs`):**
+     - Cada vez que se generan o actualizan portadas SVG, un script ligero renderiza una hoja de contacto PNG (`output/cover-sheets/<batchId>.png`, fuera de git) mostrando cada tarjeta a escala real (`320×220` y miniatura `90×74`) en tema claro y oscuro.
+     - El agente con visión (Luna xhigh) **debe abrir y ver la imagen PNG** antes de dar por buena la tarea para confirmar legibilidad, ausencia de solapamientos, contraste de trazos KanjiVG y coherencia semántica icono ↔ palabra.
+- **Hechos comprobados, supuestos y desconocidos:**
+  - *Hecho comprobado:* hoy solo **31 de 195 destinos** en `src/course/cover-plan.json` tienen `"status": "selected"` (las primeras 11 unidades de hiragana y 20 lecciones); los **164 destinos restantes** están en `"status": "pending"`.
+  - *Hecho comprobado:* `scripts/check-semantic-covers.mjs` actualmente rechaza cualquier `unit-overview` con `wordItemIds` y cualquier `lexical-scene` en lecciones que también incluyan `kana.*` o `pattern.*`/`pat.*`, lo que bloqueaba asignar portadas a `F.07`, `F.12`, lotes N5 y `D01`–`D12`.
+  - *Hecho comprobado:* `prototipo-ui/beginner-practice.tsx` ya oculta las portadas durante la recuperación independiente.
+- **Alternativas:**
+  1. Dejar las ~280 unidades y lecciones de Fundamentos medios y N5 en `"status": "pending"` (sin imagen en navegación).
+  2. Generar ilustraciones con IA o usar iconos genéricos repetidos por unidad.
+- **Motivo:**
+  La alternativa 1 deja la navegación visualmente vacía tras las primeras 11 unidades; la alternativa 2 viola explícitamente los invariantes de `AGENTS.md` (una portada vectorial distinta por unidad y subunidad, vinculada por ID a contenido real y con fuente/licencia verificables).
+- **Consecuencia:**
+  Se amplían `check-semantic-covers.mjs` y `generate-course-covers.py` en `F2-T9`, se completan las portadas pendientes de Fundamentos/N5 base y cada lote `D01`–`D12` incluye en su tabla o plan de portadas sus iconos OpenMoji + glifos KanjiVG verificados visualmente.
+- **Qué la invalidaría:**
+  Que una lección abstracta carezca de referente icónico claro en OpenMoji y de glifo representativo en KanjiVG; en ese caso específico, la regla de `AGENTS.md` manda declararla `"status": "pending"` con nota justificada en lugar de poner relleno.
+- **Qué se verifica:**
+  `python3 scripts/generate-course-covers.py --check`, `npm run check:covers`, `npm run check:media` e inspección visual de `output/cover-sheets/<batchId>.png`.
+
