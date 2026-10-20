@@ -47,10 +47,54 @@ type CompactMediaCatalog = {
   coverLicenses?: Array<CourseMedia['license']>;
   coverSourceUrls?: string[];
   coverRelations?: NonNullable<CourseMedia['semantic']>['relation'][];
+  voicevoxVoices?: Array<[id: string, creator: string, credit: string, license: NonNullable<CourseMedia['license']>]>;
+  voicevoxProductions?: Array<[engineVersion: string, voiceVersion: string]>;
+  voicevoxDates?: string[];
 };
 const compactCatalog = catalog as unknown as CompactMediaCatalog;
+const voicevoxSettings = { container: 'ogg', codec: 'libopus', sampleRateHz: 24000, channels: 1, bitrateKbps: 32 };
+
+export function decodeCompactVoicevoxAudio(resource: unknown, tables: CompactMediaCatalog = compactCatalog): CourseMedia {
+  if (!Array.isArray(resource) || resource[0] !== 'voicevox') throw new TypeError('Invalid compact VOICEVOX audio tuple.');
+  const [, id, transcript, itemIds, voiceIndex, productionIndex, dateIndex, file] = resource;
+  const voice = tables.voicevoxVoices?.[voiceIndex as number];
+  const production = tables.voicevoxProductions?.[productionIndex as number];
+  const date = tables.voicevoxDates?.[dateIndex as number];
+  if (typeof id !== 'string' || typeof transcript !== 'string' || !Array.isArray(itemIds) || !itemIds.length ||
+      itemIds.some(itemId => typeof itemId !== 'string') || !Number.isInteger(voiceIndex) || !voice ||
+      !Number.isInteger(productionIndex) || !production || !Number.isInteger(dateIndex) || !date ||
+      typeof file !== 'string' || !file.startsWith('public/course-audio/') || !file.endsWith('.ogg')) {
+    throw new TypeError(`Invalid compact VOICEVOX audio metadata: ${String(id)}`);
+  }
+  const [voiceId, creator, credit, license] = voice;
+  const [engineVersion, voiceVersion] = production;
+  if (!license || !creator || !credit || !voiceId || !engineVersion || !voiceVersion || !/^\d{4}-\d{2}-\d{2}$/u.test(date)) {
+    throw new TypeError(`Incomplete compact VOICEVOX audio metadata: ${id}`);
+  }
+  return {
+    id, kind: 'audio', status: 'available', file, mimeType: 'audio/ogg',
+    source: {
+      url: license.url, provider: 'VOICEVOX', workId: `voicevox:${voiceId}:${id}`,
+      title: `Audio sintetizado en kana: ${transcript}`, creator, speaker: credit,
+      recordedAt: date, licenseUrl: license.url,
+    },
+    license,
+    production: { method: 'synthesized', engine: 'voicevox-engine', engineVersion, voiceId, voiceVersion, settings: voicevoxSettings },
+    uses: ['teaching-audio', 'listening-practice-unverified', 'listening-model'],
+    language: 'ja', transcript, system: 'kana',
+    objective: { id: `obj.${itemIds[0]}.listening-comprehension`, statement: 'Comprender de forma auditiva el contenido asociado a esta pregunta.' },
+    itemIds: itemIds as string[],
+    reviews: {
+      asset: { status: 'checked', reviewer: 'scripts/generate-audio.mjs', reviewedAt: date, scope: 'Ogg/Opus, tamaño, MIME y SHA-256 verificados.' },
+      pronunciation: { status: 'pending' },
+      didactic: { status: 'checked', reviewer: 'scripts/generate-audio.mjs', reviewedAt: date, scope: 'Correspondencia transcript/itemId/objetivo verificada contra src/content.' },
+    },
+  };
+}
+
 export const mediaResources: CourseMedia[] = compactCatalog.resources.map(resource => {
   if (Array.isArray(resource)) {
+    if (resource[0] === 'voicevox') return decodeCompactVoicevoxAudio(resource);
     const [planIdValue, altValue, itemIdsValue, relationIndexValue, attributionIndexValue, licenseIndexValue, sourceUrlIndexValue] = resource;
     if (typeof planIdValue !== 'string' || typeof altValue !== 'string' || !Array.isArray(itemIdsValue) ||
         !Number.isInteger(relationIndexValue) || !Number.isInteger(attributionIndexValue) || !Number.isInteger(licenseIndexValue) || !Number.isInteger(sourceUrlIndexValue)) {

@@ -356,6 +356,28 @@ export async function runRuntimeSmoke(media, sourceCatalog) {
     'runtime must retain every available audio model and omit planned models');
   assert.ok(audios.every(audio => !Object.hasOwn(audio, 'sha256') && !audio.intendedUse && !audio.source.proposal && Object.values(audio.reviews).every(review => !review || !Object.hasOwn(review, 'note'))),
     'runtime audio projection omits hashes and notes retained by media-catalog.json');
+  const voiceCatalog = JSON.parse(await readFile(path.join(root, 'src/course/audio-voice-catalog.json'), 'utf8'));
+  const voice = voiceCatalog.voices[0];
+  const compactAudio = media.decodeCompactVoicevoxAudio([
+    'voicevox', 'audio.fixture.compact', 'にほんご', ['word.n5.nihongo'], 0, 0, 0,
+    'public/course-audio/n5/d01/audio.fixture.compact.ogg',
+  ], {
+    voicevoxVoices: [[voice.id, voice.creator, voice.credit, voice.license]],
+    voicevoxProductions: [['0.0.0', `speaker:${voice.speakerId}:${voice.styleName}`]],
+    voicevoxDates: ['2026-10-20'],
+    resources: [],
+  });
+  const compactAudioLength = media.mediaResources.length;
+  media.mediaResources.push(compactAudio);
+  try {
+    assert.equal(compactAudio.source.speaker, voice.credit, 'compact audio retains the D5 voice credit');
+    assert.equal(compactAudio.license?.id, voice.license.id, 'compact audio retains the voice license');
+    assert.equal(compactAudio.reviews.pronunciation?.status, 'pending', 'compact audio cannot approve pronunciation');
+    assert.equal(media.mediaUsable(compactAudio.id, { purpose: 'listening-practice-unverified', access: 'preview' }).usable, true,
+      'compact VOICEVOX metadata satisfies the checked technical/didactic preview contract');
+    assert.equal(media.mediaUsable(compactAudio.id, { purpose: 'listening-model', access: 'preview' }).usable, false,
+      'compact VOICEVOX metadata keeps listening-model blocked while pronunciation is pending');
+  } finally { media.mediaResources.splice(compactAudioLength); }
   const plannedAudios = declaredAudios.filter(audio => audio.status === 'planned');
   const audioRuntimeLength = media.mediaResources.length;
   media.mediaResources.push(...plannedAudios.map(audio => structuredClone(audio)));

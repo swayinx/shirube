@@ -64,6 +64,13 @@ afirmada. No descarga ni levanta un modelo automáticamente.
 lecturas, asociaciones, archivos/hashes y concordancia de metadatos con el
 catálogo de voz. `npm run check:media` valida además el contrato del curso.
 
+En la entrada runtime, las grabaciones VOICEVOX con esos metadatos exactos se
+rehidratan desde una tupla que conserva referencia, transcripción, ítems, voz,
+versión de motor/voz, fecha y archivo. Créditos y licencia se resuelven desde el
+catálogo de voces; la fuente autoritativa conserva el hash y la auditoría completa.
+La tupla no eleva `pronunciation: pending`, ni altera las revisiones `asset` y
+`didactic` comprobadas por el generador.
+
 Los créditos `VOICEVOX:四国めたん` y `VOICEVOX:青山龍星` están visibles en Inicio y
 Ajustes, enlazados a los términos de cada biblioteca; el enlace adicional abre
 los términos generales del software.
