@@ -1,15 +1,18 @@
 import index from './lesson-payloads/catalog-index.json';
+import teachingIndex from './teaching-index.generated.json';
 import { buildUnitReviews } from './review-catalog';
 import { shortAnswerResponseSupported } from './response-contract';
 import type { DidacticUnit, EditorialReview, EditorialReviewScope, Item, Lesson, ModalityRequirement, Objective, ResponseSpec, Task } from './catalog';
 export type * from './catalog';
 
 type CatalogIndex = {
-  schema: 7;
+  schema: 8;
   modalities: Objective['modality'][];
   dimensions: Objective['dimension'][];
   prerequisiteRelations: Objective['prerequisites'][number]['relation'][];
   prerequisiteReasons: string[];
+  prerequisiteTemplates: number[][];
+  taskTemplates: number[][];
   globalReviewExcludedObjectiveIndices: number[];
   items: unknown[][];
   objectives: unknown[][];
@@ -21,7 +24,7 @@ type CatalogIndex = {
   taskModes: Task['mode'][];
 };
 const catalog = index as CatalogIndex;
-if (catalog.schema !== 7) throw new TypeError('Unsupported generated catalog index.');
+  if (catalog.schema !== 8) throw new TypeError('Unsupported generated catalog index.');
 export type DidacticUnitSummary = Omit<DidacticUnit, 'requirements'|'parts'|'cover'|'review'> & {
   parts: Array<Omit<DidacticUnit['parts'][number], 'scope'>>;
   cover: Omit<DidacticUnit['cover'], 'note'>;
@@ -74,32 +77,63 @@ const objectiveEntries = catalog.objectives.map((row, objectiveIndex) => {
   return ({
   ...(extra as object), id: objectiveIds[objectiveIndex], itemId: itemIds[itemIndex as number], unitId: unitIds[unitIndex as number],
   modality: catalog.modalities[modalityIndex as number], dimension: catalog.dimensions[dimensionIndex as number], status: status ?? 'draft',
-  prerequisites: (prerequisites as unknown[][]).map(([objectiveIndex, prerequisiteModalityIndex, relationIndex, reasonIndex]) => ({
-    objectiveId: objectiveIds[objectiveIndex as number], modality: catalog.modalities[prerequisiteModalityIndex as number],
-    relation: catalog.prerequisiteRelations[relationIndex as number], reason: reasonFor(reasonIndex as number, objectiveIndex as number, itemIndex as number),
-  })),
+  prerequisites: (prerequisites as unknown[][]).map(([sourceObjectiveIndex, templateIndex]) => {
+    const template = catalog.prerequisiteTemplates[templateIndex as number];
+    if (!template || template.length !== 3) throw new RangeError(`Unknown prerequisite template for ${objectiveIds[objectiveIndex]}`);
+    const [prerequisiteModalityIndex, relationIndex, reasonIndex] = template;
+    return {
+      objectiveId: objectiveIds[sourceObjectiveIndex as number], modality: catalog.modalities[prerequisiteModalityIndex],
+      relation: catalog.prerequisiteRelations[relationIndex], reason: reasonFor(reasonIndex, sourceObjectiveIndex as number, itemIndex as number),
+    };
+  }),
   review: review ?? { status: reviewStatus ?? 'draft' }, ...optional('supportEditorialIds', supportEditorialIds), ...optional('editorialId', editorialId),
   });
 }) as unknown as Array<Objective & { reviewStatus?: 'draft' }>;
 const objectives = objectiveEntries as Objective[];
-const lessonSlots = catalog.lessons.map(row => {
+const objectiveById = new Map(objectives.map(objective => [objective.id, objective]));
+const teachingProjection = teachingIndex as unknown as { plans: unknown[][] };
+const introducedByLessonIndex = new Map<number, number[]>();
+for (const plan of teachingProjection.plans) {
+  const [lessonIndex, steps] = plan;
+  if (!Number.isInteger(lessonIndex) || !Array.isArray(steps)) throw new TypeError('Invalid generated teaching plan for introduced objectives.');
+  const introduced = [...new Set(steps.flatMap(step => Array.isArray(step) && Array.isArray(step[1]) ? step[1] as number[] : []))];
+  if (introduced.some(index => !Number.isInteger(index) || !objectiveIds[index])) throw new RangeError(`Invalid introduced objective indices for lesson ${lessonIndex}.`);
+  introducedByLessonIndex.set(lessonIndex as number, introduced);
+}
+const lessonSlots = catalog.lessons.map((row, lessonIndex) => {
   if (row.length === 3) return undefined;
-  const [id, reference, title, coverMediaId, introducedIndices, coverTone, tasks, itemIndices, payloadLoading, review, unitIndex, status, artAlias, extra, taskOnlyObjectiveIndices] = row;
+  const [id, reference, title, coverMediaId, , coverTone, taskRuns, itemIndices, payloadLoading, review, unitIndex, status, artAlias, extra, taskOnlyObjectiveIndices] = row;
   const lessonItemIds = (itemIndices as number[]).map(index => itemIds[index]);
+  const introducedIndices = introducedByLessonIndex.get(lessonIndex) ?? [];
+  if (review !== true && !introducedByLessonIndex.has(lessonIndex)) throw new RangeError(`Missing generated teaching plan for lesson ${String(id)}.`);
   const taskObjectiveIds = [...(introducedIndices as number[]), ...((taskOnlyObjectiveIndices ?? []) as number[])].map(index => objectiveIds[index]);
-  const taskIdFor = (encoded: unknown, itemIndex: number, kindIndex: number, modeIndex: number) => {
+  const taskIdFor = (encoded: unknown, itemId: string, kindIndex: number, modeIndex: number) => {
     if (typeof encoded !== 'string') throw new TypeError(`Invalid compact task ID in ${String(id)}.`);
-    const stem = `${catalog.taskModes[modeIndex]}.${catalog.taskKinds[kindIndex]}.${lessonItemIds[itemIndex]}`;
-    return encoded === '' ? stem : encoded.startsWith('~') ? `${stem}${encoded.slice(1)}` : encoded;
+    const stem = `${catalog.taskModes[modeIndex]}.${catalog.taskKinds[kindIndex]}.${itemId}`;
+    if (encoded === '') return stem;
+    if (encoded.startsWith('~c!')) return `content.${itemId}.listening.example.ex.${itemId}.${encoded.slice(3)}`;
+    if (encoded.startsWith('~d!')) return `drill.${itemId}.listening.example.ex.${itemId}.${encoded.slice(3)}`;
+    if (encoded.startsWith('~c')) return `content.${itemId}.${encoded.slice(2)}`;
+    if (encoded.startsWith('~d')) return `drill.${itemId}.${encoded.slice(2)}`;
+    return encoded.startsWith('~') ? `${stem}${encoded.slice(1)}` : encoded;
   };
   const resolvedCoverMediaId = coverMediaId == null && (extra as { coverStatus?: string } | null)?.coverStatus === 'selected-preview'
     ? `cover.reference.thematic.${id}` : coverMediaId;
   return ({
     ...(extra as object), id, reference, title, description: '', ...optional('coverMediaId', resolvedCoverMediaId),
     introducedObjectiveIds: (introducedIndices as number[]).map(index => objectiveIds[index]), coverTone,
-    tasks: (tasks as unknown[][]).map(([taskId, itemIndex, objectiveIndex, kindIndex, modeIndex, responseSpecIndex, audioRef]) => ({
-      id: taskIdFor(taskId, itemIndex as number, kindIndex as number, modeIndex as number), itemId: lessonItemIds[itemIndex as number], objectiveId: taskObjectiveIds[objectiveIndex as number],
-      kindIndex, modeIndex, responseSpecIndex, ...optional('audioRef', audioRef), payloadLoading: 'deferred' as const,
+    tasks: (taskRuns as unknown[][]).flatMap(([objectiveIndexValue, runTasks]) => (runTasks as unknown[][]).map(([taskId, taskTemplateIndex, audioRef]) => {
+      const template = catalog.taskTemplates[taskTemplateIndex as number];
+      if (!template || template.length !== 3) throw new RangeError(`Unknown task template in generated catalog: ${String(id)}`);
+      const [kindIndex, modeIndex, responseSpecIndex] = template;
+      const objectiveId = taskObjectiveIds[objectiveIndexValue as number];
+      const objective = objectiveById.get(objectiveId);
+      const itemId = objective?.itemId;
+      if (!objectiveId || !itemId || !lessonItemIds.includes(itemId)) throw new RangeError(`Cannot resolve task objective in generated catalog: ${String(id)}/${String(itemId)}`);
+      return {
+        id: taskIdFor(taskId, itemId, kindIndex, modeIndex), itemId, objectiveId,
+        kindIndex, modeIndex, responseSpecIndex, ...optional('audioRef', audioRef), payloadLoading: 'deferred' as const,
+      };
     })),
     itemIds: lessonItemIds, ...optional('payloadLoading', payloadLoading === 1 ? 'deferred' : payloadLoading), ...optional('review', review),
     ...optional('unitId', unitIndex == null ? undefined : unitIds[unitIndex as number]), ...optional('status', status), ...optional('artAlias', artAlias),
@@ -190,7 +224,6 @@ export async function loadCourseDescriptions(): Promise<{ units: Record<string, 
 export const catalogVersion = 'shirube-course-demo-v2';
 export const reviewLessonIds: readonly string[] = lessons.filter(lesson => lesson.review).map(lesson => lesson.id);
 
-const objectiveById = new Map(objectives.map(objective => [objective.id, objective]));
 export function itemFor(id: string): Item {
   const item = itemById.get(id);
   if (!item) throw new RangeError(`Unknown course item: ${id}`);

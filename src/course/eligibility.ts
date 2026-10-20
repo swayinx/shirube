@@ -44,9 +44,10 @@ export function learningFacts(session: Session): LearningFacts {
   return { introduced, independentRecall };
 }
 
-function eligibilityForObjectives(objectiveIds: string[], session: Session, options: CourseAccess, review = false): LessonEligibility {
+function eligibilityForObjectives(objectiveIds: string[], session: Session, options: CourseAccess, review = false, localIntroducedObjectiveIds: readonly string[] = []): LessonEligibility {
   const facts = learningFacts(session);
   const introduced = new Set(facts.introduced.map(fact => fact.objectiveId));
+  const availableIntroductions = new Set([...introduced, ...localIntroducedObjectiveIds]);
   const recalled = new Set(facts.independentRecall.map(fact => fact.objectiveId));
   const missingPrerequisites: MissingPrerequisite[] = [];
   const eligibleObjectiveIds: string[] = [];
@@ -56,13 +57,13 @@ function eligibilityForObjectives(objectiveIds: string[], session: Session, opti
     if (!objective) throw new RangeError(`Unknown course objective: ${objectiveId}`);
     const missing: MissingPrerequisite[] = [];
     for (const edge of objective.prerequisites) {
-      const satisfied = edge.relation === 'introduced' ? introduced.has(edge.objectiveId) : recalled.has(edge.objectiveId);
+      const satisfied = edge.relation === 'introduced' ? availableIntroductions.has(edge.objectiveId) : recalled.has(edge.objectiveId);
       if (!satisfied) {
         missing.push({ objectiveId: edge.objectiveId, modality: edge.modality, reason: `${edge.reason} ${edge.relation === 'introduced' ? 'Falta presentar ese objetivo.' : 'Falta una recuperación independiente observada.'}` });
       }
     }
     missingPrerequisites.push(...missing);
-    const reviewPresented = !review || introduced.has(objectiveId);
+    const reviewPresented = !review || availableIntroductions.has(objectiveId);
     if (review && !reviewPresented) missingPrerequisites.push({ objectiveId, modality: objective.modality, reason: 'Este repaso requiere que todos sus objetivos hayan sido presentados en una lección; el repaso no los introduce.' });
     if (missing.length === 0 && reviewPresented) eligibleObjectiveIds.push(objectiveId);
   }
@@ -93,8 +94,8 @@ function eligibilityForObjectives(objectiveIds: string[], session: Session, opti
 }
 
 /** Evalúa una única tarea futura; habilita colas parciales sin atribuir al resto de una lección sus bases. */
-export function eligibilityForTask(task: Task, session: Session, options: CourseAccess): LessonEligibility {
-  const result = eligibilityForObjectives([task.objectiveId], session, options, task.mode === 'review');
+export function eligibilityForTask(task: Task, session: Session, options: CourseAccess, localIntroducedObjectiveIds: readonly string[] = []): LessonEligibility {
+  const result = eligibilityForObjectives([task.objectiveId], session, options, task.mode === 'review', localIntroducedObjectiveIds);
   if (objectiveById.get(task.objectiveId)?.dimension !== 'listening-comprehension') return result;
   const media = listeningPracticeUsable(task.audioRef, options.access);
   return media.usable ? result : {
@@ -117,7 +118,8 @@ export function eligibilityForActiveLesson(session:Session,options:CourseAccess)
 }
 
 function assessLesson(lesson:typeof lessons[number],session:Session,options:CourseAccess):LessonEligibility {
-  const taskResults = lesson.tasks.map(task => eligibilityForTask(task, session, options));
+  const localIntroducedObjectiveIds = lesson.review ? [] : lesson.introducedObjectiveIds;
+  const taskResults = lesson.tasks.map(task => eligibilityForTask(task, session, options, localIntroducedObjectiveIds));
   const missingPrerequisites = taskResults.flatMap(result => result.missingPrerequisites);
   const uniqueMissing = [...new Map(missingPrerequisites.map(requirement => [`${requirement.objectiveId}:${requirement.modality}:${requirement.reason}`, requirement])).values()];
   const targetIds = unique(lesson.tasks.map(task => task.objectiveId));

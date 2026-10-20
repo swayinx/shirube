@@ -1,6 +1,10 @@
 # ELEGIBILIDAD-01 · Requisitos curriculares y presentación observada
 
-**Estado:** primera política de elegibilidad implementada para el catálogo demo; todas las entradas curriculares siguen draft. No es programador de memoria ni evidencia de dominio. Actualizado el 15/10/2026.
+**Estado vigente (G0 parcial, 2026-10-20):** el catálogo pasa `check:eligibility`
+con 2.549 objetivos, 9.049 aristas, cero ciclos y cero referencias ausentes. El
+simulador sintético sigue bloqueado en N5 D01 por falta de audio runtime; no se
+rebajan los requisitos auditivos. Todas las entradas siguen draft y preview no
+equivale a revisión humana, dominio ni publicación.
 
 ## Contrato
 
@@ -17,7 +21,7 @@
 
 `missingPrerequisites.objectiveId` identifica el objetivo base que falta. Una lección solo es elegible si **todas** las tareas que su vista actual renderiza pasan sus requisitos y el acceso permite su estado editorial. Esto evita mostrar una secuencia agrupada como disponible si dentro contiene preguntas cuyas bases aún faltan.
 
-`eligibilityForTask(task, session, { access })` aplica el mismo contrato a una sola tarea. Permite que una futura cola parcial ofrezca una aplicación concreta cuando sus componentes están disponibles. La vista actual aún no filtra tareas por ese resultado; por eso no se anuncia selección parcial como conducta integrada.
+`eligibilityForTask(task, session, { access })` aplica el mismo contrato a una sola tarea. Durante el recorrido de una lección, `eligibilityForLesson()` le pasa los objetivos declarados por esa lección como presentaciones locales: permiten satisfacer una arista `introduced` después de la explicación, sin registrar aún un evento persistido. `newObjectiveIds` continúa comparándose solo contra presentaciones observadas en la sesión. La recuperación `independent-recall` nunca se satisface con estas presentaciones locales.
 
 Los dos modos de acceso tienen límites distintos:
 
@@ -63,7 +67,7 @@ El orden sugerido está declarado en `src/course/catalog.ts` como `learningPathL
 
 - `src/course/catalog.ts`: edita objetivos y aristas, estados draft/publicados, revisiones editoriales, `Lesson.introducedObjectiveIds` y orden editorial. No marcar como publicado hasta contar con registros aprobados y alcances apropiados; no inventar revisor ni fecha. Para cambiar lo presentado, editar explícitamente esta lista a partir de lo que muestra la explicación; no inferirla de las tareas completadas. Cada arista requiere motivo; ejecutar la validación al cambiar referencias o modalidad. `Lesson.coverMediaId` apunta por ID a `cover.reference.<art>` mientras `art` se conserva como alias legacy; no se declara fuente, licencia ni revisión. La portada real de la unidad permanece pendiente.
 - `src/course/session.ts`: dueño de `Presentation`, `beginLessonPractice`, la sesión inicial y el decodificador. No escribir a localStorage/IDB desde aquí. Cambiar la forma de un evento requiere revisar compatibilidad antes de hacer requerido el campo o incrementar versión.
-- `src/course/eligibility.ts`: dueño de hechos derivados, elegibilidad por tarea/lección, siguiente sugerencia y validador de orden. No implementar intervalos de memoria o dominio en este archivo.
+- `src/course/eligibility.ts`: dueño de hechos derivados, elegibilidad por tarea/lección, siguiente sugerencia y validador de orden. No implementar intervalos de memoria o dominio en este archivo. El orden topológico de `catalog.ts` respeta dependencias `introduced`; las aristas `independent-recall` se validan contra intentos correctos y no fuerzan un orden fijo de lecciones.
 - `src/course/validate-catalog.mjs`: informa validación del grafo y orden editorial. `scripts/check-course-eligibility.mjs`: comprobación reproducible acotada de los contratos.
 - `docs/funcionalidades/contratos-curso.md` sigue siendo la fuente de catálogo y objetivos; esta ficha registra únicamente elegibilidad y presentación. Actualizar el índice funcional al integrar.
 
@@ -73,6 +77,7 @@ El orden sugerido está declarado en `src/course/catalog.ts` como `learningPathL
 - `node src/course/validate-catalog.mjs` — verificación de IDs/referencias, criterios/modalidades, ciclos, aristas y camino editorial.
 - `node scripts/check-course-eligibility.mjs` — sesiones frescas/legacy, presentación real y duplicada, cobertura de introducción para cada tarea del repaso final (`word.ai` lectura incluida), bandera publicada con revisión draft bloqueada, reanudación publicada bloqueada sin mutación y motivos sin IDs, ayudas, redirección de significado, prerequisitos y aplicación antes de completar una lección/fila.
 - No se añadió un motor de memoria, un modelo de dominio, umbral estadístico, selección parcial de tareas para la UI, ni ninguna revisión editorial. El consumidor actual presenta todas las tareas de una lección agrupada; por eso la elegibilidad a nivel de lección sigue siendo atómica, aunque la API por tarea ya permita desarrollar una cola parcial después.
+- `scripts/simulate-learner.mjs` / `npm run simulate:learner` usa respuestas sintéticas marcadas como fixture, recorre la siguiente lección elegible y falla si la ruta queda sin opciones. En el corte G0 el bloqueo visible es `batch.n5.d01.l01`: faltan archivos de audio para tareas auditivas.
 - Antes de publicar, una persona debe revisar contenido y requisitos. Para activar cola parcial, la vista tendrá que filtrar por `eligibilityForTask` y explicar qué objetivos quedan pendientes; no basta con mostrar una lección que pase parcialmente.
 
 

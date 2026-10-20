@@ -2,6 +2,35 @@
 
 **Fecha:** 2026-10-20. **Clase:** L. **Alcance:** solo salida G0; no abrir G1.
 
+## Resultado parcial comprobado (2026-10-20)
+
+- La revisión Argon del plan final se aplicó primero en el commit propio
+  `b04fdfa`; su opcional #10 (`ARGON-FINAL-OPT-10`, 244 SVG con `eager: true`)
+  quedó pendiente. D5 se aclaró después en
+  `d0f35da`:
+  solo `asset`/`didactic` técnicos pueden pasar a `checked`; `pronunciation`
+  permanece `pending`.
+- El generador esquema 8 y sus proyecciones conservan los 162 IDs históricos;
+  `check:lesson-payloads`, `check:eligibility`, `check:n5-nominal`, `check:f07`
+  y `check:n5-communication` pasan. La ruta resuelve primero requisitos de
+  presentación (`introduced`) y mantiene la recuperación independiente como
+  evidencia, sin excepciones por lección.
+- `npm run build` completa las guardias y Vite, pero falla la guardia final:
+  **245.546/204.800 B gzip** (+40.746 B). G0 no cumple todavía el presupuesto.
+- El `docker run` solicitado falla por permiso denegado al socket
+  `/var/run/docker.sock`; `GET /version` da conexión rechazada. `generate:audio`
+  registró las 1.388 referencias productivas como `planned` y
+  `generate:audio -- --check` valida 1.388 referencias, 1.399 medios planeados
+  y 5 audios fuente disponibles. No se sintetizó audio VOICEVOX.
+- `npm run simulate:learner` etiqueta la fixture como sintética, contesta las
+  tareas disponibles y falla al quedar sin lecciones elegibles en
+  `batch.n5.d01.l01`, por audio no disponible en las tareas de escucha. Esta
+  condición no se relaja: `pronunciation` sigue `pending` y no se inventan medios.
+
+**Estado:** G0 sigue abierto. Para completarlo faltan un runtime Docker accesible,
+audio F+N5 `available` suficiente y bajar el bundle al techo de 204.800 B; no se
+abre G1 desde este trabajo.
+
 ## Secuencia
 
 1. **Plan corregido (commit propio):** aplicar los hallazgos bloqueantes/correctivos de Argon a los documentos de plan y registrar el opcional #10 pendiente. Mantener el contrato síncrono y los 162 IDs históricos.

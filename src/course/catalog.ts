@@ -357,8 +357,45 @@ for (const lesson of lessons) {
 }
 export const reviewLessonIds: readonly string[] = lessons.filter(lesson=>lesson.review).map(lesson=>lesson.id);
 
-/** Orden curricular editorial para nextLearningStep; incluye repasos de sesión, fuera de las unidades didácticas. */
-export const learningPathLessonIds: readonly string[] = [...n5NominalBatch.learningPathLessonIds, 'demo.vowels', 'demo.vowel-words', 'demo.review-vowels', 'demo.k-row', 'demo.k-words', 'demo.review-mixed', ...batchLearningPathLessonIds, ...kanaExtensionLearningPathLessonIds, ...yoonBatch.learningPathLessonIds, ...n5CommunicationBatch.learningPathLessonIds, ...f07Batch.learningPathLessonIds, 'curriculum.hiragana.ko-recovery', 'curriculum.hiragana.k-recovery', ...n5Content.learningPathLessonIds, ...f12Batch.learningPathLessonIds, ...n4Batch.learningPathLessonIds, ...n5SmallIndex.learningPathLessonIds, ...contentBatch.learningPathLessonIds];
+/** Orden curricular append-only para nextLearningStep; no cambia los índices posicionales de lessons[]. */
+const routeCandidates = [
+  ...n5NominalBatch.learningPathLessonIds, 'demo.vowels', 'demo.vowel-words', 'demo.review-vowels', 'demo.k-row', 'demo.k-words', 'demo.review-mixed',
+  ...batchLearningPathLessonIds, ...kanaExtensionLearningPathLessonIds, ...yoonBatch.learningPathLessonIds,
+  ...n5CommunicationBatch.learningPathLessonIds, ...f07Batch.learningPathLessonIds,
+  'curriculum.hiragana.ko-recovery', 'curriculum.hiragana.k-recovery', ...n5Content.learningPathLessonIds,
+  ...f12Batch.learningPathLessonIds, ...n4Batch.learningPathLessonIds, ...n5SmallIndex.learningPathLessonIds, ...contentBatch.learningPathLessonIds,
+];
+function prerequisiteOrderedPath(ids: string[]): string[] {
+  const rank = new Map(ids.map((id, index) => [id, index]));
+  const lessonById = new Map(lessons.map(lesson => [lesson.id, lesson]));
+  const objectiveById = new Map(objectives.map(objective => [objective.id, objective]));
+  const introducedOwner = new Map<string, string>();
+  for (const id of ids) {
+    const lesson = lessonById.get(id);
+    if (!lesson) continue;
+    for (const objectiveId of lesson.introducedObjectiveIds) if (!introducedOwner.has(objectiveId)) introducedOwner.set(objectiveId, id);
+  }
+  const dependencies = new Map(ids.map(id => [id, new Set<string>()]));
+  for (const id of ids) {
+    const lesson = lessonById.get(id);
+    if (!lesson) continue;
+    for (const task of lesson.tasks) for (const edge of objectiveById.get(task.objectiveId)?.prerequisites ?? []) {
+      if (edge.relation !== 'introduced') continue;
+      const source = introducedOwner.get(edge.objectiveId);
+      if (source && source !== id) dependencies.get(id)?.add(source);
+    }
+  }
+  const pending = new Set(ids), ordered: string[] = [], included = new Set<string>();
+  while (pending.size) {
+    const ready = [...pending].filter(id => [...(dependencies.get(id) ?? [])].every(source => included.has(source)))
+      .sort((left, right) => (rank.get(left) ?? 0) - (rank.get(right) ?? 0));
+    if (!ready.length) break;
+    const id = ready[0];
+    ordered.push(id); included.add(id); pending.delete(id);
+  }
+  return [...ordered, ...[...pending].sort((left, right) => (rank.get(left) ?? 0) - (rank.get(right) ?? 0))];
+}
+export const learningPathLessonIds: readonly string[] = prerequisiteOrderedPath(routeCandidates);
 
 export type CatalogValidationCheck = { id: string; passed: boolean; detail: string };
 export type PrerequisiteValidation = { objectiveId: string; prerequisiteId: string; modality: Modality; relation: ObjectivePrerequisite['relation']; passed: boolean; detail: string };

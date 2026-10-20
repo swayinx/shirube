@@ -73,14 +73,35 @@ try {
     }
     return publicationIssueIndexes.get(value);
   };
-  const plans = allTeachingPlans.map(plan => ({
-    lessonId: plan.lessonId,
-    steps: plan.steps.map(step => ({ id: step.id, introducedObjectiveIds: step.introducedObjectiveIds })),
-    review: plan.review,
-    publicationIssueIndices: (deferredLessonIds.has(plan.lessonId) && plan.review.status === 'draft'
+  const lessonIndexes = new Map(catalog.lessons.map((lesson, index) => [lesson.id, index]));
+  const objectiveIndexes = new Map(catalog.objectives.map((objective, index) => [objective.id, index]));
+  const reviewRecords = [], reviewRecordIndexes = new Map();
+  const reviewRecordIndex = review => {
+    const key = JSON.stringify(review);
+    if (!reviewRecordIndexes.has(key)) {
+      reviewRecordIndexes.set(key, reviewRecords.length);
+      reviewRecords.push(review);
+    }
+    return reviewRecordIndexes.get(key);
+  };
+  const plans = allTeachingPlans.map(plan => {
+    const lessonIndex = lessonIndexes.get(plan.lessonId);
+    if (lessonIndex === undefined) throw new Error(`Teaching plan references unknown lesson: ${plan.lessonId}`);
+    const stepPrefix = `teach.${plan.lessonId}.`;
+    const steps = plan.steps.map(step => {
+      const introduced = step.introducedObjectiveIds.map(id => {
+        const index = objectiveIndexes.get(id);
+        if (index === undefined) throw new Error(`${plan.lessonId}/${step.id}: unknown introduced objective ${id}`);
+        return index;
+      });
+      const id = step.id.startsWith(stepPrefix) ? `~${step.id.slice(stepPrefix.length)}` : step.id;
+      return [id, introduced];
+    });
+    const issues = (deferredLessonIds.has(plan.lessonId) && plan.review.status === 'draft'
       ? ['El plan de enseñanza aún no tiene revisión aprobada.']
-      : teaching.teachingPublicationIssues(plan.lessonId)).map(publicationIssueIndex),
-  }));
+      : teaching.teachingPublicationIssues(plan.lessonId)).map(publicationIssueIndex);
+    return [lessonIndex, steps, reviewRecordIndex(plan.review), issues];
+  });
   const lessonIds = catalog.lessons.map(lesson => lesson.id);
   const referencedMedia = new Set([
     ...catalog.lessons.map(lesson => lesson.coverMediaId).filter(Boolean),
@@ -92,9 +113,10 @@ try {
     coverAttributions: [],
     coverLicenses: [],
     coverSourceUrls: [],
+    coverRelations: [],
     _generated: { sourceSha256: mediaSourceHash },
   };
-const attributionIndices = new Map(), licenseIndices = new Map(), sourceUrlIndices = new Map();
+const attributionIndices = new Map(), licenseIndices = new Map(), sourceUrlIndices = new Map(), relationIndices = new Map();
 for (const media of mediaSource.resources.filter(media => media.kind === 'audio' && media.status === 'available' || media.coverFor?.length || referencedMedia.has(media.id))) {
   if (media.kind !== 'image' || !media.semantic?.planId) {
     runtimeMedia.resources.push(media.kind === 'image' ? (() => {
@@ -129,27 +151,28 @@ for (const media of mediaSource.resources.filter(media => media.kind === 'audio'
     sourceUrlIndices.set(media.source.url, runtimeMedia.coverSourceUrls.length);
     runtimeMedia.coverSourceUrls.push(media.source.url);
   }
-  const { itemIds: _itemIds, derivedFrom: _derivedFrom, source: _source, license: _license, file: _file, coverFor: _coverFor,
-    id: _id, kind: _kind, status: _status, mimeType: _mimeType, decorative: _decorative, uses: _uses, reviews: _reviews, semantic, ...cover } = media;
-  runtimeMedia.resources.push({
-    ...cover,
-    semantic,
-    coverAttributionIndex: attributionIndices.get(attributionKey),
-    coverLicenseIndex: licenseIndices.get(licenseKey),
-    coverSourceUrlIndex: sourceUrlIndices.get(media.source.url),
-    reviews: Object.fromEntries(Object.entries(media.reviews).map(([key, review]) => [key, review ? { status: review.status } : undefined]).filter(([, review]) => review)),
-  });
+  if (!relationIndices.has(media.semantic.relation)) {
+    relationIndices.set(media.semantic.relation, runtimeMedia.coverRelations.length);
+    runtimeMedia.coverRelations.push(media.semantic.relation);
+  }
+  runtimeMedia.resources.push([
+    planId,
+    media.alt,
+    media.semantic.itemIds,
+    relationIndices.get(media.semantic.relation),
+    attributionIndices.get(attributionKey),
+    licenseIndices.get(licenseKey),
+    sourceUrlIndices.get(media.source.url),
+  ]);
 }
   outputs.set('src/course/media-runtime.json', pretty(runtimeMedia));
-  const lessonSet = new Set(lessonIds);
-  if (plans.some(plan => !lessonSet.has(plan.lessonId))) throw new Error('Índice contiene planes para lecciones ausentes.');
+  if (plans.some(([lessonIndex]) => typeof lessonIds[lessonIndex] !== 'string')) throw new Error('Índice contiene planes para lecciones ausentes.');
   const index = {
     schema: 1,
     sourceSha256: sourceHash,
     teachingSourceSha256: teachingSourceHash,
-    lessonIds,
-    reviewLessonIds: [...catalog.reviewLessonIds],
     publicationIssueStrings,
+    reviewRecords,
     plans,
   };
   outputs.set('src/course/teaching-index.generated.json', pretty(index));

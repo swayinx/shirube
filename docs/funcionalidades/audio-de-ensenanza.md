@@ -1,8 +1,8 @@
 # AUDIO-01 — Audio de enseñanza y comprensión auditiva
 
-- **Finalidad y estado:** habilitar clips fuente como ejemplo auditivo voluntario y audios con un contrato separado para tareas de comprensión. La primera entrega contiene cinco grabaciones exactas de las vocales japonesas あ・い・う・え・お, solo para enseñanza. F2-T4 añadió soporte runtime para escucha, pero todavía no hay tareas curriculares con `audioRef`. F2-T5 implementó el generador; sin tablas productivas los once audios planificados siguen `planned`.
+- **Finalidad y estado:** habilitar clips fuente como ejemplo auditivo voluntario y audios con un contrato separado para tareas de comprensión. Hay cinco grabaciones fuente de las vocales japonesas あ・い・う・え・お, solo para enseñanza. F2-T4 añadió soporte runtime para escucha y F2-T5 implementó el generador. **G0 detectó 1.388 `audioRef` de tablas F+N5; siguen `planned` porque este entorno no puede acceder al socket Docker.** El servicio no sintetizó clips y el simulador se detiene en N5 D01 al encontrar tareas auditivas sin audio.
 - **Contrato:** `teachingAudioForItem(itemId): CourseMedia[]` devuelve los medios declarados por `itemIds` y con `uses` que incluye `teaching-audio`; conserva los recursos `planned` para distinguir una propuesta pendiente de un ID no asociado. `mediaFor(id)` lanza `RangeError` si no existe. La UI consulta `mediaUsable(id, { purpose: 'teaching-audio', access: 'preview' })` antes de ofrecer reproducción. El archivo local, la licencia, la procedencia y `reviews.asset` con estado `checked` son necesarios para esta vista previa. No se exige que `reviews.pronunciation` esté aprobada para reproducir una grabación fuente como ejemplo; la revisión lingüística permanece pendiente y no puede presentarse como certificación.
-- **Separación de propósitos:** `listening-practice-unverified` admite síntesis solo en `preview`, con archivo/hash, licencia/procedencia, atribución completa y revisiones identificadas de `asset` y `didactic`; muestra «Audio generado (sin revisión nativa)». `listening-model` exige pronunciación y didáctica aprobadas y asset comprobado en `preview`; publicar exige las tres aprobaciones. Tener un clip reproducible para enseñanza no abre una pregunta de escucha; `not-required` nunca equivale a `approved`.
+- **Separación de propósitos:** `listening-practice-unverified` admite síntesis solo en `preview`, con archivo/hash, licencia/procedencia, atribución completa, `asset: checked` por validación técnica y `didactic: checked` por concordancia transcript/ítem/objetivo con la tabla; muestra «Audio generado (sin revisión nativa)». El generador registra script, fecha y alcance. `pronunciation` permanece `pending`. `listening-model` exige pronunciación y didáctica aprobadas y asset comprobado en `preview`; publicar exige las aprobaciones requeridas. Tener un clip reproducible para enseñanza no abre una pregunta de escucha; `not-required` nunca equivale a `approved`.
 - **Fuente responsable:** `src/course/media-catalog.json` mantiene ID, ítem, archivo, transcript, uso, fuente/obra, creador, voz declarada, fecha, URL y licencia. `src/course/audio-voice-catalog.json` es la fuente de voces, créditos y términos aplicables. `scripts/generate-audio.mjs` crea sus recursos desde las tablas; `src/course/media.ts` centraliza tipos/compuertas y `Task.audioRef` se conserva en payload/catálogo compacto. Los WAV fuente están en `prototipo-ui/assets/audio/`; el generador usa `/usr/bin/ffmpeg` y ambos checkers verifican SHA-256 fuera del bundle.
 
 ## Lote presente y atribución
@@ -49,16 +49,17 @@ distintas para un mismo ID y asigna una de las dos voces mediante SHA-256 del
 `http://127.0.0.1:50021`; se puede cambiar con `VOICEVOX_URL`. La síntesis sigue
 `/audio_query` → `/synthesis`; `/speakers` proporciona identidad/estilo y
 `/version` la versión del motor. `/usr/bin/ffmpeg` produce Ogg/Opus mono a 24 kHz,
-32 kbps en `prototipo-ui/assets/audio/n5/<domainId>/<audioRef>.ogg`.
+32 kbps en `public/course-audio/<level>/<domainId>/<audioRef>.ogg`.
 
 El generador registra archivo, MIME, hash, `AudioProduction`, voz, términos de la
-biblioteca, fuente y fecha real de generación. No reemplaza medios ya disponibles
-y conserva `reviews.asset`, `reviews.didactic` y `reviews.pronunciation` en
-`pending`; `available` solo significa que existen archivo y metadatos. Las
-compuertas compartidas siguen bloqueando reproducción hasta que se identifiquen
-las revisiones requeridas. Si VOICEVOX no responde, registra recursos `planned`,
-sin archivo/hash/MIME ni producción afirmada. No descarga ni levanta un modelo
-automáticamente. `npm run generate:audio -- --check` valida referencias,
+biblioteca, fuente y fecha real de generación. No reemplaza medios ya disponibles.
+Tras crear el archivo verifica Ogg/Opus, tamaño, MIME, SHA-256 y concordancia de
+transcript/ítem/objetivo con las tablas; establece `asset` y `didactic` en
+`checked`, con script/fecha/alcance. Conserva `pronunciation: pending`; ninguna
+comprobación automatizada aprueba pronunciación ni publicación. Si VOICEVOX no
+responde, registra recursos `planned`, sin archivo/hash/MIME ni producción
+afirmada. No descarga ni levanta un modelo automáticamente.
+`npm run generate:audio -- --check` valida referencias,
 lecturas, asociaciones, archivos/hashes y concordancia de metadatos con el
 catálogo de voz. `npm run check:media` valida además el contrato del curso.
 
@@ -69,7 +70,7 @@ los términos generales del software.
 ## Cómo modificar y comprobar
 
 1. Enlazar un ID estable con `audioRef` en la tabla; cada objetivo auditivo requiere dos referencias distintas. Ejecutar `npm run generate:audio` antes de `npm run generate:content-batches` y después regenerar payloads. Si no hay VOICEVOX, el generador registra `planned` para que la referencia no quede huérfana.
-2. Mantener `planned` hasta que existan archivo y datos verificables. La generación cambia a `available` al producir archivo/hash, sin tocar las revisiones pendientes. Para grabaciones externas, declarar MIME, SHA-256 real, ficha de origen, identidad de obra, hablante/autor, fecha y URL/licencia comprobadas. Nunca completar revisiones desde el generador.
+2. Mantener `planned` hasta que existan archivo y datos verificables. La síntesis cambia a `available` y registra las revisiones técnicas `asset`/`didactic: checked`; nunca cambia `pronunciation: pending` ni crea aprobaciones. Para grabaciones externas, declarar MIME, SHA-256 real, ficha de origen, identidad de obra, hablante/autor, fecha y URL/licencia comprobadas.
 3. No generar, editar, mezclar o recodificar una grabación sin registrar el proceso y revisar su licencia. Si la fuente no tiene transcripción exacta, no asociar por homofonía.
 4. Ejecutar `npm run generate:audio -- --check`, `node scripts/check-course-media.mjs`, `npm run check:eligibility` y `npm run typecheck:ui`; comprobar el `audioRef` exacto en payload y UI. El checker verifica archivo, hash, extensión/MIME, procedencia, atribución, estado/revisiones y referencias `itemIds`/tarea.
 
@@ -95,3 +96,12 @@ SHA-256, metadatos/licencia y revisiones pendientes; `--check` y `check:media`
 pasaron. No fue VOICEVOX real ni una evaluación de pronunciación. En navegador,
 los créditos y enlaces aparecieron en Inicio y Ajustes. El servicio ausente deja
 [ARGON-OPT-10](../estado-actual.md#pendientes-con-id) pendiente.
+
+**Evidencia G0 (2026-10-20):** `npm run generate:audio -- --check` pasa con
+1.388 referencias de tablas, 1.399 medios `planned` y 5 audios fuente disponibles.
+El `docker run -d --name voicevox -p 127.0.0.1:50021:50021
+voicevox/voicevox_engine:cpu-latest` solicitado falla con `permission denied` al
+acceder a `/var/run/docker.sock`; `GET /version` devuelve conexión rechazada.
+No se generó audio. La escucha permanece bloqueada en N5 D01; el audio, el hash y
+las revisiones técnicas no se inventan. Pronunciación nativa y publicación siguen
+pendientes.

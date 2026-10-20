@@ -42,19 +42,43 @@ export type MediaPurpose = 'decorative-cover' | 'course-cover' | 'didactic' | 't
 export type MediaAccess = 'preview' | 'published';
 
 type CompactMediaCatalog = {
-  resources: Array<Omit<CourseMedia, 'id'|'kind'|'status'|'file'|'mimeType'|'source'|'license'|'decorative'|'coverFor'|'semantic'|'uses'|'reviews'> &
-    Partial<Pick<CourseMedia, 'id'|'kind'|'status'|'file'|'mimeType'|'source'|'license'|'decorative'|'coverFor'|'uses'|'reviews'>> & {
-      semantic?: CourseMedia['semantic'];
-      coverAttributionIndex?: number;
-      coverLicenseIndex?: number;
-      coverSourceUrlIndex?: number;
-    }>;
+  resources: unknown[];
   coverAttributions?: Array<[provider: string, creator: string]>;
   coverLicenses?: Array<CourseMedia['license']>;
   coverSourceUrls?: string[];
+  coverRelations?: NonNullable<CourseMedia['semantic']>['relation'][];
 };
 const compactCatalog = catalog as unknown as CompactMediaCatalog;
-export const mediaResources: CourseMedia[] = compactCatalog.resources.map(({ coverAttributionIndex, coverLicenseIndex, coverSourceUrlIndex, ...media }) => {
+export const mediaResources: CourseMedia[] = compactCatalog.resources.map(resource => {
+  if (Array.isArray(resource)) {
+    const [planIdValue, altValue, itemIdsValue, relationIndexValue, attributionIndexValue, licenseIndexValue, sourceUrlIndexValue] = resource;
+    if (typeof planIdValue !== 'string' || typeof altValue !== 'string' || !Array.isArray(itemIdsValue) ||
+        !Number.isInteger(relationIndexValue) || !Number.isInteger(attributionIndexValue) || !Number.isInteger(licenseIndexValue) || !Number.isInteger(sourceUrlIndexValue)) {
+      throw new TypeError('Invalid compact semantic cover tuple.');
+    }
+    const planId = planIdValue;
+    const targetId = planId.replace(/^thematic\./, '');
+    const attribution = compactCatalog.coverAttributions?.[attributionIndexValue as number];
+    const license = compactCatalog.coverLicenses?.[licenseIndexValue as number];
+    const sourceUrl = compactCatalog.coverSourceUrls?.[sourceUrlIndexValue as number];
+    const relation = compactCatalog.coverRelations?.[relationIndexValue as number];
+    if (!attribution || license === undefined || !sourceUrl || !relation || !targetId || !itemIdsValue.length || itemIdsValue.some(id => typeof id !== 'string')) {
+      throw new TypeError(`Incomplete compact cover attribution: ${planId}`);
+    }
+    return {
+      id: `cover.reference.${planId}`,
+      kind: 'image', status: 'available', file: `prototipo-ui/assets/course-covers/${planId}.svg`, mimeType: 'image/svg+xml',
+      sha256: 'verified-in-catalog',
+      source: { provider: attribution[0], creator: attribution[1], url: sourceUrl, title: altValue, workId: `shirube-composition:${planId}` },
+      license, decorative: false, alt: altValue, coverFor: [targetId], uses: ['course-cover'],
+      semantic: { planId, itemIds: itemIdsValue as string[], relation, note: 'Consulta media-catalog.json para la nota editorial completa.' },
+      reviews: { asset: { status: 'checked' }, didactic: { status: 'pending' } },
+    };
+  }
+  if (!resource || typeof resource !== 'object') throw new TypeError('Invalid generated media resource.');
+  const { coverAttributionIndex, coverLicenseIndex, coverSourceUrlIndex, ...media } = resource as Partial<CourseMedia> & {
+    coverAttributionIndex?: number; coverLicenseIndex?: number; coverSourceUrlIndex?: number;
+  };
   if (coverAttributionIndex === undefined && coverLicenseIndex === undefined && coverSourceUrlIndex === undefined) return media as CourseMedia;
   const attribution = compactCatalog.coverAttributions?.[coverAttributionIndex ?? -1];
   const license = compactCatalog.coverLicenses?.[coverLicenseIndex ?? -1];
