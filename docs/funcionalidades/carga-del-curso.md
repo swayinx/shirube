@@ -1,14 +1,13 @@
 # PERF-01 · Índice didáctico ligero y carga de contenido
 
-**Estado vigente, G0 parcial (2026-10-20):** esquema 8 y paridad de payloads
-conservan por igualdad profunda los primeros 162 IDs históricos. `npm run build`
-termina con código 0 y `check-budget` mide **69.282/204.800 B gzip** en las
-importaciones estáticas de la entrada. `src/main.tsx` muestra un estado de carga
-accesible y después importa la app como módulo asíncrono. El manifiesto suma
-243.891 B gzip al incluir ese módulo de inicio y sus dependencias estáticas;
-la medición de entrada no representa el total descargado al abrir la app.
-PERF-01/G0 siguen abiertos por audio y recorrido bloqueado. Evidencia y límites en
-[`ejecucion-g0.md`](../plan-maestro/ejecucion-g0.md).
+**Estado vigente, G0 completada (2026-10-20):** esquema 8 y paridad de payloads
+conservan por `deepStrictEqual` los primeros 162 IDs históricos. `npm run build`
+termina con código 0; `check-budget` mide **69.285/204.800 B gzip** en la entrada
+estática. `src/main.tsx` muestra un estado accesible e importa la app como módulo
+asíncrono durante el primer render. La entrada más ese módulo y sus dependencias
+estáticas (incluido CSS) suman **273.616 B gzip**; esta medida de primera apertura
+se documenta aparte del presupuesto de entrada F3-T2. `level-shards` y mapas $O(1)$
+siguen en G1. Evidencia y límites en [`ejecucion-g0.md`](../plan-maestro/ejecucion-g0.md).
 
 **Corte histórico (2026-10-19, F2-T9 y F2-T8 completadas):** el índice estaba en esquema 6.
 El build de cierre de Fase 2 mide **180.292/180.296 bytes gzip**; cumple el

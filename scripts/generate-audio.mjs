@@ -58,9 +58,47 @@ async function discoverReferences() {
       }
     }
   }
+  const audioReferenceFiles = await jsonFiles(path.join(contentRoot, 'audio-references'));
+  if (audioReferenceFiles.length) {
+    const index = await readJson(path.join(root, 'src/course/lesson-payloads/catalog-index.json'));
+    const itemById = new Map((index.items ?? []).map(item => [item[0], item]));
+    for (const file of audioReferenceFiles) {
+      const table = await readJson(file);
+      if (table.schema !== 'shirube.audio-reference-table.v1' || !['form', 'reading'].includes(table.transcriptField) || !Array.isArray(table.entries)) {
+        throw new Error(`${path.relative(root, file)}: esquema de referencias de audio inválido`);
+      }
+      for (const [entryIndex, entry] of table.entries.entries()) {
+        const location = `${path.relative(root, file)}#/entries/${entryIndex}`;
+        const item = itemById.get(entry.itemId);
+        const transcriptField = entry.transcriptField ?? table.transcriptField;
+        if (!['form', 'reading'].includes(transcriptField)) throw new Error(`${location}: transcriptField debe ser form o reading`);
+        const canonicalTranscript = item?.[transcriptField === 'form' ? 1 : 2];
+        if (!item || canonicalTranscript !== entry.transcript) {
+          throw new Error(`${location}: transcript no coincide con ${entry.itemId}.${transcriptField} del catálogo generado`);
+        }
+        const existing = groups.get(entry.audioRef);
+        if (existing) {
+          if (existing.transcript !== entry.transcript) throw new Error(`${location}: ${entry.audioRef} ya declara otra transcripción`);
+          existing.additionalItemIds ??= new Set();
+          existing.additionalItemIds.add(entry.itemId);
+          existing.locations.push(`${location}/audioRef`);
+          continue;
+        }
+        addReference(groups, {
+          audioRef: entry.audioRef,
+          transcript: entry.transcript,
+          itemId: entry.itemId,
+          level: entry.level ?? table.level,
+          domainId: entry.domainId ?? table.domainId,
+          location: `${location}/audioRef`,
+        });
+      }
+    }
+  }
   return [...groups.values()].map(reference => ({
     ...reference,
     itemIds: [...reference.itemIds].sort(),
+    additionalItemIds: [...(reference.additionalItemIds ?? [])].sort(),
     level: (() => {
       if (reference.levels.size !== 1) throw new Error(`${reference.audioRef}: las referencias compartidas deben usar un solo nivel.`);
       return [...reference.levels][0];
@@ -94,7 +132,7 @@ function plannedResource(reference) {
     language: 'ja',
     transcript: reference.transcript,
     system: 'kana',
-    objective: {
+    objective: reference.objective ?? {
       id: `obj.${reference.itemIds[0]}.listening-comprehension`,
       statement: 'Comprender de forma auditiva el contenido asociado a esta pregunta.',
     },
@@ -125,7 +163,7 @@ function reconcilePlanned(catalog, references) {
     if (resource.kind !== 'audio') throw new Error(`${reference.audioRef}: el audioRef ya identifica un recurso que no es audio`);
     if (resource.transcript && resource.transcript !== reference.transcript) throw new Error(`${reference.audioRef}: la transcripción de tabla no coincide con media-catalog.json`);
     const before = JSON.stringify(resource);
-    resource.itemIds = [...new Set([...(resource.itemIds ?? []), ...reference.itemIds])].sort();
+    resource.itemIds = [...new Set([...(resource.itemIds ?? []), ...reference.itemIds, ...reference.additionalItemIds])].sort();
     if (resource.status === 'planned') {
       resource.uses = [...new Set([...(resource.uses ?? []), ...audioUses])];
       resource.language ??= 'ja';
@@ -271,7 +309,7 @@ async function checkState(references, catalog, voiceCatalog) {
     if (media.transcript !== reference.transcript) errors.push(`${reference.audioRef}: transcript no coincide con reading`);
     const expectedObjective = plannedResource(reference).objective;
     if (media.objective?.id !== expectedObjective.id) errors.push(`${reference.audioRef}: objective no coincide con el primer itemId asociado`);
-    for (const itemId of reference.itemIds) if (!media.itemIds?.includes(itemId)) errors.push(`${reference.audioRef}: falta asociación itemId ${itemId}`);
+    for (const itemId of [...reference.itemIds, ...reference.additionalItemIds]) if (!media.itemIds?.includes(itemId)) errors.push(`${reference.audioRef}: falta asociación itemId ${itemId}`);
   }
   let available = 0;
   let planned = 0;
@@ -319,6 +357,8 @@ async function main() {
   if (args.some(arg => arg !== '--check')) throw new Error('Uso: npm run generate:audio [-- --check]');
   const checkOnly = args.includes('--check');
   const [references, catalog, voiceCatalog] = await Promise.all([discoverReferences(), readJson(catalogPath), readJson(voicesPath)]);
+  const mediaById = new Map(catalog.resources.map(media => [media.id, media]));
+  for (const reference of references) reference.objective = mediaById.get(reference.audioRef)?.objective;
   validateVoiceCatalog(voiceCatalog);
   if (checkOnly) { await checkState(references, catalog, voiceCatalog); return; }
 
