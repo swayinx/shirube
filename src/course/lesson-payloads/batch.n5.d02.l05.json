@@ -1,0 +1,1148 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d02.l05",
+  "lessonContent": {
+    "intro": "Amplía el vocabulario de lugares que sirven para preguntar por una ubicación.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d02.basho",
+      "form": "場所",
+      "reading": "ばしょ",
+      "meaning": "lugar / ubicación",
+      "meanings": [
+        "lugar",
+        "ubicación",
+        "sitio"
+      ],
+      "forms": [
+        "ばしょ"
+      ],
+      "context": "Nombra una ubicación o sitio; es una opción general para preguntar dónde.",
+      "source": "JMdict:1355850 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.tokoro",
+      "form": "所",
+      "reading": "ところ",
+      "meaning": "lugar / sitio",
+      "meanings": [
+        "lugar",
+        "sitio",
+        "paraje"
+      ],
+      "forms": [
+        "ところ"
+      ],
+      "context": "Nombra un lugar o sitio concreto; su lectura cotidiana es ところ.",
+      "source": "JMdict:1343100 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.mise",
+      "form": "店",
+      "reading": "みせ",
+      "meaning": "tienda",
+      "meanings": [
+        "tienda",
+        "negocio",
+        "local"
+      ],
+      "forms": [
+        "みせ"
+      ],
+      "context": "Nombra una tienda o establecimiento comercial.",
+      "source": "JMdict:1582120 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.eki",
+      "form": "駅",
+      "reading": "えき",
+      "meaning": "estación",
+      "meanings": [
+        "estación",
+        "estación de tren"
+      ],
+      "forms": [
+        "えき"
+      ],
+      "context": "Nombra una estación, un punto frecuente para preguntar por dirección.",
+      "source": "JMdict:1175140 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.kyoushitsu",
+      "form": "教室",
+      "reading": "きょうしつ",
+      "meaning": "aula",
+      "meanings": [
+        "aula",
+        "salón de clase"
+      ],
+      "forms": [
+        "きょうしつ"
+      ],
+      "context": "Nombra un aula o salón de clase.",
+      "source": "JMdict:1237150 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d02.basho.meaning.guided",
+      "itemId": "word.n5.d02.basho",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.basho.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 場所 y escribe su significado.",
+      "stimulus": "場所",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.basho.meaning.isolated",
+      "itemId": "word.n5.d02.basho",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.basho.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 場所.",
+      "stimulus": "場所",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.basho.meaning.context",
+      "itemId": "word.n5.d02.basho",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.basho.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "場所",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.basho.form.gloss",
+      "itemId": "word.n5.d02.basho",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.basho.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "lugar / ubicación",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.basho.form.context",
+      "itemId": "word.n5.d02.basho",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.basho.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "場所",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.basho.listening.word",
+      "itemId": "word.n5.d02.basho",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.basho.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.basho",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "lugar",
+        "ubicación",
+        "sitio"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.basho.listening.example.ex.word.n5.d02.basho.1",
+      "itemId": "word.n5.d02.basho",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.basho.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.basho",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "lugar / ubicación"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.tokoro.meaning.guided",
+      "itemId": "word.n5.d02.tokoro",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.tokoro.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 所 y escribe su significado.",
+      "stimulus": "所",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.tokoro.meaning.isolated",
+      "itemId": "word.n5.d02.tokoro",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.tokoro.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 所.",
+      "stimulus": "所",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.tokoro.meaning.context",
+      "itemId": "word.n5.d02.tokoro",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.tokoro.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "所",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.tokoro.form.gloss",
+      "itemId": "word.n5.d02.tokoro",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.tokoro.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "lugar / sitio",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.tokoro.form.context",
+      "itemId": "word.n5.d02.tokoro",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.tokoro.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "所",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.tokoro.listening.word",
+      "itemId": "word.n5.d02.tokoro",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.tokoro.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.tokoro",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "lugar",
+        "sitio",
+        "paraje"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.tokoro.listening.example.ex.word.n5.d02.tokoro.1",
+      "itemId": "word.n5.d02.tokoro",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.tokoro.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.tokoro",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "lugar / sitio"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mise.meaning.guided",
+      "itemId": "word.n5.d02.mise",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.mise.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 店 y escribe su significado.",
+      "stimulus": "店",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mise.meaning.isolated",
+      "itemId": "word.n5.d02.mise",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mise.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 店.",
+      "stimulus": "店",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mise.meaning.context",
+      "itemId": "word.n5.d02.mise",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mise.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "店",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mise.form.gloss",
+      "itemId": "word.n5.d02.mise",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mise.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "tienda",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mise.form.context",
+      "itemId": "word.n5.d02.mise",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mise.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "店",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mise.listening.word",
+      "itemId": "word.n5.d02.mise",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mise.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.mise",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "tienda",
+        "negocio",
+        "local"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mise.listening.example.ex.word.n5.d02.mise.1",
+      "itemId": "word.n5.d02.mise",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mise.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.mise",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "tienda"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.eki.meaning.guided",
+      "itemId": "word.n5.d02.eki",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 駅 y escribe su significado.",
+      "stimulus": "駅",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.eki.meaning.isolated",
+      "itemId": "word.n5.d02.eki",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 駅.",
+      "stimulus": "駅",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.eki.meaning.context",
+      "itemId": "word.n5.d02.eki",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "駅",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.eki.form.gloss",
+      "itemId": "word.n5.d02.eki",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.eki.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "estación",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.eki.form.context",
+      "itemId": "word.n5.d02.eki",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.eki.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "駅",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.eki.listening.word",
+      "itemId": "word.n5.d02.eki",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.eki.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.eki",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "estación",
+        "estación de tren"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.eki.listening.example.ex.word.n5.d02.eki.1",
+      "itemId": "word.n5.d02.eki",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.eki.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.eki",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "estación"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kyoushitsu.meaning.guided",
+      "itemId": "word.n5.d02.kyoushitsu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.kyoushitsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 教室 y escribe su significado.",
+      "stimulus": "教室",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kyoushitsu.meaning.isolated",
+      "itemId": "word.n5.d02.kyoushitsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kyoushitsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 教室.",
+      "stimulus": "教室",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kyoushitsu.meaning.context",
+      "itemId": "word.n5.d02.kyoushitsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kyoushitsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "教室",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kyoushitsu.form.gloss",
+      "itemId": "word.n5.d02.kyoushitsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kyoushitsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "aula",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kyoushitsu.form.context",
+      "itemId": "word.n5.d02.kyoushitsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kyoushitsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "教室",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kyoushitsu.listening.word",
+      "itemId": "word.n5.d02.kyoushitsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kyoushitsu.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.kyoushitsu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "aula",
+        "salón de clase"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kyoushitsu.listening.example.ex.word.n5.d02.kyoushitsu.1",
+      "itemId": "word.n5.d02.kyoushitsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kyoushitsu.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.kyoushitsu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "aula"
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d02.basho.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.basho",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n5.d02.basho."
+        },
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n5.d02.basho."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.basho.written-form-production",
+      "itemId": "word.n5.d02.basho",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.basho.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 場所 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.basho.listening-comprehension",
+      "itemId": "word.n5.d02.basho",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.basho.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 場所 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.tokoro.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.tokoro",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d02.tokoro."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d02.tokoro."
+        },
+        {
+          "objectiveId": "obj.kana.ro.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ro antes de word.n5.d02.tokoro."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.tokoro.written-form-production",
+      "itemId": "word.n5.d02.tokoro",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.tokoro.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 所 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.tokoro.listening-comprehension",
+      "itemId": "word.n5.d02.tokoro",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.tokoro.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 所 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.mise.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.mise",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d02.mise."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d02.mise."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.mise.written-form-production",
+      "itemId": "word.n5.d02.mise",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.mise.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 店 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.mise.listening-comprehension",
+      "itemId": "word.n5.d02.mise",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.mise.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 店 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.eki",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d02.eki."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d02.eki."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.eki.written-form-production",
+      "itemId": "word.n5.d02.eki",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 駅 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.eki.listening-comprehension",
+      "itemId": "word.n5.d02.eki",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 駅 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.kyoushitsu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.kyoushitsu",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.kyo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.kyo antes de word.n5.d02.kyoushitsu."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d02.kyoushitsu."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d02.kyoushitsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d02.kyoushitsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.kyoushitsu.written-form-production",
+      "itemId": "word.n5.d02.kyoushitsu",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.kyoushitsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 教室 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.kyoushitsu.listening-comprehension",
+      "itemId": "word.n5.d02.kyoushitsu",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.kyoushitsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 教室 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d02.l05",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1355850",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 場所; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 所; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 店; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 駅; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 教室; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d02.l05.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Nombra una ubicación o sitio; es una opción general para preguntar dónde.",
+          "Nombra un lugar o sitio concreto; su lectura cotidiana es ところ.",
+          "Nombra una tienda o establecimiento comercial."
+        ],
+        "itemIds": [
+          "word.n5.d02.basho",
+          "word.n5.d02.tokoro",
+          "word.n5.d02.mise"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d02.basho.lexical-meaning-retrieval",
+          "obj.word.n5.d02.basho.written-form-production",
+          "obj.word.n5.d02.basho.listening-comprehension",
+          "obj.word.n5.d02.tokoro.lexical-meaning-retrieval",
+          "obj.word.n5.d02.tokoro.written-form-production",
+          "obj.word.n5.d02.tokoro.listening-comprehension",
+          "obj.word.n5.d02.mise.lexical-meaning-retrieval",
+          "obj.word.n5.d02.mise.written-form-production",
+          "obj.word.n5.d02.mise.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d02.basho.1",
+            "itemId": "word.n5.d02.basho",
+            "context": "場所",
+            "note": "lugar / ubicación",
+            "segments": [
+              "場所"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.tokoro.1",
+            "itemId": "word.n5.d02.tokoro",
+            "context": "所",
+            "note": "lugar / sitio",
+            "segments": [
+              "所"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.mise.1",
+            "itemId": "word.n5.d02.mise",
+            "context": "店",
+            "note": "tienda",
+            "segments": [
+              "店"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d02.l05.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Nombra una estación, un punto frecuente para preguntar por dirección.",
+          "Nombra un aula o salón de clase."
+        ],
+        "itemIds": [
+          "word.n5.d02.eki",
+          "word.n5.d02.kyoushitsu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "obj.word.n5.d02.eki.written-form-production",
+          "obj.word.n5.d02.eki.listening-comprehension",
+          "obj.word.n5.d02.kyoushitsu.lexical-meaning-retrieval",
+          "obj.word.n5.d02.kyoushitsu.written-form-production",
+          "obj.word.n5.d02.kyoushitsu.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d02.eki.1",
+            "itemId": "word.n5.d02.eki",
+            "context": "駅",
+            "note": "estación",
+            "segments": [
+              "駅"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.kyoushitsu.1",
+            "itemId": "word.n5.d02.kyoushitsu",
+            "context": "教室",
+            "note": "aula",
+            "segments": [
+              "教室"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1461 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d02.l08",
+  "lessonContent": {
+    "intro": "Relaciona los demostrativos espaciales con el punto de vista de quien habla.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d02.tatemono",
+      "form": "建物",
+      "reading": "たてもの",
+      "meaning": "edificio",
+      "meanings": [
+        "edificio",
+        "construcción"
+      ],
+      "forms": [
+        "たてもの"
+      ],
+      "context": "Nombra un edificio como referencia para indicar una ubicación.",
+      "source": "JMdict:1257540 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.kaidan",
+      "form": "階段",
+      "reading": "かいだん",
+      "meaning": "escaleras",
+      "meanings": [
+        "escaleras",
+        "escalera",
+        "escalinata"
+      ],
+      "forms": [
+        "かいだん"
+      ],
+      "context": "Nombra una escalera o conjunto de escalones dentro de un edificio.",
+      "source": "JMdict:1203090 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.koko",
+      "form": "ここ",
+      "reading": "ここ",
+      "meaning": "aquí",
+      "meanings": [
+        "aquí",
+        "este lugar"
+      ],
+      "context": "Señala el lugar próximo a quien habla.",
+      "source": "JMdict:1288810 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.soko",
+      "form": "そこ",
+      "reading": "そこ",
+      "meaning": "ahí",
+      "meanings": [
+        "ahí",
+        "ese lugar"
+      ],
+      "context": "Señala el lugar próximo a quien escucha o ya mencionado.",
+      "source": "JMdict:1006670 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.asoko",
+      "form": "あそこ",
+      "reading": "あそこ",
+      "meaning": "allí / allá",
+      "meanings": [
+        "allí",
+        "allá",
+        "aquel lugar"
+      ],
+      "context": "Señala un lugar alejado tanto de quien habla como de quien escucha.",
+      "source": "JMdict:1000320 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "pat.n5.d02.aru-iru",
+      "form": "N に N が あります／います",
+      "reading": "にがありますいます",
+      "meaning": "Expresar que hay o está un referente en un lugar, distinguiendo objetos y seres animados.",
+      "context": "Lugar + に + referente + が + あります (inanimado) / います (animado).",
+      "source": "temario-02-n5-n4.md#N5-11",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d02.tatemono.meaning.guided",
+      "itemId": "word.n5.d02.tatemono",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.tatemono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 建物 y escribe su significado.",
+      "stimulus": "建物",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.tatemono.meaning.isolated",
+      "itemId": "word.n5.d02.tatemono",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.tatemono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 建物.",
+      "stimulus": "建物",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.tatemono.meaning.context",
+      "itemId": "word.n5.d02.tatemono",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.tatemono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "建物",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.tatemono.form.gloss",
+      "itemId": "word.n5.d02.tatemono",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.tatemono.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "edificio",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.tatemono.form.context",
+      "itemId": "word.n5.d02.tatemono",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.tatemono.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "建物",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.tatemono.listening.word",
+      "itemId": "word.n5.d02.tatemono",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.tatemono.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.tatemono",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "edificio",
+        "construcción"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.tatemono.listening.example.ex.word.n5.d02.tatemono.1",
+      "itemId": "word.n5.d02.tatemono",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.tatemono.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.tatemono",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "edificio"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kaidan.meaning.guided",
+      "itemId": "word.n5.d02.kaidan",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.kaidan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 階段 y escribe su significado.",
+      "stimulus": "階段",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kaidan.meaning.isolated",
+      "itemId": "word.n5.d02.kaidan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kaidan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 階段.",
+      "stimulus": "階段",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kaidan.meaning.context",
+      "itemId": "word.n5.d02.kaidan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kaidan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "階段",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kaidan.form.gloss",
+      "itemId": "word.n5.d02.kaidan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kaidan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "escaleras",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kaidan.form.context",
+      "itemId": "word.n5.d02.kaidan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kaidan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "階段",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kaidan.listening.word",
+      "itemId": "word.n5.d02.kaidan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kaidan.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.kaidan",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "escaleras",
+        "escalera",
+        "escalinata"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.kaidan.listening.example.ex.word.n5.d02.kaidan.1",
+      "itemId": "word.n5.d02.kaidan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.kaidan.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.kaidan",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "escaleras"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.koko.meaning.guided",
+      "itemId": "word.n5.d02.koko",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.koko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa ここ y escribe su significado.",
+      "stimulus": "ここ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.koko.meaning.isolated",
+      "itemId": "word.n5.d02.koko",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.koko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ここ.",
+      "stimulus": "ここ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.koko.meaning.context",
+      "itemId": "word.n5.d02.koko",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.koko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "ここ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.koko.form.gloss",
+      "itemId": "word.n5.d02.koko",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.koko.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "aquí",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.koko.form.context",
+      "itemId": "word.n5.d02.koko",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.koko.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "ここ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.koko.listening.word",
+      "itemId": "word.n5.d02.koko",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.koko.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.koko",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "aquí",
+        "este lugar"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.koko.listening.example.ex.word.n5.d02.koko.1",
+      "itemId": "word.n5.d02.koko",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.koko.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.koko",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "aquí"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.soko.meaning.guided",
+      "itemId": "word.n5.d02.soko",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.soko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa そこ y escribe su significado.",
+      "stimulus": "そこ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.soko.meaning.isolated",
+      "itemId": "word.n5.d02.soko",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.soko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de そこ.",
+      "stimulus": "そこ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.soko.meaning.context",
+      "itemId": "word.n5.d02.soko",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.soko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "そこ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.soko.form.gloss",
+      "itemId": "word.n5.d02.soko",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.soko.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "ahí",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.soko.form.context",
+      "itemId": "word.n5.d02.soko",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.soko.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "そこ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.soko.listening.word",
+      "itemId": "word.n5.d02.soko",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.soko.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.soko",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "ahí",
+        "ese lugar"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.soko.listening.example.ex.word.n5.d02.soko.1",
+      "itemId": "word.n5.d02.soko",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.soko.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.soko",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "ahí"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.asoko.meaning.guided",
+      "itemId": "word.n5.d02.asoko",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.asoko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa あそこ y escribe su significado.",
+      "stimulus": "あそこ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.asoko.meaning.isolated",
+      "itemId": "word.n5.d02.asoko",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.asoko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de あそこ.",
+      "stimulus": "あそこ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.asoko.meaning.context",
+      "itemId": "word.n5.d02.asoko",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.asoko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "あそこ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.asoko.form.gloss",
+      "itemId": "word.n5.d02.asoko",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.asoko.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "allí / allá",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.asoko.form.context",
+      "itemId": "word.n5.d02.asoko",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.asoko.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "あそこ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.asoko.listening.word",
+      "itemId": "word.n5.d02.asoko",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.asoko.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.asoko",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "allí",
+        "allá",
+        "aquel lugar"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.asoko.listening.example.ex.word.n5.d02.asoko.1",
+      "itemId": "word.n5.d02.asoko",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.asoko.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.asoko",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "allí / allá"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d02.aru-iru.guided",
+      "itemId": "pat.n5.d02.aru-iru",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n5.d02.aru-iru.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Completa con la existencia de una cosa: いえにほんが＿＿。",
+      "stimulus": "いえにほんが＿＿。",
+      "acceptedAnswers": [
+        "あります"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d02.aru-iru.independent.1",
+      "itemId": "pat.n5.d02.aru-iru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.aru-iru.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana «Hay un libro en la casa».",
+      "stimulus": "Hay un libro en la casa.",
+      "acceptedAnswers": [
+        "いえにほんがあります",
+        "いえにほんがあります。"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d02.aru-iru.independent.2",
+      "itemId": "pat.n5.d02.aru-iru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.aru-iru.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana «Hay un perro en la casa».",
+      "stimulus": "Hay un perro en la casa.",
+      "acceptedAnswers": [
+        "いえにいぬがいます",
+        "いえにいぬがいます。"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d02.aru-iru.listening.pattern",
+      "itemId": "pat.n5.d02.aru-iru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.aru-iru.listening-comprehension",
+      "audioRef": "audio.n5.d02.pattern.aru-iru",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el patrón y escribe qué expresa en español.",
+      "acceptedAnswers": [
+        "Expresar que hay o está un referente en un lugar, distinguiendo objetos y seres animados."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d02.aru-iru.listening.example.ex.pat.n5.d02.aru-iru.1",
+      "itemId": "pat.n5.d02.aru-iru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.aru-iru.listening-comprehension",
+      "audioRef": "audio.n5.d02.ex.aru-iru.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Hay un libro en la casa."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d02.aru-iru.listening.example.ex.pat.n5.d02.aru-iru.2",
+      "itemId": "pat.n5.d02.aru-iru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.aru-iru.listening-comprehension",
+      "audioRef": "audio.n5.d02.ex.aru-iru.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Hay un gato en la casa."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d02.tatemono.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.tatemono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d02.tatemono."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n5.d02.tatemono."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n5.d02.tatemono."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d02.tatemono."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.tatemono.written-form-production",
+      "itemId": "word.n5.d02.tatemono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.tatemono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 建物 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.tatemono.listening-comprehension",
+      "itemId": "word.n5.d02.tatemono",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.tatemono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 建物 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.kaidan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.kaidan",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d02.kaidan."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d02.kaidan."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.da antes de word.n5.d02.kaidan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d02.kaidan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.kaidan.written-form-production",
+      "itemId": "word.n5.d02.kaidan",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.kaidan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 階段 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.kaidan.listening-comprehension",
+      "itemId": "word.n5.d02.kaidan",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.kaidan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 階段 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.koko.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.koko",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d02.koko."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.koko.written-form-production",
+      "itemId": "word.n5.d02.koko",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.koko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ここ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.koko.listening-comprehension",
+      "itemId": "word.n5.d02.koko",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.koko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de ここ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.soko.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.soko",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.so antes de word.n5.d02.soko."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d02.soko."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.soko.written-form-production",
+      "itemId": "word.n5.d02.soko",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.soko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de そこ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.soko.listening-comprehension",
+      "itemId": "word.n5.d02.soko",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.soko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de そこ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.asoko.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.asoko",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d02.asoko."
+        },
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.so antes de word.n5.d02.asoko."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d02.asoko."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.asoko.written-form-production",
+      "itemId": "word.n5.d02.asoko",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.asoko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de あそこ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.asoko.listening-comprehension",
+      "itemId": "word.n5.d02.asoko",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.asoko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de あそこ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d02.aru-iru.written-structure-retrieval",
+      "itemId": "pat.n5.d02.aru-iru",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.ie.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.ie antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.word.f07.hon.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.hon antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.aru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.aru antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.word.neko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.neko antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.iru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.iru antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.inu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.inu antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de pat.n5.d02.aru-iru."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de pat.n5.d02.aru-iru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d02.aru-iru.listening-comprehension",
+      "itemId": "pat.n5.d02.aru-iru",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d02.aru-iru.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de N に N が あります／います antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d02.l08",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1257540",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 建物; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 階段; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ここ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para そこ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para あそこ; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      },
+      {
+        "id": "source.content.da1c181f2b39",
+        "title": "temario-02-n5-n4.md#N5-11",
+        "url": "temario-02-n5-n4.md#N5-11",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n5.d02.aru-iru; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d02.l08.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Nombra un edificio como referencia para indicar una ubicación.",
+          "Nombra una escalera o conjunto de escalones dentro de un edificio.",
+          "Señala el lugar próximo a quien habla."
+        ],
+        "itemIds": [
+          "word.n5.d02.tatemono",
+          "word.n5.d02.kaidan",
+          "word.n5.d02.koko"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d02.tatemono.lexical-meaning-retrieval",
+          "obj.word.n5.d02.tatemono.written-form-production",
+          "obj.word.n5.d02.tatemono.listening-comprehension",
+          "obj.word.n5.d02.kaidan.lexical-meaning-retrieval",
+          "obj.word.n5.d02.kaidan.written-form-production",
+          "obj.word.n5.d02.kaidan.listening-comprehension",
+          "obj.word.n5.d02.koko.lexical-meaning-retrieval",
+          "obj.word.n5.d02.koko.written-form-production",
+          "obj.word.n5.d02.koko.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d02.tatemono.1",
+            "itemId": "word.n5.d02.tatemono",
+            "context": "建物",
+            "note": "edificio",
+            "segments": [
+              "建物"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.kaidan.1",
+            "itemId": "word.n5.d02.kaidan",
+            "context": "階段",
+            "note": "escaleras",
+            "segments": [
+              "階段"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.koko.1",
+            "itemId": "word.n5.d02.koko",
+            "context": "ここ",
+            "note": "aquí",
+            "segments": [
+              "ここ"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d02.l08.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Señala el lugar próximo a quien escucha o ya mencionado.",
+          "Señala un lugar alejado tanto de quien habla como de quien escucha."
+        ],
+        "itemIds": [
+          "word.n5.d02.soko",
+          "word.n5.d02.asoko"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d02.soko.lexical-meaning-retrieval",
+          "obj.word.n5.d02.soko.written-form-production",
+          "obj.word.n5.d02.soko.listening-comprehension",
+          "obj.word.n5.d02.asoko.lexical-meaning-retrieval",
+          "obj.word.n5.d02.asoko.written-form-production",
+          "obj.word.n5.d02.asoko.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d02.soko.1",
+            "itemId": "word.n5.d02.soko",
+            "context": "そこ",
+            "note": "ahí",
+            "segments": [
+              "そこ"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.asoko.1",
+            "itemId": "word.n5.d02.asoko",
+            "context": "あそこ",
+            "note": "allí / allá",
+            "segments": [
+              "あそこ"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d02.l08.grammar.pat.n5.d02.aru-iru",
+        "kind": "explanation",
+        "title": "N に N が あります／います",
+        "paragraphs": [
+          "あります se usa con cosas y lugares; います se usa con personas y animales.",
+          "En forma cortés no pasada, ある e いる aparecen como あります e います.",
+          "No intercambies あります e います según el lugar: la elección depende del tipo de referente."
+        ],
+        "itemIds": [
+          "pat.n5.d02.aru-iru"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n5.d02.aru-iru.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n5.d02.aru-iru.1",
+            "itemId": "pat.n5.d02.aru-iru",
+            "context": "いえにほんがあります。",
+            "note": "Hay un libro en la casa.",
+            "segments": [
+              "いえ",
+              "に",
+              "ほん",
+              "が",
+              "あります。"
+            ]
+          },
+          {
+            "id": "ex.pat.n5.d02.aru-iru.2",
+            "itemId": "pat.n5.d02.aru-iru",
+            "context": "いえにねこがいます。",
+            "note": "Hay un gato en la casa.",
+            "segments": [
+              "いえ",
+              "に",
+              "ねこ",
+              "が",
+              "います。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1551 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d02.l03",
+  "lessonContent": {
+    "intro": "Compara las posiciones con objetos concretos; el kanji se presenta con su lectura en cada palabra.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d02.naka",
+      "form": "中",
+      "reading": "なか",
+      "meaning": "dentro / interior",
+      "meanings": [
+        "dentro",
+        "interior",
+        "adentro"
+      ],
+      "forms": [
+        "なか"
+      ],
+      "context": "Con la lectura なか, señala el interior físico de un objeto o lugar.",
+      "source": "JMdict:1423310 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.ue",
+      "form": "上",
+      "reading": "うえ",
+      "meaning": "encima / arriba",
+      "meanings": [
+        "encima",
+        "arriba",
+        "parte superior"
+      ],
+      "forms": [
+        "うえ"
+      ],
+      "context": "Indica la parte superior o la posición encima de un referente.",
+      "source": "JMdict:1352130 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.shita",
+      "form": "下",
+      "reading": "した",
+      "meaning": "debajo / abajo",
+      "meanings": [
+        "debajo",
+        "abajo",
+        "parte inferior"
+      ],
+      "forms": [
+        "した"
+      ],
+      "context": "Indica la parte inferior o la posición debajo de un referente.",
+      "source": "JMdict:1184140 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.mae",
+      "form": "前",
+      "reading": "まえ",
+      "meaning": "delante / antes",
+      "meanings": [
+        "delante",
+        "frente a",
+        "antes"
+      ],
+      "forms": [
+        "まえ"
+      ],
+      "context": "En este bloque expresa la posición delante de un lugar u objeto.",
+      "source": "JMdict:1392580 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.ushiro",
+      "form": "後ろ",
+      "reading": "うしろ",
+      "meaning": "detrás",
+      "meanings": [
+        "detrás",
+        "parte de atrás",
+        "parte posterior"
+      ],
+      "forms": [
+        "うしろ"
+      ],
+      "context": "Indica la parte de atrás o una posición detrás del referente.",
+      "source": "JMdict:1269410 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d02.naka.meaning.guided",
+      "itemId": "word.n5.d02.naka",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.naka.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 中 y escribe su significado.",
+      "stimulus": "中",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.naka.meaning.isolated",
+      "itemId": "word.n5.d02.naka",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.naka.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 中.",
+      "stimulus": "中",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.naka.meaning.context",
+      "itemId": "word.n5.d02.naka",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.naka.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "中",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.naka.form.gloss",
+      "itemId": "word.n5.d02.naka",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.naka.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "dentro / interior",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.naka.form.context",
+      "itemId": "word.n5.d02.naka",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.naka.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "中",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.naka.reading.guided",
+      "itemId": "word.n5.d02.naka",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.naka.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "中",
+      "acceptedAnswers": [
+        "なか"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.naka.reading.isolated",
+      "itemId": "word.n5.d02.naka",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.naka.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "中",
+      "acceptedAnswers": [
+        "なか"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.naka.reading.context",
+      "itemId": "word.n5.d02.naka",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.naka.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "中",
+      "acceptedAnswers": [
+        "なか"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.naka.listening.word",
+      "itemId": "word.n5.d02.naka",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.naka.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.naka",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "dentro",
+        "interior",
+        "adentro"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.naka.listening.example.ex.word.n5.d02.naka.1",
+      "itemId": "word.n5.d02.naka",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.naka.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.naka",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "dentro / interior"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ue.meaning.guided",
+      "itemId": "word.n5.d02.ue",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.ue.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 上 y escribe su significado.",
+      "stimulus": "上",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ue.meaning.isolated",
+      "itemId": "word.n5.d02.ue",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ue.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 上.",
+      "stimulus": "上",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ue.meaning.context",
+      "itemId": "word.n5.d02.ue",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ue.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "上",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ue.form.gloss",
+      "itemId": "word.n5.d02.ue",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ue.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "encima / arriba",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ue.form.context",
+      "itemId": "word.n5.d02.ue",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ue.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "上",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ue.reading.guided",
+      "itemId": "word.n5.d02.ue",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.ue.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "上",
+      "acceptedAnswers": [
+        "うえ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ue.reading.isolated",
+      "itemId": "word.n5.d02.ue",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ue.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "上",
+      "acceptedAnswers": [
+        "うえ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ue.reading.context",
+      "itemId": "word.n5.d02.ue",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ue.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "上",
+      "acceptedAnswers": [
+        "うえ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ue.listening.word",
+      "itemId": "word.n5.d02.ue",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ue.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.ue",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "encima",
+        "arriba",
+        "parte superior"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ue.listening.example.ex.word.n5.d02.ue.1",
+      "itemId": "word.n5.d02.ue",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ue.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.ue",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "encima / arriba"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.shita.meaning.guided",
+      "itemId": "word.n5.d02.shita",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.shita.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 下 y escribe su significado.",
+      "stimulus": "下",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.shita.meaning.isolated",
+      "itemId": "word.n5.d02.shita",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.shita.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 下.",
+      "stimulus": "下",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.shita.meaning.context",
+      "itemId": "word.n5.d02.shita",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.shita.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "下",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.shita.form.gloss",
+      "itemId": "word.n5.d02.shita",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.shita.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "debajo / abajo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.shita.form.context",
+      "itemId": "word.n5.d02.shita",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.shita.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "下",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.shita.reading.guided",
+      "itemId": "word.n5.d02.shita",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.shita.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "下",
+      "acceptedAnswers": [
+        "した"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.shita.reading.isolated",
+      "itemId": "word.n5.d02.shita",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.shita.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "下",
+      "acceptedAnswers": [
+        "した"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.shita.reading.context",
+      "itemId": "word.n5.d02.shita",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.shita.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "下",
+      "acceptedAnswers": [
+        "した"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.shita.listening.word",
+      "itemId": "word.n5.d02.shita",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.shita.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.shita",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "debajo",
+        "abajo",
+        "parte inferior"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.shita.listening.example.ex.word.n5.d02.shita.1",
+      "itemId": "word.n5.d02.shita",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.shita.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.shita",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "debajo / abajo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mae.meaning.guided",
+      "itemId": "word.n5.d02.mae",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.mae.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 前 y escribe su significado.",
+      "stimulus": "前",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mae.meaning.isolated",
+      "itemId": "word.n5.d02.mae",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mae.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 前.",
+      "stimulus": "前",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mae.meaning.context",
+      "itemId": "word.n5.d02.mae",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mae.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "前",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mae.form.gloss",
+      "itemId": "word.n5.d02.mae",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mae.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "delante / antes",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mae.form.context",
+      "itemId": "word.n5.d02.mae",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mae.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "前",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mae.reading.guided",
+      "itemId": "word.n5.d02.mae",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.mae.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "前",
+      "acceptedAnswers": [
+        "まえ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mae.reading.isolated",
+      "itemId": "word.n5.d02.mae",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mae.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "前",
+      "acceptedAnswers": [
+        "まえ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mae.reading.context",
+      "itemId": "word.n5.d02.mae",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mae.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "前",
+      "acceptedAnswers": [
+        "まえ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mae.listening.word",
+      "itemId": "word.n5.d02.mae",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mae.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.mae",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "delante",
+        "frente a",
+        "antes"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.mae.listening.example.ex.word.n5.d02.mae.1",
+      "itemId": "word.n5.d02.mae",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.mae.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.mae",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "delante / antes"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ushiro.meaning.guided",
+      "itemId": "word.n5.d02.ushiro",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.ushiro.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 後ろ y escribe su significado.",
+      "stimulus": "後ろ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ushiro.meaning.isolated",
+      "itemId": "word.n5.d02.ushiro",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ushiro.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 後ろ.",
+      "stimulus": "後ろ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ushiro.meaning.context",
+      "itemId": "word.n5.d02.ushiro",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ushiro.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "後ろ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ushiro.form.gloss",
+      "itemId": "word.n5.d02.ushiro",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ushiro.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "detrás",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ushiro.form.context",
+      "itemId": "word.n5.d02.ushiro",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ushiro.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "後ろ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ushiro.reading.guided",
+      "itemId": "word.n5.d02.ushiro",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.ushiro.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "後ろ",
+      "acceptedAnswers": [
+        "うしろ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ushiro.reading.isolated",
+      "itemId": "word.n5.d02.ushiro",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ushiro.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "後ろ",
+      "acceptedAnswers": [
+        "うしろ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ushiro.reading.context",
+      "itemId": "word.n5.d02.ushiro",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ushiro.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "後ろ",
+      "acceptedAnswers": [
+        "うしろ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ushiro.listening.word",
+      "itemId": "word.n5.d02.ushiro",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ushiro.listening-comprehension",
+      "audioRef": "audio.n5.d02.word.ushiro",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "detrás",
+        "parte de atrás",
+        "parte posterior"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.ushiro.listening.example.ex.word.n5.d02.ushiro.1",
+      "itemId": "word.n5.d02.ushiro",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.ushiro.listening-comprehension",
+      "audioRef": "audio.n5.d02.example.ushiro",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "detrás"
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d02.naka.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.naka",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d02.naka."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d02.naka."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.naka.written-form-production",
+      "itemId": "word.n5.d02.naka",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.naka.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 中 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.naka.kana-structure-retrieval",
+      "itemId": "word.n5.d02.naka",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d02.naka."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d02.naka."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.naka.listening-comprehension",
+      "itemId": "word.n5.d02.naka",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.naka.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 中 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.ue.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.ue",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d02.ue."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d02.ue."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.ue.written-form-production",
+      "itemId": "word.n5.d02.ue",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.ue.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 上 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.ue.kana-structure-retrieval",
+      "itemId": "word.n5.d02.ue",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d02.ue."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d02.ue."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.ue.listening-comprehension",
+      "itemId": "word.n5.d02.ue",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.ue.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 上 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.shita.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.shita",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d02.shita."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d02.shita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.shita.written-form-production",
+      "itemId": "word.n5.d02.shita",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.shita.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 下 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.shita.kana-structure-retrieval",
+      "itemId": "word.n5.d02.shita",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d02.shita."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d02.shita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.shita.listening-comprehension",
+      "itemId": "word.n5.d02.shita",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.shita.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 下 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.mae.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.mae",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d02.mae."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d02.mae."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.mae.written-form-production",
+      "itemId": "word.n5.d02.mae",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.mae.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 前 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.mae.kana-structure-retrieval",
+      "itemId": "word.n5.d02.mae",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d02.mae."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d02.mae."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.mae.listening-comprehension",
+      "itemId": "word.n5.d02.mae",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.mae.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 前 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.ushiro.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.ushiro",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d02.ushiro."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d02.ushiro."
+        },
+        {
+          "objectiveId": "obj.kana.ro.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ro antes de word.n5.d02.ushiro."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.ushiro.written-form-production",
+      "itemId": "word.n5.d02.ushiro",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.ushiro.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 後ろ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.ushiro.kana-structure-retrieval",
+      "itemId": "word.n5.d02.ushiro",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d02.ushiro."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d02.ushiro."
+        },
+        {
+          "objectiveId": "obj.kana.ro.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ro antes de word.n5.d02.ushiro."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.ushiro.listening-comprehension",
+      "itemId": "word.n5.d02.ushiro",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.ushiro.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 後ろ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d02.l03",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1423310",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 中; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 上; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 下; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 前; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 後ろ; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d02.l03.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Con la lectura なか, señala el interior físico de un objeto o lugar.",
+          "Indica la parte superior o la posición encima de un referente.",
+          "Indica la parte inferior o la posición debajo de un referente."
+        ],
+        "itemIds": [
+          "word.n5.d02.naka",
+          "word.n5.d02.ue",
+          "word.n5.d02.shita"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d02.naka.lexical-meaning-retrieval",
+          "obj.word.n5.d02.naka.written-form-production",
+          "obj.word.n5.d02.naka.kana-structure-retrieval",
+          "obj.word.n5.d02.naka.listening-comprehension",
+          "obj.word.n5.d02.ue.lexical-meaning-retrieval",
+          "obj.word.n5.d02.ue.written-form-production",
+          "obj.word.n5.d02.ue.kana-structure-retrieval",
+          "obj.word.n5.d02.ue.listening-comprehension",
+          "obj.word.n5.d02.shita.lexical-meaning-retrieval",
+          "obj.word.n5.d02.shita.written-form-production",
+          "obj.word.n5.d02.shita.kana-structure-retrieval",
+          "obj.word.n5.d02.shita.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d02.naka.1",
+            "itemId": "word.n5.d02.naka",
+            "context": "中",
+            "note": "dentro / interior",
+            "segments": [
+              "中"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.ue.1",
+            "itemId": "word.n5.d02.ue",
+            "context": "上",
+            "note": "encima / arriba",
+            "segments": [
+              "上"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.shita.1",
+            "itemId": "word.n5.d02.shita",
+            "context": "下",
+            "note": "debajo / abajo",
+            "segments": [
+              "下"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d02.l03.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "En este bloque expresa la posición delante de un lugar u objeto.",
+          "Indica la parte de atrás o una posición detrás del referente."
+        ],
+        "itemIds": [
+          "word.n5.d02.mae",
+          "word.n5.d02.ushiro"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d02.mae.lexical-meaning-retrieval",
+          "obj.word.n5.d02.mae.written-form-production",
+          "obj.word.n5.d02.mae.kana-structure-retrieval",
+          "obj.word.n5.d02.mae.listening-comprehension",
+          "obj.word.n5.d02.ushiro.lexical-meaning-retrieval",
+          "obj.word.n5.d02.ushiro.written-form-production",
+          "obj.word.n5.d02.ushiro.kana-structure-retrieval",
+          "obj.word.n5.d02.ushiro.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d02.mae.1",
+            "itemId": "word.n5.d02.mae",
+            "context": "前",
+            "note": "delante / antes",
+            "segments": [
+              "前"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.ushiro.1",
+            "itemId": "word.n5.d02.ushiro",
+            "context": "後ろ",
+            "note": "detrás",
+            "segments": [
+              "後ろ"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

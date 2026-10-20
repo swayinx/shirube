@@ -14,15 +14,16 @@ const runtimeCatalog = await server.ssrLoadModule('/src/course/catalog-runtime.t
 await server.close();
 const sources = [numbers, time, journeys];
 const expectedLessons = sources.flatMap(source => source.lessons);
-const d01LessonIds = contentBatches.lessons.map(lesson => lesson.id);
-const d01UnitId = contentBatches.units[0]?.id;
+const contentBatchSequence = contentBatches.units.flatMap(unit => [
+  ...unit.lessons,
+  `review.unit.${unit.id}`,
+]);
 const catalogPosition = new Map(runtimeCatalog.lessons.map((lesson, position) => [lesson.id, position]));
-assert.ok(runtimeCatalog.lessons.length >= 162 + d01LessonIds.length + 1, 'conserva el prefijo integrado y agrega el piloto D01');
+assert.ok(runtimeCatalog.lessons.length >= 162 + contentBatchSequence.length, 'conserva el prefijo integrado y agrega dominios con sus repasos');
 assert.equal(catalogPosition.get('lesson.n4sf.past'), 142, 'el ID N4 final debe conservar su posición');
 assert.ok(expectedLessons.every(lesson => catalogPosition.get(lesson.id) >= 144), 'N5.05/N5.06 deben añadirse después del prefijo N4');
 assert.deepEqual(sources.map(source => catalogPosition.get(`review.unit.${source.units[0].id}`)), [152,153,161], 'los IDs históricos conservan su orden; el repaso del paquete nuevo se anexa al final');
-assert.deepEqual(d01LessonIds.map(id => catalogPosition.get(id)), d01LessonIds.map((_, index) => 162 + index), 'el piloto D01 se anexa después del prefijo de Session v1');
-assert.equal(catalogPosition.get(`review.unit.${d01UnitId}`), 162 + d01LessonIds.length, 'el repaso D01 sigue a sus lecciones');
+assert.deepEqual(contentBatchSequence.map(id => catalogPosition.get(id)), contentBatchSequence.map((_, index) => 162 + index), 'cada dominio se anexa con sus lecciones y repaso en orden');
 const routeIds = index.learningPathLessonIds;
 const assertRouteSequence = (ids, message) => {
   const start = routeIds.indexOf(ids[0]);

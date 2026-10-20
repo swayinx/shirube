@@ -334,8 +334,15 @@ const journeyUnits = n5SmallUnits.filter(unit => unit.id === 'ud.n5.journeys-act
 const journeyLessons = n5SmallLessons.filter(lesson => journeyLessonIds.has(lesson.id));
 lessons.push(...journeyLessons);
 lessons.push(...buildUnitReviews(journeyUnits, journeyLessons, objectives, items).filter(lesson => lesson.id === 'review.unit.ud.n5.journeys-action-place'));
-const contentBatchUnitIds = new Set(contentBatch.units.map(unit => unit.id));
-lessons.push(...contentBatch.lessons, ...generatedReviewLessons.filter(lesson => contentBatchUnitIds.has(lesson.reviewForUnitId ?? '')));
+const contentBatchLessonById = new Map(contentBatch.lessons.map(lesson => [lesson.id, lesson]));
+for (const unit of contentBatch.units) {
+  lessons.push(...unit.lessons.flatMap(lessonId => {
+    const lesson = contentBatchLessonById.get(lessonId);
+    return lesson ? [lesson] : [];
+  }));
+  const review = generatedReviewLessons.find(lesson => lesson.reviewForUnitId === unit.id);
+  if (review) lessons.push(review);
+}
 const coverAssignmentByTarget = new Map((contentBatch.coverAssignments ?? []).map(cover => [cover.targetId, cover]));
 for (const unit of didacticUnits) {
   const cover = coverAssignmentByTarget.get(unit.id);
