@@ -68,6 +68,20 @@ function runFixtureChecks(validateContentBatchSet, catalog) {
   cyclicGrammar.patterns[0].prerequisiteIds.push('pattern.fixture.a');
   const cyclic = validateContentBatchSet([lexFile], [{ ...grammarFile, data: cyclicGrammar }], catalog);
   assert(cyclic.some(error => error.message.includes('ciclo detectado')), 'la fixture negativa debe rechazar ciclos');
+  const aliasCatalog = {
+    ...catalog,
+    items: [...catalog.items, { id: 'word.fixture.canonical', form: 'あ', reading: 'あ' }],
+  };
+  const aliasLexicon = structuredClone(lexiconFixture);
+  aliasLexicon.entries[0] = { ...aliasLexicon.entries[0], id: 'word.fixture.alias', reusesCanonicalItemId: 'word.fixture.canonical' };
+  const aliasGrammar = structuredClone(grammarFixture);
+  aliasGrammar.patterns[0].prerequisiteIds[0] = 'word.fixture.canonical';
+  const aliasResult = validateContentBatchSet(
+    [{ ...lexFile, data: aliasLexicon }],
+    [{ ...grammarFile, data: aliasGrammar }],
+    aliasCatalog,
+  );
+  assert.deepEqual(aliasResult, [], `fixture de alias canónico: ${JSON.stringify(aliasResult)}`);
   process.stdout.write('Fixtures: positiva aceptada; schema, referencia desconocida y ciclo rechazados con diagnóstico.\n');
 }
 

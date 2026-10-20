@@ -1,0 +1,1550 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d05.l01",
+  "lessonContent": {
+    "intro": "Relaciona cada palabra con la comida o el momento al que se refiere.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d05.gohan",
+      "form": "ご飯",
+      "reading": "ごはん",
+      "meaning": "arroz cocido; comida",
+      "meanings": [
+        "arroz cocido; comida"
+      ],
+      "forms": [
+        "ごはん"
+      ],
+      "context": "Arroz ya cocido o comida; no equivale al grano 米.",
+      "source": "JMdict:1270590 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.shokuji",
+      "form": "食事",
+      "reading": "しょくじ",
+      "meaning": "comida; acto de comer",
+      "meanings": [
+        "comida",
+        "ingesta",
+        "acto de comer"
+      ],
+      "forms": [
+        "しょくじ"
+      ],
+      "context": "Comida entendida como ocasión o acto de comer.",
+      "source": "JMdict:1358490 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.asagohan",
+      "form": "朝ご飯",
+      "reading": "あさごはん",
+      "meaning": "desayuno",
+      "meanings": [
+        "desayuno"
+      ],
+      "forms": [
+        "あさごはん"
+      ],
+      "context": "Nombre cotidiano del desayuno; literalmente, comida de la mañana.",
+      "source": "JMdict:1586330 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.hirugohan",
+      "form": "昼ご飯",
+      "reading": "ひるごはん",
+      "meaning": "almuerzo",
+      "meanings": [
+        "almuerzo"
+      ],
+      "forms": [
+        "ひるごはん"
+      ],
+      "context": "Comida del mediodía; en español peruano, almuerzo.",
+      "source": "JMdict:1602340 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.bangohan",
+      "form": "晩ご飯",
+      "reading": "ばんごはん",
+      "meaning": "cena",
+      "meanings": [
+        "cena"
+      ],
+      "forms": [
+        "ばんごはん"
+      ],
+      "context": "Comida de la tarde-noche; forma cotidiana de cena.",
+      "source": "JMdict:1601340 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d05.gohan.meaning.guided",
+      "itemId": "word.n5.d05.gohan",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.gohan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa ご飯 y escribe su significado.",
+      "stimulus": "ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gohan.meaning.isolated",
+      "itemId": "word.n5.d05.gohan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gohan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ご飯.",
+      "stimulus": "ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gohan.meaning.context",
+      "itemId": "word.n5.d05.gohan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gohan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gohan.form.gloss",
+      "itemId": "word.n5.d05.gohan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gohan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "arroz cocido; comida",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gohan.form.context",
+      "itemId": "word.n5.d05.gohan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gohan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gohan.reading.guided",
+      "itemId": "word.n5.d05.gohan",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.gohan.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "ご飯",
+      "acceptedAnswers": [
+        "ごはん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gohan.reading.isolated",
+      "itemId": "word.n5.d05.gohan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gohan.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "ご飯",
+      "acceptedAnswers": [
+        "ごはん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gohan.reading.context",
+      "itemId": "word.n5.d05.gohan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gohan.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "ご飯",
+      "acceptedAnswers": [
+        "ごはん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gohan.listening.word",
+      "itemId": "word.n5.d05.gohan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gohan.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.gohan",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "arroz cocido; comida"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gohan.listening.example.ex.word.n5.d05.gohan.1",
+      "itemId": "word.n5.d05.gohan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gohan.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.gohan",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "arroz cocido; comida"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shokuji.meaning.guided",
+      "itemId": "word.n5.d05.shokuji",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.shokuji.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 食事 y escribe su significado.",
+      "stimulus": "食事",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shokuji.meaning.isolated",
+      "itemId": "word.n5.d05.shokuji",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.shokuji.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 食事.",
+      "stimulus": "食事",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shokuji.meaning.context",
+      "itemId": "word.n5.d05.shokuji",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.shokuji.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "食事",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shokuji.form.gloss",
+      "itemId": "word.n5.d05.shokuji",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.shokuji.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "comida; acto de comer",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shokuji.form.context",
+      "itemId": "word.n5.d05.shokuji",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.shokuji.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "食事",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shokuji.reading.guided",
+      "itemId": "word.n5.d05.shokuji",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.shokuji.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "食事",
+      "acceptedAnswers": [
+        "しょくじ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shokuji.reading.isolated",
+      "itemId": "word.n5.d05.shokuji",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.shokuji.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "食事",
+      "acceptedAnswers": [
+        "しょくじ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shokuji.reading.context",
+      "itemId": "word.n5.d05.shokuji",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.shokuji.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "食事",
+      "acceptedAnswers": [
+        "しょくじ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shokuji.listening.word",
+      "itemId": "word.n5.d05.shokuji",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.shokuji.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.shokuji",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "comida",
+        "ingesta",
+        "acto de comer"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shokuji.listening.example.ex.word.n5.d05.shokuji.1",
+      "itemId": "word.n5.d05.shokuji",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.shokuji.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.shokuji",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "comida; acto de comer"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.asagohan.meaning.guided",
+      "itemId": "word.n5.d05.asagohan",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.asagohan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 朝ご飯 y escribe su significado.",
+      "stimulus": "朝ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.asagohan.meaning.isolated",
+      "itemId": "word.n5.d05.asagohan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.asagohan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 朝ご飯.",
+      "stimulus": "朝ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.asagohan.meaning.context",
+      "itemId": "word.n5.d05.asagohan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.asagohan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "朝ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.asagohan.form.gloss",
+      "itemId": "word.n5.d05.asagohan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.asagohan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "desayuno",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.asagohan.form.context",
+      "itemId": "word.n5.d05.asagohan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.asagohan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "朝ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.asagohan.reading.guided",
+      "itemId": "word.n5.d05.asagohan",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.asagohan.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "朝ご飯",
+      "acceptedAnswers": [
+        "あさごはん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.asagohan.reading.isolated",
+      "itemId": "word.n5.d05.asagohan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.asagohan.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "朝ご飯",
+      "acceptedAnswers": [
+        "あさごはん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.asagohan.reading.context",
+      "itemId": "word.n5.d05.asagohan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.asagohan.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "朝ご飯",
+      "acceptedAnswers": [
+        "あさごはん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.asagohan.listening.word",
+      "itemId": "word.n5.d05.asagohan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.asagohan.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.asagohan",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "desayuno"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.asagohan.listening.example.ex.word.n5.d05.asagohan.1",
+      "itemId": "word.n5.d05.asagohan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.asagohan.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.asagohan",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "desayuno"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.hirugohan.meaning.guided",
+      "itemId": "word.n5.d05.hirugohan",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.hirugohan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 昼ご飯 y escribe su significado.",
+      "stimulus": "昼ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.hirugohan.meaning.isolated",
+      "itemId": "word.n5.d05.hirugohan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.hirugohan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 昼ご飯.",
+      "stimulus": "昼ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.hirugohan.meaning.context",
+      "itemId": "word.n5.d05.hirugohan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.hirugohan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "昼ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.hirugohan.form.gloss",
+      "itemId": "word.n5.d05.hirugohan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.hirugohan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "almuerzo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.hirugohan.form.context",
+      "itemId": "word.n5.d05.hirugohan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.hirugohan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "昼ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.hirugohan.reading.guided",
+      "itemId": "word.n5.d05.hirugohan",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.hirugohan.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "昼ご飯",
+      "acceptedAnswers": [
+        "ひるごはん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.hirugohan.reading.isolated",
+      "itemId": "word.n5.d05.hirugohan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.hirugohan.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "昼ご飯",
+      "acceptedAnswers": [
+        "ひるごはん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.hirugohan.reading.context",
+      "itemId": "word.n5.d05.hirugohan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.hirugohan.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "昼ご飯",
+      "acceptedAnswers": [
+        "ひるごはん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.hirugohan.listening.word",
+      "itemId": "word.n5.d05.hirugohan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.hirugohan.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.hirugohan",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "almuerzo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.hirugohan.listening.example.ex.word.n5.d05.hirugohan.1",
+      "itemId": "word.n5.d05.hirugohan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.hirugohan.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.hirugohan",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "almuerzo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.bangohan.meaning.guided",
+      "itemId": "word.n5.d05.bangohan",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.bangohan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 晩ご飯 y escribe su significado.",
+      "stimulus": "晩ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.bangohan.meaning.isolated",
+      "itemId": "word.n5.d05.bangohan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.bangohan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 晩ご飯.",
+      "stimulus": "晩ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.bangohan.meaning.context",
+      "itemId": "word.n5.d05.bangohan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.bangohan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "晩ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.bangohan.form.gloss",
+      "itemId": "word.n5.d05.bangohan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.bangohan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cena",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.bangohan.form.context",
+      "itemId": "word.n5.d05.bangohan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.bangohan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "晩ご飯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.bangohan.listening.word",
+      "itemId": "word.n5.d05.bangohan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.bangohan.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.bangohan",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cena"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.bangohan.listening.example.ex.word.n5.d05.bangohan.1",
+      "itemId": "word.n5.d05.bangohan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.bangohan.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.bangohan",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cena"
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d05.gohan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.gohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d05.gohan."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d05.gohan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.gohan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.gohan.written-form-production",
+      "itemId": "word.n5.d05.gohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.gohan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ご飯 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.gohan.kana-structure-retrieval",
+      "itemId": "word.n5.d05.gohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d05.gohan."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d05.gohan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.gohan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.gohan.listening-comprehension",
+      "itemId": "word.n5.d05.gohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.gohan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de ご飯 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.shokuji.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.shokuji",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n5.d05.shokuji."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d05.shokuji."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de word.n5.d05.shokuji."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.shokuji.written-form-production",
+      "itemId": "word.n5.d05.shokuji",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.shokuji.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 食事 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.shokuji.kana-structure-retrieval",
+      "itemId": "word.n5.d05.shokuji",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n5.d05.shokuji."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d05.shokuji."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de word.n5.d05.shokuji."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.shokuji.listening-comprehension",
+      "itemId": "word.n5.d05.shokuji",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.shokuji.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 食事 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.asagohan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.asagohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d05.asagohan."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d05.asagohan."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d05.asagohan."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d05.asagohan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.asagohan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.asagohan.written-form-production",
+      "itemId": "word.n5.d05.asagohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.asagohan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 朝ご飯 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.asagohan.kana-structure-retrieval",
+      "itemId": "word.n5.d05.asagohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d05.asagohan."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d05.asagohan."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d05.asagohan."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d05.asagohan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.asagohan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.asagohan.listening-comprehension",
+      "itemId": "word.n5.d05.asagohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.asagohan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 朝ご飯 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.hirugohan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.hirugohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n5.d05.hirugohan."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d05.hirugohan."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d05.hirugohan."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d05.hirugohan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.hirugohan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.hirugohan.written-form-production",
+      "itemId": "word.n5.d05.hirugohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.hirugohan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 昼ご飯 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.hirugohan.kana-structure-retrieval",
+      "itemId": "word.n5.d05.hirugohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n5.d05.hirugohan."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d05.hirugohan."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d05.hirugohan."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d05.hirugohan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.hirugohan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.hirugohan.listening-comprehension",
+      "itemId": "word.n5.d05.hirugohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.hirugohan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 昼ご飯 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.bangohan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.bangohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n5.d05.bangohan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.bangohan."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d05.bangohan."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d05.bangohan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.bangohan.written-form-production",
+      "itemId": "word.n5.d05.bangohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.bangohan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 晩ご飯 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.bangohan.listening-comprehension",
+      "itemId": "word.n5.d05.bangohan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.bangohan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 晩ご飯 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d05.l01",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1270590",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para ご飯; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 食事; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 朝ご飯; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 昼ご飯; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 晩ご飯; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d05.l01.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Arroz ya cocido o comida; no equivale al grano 米.",
+          "Comida entendida como ocasión o acto de comer.",
+          "Nombre cotidiano del desayuno; literalmente, comida de la mañana."
+        ],
+        "itemIds": [
+          "word.n5.d05.gohan",
+          "word.n5.d05.shokuji",
+          "word.n5.d05.asagohan"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.gohan.lexical-meaning-retrieval",
+          "obj.word.n5.d05.gohan.written-form-production",
+          "obj.word.n5.d05.gohan.kana-structure-retrieval",
+          "obj.word.n5.d05.gohan.listening-comprehension",
+          "obj.word.n5.d05.shokuji.lexical-meaning-retrieval",
+          "obj.word.n5.d05.shokuji.written-form-production",
+          "obj.word.n5.d05.shokuji.kana-structure-retrieval",
+          "obj.word.n5.d05.shokuji.listening-comprehension",
+          "obj.word.n5.d05.asagohan.lexical-meaning-retrieval",
+          "obj.word.n5.d05.asagohan.written-form-production",
+          "obj.word.n5.d05.asagohan.kana-structure-retrieval",
+          "obj.word.n5.d05.asagohan.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d05.gohan.1",
+            "itemId": "word.n5.d05.gohan",
+            "context": "ご飯",
+            "note": "arroz cocido; comida",
+            "segments": [
+              "ご飯"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.shokuji.1",
+            "itemId": "word.n5.d05.shokuji",
+            "context": "食事",
+            "note": "comida; acto de comer",
+            "segments": [
+              "食事"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.asagohan.1",
+            "itemId": "word.n5.d05.asagohan",
+            "context": "朝ご飯",
+            "note": "desayuno",
+            "segments": [
+              "朝ご飯"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d05.l01.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Comida del mediodía; en español peruano, almuerzo.",
+          "Comida de la tarde-noche; forma cotidiana de cena."
+        ],
+        "itemIds": [
+          "word.n5.d05.hirugohan",
+          "word.n5.d05.bangohan"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.hirugohan.lexical-meaning-retrieval",
+          "obj.word.n5.d05.hirugohan.written-form-production",
+          "obj.word.n5.d05.hirugohan.kana-structure-retrieval",
+          "obj.word.n5.d05.hirugohan.listening-comprehension",
+          "obj.word.n5.d05.bangohan.lexical-meaning-retrieval",
+          "obj.word.n5.d05.bangohan.written-form-production",
+          "obj.word.n5.d05.bangohan.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d05.hirugohan.1",
+            "itemId": "word.n5.d05.hirugohan",
+            "context": "昼ご飯",
+            "note": "almuerzo",
+            "segments": [
+              "昼ご飯"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.bangohan.1",
+            "itemId": "word.n5.d05.bangohan",
+            "context": "晩ご飯",
+            "note": "cena",
+            "segments": [
+              "晩ご飯"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

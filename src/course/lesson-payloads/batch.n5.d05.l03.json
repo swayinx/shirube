@@ -1,0 +1,1267 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d05.l03",
+  "lessonContent": {
+    "intro": "Agrupa las palabras por categoría sin inferir que todas las verduras tienen una sola forma de preparación.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d05.yasai",
+      "form": "野菜",
+      "reading": "やさい",
+      "meaning": "verduras",
+      "meanings": [
+        "verduras",
+        "vegetales"
+      ],
+      "forms": [
+        "やさい"
+      ],
+      "context": "Alimentos vegetales en el sentido culinario; JMdict registra otros sentidos que no se enseñan aquí.",
+      "source": "JMdict:1537370 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.kudamono",
+      "form": "果物",
+      "reading": "くだもの",
+      "meaning": "fruta",
+      "meanings": [
+        "fruta",
+        "frutas"
+      ],
+      "forms": [
+        "くだもの"
+      ],
+      "context": "Fruta como categoría de alimentos.",
+      "source": "JMdict:1193060 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.ringo",
+      "form": "りんご",
+      "reading": "りんご",
+      "meaning": "manzana",
+      "meanings": [
+        "manzana"
+      ],
+      "context": "Fruta de uso frecuente; se escribe aquí en kana.",
+      "source": "JMdict:1555480 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.ichigo",
+      "form": "いちご",
+      "reading": "いちご",
+      "meaning": "fresa",
+      "meanings": [
+        "fresa",
+        "frutilla"
+      ],
+      "context": "Fruta roja pequeña; se escribe aquí en kana.",
+      "source": "JMdict:1571460 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.mikan",
+      "form": "みかん",
+      "reading": "みかん",
+      "meaning": "mandarina",
+      "meanings": [
+        "mandarina",
+        "clementina"
+      ],
+      "context": "Cítrico común; el término cotidiano suele escribirse en kana.",
+      "source": "JMdict:1528410 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d04.amai",
+      "form": "甘い",
+      "reading": "あまい",
+      "meaning": "dulce",
+      "meanings": [
+        "dulce"
+      ],
+      "forms": [
+        "あまい"
+      ],
+      "context": "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+      "source": "JMdict:1213400 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d05.yasai.meaning.guided",
+      "itemId": "word.n5.d05.yasai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.yasai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 野菜 y escribe su significado.",
+      "stimulus": "野菜",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasai.meaning.isolated",
+      "itemId": "word.n5.d05.yasai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.yasai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 野菜.",
+      "stimulus": "野菜",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasai.meaning.context",
+      "itemId": "word.n5.d05.yasai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.yasai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "野菜",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasai.form.gloss",
+      "itemId": "word.n5.d05.yasai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.yasai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "verduras",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasai.form.context",
+      "itemId": "word.n5.d05.yasai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.yasai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "野菜",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasai.reading.guided",
+      "itemId": "word.n5.d05.yasai",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.yasai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "野菜",
+      "acceptedAnswers": [
+        "やさい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasai.reading.isolated",
+      "itemId": "word.n5.d05.yasai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.yasai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "野菜",
+      "acceptedAnswers": [
+        "やさい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasai.reading.context",
+      "itemId": "word.n5.d05.yasai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.yasai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "野菜",
+      "acceptedAnswers": [
+        "やさい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasai.listening.word",
+      "itemId": "word.n5.d05.yasai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.yasai.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.yasai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "verduras",
+        "vegetales"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasai.listening.example.ex.word.n5.d05.yasai.1",
+      "itemId": "word.n5.d05.yasai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.yasai.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.yasai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "verduras"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.kudamono.meaning.guided",
+      "itemId": "word.n5.d05.kudamono",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.kudamono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 果物 y escribe su significado.",
+      "stimulus": "果物",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.kudamono.meaning.isolated",
+      "itemId": "word.n5.d05.kudamono",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kudamono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 果物.",
+      "stimulus": "果物",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.kudamono.meaning.context",
+      "itemId": "word.n5.d05.kudamono",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kudamono.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "果物",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.kudamono.form.gloss",
+      "itemId": "word.n5.d05.kudamono",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kudamono.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "fruta",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.kudamono.form.context",
+      "itemId": "word.n5.d05.kudamono",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kudamono.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "果物",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.kudamono.listening.word",
+      "itemId": "word.n5.d05.kudamono",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kudamono.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.kudamono",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "fruta",
+        "frutas"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.kudamono.listening.example.ex.word.n5.d05.kudamono.1",
+      "itemId": "word.n5.d05.kudamono",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kudamono.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.kudamono",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "fruta"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.ringo.meaning.guided",
+      "itemId": "word.n5.d05.ringo",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.ringo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa りんご y escribe su significado.",
+      "stimulus": "りんご",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.ringo.meaning.isolated",
+      "itemId": "word.n5.d05.ringo",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.ringo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de りんご.",
+      "stimulus": "りんご",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.ringo.meaning.context",
+      "itemId": "word.n5.d05.ringo",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.ringo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "りんご",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.ringo.form.gloss",
+      "itemId": "word.n5.d05.ringo",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.ringo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "manzana",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.ringo.form.context",
+      "itemId": "word.n5.d05.ringo",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.ringo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "りんご",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.ringo.listening.word",
+      "itemId": "word.n5.d05.ringo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.ringo.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.ringo",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "manzana"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.ringo.listening.example.ex.word.n5.d05.ringo.1",
+      "itemId": "word.n5.d05.ringo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.ringo.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.ringo",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "manzana"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.ichigo.meaning.guided",
+      "itemId": "word.n5.d05.ichigo",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.ichigo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa いちご y escribe su significado.",
+      "stimulus": "いちご",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.ichigo.meaning.isolated",
+      "itemId": "word.n5.d05.ichigo",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.ichigo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de いちご.",
+      "stimulus": "いちご",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.ichigo.meaning.context",
+      "itemId": "word.n5.d05.ichigo",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.ichigo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "いちご",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.ichigo.form.gloss",
+      "itemId": "word.n5.d05.ichigo",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.ichigo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "fresa",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.ichigo.form.context",
+      "itemId": "word.n5.d05.ichigo",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.ichigo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "いちご",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.ichigo.listening.word",
+      "itemId": "word.n5.d05.ichigo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.ichigo.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.ichigo",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "fresa",
+        "frutilla"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.ichigo.listening.example.ex.word.n5.d05.ichigo.1",
+      "itemId": "word.n5.d05.ichigo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.ichigo.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.ichigo",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "fresa"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mikan.meaning.guided",
+      "itemId": "word.n5.d05.mikan",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.mikan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa みかん y escribe su significado.",
+      "stimulus": "みかん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mikan.meaning.isolated",
+      "itemId": "word.n5.d05.mikan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.mikan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de みかん.",
+      "stimulus": "みかん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mikan.meaning.context",
+      "itemId": "word.n5.d05.mikan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.mikan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "みかん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mikan.form.gloss",
+      "itemId": "word.n5.d05.mikan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.mikan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "mandarina",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mikan.form.context",
+      "itemId": "word.n5.d05.mikan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.mikan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "みかん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mikan.listening.word",
+      "itemId": "word.n5.d05.mikan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.mikan.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.mikan",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "mandarina",
+        "clementina"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mikan.listening.example.ex.word.n5.d05.mikan.1",
+      "itemId": "word.n5.d05.mikan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.mikan.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.mikan",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "mandarina"
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d05.yasai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.yasai",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d05.yasai."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d05.yasai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d05.yasai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.yasai.written-form-production",
+      "itemId": "word.n5.d05.yasai",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.yasai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 野菜 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.yasai.kana-structure-retrieval",
+      "itemId": "word.n5.d05.yasai",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d05.yasai."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d05.yasai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d05.yasai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.yasai.listening-comprehension",
+      "itemId": "word.n5.d05.yasai",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.yasai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 野菜 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.kudamono.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.kudamono",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d05.kudamono."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.da antes de word.n5.d05.kudamono."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n5.d05.kudamono."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d05.kudamono."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.kudamono.written-form-production",
+      "itemId": "word.n5.d05.kudamono",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.kudamono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 果物 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.kudamono.listening-comprehension",
+      "itemId": "word.n5.d05.kudamono",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.kudamono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 果物 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.ringo.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.ringo",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d05.ringo."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.ringo."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d05.ringo."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.ringo.written-form-production",
+      "itemId": "word.n5.d05.ringo",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.ringo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de りんご antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.ringo.listening-comprehension",
+      "itemId": "word.n5.d05.ringo",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.ringo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de りんご antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.ichigo.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.ichigo",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d05.ichigo."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d05.ichigo."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d05.ichigo."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.ichigo.written-form-production",
+      "itemId": "word.n5.d05.ichigo",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.ichigo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de いちご antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.ichigo.listening-comprehension",
+      "itemId": "word.n5.d05.ichigo",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.ichigo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de いちご antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.mikan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.mikan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d05.mikan."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d05.mikan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.mikan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.mikan.written-form-production",
+      "itemId": "word.n5.d05.mikan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.mikan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de みかん antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.mikan.listening-comprehension",
+      "itemId": "word.n5.d05.mikan",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.mikan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de みかん antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d05.l03",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1537370",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 野菜; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 果物; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para りんご; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para いちご; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para みかん; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 甘い; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d05.l03.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Alimentos vegetales en el sentido culinario; JMdict registra otros sentidos que no se enseñan aquí.",
+          "Fruta como categoría de alimentos.",
+          "Fruta de uso frecuente; se escribe aquí en kana."
+        ],
+        "itemIds": [
+          "word.n5.d05.yasai",
+          "word.n5.d05.kudamono",
+          "word.n5.d05.ringo"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.yasai.lexical-meaning-retrieval",
+          "obj.word.n5.d05.yasai.written-form-production",
+          "obj.word.n5.d05.yasai.kana-structure-retrieval",
+          "obj.word.n5.d05.yasai.listening-comprehension",
+          "obj.word.n5.d05.kudamono.lexical-meaning-retrieval",
+          "obj.word.n5.d05.kudamono.written-form-production",
+          "obj.word.n5.d05.kudamono.listening-comprehension",
+          "obj.word.n5.d05.ringo.lexical-meaning-retrieval",
+          "obj.word.n5.d05.ringo.written-form-production",
+          "obj.word.n5.d05.ringo.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d05.yasai.1",
+            "itemId": "word.n5.d05.yasai",
+            "context": "野菜",
+            "note": "verduras",
+            "segments": [
+              "野菜"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.kudamono.1",
+            "itemId": "word.n5.d05.kudamono",
+            "context": "果物",
+            "note": "fruta",
+            "segments": [
+              "果物"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.ringo.1",
+            "itemId": "word.n5.d05.ringo",
+            "context": "りんご",
+            "note": "manzana",
+            "segments": [
+              "りんご"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d05.l03.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Fruta roja pequeña; se escribe aquí en kana.",
+          "Cítrico común; el término cotidiano suele escribirse en kana.",
+          "Sabor dulce en un alimento; no se enseña el sentido figurado."
+        ],
+        "itemIds": [
+          "word.n5.d05.ichigo",
+          "word.n5.d05.mikan",
+          "word.n5.d04.amai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.ichigo.lexical-meaning-retrieval",
+          "obj.word.n5.d05.ichigo.written-form-production",
+          "obj.word.n5.d05.ichigo.listening-comprehension",
+          "obj.word.n5.d05.mikan.lexical-meaning-retrieval",
+          "obj.word.n5.d05.mikan.written-form-production",
+          "obj.word.n5.d05.mikan.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d05.ichigo.1",
+            "itemId": "word.n5.d05.ichigo",
+            "context": "いちご",
+            "note": "fresa",
+            "segments": [
+              "いちご"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.mikan.1",
+            "itemId": "word.n5.d05.mikan",
+            "context": "みかん",
+            "note": "mandarina",
+            "segments": [
+              "みかん"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.amai.1",
+            "itemId": "word.n5.d04.amai",
+            "context": "甘い",
+            "note": "dulce",
+            "segments": [
+              "甘い"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

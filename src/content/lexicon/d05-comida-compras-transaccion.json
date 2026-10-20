@@ -1,0 +1,3911 @@
+{
+  "schema": 1,
+  "domainId": "d05-comida-compras-transaccion",
+  "level": "N5",
+  "unitId": "ud.n5.d05.food-shopping-transaction",
+  "unitTitle": "Comida, compras y transacciones",
+  "unitDescription": "Comida cotidiana, pedidos, precios en yenes, compra y pago; retoma números y fórmulas corteses ya enseñados.",
+  "coverTone": "vocabulary",
+  "editorialIds": [
+    "N5.05.1",
+    "N5.05.4",
+    "N5.05.6",
+    "N5.12.4",
+    "N5.22.1",
+    "N5.22.2",
+    "N5.22.3",
+    "N5.22.4",
+    "N5.22.5",
+    "N5.22.6",
+    "N5.23.1",
+    "N5.24.4",
+    "N5.25.5",
+    "N5.25.6",
+    "N5.25.7"
+  ],
+  "lessons": [
+    {
+      "id": "batch.n5.d05.l01",
+      "editorialId": "N5.22.1",
+      "title": "Comidas del día",
+      "description": "Nombra comidas y momentos habituales; diferencia arroz cocido de arroz como ingrediente.",
+      "intro": "Relaciona cada palabra con la comida o el momento al que se refiere."
+    },
+    {
+      "id": "batch.n5.d05.l02",
+      "editorialId": "N5.22.1",
+      "title": "Platos preparados y acompañamientos",
+      "description": "Reconoce comida en caja, bolas de arroz, sopa de miso, acompañamientos y menú fijo.",
+      "intro": "Distingue un plato preparado de los acompañamientos que se sirven con arroz."
+    },
+    {
+      "id": "batch.n5.d05.l03",
+      "editorialId": "N5.22.1",
+      "title": "Frutas y verduras",
+      "description": "Identifica alimentos vegetales y frutas comunes en etiquetas y compras cotidianas.",
+      "intro": "Agrupa las palabras por categoría sin inferir que todas las verduras tienen una sola forma de preparación."
+    },
+    {
+      "id": "batch.n5.d05.l04",
+      "editorialId": "N5.22.1",
+      "title": "Carne, pescado y huevo",
+      "description": "Nombra proteínas comunes y distingue carne general de variedades concretas.",
+      "intro": "Compara el nombre general 肉 con los compuestos que indican el animal."
+    },
+    {
+      "id": "batch.n5.d05.l05",
+      "editorialId": "N5.22.1",
+      "title": "Arroz, condimentos y bebidas",
+      "description": "Lee ingredientes básicos, habla del sabor y reconoce té como bebida.",
+      "intro": "Observa la diferencia entre 米, arroz sin cocinar, y ご飯, arroz cocido o comida."
+    },
+    {
+      "id": "batch.n5.d05.l06",
+      "editorialId": "N5.22.2",
+      "title": "Menú, bebidas y pedidos corteses",
+      "description": "Reconoce comida y bebida, lee un menú y practica una petición breve con をください／お願いします.",
+      "intro": "Elige la expresión según si pides un objeto concreto o haces un pedido cortés."
+    },
+    {
+      "id": "batch.n5.d05.l07",
+      "editorialId": "N5.22.3",
+      "title": "Precio y valoración",
+      "description": "Pregunta el precio con la fórmula ya enseñada y describe costo, sabor y tarifas.",
+      "intro": "Usa 高い y 安い con un precio; 高い también puede significar “alto” en otros contextos."
+    },
+    {
+      "id": "batch.n5.d05.l08",
+      "editorialId": "N5.22.4",
+      "title": "Pago, cambio y recibo",
+      "description": "Distingue dinero, efectivo, pago, cambio, caja y recibo de compra.",
+      "intro": "Relaciona cada término con el momento correspondiente de una transacción."
+    },
+    {
+      "id": "batch.n5.d05.l09",
+      "editorialId": "N5.22.5",
+      "title": "Comprar, vender y consultar disponibilidad",
+      "description": "Nombra compras y productos; pregunta si hay un artículo y reutiliza las preguntas de ubicación de D02.",
+      "intro": "ある expresa existencia o disponibilidad; どこ pregunta por ubicación. No son intercambiables."
+    },
+    {
+      "id": "batch.n5.d05.l10",
+      "editorialId": "N5.22.6",
+      "title": "Cantidades, precios y confirmación del pedido",
+      "description": "Usa ひとつ／ふたつ con objetos contables por ～つ y reconoce una repetición de cantidad para confirmar.",
+      "intro": "Primero expresa la cantidad y el pedido; después escucha si la otra persona repite la cifra."
+    }
+  ],
+  "entries": [
+    {
+      "id": "word.n5.d05.gohan",
+      "lessonId": "batch.n5.d05.l01",
+      "lemma": "ご飯",
+      "reading": "ごはん",
+      "romaji": "gohan",
+      "meaningEs": "arroz cocido; comida",
+      "acceptedMeaningsEs": [
+        "arroz cocido; comida"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "飯",
+          "role": "recognition",
+          "readingInWord": "はん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.go",
+        "kana.ha",
+        "kana.n"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Arroz ya cocido o comida; no equivale al grano 米.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.gohan.1",
+          "ja": "ご飯",
+          "reading": "ごはん",
+          "segments": [
+            "ご飯"
+          ],
+          "es": "arroz cocido; comida",
+          "audioRef": "audio.n5.d05.example.word.gohan"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.gohan",
+      "source": {
+        "lexicon": "JMdict:1270590",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.shokuji",
+      "lessonId": "batch.n5.d05.l01",
+      "lemma": "食事",
+      "reading": "しょくじ",
+      "romaji": "shokuji",
+      "meaningEs": "comida; acto de comer",
+      "acceptedMeaningsEs": [
+        "comida",
+        "ingesta",
+        "acto de comer"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "食",
+          "role": "recognition",
+          "readingInWord": "しょく"
+        },
+        {
+          "char": "事",
+          "role": "exposure",
+          "readingInWord": "じ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.sho",
+        "kana.ku",
+        "kana.ji"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Comida entendida como ocasión o acto de comer.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.shokuji.1",
+          "ja": "食事",
+          "reading": "しょくじ",
+          "segments": [
+            "食事"
+          ],
+          "es": "comida; acto de comer",
+          "audioRef": "audio.n5.d05.example.word.shokuji"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.shokuji",
+      "source": {
+        "lexicon": "JMdict:1358490",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.asagohan",
+      "lessonId": "batch.n5.d05.l01",
+      "lemma": "朝ご飯",
+      "reading": "あさごはん",
+      "romaji": "asagohan",
+      "meaningEs": "desayuno",
+      "acceptedMeaningsEs": [
+        "desayuno"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "朝",
+          "role": "recognition",
+          "readingInWord": "あさ"
+        },
+        {
+          "char": "飯",
+          "role": "recognition",
+          "readingInWord": "はん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.a",
+        "kana.sa",
+        "kana.go",
+        "kana.ha",
+        "kana.n"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Nombre cotidiano del desayuno; literalmente, comida de la mañana.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.asagohan.1",
+          "ja": "朝ご飯",
+          "reading": "あさごはん",
+          "segments": [
+            "朝ご飯"
+          ],
+          "es": "desayuno",
+          "audioRef": "audio.n5.d05.example.word.asagohan"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.asagohan",
+      "source": {
+        "lexicon": "JMdict:1586330",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.hirugohan",
+      "lessonId": "batch.n5.d05.l01",
+      "lemma": "昼ご飯",
+      "reading": "ひるごはん",
+      "romaji": "hirugohan",
+      "meaningEs": "almuerzo",
+      "acceptedMeaningsEs": [
+        "almuerzo"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "昼",
+          "role": "recognition",
+          "readingInWord": "ひる"
+        },
+        {
+          "char": "飯",
+          "role": "recognition",
+          "readingInWord": "はん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.hi",
+        "kana.ru",
+        "kana.go",
+        "kana.ha",
+        "kana.n"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Comida del mediodía; en español peruano, almuerzo.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.hirugohan.1",
+          "ja": "昼ご飯",
+          "reading": "ひるごはん",
+          "segments": [
+            "昼ご飯"
+          ],
+          "es": "almuerzo",
+          "audioRef": "audio.n5.d05.example.word.hirugohan"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.hirugohan",
+      "source": {
+        "lexicon": "JMdict:1602340",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.bangohan",
+      "lessonId": "batch.n5.d05.l01",
+      "lemma": "晩ご飯",
+      "reading": "ばんごはん",
+      "romaji": "bangohan",
+      "meaningEs": "cena",
+      "acceptedMeaningsEs": [
+        "cena"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "晩",
+          "role": "exposure",
+          "readingInWord": "ばん"
+        },
+        {
+          "char": "飯",
+          "role": "exposure",
+          "readingInWord": "はん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ba",
+        "kana.n",
+        "kana.go",
+        "kana.ha"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Comida de la tarde-noche; forma cotidiana de cena.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.bangohan.1",
+          "ja": "晩ご飯",
+          "reading": "ばんごはん",
+          "segments": [
+            "晩ご飯"
+          ],
+          "es": "cena",
+          "audioRef": "audio.n5.d05.example.word.bangohan"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.bangohan",
+      "source": {
+        "lexicon": "JMdict:1601340",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.taberu",
+      "lessonId": "batch.n5.d05.l06",
+      "lemma": "食べる",
+      "reading": "たべる",
+      "romaji": "taberu",
+      "meaningEs": "comer",
+      "acceptedMeaningsEs": [
+        "comer"
+      ],
+      "pos": "verb",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.23.1",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "食",
+          "role": "recognition",
+          "readingInWord": "た"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ta",
+        "kana.be",
+        "kana.ru"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Verbo para ingerir alimentos; se presenta en forma de diccionario.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.taberu.1",
+          "ja": "食べる",
+          "reading": "たべる",
+          "segments": [
+            "食べる"
+          ],
+          "es": "comer",
+          "audioRef": "audio.n5.d05.example.word.taberu"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.taberu",
+      "source": {
+        "lexicon": "JMdict:1358280",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.obento",
+      "lessonId": "batch.n5.d05.l02",
+      "lemma": "お弁当",
+      "reading": "おべんとう",
+      "romaji": "obentou",
+      "meaningEs": "comida preparada en caja; bentō",
+      "acceptedMeaningsEs": [
+        "bentō",
+        "comida en caja",
+        "almuerzo en caja"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "弁",
+          "role": "exposure",
+          "readingInWord": "べん"
+        },
+        {
+          "char": "当",
+          "role": "exposure",
+          "readingInWord": "とう"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.o",
+        "kana.be",
+        "kana.n",
+        "kana.to",
+        "kana.u"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Comida preparada y servida en una caja individual.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.obento.1",
+          "ja": "お弁当",
+          "reading": "おべんとう",
+          "segments": [
+            "お弁当"
+          ],
+          "es": "comida preparada en caja; bentō",
+          "audioRef": "audio.n5.d05.example.word.obento"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.obento",
+      "source": {
+        "lexicon": "JMdict:1513065",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.onigiri",
+      "lessonId": "batch.n5.d05.l02",
+      "lemma": "おにぎり",
+      "reading": "おにぎり",
+      "romaji": "onigiri",
+      "meaningEs": "bola de arroz; onigiri",
+      "acceptedMeaningsEs": [
+        "onigiri",
+        "bola de arroz",
+        "arroz moldeado"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.7"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.o",
+        "kana.ni",
+        "kana.gi",
+        "kana.ri"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Bola de arroz que puede llevar un relleno; el término se escribe comúnmente con kana.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.onigiri.1",
+          "ja": "おにぎり",
+          "reading": "おにぎり",
+          "segments": [
+            "おにぎり"
+          ],
+          "es": "bola de arroz; onigiri",
+          "audioRef": "audio.n5.d05.example.word.onigiri"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.onigiri",
+      "source": {
+        "lexicon": "JMdict:1001620",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.miso-shiru",
+      "lessonId": "batch.n5.d05.l02",
+      "lemma": "みそ汁",
+      "reading": "みそしる",
+      "romaji": "misoshiru",
+      "meaningEs": "sopa de miso",
+      "acceptedMeaningsEs": [
+        "sopa de miso"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "汁",
+          "role": "exposure",
+          "readingInWord": "しる"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.mi",
+        "kana.so",
+        "kana.shi",
+        "kana.ru"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Sopa hecha con miso; se usa aquí la grafía mixta con kana.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.miso-shiru.1",
+          "ja": "みそ汁",
+          "reading": "みそしる",
+          "segments": [
+            "みそ汁"
+          ],
+          "es": "sopa de miso",
+          "audioRef": "audio.n5.d05.example.word.miso-shiru"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.miso-shiru",
+      "source": {
+        "lexicon": "JMdict:1527050",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.teishoku",
+      "lessonId": "batch.n5.d05.l02",
+      "lemma": "定食",
+      "reading": "ていしょく",
+      "romaji": "teishoku",
+      "meaningEs": "comida fija con varios platos",
+      "acceptedMeaningsEs": [
+        "menú fijo",
+        "comida fija",
+        "comida completa"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "定",
+          "role": "exposure",
+          "readingInWord": "てい"
+        },
+        {
+          "char": "食",
+          "role": "recognition",
+          "readingInWord": "しょく"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.te",
+        "kana.i",
+        "kana.sho",
+        "kana.ku"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Comida servida como conjunto establecido; no es solo una lista de platos.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.teishoku.1",
+          "ja": "定食",
+          "reading": "ていしょく",
+          "segments": [
+            "定食"
+          ],
+          "es": "comida fija con varios platos",
+          "audioRef": "audio.n5.d05.example.word.teishoku"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.teishoku",
+      "source": {
+        "lexicon": "JMdict:1435650",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.yasai",
+      "lessonId": "batch.n5.d05.l03",
+      "lemma": "野菜",
+      "reading": "やさい",
+      "romaji": "yasai",
+      "meaningEs": "verduras",
+      "acceptedMeaningsEs": [
+        "verduras",
+        "vegetales"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "野",
+          "role": "recognition",
+          "readingInWord": "や"
+        },
+        {
+          "char": "菜",
+          "role": "recognition",
+          "readingInWord": "さい"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ya",
+        "kana.sa",
+        "kana.i"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Alimentos vegetales en el sentido culinario; JMdict registra otros sentidos que no se enseñan aquí.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.yasai.1",
+          "ja": "野菜",
+          "reading": "やさい",
+          "segments": [
+            "野菜"
+          ],
+          "es": "verduras",
+          "audioRef": "audio.n5.d05.example.word.yasai"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.yasai",
+      "source": {
+        "lexicon": "JMdict:1537370",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.kudamono",
+      "lessonId": "batch.n5.d05.l03",
+      "lemma": "果物",
+      "reading": "くだもの",
+      "romaji": "kudamono",
+      "meaningEs": "fruta",
+      "acceptedMeaningsEs": [
+        "fruta",
+        "frutas"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "果",
+          "role": "exposure",
+          "readingInWord": "くだ"
+        },
+        {
+          "char": "物",
+          "role": "exposure",
+          "readingInWord": "もの"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ku",
+        "kana.da",
+        "kana.mo",
+        "kana.no"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Fruta como categoría de alimentos.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.kudamono.1",
+          "ja": "果物",
+          "reading": "くだもの",
+          "segments": [
+            "果物"
+          ],
+          "es": "fruta",
+          "audioRef": "audio.n5.d05.example.word.kudamono"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.kudamono",
+      "source": {
+        "lexicon": "JMdict:1193060",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.ringo",
+      "lessonId": "batch.n5.d05.l03",
+      "lemma": "りんご",
+      "reading": "りんご",
+      "romaji": "ringo",
+      "meaningEs": "manzana",
+      "acceptedMeaningsEs": [
+        "manzana"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.7"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.ri",
+        "kana.n",
+        "kana.go"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Fruta de uso frecuente; se escribe aquí en kana.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.ringo.1",
+          "ja": "りんご",
+          "reading": "りんご",
+          "segments": [
+            "りんご"
+          ],
+          "es": "manzana",
+          "audioRef": "audio.n5.d05.example.word.ringo"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.ringo",
+      "source": {
+        "lexicon": "JMdict:1555480",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.ichigo",
+      "lessonId": "batch.n5.d05.l03",
+      "lemma": "いちご",
+      "reading": "いちご",
+      "romaji": "ichigo",
+      "meaningEs": "fresa",
+      "acceptedMeaningsEs": [
+        "fresa",
+        "frutilla"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.7"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.i",
+        "kana.chi",
+        "kana.go"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Fruta roja pequeña; se escribe aquí en kana.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.ichigo.1",
+          "ja": "いちご",
+          "reading": "いちご",
+          "segments": [
+            "いちご"
+          ],
+          "es": "fresa",
+          "audioRef": "audio.n5.d05.example.word.ichigo"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.ichigo",
+      "source": {
+        "lexicon": "JMdict:1571460",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.mikan",
+      "lessonId": "batch.n5.d05.l03",
+      "lemma": "みかん",
+      "reading": "みかん",
+      "romaji": "mikan",
+      "meaningEs": "mandarina",
+      "acceptedMeaningsEs": [
+        "mandarina",
+        "clementina"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.7"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.mi",
+        "kana.ka",
+        "kana.n"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Cítrico común; el término cotidiano suele escribirse en kana.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.mikan.1",
+          "ja": "みかん",
+          "reading": "みかん",
+          "segments": [
+            "みかん"
+          ],
+          "es": "mandarina",
+          "audioRef": "audio.n5.d05.example.word.mikan"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.mikan",
+      "source": {
+        "lexicon": "JMdict:1528410",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.niku",
+      "lessonId": "batch.n5.d05.l04",
+      "lemma": "肉",
+      "reading": "にく",
+      "romaji": "niku",
+      "meaningEs": "carne",
+      "acceptedMeaningsEs": [
+        "carne"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "肉",
+          "role": "recognition",
+          "readingInWord": "にく"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ni",
+        "kana.ku"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Nombre general de carne; se especifica el animal en 牛肉, 豚肉 y 鶏肉.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.niku.1",
+          "ja": "肉",
+          "reading": "にく",
+          "segments": [
+            "肉"
+          ],
+          "es": "carne",
+          "audioRef": "audio.n5.d05.example.word.niku"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.niku",
+      "source": {
+        "lexicon": "JMdict:1463520",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.gyuuniku",
+      "lessonId": "batch.n5.d05.l04",
+      "lemma": "牛肉",
+      "reading": "ぎゅうにく",
+      "romaji": "gyuuniku",
+      "meaningEs": "carne de res",
+      "acceptedMeaningsEs": [
+        "carne de res",
+        "carne vacuna",
+        "carne de vacuno"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "牛",
+          "role": "recognition",
+          "readingInWord": "ぎゅう"
+        },
+        {
+          "char": "肉",
+          "role": "recognition",
+          "readingInWord": "にく"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.gyu",
+        "kana.u",
+        "kana.ni",
+        "kana.ku"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Carne de vacuno; palabra de menú y tienda.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.gyuuniku.1",
+          "ja": "牛肉",
+          "reading": "ぎゅうにく",
+          "segments": [
+            "牛肉"
+          ],
+          "es": "carne de res",
+          "audioRef": "audio.n5.d05.example.word.gyuuniku"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.gyuuniku",
+      "source": {
+        "lexicon": "JMdict:1231580",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.toriniku",
+      "lessonId": "batch.n5.d05.l04",
+      "lemma": "鶏肉",
+      "reading": "とりにく",
+      "romaji": "toriniku",
+      "meaningEs": "carne de pollo",
+      "acceptedMeaningsEs": [
+        "carne de pollo",
+        "pollo"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "鶏",
+          "role": "exposure",
+          "readingInWord": "とり"
+        },
+        {
+          "char": "肉",
+          "role": "exposure",
+          "readingInWord": "にく"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.to",
+        "kana.ri",
+        "kana.ni",
+        "kana.ku"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Carne de pollo; 鶏 se lee とり en esta palabra.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.toriniku.1",
+          "ja": "鶏肉",
+          "reading": "とりにく",
+          "segments": [
+            "鶏肉"
+          ],
+          "es": "carne de pollo",
+          "audioRef": "audio.n5.d05.example.word.toriniku"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.toriniku",
+      "source": {
+        "lexicon": "JMdict:1253020",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.sakana",
+      "lessonId": "batch.n5.d05.l04",
+      "lemma": "魚",
+      "reading": "さかな",
+      "romaji": "sakana",
+      "meaningEs": "pescado",
+      "acceptedMeaningsEs": [
+        "pescado",
+        "pez"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "魚",
+          "role": "recognition",
+          "readingInWord": "さかな"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.sa",
+        "kana.ka",
+        "kana.na"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Pez o pescado según contexto; aquí se usa como alimento.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.sakana.1",
+          "ja": "魚",
+          "reading": "さかな",
+          "segments": [
+            "魚"
+          ],
+          "es": "pescado",
+          "audioRef": "audio.n5.d05.example.word.sakana"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.sakana",
+      "source": {
+        "lexicon": "JMdict:1578010",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.tamago",
+      "lessonId": "batch.n5.d05.l04",
+      "lemma": "卵",
+      "reading": "たまご",
+      "romaji": "tamago",
+      "meaningEs": "huevo",
+      "acceptedMeaningsEs": [
+        "huevo"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "卵",
+          "role": "recognition",
+          "readingInWord": "たまご"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ta",
+        "kana.ma",
+        "kana.go"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Huevo como alimento; no se enseña aquí la lectura alternativa 玉子.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.tamago.1",
+          "ja": "卵",
+          "reading": "たまご",
+          "segments": [
+            "卵"
+          ],
+          "es": "huevo",
+          "audioRef": "audio.n5.d05.example.word.tamago"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.tamago",
+      "source": {
+        "lexicon": "JMdict:1549140",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.kome",
+      "lessonId": "batch.n5.d05.l05",
+      "lemma": "米",
+      "reading": "こめ",
+      "romaji": "kome",
+      "meaningEs": "arroz sin cocinar",
+      "acceptedMeaningsEs": [
+        "arroz crudo",
+        "arroz sin cocinar",
+        "grano de arroz"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "米",
+          "role": "recognition",
+          "readingInWord": "こめ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ko",
+        "kana.me"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Grano de arroz antes de cocinar; distinguir de ご飯, que suele ser arroz cocido o comida.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.kome.1",
+          "ja": "米",
+          "reading": "こめ",
+          "segments": [
+            "米"
+          ],
+          "es": "arroz sin cocinar",
+          "audioRef": "audio.n5.d05.example.word.kome"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.kome",
+      "source": {
+        "lexicon": "JMdict:1508750",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.shouyu",
+      "lessonId": "batch.n5.d05.l05",
+      "lemma": "しょうゆ",
+      "reading": "しょうゆ",
+      "romaji": "shouyu",
+      "meaningEs": "salsa de soja",
+      "acceptedMeaningsEs": [
+        "salsa de soja",
+        "salsa de soya",
+        "sillao"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.7"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.sho",
+        "kana.u",
+        "kana.yu"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Condimento líquido de soja fermentada; se usa la forma habitual en kana.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.shouyu.1",
+          "ja": "しょうゆ",
+          "reading": "しょうゆ",
+          "segments": [
+            "しょうゆ"
+          ],
+          "es": "salsa de soja",
+          "audioRef": "audio.n5.d05.example.word.shouyu"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.shouyu",
+      "source": {
+        "lexicon": "JMdict:1595020",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.shio",
+      "lessonId": "batch.n5.d05.l05",
+      "lemma": "塩",
+      "reading": "しお",
+      "romaji": "shio",
+      "meaningEs": "sal",
+      "acceptedMeaningsEs": [
+        "sal"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "塩",
+          "role": "exposure",
+          "readingInWord": "しお"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.shi",
+        "kana.o"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Condimento que aporta sabor salado.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.shio.1",
+          "ja": "塩",
+          "reading": "しお",
+          "segments": [
+            "塩"
+          ],
+          "es": "sal",
+          "audioRef": "audio.n5.d05.example.word.shio"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.shio",
+      "source": {
+        "lexicon": "JMdict:1576630",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.aji",
+      "lessonId": "batch.n5.d05.l05",
+      "lemma": "味",
+      "reading": "あじ",
+      "romaji": "aji",
+      "meaningEs": "sabor",
+      "acceptedMeaningsEs": [
+        "sabor",
+        "gusto"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "味",
+          "role": "recognition",
+          "readingInWord": "あじ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.a",
+        "kana.ji"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Sabor o cualidad gustativa; no nombra un ingrediente por sí solo.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.aji.1",
+          "ja": "味",
+          "reading": "あじ",
+          "segments": [
+            "味"
+          ],
+          "es": "sabor",
+          "audioRef": "audio.n5.d05.example.word.aji"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.aji",
+      "source": {
+        "lexicon": "JMdict:1526960",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.ocha",
+      "lessonId": "batch.n5.d05.l05",
+      "lemma": "お茶",
+      "reading": "おちゃ",
+      "romaji": "ocha",
+      "meaningEs": "té",
+      "acceptedMeaningsEs": [
+        "té"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "茶",
+          "role": "recognition",
+          "readingInWord": "ちゃ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.o",
+        "kana.cha"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Té, a menudo verde o de cebada; el tipo exacto depende del contexto.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.ocha.1",
+          "ja": "お茶",
+          "reading": "おちゃ",
+          "segments": [
+            "お茶"
+          ],
+          "es": "té",
+          "audioRef": "audio.n5.d05.example.word.ocha"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.ocha",
+      "source": {
+        "lexicon": "JMdict:1002430",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.nomu",
+      "lessonId": "batch.n5.d05.l06",
+      "lemma": "飲む",
+      "reading": "のむ",
+      "romaji": "nomu",
+      "meaningEs": "beber",
+      "acceptedMeaningsEs": [
+        "beber"
+      ],
+      "pos": "verb",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.23.1",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "飲",
+          "role": "recognition",
+          "readingInWord": "の"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.no",
+        "kana.mu"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Verbo para beber o tomar una bebida; se presenta en forma de diccionario.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.nomu.1",
+          "ja": "飲む",
+          "reading": "のむ",
+          "segments": [
+            "飲む"
+          ],
+          "es": "beber",
+          "audioRef": "audio.n5.d05.example.word.nomu"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.nomu",
+      "source": {
+        "lexicon": "JMdict:1169870",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.menuu",
+      "lessonId": "batch.n5.d05.l06",
+      "lemma": "メニュー",
+      "reading": "メニュー",
+      "romaji": "menyuu",
+      "meaningEs": "menú; carta",
+      "acceptedMeaningsEs": [
+        "menú",
+        "carta"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.2",
+        "N5.24.4",
+        "N5.25.7"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.me",
+        "kana.nyu",
+        "word.f07.kohi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Lista de comidas y bebidas que se ofrecen; no es el pedido mismo.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.menuu.1",
+          "ja": "メニュー",
+          "reading": "メニュー",
+          "segments": [
+            "メニュー"
+          ],
+          "es": "menú; carta",
+          "audioRef": "audio.n5.d05.example.word.menuu"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.menuu",
+      "source": {
+        "lexicon": "JMdict:1133790",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.chuumon",
+      "lessonId": "batch.n5.d05.l06",
+      "lemma": "注文",
+      "reading": "ちゅうもん",
+      "romaji": "chuumon",
+      "meaningEs": "pedido; orden",
+      "acceptedMeaningsEs": [
+        "pedido",
+        "orden"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.2",
+        "N5.22.4",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "注",
+          "role": "exposure",
+          "readingInWord": "ちゅう"
+        },
+        {
+          "char": "文",
+          "role": "exposure",
+          "readingInWord": "もん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.chu",
+        "kana.u",
+        "kana.mo",
+        "kana.n"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Solicitud de un producto o comida; en una tienda también puede referirse a una orden de compra.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.chuumon.1",
+          "ja": "注文",
+          "reading": "ちゅうもん",
+          "segments": [
+            "注文"
+          ],
+          "es": "pedido; orden",
+          "audioRef": "audio.n5.d05.example.word.chuumon"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.chuumon",
+      "source": {
+        "lexicon": "JMdict:1426650",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.nedan",
+      "lessonId": "batch.n5.d05.l07",
+      "lemma": "値段",
+      "reading": "ねだん",
+      "romaji": "nedan",
+      "meaningEs": "precio",
+      "acceptedMeaningsEs": [
+        "precio",
+        "costo",
+        "coste"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.3",
+        "N5.05.6",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "値",
+          "role": "exposure",
+          "readingInWord": "ね"
+        },
+        {
+          "char": "段",
+          "role": "exposure",
+          "readingInWord": "だん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ne",
+        "kana.da",
+        "kana.n"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Precio de un artículo; para tarifas de servicios se usa con frecuencia 料金.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.nedan.1",
+          "ja": "値段",
+          "reading": "ねだん",
+          "segments": [
+            "値段"
+          ],
+          "es": "precio",
+          "audioRef": "audio.n5.d05.example.word.nedan"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.nedan",
+      "source": {
+        "lexicon": "JMdict:1600160",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.yasui",
+      "lessonId": "batch.n5.d05.l07",
+      "lemma": "安い",
+      "reading": "やすい",
+      "romaji": "yasui",
+      "meaningEs": "barato; de precio bajo",
+      "acceptedMeaningsEs": [
+        "barato",
+        "económico",
+        "de precio bajo"
+      ],
+      "pos": "i-adjective",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.3",
+        "N5.05.6",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "安",
+          "role": "recognition",
+          "readingInWord": "やす"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ya",
+        "kana.su",
+        "kana.i"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Valoración de precio bajo en esta lección; 安い puede expresar otros valores en otros contextos.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.yasui.1",
+          "ja": "安い",
+          "reading": "やすい",
+          "segments": [
+            "安い"
+          ],
+          "es": "barato; de precio bajo"
+        }
+      ],
+      "source": {
+        "lexicon": "JMdict:1153670",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      },
+      "reusesCanonicalItemId": "word.n5.d04.yasui"
+    },
+    {
+      "id": "word.n5.d05.takai",
+      "lessonId": "batch.n5.d05.l07",
+      "lemma": "高い",
+      "reading": "たかい",
+      "romaji": "takai",
+      "meaningEs": "caro; de precio alto",
+      "acceptedMeaningsEs": [
+        "caro",
+        "costoso",
+        "de precio alto"
+      ],
+      "pos": "i-adjective",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.3",
+        "N5.05.6",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "高",
+          "role": "recognition",
+          "readingInWord": "たか"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ta",
+        "kana.ka",
+        "kana.i"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Valoración de precio alto en esta lección; 高い también significa “alto”.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.takai.1",
+          "ja": "高い",
+          "reading": "たかい",
+          "segments": [
+            "高い"
+          ],
+          "es": "caro; de precio alto"
+        }
+      ],
+      "source": {
+        "lexicon": "JMdict:1283190",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      },
+      "reusesCanonicalItemId": "word.n5.d04.takai"
+    },
+    {
+      "id": "word.n5.d05.oishii",
+      "lessonId": "batch.n5.d05.l06",
+      "lemma": "おいしい",
+      "reading": "おいしい",
+      "romaji": "oishii",
+      "meaningEs": "sabroso",
+      "acceptedMeaningsEs": [
+        "sabroso",
+        "rico",
+        "delicioso"
+      ],
+      "pos": "i-adjective",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.3",
+        "N5.24.4"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.o",
+        "kana.i",
+        "kana.shi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Valoración positiva del sabor; el juicio depende de quien come.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.oishii.1",
+          "ja": "おいしい",
+          "reading": "おいしい",
+          "segments": [
+            "おいしい"
+          ],
+          "es": "sabroso"
+        }
+      ],
+      "source": {
+        "lexicon": "JMdict:1486650",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      },
+      "reusesCanonicalItemId": "word.n5.d04.oishii"
+    },
+    {
+      "id": "word.n5.d05.amai",
+      "lessonId": "batch.n5.d05.l03",
+      "lemma": "甘い",
+      "reading": "あまい",
+      "romaji": "amai",
+      "meaningEs": "dulce",
+      "acceptedMeaningsEs": [
+        "dulce",
+        "de sabor dulce"
+      ],
+      "pos": "i-adjective",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.3",
+        "N5.24.4",
+        "N5.25.5"
+      ],
+      "kanji": [
+        {
+          "char": "甘",
+          "role": "exposure",
+          "readingInWord": "あま"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.a",
+        "kana.ma",
+        "kana.i"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Sabor dulce en un alimento; no se enseña el sentido figurado.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.amai.1",
+          "ja": "甘い",
+          "reading": "あまい",
+          "segments": [
+            "甘い"
+          ],
+          "es": "dulce"
+        }
+      ],
+      "source": {
+        "lexicon": "JMdict:1213400",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      },
+      "reusesCanonicalItemId": "word.n5.d04.amai"
+    },
+    {
+      "id": "word.n5.d05.okane",
+      "lessonId": "batch.n5.d05.l08",
+      "lemma": "お金",
+      "reading": "おかね",
+      "romaji": "okane",
+      "meaningEs": "dinero",
+      "acceptedMeaningsEs": [
+        "dinero"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.4",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "金",
+          "role": "recognition",
+          "readingInWord": "かね"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.o",
+        "kana.ka",
+        "kana.ne"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Dinero de manera general; incluye efectivo y otras formas de pago.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.okane.1",
+          "ja": "お金",
+          "reading": "おかね",
+          "segments": [
+            "お金"
+          ],
+          "es": "dinero",
+          "audioRef": "audio.n5.d05.example.word.okane"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.okane",
+      "source": {
+        "lexicon": "JMdict:1001820",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.genkin",
+      "lessonId": "batch.n5.d05.l08",
+      "lemma": "現金",
+      "reading": "げんきん",
+      "romaji": "genkin",
+      "meaningEs": "efectivo",
+      "acceptedMeaningsEs": [
+        "efectivo",
+        "dinero en efectivo"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.4",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "現",
+          "role": "exposure",
+          "readingInWord": "げん"
+        },
+        {
+          "char": "金",
+          "role": "recognition",
+          "readingInWord": "きん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ge",
+        "kana.n",
+        "kana.ki"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Dinero en efectivo disponible para pagar; no especifica denominación.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.genkin.1",
+          "ja": "現金",
+          "reading": "げんきん",
+          "segments": [
+            "現金"
+          ],
+          "es": "efectivo",
+          "audioRef": "audio.n5.d05.example.word.genkin"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.genkin",
+      "source": {
+        "lexicon": "JMdict:1263550",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.shiharau",
+      "lessonId": "batch.n5.d05.l08",
+      "lemma": "支払う",
+      "reading": "しはらう",
+      "romaji": "shiharau",
+      "meaningEs": "pagar",
+      "acceptedMeaningsEs": [
+        "pagar",
+        "abonar"
+      ],
+      "pos": "verb",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.4",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "支",
+          "role": "exposure",
+          "readingInWord": "し"
+        },
+        {
+          "char": "払",
+          "role": "exposure",
+          "readingInWord": "はら"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.shi",
+        "kana.ha",
+        "kana.ra",
+        "kana.u"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Verbo para entregar el importe debido; en una tienda puede referirse al pago en caja.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.shiharau.1",
+          "ja": "支払う",
+          "reading": "しはらう",
+          "segments": [
+            "支払う"
+          ],
+          "es": "pagar",
+          "audioRef": "audio.n5.d05.example.word.shiharau"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.shiharau",
+      "source": {
+        "lexicon": "JMdict:1310300",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.otsuri",
+      "lessonId": "batch.n5.d05.l08",
+      "lemma": "おつり",
+      "reading": "おつり",
+      "romaji": "otsuri",
+      "meaningEs": "cambio de una compra",
+      "acceptedMeaningsEs": [
+        "cambio",
+        "vuelto",
+        "dinero de vuelto"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.4",
+        "N5.24.4",
+        "N5.25.7"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.o",
+        "kana.tsu",
+        "kana.ri"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Dinero que se devuelve cuando se paga más que el precio; no incluye otros sentidos del homógrafo.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.otsuri.1",
+          "ja": "おつり",
+          "reading": "おつり",
+          "segments": [
+            "おつり"
+          ],
+          "es": "cambio de una compra",
+          "audioRef": "audio.n5.d05.example.word.otsuri"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.otsuri",
+      "source": {
+        "lexicon": "JMdict:1270550",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.reshiito",
+      "lessonId": "batch.n5.d05.l08",
+      "lemma": "レシート",
+      "reading": "レシート",
+      "romaji": "reshiito",
+      "meaningEs": "recibo de compra",
+      "acceptedMeaningsEs": [
+        "recibo",
+        "ticket de compra",
+        "comprobante de compra"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.4",
+        "N5.24.4",
+        "N5.25.7"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.re",
+        "kana.katakana.shi",
+        "kana.katakana.to",
+        "word.f07.kohi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Comprobante impreso de una compra; se distingue del cambio おつり.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.reshiito.1",
+          "ja": "レシート",
+          "reading": "レシート",
+          "segments": [
+            "レシート"
+          ],
+          "es": "recibo de compra",
+          "audioRef": "audio.n5.d05.example.word.reshiito"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.reshiito",
+      "source": {
+        "lexicon": "JMdict:1145060",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.reji",
+      "lessonId": "batch.n5.d05.l09",
+      "lemma": "レジ",
+      "reading": "レジ",
+      "romaji": "reji",
+      "meaningEs": "caja; caja registradora",
+      "acceptedMeaningsEs": [
+        "caja",
+        "caja registradora",
+        "caja de pago"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.4",
+        "N5.24.4",
+        "N5.25.7"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.re",
+        "kana.ji"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Punto o aparato de caja donde se cobra una compra.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.reji.1",
+          "ja": "レジ",
+          "reading": "レジ",
+          "segments": [
+            "レジ"
+          ],
+          "es": "caja; caja registradora",
+          "audioRef": "audio.n5.d05.example.word.reji"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.reji",
+      "source": {
+        "lexicon": "JMdict:1145130",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.kaimono",
+      "lessonId": "batch.n5.d05.l09",
+      "lemma": "買い物",
+      "reading": "かいもの",
+      "romaji": "kaimono",
+      "meaningEs": "compras; ir de compras",
+      "acceptedMeaningsEs": [
+        "compras",
+        "ir de compras"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.4",
+        "N5.22.5",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "買",
+          "role": "exposure",
+          "readingInWord": "か"
+        },
+        {
+          "char": "物",
+          "role": "exposure",
+          "readingInWord": "もの"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ka",
+        "kana.i",
+        "kana.mo",
+        "kana.no"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Actividad de comprar o conjunto de cosas compradas; no es el precio ni un producto individual.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.kaimono.1",
+          "ja": "買い物",
+          "reading": "かいもの",
+          "segments": [
+            "買い物"
+          ],
+          "es": "compras; ir de compras",
+          "audioRef": "audio.n5.d05.example.word.kaimono"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.kaimono",
+      "source": {
+        "lexicon": "JMdict:1589730",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.kau",
+      "lessonId": "batch.n5.d05.l09",
+      "lemma": "買う",
+      "reading": "かう",
+      "romaji": "kau",
+      "meaningEs": "comprar",
+      "acceptedMeaningsEs": [
+        "comprar"
+      ],
+      "pos": "verb",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.4",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "買",
+          "role": "recognition",
+          "readingInWord": "か"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ka",
+        "kana.u"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Verbo para adquirir algo pagando; se presenta en forma de diccionario.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.kau.1",
+          "ja": "買う",
+          "reading": "かう",
+          "segments": [
+            "買う"
+          ],
+          "es": "comprar",
+          "audioRef": "audio.n5.d05.example.word.kau"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.kau",
+      "source": {
+        "lexicon": "JMdict:1473740",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.uru",
+      "lessonId": "batch.n5.d05.l09",
+      "lemma": "売る",
+      "reading": "うる",
+      "romaji": "uru",
+      "meaningEs": "vender",
+      "acceptedMeaningsEs": [
+        "vender"
+      ],
+      "pos": "verb",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.4",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "売",
+          "role": "recognition",
+          "readingInWord": "う"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.u",
+        "kana.ru"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Verbo para ofrecer o intercambiar un artículo por dinero; sentido comercial.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.uru.1",
+          "ja": "売る",
+          "reading": "うる",
+          "segments": [
+            "売る"
+          ],
+          "es": "vender",
+          "audioRef": "audio.n5.d05.example.word.uru"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.uru",
+      "source": {
+        "lexicon": "JMdict:1473950",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.shouhin",
+      "lessonId": "batch.n5.d05.l09",
+      "lemma": "商品",
+      "reading": "しょうひん",
+      "romaji": "shouhin",
+      "meaningEs": "producto comercial",
+      "acceptedMeaningsEs": [
+        "producto",
+        "mercancía"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.4",
+        "N5.22.5",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "商",
+          "role": "exposure",
+          "readingInWord": "しょう"
+        },
+        {
+          "char": "品",
+          "role": "exposure",
+          "readingInWord": "ひん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.sho",
+        "kana.u",
+        "kana.hi",
+        "kana.n"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Producto destinado a la venta; distinguir de 品物, que nombra un artículo sin enfatizar su función comercial.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.shouhin.1",
+          "ja": "商品",
+          "reading": "しょうひん",
+          "segments": [
+            "商品"
+          ],
+          "es": "producto comercial",
+          "audioRef": "audio.n5.d05.example.word.shouhin"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.shouhin",
+      "source": {
+        "lexicon": "JMdict:1347310",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.udon",
+      "lessonId": "batch.n5.d05.l02",
+      "lemma": "うどん",
+      "reading": "うどん",
+      "romaji": "udon",
+      "meaningEs": "udon; fideos gruesos de trigo",
+      "acceptedMeaningsEs": [
+        "udon",
+        "fideos gruesos japoneses"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.22.6",
+        "N5.24.4",
+        "N5.25.7"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.u",
+        "kana.do",
+        "kana.n"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Fideos gruesos japoneses; se enseña la forma habitual en kana, no el kanji poco frecuente 饂飩.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.udon.1",
+          "ja": "うどん",
+          "reading": "うどん",
+          "segments": [
+            "うどん"
+          ],
+          "es": "udon; fideos gruesos de trigo",
+          "audioRef": "audio.n5.d05.example.word.udon"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.udon",
+      "source": {
+        "lexicon": "JMdict:1574470",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.okashi",
+      "lessonId": "batch.n5.d05.l05",
+      "lemma": "お菓子",
+      "reading": "おかし",
+      "romaji": "okashi",
+      "meaningEs": "dulces; golosinas",
+      "acceptedMeaningsEs": [
+        "dulces",
+        "golosinas",
+        "confitería"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.1",
+        "N5.22.6",
+        "N5.24.4",
+        "N5.25.5",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "菓",
+          "role": "exposure",
+          "readingInWord": "か"
+        },
+        {
+          "char": "子",
+          "role": "exposure",
+          "readingInWord": "し"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.o",
+        "kana.ka",
+        "kana.shi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Categoría de dulces o productos de confitería; el sentido exacto depende del artículo.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.okashi.1",
+          "ja": "お菓子",
+          "reading": "おかし",
+          "segments": [
+            "お菓子"
+          ],
+          "es": "dulces; golosinas",
+          "audioRef": "audio.n5.d05.example.word.okashi"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.okashi",
+      "source": {
+        "lexicon": "JMdict:1001710",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.mizu",
+      "lessonId": "batch.n5.d05.l06",
+      "lemma": "水",
+      "reading": "みず",
+      "romaji": "mizu",
+      "meaningEs": "agua",
+      "acceptedMeaningsEs": [
+        "agua"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.2",
+        "N5.22.6",
+        "N5.24.4"
+      ],
+      "kanji": [
+        {
+          "char": "水",
+          "role": "recognition",
+          "readingInWord": "みず"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.mi",
+        "kana.zu"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Bebida básica en pedidos y compras.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.mizu.1",
+          "ja": "水です。",
+          "reading": "みずです",
+          "segments": [
+            "水",
+            "です。"
+          ],
+          "es": "Es agua.",
+          "audioRef": "audio.n5.d05.example.word.mizu.1"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.mizu",
+      "source": {
+        "lexicon": "JMdict:1371260",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada; selección funcional provisional, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.hyakuen",
+      "lessonId": "batch.n5.d05.l07",
+      "lemma": "百円",
+      "reading": "ひゃくえん",
+      "romaji": "hyakuen",
+      "meaningEs": "cien yenes",
+      "acceptedMeaningsEs": [
+        "cien yenes"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.3",
+        "N5.05.1",
+        "N5.05.6"
+      ],
+      "kanji": [
+        {
+          "char": "百",
+          "role": "recognition",
+          "readingInWord": "ひゃく"
+        },
+        {
+          "char": "円",
+          "role": "recognition",
+          "readingInWord": "えん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d05.onigiri",
+        "pattern.n5num.price-ask-ikura",
+        "pattern.n5num.price-answer-300yen",
+        "kana.hya",
+        "kana.ku",
+        "kana.e",
+        "kana.n",
+        "kana.ha"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.hyakuen.1",
+          "ja": "おにぎりは百円です。",
+          "reading": "おにぎりはひゃくえんです",
+          "segments": [
+            "おにぎり",
+            "は",
+            "百円",
+            "です。"
+          ],
+          "es": "おにぎり cuesta cien yenes.",
+          "audioRef": "audio.n5.d05.example.word.hyakuen.1"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.hyakuen",
+      "source": {
+        "lexicon": "JMdict components: 1488000, 1175570 (amount formed with numeral + 円).",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Forma compuesta y lectura de importe; ejemplos originales, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.senen",
+      "lessonId": "batch.n5.d05.l08",
+      "lemma": "千円",
+      "reading": "せんえん",
+      "romaji": "sen'en",
+      "meaningEs": "mil yenes",
+      "acceptedMeaningsEs": [
+        "mil yenes"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.4",
+        "N5.05.1",
+        "N5.05.6"
+      ],
+      "kanji": [
+        {
+          "char": "千",
+          "role": "recognition",
+          "readingInWord": "せん"
+        },
+        {
+          "char": "円",
+          "role": "recognition",
+          "readingInWord": "えん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d05.ocha",
+        "pattern.n5num.price-ask-ikura",
+        "pattern.n5num.price-answer-300yen",
+        "pattern.n5num.cardinal-compound-2900",
+        "kana.se",
+        "kana.n",
+        "kana.e",
+        "kana.ha"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.senen.1",
+          "ja": "お茶は千円です。",
+          "reading": "おちゃはせんえんです",
+          "segments": [
+            "お茶",
+            "は",
+            "千円",
+            "です。"
+          ],
+          "es": "お茶 cuesta mil yenes.",
+          "audioRef": "audio.n5.d05.example.word.senen.1"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.senen",
+      "source": {
+        "lexicon": "JMdict components: 1388740, 1175570 (amount formed with numeral + 円).",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Forma compuesta y lectura de importe; ejemplos originales, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.ichimanen",
+      "lessonId": "batch.n5.d05.l07",
+      "lemma": "一万円",
+      "reading": "いちまんえん",
+      "romaji": "ichimanen",
+      "meaningEs": "diez mil yenes",
+      "acceptedMeaningsEs": [
+        "diez mil yenes"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.3",
+        "N5.05.1",
+        "N5.05.6"
+      ],
+      "kanji": [
+        {
+          "char": "一",
+          "role": "recognition",
+          "readingInWord": "いち"
+        },
+        {
+          "char": "万",
+          "role": "recognition",
+          "readingInWord": "まん"
+        },
+        {
+          "char": "円",
+          "role": "recognition",
+          "readingInWord": "えん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d05.teishoku",
+        "pattern.n5num.price-ask-ikura",
+        "pattern.n5num.price-answer-300yen",
+        "pattern.n5num.cardinal-compound-2900",
+        "kana.i",
+        "kana.chi",
+        "kana.ma",
+        "kana.n",
+        "kana.e",
+        "kana.ha"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.ichimanen.1",
+          "ja": "定食は一万円です。",
+          "reading": "ていしょくはいちまんえんです",
+          "segments": [
+            "定食",
+            "は",
+            "一万円",
+            "です。"
+          ],
+          "es": "定食 cuesta diez mil yenes.",
+          "audioRef": "audio.n5.d05.example.word.ichimanen.1"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.ichimanen",
+      "source": {
+        "lexicon": "JMdict components: 1160790, 1584460, 1175570 (amount formed with numeral + 円).",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Forma compuesta y lectura de importe; ejemplos originales, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.nihyakuen",
+      "lessonId": "batch.n5.d05.l07",
+      "lemma": "二百円",
+      "reading": "にひゃくえん",
+      "romaji": "nihyakuen",
+      "meaningEs": "doscientos yenes",
+      "acceptedMeaningsEs": [
+        "doscientos yenes"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.3",
+        "N5.05.1",
+        "N5.05.6"
+      ],
+      "kanji": [
+        {
+          "char": "二",
+          "role": "recognition",
+          "readingInWord": "に"
+        },
+        {
+          "char": "百",
+          "role": "recognition",
+          "readingInWord": "ひゃく"
+        },
+        {
+          "char": "円",
+          "role": "recognition",
+          "readingInWord": "えん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d05.ringo",
+        "pattern.n5num.price-ask-ikura",
+        "pattern.n5num.price-answer-300yen",
+        "pattern.n5num.cardinal-sanbyaku",
+        "kana.ni",
+        "kana.hya",
+        "kana.ku",
+        "kana.e",
+        "kana.n",
+        "kana.ha"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.nihyakuen.1",
+          "ja": "りんごは二百円です。",
+          "reading": "りんごはにひゃくえんです",
+          "segments": [
+            "りんご",
+            "は",
+            "二百円",
+            "です。"
+          ],
+          "es": "りんご cuesta doscientos yenes.",
+          "audioRef": "audio.n5.d05.example.word.nihyakuen.1"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.nihyakuen",
+      "source": {
+        "lexicon": "JMdict components: 1461140, 1488000, 1175570 (amount formed with numeral + 円).",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Forma compuesta y lectura de importe; ejemplos originales, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.sanbyakuen",
+      "lessonId": "batch.n5.d05.l07",
+      "lemma": "三百円",
+      "reading": "さんびゃくえん",
+      "romaji": "sanbyakuen",
+      "meaningEs": "trescientos yenes",
+      "acceptedMeaningsEs": [
+        "trescientos yenes"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.3",
+        "N5.05.1",
+        "N5.05.6"
+      ],
+      "kanji": [
+        {
+          "char": "三",
+          "role": "recognition",
+          "readingInWord": "さん"
+        },
+        {
+          "char": "百",
+          "role": "recognition",
+          "readingInWord": "びゃく"
+        },
+        {
+          "char": "円",
+          "role": "recognition",
+          "readingInWord": "えん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d05.udon",
+        "pattern.n5num.price-ask-ikura",
+        "pattern.n5num.price-answer-300yen",
+        "pattern.n5num.cardinal-sanbyaku",
+        "kana.sa",
+        "kana.n",
+        "kana.bya",
+        "kana.ku",
+        "kana.e",
+        "kana.ha"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.sanbyakuen.1",
+          "ja": "うどんは三百円です。",
+          "reading": "うどんはさんびゃくえんです",
+          "segments": [
+            "うどん",
+            "は",
+            "三百円",
+            "です。"
+          ],
+          "es": "うどん cuesta trescientos yenes.",
+          "audioRef": "audio.n5.d05.example.word.sanbyakuen.1"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.sanbyakuen",
+      "source": {
+        "lexicon": "JMdict components: 1579350, 1488000, 1175570 (amount formed with numeral + 円).",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Forma compuesta y lectura de importe; ejemplos originales, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.juuen",
+      "lessonId": "batch.n5.d05.l09",
+      "lemma": "十円",
+      "reading": "じゅうえん",
+      "romaji": "juuen",
+      "meaningEs": "diez yenes",
+      "acceptedMeaningsEs": [
+        "diez yenes"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.5",
+        "N5.05.1",
+        "N5.05.6"
+      ],
+      "kanji": [
+        {
+          "char": "十",
+          "role": "recognition",
+          "readingInWord": "じゅう"
+        },
+        {
+          "char": "円",
+          "role": "recognition",
+          "readingInWord": "えん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d05.mikan",
+        "pattern.n5num.price-ask-ikura",
+        "pattern.n5num.price-answer-300yen",
+        "kana.ju",
+        "kana.u",
+        "kana.e",
+        "kana.n",
+        "kana.ha"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.juuen.1",
+          "ja": "みかんは十円です。",
+          "reading": "みかんはじゅうえんです",
+          "segments": [
+            "みかん",
+            "は",
+            "十円",
+            "です。"
+          ],
+          "es": "みかん cuesta diez yenes.",
+          "audioRef": "audio.n5.d05.example.word.juuen.1"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.juuen",
+      "source": {
+        "lexicon": "JMdict components: 1579840, 1175570 (amount formed with numeral + 円).",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Forma compuesta y lectura de importe; ejemplos originales, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.yonhyakuen",
+      "lessonId": "batch.n5.d05.l10",
+      "lemma": "四百円",
+      "reading": "よんひゃくえん",
+      "romaji": "yonhyakuen",
+      "meaningEs": "cuatrocientos yenes",
+      "acceptedMeaningsEs": [
+        "cuatrocientos yenes"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.6",
+        "N5.05.1",
+        "N5.05.6"
+      ],
+      "kanji": [
+        {
+          "char": "四",
+          "role": "recognition",
+          "readingInWord": "よん"
+        },
+        {
+          "char": "百",
+          "role": "recognition",
+          "readingInWord": "ひゃく"
+        },
+        {
+          "char": "円",
+          "role": "recognition",
+          "readingInWord": "えん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d05.obento",
+        "pattern.n5num.price-ask-ikura",
+        "pattern.n5num.price-answer-300yen",
+        "pattern.n5num.cardinal-sanbyaku",
+        "kana.yo",
+        "kana.n",
+        "kana.hya",
+        "kana.ku",
+        "kana.e",
+        "kana.ha"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.yonhyakuen.1",
+          "ja": "お弁当は四百円です。",
+          "reading": "おべんとうはよんひゃくえんです",
+          "segments": [
+            "お弁当",
+            "は",
+            "四百円",
+            "です。"
+          ],
+          "es": "お弁当 cuesta cuatrocientos yenes.",
+          "audioRef": "audio.n5.d05.example.word.yonhyakuen.1"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.yonhyakuen",
+      "source": {
+        "lexicon": "JMdict components: 1579470, 1488000, 1175570 (amount formed with numeral + 円).",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Forma compuesta y lectura de importe; ejemplos originales, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.gohyaku",
+      "lessonId": "batch.n5.d05.l10",
+      "lemma": "五百円",
+      "reading": "ごひゃくえん",
+      "romaji": "gohyaku",
+      "meaningEs": "quinientos yenes",
+      "acceptedMeaningsEs": [
+        "quinientos yenes"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.6",
+        "N5.05.1",
+        "N5.05.6"
+      ],
+      "kanji": [
+        {
+          "char": "五",
+          "role": "recognition",
+          "readingInWord": "ご"
+        },
+        {
+          "char": "百",
+          "role": "recognition",
+          "readingInWord": "ひゃく"
+        },
+        {
+          "char": "円",
+          "role": "recognition",
+          "readingInWord": "えん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d05.sakana",
+        "pattern.n5num.price-ask-ikura",
+        "pattern.n5num.price-answer-300yen",
+        "pattern.n5num.cardinal-sanbyaku",
+        "kana.go",
+        "kana.hya",
+        "kana.ku",
+        "kana.e",
+        "kana.n",
+        "kana.ha"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.gohyaku.1",
+          "ja": "魚は五百円です。",
+          "reading": "さかなはごひゃくえんです",
+          "segments": [
+            "魚",
+            "は",
+            "五百円",
+            "です。"
+          ],
+          "es": "魚 cuesta quinientos yenes.",
+          "audioRef": "audio.n5.d05.example.word.gohyaku.1"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.gohyaku",
+      "source": {
+        "lexicon": "JMdict components: 1268060, 1488000, 1175570 (amount formed with numeral + 円).",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Forma compuesta y lectura de importe; ejemplos originales, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.roppyaku",
+      "lessonId": "batch.n5.d05.l10",
+      "lemma": "六百円",
+      "reading": "ろっぴゃくえん",
+      "romaji": "roppyaku",
+      "meaningEs": "seiscientos yenes",
+      "acceptedMeaningsEs": [
+        "seiscientos yenes"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.6",
+        "N5.05.1",
+        "N5.05.6"
+      ],
+      "kanji": [
+        {
+          "char": "六",
+          "role": "recognition",
+          "readingInWord": "ろっ"
+        },
+        {
+          "char": "百",
+          "role": "recognition",
+          "readingInWord": "ぴゃく"
+        },
+        {
+          "char": "円",
+          "role": "recognition",
+          "readingInWord": "えん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d05.gyuuniku",
+        "pattern.n5num.price-ask-ikura",
+        "pattern.n5num.price-answer-300yen",
+        "pattern.n5num.cardinal-sanbyaku",
+        "kana.ro",
+        "kana.pya",
+        "kana.ku",
+        "kana.e",
+        "kana.n",
+        "pattern.f07.sokuon",
+        "kana.ha"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.roppyaku.1",
+          "ja": "牛肉は六百円です。",
+          "reading": "ぎゅうにくはろっぴゃくえんです",
+          "segments": [
+            "牛肉",
+            "は",
+            "六百円",
+            "です。"
+          ],
+          "es": "牛肉 cuesta seiscientos yenes.",
+          "audioRef": "audio.n5.d05.example.word.roppyaku.1"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.roppyaku",
+      "source": {
+        "lexicon": "JMdict components: 1585310, 1488000, 1175570 (amount formed with numeral + 円).",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Forma compuesta y lectura de importe; ejemplos originales, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.nanahyaku",
+      "lessonId": "batch.n5.d05.l10",
+      "lemma": "七百円",
+      "reading": "ななひゃくえん",
+      "romaji": "nanahyaku",
+      "meaningEs": "setecientos yenes",
+      "acceptedMeaningsEs": [
+        "setecientos yenes"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.6",
+        "N5.05.1",
+        "N5.05.6"
+      ],
+      "kanji": [
+        {
+          "char": "七",
+          "role": "recognition",
+          "readingInWord": "なな"
+        },
+        {
+          "char": "百",
+          "role": "recognition",
+          "readingInWord": "ひゃく"
+        },
+        {
+          "char": "円",
+          "role": "recognition",
+          "readingInWord": "えん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d05.yasai",
+        "pattern.n5num.price-ask-ikura",
+        "pattern.n5num.price-answer-300yen",
+        "pattern.n5num.cardinal-sanbyaku",
+        "kana.na",
+        "kana.hya",
+        "kana.ku",
+        "kana.e",
+        "kana.n",
+        "kana.ha"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.nanahyaku.1",
+          "ja": "野菜は七百円です。",
+          "reading": "やさいはななひゃくえんです",
+          "segments": [
+            "野菜",
+            "は",
+            "七百円",
+            "です。"
+          ],
+          "es": "野菜 cuesta setecientos yenes.",
+          "audioRef": "audio.n5.d05.example.word.nanahyaku.1"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.nanahyaku",
+      "source": {
+        "lexicon": "JMdict components: 1319210, 1488000, 1175570 (amount formed with numeral + 円).",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Forma compuesta y lectura de importe; ejemplos originales, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.happyaku",
+      "lessonId": "batch.n5.d05.l10",
+      "lemma": "八百円",
+      "reading": "はっぴゃくえん",
+      "romaji": "happyaku",
+      "meaningEs": "ochocientos yenes",
+      "acceptedMeaningsEs": [
+        "ochocientos yenes"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.6",
+        "N5.05.1",
+        "N5.05.6"
+      ],
+      "kanji": [
+        {
+          "char": "八",
+          "role": "recognition",
+          "readingInWord": "はっ"
+        },
+        {
+          "char": "百",
+          "role": "recognition",
+          "readingInWord": "ぴゃく"
+        },
+        {
+          "char": "円",
+          "role": "recognition",
+          "readingInWord": "えん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d05.ichigo",
+        "pattern.n5num.price-ask-ikura",
+        "pattern.n5num.price-answer-300yen",
+        "pattern.n5num.cardinal-sanbyaku",
+        "kana.ha",
+        "kana.pya",
+        "kana.ku",
+        "kana.e",
+        "kana.n",
+        "pattern.f07.sokuon"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.happyaku.1",
+          "ja": "いちごは八百円です。",
+          "reading": "いちごははっぴゃくえんです",
+          "segments": [
+            "いちご",
+            "は",
+            "八百円",
+            "です。"
+          ],
+          "es": "いちご cuesta ochocientos yenes.",
+          "audioRef": "audio.n5.d05.example.word.happyaku.1"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.happyaku",
+      "source": {
+        "lexicon": "JMdict components: 1583090, 1488000, 1175570 (amount formed with numeral + 円).",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Forma compuesta y lectura de importe; ejemplos originales, pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d05.kyuhyakuen",
+      "lessonId": "batch.n5.d05.l10",
+      "lemma": "九百円",
+      "reading": "きゅうひゃくえん",
+      "romaji": "kyuhyakuen",
+      "meaningEs": "novecientos yenes",
+      "acceptedMeaningsEs": [
+        "novecientos yenes"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.22.6",
+        "N5.05.1",
+        "N5.05.6"
+      ],
+      "kanji": [
+        {
+          "char": "九",
+          "role": "recognition",
+          "readingInWord": "きゅう"
+        },
+        {
+          "char": "百",
+          "role": "recognition",
+          "readingInWord": "ひゃく"
+        },
+        {
+          "char": "円",
+          "role": "recognition",
+          "readingInWord": "えん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d05.kudamono",
+        "pattern.n5num.price-ask-ikura",
+        "pattern.n5num.price-answer-300yen",
+        "pattern.n5num.cardinal-sanbyaku",
+        "kana.kyu",
+        "kana.u",
+        "kana.hya",
+        "kana.ku",
+        "kana.e",
+        "kana.n",
+        "kana.ha"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d05.kyuhyakuen.1",
+          "ja": "果物は九百円です。",
+          "reading": "くだものはきゅうひゃくえんです",
+          "segments": [
+            "果物",
+            "は",
+            "九百円",
+            "です。"
+          ],
+          "es": "果物 cuesta novecientos yenes.",
+          "audioRef": "audio.n5.d05.example.word.kyuhyakuen.1"
+        }
+      ],
+      "audioRef": "audio.n5.d05.word.kyuhyakuen",
+      "source": {
+        "lexicon": "JMdict components: 1578150, 1488000, 1175570 (amount formed with numeral + 円).",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Forma compuesta y lectura de importe; ejemplos originales, pendiente de revisión lingüística humana."
+      }
+    }
+  ]
+}

@@ -1,0 +1,1703 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d05.l08",
+  "lessonContent": {
+    "intro": "Relaciona cada término con el momento correspondiente de una transacción.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d05.okane",
+      "form": "お金",
+      "reading": "おかね",
+      "meaning": "dinero",
+      "meanings": [
+        "dinero"
+      ],
+      "forms": [
+        "おかね"
+      ],
+      "context": "Dinero de manera general; incluye efectivo y otras formas de pago.",
+      "source": "JMdict:1001820 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.genkin",
+      "form": "現金",
+      "reading": "げんきん",
+      "meaning": "efectivo",
+      "meanings": [
+        "efectivo",
+        "dinero en efectivo"
+      ],
+      "forms": [
+        "げんきん"
+      ],
+      "context": "Dinero en efectivo disponible para pagar; no especifica denominación.",
+      "source": "JMdict:1263550 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.shiharau",
+      "form": "支払う",
+      "reading": "しはらう",
+      "meaning": "pagar",
+      "meanings": [
+        "pagar",
+        "abonar"
+      ],
+      "forms": [
+        "しはらう"
+      ],
+      "context": "Verbo para entregar el importe debido; en una tienda puede referirse al pago en caja.",
+      "source": "JMdict:1310300 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.otsuri",
+      "form": "おつり",
+      "reading": "おつり",
+      "meaning": "cambio de una compra",
+      "meanings": [
+        "cambio",
+        "vuelto",
+        "dinero de vuelto"
+      ],
+      "context": "Dinero que se devuelve cuando se paga más que el precio; no incluye otros sentidos del homógrafo.",
+      "source": "JMdict:1270550 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.reshiito",
+      "form": "レシート",
+      "reading": "レシート",
+      "meaning": "recibo de compra",
+      "meanings": [
+        "recibo",
+        "ticket de compra",
+        "comprobante de compra"
+      ],
+      "context": "Comprobante impreso de una compra; se distingue del cambio おつり.",
+      "source": "JMdict:1145060 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.senen",
+      "form": "千円",
+      "reading": "せんえん",
+      "meaning": "mil yenes",
+      "meanings": [
+        "mil yenes"
+      ],
+      "forms": [
+        "せんえん"
+      ],
+      "context": "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental.",
+      "source": "JMdict components: 1388740, 1175570 (amount formed with numeral + 円). (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d05.okane.meaning.guided",
+      "itemId": "word.n5.d05.okane",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.okane.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa お金 y escribe su significado.",
+      "stimulus": "お金",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.okane.meaning.isolated",
+      "itemId": "word.n5.d05.okane",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.okane.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de お金.",
+      "stimulus": "お金",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.okane.meaning.context",
+      "itemId": "word.n5.d05.okane",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.okane.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "お金",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.okane.form.gloss",
+      "itemId": "word.n5.d05.okane",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.okane.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "dinero",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.okane.form.context",
+      "itemId": "word.n5.d05.okane",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.okane.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "お金",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.okane.reading.guided",
+      "itemId": "word.n5.d05.okane",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.okane.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "お金",
+      "acceptedAnswers": [
+        "おかね"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.okane.reading.isolated",
+      "itemId": "word.n5.d05.okane",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.okane.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "お金",
+      "acceptedAnswers": [
+        "おかね"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.okane.reading.context",
+      "itemId": "word.n5.d05.okane",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.okane.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "お金",
+      "acceptedAnswers": [
+        "おかね"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.okane.listening.word",
+      "itemId": "word.n5.d05.okane",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.okane.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.okane",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "dinero"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.okane.listening.example.ex.word.n5.d05.okane.1",
+      "itemId": "word.n5.d05.okane",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.okane.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.okane",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "dinero"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.genkin.meaning.guided",
+      "itemId": "word.n5.d05.genkin",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.genkin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 現金 y escribe su significado.",
+      "stimulus": "現金",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.genkin.meaning.isolated",
+      "itemId": "word.n5.d05.genkin",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.genkin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 現金.",
+      "stimulus": "現金",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.genkin.meaning.context",
+      "itemId": "word.n5.d05.genkin",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.genkin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "現金",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.genkin.form.gloss",
+      "itemId": "word.n5.d05.genkin",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.genkin.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "efectivo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.genkin.form.context",
+      "itemId": "word.n5.d05.genkin",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.genkin.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "現金",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.genkin.reading.guided",
+      "itemId": "word.n5.d05.genkin",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.genkin.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "現金",
+      "acceptedAnswers": [
+        "げんきん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.genkin.reading.isolated",
+      "itemId": "word.n5.d05.genkin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.genkin.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "現金",
+      "acceptedAnswers": [
+        "げんきん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.genkin.reading.context",
+      "itemId": "word.n5.d05.genkin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.genkin.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "現金",
+      "acceptedAnswers": [
+        "げんきん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.genkin.listening.word",
+      "itemId": "word.n5.d05.genkin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.genkin.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.genkin",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "efectivo",
+        "dinero en efectivo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.genkin.listening.example.ex.word.n5.d05.genkin.1",
+      "itemId": "word.n5.d05.genkin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.genkin.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.genkin",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "efectivo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shiharau.meaning.guided",
+      "itemId": "word.n5.d05.shiharau",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.shiharau.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 支払う y escribe su significado.",
+      "stimulus": "支払う",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shiharau.meaning.isolated",
+      "itemId": "word.n5.d05.shiharau",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.shiharau.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 支払う.",
+      "stimulus": "支払う",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shiharau.meaning.context",
+      "itemId": "word.n5.d05.shiharau",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.shiharau.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "支払う",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shiharau.form.gloss",
+      "itemId": "word.n5.d05.shiharau",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.shiharau.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "pagar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shiharau.form.context",
+      "itemId": "word.n5.d05.shiharau",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.shiharau.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "支払う",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shiharau.listening.word",
+      "itemId": "word.n5.d05.shiharau",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.shiharau.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.shiharau",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "pagar",
+        "abonar"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.shiharau.listening.example.ex.word.n5.d05.shiharau.1",
+      "itemId": "word.n5.d05.shiharau",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.shiharau.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.shiharau",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "pagar"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.otsuri.meaning.guided",
+      "itemId": "word.n5.d05.otsuri",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.otsuri.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa おつり y escribe su significado.",
+      "stimulus": "おつり",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.otsuri.meaning.isolated",
+      "itemId": "word.n5.d05.otsuri",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.otsuri.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de おつり.",
+      "stimulus": "おつり",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.otsuri.meaning.context",
+      "itemId": "word.n5.d05.otsuri",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.otsuri.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "おつり",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.otsuri.form.gloss",
+      "itemId": "word.n5.d05.otsuri",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.otsuri.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cambio de una compra",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.otsuri.form.context",
+      "itemId": "word.n5.d05.otsuri",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.otsuri.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "おつり",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.otsuri.listening.word",
+      "itemId": "word.n5.d05.otsuri",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.otsuri.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.otsuri",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cambio",
+        "vuelto",
+        "dinero de vuelto"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.otsuri.listening.example.ex.word.n5.d05.otsuri.1",
+      "itemId": "word.n5.d05.otsuri",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.otsuri.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.otsuri",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cambio de una compra"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.reshiito.meaning.guided",
+      "itemId": "word.n5.d05.reshiito",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.reshiito.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa レシート y escribe su significado.",
+      "stimulus": "レシート",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.reshiito.meaning.isolated",
+      "itemId": "word.n5.d05.reshiito",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.reshiito.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de レシート.",
+      "stimulus": "レシート",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.reshiito.meaning.context",
+      "itemId": "word.n5.d05.reshiito",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.reshiito.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "レシート",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.reshiito.form.gloss",
+      "itemId": "word.n5.d05.reshiito",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.reshiito.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "recibo de compra",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.reshiito.form.context",
+      "itemId": "word.n5.d05.reshiito",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.reshiito.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "レシート",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.reshiito.listening.word",
+      "itemId": "word.n5.d05.reshiito",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.reshiito.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.reshiito",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "recibo",
+        "ticket de compra",
+        "comprobante de compra"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.reshiito.listening.example.ex.word.n5.d05.reshiito.1",
+      "itemId": "word.n5.d05.reshiito",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.reshiito.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.reshiito",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "recibo de compra"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.senen.meaning.guided",
+      "itemId": "word.n5.d05.senen",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.senen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 千円 y escribe su significado.",
+      "stimulus": "千円",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.senen.meaning.isolated",
+      "itemId": "word.n5.d05.senen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.senen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 千円.",
+      "stimulus": "千円",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.senen.meaning.context",
+      "itemId": "word.n5.d05.senen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.senen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "お茶は千円です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.senen.form.gloss",
+      "itemId": "word.n5.d05.senen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.senen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "mil yenes",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.senen.form.context",
+      "itemId": "word.n5.d05.senen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.senen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "お茶は千円です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.senen.reading.guided",
+      "itemId": "word.n5.d05.senen",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.senen.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "千円",
+      "acceptedAnswers": [
+        "せんえん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.senen.reading.isolated",
+      "itemId": "word.n5.d05.senen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.senen.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "千円",
+      "acceptedAnswers": [
+        "せんえん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.senen.reading.context",
+      "itemId": "word.n5.d05.senen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.senen.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "お茶は千円です。",
+      "acceptedAnswers": [
+        "せんえん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.senen.listening.word",
+      "itemId": "word.n5.d05.senen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.senen.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.senen",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "mil yenes"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.senen.listening.example.ex.word.n5.d05.senen.1",
+      "itemId": "word.n5.d05.senen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.senen.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.senen.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "お茶 cuesta mil yenes."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d05.okane.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.okane",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d05.okane."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d05.okane."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de word.n5.d05.okane."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.okane.written-form-production",
+      "itemId": "word.n5.d05.okane",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.okane.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de お金 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.okane.kana-structure-retrieval",
+      "itemId": "word.n5.d05.okane",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d05.okane."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d05.okane."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de word.n5.d05.okane."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.okane.listening-comprehension",
+      "itemId": "word.n5.d05.okane",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.okane.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de お金 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.genkin.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.genkin",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n5.d05.genkin."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.genkin."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d05.genkin."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.genkin.written-form-production",
+      "itemId": "word.n5.d05.genkin",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.genkin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 現金 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.genkin.kana-structure-retrieval",
+      "itemId": "word.n5.d05.genkin",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n5.d05.genkin."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.genkin."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d05.genkin."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.genkin.listening-comprehension",
+      "itemId": "word.n5.d05.genkin",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.genkin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 現金 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.shiharau.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.shiharau",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d05.shiharau."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d05.shiharau."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n5.d05.shiharau."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d05.shiharau."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.shiharau.written-form-production",
+      "itemId": "word.n5.d05.shiharau",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.shiharau.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 支払う antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.shiharau.listening-comprehension",
+      "itemId": "word.n5.d05.shiharau",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.shiharau.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 支払う antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.otsuri.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.otsuri",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d05.otsuri."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d05.otsuri."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d05.otsuri."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.otsuri.written-form-production",
+      "itemId": "word.n5.d05.otsuri",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.otsuri.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de おつり antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.otsuri.listening-comprehension",
+      "itemId": "word.n5.d05.otsuri",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.otsuri.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de おつり antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.reshiito.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.reshiito",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.re antes de word.n5.d05.reshiito."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.shi antes de word.n5.d05.reshiito."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.to antes de word.n5.d05.reshiito."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d05.reshiito."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.reshiito.written-form-production",
+      "itemId": "word.n5.d05.reshiito",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.reshiito.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de レシート antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.reshiito.listening-comprehension",
+      "itemId": "word.n5.d05.reshiito",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.reshiito.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de レシート antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.senen.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.senen",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.ocha.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d05.ocha antes de word.n5.d05.senen."
+        },
+        {
+          "objectiveId": "obj.pattern.n5num.price-ask-ikura.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pattern.n5num.price-ask-ikura antes de word.n5.d05.senen."
+        },
+        {
+          "objectiveId": "obj.pattern.n5num.price-answer-300yen.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pattern.n5num.price-answer-300yen antes de word.n5.d05.senen."
+        },
+        {
+          "objectiveId": "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pattern.n5num.cardinal-compound-2900 antes de word.n5.d05.senen."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d05.senen."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.senen."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d05.senen."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d05.senen."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.senen.written-form-production",
+      "itemId": "word.n5.d05.senen",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.senen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 千円 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.senen.kana-structure-retrieval",
+      "itemId": "word.n5.d05.senen",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.ocha.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d05.ocha antes de word.n5.d05.senen."
+        },
+        {
+          "objectiveId": "obj.pattern.n5num.price-ask-ikura.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pattern.n5num.price-ask-ikura antes de word.n5.d05.senen."
+        },
+        {
+          "objectiveId": "obj.pattern.n5num.price-answer-300yen.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pattern.n5num.price-answer-300yen antes de word.n5.d05.senen."
+        },
+        {
+          "objectiveId": "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pattern.n5num.cardinal-compound-2900 antes de word.n5.d05.senen."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d05.senen."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.senen."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d05.senen."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d05.senen."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.senen.listening-comprehension",
+      "itemId": "word.n5.d05.senen",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.senen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 千円 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d05.l08",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1001820",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para お金; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 現金; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 支払う; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para おつり; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para レシート; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 千円; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d05.l08.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Dinero de manera general; incluye efectivo y otras formas de pago.",
+          "Dinero en efectivo disponible para pagar; no especifica denominación.",
+          "Verbo para entregar el importe debido; en una tienda puede referirse al pago en caja."
+        ],
+        "itemIds": [
+          "word.n5.d05.okane",
+          "word.n5.d05.genkin",
+          "word.n5.d05.shiharau"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.okane.lexical-meaning-retrieval",
+          "obj.word.n5.d05.okane.written-form-production",
+          "obj.word.n5.d05.okane.kana-structure-retrieval",
+          "obj.word.n5.d05.okane.listening-comprehension",
+          "obj.word.n5.d05.genkin.lexical-meaning-retrieval",
+          "obj.word.n5.d05.genkin.written-form-production",
+          "obj.word.n5.d05.genkin.kana-structure-retrieval",
+          "obj.word.n5.d05.genkin.listening-comprehension",
+          "obj.word.n5.d05.shiharau.lexical-meaning-retrieval",
+          "obj.word.n5.d05.shiharau.written-form-production",
+          "obj.word.n5.d05.shiharau.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d05.okane.1",
+            "itemId": "word.n5.d05.okane",
+            "context": "お金",
+            "note": "dinero",
+            "segments": [
+              "お金"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.genkin.1",
+            "itemId": "word.n5.d05.genkin",
+            "context": "現金",
+            "note": "efectivo",
+            "segments": [
+              "現金"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.shiharau.1",
+            "itemId": "word.n5.d05.shiharau",
+            "context": "支払う",
+            "note": "pagar",
+            "segments": [
+              "支払う"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d05.l08.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Dinero que se devuelve cuando se paga más que el precio; no incluye otros sentidos del homógrafo.",
+          "Comprobante impreso de una compra; se distingue del cambio おつり.",
+          "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental."
+        ],
+        "itemIds": [
+          "word.n5.d05.otsuri",
+          "word.n5.d05.reshiito",
+          "word.n5.d05.senen"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.otsuri.lexical-meaning-retrieval",
+          "obj.word.n5.d05.otsuri.written-form-production",
+          "obj.word.n5.d05.otsuri.listening-comprehension",
+          "obj.word.n5.d05.reshiito.lexical-meaning-retrieval",
+          "obj.word.n5.d05.reshiito.written-form-production",
+          "obj.word.n5.d05.reshiito.listening-comprehension",
+          "obj.word.n5.d05.senen.lexical-meaning-retrieval",
+          "obj.word.n5.d05.senen.written-form-production",
+          "obj.word.n5.d05.senen.kana-structure-retrieval",
+          "obj.word.n5.d05.senen.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d05.otsuri.1",
+            "itemId": "word.n5.d05.otsuri",
+            "context": "おつり",
+            "note": "cambio de una compra",
+            "segments": [
+              "おつり"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.reshiito.1",
+            "itemId": "word.n5.d05.reshiito",
+            "context": "レシート",
+            "note": "recibo de compra",
+            "segments": [
+              "レシート"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.senen.1",
+            "itemId": "word.n5.d05.senen",
+            "context": "お茶は千円です。",
+            "note": "お茶 cuesta mil yenes.",
+            "segments": [
+              "お茶",
+              "は",
+              "千円",
+              "です。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

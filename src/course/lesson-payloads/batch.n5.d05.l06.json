@@ -1,0 +1,1675 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d05.l06",
+  "lessonContent": {
+    "intro": "Elige la expresión según si pides un objeto concreto o haces un pedido cortés.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d05.taberu",
+      "form": "食べる",
+      "reading": "たべる",
+      "meaning": "comer",
+      "meanings": [
+        "comer"
+      ],
+      "forms": [
+        "たべる"
+      ],
+      "context": "Verbo para ingerir alimentos; se presenta en forma de diccionario.",
+      "source": "JMdict:1358280 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.nomu",
+      "form": "飲む",
+      "reading": "のむ",
+      "meaning": "beber",
+      "meanings": [
+        "beber"
+      ],
+      "forms": [
+        "のむ"
+      ],
+      "context": "Verbo para beber o tomar una bebida; se presenta en forma de diccionario.",
+      "source": "JMdict:1169870 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.menuu",
+      "form": "メニュー",
+      "reading": "メニュー",
+      "meaning": "menú; carta",
+      "meanings": [
+        "menú",
+        "carta"
+      ],
+      "context": "Lista de comidas y bebidas que se ofrecen; no es el pedido mismo.",
+      "source": "JMdict:1133790 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.chuumon",
+      "form": "注文",
+      "reading": "ちゅうもん",
+      "meaning": "pedido; orden",
+      "meanings": [
+        "pedido",
+        "orden"
+      ],
+      "forms": [
+        "ちゅうもん"
+      ],
+      "context": "Solicitud de un producto o comida; en una tienda también puede referirse a una orden de compra.",
+      "source": "JMdict:1426650 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d04.oishii",
+      "form": "おいしい",
+      "reading": "おいしい",
+      "meaning": "rico; sabroso",
+      "meanings": [
+        "rico",
+        "sabroso"
+      ],
+      "context": "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+      "source": "JMdict:1486650 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.mizu",
+      "form": "水",
+      "reading": "みず",
+      "meaning": "agua",
+      "meanings": [
+        "agua"
+      ],
+      "forms": [
+        "みず"
+      ],
+      "context": "Bebida básica en pedidos y compras.",
+      "source": "JMdict:1371260 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "pat.n5.d05.polite-order",
+      "form": "N を ください／お願いします",
+      "reading": "めいしをください おねがいします",
+      "meaning": "Pedir un artículo o hacer un pedido breve con cortesía.",
+      "context": "Artículo N + を + ください. Para pedir una comida o solicitar algo con cortesía también se usa N をお願いします. ください enfatiza pedir el objeto; お願いします es una fórmula cortés de pedido.",
+      "source": "temario-02-n5-n4.md#N5-22",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d05.taberu.meaning.guided",
+      "itemId": "word.n5.d05.taberu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.taberu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 食べる y escribe su significado.",
+      "stimulus": "食べる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.taberu.meaning.isolated",
+      "itemId": "word.n5.d05.taberu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.taberu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 食べる.",
+      "stimulus": "食べる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.taberu.meaning.context",
+      "itemId": "word.n5.d05.taberu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.taberu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "食べる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.taberu.form.gloss",
+      "itemId": "word.n5.d05.taberu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.taberu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "comer",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.taberu.form.context",
+      "itemId": "word.n5.d05.taberu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.taberu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "食べる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.taberu.reading.guided",
+      "itemId": "word.n5.d05.taberu",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.taberu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "食べる",
+      "acceptedAnswers": [
+        "たべる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.taberu.reading.isolated",
+      "itemId": "word.n5.d05.taberu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.taberu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "食べる",
+      "acceptedAnswers": [
+        "たべる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.taberu.reading.context",
+      "itemId": "word.n5.d05.taberu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.taberu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "食べる",
+      "acceptedAnswers": [
+        "たべる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.taberu.listening.word",
+      "itemId": "word.n5.d05.taberu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.taberu.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.taberu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "comer"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.taberu.listening.example.ex.word.n5.d05.taberu.1",
+      "itemId": "word.n5.d05.taberu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.taberu.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.taberu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "comer"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.nomu.meaning.guided",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 飲む y escribe su significado.",
+      "stimulus": "飲む",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.nomu.meaning.isolated",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 飲む.",
+      "stimulus": "飲む",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.nomu.meaning.context",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "飲む",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.nomu.form.gloss",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.nomu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "beber",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.nomu.form.context",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.nomu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "飲む",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.nomu.reading.guided",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.nomu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "飲む",
+      "acceptedAnswers": [
+        "のむ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.nomu.reading.isolated",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.nomu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "飲む",
+      "acceptedAnswers": [
+        "のむ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.nomu.reading.context",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.nomu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "飲む",
+      "acceptedAnswers": [
+        "のむ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.nomu.listening.word",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.nomu.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.nomu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "beber"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.nomu.listening.example.ex.word.n5.d05.nomu.1",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.nomu.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.nomu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "beber"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.menuu.meaning.guided",
+      "itemId": "word.n5.d05.menuu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.menuu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa メニュー y escribe su significado.",
+      "stimulus": "メニュー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.menuu.meaning.isolated",
+      "itemId": "word.n5.d05.menuu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.menuu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de メニュー.",
+      "stimulus": "メニュー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.menuu.meaning.context",
+      "itemId": "word.n5.d05.menuu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.menuu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "メニュー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.menuu.form.gloss",
+      "itemId": "word.n5.d05.menuu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.menuu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "menú; carta",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.menuu.form.context",
+      "itemId": "word.n5.d05.menuu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.menuu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "メニュー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.menuu.listening.word",
+      "itemId": "word.n5.d05.menuu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.menuu.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.menuu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "menú",
+        "carta"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.menuu.listening.example.ex.word.n5.d05.menuu.1",
+      "itemId": "word.n5.d05.menuu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.menuu.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.menuu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "menú; carta"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.chuumon.meaning.guided",
+      "itemId": "word.n5.d05.chuumon",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.chuumon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 注文 y escribe su significado.",
+      "stimulus": "注文",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.chuumon.meaning.isolated",
+      "itemId": "word.n5.d05.chuumon",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.chuumon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 注文.",
+      "stimulus": "注文",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.chuumon.meaning.context",
+      "itemId": "word.n5.d05.chuumon",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.chuumon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "注文",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.chuumon.form.gloss",
+      "itemId": "word.n5.d05.chuumon",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.chuumon.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "pedido; orden",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.chuumon.form.context",
+      "itemId": "word.n5.d05.chuumon",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.chuumon.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "注文",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.chuumon.listening.word",
+      "itemId": "word.n5.d05.chuumon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.chuumon.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.chuumon",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "pedido",
+        "orden"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.chuumon.listening.example.ex.word.n5.d05.chuumon.1",
+      "itemId": "word.n5.d05.chuumon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.chuumon.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.chuumon",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "pedido; orden"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mizu.meaning.guided",
+      "itemId": "word.n5.d05.mizu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.mizu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 水 y escribe su significado.",
+      "stimulus": "水",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mizu.meaning.isolated",
+      "itemId": "word.n5.d05.mizu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.mizu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 水.",
+      "stimulus": "水",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mizu.meaning.context",
+      "itemId": "word.n5.d05.mizu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.mizu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "水です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mizu.form.gloss",
+      "itemId": "word.n5.d05.mizu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.mizu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "agua",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mizu.form.context",
+      "itemId": "word.n5.d05.mizu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.mizu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "水です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mizu.reading.guided",
+      "itemId": "word.n5.d05.mizu",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.mizu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "水",
+      "acceptedAnswers": [
+        "みず"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mizu.reading.isolated",
+      "itemId": "word.n5.d05.mizu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.mizu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "水",
+      "acceptedAnswers": [
+        "みず"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mizu.reading.context",
+      "itemId": "word.n5.d05.mizu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.mizu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "水です。",
+      "acceptedAnswers": [
+        "みず"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mizu.listening.word",
+      "itemId": "word.n5.d05.mizu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.mizu.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.mizu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "agua"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.mizu.listening.example.ex.word.n5.d05.mizu.1",
+      "itemId": "word.n5.d05.mizu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.mizu.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.mizu.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es agua."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d05.polite-order.guided",
+      "itemId": "pat.n5.d05.polite-order",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n5.d05.polite-order.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Pide té con cortesía.",
+      "stimulus": "Pide té con cortesía.",
+      "acceptedAnswers": [
+        "おちゃをおねがいします"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d05.polite-order.independent.1",
+      "itemId": "pat.n5.d05.polite-order",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d05.polite-order.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Pide un onigiri.",
+      "stimulus": "Pide un onigiri.",
+      "acceptedAnswers": [
+        "おにぎりをください"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d05.polite-order.independent.2",
+      "itemId": "pat.n5.d05.polite-order",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d05.polite-order.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Pide la carta.",
+      "stimulus": "Pide la carta.",
+      "acceptedAnswers": [
+        "メニューをください"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d05.polite-order.listening.pattern",
+      "itemId": "pat.n5.d05.polite-order",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d05.polite-order.listening-comprehension",
+      "audioRef": "audio.n5.d05.pattern.polite-order",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el patrón y escribe qué expresa en español.",
+      "acceptedAnswers": [
+        "Pedir un artículo o hacer un pedido breve con cortesía."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d05.polite-order.listening.example.ex.pat.n5.d05.polite-order.1",
+      "itemId": "pat.n5.d05.polite-order",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d05.polite-order.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.pattern.polite-order.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Un té, por favor."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d05.polite-order.listening.example.ex.pat.n5.d05.polite-order.2",
+      "itemId": "pat.n5.d05.polite-order",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d05.polite-order.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.pattern.polite-order.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Un onigiri, por favor."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d05.polite-order.listening.example.ex.pat.n5.d05.polite-order.3",
+      "itemId": "pat.n5.d05.polite-order",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d05.polite-order.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.pattern.polite-order.3",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "La carta, por favor."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d05.taberu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.taberu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d05.taberu."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.be antes de word.n5.d05.taberu."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d05.taberu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.taberu.written-form-production",
+      "itemId": "word.n5.d05.taberu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.taberu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 食べる antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.taberu.kana-structure-retrieval",
+      "itemId": "word.n5.d05.taberu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d05.taberu."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.be antes de word.n5.d05.taberu."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d05.taberu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.taberu.listening-comprehension",
+      "itemId": "word.n5.d05.taberu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.taberu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 食べる antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.nomu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d05.nomu."
+        },
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mu antes de word.n5.d05.nomu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.nomu.written-form-production",
+      "itemId": "word.n5.d05.nomu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 飲む antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.nomu.kana-structure-retrieval",
+      "itemId": "word.n5.d05.nomu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d05.nomu."
+        },
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mu antes de word.n5.d05.nomu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.nomu.listening-comprehension",
+      "itemId": "word.n5.d05.nomu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 飲む antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.menuu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.menuu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.me antes de word.n5.d05.menuu."
+        },
+        {
+          "objectiveId": "obj.kana.nyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.nyu antes de word.n5.d05.menuu."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d05.menuu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.menuu.written-form-production",
+      "itemId": "word.n5.d05.menuu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.menuu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de メニュー antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.menuu.listening-comprehension",
+      "itemId": "word.n5.d05.menuu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.menuu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de メニュー antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.chuumon.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.chuumon",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.chu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chu antes de word.n5.d05.chuumon."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d05.chuumon."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n5.d05.chuumon."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.chuumon."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.chuumon.written-form-production",
+      "itemId": "word.n5.d05.chuumon",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.chuumon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 注文 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.chuumon.listening-comprehension",
+      "itemId": "word.n5.d05.chuumon",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.chuumon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 注文 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.mizu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.mizu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d05.mizu."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zu antes de word.n5.d05.mizu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.mizu.written-form-production",
+      "itemId": "word.n5.d05.mizu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.mizu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 水 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.mizu.kana-structure-retrieval",
+      "itemId": "word.n5.d05.mizu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d05.mizu."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zu antes de word.n5.d05.mizu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.mizu.listening-comprehension",
+      "itemId": "word.n5.d05.mizu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.mizu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 水 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d05.polite-order.written-structure-retrieval",
+      "itemId": "pat.n5.d05.polite-order",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.ocha.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d05.ocha antes de pat.n5.d05.polite-order."
+        },
+        {
+          "objectiveId": "obj.word.n5.d05.onigiri.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d05.onigiri antes de pat.n5.d05.polite-order."
+        },
+        {
+          "objectiveId": "obj.word.n5.d05.menuu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d05.menuu antes de pat.n5.d05.polite-order."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de pat.n5.d05.polite-order."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d05.polite-order.listening-comprehension",
+      "itemId": "pat.n5.d05.polite-order",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d05.polite-order.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de N を ください／お願いします antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d05.l06",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1358280",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 食べる; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 飲む; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para メニュー; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 注文; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para おいしい; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 水; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      },
+      {
+        "id": "source.content.670b6a1ca659",
+        "title": "temario-02-n5-n4.md#N5-22",
+        "url": "temario-02-n5-n4.md#N5-22",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n5.d05.polite-order; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d05.l06.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Verbo para ingerir alimentos; se presenta en forma de diccionario.",
+          "Verbo para beber o tomar una bebida; se presenta en forma de diccionario.",
+          "Lista de comidas y bebidas que se ofrecen; no es el pedido mismo."
+        ],
+        "itemIds": [
+          "word.n5.d05.taberu",
+          "word.n5.d05.nomu",
+          "word.n5.d05.menuu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.taberu.lexical-meaning-retrieval",
+          "obj.word.n5.d05.taberu.written-form-production",
+          "obj.word.n5.d05.taberu.kana-structure-retrieval",
+          "obj.word.n5.d05.taberu.listening-comprehension",
+          "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+          "obj.word.n5.d05.nomu.written-form-production",
+          "obj.word.n5.d05.nomu.kana-structure-retrieval",
+          "obj.word.n5.d05.nomu.listening-comprehension",
+          "obj.word.n5.d05.menuu.lexical-meaning-retrieval",
+          "obj.word.n5.d05.menuu.written-form-production",
+          "obj.word.n5.d05.menuu.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d05.taberu.1",
+            "itemId": "word.n5.d05.taberu",
+            "context": "食べる",
+            "note": "comer",
+            "segments": [
+              "食べる"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.nomu.1",
+            "itemId": "word.n5.d05.nomu",
+            "context": "飲む",
+            "note": "beber",
+            "segments": [
+              "飲む"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.menuu.1",
+            "itemId": "word.n5.d05.menuu",
+            "context": "メニュー",
+            "note": "menú; carta",
+            "segments": [
+              "メニュー"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d05.l06.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Solicitud de un producto o comida; en una tienda también puede referirse a una orden de compra.",
+          "Valoración positiva del sabor; el juicio depende de quien come.",
+          "Bebida básica en pedidos y compras."
+        ],
+        "itemIds": [
+          "word.n5.d05.chuumon",
+          "word.n5.d04.oishii",
+          "word.n5.d05.mizu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.chuumon.lexical-meaning-retrieval",
+          "obj.word.n5.d05.chuumon.written-form-production",
+          "obj.word.n5.d05.chuumon.listening-comprehension",
+          "obj.word.n5.d05.mizu.lexical-meaning-retrieval",
+          "obj.word.n5.d05.mizu.written-form-production",
+          "obj.word.n5.d05.mizu.kana-structure-retrieval",
+          "obj.word.n5.d05.mizu.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d05.chuumon.1",
+            "itemId": "word.n5.d05.chuumon",
+            "context": "注文",
+            "note": "pedido; orden",
+            "segments": [
+              "注文"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.oishii.1",
+            "itemId": "word.n5.d04.oishii",
+            "context": "おいしい",
+            "note": "sabroso",
+            "segments": [
+              "おいしい"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.mizu.1",
+            "itemId": "word.n5.d05.mizu",
+            "context": "水です。",
+            "note": "Es agua.",
+            "segments": [
+              "水",
+              "です。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d05.l06.grammar.pat.n5.d05.polite-order",
+        "kind": "explanation",
+        "title": "N を ください／お願いします",
+        "paragraphs": [
+          "ください se coloca después del artículo y を marca lo solicitado.",
+          "お願いします también sirve para un pedido de comida; el contexto identifica lo que se solicita.",
+          "No equivale a preguntar el precio: esa pregunta usa いくらですか, ya enseñada en el bloque de números y precios."
+        ],
+        "itemIds": [
+          "pat.n5.d05.polite-order"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n5.d05.polite-order.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n5.d05.polite-order.1",
+            "itemId": "pat.n5.d05.polite-order",
+            "context": "お茶をお願いします。",
+            "note": "Un té, por favor.",
+            "segments": [
+              "お茶",
+              "を",
+              "お願いします。"
+            ]
+          },
+          {
+            "id": "ex.pat.n5.d05.polite-order.2",
+            "itemId": "pat.n5.d05.polite-order",
+            "context": "おにぎりをください。",
+            "note": "Un onigiri, por favor.",
+            "segments": [
+              "おにぎり",
+              "を",
+              "ください。"
+            ]
+          },
+          {
+            "id": "ex.pat.n5.d05.polite-order.3",
+            "itemId": "pat.n5.d05.polite-order",
+            "context": "メニューをください。",
+            "note": "La carta, por favor.",
+            "segments": [
+              "メニュー",
+              "を",
+              "ください。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
