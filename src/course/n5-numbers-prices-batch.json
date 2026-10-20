@@ -1,0 +1,1140 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "integrationStatus": "integrated",
+  "editorialIds": [
+    "N5.05.1",
+    "N5.05.6"
+  ],
+  "scope": {
+    "included": [
+      "Lectura y producción escrita en hiragana de numerales cardinales con irregularidades fonéticas obligatorias (300 さんびゃく) y formación compuesta por millares y centenas (2.900 にせんきゅうひゃく) con techo de 10.000 (N5.05.1 parcial).",
+      "Transferencia a 9.200 (きゅうせんにひゃく), dentro del techo de 10.000 y en contraste con 2.900 (N5.05.1 parcial).",
+      "Preguntar el precio de artículos con いくら y la fórmula cortés いくらですか (N5.05.6 parcial).",
+      "Responder precios con el sufijo monetario ～円 (～えん) reutilizando numerales cardinales previamente enseñados (300円 -> さんびゃくえん; 2.900円 -> にせんきゅうひゃくえん) sin cálculo mental (N5.05.6 parcial).",
+      "Comprensión y producción contextual de たくさん como cuantificación imprecisa sin valor numérico exacto ni cálculo aritmético (N5.05.6 parcial)."
+    ],
+    "excluded": [
+      "N5.05.2 contadores generales つ, personas ～人 y edades ～歳 (reservados a lote complementario de contadores).",
+      "N5.05.3 contadores de objetos planos ～枚, volúmenes ～冊 y objetos alargados ～本.",
+      "N5.05.4 contadores de unidades ～個, frecuencia ～回 y expresiones interrogativas con いくつ.",
+      "N5.05.5 formas y contadores irregulares de objetos/personas (一人, 二人, 一つ, 二つ, 一本, 三本).",
+      "cálculo mental, operaciones aritméticas o deducción matemática de subtotales/descuentos.",
+      "escritura de kanji manual o exigencia de conversión obligatoria a kanji (円, 万, 百, 千).",
+      "escucha, habla y escritura manual: sin evaluación de discriminación auditiva ni producción oral sin revisor humano.",
+      "cero como lectura cardinal japonesa; la transcripción de teléfonos queda diferida.",
+      "transcripción de números telefónicos: diferida porque copiar cifras idénticas no demuestra recuperación lingüística; no se cuenta como cobertura"
+    ]
+  },
+  "compatibility": {
+    "catalogIntegrated": true,
+    "sessionVersion": 1,
+    "existingLessonIdsPreserved": true,
+    "appendOnlyWhenIntegrated": true,
+    "mediaCreated": false,
+    "fillersUsed": false
+  },
+  "sourceRefs": [
+    {
+      "id": "source.shirube.temario.n5-numbers-prices",
+      "title": "Shirube, temario N5–N4, capítulo N5.05: Números, cantidad y contadores de uso inmediato",
+      "url": "temario-02-n5-n4.md#N5-05",
+      "publishedAt": null,
+      "accessedAt": "2026-10-18",
+      "license": "Pendiente de confirmar licencia del contenido editorial de Shirube",
+      "claims": [
+        "N5.05 abarca cardinales (.1), contadores (.2-.5) y precios/cuantificación (.6).",
+        "Este paquete funcional aísla honestamente N5.05.1 y N5.05.6, dejando contadores .2-.5 formalmente diferidos."
+      ],
+      "review": {
+        "status": "pending",
+        "scope": [
+          "editorial",
+          "rights"
+        ]
+      }
+    },
+    {
+      "id": "source.jpf.marugoto.starter.wordbook",
+      "title": "The Japan Foundation, Marugoto Starter A1, Wordbook",
+      "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterWordbook_EN.pdf",
+      "publishedAt": "2013",
+      "accessedAt": "2026-10-18",
+      "license": "No se reutiliza material protegido; licencia de reutilización no comprobada",
+      "claims": [
+        "PDF p. 80: tabla de cardinales 1–9, decenas, centenas con irregularidades (300 さんびゃく, 600 ろっぴゃく, 800 はっぴゃく), millares con irregularidades (1.000 せん, 3.000 さんぜん, 8.000 はっせん) y unidades superiores (10.000 いちまん, 20.000 にまん).",
+        "PDF p. 74: compras, precios, interrogativo いくら y sufijo monetario ～円 (～えん).",
+        "PDF p. 79, tabla 「りょう」: たくさん (takusan), “a lot”; fuente del ítem de cuantificación imprecisa."
+      ],
+      "review": {
+        "status": "pending",
+        "scope": [
+          "claims",
+          "rights"
+        ]
+      }
+    },
+    {
+      "id": "source.jpf.irodori.starter.grammar",
+      "title": "The Japan Foundation, IRODORI Starter (入門), Grammar Notes (Grammar_all.pdf)",
+      "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "publishedAt": "2020",
+      "accessedAt": "2026-10-18",
+      "license": "No se reutiliza material protegido; licencia de reutilización no comprobada",
+      "claims": [
+        "PDF p. 15 = L6-18: pedir y consultar cantidades y precios en situaciones de compra y mostrador."
+      ],
+      "review": {
+        "status": "pending",
+        "scope": [
+          "claims",
+          "rights"
+        ]
+      }
+    }
+  ],
+  "lexemes": [
+    {
+      "id": "lex.n5num.sanbyaku",
+      "form": "さんびゃく",
+      "sourceRef": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    },
+    {
+      "id": "lex.n5num.nisenkyuuhyaku",
+      "form": "にせんきゅうひゃく",
+      "sourceRef": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    },
+    {
+      "id": "lex.n5num.kyuusennihyaku",
+      "form": "きゅうせんにひゃく",
+      "sourceRef": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    },
+    {
+      "id": "lex.n5num.ikuradesuka",
+      "form": "いくらですか",
+      "sourceRef": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    },
+    {
+      "id": "lex.n5num.sanbyakuen",
+      "form": "さんびゃくえん",
+      "sourceRef": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    },
+    {
+      "id": "lex.n5num.nisenkyuuhyakuen",
+      "form": "にせんきゅうひゃくえん",
+      "sourceRef": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    },
+    {
+      "id": "lex.n5num.takusan",
+      "form": "たくさん",
+      "sourceRef": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "pattern.n5num.cardinal-sanbyaku",
+      "form": "さんびゃく",
+      "forms": [],
+      "reading": "sanbyaku",
+      "meaning": "300 (trescientos; irregular de centena con rendaku)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Numeral cardinal 300 con alteración fonética obligatoria びゃく.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5num.cardinal-compound-2900",
+      "form": "にせんきゅうひゃく",
+      "forms": [],
+      "reading": "nisenkyuuhyaku",
+      "meaning": "2.900 (dos mil novecientos; millar + centena)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Numeral compuesto regular de millares (にせん) y centenas (きゅうひゃく).",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5num.cardinal-transfer-9200",
+      "form": "きゅうせんにひゃく",
+      "forms": [],
+      "reading": "kyuusennihyaku",
+      "meaning": "9.200 (nueve mil doscientos; millar + centena)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Numeral compuesto nuevo dentro del techo inicial de 10.000, formado con millares y centenas ya enseñados.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5num.price-ask-ikura",
+      "form": "いくらですか",
+      "forms": [],
+      "reading": "ikuradesuka",
+      "meaning": "¿cuánto cuesta? (consulta de precio)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Fórmula cortés estándar para consultar el precio de un producto en mostrador.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5num.price-answer-300yen",
+      "form": "さんびゃくえん",
+      "forms": [],
+      "reading": "sanbyakuen",
+      "meaning": "300 yenes (precio con sufijo ～円)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Respuesta de precio uniendo el cardinal irregular 300 con el sufijo えん.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5num.price-answer-2900yen",
+      "form": "にせんきゅうひゃくえん",
+      "forms": [],
+      "reading": "nisenkyuuhyakuen",
+      "meaning": "2.900 yenes (precio compuesto con sufijo ～円)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Respuesta de precio uniendo el cardinal compuesto 2.900 con el sufijo えん.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5num.quantity-takusan",
+      "form": "たくさん",
+      "forms": [],
+      "reading": "takusan",
+      "meaning": "mucho / gran cantidad (cuantificación imprecisa sin valor exacto)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Cuantificación imprecisa en situaciones de compra o disponibilidad.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    }
+  ],
+  "units": [
+    {
+      "id": "ud.n5.numbers-prices",
+      "title": "Números cardinales, precios y cuantificación inicial",
+      "editorialIds": [
+        "N5.05.1",
+        "N5.05.6"
+      ],
+      "lessons": [
+        "lesson.n5num.cardinal-compounds",
+        "lesson.n5num.cardinal-transfer",
+        "lesson.n5num.price-inquiry-response",
+        "lesson.n5num.price-compound-quantification"
+      ],
+      "status": "draft",
+      "scope": "Parcial honesto: siete objetivos evaluados en cuatro lecciones; cardinales hasta 10.000, precios con ～円 y cuantificación imprecisa con たくさん. Transcripción telefónica y contadores N5.05.2–.5 diferidos; sin cálculo mental ni producción de kanji.",
+      "cover": {
+        "status": "pending-selection",
+        "mediaId": null
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval",
+      "itemId": "pattern.n5num.cardinal-sanbyaku",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃく exige decodificar y escribir el kana さ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃく exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃく exige decodificar y escribir el kana sonorizado び."
+        },
+        {
+          "objectiveId": "obj.kana.bya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃく exige decodificar y estructurar el yōon びゃ."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃく exige decodificar y escribir el kana く."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      },
+      "objectiveDependencies": []
+    },
+    {
+      "id": "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval",
+      "itemId": "pattern.n5num.cardinal-compound-2900",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana に."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana せ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.kyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y estructurar el yōon きゅ."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana う."
+        },
+        {
+          "objectiveId": "obj.kana.hya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y estructurar el yōon ひゃ."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana く."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      },
+      "objectiveDependencies": []
+    },
+    {
+      "id": "obj.pattern.n5num.cardinal-transfer-9200.written-structure-retrieval",
+      "itemId": "pattern.n5num.cardinal-transfer-9200",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana に."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana ま."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.kyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y estructurar el yōon きゅ."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana う."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana せ."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      },
+      "objectiveDependencies": []
+    },
+    {
+      "id": "obj.pattern.n5num.price-ask-ikura.written-structure-retrieval",
+      "itemId": "pattern.n5num.price-ask-ikura",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana い."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana く."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana ら."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana sonoro で."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana す."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana か."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      },
+      "objectiveDependencies": []
+    },
+    {
+      "id": "obj.pattern.n5num.price-answer-300yen.written-structure-retrieval",
+      "itemId": "pattern.n5num.price-answer-300yen",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana さ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana sonoro び."
+        },
+        {
+          "objectiveId": "obj.kana.bya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y estructurar el yōon びゃ."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana く."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana え."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      },
+      "objectiveDependencies": [
+        "obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval"
+      ]
+    },
+    {
+      "id": "obj.pattern.n5num.price-answer-2900yen.written-structure-retrieval",
+      "itemId": "pattern.n5num.price-answer-2900yen",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana に."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana せ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.kyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y estructurar el yōon きゅ."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana う."
+        },
+        {
+          "objectiveId": "obj.kana.hya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y estructurar el yōon ひゃ."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana く."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana え."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      },
+      "objectiveDependencies": [
+        "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval"
+      ]
+    },
+    {
+      "id": "obj.pattern.n5num.quantity-takusan.written-structure-retrieval",
+      "itemId": "pattern.n5num.quantity-takusan",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たくさん exige decodificar y escribir el kana た."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たくさん exige decodificar y escribir el kana く."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たくさん exige decodificar y escribir el kana さ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たくさん exige decodificar y escribir el kana ん."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      },
+      "objectiveDependencies": []
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson.n5num.cardinal-compounds",
+      "editorialId": "N5.05.1",
+      "title": "Numerales cardinales e irregularidades fonéticas",
+      "description": "Cardinal con irregularidad fonética de centena (300 さんびゃく) y compuesto regular de millares y centenas (2.900 にせんきゅうひゃく).",
+      "intro": "Aprende los números cardinales básicos y las alteraciones fonéticas obligatorias al formar centenas y millares.",
+      "note": "Ocultar modelos durante la recuperación. Se evalúa producción escrita en hiragana por teclado.",
+      "itemIds": [
+        "pattern.n5num.cardinal-sanbyaku",
+        "pattern.n5num.cardinal-compound-2900"
+      ],
+      "introducedObjectiveIds": [],
+      "tasks": [
+        {
+          "id": "task.n5num.cardinal-sanbyaku",
+          "itemId": "pattern.n5num.cardinal-sanbyaku",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval",
+          "prompt": "Escribe en hiragana el número cardinal 300, aplicando la alteración fonética obligatoria (びゃく).",
+          "stimulus": "300",
+          "answer": "さんびゃく",
+          "acceptedAnswers": [
+            "さんびゃく"
+          ],
+          "acceptedVariants": [],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5num.sanbyaku",
+          "sourceRef": "source.jpf.marugoto.starter.wordbook",
+          "kanaRequirement": "くさびゃん"
+        },
+        {
+          "id": "task.n5num.cardinal-compound-2900",
+          "itemId": "pattern.n5num.cardinal-compound-2900",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval",
+          "prompt": "Escribe en hiragana el número cardinal 2.900 (dos mil novecientos), combinando millares y centenas.",
+          "stimulus": "2.900",
+          "answer": "にせんきゅうひゃく",
+          "acceptedAnswers": [
+            "にせんきゅうひゃく"
+          ],
+          "acceptedVariants": [],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5num.nisenkyuuhyaku",
+          "sourceRef": "source.jpf.marugoto.starter.wordbook",
+          "kanaRequirement": "うきくせにひゃゅん"
+        }
+      ],
+      "coverStatus": "pending-selection",
+      "prerequisiteLessonIds": []
+    },
+    {
+      "id": "lesson.n5num.cardinal-transfer",
+      "editorialId": "N5.05.1",
+      "title": "Transferencia cardinal dentro del rango inicial",
+      "description": "Transferencia de 9.200 (きゅうせんにひゃく), dentro del rango cardinal inicial de hasta 10.000.",
+      "intro": "Aplica las unidades de millar y centena ya enseñadas a una combinación nueva dentro del rango inicial.",
+      "note": "Ocultar modelos durante la recuperación. El alcance cardinal se mantiene en ≤10.000.",
+      "itemIds": [
+        "pattern.n5num.cardinal-transfer-9200"
+      ],
+      "introducedObjectiveIds": [],
+      "tasks": [
+        {
+          "id": "task.n5num.cardinal-transfer-9200",
+          "itemId": "pattern.n5num.cardinal-transfer-9200",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5num.cardinal-transfer-9200.written-structure-retrieval",
+          "prompt": "Escribe en hiragana el número cardinal 9.200 (nueve mil doscientos), aplicando la millar y centena para contrastarlo con 2.900.",
+          "stimulus": "9.200",
+          "answer": "きゅうせんにひゃく",
+          "acceptedAnswers": [
+            "きゅうせんにひゃく"
+          ],
+          "acceptedVariants": [],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5num.kyuusennihyaku",
+          "sourceRef": "source.jpf.marugoto.starter.wordbook",
+          "kanaRequirement": "うきくせにひゃゅん"
+        }
+      ],
+      "coverStatus": "pending-selection",
+      "prerequisiteLessonIds": []
+    },
+    {
+      "id": "lesson.n5num.price-inquiry-response",
+      "editorialId": "N5.05.6",
+      "title": "Consulta y respuesta de precios con いくら y ～円",
+      "description": "Preguntar cortésmente el precio con いくらですか y expresar 300 円 con ～えん usando el cardinal irregular enseñado.",
+      "intro": "Aprende a consultar el precio de artículos en mostrador y a expresar cantidades monetarias uniendo el cardinal con el sufijo えん.",
+      "note": "Ocultar modelos durante la recuperación. Se reutilizan exclusivamente números enseñados previamente sin cálculo mental.",
+      "itemIds": [
+        "pattern.n5num.price-ask-ikura",
+        "pattern.n5num.price-answer-300yen"
+      ],
+      "introducedObjectiveIds": [],
+      "tasks": [
+        {
+          "id": "task.n5num.price-ask-ikura",
+          "itemId": "pattern.n5num.price-ask-ikura",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5num.price-ask-ikura.written-structure-retrieval",
+          "prompt": "En una tienda, ante el vendedor y usando trato cortés, pregunta en hiragana cuánto cuesta este cuaderno.",
+          "stimulus": "Cuaderno en una tienda; el vendedor espera una pregunta cortés de precio.",
+          "answer": "いくらですか",
+          "acceptedAnswers": [
+            "いくらですか"
+          ],
+          "acceptedVariants": [],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5num.ikuradesuka",
+          "sourceRef": "source.jpf.marugoto.starter.wordbook",
+          "kanaRequirement": "いかくすでら"
+        },
+        {
+          "id": "task.n5num.price-answer-300yen",
+          "itemId": "pattern.n5num.price-answer-300yen",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5num.price-answer-300yen.written-structure-retrieval",
+          "prompt": "Te preguntan el precio de un cuaderno marcado en 300 円. Responde en hiragana combinando el cardinal irregular con el sufijo de moneda (えん).",
+          "stimulus": "300円",
+          "answer": "さんびゃくえん",
+          "acceptedAnswers": [
+            "さんびゃくえん"
+          ],
+          "acceptedVariants": [],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5num.sanbyakuen",
+          "sourceRef": "source.jpf.marugoto.starter.wordbook",
+          "kanaRequirement": "えくさびゃん"
+        }
+      ],
+      "coverStatus": "pending-selection",
+      "prerequisiteLessonIds": [
+        "lesson.n5num.cardinal-compounds"
+      ]
+    },
+    {
+      "id": "lesson.n5num.price-compound-quantification",
+      "editorialId": "N5.05.6",
+      "title": "Precios compuestos y cuantificación imprecisa",
+      "description": "Precio compuesto de 2.900 円 (にせんきゅうひゃくえん) y cuantificación imprecisa con たくさん sin valor numérico exacto.",
+      "intro": "Expresa precios compuestos de artículos de mayor valor y utiliza たくさん para señalar abundancia o stock disponible sin requerir números específicos ni cálculo mental.",
+      "note": "Ocultar modelos durante la recuperación. たくさん expresa cantidad imprecisa, sin equivalencia matemática fija.",
+      "itemIds": [
+        "pattern.n5num.price-answer-2900yen",
+        "pattern.n5num.quantity-takusan"
+      ],
+      "introducedObjectiveIds": [],
+      "tasks": [
+        {
+          "id": "task.n5num.price-answer-2900yen",
+          "itemId": "pattern.n5num.price-answer-2900yen",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5num.price-answer-2900yen.written-structure-retrieval",
+          "prompt": "Te preguntan el precio de una prenda marcada en 2.900 円. Responde en hiragana combinando el cardinal compuesto previamente enseñado con el sufijo de moneda (えん).",
+          "stimulus": "2.900円",
+          "answer": "にせんきゅうひゃくえん",
+          "acceptedAnswers": [
+            "にせんきゅうひゃくえん"
+          ],
+          "acceptedVariants": [],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5num.nisenkyuuhyakuen",
+          "sourceRef": "source.jpf.marugoto.starter.wordbook",
+          "kanaRequirement": "うえきくせにひゃゅん"
+        },
+        {
+          "id": "task.n5num.quantity-takusan",
+          "itemId": "pattern.n5num.quantity-takusan",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5num.quantity-takusan.written-structure-retrieval",
+          "prompt": "En una tienda preguntas si hay suficientes unidades de un producto y te indican que hay gran cantidad, sin especificar una cifra exacta. Escribe en hiragana el cuantificador impreciso para 'mucho / gran cantidad'.",
+          "stimulus": "gran cantidad",
+          "answer": "たくさん",
+          "acceptedAnswers": [
+            "たくさん"
+          ],
+          "acceptedVariants": [],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5num.takusan",
+          "sourceRef": "source.jpf.marugoto.starter.wordbook",
+          "kanaRequirement": "くさたん"
+        }
+      ],
+      "coverStatus": "pending-selection",
+      "prerequisiteLessonIds": [
+        "lesson.n5num.cardinal-compounds"
+      ]
+    }
+  ],
+  "teachingPlans": [
+    {
+      "lessonId": "lesson.n5num.cardinal-compounds",
+      "steps": [
+        {
+          "id": "step.n5num.cardinals.explanation",
+          "kind": "explanation",
+          "title": "Numerales cardinales e irregularidades de centenas",
+          "paragraphs": [
+            "Los números cardinales en japonés siguen un sistema decimal regular: 1 いち, 2 に, 3 さん, 4 よん, 5 ご, 6 ろく, 7 なな, 8 はち, 9 きゅう, 10 じゅう. Las decenas se forman uniendo el multiplicador y じゅう: 20 にじゅう, 30 さんじゅう.",
+            "Para las centenas se usa 百 (ひゃく). Atención a las alteraciones fonéticas obligatorias (rendaku): 300 es さんびゃく (con びゃく en lugar de ひゃく), 600 es ろっぴゃく y 800 es はっぴゃく. Las demás centenas son regulares: 100 ひゃく, 200 にひゃく, 900 きゅうひゃく.",
+            "Para los millares se usa 千 (せん): 1.000 せん, 2.000 にせん, 3.000 さんぜん (irregular), 8.000 はっせん (irregular). Los números compuestos se forman sumando los órdenes en secuencia descendente: 2.900 se compone de 2.000 (にせん) y 900 (きゅうひゃく), formando にせんきゅうひゃく."
+          ],
+          "itemIds": [
+            "pattern.n5num.cardinal-sanbyaku",
+            "pattern.n5num.cardinal-compound-2900"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval",
+            "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.n5num.cardinal.300",
+              "itemId": "pattern.n5num.cardinal-sanbyaku",
+              "context": "Cantidad cardinal: 300 se pronuncia y escribe さんびゃく."
+            },
+            {
+              "id": "example.n5num.cardinal.2900",
+              "itemId": "pattern.n5num.cardinal-compound-2900",
+              "context": "Compuesto de millar y centena: 2.900 se expresa にせんきゅうひゃく."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "lesson.n5num.cardinal-transfer",
+      "steps": [
+        {
+          "id": "step.n5num.cardinal-transfer.explanation",
+          "kind": "explanation",
+          "title": "Transferencia cardinal hasta 10.000",
+          "paragraphs": [
+            "El rango cardinal de este lote termina en 10.000. Para formar una cantidad compuesta, nombra sus órdenes de mayor a menor; ya conoces 2.900 (にせんきゅうひゃく). Usa las lecturas enseñadas de millares y centenas para resolver una combinación distinta. No se evalúan cantidades mayores de 10.000."
+          ],
+          "itemIds": [
+            "pattern.n5num.cardinal-transfer-9200",
+            "pattern.n5num.cardinal-compound-2900"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.n5num.cardinal-transfer-9200.written-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.n5num.transfer.9200",
+              "itemId": "pattern.n5num.cardinal-compound-2900",
+              "context": "Ejemplo previo de combinación de órdenes: 2.900 = 2.000 + 900. La tarea de transferencia usa otra combinación dentro del techo de 10.000."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "lesson.n5num.price-inquiry-response",
+      "steps": [
+        {
+          "id": "step.n5num.price-inquiry-response.explanation",
+          "kind": "explanation",
+          "title": "Preguntar y responder precios con いくら y ～円",
+          "paragraphs": [
+            "Para preguntar el precio de un artículo en una tienda o restaurante se usa el interrogativo いくら. En el intercambio cortés con un vendedor se usa いくらですか (¿cuánto cuesta?). Este borrador solo evalúa esa forma completa; no acepta el fragmento いくら sin contexto que lo justifique.",
+            "Para indicar el precio se toma el número cardinal y se le añade el sufijo de moneda 円 (えん). Si el artículo cuesta 300 円, combinamos el cardinal irregular 300 (さんびゃく) con えん, obteniendo さんびゃくえん. No se requiere cálculo mental ni operaciones adicionales."
+          ],
+          "itemIds": [
+            "pattern.n5num.price-ask-ikura",
+            "pattern.n5num.price-answer-300yen"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.n5num.price-ask-ikura.written-structure-retrieval",
+            "obj.pattern.n5num.price-answer-300yen.written-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.n5num.price.ask",
+              "itemId": "pattern.n5num.price-ask-ikura",
+              "context": "Pregunta cortés al vendedor de una tienda: いくらですか。"
+            },
+            {
+              "id": "example.n5num.price.300yen",
+              "itemId": "pattern.n5num.price-answer-300yen",
+              "context": "Precio de cuaderno: 300円 se expresa さんびゃくえん."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "lesson.n5num.price-compound-quantification",
+      "steps": [
+        {
+          "id": "step.n5num.price-compound-quantification.explanation",
+          "kind": "explanation",
+          "title": "Precios compuestos y cuantificación imprecisa con たくさん",
+          "paragraphs": [
+            "Para precios mayores se aplican los compuestos cardinales aprendidos seguidos de えん. Un artículo marcado en 2.900 円 se lee directamente uniendo el compuesto 2.900 (にせんきゅうひゃく) y el sufijo monetario: にせんきゅうひゃくえん.",
+            "Cuando se desea expresar abundancia o existencia en gran cantidad sin indicar un número exacto, se utiliza el adverbio/cuantificador たくさん (mucho, en gran cantidad). Por ejemplo: たくさん あります (hay muchos). たくさん no equivale a ninguna cifra matemática concreta y no debe confundirse con un recuento exacto ni evaluarse mediante cálculo aritmético."
+          ],
+          "itemIds": [
+            "pattern.n5num.price-answer-2900yen",
+            "pattern.n5num.quantity-takusan"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.n5num.price-answer-2900yen.written-structure-retrieval",
+            "obj.pattern.n5num.quantity-takusan.written-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.n5num.price.2900yen",
+              "itemId": "pattern.n5num.price-answer-2900yen",
+              "context": "Precio de prenda de vestir: 2.900円 se expresa にせんきゅうひゃくえん."
+            },
+            {
+              "id": "example.n5num.quantity.takusan",
+              "itemId": "pattern.n5num.quantity-takusan",
+              "context": "Disponibilidad en tienda: たくさん indica gran cantidad sin cifra específica."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "integrationDependencies": [
+    {
+      "editorialId": "F.03",
+      "status": "blocked-unintegrated",
+      "objectiveIds": [
+        "obj.kana.i.kana-decoding",
+        "obj.kana.u.kana-decoding",
+        "obj.kana.e.kana-decoding",
+        "obj.kana.ka.kana-decoding",
+        "obj.kana.ku.kana-decoding",
+        "obj.kana.sa.kana-decoding",
+        "obj.kana.se.kana-decoding",
+        "obj.kana.su.kana-decoding",
+        "obj.kana.ta.kana-decoding",
+        "obj.kana.ni.kana-decoding",
+        "obj.kana.ma.kana-decoding",
+        "obj.kana.ra.kana-decoding",
+        "obj.kana.wa.kana-decoding",
+        "obj.kana.n.kana-decoding"
+      ],
+      "reason": "Requisitos de decodificación y escritura de hiragana básica enlazados a objetivos canónicos de fundamentos-batch y catalog."
+    },
+    {
+      "editorialId": "F.05",
+      "status": "blocked-unintegrated",
+      "objectiveIds": [
+        "obj.kana.de.kana-decoding",
+        "obj.kana.bi.kana-decoding"
+      ],
+      "reason": "Requisitos de signos sonoros con dakuten (で, び) leídos de kana-extension.json."
+    },
+    {
+      "editorialId": "F.07/F.09",
+      "status": "blocked-unintegrated",
+      "objectiveIds": [
+        "obj.kana.bya.kana-decoding",
+        "obj.kana.kyu.kana-decoding",
+        "obj.kana.hya.kana-decoding"
+      ],
+      "reason": "Requisitos de yōon (びゃ, きゅ, ひゃ de yoon-batch.json) necesarios para las centenas y millares."
+    },
+    {
+      "editorialId": "N5.01/N5.02",
+      "status": "blocked-unintegrated",
+      "objectiveIds": [],
+      "reason": "Fórmulas de cortesía de diálogo e interacción básica (はい, いいえ, すみません) para contextualizar intercambios en mostrador sin duplicar evaluación."
+    },
+    {
+      "editorialId": "N5.04.1",
+      "status": "blocked-unintegrated",
+      "objectiveIds": [],
+      "reason": "La pregunta de precio いくら enlaza formalmente con la serie de interrogativos de N5.04.1; permanece desacoplada en este paquete."
+    },
+    {
+      "editorialId": "N5.06",
+      "status": "blocked-unintegrated",
+      "objectiveIds": [],
+      "reason": "Complementos de agenda y tiempo; quedan formalmente aislados y desacoplados de este paquete de números y precios."
+    }
+  ],
+  "modalityRequirements": [
+    {
+      "modality": "reading",
+      "status": "not-applicable",
+      "kana": "",
+      "note": "No se evalúa decodificación lectora pura de forma aislada en este lote; los estímulos contextuales no se cuentan como recuperación independiente de lectura."
+    },
+    {
+      "modality": "keyboard",
+      "status": "proposed",
+      "kana": "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽゃゅょっー",
+      "note": "Entrada mediante teclado e IME hiragana estándar y teclado numérico con guiones; no requiere soporte para kanji ni atajos especiales."
+    },
+    {
+      "modality": "written-production",
+      "status": "proposed",
+      "kana": "いうえかきくさすせたでにひびゃゅらん",
+      "note": "Las tareas evalúan producción escrita recuperada por teclado en hiragana conforme a la consigna."
+    },
+    {
+      "modality": "handwriting",
+      "status": "not-applicable",
+      "kana": "",
+      "note": "La escritura manual y el trazo físico de caracteres no forman parte del alcance evaluado de este lote."
+    },
+    {
+      "modality": "listening",
+      "status": "not-applicable",
+      "kana": "",
+      "note": "No se evalúa comprensión auditiva; sin archivos de audio revisados ni evaluador de escucha independiente en esta fase."
+    },
+    {
+      "modality": "speaking",
+      "status": "not-applicable",
+      "kana": "",
+      "note": "No se evalúa producción oral; sin grabaciones revisadas ni evaluador de pronunciación humana en esta fase."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewedAt": null,
+    "reviewer": null,
+    "sourceLicenseReview": "pending",
+    "japaneseReview": "pending",
+    "pedagogicalReview": "pending",
+    "note": "Borrador aislado N5.05.1/.6; teléfono diferido, rango cardinal ≤10.000 y dependencias didácticas explícitas. Revisión humana de japonés y licencias pendiente."
+  }
+}

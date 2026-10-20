@@ -1,0 +1,188 @@
+import { teachingPublicationIssuesFromIndex as teachingPublicationIssues } from './teaching-index';
+import { didacticUnits, learningPathLessonIds, lessons, objectives, objectivePublicationIssues, reviewLessonIds, type Modality, type Task } from './catalog-runtime';
+import { activeLesson, evaluateAttempt, independent, type Session } from './session';
+
+export type CourseAccess = { access: 'preview' | 'published' };
+export type MissingPrerequisite = { objectiveId: string; modality: Modality; reason: string };
+export type IntroductionFact = { objectiveId: string; lessonId: string; source: 'lesson-introduction' | 'legacy-sin-fecha'; at?: string; presentationId?: string };
+export type IndependentRecallFact = { objectiveId: string; modality: Modality; lessonId: string; attemptId: string; at: string };
+export type LearningFacts = { introduced: IntroductionFact[]; independentRecall: IndependentRecallFact[] };
+export type LessonEligibility = { eligible: boolean; missingPrerequisites: MissingPrerequisite[]; newObjectiveIds: string[]; reasons: string[] };
+export type NextLearningStep = { lessonId: string | null; reason: string; kind: 'resume' | 'learn' | 'review' | 'complete' | 'blocked' };
+
+const unique = <T,>(values: T[]) => [...new Set(values)];
+const objectiveById = new Map(objectives.map(objective => [objective.id, objective]));
+
+/** Proyección observada: presentar no acredita recuperación; una respuesta apoyada no es independiente. */
+export function learningFacts(session: Session): LearningFacts {
+  const introduced: IntroductionFact[] = [];
+  const presentations = session.presentations ?? [];
+  for (const presentation of presentations) for (const objectiveId of presentation.objectiveIds) {
+    introduced.push({ objectiveId, lessonId: presentation.lessonId, source: 'lesson-introduction', at: presentation.at, presentationId: presentation.id });
+  }
+
+  // Las sesiones v1 sin evento conservan una señal sin fecha a partir de ruta terminada o práctica activa.
+  const explicitLessons = new Set(presentations.map(presentation => presentation.lessonId));
+  const legacyLessons = unique([...session.completed, ...(session.phase === 'practice' ? [lessons[session.lessonIndex].id] : []),
+    ...(session.pausedActivities??[]).filter(checkpoint=>checkpoint.phase==='practice').map(checkpoint=>checkpoint.lessonId)]);
+  for (const lessonId of legacyLessons) {
+    const lesson = lessons.find(candidate => candidate.id === lessonId);
+    if (!lesson || lesson.review) continue;
+    if (explicitLessons.has(lesson.id)) continue;
+    for (const objectiveId of lesson.introducedObjectiveIds) introduced.push({ objectiveId, lessonId, source: 'legacy-sin-fecha' });
+  }
+
+  const independentRecall: IndependentRecallFact[] = [];
+  for (const attempt of session.attempts) {
+    const evaluated = evaluateAttempt(attempt);
+    if (evaluated.outcome !== 'correct' || !independent(attempt)) continue;
+    const task = lessons.find(lesson => lesson.id === attempt.lessonId)?.tasks.find(candidate => candidate.id === attempt.taskId && candidate.itemId === attempt.itemId && candidate.kind === attempt.kind && candidate.mode === attempt.mode);
+    const objective = task && task.itemId === attempt.itemId && objectiveById.get(attempt.objectiveId ?? task.objectiveId);
+    if (objective) independentRecall.push({ objectiveId: objective.id, modality: objective.modality, lessonId: attempt.lessonId, attemptId: attempt.id, at: attempt.at });
+  }
+  return { introduced, independentRecall };
+}
+
+function eligibilityForObjectives(objectiveIds: string[], session: Session, options: CourseAccess, review = false): LessonEligibility {
+  const facts = learningFacts(session);
+  const introduced = new Set(facts.introduced.map(fact => fact.objectiveId));
+  const recalled = new Set(facts.independentRecall.map(fact => fact.objectiveId));
+  const missingPrerequisites: MissingPrerequisite[] = [];
+  const eligibleObjectiveIds: string[] = [];
+
+  for (const objectiveId of objectiveIds) {
+    const objective = objectiveById.get(objectiveId);
+    if (!objective) throw new RangeError(`Unknown course objective: ${objectiveId}`);
+    const missing: MissingPrerequisite[] = [];
+    for (const edge of objective.prerequisites) {
+      const satisfied = edge.relation === 'introduced' ? introduced.has(edge.objectiveId) : recalled.has(edge.objectiveId);
+      if (!satisfied) {
+        missing.push({ objectiveId: edge.objectiveId, modality: edge.modality, reason: `${edge.reason} ${edge.relation === 'introduced' ? 'Falta presentar ese objetivo.' : 'Falta una recuperación independiente observada.'}` });
+      }
+    }
+    missingPrerequisites.push(...missing);
+    const reviewPresented = !review || introduced.has(objectiveId);
+    if (review && !reviewPresented) missingPrerequisites.push({ objectiveId, modality: objective.modality, reason: 'Este repaso requiere que todos sus objetivos hayan sido presentados en una lección; el repaso no los introduce.' });
+    if (missing.length === 0 && reviewPresented) eligibleObjectiveIds.push(objectiveId);
+  }
+
+  const publicationBlockedIds = unique(objectiveIds.filter(id => {
+    const objective = objectiveById.get(id);
+    return !objective || objectivePublicationIssues(objective).length > 0;
+  }));
+  const draftIds = publicationBlockedIds.filter(id => objectiveById.get(id)?.status !== 'published');
+  const reasons: string[] = [];
+  if (draftIds.length) reasons.push(options.access === 'preview'
+    ? `${draftIds.length} objetivo(s) siguen en borrador; el acceso de vista previa no afirma revisión editorial.` : 'Publicación bloqueada: hay objetivos que siguen en borrador.');
+  const reviewBlockedCount = publicationBlockedIds.length - draftIds.length;
+  if (reviewBlockedCount) reasons.push(options.access === 'preview'
+    ? `${reviewBlockedCount} objetivo(s) todavía requieren revisión aprobada del objetivo, sus requisitos y el contenido pertinente.`
+    : `Publicación bloqueada: ${reviewBlockedCount} objetivo(s) requieren revisión aprobada del objetivo, sus requisitos y el contenido pertinente.`);
+  if (missingPrerequisites.length) reasons.push(`${missingPrerequisites.length} requisito(s) por objetivo aún no están satisfechos.`);
+  if (eligibleObjectiveIds.length && missingPrerequisites.length) reasons.push('La lección contiene objetivos disponibles y otros que aún esperan sus requisitos.');
+
+  const publicationAllowed = options.access === 'preview' || publicationBlockedIds.length === 0;
+  const eligible = publicationAllowed && eligibleObjectiveIds.length > 0;
+  return {
+    eligible,
+    missingPrerequisites,
+    newObjectiveIds: review || !publicationAllowed ? [] : eligibleObjectiveIds.filter(id => !introduced.has(id)),
+    reasons,
+  };
+}
+
+/** Evalúa una única tarea futura; habilita colas parciales sin atribuir al resto de una lección sus bases. */
+export function eligibilityForTask(task: Task, session: Session, options: CourseAccess): LessonEligibility {
+  return eligibilityForObjectives([task.objectiveId], session, options, task.mode === 'review');
+}
+
+/** Una lección se ofrece como un todo solo cuando cada tarea que renderiza satisface sus requisitos. */
+export function eligibilityForLesson(lessonId: string, session: Session, options: CourseAccess): LessonEligibility {
+  const lesson = lessons.find(candidate => candidate.id === lessonId);
+  if (!lesson) throw new RangeError(`Unknown course lesson: ${lessonId}`);
+  return assessLesson(lesson,session,options);
+}
+
+/** La sesión parcial solo renderiza sus tareas seleccionadas, validadas por el decodificador. */
+export function eligibilityForActiveLesson(session:Session,options:CourseAccess):LessonEligibility {
+  return assessLesson(activeLesson(session),session,options);
+}
+
+function assessLesson(lesson:typeof lessons[number],session:Session,options:CourseAccess):LessonEligibility {
+  const taskResults = lesson.tasks.map(task => eligibilityForTask(task, session, options));
+  const missingPrerequisites = taskResults.flatMap(result => result.missingPrerequisites);
+  const uniqueMissing = [...new Map(missingPrerequisites.map(requirement => [`${requirement.objectiveId}:${requirement.modality}:${requirement.reason}`, requirement])).values()];
+  const targetIds = unique(lesson.tasks.map(task => task.objectiveId));
+  const publicationBlockedCount = targetIds.filter(id => {
+    const objective = objectiveById.get(id);
+    return !objective || objectivePublicationIssues(objective).length > 0;
+  }).length;
+  const draftCount = targetIds.filter(id => objectiveById.get(id)?.status !== 'published').length;
+  const reviewBlockedCount = publicationBlockedCount - draftCount;
+  const teachingIssues=options.access==='published'?teachingPublicationIssues(lesson.id):[];
+  const eligible = taskResults.length > 0 && taskResults.every(result => result.eligible)&&teachingIssues.length===0;
+  const reasons: string[] = [...teachingIssues];
+  if (draftCount) reasons.push(options.access === 'preview'
+    ? `${draftCount} objetivo(s) siguen en borrador; el acceso de vista previa no afirma revisión editorial.` : 'Publicación bloqueada: hay objetivos que siguen en borrador.');
+  if (reviewBlockedCount) reasons.push(options.access === 'preview'
+    ? `${reviewBlockedCount} objetivo(s) todavía requieren revisión aprobada del objetivo, sus requisitos y el contenido pertinente.`
+    : `Publicación bloqueada: ${reviewBlockedCount} objetivo(s) requieren revisión aprobada del objetivo, sus requisitos y el contenido pertinente.`);
+  if (uniqueMissing.length) reasons.push(`${uniqueMissing.length} requisito(s) por objetivo aún no están satisfechos.`);
+  if (!eligible && taskResults.some(result => result.eligible)) reasons.push('Solo algunas tareas están disponibles; la lección completa no se ofrece hasta satisfacer todos sus requisitos.');
+  return {
+    eligible,
+    missingPrerequisites: uniqueMissing,
+    newObjectiveIds: eligible ? unique(taskResults.flatMap(result => result.newObjectiveIds)) : [],
+    reasons: unique(reasons),
+  };
+}
+
+/** Sugerencia curricular determinista; no muta la sesión ni decide repasos vencidos. */
+export function nextLearningStep(session: Session, options: CourseAccess): NextLearningStep {
+  if (session.phase === 'practice') {
+    const active = lessons[session.lessonIndex];
+    const result = eligibilityForActiveLesson(session, options);
+    if (options.access === 'published' && !result.eligible) return { lessonId: active.id, reason: 'Acceso publicado bloqueado: esta actividad aún necesita requisitos observados o revisión editorial aprobada. La sesión permanece intacta.', kind: 'blocked' };
+    const note = !result.eligible ? ` La vista previa conserva el trabajo activo; faltan ${result.missingPrerequisites.length} requisito(s) o revisión editorial y reanudar no los acredita.` : '';
+    return { lessonId: active.id, reason: `Estado de reanudación: conserva la pregunta activa.${note}`, kind: 'resume' };
+  }
+  if (session.phase === 'intro' && session.started) {
+    const active = lessons[session.lessonIndex];
+    if (active) {
+      const result = eligibilityForActiveLesson(session, options);
+      if (options.access === 'published' && !result.eligible) return { lessonId: active.id, reason: 'Acceso publicado bloqueado: esta actividad aún necesita requisitos observados o revisión editorial aprobada. La sesión permanece intacta.', kind: 'blocked' };
+      const note = !result.eligible ? ` La vista previa conserva la introducción elegida; faltan ${result.missingPrerequisites.length} requisito(s) o revisión editorial y volver aquí no los acredita.` : '';
+      return { lessonId: active.id, reason: `Estado de reanudación: conserva la introducción seleccionada.${note}`, kind: 'resume' };
+    }
+  }
+
+  const pendingIds = learningPathLessonIds.filter(id => !session.completed.includes(id));
+  if (pendingIds.length === 0) return { lessonId: null, reason: 'Terminaste el recorrido editorial de muestra; esto no acredita dominio.', kind: 'complete' };
+  for (const lessonId of pendingIds) {
+    const result = eligibilityForLesson(lessonId, session, options);
+    if (result.eligible) {
+      const lesson = lessons.find(candidate => candidate.id === lessonId)!;
+      const detail = result.reasons.length ? ` ${result.reasons.join(' ')}` : '';
+      return { lessonId, reason: `${lesson.review ? 'Repaso de objetivos ya presentados.' : 'Siguiente contenido disponible según sus requisitos declarados.'}${detail}`, kind: lesson.review ? 'review' : 'learn' };
+    }
+  }
+  const lessonId = pendingIds[0];
+  const result = eligibilityForLesson(lessonId, session, options);
+  return { lessonId, reason: result.reasons.join(' ') || 'Los prerequisitos obligatorios declarados aún no están disponibles.', kind: 'blocked' };
+}
+
+/** Comprueba que el orden de recomendación referencia exactamente lecciones existentes una sola vez. */
+export function validateLearningPath(): { valid: boolean; errors: string[] } {
+  const errors: string[] = [];
+  const lessonIds = new Set(lessons.map(lesson => lesson.id));
+  if (new Set(learningPathLessonIds).size !== learningPathLessonIds.length) errors.push('El orden editorial contiene IDs de lección duplicados.');
+  for (const id of learningPathLessonIds) if (!lessonIds.has(id)) errors.push(`El orden editorial referencia una lección inexistente: ${id}.`);
+  for (const lesson of lessons) if (!lesson.reviewForUnitId && !lesson.reviewBank && !learningPathLessonIds.includes(lesson.id as typeof learningPathLessonIds[number])) errors.push(`Falta una lección del catálogo en el orden editorial: ${lesson.id}.`);
+  for (const id of reviewLessonIds) if (!lessonIds.has(id) || !lessons.find(lesson => lesson.id === id)?.review) errors.push(`ID de repaso ausente o no marcado como review: ${id}.`);
+  for (const lesson of lessons) if (!!lesson.review !== reviewLessonIds.includes(lesson.id as typeof reviewLessonIds[number])) errors.push(`La clasificación de repaso no coincide para ${lesson.id}.`);
+  for (const unit of didacticUnits) for (const id of unit.lessons) {
+    if (!learningPathLessonIds.includes(id as typeof learningPathLessonIds[number])) errors.push(`La lección curricular ${id} de ${unit.id} falta del orden editorial.`);
+    if (lessons.find(lesson => lesson.id === id)?.review) errors.push(`Una ruta de repaso no puede convertirse en unidad: ${id}.`);
+  }
+  return { valid: errors.length === 0, errors };
+}

@@ -1,0 +1,919 @@
+{
+  "sourceRefs": [
+    {
+      "id": "source.jpf.kana-intro",
+      "title": "日本語かな入門（英語版）",
+      "url": "https://www.jpf.go.jp/j/urawa/j_rsorcs/m_book03.html",
+      "publishedAt": "2023",
+      "accessedAt": "2026-10-15",
+      "claims": [
+        "Fuente de secuencia: lecciones 2 y 3 presentan filas S/T/N/H/M/Y/R/W, を y ん; no se copian páginas ni ejercicios."
+      ]
+    },
+    {
+      "id": "source.mext.hiragana-chart",
+      "title": "文部科学省: 生活者としての外国人のための日本語教育プログラム ひらがな表",
+      "url": "https://www.mext.go.jp/a_menu/nihongo_kyoiku/kyoiku/seikatsusha/h25_nihongo_program_a/pdf/a_8.pdf",
+      "publishedAt": "2013",
+      "accessedAt": "2026-10-15",
+      "claims": [
+        "Referencia primaria para grafías kana y como banco de candidatos léxicos visibles en el cuadro; cada acepción sigue pendiente de revisión."
+      ]
+    },
+    {
+      "id": "source.dictionary.word.sushi",
+      "title": "Kotobank / Shogakukan Digital Daijisen: word.sushi",
+      "url": "https://kotobank.jp/word/鮨-83780",
+      "accessedAt": "2026-10-15",
+      "claims": [
+        "Referencia lexicográfica para comprobar lectura y sentidos de word.sushi; uso didáctico pendiente de revisión humana."
+      ]
+    },
+    {
+      "id": "source.dictionary.word.tsuki",
+      "title": "Kotobank / Shogakukan Digital Daijisen: word.tsuki",
+      "url": "https://kotobank.jp/word/月-99088",
+      "accessedAt": "2026-10-15",
+      "claims": [
+        "Referencia lexicográfica para comprobar lectura y sentidos de word.tsuki; uso didáctico pendiente de revisión humana."
+      ]
+    },
+    {
+      "id": "source.dictionary.word.neko",
+      "title": "Kotobank / Shogakukan Digital Daijisen: word.neko",
+      "url": "https://kotobank.jp/word/猫-594782",
+      "accessedAt": "2026-10-15",
+      "claims": [
+        "Referencia lexicográfica para comprobar lectura y sentidos de word.neko; uso didáctico pendiente de revisión humana."
+      ]
+    },
+    {
+      "id": "source.dictionary.word.inu",
+      "title": "Kotobank / Shogakukan Digital Daijisen: word.inu",
+      "url": "https://kotobank.jp/word/犬-435259",
+      "accessedAt": "2026-10-15",
+      "claims": [
+        "Referencia lexicográfica para comprobar lectura y sentidos de word.inu; uso didáctico pendiente de revisión humana."
+      ]
+    },
+    {
+      "id": "source.dictionary.word.fune",
+      "title": "Kotobank / Shogakukan Digital Daijisen: word.fune",
+      "url": "https://kotobank.jp/word/船-125569",
+      "accessedAt": "2026-10-15",
+      "claims": [
+        "Referencia lexicográfica para comprobar lectura y sentidos de word.fune; uso didáctico pendiente de revisión humana."
+      ]
+    },
+    {
+      "id": "source.dictionary.word.mushi",
+      "title": "Kotobank / Shogakukan Digital Daijisen: word.mushi",
+      "url": "https://kotobank.jp/word/虫-567084",
+      "accessedAt": "2026-10-15",
+      "claims": [
+        "Referencia lexicográfica para comprobar lectura y sentidos de word.mushi; uso didáctico pendiente de revisión humana."
+      ]
+    },
+    {
+      "id": "source.dictionary.word.mimi",
+      "title": "MEXT hiragana chart candidate: word.mimi",
+      "url": "https://www.mext.go.jp/a_menu/nihongo_kyoiku/kyoiku/seikatsusha/h25_nihongo_program_a/pdf/a_8.pdf",
+      "accessedAt": "2026-10-15",
+      "claims": [
+        "Candidato referenciado por el cuadro básico; no verifica por sí solo la acepción de word.mimi; uso didáctico pendiente de revisión humana."
+      ]
+    },
+    {
+      "id": "source.dictionary.word.yama",
+      "title": "Kotobank / Shogakukan Digital Daijisen: word.yama",
+      "url": "https://kotobank.jp/word/山-143996",
+      "accessedAt": "2026-10-15",
+      "claims": [
+        "Referencia lexicográfica para comprobar lectura y sentidos de word.yama; uso didáctico pendiente de revisión humana."
+      ]
+    },
+    {
+      "id": "source.dictionary.word.risu",
+      "title": "Kotobank / Shogakukan Digital Daijisen: word.risu",
+      "url": "https://kotobank.jp/word/栗鼠-486242",
+      "accessedAt": "2026-10-15",
+      "claims": [
+        "Referencia lexicográfica para comprobar lectura y sentidos de word.risu; uso didáctico pendiente de revisión humana."
+      ]
+    },
+    {
+      "id": "source.dictionary.word.watashi",
+      "title": "Kotobank / Shogakukan Digital Daijisen: word.watashi",
+      "url": "https://kotobank.jp/word/私-425153",
+      "accessedAt": "2026-10-15",
+      "claims": [
+        "Referencia lexicográfica para comprobar lectura y sentidos de word.watashi; uso didáctico pendiente de revisión humana."
+      ]
+    }
+  ],
+  "teachingPlans": [
+    {
+      "lessonId": "batch.hiragana.s-row",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.s-row.intro",
+          "kind": "explanation",
+          "title": "Fila S: signo y lectura",
+          "paragraphs": [
+            "La fila S se combina con las vocales. La serie usa las lecturas sa, shi, su, se y so; cada signo corresponde a una lectura propia. La forma し se escribe shi en este sistema de romaji. No infieras una regla de pronunciación del teclado.",
+            "Recorre los signos con sus lecturas escritas. Esta presentación no acredita recuperación independiente ni enseña pronunciación, escucha o trazo."
+          ],
+          "itemIds": [
+            "kana.sa",
+            "kana.shi",
+            "kana.su",
+            "kana.se",
+            "kana.so"
+          ],
+          "introducedObjectiveIds": [
+            "obj.kana.sa.kana-decoding",
+            "obj.kana.shi.kana-decoding",
+            "obj.kana.su.kana-decoding",
+            "obj.kana.se.kana-decoding",
+            "obj.kana.so.kana-decoding"
+          ],
+          "examples": [
+            {
+              "id": "example.kana.sa.identify",
+              "itemId": "kana.sa",
+              "context": "Relaciona el signo さ con la etiqueta de lectura sa."
+            },
+            {
+              "id": "example.kana.shi.identify",
+              "itemId": "kana.shi",
+              "context": "Relaciona el signo し con la etiqueta de lectura shi."
+            },
+            {
+              "id": "example.kana.su.identify",
+              "itemId": "kana.su",
+              "context": "Relaciona el signo す con la etiqueta de lectura su."
+            },
+            {
+              "id": "example.kana.se.identify",
+              "itemId": "kana.se",
+              "context": "Relaciona el signo せ con la etiqueta de lectura se."
+            },
+            {
+              "id": "example.kana.so.identify",
+              "itemId": "kana.so",
+              "context": "Relaciona el signo そ con la etiqueta de lectura so."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.s-application",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart",
+        "source.dictionary.word.sushi"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.s-application.application",
+          "kind": "application",
+          "title": "Lee y aplica en palabras",
+          "paragraphs": [
+            "Combina los signos que conoces para leer estas palabras. Observa también su significado y el contexto; después responderás sobre la lectura, la forma y el significado por separado.",
+            "Cuando se pida la forma, escribe la palabra en hiragana: el teclado convierte el romaji. Cuando se pida el significado, responde en español."
+          ],
+          "itemIds": [
+            "word.sushi"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.sushi.kana-decoding",
+            "obj.word.sushi.written-form-production",
+            "obj.word.sushi.lexical-meaning-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.word.sushi.context",
+              "itemId": "word.sushi",
+              "context": "En una lista de comidas, esta forma nombra sushi."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.t-row",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.t-row.intro",
+          "kind": "explanation",
+          "title": "Fila T: signo y lectura",
+          "paragraphs": [
+            "La fila T tiene correspondencias propias para cada signo: ta, chi, tsu, te y to. En esta convención, ち se representa como chi y つ como tsu. Memoriza la pareja completa; la fila no convierte la respuesta escrita en una evaluación de sonido.",
+            "Recorre los signos con sus lecturas escritas. Esta presentación no acredita recuperación independiente ni enseña pronunciación, escucha o trazo."
+          ],
+          "itemIds": [
+            "kana.ta",
+            "kana.chi",
+            "kana.tsu",
+            "kana.te",
+            "kana.to"
+          ],
+          "introducedObjectiveIds": [
+            "obj.kana.ta.kana-decoding",
+            "obj.kana.chi.kana-decoding",
+            "obj.kana.tsu.kana-decoding",
+            "obj.kana.te.kana-decoding",
+            "obj.kana.to.kana-decoding"
+          ],
+          "examples": [
+            {
+              "id": "example.kana.ta.identify",
+              "itemId": "kana.ta",
+              "context": "Relaciona el signo た con la etiqueta de lectura ta."
+            },
+            {
+              "id": "example.kana.chi.identify",
+              "itemId": "kana.chi",
+              "context": "Relaciona el signo ち con la etiqueta de lectura chi."
+            },
+            {
+              "id": "example.kana.tsu.identify",
+              "itemId": "kana.tsu",
+              "context": "Relaciona el signo つ con la etiqueta de lectura tsu."
+            },
+            {
+              "id": "example.kana.te.identify",
+              "itemId": "kana.te",
+              "context": "Relaciona el signo て con la etiqueta de lectura te."
+            },
+            {
+              "id": "example.kana.to.identify",
+              "itemId": "kana.to",
+              "context": "Relaciona el signo と con la etiqueta de lectura to."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.t-application",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart",
+        "source.dictionary.word.tsuki"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.t-application.application",
+          "kind": "application",
+          "title": "Lee y aplica en palabras",
+          "paragraphs": [
+            "Combina los signos que conoces para leer estas palabras. Observa también su significado y el contexto; después responderás sobre la lectura, la forma y el significado por separado.",
+            "Cuando se pida la forma, escribe la palabra en hiragana: el teclado convierte el romaji. Cuando se pida el significado, responde en español."
+          ],
+          "itemIds": [
+            "word.tsuki"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.tsuki.kana-decoding",
+            "obj.word.tsuki.written-form-production",
+            "obj.word.tsuki.lexical-meaning-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.word.tsuki.context",
+              "itemId": "word.tsuki",
+              "context": "En un glosario de naturaleza, esta forma nombra la luna."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.n-row",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.n-row.intro",
+          "kind": "explanation",
+          "title": "Fila N: signo y lectura",
+          "paragraphs": [
+            "Relaciona な・に・ぬ・ね・の con na, ni, nu, ne y no. La consonante inicial se mantiene y la vocal escrita distingue cada lectura. Practica cada signo individualmente además de observar el orden de la fila.",
+            "Recorre los signos con sus lecturas escritas. Esta presentación no acredita recuperación independiente ni enseña pronunciación, escucha o trazo."
+          ],
+          "itemIds": [
+            "kana.na",
+            "kana.ni",
+            "kana.nu",
+            "kana.ne",
+            "kana.no"
+          ],
+          "introducedObjectiveIds": [
+            "obj.kana.na.kana-decoding",
+            "obj.kana.ni.kana-decoding",
+            "obj.kana.nu.kana-decoding",
+            "obj.kana.ne.kana-decoding",
+            "obj.kana.no.kana-decoding"
+          ],
+          "examples": [
+            {
+              "id": "example.kana.na.identify",
+              "itemId": "kana.na",
+              "context": "Relaciona el signo な con la etiqueta de lectura na."
+            },
+            {
+              "id": "example.kana.ni.identify",
+              "itemId": "kana.ni",
+              "context": "Relaciona el signo に con la etiqueta de lectura ni."
+            },
+            {
+              "id": "example.kana.nu.identify",
+              "itemId": "kana.nu",
+              "context": "Relaciona el signo ぬ con la etiqueta de lectura nu."
+            },
+            {
+              "id": "example.kana.ne.identify",
+              "itemId": "kana.ne",
+              "context": "Relaciona el signo ね con la etiqueta de lectura ne."
+            },
+            {
+              "id": "example.kana.no.identify",
+              "itemId": "kana.no",
+              "context": "Relaciona el signo の con la etiqueta de lectura no."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.n-application",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart",
+        "source.dictionary.word.neko",
+        "source.dictionary.word.inu"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.n-application.application",
+          "kind": "application",
+          "title": "Lee y aplica en palabras",
+          "paragraphs": [
+            "Combina los signos que conoces para leer estas palabras. Observa también su significado y el contexto; después responderás sobre la lectura, la forma y el significado por separado.",
+            "Cuando se pida la forma, escribe la palabra en hiragana: el teclado convierte el romaji. Cuando se pida el significado, responde en español."
+          ],
+          "itemIds": [
+            "word.neko",
+            "word.inu"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.neko.kana-decoding",
+            "obj.word.neko.written-form-production",
+            "obj.word.neko.lexical-meaning-retrieval",
+            "obj.word.inu.kana-decoding",
+            "obj.word.inu.written-form-production",
+            "obj.word.inu.lexical-meaning-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.word.neko.context",
+              "itemId": "word.neko",
+              "context": "En una lista de animales, esta forma nombra un gato."
+            },
+            {
+              "id": "example.word.inu.context",
+              "itemId": "word.inu",
+              "context": "En una lista de animales, esta forma nombra un perro."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.h-row",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.h-row.intro",
+          "kind": "explanation",
+          "title": "Fila H: signo y lectura",
+          "paragraphs": [
+            "Las correspondencias de esta parte son ha, hi, fu, he y ho. ふ se etiqueta fu en el sistema de romanización del curso. Cuando は o へ aparecen en otros usos gramaticales pueden tener lecturas contextuales; esta ficha solo trabaja los signos aislados y no enseña esas reglas.",
+            "Recorre los signos con sus lecturas escritas. Esta presentación no acredita recuperación independiente ni enseña pronunciación, escucha o trazo."
+          ],
+          "itemIds": [
+            "kana.ha",
+            "kana.hi",
+            "kana.fu",
+            "kana.he",
+            "kana.ho"
+          ],
+          "introducedObjectiveIds": [
+            "obj.kana.ha.kana-decoding",
+            "obj.kana.hi.kana-decoding",
+            "obj.kana.fu.kana-decoding",
+            "obj.kana.he.kana-decoding",
+            "obj.kana.ho.kana-decoding"
+          ],
+          "examples": [
+            {
+              "id": "example.kana.ha.identify",
+              "itemId": "kana.ha",
+              "context": "Relaciona el signo は con la etiqueta de lectura ha."
+            },
+            {
+              "id": "example.kana.hi.identify",
+              "itemId": "kana.hi",
+              "context": "Relaciona el signo ひ con la etiqueta de lectura hi."
+            },
+            {
+              "id": "example.kana.fu.identify",
+              "itemId": "kana.fu",
+              "context": "Relaciona el signo ふ con la etiqueta de lectura fu."
+            },
+            {
+              "id": "example.kana.he.identify",
+              "itemId": "kana.he",
+              "context": "Relaciona el signo へ con la etiqueta de lectura he."
+            },
+            {
+              "id": "example.kana.ho.identify",
+              "itemId": "kana.ho",
+              "context": "Relaciona el signo ほ con la etiqueta de lectura ho."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.h-application",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart",
+        "source.dictionary.word.fune"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.h-application.application",
+          "kind": "application",
+          "title": "Lee y aplica en palabras",
+          "paragraphs": [
+            "Combina los signos que conoces para leer estas palabras. Observa también su significado y el contexto; después responderás sobre la lectura, la forma y el significado por separado.",
+            "Cuando se pida la forma, escribe la palabra en hiragana: el teclado convierte el romaji. Cuando se pida el significado, responde en español."
+          ],
+          "itemIds": [
+            "word.fune"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.fune.kana-decoding",
+            "obj.word.fune.written-form-production",
+            "obj.word.fune.lexical-meaning-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.word.fune.context",
+              "itemId": "word.fune",
+              "context": "En una lista de transporte, esta forma nombra un barco."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.m-row",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.m-row.intro",
+          "kind": "explanation",
+          "title": "Fila M: signo y lectura",
+          "paragraphs": [
+            "Relaciona ま・み・む・め・も con ma, mi, mu, me y mo. Mantén la lectura de cada signo completa: el patrón de familia ayuda a comparar, pero no sustituye el reconocimiento individual.",
+            "Recorre los signos con sus lecturas escritas. Esta presentación no acredita recuperación independiente ni enseña pronunciación, escucha o trazo."
+          ],
+          "itemIds": [
+            "kana.ma",
+            "kana.mi",
+            "kana.mu",
+            "kana.me",
+            "kana.mo"
+          ],
+          "introducedObjectiveIds": [
+            "obj.kana.ma.kana-decoding",
+            "obj.kana.mi.kana-decoding",
+            "obj.kana.mu.kana-decoding",
+            "obj.kana.me.kana-decoding",
+            "obj.kana.mo.kana-decoding"
+          ],
+          "examples": [
+            {
+              "id": "example.kana.ma.identify",
+              "itemId": "kana.ma",
+              "context": "Relaciona el signo ま con la etiqueta de lectura ma."
+            },
+            {
+              "id": "example.kana.mi.identify",
+              "itemId": "kana.mi",
+              "context": "Relaciona el signo み con la etiqueta de lectura mi."
+            },
+            {
+              "id": "example.kana.mu.identify",
+              "itemId": "kana.mu",
+              "context": "Relaciona el signo む con la etiqueta de lectura mu."
+            },
+            {
+              "id": "example.kana.me.identify",
+              "itemId": "kana.me",
+              "context": "Relaciona el signo め con la etiqueta de lectura me."
+            },
+            {
+              "id": "example.kana.mo.identify",
+              "itemId": "kana.mo",
+              "context": "Relaciona el signo も con la etiqueta de lectura mo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.m-application",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart",
+        "source.dictionary.word.mushi",
+        "source.dictionary.word.mimi"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.m-application.application",
+          "kind": "application",
+          "title": "Lee y aplica en palabras",
+          "paragraphs": [
+            "Combina los signos que conoces para leer estas palabras. Observa también su significado y el contexto; después responderás sobre la lectura, la forma y el significado por separado.",
+            "Cuando se pida la forma, escribe la palabra en hiragana: el teclado convierte el romaji. Cuando se pida el significado, responde en español."
+          ],
+          "itemIds": [
+            "word.mushi",
+            "word.mimi"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.mushi.kana-decoding",
+            "obj.word.mushi.written-form-production",
+            "obj.word.mushi.lexical-meaning-retrieval",
+            "obj.word.mimi.kana-decoding",
+            "obj.word.mimi.written-form-production",
+            "obj.word.mimi.lexical-meaning-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.word.mushi.context",
+              "itemId": "word.mushi",
+              "context": "En un glosario de animales, esta ficha usa el sentido candidato insecto."
+            },
+            {
+              "id": "example.word.mimi.context",
+              "itemId": "word.mimi",
+              "context": "En una lista de partes del cuerpo, esta forma nombra la oreja."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.y-row",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.y-row.intro",
+          "kind": "explanation",
+          "title": "Fila Y: signo y lectura",
+          "paragraphs": [
+            "La fila básica Y de este tramo contiene や, ゆ y よ. El conjunto no incluye ゃ・ゅ・ょ ni enseña combinaciones yōon; esas formas necesitan un bloque y una explicación propios.",
+            "Recorre los signos con sus lecturas escritas. Esta presentación no acredita recuperación independiente ni enseña pronunciación, escucha o trazo."
+          ],
+          "itemIds": [
+            "kana.ya",
+            "kana.yu",
+            "kana.yo"
+          ],
+          "introducedObjectiveIds": [
+            "obj.kana.ya.kana-decoding",
+            "obj.kana.yu.kana-decoding",
+            "obj.kana.yo.kana-decoding"
+          ],
+          "examples": [
+            {
+              "id": "example.kana.ya.identify",
+              "itemId": "kana.ya",
+              "context": "Relaciona el signo や con la etiqueta de lectura ya."
+            },
+            {
+              "id": "example.kana.yu.identify",
+              "itemId": "kana.yu",
+              "context": "Relaciona el signo ゆ con la etiqueta de lectura yu."
+            },
+            {
+              "id": "example.kana.yo.identify",
+              "itemId": "kana.yo",
+              "context": "Relaciona el signo よ con la etiqueta de lectura yo."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.y-application",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart",
+        "source.dictionary.word.yama"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.y-application.application",
+          "kind": "application",
+          "title": "Lee y aplica en palabras",
+          "paragraphs": [
+            "Combina los signos que conoces para leer estas palabras. Observa también su significado y el contexto; después responderás sobre la lectura, la forma y el significado por separado.",
+            "Cuando se pida la forma, escribe la palabra en hiragana: el teclado convierte el romaji. Cuando se pida el significado, responde en español."
+          ],
+          "itemIds": [
+            "word.yama"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.yama.kana-decoding",
+            "obj.word.yama.written-form-production",
+            "obj.word.yama.lexical-meaning-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.word.yama.context",
+              "itemId": "word.yama",
+              "context": "En un mapa, esta forma nombra una montaña."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.r-row",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.r-row.intro",
+          "kind": "explanation",
+          "title": "Fila R: signo y lectura",
+          "paragraphs": [
+            "Relaciona ら・り・る・れ・ろ con ra, ri, ru, re y ro. La etiqueta R identifica esta familia editorial; no es una instrucción fonética ni una afirmación sobre la pronunciación personal.",
+            "Recorre los signos con sus lecturas escritas. Esta presentación no acredita recuperación independiente ni enseña pronunciación, escucha o trazo."
+          ],
+          "itemIds": [
+            "kana.ra",
+            "kana.ri",
+            "kana.ru",
+            "kana.re",
+            "kana.ro"
+          ],
+          "introducedObjectiveIds": [
+            "obj.kana.ra.kana-decoding",
+            "obj.kana.ri.kana-decoding",
+            "obj.kana.ru.kana-decoding",
+            "obj.kana.re.kana-decoding",
+            "obj.kana.ro.kana-decoding"
+          ],
+          "examples": [
+            {
+              "id": "example.kana.ra.identify",
+              "itemId": "kana.ra",
+              "context": "Relaciona el signo ら con la etiqueta de lectura ra."
+            },
+            {
+              "id": "example.kana.ri.identify",
+              "itemId": "kana.ri",
+              "context": "Relaciona el signo り con la etiqueta de lectura ri."
+            },
+            {
+              "id": "example.kana.ru.identify",
+              "itemId": "kana.ru",
+              "context": "Relaciona el signo る con la etiqueta de lectura ru."
+            },
+            {
+              "id": "example.kana.re.identify",
+              "itemId": "kana.re",
+              "context": "Relaciona el signo れ con la etiqueta de lectura re."
+            },
+            {
+              "id": "example.kana.ro.identify",
+              "itemId": "kana.ro",
+              "context": "Relaciona el signo ろ con la etiqueta de lectura ro."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.r-application",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart",
+        "source.dictionary.word.risu"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.r-application.application",
+          "kind": "application",
+          "title": "Lee y aplica en palabras",
+          "paragraphs": [
+            "Combina los signos que conoces para leer estas palabras. Observa también su significado y el contexto; después responderás sobre la lectura, la forma y el significado por separado.",
+            "Cuando se pida la forma, escribe la palabra en hiragana: el teclado convierte el romaji. Cuando se pida el significado, responde en español."
+          ],
+          "itemIds": [
+            "word.risu"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.risu.kana-decoding",
+            "obj.word.risu.written-form-production",
+            "obj.word.risu.lexical-meaning-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.word.risu.context",
+              "itemId": "word.risu",
+              "context": "En una lista de animales, esta forma nombra una ardilla."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.w-row",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.w-row.intro",
+          "kind": "explanation",
+          "title": "わ・を・ん: signo y lectura",
+          "paragraphs": [
+            "わ se relaciona con wa. を aparece en cuadros de kana con la etiqueta wo; esa etiqueta identifica el signo. En su uso como partícula, la lectura se representa como o, un caso contextual distinto que esta práctica no pregunta ni convierte en alias de la lectura de identificación. ん es una mora nasal escrita con un signo propio: no se combina con una vocal en este lote. No se incluyen ゐ ni ゑ, que pertenecen a F.03.7 histórico.",
+            "Recorre los signos con sus lecturas escritas. Esta presentación no acredita recuperación independiente ni enseña pronunciación, escucha o trazo."
+          ],
+          "itemIds": [
+            "kana.wa",
+            "kana.wo",
+            "kana.n"
+          ],
+          "introducedObjectiveIds": [
+            "obj.kana.wa.kana-decoding",
+            "obj.kana.wo.kana-decoding",
+            "obj.kana.n.kana-decoding"
+          ],
+          "examples": [
+            {
+              "id": "example.kana.wa.identify",
+              "itemId": "kana.wa",
+              "context": "Relaciona el signo わ con la etiqueta de lectura wa."
+            },
+            {
+              "id": "example.kana.wo.identify",
+              "itemId": "kana.wo",
+              "context": "Relaciona el signo を con la etiqueta de lectura wo."
+            },
+            {
+              "id": "example.kana.n.identify",
+              "itemId": "kana.n",
+              "context": "Relaciona el signo ん con la etiqueta de lectura n."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "batch.hiragana.w-application",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; sin aprobación humana."
+      },
+      "sourceRefs": [
+        "source.jpf.kana-intro",
+        "source.mext.hiragana-chart",
+        "source.dictionary.word.watashi"
+      ],
+      "steps": [
+        {
+          "id": "batch.hiragana.w-application.application",
+          "kind": "application",
+          "title": "Lee y aplica en palabras",
+          "paragraphs": [
+            "Combina los signos que conoces para leer estas palabras. Observa también su significado y el contexto; después responderás sobre la lectura, la forma y el significado por separado.",
+            "Cuando se pida la forma, escribe la palabra en hiragana: el teclado convierte el romaji. Cuando se pida el significado, responde en español."
+          ],
+          "itemIds": [
+            "word.watashi"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.watashi.kana-decoding",
+            "obj.word.watashi.written-form-production",
+            "obj.word.watashi.lexical-meaning-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.word.watashi.context",
+              "itemId": "word.watashi",
+              "context": "En un glosario de pronombres, esta forma se presenta como yo; su uso depende del contexto."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "_generated": {
+    "sourceSha256": "f2b44b5a0f4e7c2bb2c6104c7147cb098412f9b88b0d9a5b66a585ec23caa186"
+  }
+}

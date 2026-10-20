@@ -1,0 +1,150 @@
+{
+  "sourceRefs": [
+    {
+      "id": "source.f12.fundamentals",
+      "title": "Shirube — Fundamentos F.12",
+      "url": "temario-01-fundamentos.md#F-12",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "F.12.1: la partícula de tema se escribe は y se pronuncia wa.",
+        "F.12.2: la partícula direccional se escribe へ y se pronuncia e.",
+        "F.12.3: la partícula de objeto se escribe を y se realiza generalmente o en japonés estándar contemporáneo."
+      ],
+      "license": "Internal curricular reference; not a license to reproduce third-party material."
+    },
+    {
+      "id": "source.f12.n5-temario",
+      "title": "Shirube — Temario N5.09",
+      "url": "temario-02-n5-n4.md#N5-09",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "N5.09.1 contiene literalmente 本を読みます como ejemplo de objeto con を.",
+        "N5.09.2 contiene literalmente 駅へ行きます como ejemplo de destino con へ."
+      ],
+      "license": "Internal curricular reference; not a license to reproduce third-party material."
+    },
+    {
+      "id": "source.f12.n5-communication",
+      "title": "Shirube — Comunicación inicial N5, patrones nominales",
+      "url": "src/course/n5-communication-batch.json",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "El catálogo N5 contiene el modelo en kana わたしはにほんじんです, con uso explícito de は."
+      ],
+      "license": "Internal curricular reference; not a license to reproduce third-party material."
+    }
+  ],
+  "teachingPlans": [
+    {
+      "lessonId": "batch.f12.f12-1",
+      "steps": [
+        {
+          "id": "f12-1.teaching",
+          "kind": "explanation",
+          "title": "は como partícula de tema",
+          "paragraphs": [
+            "En わたしはにほんじんです, は se escribe は y en este uso se lee wa.",
+            "La recuperación pide escribir は en la posición visible. La omisión/elipsis no cuenta como acierto de este objetivo."
+          ],
+          "itemIds": [
+            "pattern.f12.particle-wa"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.f12.particle-wa.written-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f12.1.1",
+              "itemId": "pattern.f12.particle-wa",
+              "context": "Uso citado: わたしはにほんじんです; se enseña y recupera explícitamente la partícula は.",
+              "note": "Ejemplo de referencia propia; revisión humana pendiente."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.f12.fundamentals",
+        "source.f12.n5-communication"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplo pendientes de revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.f12.f12-2",
+      "steps": [
+        {
+          "id": "f12-2.teaching",
+          "kind": "explanation",
+          "title": "へ como partícula direccional",
+          "paragraphs": [
+            "En えきへいきます, へ marca dirección y se escribe へ aunque se lea e.",
+            "Recupera la grafía en la frase; no se acepta omitir la partícula."
+          ],
+          "itemIds": [
+            "pattern.f12.particle-e"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.f12.particle-e.written-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f12.2.1",
+              "itemId": "pattern.f12.particle-e",
+              "context": "Uso citado: えきへいきます; se enseña y recupera explícitamente la partícula へ.",
+              "note": "Ejemplo de referencia propia; revisión humana pendiente."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.f12.fundamentals",
+        "source.f12.n5-temario"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplo pendientes de revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.f12.f12-3",
+      "steps": [
+        {
+          "id": "f12-3.teaching",
+          "kind": "explanation",
+          "title": "を como partícula de objeto",
+          "paragraphs": [
+            "En ほんをよみます, を marca el objeto y se conserva en la escritura.",
+            "Su realización suele ser o; esta actividad recupera únicamente la grafía を."
+          ],
+          "itemIds": [
+            "pattern.f12.particle-o"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.f12.particle-o.written-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f12.3.1",
+              "itemId": "pattern.f12.particle-o",
+              "context": "Uso citado: ほんをよみます; se enseña y recupera explícitamente la partícula を.",
+              "note": "Ejemplo de referencia propia; revisión humana pendiente."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.f12.fundamentals",
+        "source.f12.n5-temario"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplo pendientes de revisión humana."
+      }
+    }
+  ],
+  "_generated": {
+    "sourceSha256": "e4ef50bc157a81fee450fad9a3e9b4715d09373f41e79ac7806265fc1638cc4b"
+  }
+}

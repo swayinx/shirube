@@ -1,0 +1,246 @@
+{
+  "sourceRefs": [
+    {
+      "id": "source.jpf.irodori.n5-nominal-l3",
+      "title": "The Japan Foundation, IRODORI Starter, Lesson 3: 私のこと",
+      "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L03_au.pdf",
+      "publishedAt": "2020",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "L3 presenta Nです y N1はN2です, preguntas con か y expresiones negativas nominales; pp. 12 y 17.",
+        "La nota gramatical explica じゃ como forma hablada y では como forma escrita/formal, y presenta じゃありません como variante; no se usa para afirmar pronunciación revisada."
+      ]
+    },
+    {
+      "id": "source.jpf.marugoto.n5-nominal-lexicon",
+      "title": "The Japan Foundation, Marugoto Starter Activities: Vocabulary Index",
+      "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "pp. 1–2 incluyen がくせい, せんせい y かいしゃいん.",
+        "La entrada de lectura se usa para seleccionar vocabulario candidato; no se atribuye aprobación lingüística a Shirube ni se infiere pronunciación del romaji."
+      ]
+    },
+    {
+      "id": "source.jpf.marugoto.n5-nominal-teacher-notes",
+      "title": "The Japan Foundation, Marugoto Starter: Competences and Teachers’ Notes",
+      "url": "https://marugoto.jpf.go.jp/assets/docs/teacher/resource/starter_c/starter_competences_teachers_notes_JP.pdf",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "p. 3 distingue comprensión de expresiones negativas de las actividades que las practican; sirve para separar familiaridad de transferencia."
+      ]
+    }
+  ],
+  "teachingPlans": [
+    {
+      "lessonId": "batch.n5.nominal.lexicon",
+      "steps": [
+        {
+          "id": "n5.lexicon.context",
+          "kind": "explanation",
+          "title": "Dos roles personales",
+          "paragraphs": [
+            "La lista léxica de Marugoto incluye がくせい y かいしゃいん. En este lote se recupera su significado desde la forma escrita."
+          ],
+          "itemIds": [
+            "word.n5.gakusei",
+            "word.n5.kaishain"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.n5.gakusei.lexical-meaning-retrieval",
+            "obj.word.n5.kaishain.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.marugoto.n5-nominal-lexicon"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan propuesto; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "lessonId": "batch.n5.nominal.identity",
+      "steps": [
+        {
+          "id": "n5.identity.structure",
+          "kind": "explanation",
+          "title": "Tema e identificación",
+          "paragraphs": [
+            "わたし significa «yo». En la fórmula escrita わたしは…, は marca ese tema y aquí se lee wa. Es apoyo para formar esta frase; no se crea un objetivo de pronombres ni se declara cubierto N5.01.3 o F.03.1.",
+            "En わたしはがくせいです, は marca el tema y se lee wa en esta construcción; です identifica el rol.",
+            "El lote limita la transferencia a presentaciones propias con dos ocupaciones; una frase recordada no prueba que se domine el patrón con cualquier nombre.",
+            "La partícula se lee wa, pero al escribir su kana se teclea ha para obtener は; wa convierte a わ. Esa diferencia es ortográfica, no una evaluación de teclado ni de pronunciación."
+          ],
+          "itemIds": [
+            "pattern.n5.self-gakusei",
+            "pattern.n5.self-kaishain"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.self-gakusei.written-form-production",
+            "obj.pattern.n5.self-kaishain.written-form-production"
+          ]
+        },
+        {
+          "id": "n5.identity.transfer",
+          "kind": "application",
+          "title": "Cambiar el rol",
+          "paragraphs": [
+            "Cambia solo la ocupación entre estudiante y empleado/a de una empresa. La práctica exige recuperar la frase completa desde contexto escrito. La lectura en romaji se conserva como apoyo ortográfico; no certifica pronunciación."
+          ],
+          "itemIds": [
+            "pattern.n5.self-gakusei",
+            "pattern.n5.self-kaishain"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.self-gakusei.written-form-production",
+            "obj.pattern.n5.self-kaishain.written-form-production"
+          ],
+          "examples": [
+            {
+              "id": "example.pattern.n5.self-gakusei.self-student",
+              "itemId": "pattern.n5.self-gakusei",
+              "context": "En la ronda de presentaciones, la persona responde sobre sí: estudiante."
+            },
+            {
+              "id": "example.pattern.n5.self-kaishain.self-employee",
+              "itemId": "pattern.n5.self-kaishain",
+              "context": "En la ronda de presentaciones, la persona responde sobre sí: empleada/o por una empresa."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.irodori.n5-nominal-l3",
+        "source.jpf.marugoto.n5-nominal-lexicon"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan propuesto; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "lessonId": "batch.n5.nominal.polarity",
+      "steps": [
+        {
+          "id": "n5.polarity.contrast",
+          "kind": "contrast",
+          "title": "Tres formas nominales",
+          "paragraphs": [
+            "Contrasta です, じゃありません y ですか en ejemplos con los mismos dos roles.",
+            "Irodori presenta じゃ como habla y では como escritura/formal; じゃありません figura como variante. ではありません se acepta como variante declarada, no como objetivo independiente de producción.",
+            "Las afirmaciones se recuperan como contraste conocido de N5.01.1; este subtema añade práctica con negación y pregunta, sin volver a introducir esos objetivos."
+          ],
+          "itemIds": [
+            "pattern.n5.negative-gakusei",
+            "pattern.n5.negative-kaishain",
+            "pattern.n5.question-gakusei",
+            "pattern.n5.question-kaishain",
+            "pattern.n5.self-gakusei",
+            "pattern.n5.self-kaishain"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.negative-gakusei.written-form-production",
+            "obj.pattern.n5.negative-kaishain.written-form-production",
+            "obj.pattern.n5.question-gakusei.written-form-production",
+            "obj.pattern.n5.question-kaishain.written-form-production"
+          ]
+        },
+        {
+          "id": "n5.polarity.context",
+          "kind": "application",
+          "title": "Recuperar desde contexto",
+          "paragraphs": [
+            "Escribe una respuesta breve en hiragana. Cambian rol y propósito comunicativo, pero la tarea sigue siendo transferencia controlada, no redacción libre.",
+            "Sin audio no se evalúan escucha, pronunciación ni habla. Marugoto separa la comprensión de formas negativas de las actividades que las practican; reconocer una forma no basta para atribuir transferencia."
+          ],
+          "itemIds": [
+            "pattern.n5.negative-gakusei",
+            "pattern.n5.negative-kaishain",
+            "pattern.n5.question-gakusei",
+            "pattern.n5.question-kaishain",
+            "pattern.n5.self-gakusei",
+            "pattern.n5.self-kaishain"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.n5.negative-gakusei.written-form-production",
+            "obj.pattern.n5.negative-kaishain.written-form-production",
+            "obj.pattern.n5.question-gakusei.written-form-production",
+            "obj.pattern.n5.question-kaishain.written-form-production"
+          ],
+          "examples": [
+            {
+              "id": "example.pattern.n5.negative-gakusei.negative-student",
+              "itemId": "pattern.n5.negative-gakusei",
+              "context": "Presentación propia con tema explícito: no eres estudiante."
+            },
+            {
+              "id": "example.pattern.n5.negative-kaishain.negative-employee",
+              "itemId": "pattern.n5.negative-kaishain",
+              "context": "Presentación propia con tema explícito: no eres empleado/a de una empresa."
+            },
+            {
+              "id": "example.pattern.n5.question-gakusei.question-student",
+              "itemId": "pattern.n5.question-gakusei",
+              "context": "En una conversación de presentación preguntas al interlocutor: ¿estudiante?"
+            },
+            {
+              "id": "example.pattern.n5.question-kaishain.question-employee",
+              "itemId": "pattern.n5.question-kaishain",
+              "context": "En una conversación de presentación preguntas al interlocutor: ¿empleado/a de una empresa?"
+            },
+            {
+              "id": "example.pattern.n5.self-gakusei.affirmation-contrast",
+              "itemId": "pattern.n5.self-gakusei",
+              "context": "Contraste afirmativo: presentación propia con el tema explícito yo."
+            },
+            {
+              "id": "example.pattern.n5.self-kaishain.affirmation-contrast",
+              "itemId": "pattern.n5.self-kaishain",
+              "context": "Contraste afirmativo: presentación propia como empleado/a de una empresa."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.irodori.n5-nominal-l3",
+        "source.jpf.marugoto.n5-nominal-teacher-notes"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan propuesto; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "lessonId": "batch.n5.nominal.title",
+      "steps": [
+        {
+          "id": "n5.title.context",
+          "kind": "explanation",
+          "title": "Un título en contexto",
+          "paragraphs": [
+            "せんせい aparece en el índice léxico de Marugoto. Aquí nombra a otra persona docente o funciona como título; no se propone como autopresentación.",
+            "Este apoyo tiene sus propios requisitos y no bloquea la práctica de los otros dos roles."
+          ],
+          "itemIds": [
+            "word.n5.sensei"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.n5.sensei.lexical-meaning-retrieval"
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.marugoto.n5-nominal-lexicon"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan propuesto; requiere revisión humana antes de publicar."
+      }
+    }
+  ],
+  "_generated": {
+    "sourceSha256": "8f6aa82ec4613616dd4343acaa3fc9c8d08002279f4a2c58e19467fc56cfc3d9"
+  }
+}

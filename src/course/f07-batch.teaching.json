@@ -1,0 +1,631 @@
+{
+  "sourceRefs": [
+    {
+      "id": "source.coelang.f07-obstruent",
+      "title": "Tokyo University of Foreign Studies — Mora obstruent",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-01-01.php",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "Describe っ como una mora; para p/t/k corresponde a cierre y silencio durante esa mora, mientras que en la fila s se prolonga la consonante siguiente."
+      ]
+    },
+    {
+      "id": "source.coelang.f07-long-vowels",
+      "title": "Tokyo University of Foreign Studies — Long vowels",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-02-01.php",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "Una vocal larga ocupa dos moras; katakana usa ー y las vocales largas en hiragana siguen patrones de escritura por vocal. La ortografía no permite inferir siempre la pronunciación y e/o admiten alternativas."
+      ]
+    },
+    {
+      "id": "source.coelang.f07-nasal",
+      "title": "Tokyo University of Foreign Studies — Mora nasal 1",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-03-01.php",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "ん es una mora y su realización fonética varía según el sonido que sigue; ofrece ejemplos como さんま, みんな y げんき."
+      ]
+    },
+    {
+      "id": "source.jpf.marugoto.f07-starter",
+      "title": "The Japan Foundation, Marugoto Starter — Competences and Vocabulary Index 2",
+      "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_c/MarugotoStarterCompetencesVocabularyIndex2_EN.pdf",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "p. 1 registra ざっし, てんぷら, ほん y コーヒー; p. 3 registra おにいさん; p. 5 registra がっこう y しんぶん. Se reutilizan solo como ejemplos de formas, sin añadir objetivos de significado."
+      ]
+    },
+    {
+      "id": "source.jpf.marugoto.f07-elementary",
+      "title": "The Japan Foundation, Marugoto Elementary 1 Activities — Vocabulary Index",
+      "url": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "p. 3 registra おばさん y おばあさん en contexto familiar; p. 4 registra きって y きっぷ; p. 5 registra こうこう."
+      ]
+    },
+    {
+      "id": "source.jpf.marugoto.f07-starter-activities",
+      "title": "The Japan Foundation, Marugoto Starter Activities — Vocabulary Index 2",
+      "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "El índice de vocabulario incluye せんせい como lexema candidato; se usa solo como ejemplo ortográfico, sin añadir una evaluación de significado."
+      ]
+    },
+    {
+      "id": "source.jpf.marugoto-yoon-lexicon",
+      "title": "The Japan Foundation, Marugoto Elementary 1 — Vocabulary Index, part 2",
+      "url": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_c/MarugotoElementary1CompetencesVocabularyIndex2_EN.pdf",
+      "publishedAt": "2024-07-17",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "El índice, p. 4, registra しゃしん; aquí se reutiliza el ítem canónico para mostrar segmentación moraica, sin volver a evaluar significado."
+      ]
+    },
+    {
+      "id": "source.coelang.yoon-mora",
+      "title": "Tokyo University of Foreign Studies — Yōon and mora",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-11-01.php",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "Compara combinaciones de yōon con kana pequeños y su cuenta de mora; se parafrasea sin evaluar pronunciación."
+      ]
+    },
+    {
+      "id": "source.coelang.mora-basics",
+      "title": "Tokyo University of Foreign Studies — Mora",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-10-01.php",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "Explica el conteo de mora; se usa para distinguir きゃ de la secuencia de kana grandes, sin evaluar pronunciación."
+      ]
+    }
+  ],
+  "teachingPlans": [
+    {
+      "lessonId": "batch.f07.f07-1",
+      "steps": [
+        {
+          "id": "f07-1.teaching",
+          "kind": "explanation",
+          "title": "Pequeño っ／ッ: una mora propia",
+          "paragraphs": [
+            "La serie つ tiene un kana grande つ y una forma pequeña っ; no son intercambiables.",
+            "En estos patrones, っ pequeño cuenta como una mora propia. En きって se separa き・っ・て."
+          ],
+          "itemIds": [
+            "pattern.f07.sokuon",
+            "word.f07.kitte",
+            "pattern.f07.tsusmall"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.f07.sokuon.kana-structure-retrieval",
+            "obj.word.f07.kitte.kana-structure-retrieval",
+            "obj.pattern.f07.tsusmall.kana-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f07.1.1.1",
+              "itemId": "pattern.f07.sokuon",
+              "context": "Forma escrita de referencia: っ／ッ. っ/ッ cuenta como una mora; los ejemplos yōon o léxicos se analizan por separado. Ejemplo de referencia: っ.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.1.1.2",
+              "itemId": "pattern.f07.sokuon",
+              "context": "Forma escrita de referencia: っ／ッ. っ/ッ cuenta como una mora; los ejemplos yōon o léxicos se analizan por separado. Ejemplo de referencia: ッ.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.1.2.1",
+              "itemId": "word.f07.kitte",
+              "context": "きって significa sello. Sello postal, entrada de vocabulario de Marugoto Elementary 1, p. 4.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "き",
+                "っ",
+                "て"
+              ]
+            },
+            {
+              "id": "example.f07.1.4",
+              "itemId": "pattern.f07.tsusmall",
+              "context": "Forma escrita de referencia: つ／っ. El signo pequeño っ se distingue de つ grande y ocupa una mora en estos patrones. Ejemplo: つ grande frente a っ pequeño.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f07-obstruent",
+        "source.jpf.marugoto.f07-elementary"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.f07.f07-2",
+      "steps": [
+        {
+          "id": "f07-2.teaching",
+          "kind": "explanation",
+          "title": "Patrones escritos con っ",
+          "paragraphs": [
+            "El pequeño っ se escribe antes de la consonante que sigue. Compara las formas léxicas がっこう, ざっし, きって y きっぷ.",
+            "Para k, t y p, TUFS describe un cierre y silencio durante la mora de っ. En el patrón s, se prolonga la consonante siguiente."
+          ],
+          "itemIds": [
+            "pattern.f07.sokuon-ptk",
+            "pattern.f07.sokuon-s",
+            "word.f07.gakkou",
+            "word.f07.zasshi",
+            "word.f07.kitte",
+            "word.f07.kippu"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.f07.sokuon-ptk.kana-structure-retrieval",
+            "obj.pattern.f07.sokuon-s.kana-structure-retrieval",
+            "obj.word.f07.gakkou.kana-structure-retrieval",
+            "obj.word.f07.zasshi.kana-structure-retrieval",
+            "obj.word.f07.kitte.kana-structure-retrieval.f07-2",
+            "obj.word.f07.kippu.kana-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f07.2.1.1",
+              "itemId": "pattern.f07.sokuon-ptk",
+              "context": "Forma escrita de referencia: っ ante k／t／p. En k/t/p, la descripción asigna a っ un intervalo de cierre y silencio. Ejemplo de referencia: っ + k.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.2.1.2",
+              "itemId": "pattern.f07.sokuon-ptk",
+              "context": "Forma escrita de referencia: っ ante k／t／p. En k/t/p, la descripción asigna a っ un intervalo de cierre y silencio. Ejemplo de referencia: っ + t.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.2.1.3",
+              "itemId": "pattern.f07.sokuon-ptk",
+              "context": "Forma escrita de referencia: っ ante k／t／p. En k/t/p, la descripción asigna a っ un intervalo de cierre y silencio. Ejemplo de referencia: っ + p.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.2.2.1",
+              "itemId": "pattern.f07.sokuon-s",
+              "context": "Forma escrita de referencia: っ ante s. En el patrón s, se alarga la consonante siguiente; esa formulación describe el patrón, no evalúa la pronunciación de quien responde. Ejemplo de referencia: っ + s.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.2.3.1",
+              "itemId": "word.f07.gakkou",
+              "context": "がっこう significa escuela. Escuela, entrada de vocabulario de Marugoto Starter, p. 5.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "が",
+                "っ",
+                "こ",
+                "う"
+              ]
+            },
+            {
+              "id": "example.f07.2.4.1",
+              "itemId": "word.f07.zasshi",
+              "context": "ざっし significa revista. Revista, entrada de vocabulario de Marugoto Starter, p. 1.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "ざ",
+                "っ",
+                "し"
+              ]
+            },
+            {
+              "id": "example.f07.2.5.1",
+              "itemId": "word.f07.kitte",
+              "context": "きって significa sello. Sello postal, entrada de vocabulario de Marugoto Elementary 1, p. 4.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "き",
+                "っ",
+                "て"
+              ]
+            },
+            {
+              "id": "example.f07.2.6.1",
+              "itemId": "word.f07.kippu",
+              "context": "きっぷ significa boleto. Boleto, entrada de vocabulario de Marugoto Elementary 1, p. 4.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "き",
+                "っ",
+                "ぷ"
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f07-obstruent",
+        "source.jpf.marugoto.f07-starter",
+        "source.jpf.marugoto.f07-elementary"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.f07.f07-3",
+      "steps": [
+        {
+          "id": "f07-3.teaching",
+          "kind": "explanation",
+          "title": "Vocales largas en hiragana",
+          "paragraphs": [
+            "Una vocal larga ocupa dos moras. En hiragana, a/i/u suelen llevar la vocal correspondiente; después de la fila e pueden aparecer い o え, y después de la fila o pueden aparecer う u お.",
+            "También hay escrituras con え y お. La secuencia escrita ei u ou no basta por sí sola para afirmar que siempre haya una vocal larga. Compara おにいさん, こうこう y せんせい."
+          ],
+          "itemIds": [
+            "pattern.f07.long-a-i-u",
+            "word.f07.oniisan",
+            "word.f07.koukou",
+            "word.n5.sensei",
+            "pattern.f07.long-duration",
+            "pattern.f07.long-e",
+            "pattern.f07.long-o"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.f07.long-a-i-u.kana-structure-retrieval",
+            "obj.word.f07.oniisan.kana-structure-retrieval",
+            "obj.word.f07.koukou.kana-structure-retrieval",
+            "obj.pattern.f07.long-duration.kana-structure-retrieval",
+            "obj.pattern.f07.long-e.kana-structure-retrieval",
+            "obj.pattern.f07.long-o.kana-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f07.3.1.1",
+              "itemId": "pattern.f07.long-a-i-u",
+              "context": "Forma escrita de referencia: あ／い／う. En hiragana se usa la vocal correspondiente en los patrones de a/i/u; esta pregunta recupera las tres grafías de forma escrita. Ejemplo de referencia: a+a → ああ.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.3.1.2",
+              "itemId": "pattern.f07.long-a-i-u",
+              "context": "Forma escrita de referencia: あ／い／う. En hiragana se usa la vocal correspondiente en los patrones de a/i/u; esta pregunta recupera las tres grafías de forma escrita. Ejemplo de referencia: i+i → いい.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.3.1.3",
+              "itemId": "pattern.f07.long-a-i-u",
+              "context": "Forma escrita de referencia: あ／い／う. En hiragana se usa la vocal correspondiente en los patrones de a/i/u; esta pregunta recupera las tres grafías de forma escrita. Ejemplo de referencia: u+u → うう.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.3.3.1",
+              "itemId": "word.f07.oniisan",
+              "context": "おにいさん significa hermano mayor. Término familiar, entrada de vocabulario de Marugoto Starter, p. 3.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "お",
+                "に",
+                "い",
+                "さ",
+                "ん"
+              ]
+            },
+            {
+              "id": "example.f07.3.4.1",
+              "itemId": "word.f07.koukou",
+              "context": "こうこう significa escuela secundaria superior. Escuela secundaria superior, entrada de Marugoto Elementary 1, p. 5.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "こ",
+                "う",
+                "こ",
+                "う"
+              ]
+            },
+            {
+              "id": "example.f07.3.5.1",
+              "itemId": "word.n5.sensei",
+              "context": "せんせい significa docente. Palabra de ocupación, fuente Marugoto Starter.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "せ",
+                "ん",
+                "せ",
+                "い"
+              ]
+            },
+            {
+              "id": "example.f07.3.7",
+              "itemId": "pattern.f07.long-duration",
+              "context": "Forma escrita de referencia: おばあさん・コーヒー. Cada vocal larga ocupa dos moras. En la secuencia escrita, conserva la vocal y el signo o kana que la acompaña. Ejemplo: おばあさん y コーヒー.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.3.8",
+              "itemId": "pattern.f07.long-e",
+              "context": "Forma escrita de referencia: え＋い／え. La vocal larga de la fila え suele escribirse añadiendo い, aunque también hay palabras con え. Ejemplo: fila え + い.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.3.9",
+              "itemId": "pattern.f07.long-o",
+              "context": "Forma escrita de referencia: お＋う／お. La vocal larga de la fila お suele escribirse añadiendo う, aunque también hay palabras con お. Ejemplo: fila お + う.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f07-long-vowels",
+        "source.jpf.marugoto.f07-starter",
+        "source.jpf.marugoto.f07-elementary",
+        "source.jpf.marugoto.f07-starter-activities"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.f07.f07-4",
+      "steps": [
+        {
+          "id": "f07-4.teaching",
+          "kind": "explanation",
+          "title": "La marca ー en katakana",
+          "paragraphs": [
+            "En katakana, ー marca una vocal larga. Esa vocal ocupa dos moras: la vocal de la forma y la marca ー.",
+            "コーヒー es el ejemplo de vocabulario para café; segmenta la forma escrita sin cambiar ni omitir la marca."
+          ],
+          "itemIds": [
+            "word.f07.kohi"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.f07.kohi.kana-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f07.4.1.1",
+              "itemId": "word.f07.kohi",
+              "context": "コーヒー significa café. Bebida café, entrada de vocabulario de Marugoto Starter, p. 1.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "コ",
+                "ー",
+                "ヒ",
+                "ー"
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f07-long-vowels",
+        "source.jpf.marugoto.f07-starter"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.f07.f07-5",
+      "steps": [
+        {
+          "id": "f07-5.teaching",
+          "kind": "explanation",
+          "title": "La mora nasal ん／ン",
+          "paragraphs": [
+            "ん/ン cuenta como una mora, tanto al final como dentro de una forma. Mira ほん (libro), てんぷら (tempura) y しんぶん (periódico).",
+            "La realización fonética de ん varía según el sonido que sigue; este lote reconoce esa dependencia escrita y deja pendiente practicar sus variantes por escucha y habla."
+          ],
+          "itemIds": [
+            "word.f07.hon",
+            "word.f07.shinbun",
+            "word.f07.tenpura",
+            "pattern.f07.nasal-context"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.f07.hon.kana-structure-retrieval",
+            "obj.word.f07.shinbun.kana-structure-retrieval",
+            "obj.word.f07.tenpura.kana-structure-retrieval",
+            "obj.pattern.f07.nasal-context.kana-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f07.5.1.1",
+              "itemId": "word.f07.hon",
+              "context": "ほん significa libro. Libro, entrada de vocabulario de Marugoto Starter, p. 1.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "ほ",
+                "ん"
+              ]
+            },
+            {
+              "id": "example.f07.5.2.1",
+              "itemId": "word.f07.shinbun",
+              "context": "しんぶん significa periódico. Periódico, entrada de vocabulario de Marugoto Starter, p. 5.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "し",
+                "ん",
+                "ぶ",
+                "ん"
+              ]
+            },
+            {
+              "id": "example.f07.5.3.1",
+              "itemId": "word.f07.tenpura",
+              "context": "てんぷら significa tempura. Tempura, entrada de vocabulario de Marugoto Starter, p. 1.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "て",
+                "ん",
+                "ぷ",
+                "ら"
+              ]
+            },
+            {
+              "id": "example.f07.5.4.1",
+              "itemId": "pattern.f07.nasal-context",
+              "context": "Forma escrita de referencia: ん／ン según el contexto. La realización de ん cambia según lo que sigue; esta lección registra la regla escrita y deja pendiente escuchar/decir sus variantes. Ejemplo de referencia: ん + consonante siguiente.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f07-nasal",
+        "source.jpf.marugoto.f07-starter"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.f07.f07-6",
+      "steps": [
+        {
+          "id": "f07-6.teaching",
+          "kind": "explanation",
+          "title": "Contrastes de cantidad escrita",
+          "paragraphs": [
+            "Compara おばさん (tía) con おばあさん (abuela), en el contexto familiar registrado por Marugoto.",
+            "La segunda forma contiene una mora más: se añade あ. Segmenta cada forma antes de contrastarlas."
+          ],
+          "itemIds": [
+            "word.f07.obasan",
+            "word.f07.obaasan",
+            "pattern.f07.obasan-contrast"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.f07.obasan.kana-structure-retrieval",
+            "obj.word.f07.obaasan.kana-structure-retrieval",
+            "obj.pattern.f07.obasan-contrast.kana-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f07.6.1.1",
+              "itemId": "word.f07.obasan",
+              "context": "tía: forma candidata del término familiar en el índice de Marugoto.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "お",
+                "ば",
+                "さ",
+                "ん"
+              ]
+            },
+            {
+              "id": "example.f07.6.2.1",
+              "itemId": "word.f07.obaasan",
+              "context": "abuela: forma candidata del término familiar en el índice de Marugoto.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "お",
+                "ば",
+                "あ",
+                "さ",
+                "ん"
+              ]
+            },
+            {
+              "id": "example.f07.6.3.1",
+              "itemId": "pattern.f07.obasan-contrast",
+              "context": "Forma escrita de referencia: おばさん／おばあさん. El contraste escrito añade あ en おばあさん. Ejemplo de referencia: おばさん / おばあさん.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f07-long-vowels",
+        "source.jpf.marugoto.f07-elementary"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.f07.f07-7",
+      "steps": [
+        {
+          "id": "f07-7.teaching",
+          "kind": "explanation",
+          "title": "Vocales seguidas y deslizamientos",
+          "paragraphs": [
+            "あい conserva dos vocales seguidas y se segmenta あ・い.",
+            "En しゃしん, しゃ ocupa una mora aunque tenga dos kana; después se cuentan し y ん. En きゃ, la combinación con ゃ pequeño cuenta como una mora.",
+            "Al segmentar, conserva todos los signos escritos y no insertes kana intermedios."
+          ],
+          "itemIds": [
+            "word.ai",
+            "word.shashin",
+            "kana.kya"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.ai.kana-structure-retrieval",
+            "obj.word.shashin.kana-structure-retrieval",
+            "obj.kana.kya.kana-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f07.7.1.1",
+              "itemId": "word.ai",
+              "context": "あい significa amor. Forma canónica del catálogo.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "あ",
+                "い"
+              ]
+            },
+            {
+              "id": "example.f07.7.2.1",
+              "itemId": "word.shashin",
+              "context": "しゃしん significa fotografía. Forma canónica del catálogo.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "しゃ",
+                "し",
+                "ん"
+              ]
+            },
+            {
+              "id": "example.f07.7.3.1",
+              "itemId": "kana.kya",
+              "context": "Forma escrita de referencia: きゃ. En きゃ, la combinación de kana base más ゃ pequeño se cuenta como una mora; no se agrega una vocal intermedia. Ejemplo de referencia: きゃ.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "きゃ"
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f07-long-vowels",
+        "source.coelang.f07-nasal",
+        "source.jpf.marugoto-yoon-lexicon",
+        "source.coelang.yoon-mora",
+        "source.coelang.mora-basics"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      }
+    }
+  ],
+  "_generated": {
+    "sourceSha256": "1559ef73ac19a7a942c31cb62a691f50fc924b2f1814c26d2abcdbd3aaf4218e"
+  }
+}

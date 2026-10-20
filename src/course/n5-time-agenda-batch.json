@@ -1,0 +1,1231 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "integrationStatus": "integrated",
+  "editorialIds": [
+    "N5.06.1",
+    "N5.06.2",
+    "N5.06.3",
+    "N5.06.4",
+    "N5.06.5",
+    "N5.06.6"
+  ],
+  "scope": {
+    "included": [
+      "Lectura y producción escrita en hiragana de horas del reloj y media hora con sufijo 半 (はん) (N5.06.1 parcial; minutos 分 y preguntas 何時/何分 diferidos).",
+      "Días de la semana y referencia temporal relativa básica de calendario sin partícula に (N5.06.2 parcial; fechas completas, meses y días del mes diferidos).",
+      "Marcación de momento puntual específico con la partícula に en contraste con adverbios temporales relativos (N5.06.3).",
+      "Expresión de duración temporal con ～時間 sin partícula に como adverbial cuantitativo directo (N5.06.4 parcial; minutos de duración diferidos).",
+      "Delimitación de rangos temporales de inicio y fin con ～から～まで (N5.06.5 parcial; aproximación con ～ごろ excluida de este paquete).",
+      "Concertación de horarios, consulta de disponibilidad, acuerdo cortés con いいです e indicación indirecta de indisponibilidad con ちょっと (N5.06.6)."
+    ],
+    "excluded": [
+      "N5.05 cardinales generales, precios en yenes y contadores de objetos.",
+      "N5.07 conjugación completa y paradigmas de cortesía verbal fuera de modelos mínimos de contexto.",
+      "N5.08 clasificación morfológica godan/ichidan y formas cortas informales.",
+      "escritura de kanji manual o exigencia de conversión IME kanji obligatoria.",
+      "escucha, habla y escritura manual: sin evaluación de discriminación auditiva ni producción oral sin revisor humano.",
+      "uso espacial o locativo de から y まで (reservado a N5.09).",
+      "expresiones de minutos (～分／～ぷん) y preguntas interrogativas (何時／何分) de N5.06.1.",
+      "fechas completas, meses (～月), días del mes (1日～31日) y calendario extendido de N5.06.2.",
+      "duración en minutos (～分間) de N5.06.4.",
+      "aproximación horaria con ～ごろ de N5.06.5 (reservada para lote complementario)."
+    ]
+  },
+  "sourceRefs": [
+    {
+      "id": "source.shirube.temario.n5-time-agenda",
+      "title": "Shirube, temario N5–N4, capítulo N5.06: Tiempo, calendario y horarios",
+      "url": "temario-02-n5-n4.md#N5-06",
+      "publishedAt": null,
+      "accessedAt": "2026-10-18",
+      "license": "Pendiente de confirmar licencia del contenido editorial de Shirube",
+      "claims": [
+        "N5.06 abarca reloj y minutos (.1), calendario y días relativos (.2), partícula に puntual (.3), duración sin に (.4), secuencia から/まで y ごろ (.5), y concertación de horarios (.6).",
+        "Los identificadores editoriales constituyen un índice analítico y no imponen lecciones unitarias rígidas."
+      ],
+      "review": {
+        "status": "pending",
+        "scope": [
+          "editorial",
+          "rights"
+        ]
+      }
+    },
+    {
+      "id": "source.jpf.irodori.starter.grammar",
+      "title": "The Japan Foundation, IRODORI Starter (入門), Grammar Notes (Grammar_all.pdf)",
+      "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "publishedAt": "2020",
+      "accessedAt": "2026-10-18",
+      "license": "No se reutiliza material protegido; licencia de reutilización no comprobada",
+      "claims": [
+        "PDF p. 26 = L9-16, nota 1: marcación de punto temporal con partícula に (7時に起きます; 5時に起きます).",
+        "PDF p. 26 = L9-16, nota 2: aproximación horaria con ごろ sin partícula に (consultada como contraste gramatical; ごろ queda formalmente excluido de la evaluación de este lote).",
+        "PDF p. 26 = L9-16, nota 3: intervalo temporal con から y まで (12時から1時まで).",
+        "PDF p. 27 = L9-17: acuerdo sobre día y hora con いいです / いいですよ y rechazo cortés indirecto con ちょっと…."
+      ],
+      "review": {
+        "status": "pending",
+        "scope": [
+          "claims",
+          "rights"
+        ]
+      }
+    },
+    {
+      "id": "source.jpf.marugoto.starter.wordbook",
+      "title": "The Japan Foundation, Marugoto Starter A1, Wordbook",
+      "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterWordbook_EN.pdf",
+      "publishedAt": "2013",
+      "accessedAt": "2026-10-18",
+      "license": "No se reutiliza material protegido; licencia de reutilización no comprobada",
+      "claims": [
+        "PDF p. 76: días de la semana (げつようび〜にちようび) y expresiones relativas (おととい, きのう, きょう, あした, あさって, まいにち).",
+        "PDF p. 77: meses del año (1月〜12月) y semanas relativas (せんしゅう, こんしゅう, らいしゅう).",
+        "PDF p. 78: horas 1〜12 (con lecturas irregulares よじ, しちじ, くじ), media hora ～はん y pregunta なんじ."
+      ],
+      "review": {
+        "status": "pending",
+        "scope": [
+          "claims",
+          "rights"
+        ]
+      }
+    },
+    {
+      "id": "source.jpf.irodori.elementary1.grammar",
+      "title": "The Japan Foundation, IRODORI Elementary 1 (初級1), Textbook (Y_all.pdf)",
+      "url": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_all.pdf",
+      "publishedAt": "2020",
+      "accessedAt": "2026-10-18",
+      "license": "No se reutiliza material protegido; licencia de reutilización no comprobada",
+      "claims": [
+        "Lección 7 (pp. 98–110, Can-do 20–21): acuerdo y consulta de horarios de encuentro (待ち合わせの時間、6時はどうですか？); uso del sustantivo y contador 時間 para gestión de tiempo.",
+        "Distinción sistemática entre momento puntual con に y construcciones temporales de duración/adverbiales directas sin partícula に."
+      ],
+      "review": {
+        "status": "pending",
+        "scope": [
+          "claims",
+          "rights"
+        ]
+      }
+    }
+  ],
+  "lexemes": [
+    {
+      "id": "lex.n5time.shichijihan",
+      "form": "しちじはん",
+      "sourceRef": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    },
+    {
+      "id": "lex.n5time.shichijini",
+      "form": "しちじに",
+      "sourceRef": "source.jpf.irodori.starter.grammar",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    },
+    {
+      "id": "lex.n5time.suiyoubi",
+      "form": "すいようび",
+      "sourceRef": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    },
+    {
+      "id": "lex.n5time.ashita",
+      "form": "あした",
+      "sourceRef": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    },
+    {
+      "id": "lex.n5time.sanjikan",
+      "form": "さんじかん",
+      "sourceRef": "source.jpf.irodori.elementary1.grammar",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    },
+    {
+      "id": "lex.n5time.kujikaragojimade",
+      "form": "くじからごじまで",
+      "sourceRef": "source.jpf.irodori.starter.grammar",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    },
+    {
+      "id": "lex.n5time.iidesu",
+      "form": "いいです",
+      "sourceRef": "source.jpf.irodori.starter.grammar",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    },
+    {
+      "id": "lex.n5time.chotto",
+      "form": "ちょっと",
+      "sourceRef": "source.jpf.irodori.starter.grammar",
+      "review": {
+        "status": "pending",
+        "scope": [
+          "lexeme",
+          "reading",
+          "meaning"
+        ]
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "pattern.n5time.clock-half",
+      "form": "しちじはん",
+      "forms": [],
+      "reading": "shichijihan",
+      "meaning": "7:30 (siete y media)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Hora de reloj con sufijo de media hora en una agenda matutina.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.point-ni",
+      "form": "しちじに",
+      "forms": [],
+      "reading": "shichijini",
+      "meaning": "a las 7:00 (punto temporal)",
+      "source": "source.jpf.irodori.starter.grammar",
+      "context": "Hora de inicio fijada con partícula に para anclar la acción.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.calendar-day",
+      "form": "すいようび",
+      "forms": [],
+      "reading": "suiyoubi",
+      "meaning": "miércoles",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Día de la semana fijado en una entrada de calendario.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.relative-day",
+      "form": "あした",
+      "forms": [],
+      "reading": "ashita",
+      "meaning": "mañana (día siguiente)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Adverbio temporal relativo que se usa sin partícula de tiempo に.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.duration-hours",
+      "form": "さんじかん",
+      "forms": [],
+      "reading": "sanjikan",
+      "meaning": "tres horas (duración)",
+      "source": "source.jpf.irodori.elementary1.grammar",
+      "context": "Duración temporal acumulada de una actividad; no lleva partícula に.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.span-kara-made",
+      "form": "くじからごじまで",
+      "forms": [],
+      "reading": "kujikaragojimade",
+      "meaning": "de 9 a 5 (desde las 9:00 hasta las 5:00)",
+      "source": "source.jpf.irodori.starter.grammar",
+      "context": "Límites de inicio y fin en un horario de atención o clase (9:00 - 5:00).",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.coordination-agree",
+      "form": "いいです",
+      "forms": [],
+      "reading": "iidesu",
+      "meaning": "está bien / me viene bien",
+      "source": "source.jpf.irodori.starter.grammar",
+      "context": "Expresión cortés de conformidad y disponibilidad ante propuesta de hora.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.coordination-decline",
+      "form": "すいようびはちょっと",
+      "forms": [],
+      "reading": "suiyoubiwachotto",
+      "meaning": "el miércoles me resulta difícil / no me viene bien",
+      "source": "source.jpf.irodori.starter.grammar",
+      "context": "Expresión cortés e indirecta de indisponibilidad ante propuesta de día.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    }
+  ],
+  "units": [
+    {
+      "id": "ud.n5.time-agenda",
+      "title": "Tiempo, agenda y concertación de horarios",
+      "editorialIds": [
+        "N5.06.1",
+        "N5.06.2",
+        "N5.06.3",
+        "N5.06.4",
+        "N5.06.5",
+        "N5.06.6"
+      ],
+      "lessons": [
+        "lesson.n5time.clock",
+        "lesson.n5time.calendar",
+        "lesson.n5time.duration-span",
+        "lesson.n5time.coordination"
+      ],
+      "status": "draft",
+      "scope": "Parcial honesto: ocho patrones y tareas de uso escritas en cuatro lecciones; cubre horas esenciales, media hora, días de la semana, relativo básico, に puntual, duración en horas sin に, rango から/まで y concertación elemental. No cubre minutos, fechas completas/meses/días del mes, duración en minutos ni aproximación con ごろ.",
+      "cover": {
+        "status": "pending-selection",
+        "mediaId": null
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.n5time.clock-half.written-structure-retrieval",
+      "itemId": "pattern.n5time.clock-half",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじはん exige decodificar y escribir el kana し."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじはん exige decodificar y escribir el kana ち."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじはん exige decodificar y escribir el kana じ."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじはん exige decodificar y escribir el kana は."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじはん exige decodificar y escribir el kana ん."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.point-ni.written-structure-retrieval",
+      "itemId": "pattern.n5time.point-ni",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.3",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじに exige decodificar y escribir el kana し."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじに exige decodificar y escribir el kana ち."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじに exige decodificar y escribir el kana じ."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじに exige decodificar y escribir el kana に."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.calendar-day.written-structure-retrieval",
+      "itemId": "pattern.n5time.calendar-day",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.2",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana す."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana い."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana よ."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana う."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana び."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.relative-day.written-structure-retrieval",
+      "itemId": "pattern.n5time.relative-day",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.2",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma あした exige decodificar y escribir el kana あ."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma あした exige decodificar y escribir el kana し."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma あした exige decodificar y escribir el kana た."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.duration-hours.written-structure-retrieval",
+      "itemId": "pattern.n5time.duration-hours",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.4",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんじかん exige decodificar y escribir el kana さ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんじかん exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんじかん exige decodificar y escribir el kana じ."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんじかん exige decodificar y escribir el kana か."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.span-kara-made.written-structure-retrieval",
+      "itemId": "pattern.n5time.span-kara-made",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.5",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma くじからごじまで exige decodificar y escribir el kana く."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma くじからごじまで exige decodificar y escribir el kana じ."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma くじからごじまで exige decodificar y escribir el kana か."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma くじからごじまで exige decodificar y escribir el kana ら."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma くじからごじまで exige decodificar y escribir el kana ご."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma くじからごじまで exige decodificar y escribir el kana ま."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma くじからごじまで exige decodificar y escribir el kana で."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.coordination-agree.written-structure-retrieval",
+      "itemId": "pattern.n5time.coordination-agree",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いいです / いいですよ exige decodificar y escribir el kana い."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いいです / いいですよ exige decodificar y escribir el kana で."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いいです / いいですよ exige decodificar y escribir el kana す."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いいです / いいですよ exige decodificar y escribir el kana よ."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.coordination-decline.written-structure-retrieval",
+      "itemId": "pattern.n5time.coordination-decline",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようびはちょっと exige decodificar y escribir el kana す."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようびはちょっと exige decodificar y escribir el kana い."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようびはちょっと exige decodificar y escribir el kana よ."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようびはちょっと exige decodificar y escribir el kana う."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようびはちょっと exige decodificar y escribir el kana び."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようびはちょっと exige decodificar y escribir el kana は."
+        },
+        {
+          "objectiveId": "obj.kana.cho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma ちょっと exige decodificar y recuperar el yōon ちょ."
+        },
+        {
+          "objectiveId": "obj.pattern.f07.sokuon.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma ちょっと exige dominar la estructura ortográfica de sokuon (っ)."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma ちょっと exige decodificar y escribir el kana と."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "lesson.n5time.clock",
+      "editorialId": "N5.06.1",
+      "title": "Reloj y momento puntual",
+      "description": "Lectura de hora con media hora (7:30) y marcación de punto temporal con partícula に (7時に).",
+      "intro": "Aprende a leer la hora del reloj y a indicar a qué hora puntual comienza una actividad usando la partícula に.",
+      "note": "Ocultar modelos durante la recuperación. Se evalúa producción escrita en hiragana por teclado.",
+      "itemIds": [
+        "pattern.n5time.clock-half",
+        "pattern.n5time.point-ni"
+      ],
+      "introducedObjectiveIds": [],
+      "tasks": [
+        {
+          "id": "task.n5time.clock-half",
+          "itemId": "pattern.n5time.clock-half",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5time.clock-half.written-structure-retrieval",
+          "prompt": "Escribe en hiragana la hora señalada en el horario (7:30) usando la forma con media hora.",
+          "stimulus": "7:30",
+          "answer": "しちじはん",
+          "acceptedAnswers": [
+            "しちじはん"
+          ],
+          "acceptedVariants": [],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5time.shichijihan",
+          "sourceRef": "source.jpf.marugoto.starter.wordbook",
+          "kanaRequirement": "しじちはん"
+        },
+        {
+          "id": "task.n5time.point-ni",
+          "itemId": "pattern.n5time.point-ni",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5time.point-ni.written-structure-retrieval",
+          "prompt": "Responde a qué hora empieza la reunión (a las 7:00), escribiendo la hora y la partícula puntual en hiragana.",
+          "stimulus": "7:00",
+          "answer": "しちじに",
+          "acceptedAnswers": [
+            "しちじに"
+          ],
+          "acceptedVariants": [],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5time.shichijini",
+          "sourceRef": "source.jpf.irodori.starter.grammar",
+          "kanaRequirement": "しじちに"
+        }
+      ],
+      "coverStatus": "pending-selection"
+    },
+    {
+      "id": "lesson.n5time.calendar",
+      "editorialId": "N5.06.2",
+      "title": "Días de calendario y referencias relativas",
+      "description": "Día de la semana (miércoles) y adverbio temporal relativo sin に (mañana).",
+      "intro": "Ubica días en el calendario y distingue entre días fijos y expresiones relativas que no llevan partícula に.",
+      "note": "Ocultar modelos durante la recuperación. No se exige kanji en esta fase de producción kana.",
+      "itemIds": [
+        "pattern.n5time.calendar-day",
+        "pattern.n5time.relative-day"
+      ],
+      "introducedObjectiveIds": [],
+      "tasks": [
+        {
+          "id": "task.n5time.calendar-day",
+          "itemId": "pattern.n5time.calendar-day",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5time.calendar-day.written-structure-retrieval",
+          "prompt": "Escribe en hiragana el día de la semana correspondiente al miércoles en el calendario.",
+          "stimulus": "miercoles",
+          "answer": "すいようび",
+          "acceptedAnswers": [
+            "すいようび"
+          ],
+          "acceptedVariants": [],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5time.suiyoubi",
+          "sourceRef": "source.jpf.marugoto.starter.wordbook",
+          "kanaRequirement": "いうすびよ"
+        },
+        {
+          "id": "task.n5time.relative-day",
+          "itemId": "pattern.n5time.relative-day",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5time.relative-day.written-structure-retrieval",
+          "prompt": "Escribe en hiragana la referencia temporal para 'mañana', sin añadir ninguna partícula.",
+          "stimulus": "manana",
+          "answer": "あした",
+          "acceptedAnswers": [
+            "あした"
+          ],
+          "acceptedVariants": [],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5time.ashita",
+          "sourceRef": "source.jpf.marugoto.starter.wordbook",
+          "kanaRequirement": "あした"
+        }
+      ],
+      "coverStatus": "pending-selection"
+    },
+    {
+      "id": "lesson.n5time.duration-span",
+      "editorialId": "N5.06.4",
+      "title": "Duración e intervalos de horario",
+      "description": "Duración en horas sin に (3 horas) y rango de atención desde/hasta con から y まで (9:00 a 5:00).",
+      "intro": "Distingue la duración acumulada frente a la hora del reloj, y delimita intervalos de servicio con から y まで.",
+      "note": "Ocultar modelos durante la recuperación. Duración actúa como adverbial sin partícula に.",
+      "itemIds": [
+        "pattern.n5time.duration-hours",
+        "pattern.n5time.span-kara-made"
+      ],
+      "introducedObjectiveIds": [],
+      "tasks": [
+        {
+          "id": "task.n5time.duration-hours",
+          "itemId": "pattern.n5time.duration-hours",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5time.duration-hours.written-structure-retrieval",
+          "prompt": "Escribe en hiragana la duración de estudio (3 horas), usando el contador de duración sin partícula.",
+          "stimulus": "3 horas",
+          "answer": "さんじかん",
+          "acceptedAnswers": [
+            "さんじかん"
+          ],
+          "acceptedVariants": [],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5time.sanjikan",
+          "sourceRef": "source.jpf.irodori.elementary1.grammar",
+          "kanaRequirement": "かさじん"
+        },
+        {
+          "id": "task.n5time.span-kara-made",
+          "itemId": "pattern.n5time.span-kara-made",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5time.span-kara-made.written-structure-retrieval",
+          "prompt": "Escribe en hiragana el horario de atención: 'desde las 9 hasta las 5', usando から y まで.",
+          "stimulus": "9:00 - 5:00",
+          "answer": "くじからごじまで",
+          "acceptedAnswers": [
+            "くじからごじまで"
+          ],
+          "acceptedVariants": [],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5time.kujikaragojimade",
+          "sourceRef": "source.jpf.irodori.starter.grammar",
+          "kanaRequirement": "かくごじでまら"
+        }
+      ],
+      "coverStatus": "pending-selection"
+    },
+    {
+      "id": "lesson.n5time.coordination",
+      "editorialId": "N5.06.6",
+      "title": "Concertación y disponibilidad de agenda",
+      "description": "Acordar una propuesta horaria con いいです e indicar indisponibilidad cortés con ちょっと.",
+      "intro": "Negocia citas y reuniones confirmando conveniencia o señalando dificultades de horario con cortesía natural.",
+      "note": "Ocultar modelos durante la recuperación. Se evalúa la respuesta social adecuada en contexto escrito.",
+      "itemIds": [
+        "pattern.n5time.coordination-agree",
+        "pattern.n5time.coordination-decline"
+      ],
+      "introducedObjectiveIds": [],
+      "tasks": [
+        {
+          "id": "task.n5time.coordination-agree",
+          "itemId": "pattern.n5time.coordination-agree",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5time.coordination-agree.written-structure-retrieval",
+          "prompt": "Te proponen las 3:00 para la cita y te resulta conveniente. Confirma tu acuerdo con la expresión cortés estándar.",
+          "stimulus": "さんじは どうですか。",
+          "answer": "いいです",
+          "acceptedAnswers": [
+            "いいです",
+            "いいですよ"
+          ],
+          "acceptedVariants": [
+            "いいですよ"
+          ],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5time.iidesu",
+          "sourceRef": "source.jpf.irodori.starter.grammar",
+          "kanaRequirement": "いうかさじすでどはよん"
+        },
+        {
+          "id": "task.n5time.coordination-decline",
+          "itemId": "pattern.n5time.coordination-decline",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.n5time.coordination-decline.written-structure-retrieval",
+          "prompt": "Te proponen reunirse el miércoles, pero ese día no puedes. Expresa tu indisponibilidad de forma cortés e indirecta.",
+          "stimulus": "すいようびは どうですか。",
+          "answer": "すいようびはちょっと",
+          "acceptedAnswers": [
+            "すいようびはちょっと",
+            "ちょっと"
+          ],
+          "acceptedVariants": [
+            "ちょっと"
+          ],
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "lexemeId": "lex.n5time.chotto",
+          "sourceRef": "source.jpf.irodori.starter.grammar",
+          "kanaRequirement": "いうかすちっでとどはびょよ"
+        }
+      ],
+      "coverStatus": "pending-selection"
+    }
+  ],
+  "teachingPlans": [
+    {
+      "lessonId": "lesson.n5time.clock",
+      "steps": [
+        {
+          "id": "step.n5time.clock.explanation",
+          "kind": "explanation",
+          "title": "Hora del reloj y momento puntual",
+          "paragraphs": [
+            "Las horas en japonés se forman con el número seguido de 時 (じ). Recuerda las lecturas irregulares de 4時 (よじ), 7時 (しちじ) y 9時 (くじ). Para indicar media hora se añade 半 (はん): 7:30 es しちじはん.",
+            "Para indicar a qué hora puntual se realiza una acción, se coloca la partícula に tras la hora: 7:00 -> しちじに (a las 7)."
+          ],
+          "itemIds": [
+            "pattern.n5time.clock-half",
+            "pattern.n5time.point-ni"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.n5time.clock-half.written-structure-retrieval",
+            "obj.pattern.n5time.point-ni.written-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.n5time.clock.730",
+              "itemId": "pattern.n5time.clock-half",
+              "context": "Horario matutino: 7:30 se expresa しちじはん."
+            },
+            {
+              "id": "example.n5time.clock.7ni",
+              "itemId": "pattern.n5time.point-ni",
+              "context": "Inicio de rutina: 7:00 a las 7 se expresa しちじに."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "lesson.n5time.calendar",
+      "steps": [
+        {
+          "id": "step.n5time.calendar.explanation",
+          "kind": "explanation",
+          "title": "Días de la semana y referencias relativas",
+          "paragraphs": [
+            "Los días de la semana terminan en 曜日 (ようび): げつようび (lunes), かようび (martes), すいようび (miércoles), もくようび (jueves), きんようび (viernes), どようび (sábado), にちようび (domingo).",
+            "Las referencias temporales relativas al momento del habla, como 今日 (きょう), 明日 (あした), 昨日 (きのう) y 毎日 (まいにち), actúan como adverbios directos y NO llevan la partícula に."
+          ],
+          "itemIds": [
+            "pattern.n5time.calendar-day",
+            "pattern.n5time.relative-day"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.n5time.calendar-day.written-structure-retrieval",
+            "obj.pattern.n5time.relative-day.written-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.n5time.calendar.suiyoubi",
+              "itemId": "pattern.n5time.calendar-day",
+              "context": "Entrada de reunión: miércoles se expresa すいようび."
+            },
+            {
+              "id": "example.n5time.calendar.ashita",
+              "itemId": "pattern.n5time.relative-day",
+              "context": "Referencia relativa: mañana se expresa あした sin partícula に."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "lesson.n5time.duration-span",
+      "steps": [
+        {
+          "id": "step.n5time.duration-span.explanation",
+          "kind": "explanation",
+          "title": "Duración de actividades y rangos de horario",
+          "paragraphs": [
+            "Para indicar la cantidad de horas que dura una actividad se usa el sufijo 時間 (じかん): 3 horas de estudio es さんじかん. No lo confundas con la hora del reloj (さんじ = las 3:00). La duración actúa adverbialmente y NO lleva partícula に.",
+            "Para indicar el rango de inicio y fin de un horario de servicio o clase, se usan las partículas から (desde) y まで (hasta): de 9:00 a 5:00 (9:00 - 5:00) se expresa くじからごじまで."
+          ],
+          "itemIds": [
+            "pattern.n5time.duration-hours",
+            "pattern.n5time.span-kara-made"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.n5time.duration-hours.written-structure-retrieval",
+            "obj.pattern.n5time.span-kara-made.written-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.n5time.duration.3hours",
+              "itemId": "pattern.n5time.duration-hours",
+              "context": "Estudiar 3 horas: さんじかん べんきょうします (sin に)."
+            },
+            {
+              "id": "example.n5time.span.9to5",
+              "itemId": "pattern.n5time.span-kara-made",
+              "context": "Horario de atención: de 9 a 5 (9:00 - 5:00) es くじからごじまで."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "lessonId": "lesson.n5time.coordination",
+      "steps": [
+        {
+          "id": "step.n5time.coordination.explanation",
+          "kind": "explanation",
+          "title": "Concertar horarios y consultar disponibilidad",
+          "paragraphs": [
+            "Cuando te proponen un día o una hora (por ejemplo, さんじは どうですか = ¿Qué tal a las 3?) y te resulta conveniente, respondes afirmativamente con いいです (o amablemente いいですよ).",
+            "Si el día u hora propuesta no te conviene, la cortesía japonesa evita el rechazo tajante. Se responde de forma indirecta indicando el elemento seguido de ちょっと (ejemplo: すいようびは ちょっと… = El miércoles me viene un poco mal)."
+          ],
+          "itemIds": [
+            "pattern.n5time.coordination-agree",
+            "pattern.n5time.coordination-decline"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.n5time.coordination-agree.written-structure-retrieval",
+            "obj.pattern.n5time.coordination-decline.written-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.n5time.coordination.agree",
+              "itemId": "pattern.n5time.coordination-agree",
+              "context": "Aceptar propuesta de hora: いいです / いいですよ."
+            },
+            {
+              "id": "example.n5time.coordination.decline",
+              "itemId": "pattern.n5time.coordination-decline",
+              "context": "Indicar indisponibilidad cortés: すいようびは ちょっと."
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "integrationDependencies": [
+    {
+      "editorialId": "F.03",
+      "status": "blocked-unintegrated",
+      "objectiveIds": [
+        "obj.kana.a.kana-decoding",
+        "obj.kana.i.kana-decoding",
+        "obj.kana.u.kana-decoding",
+        "obj.kana.ka.kana-decoding",
+        "obj.kana.ku.kana-decoding",
+        "obj.kana.sa.kana-decoding",
+        "obj.kana.shi.kana-decoding",
+        "obj.kana.su.kana-decoding",
+        "obj.kana.ta.kana-decoding",
+        "obj.kana.chi.kana-decoding",
+        "obj.kana.to.kana-decoding",
+        "obj.kana.ni.kana-decoding",
+        "obj.kana.ha.kana-decoding",
+        "obj.kana.ma.kana-decoding",
+        "obj.kana.yo.kana-decoding",
+        "obj.kana.ra.kana-decoding",
+        "obj.kana.n.kana-decoding"
+      ],
+      "reason": "Requisitos de decodificación y escritura de hiragana básica enlazados a objetivos canónicos de fundamentos-batch y catalog."
+    },
+    {
+      "editorialId": "F.05",
+      "status": "blocked-unintegrated",
+      "objectiveIds": [
+        "obj.kana.go.kana-decoding",
+        "obj.kana.ji.kana-decoding",
+        "obj.kana.de.kana-decoding",
+        "obj.kana.bi.kana-decoding"
+      ],
+      "reason": "Requisitos de signos sonoros con dakuten (じ, び, ご, で) leídos de kana-extension.json."
+    },
+    {
+      "editorialId": "F.07/F.09",
+      "status": "blocked-unintegrated",
+      "objectiveIds": [
+        "obj.kana.cho.kana-decoding",
+        "obj.pattern.f07.sokuon.kana-structure-retrieval"
+      ],
+      "reason": "Requisitos de yōon (ちょ de yoon-batch.json) y sokuon (っ de f07-batch.json) necesarios para ちょっと."
+    },
+    {
+      "editorialId": "N5.01/N5.02",
+      "status": "blocked-unintegrated",
+      "objectiveIds": [],
+      "reason": "Fórmulas de cortesía de diálogo e interacción básica (はい, いいえ, すみません) para contextualizar intercambios sin duplicar evaluación."
+    },
+    {
+      "editorialId": "N5.07.1–.3",
+      "status": "blocked-unintegrated",
+      "objectiveIds": [],
+      "reason": "Uso de verbos en forma cortés (起きます, 寝ます, 勉強します) como contexto de frase; este lote evalúa únicamente los complementos temporales, no la morfología verbal."
+    },
+    {
+      "editorialId": "N5.08.1–.5",
+      "status": "blocked-unintegrated",
+      "objectiveIds": [],
+      "reason": "Paradigmas verbales informales y grupos morfológicos; quedan formalmente aislados y desacoplados de este paquete de agenda."
+    },
+    {
+      "editorialId": "N4.01",
+      "status": "blocked-unintegrated",
+      "objectiveIds": [],
+      "reason": "El lote N4.01 de formas cortas verbales depende conceptualmente de la referencia temporal de N5.06 pero permanece desacoplado en este borrador."
+    }
+  ],
+  "modalityRequirements": [
+    {
+      "modality": "reading",
+      "status": "not-applicable",
+      "kana": "",
+      "note": "No se evalúa decodificación lectora pura de forma aislada en este lote; los estímulos contextuales no se cuentan como recuperación independiente de lectura."
+    },
+    {
+      "modality": "keyboard",
+      "status": "proposed",
+      "kana": "あいうえおかきくけこさしすせそたちつてとなにぬねのはひふへほまみむめもやゆよらりるれろわをんがぎぐげござじずぜぞだぢづでどばびぶべぼぱぴぷぺぽゃゅょっー",
+      "note": "Entrada mediante teclado e IME hiragana estándar; no requiere soporte para kanji ni atajos especiales."
+    },
+    {
+      "modality": "written-production",
+      "status": "proposed",
+      "kana": "あいうかくごさしじすたちっでとにはびまょよらん",
+      "note": "Las ocho tareas evalúan producción escrita recuperada por teclado en hiragana conforme a la consigna."
+    },
+    {
+      "modality": "handwriting",
+      "status": "not-applicable",
+      "kana": "",
+      "note": "Sin evaluación de trazo ni caligrafía manual."
+    },
+    {
+      "modality": "listening",
+      "status": "not-applicable",
+      "kana": "",
+      "note": "Sin estímulos auditivos ni pruebas de discriminación de audio."
+    },
+    {
+      "modality": "speaking",
+      "status": "not-applicable",
+      "kana": "",
+      "note": "Sin producción oral ni grabación vocal."
+    }
+  ],
+  "review": {
+    "status": "draft",
+    "reviewedAt": null,
+    "sourceLicenseReview": "pending",
+    "japaneseReview": "pending",
+    "pedagogicalReview": "pending"
+  },
+  "compatibility": {
+    "catalogIntegrated": true,
+    "sessionVersion": 1,
+    "existingLessonIdsPreserved": true,
+    "appendOnlyWhenIntegrated": true,
+    "mediaCreated": false,
+    "fillersUsed": false
+  }
+}

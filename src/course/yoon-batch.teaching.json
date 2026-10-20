@@ -1,0 +1,634 @@
+{
+  "sourceRefs": [
+    {
+      "id": "source.jpf.irodori.yoon-chart",
+      "title": "The Japan Foundation, IRODORI — Hiragana chart",
+      "url": "https://www.irodori-online.jpf.go.jp/a1/introduction/02-008-16-01/",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "Tabla institucional para contrastar las 33 formas estándar de yōon y las filas base; ぢ queda fuera del conjunto estándar de este lote."
+      ]
+    },
+    {
+      "id": "source.jpf.irodori.kana-pdf",
+      "title": "The Japan Foundation, IRODORI — Kana table",
+      "url": "https://www.irodori.jpf.go.jp/assets/data/Kana_all.pdf",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "Referencia primaria visual del inventario kana y combinaciones con ゃ/ゅ/ょ; no se afirma que sean los únicos usos extendidos posibles."
+      ]
+    },
+    {
+      "id": "source.coelang.yoon-mora",
+      "title": "Tokyo University of Foreign Studies — Yōon and mora",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-11-01.php",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "Explica el contraste gráfico y de lectura entre きゃ y きや y su cuenta de mora; se parafrasea sin copiar texto."
+      ]
+    },
+    {
+      "id": "source.coelang.mora-basics",
+      "title": "Tokyo University of Foreign Studies — Mora",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-10-01.php",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "Referencia para el concepto de mora; きゃ=1 frente a きや=2 sin calificar pronunciación."
+      ]
+    },
+    {
+      "id": "source.jpf.marugoto-yoon-lexicon",
+      "title": "The Japan Foundation, Marugoto Elementary 1 — Vocabulary Index, part 2",
+      "url": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_c/MarugotoElementary1CompetencesVocabularyIndex2_EN.pdf",
+      "publishedAt": "2024-07-17",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "El índice de vocabulario, p. 4, registra しゃしん (photograph) y しゅみ (hobby/interest); se parafrasean los sentidos en español como candidatos para aplicar ゃ/ゅ, pendientes de revisión humana."
+      ]
+    }
+  ],
+  "teachingPlans": [
+    {
+      "lessonId": "batch.yoon.f06-1",
+      "steps": [
+        {
+          "id": "f06-1.pattern",
+          "kind": "explanation",
+          "title": "Yōon con K y G",
+          "paragraphs": [
+            "La base de vocal い se combina con ゃ, ゅ o ょ de tamaño pequeño para formar una lectura.",
+            "Recupera por escrito la lectura visual en romaji. La tarea no pide producir kana ni demostrar destreza de teclado."
+          ],
+          "itemIds": [
+            "kana.kya",
+            "kana.kyu",
+            "kana.kyo",
+            "kana.gya",
+            "kana.gyu",
+            "kana.gyo"
+          ],
+          "introducedObjectiveIds": [
+            "obj.kana.kya.kana-decoding",
+            "obj.kana.kyu.kana-decoding",
+            "obj.kana.kyo.kana-decoding",
+            "obj.kana.gya.kana-decoding",
+            "obj.kana.gyu.kana-decoding",
+            "obj.kana.gyo.kana-decoding"
+          ],
+          "examples": [
+            {
+              "id": "example.kana.kya.shape",
+              "itemId": "kana.kya",
+              "context": "Compara きゃ: una base en い seguida de kana pequeño; lectura kya.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.kyu.shape",
+              "itemId": "kana.kyu",
+              "context": "Compara きゅ: una base en い seguida de kana pequeño; lectura kyu.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.kyo.shape",
+              "itemId": "kana.kyo",
+              "context": "Compara きょ: una base en い seguida de kana pequeño; lectura kyo.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.gya.shape",
+              "itemId": "kana.gya",
+              "context": "Compara ぎゃ: una base en い seguida de kana pequeño; lectura gya.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.gyu.shape",
+              "itemId": "kana.gyu",
+              "context": "Compara ぎゅ: una base en い seguida de kana pequeño; lectura gyu.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.gyo.shape",
+              "itemId": "kana.gyo",
+              "context": "Compara ぎょ: una base en い seguida de kana pequeño; lectura gyo.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.irodori.yoon-chart",
+        "source.jpf.irodori.kana-pdf"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "lessonId": "batch.yoon.f06-2-application",
+      "steps": [
+        {
+          "id": "f06-2.application",
+          "kind": "application",
+          "title": "Usa ゃ y ゅ en palabras",
+          "paragraphs": [
+            "しゃしん y しゅみ aparecen en el índice de vocabulario de Marugoto Elementary 1. Sus sentidos se parafrasean como candidatos, pendientes de revisión.",
+            "Lee la forma, escríbela desde su sentido y recupera el significado por separado. No se pide escribir 写真 ni 趣味."
+          ],
+          "itemIds": [
+            "word.shashin",
+            "word.shumi"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.shashin.kana-decoding",
+            "obj.word.shashin.written-form-production",
+            "obj.word.shashin.lexical-meaning-retrieval",
+            "obj.word.shumi.kana-decoding",
+            "obj.word.shumi.written-form-production",
+            "obj.word.shumi.lexical-meaning-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.word.shashin.lexical",
+              "itemId": "word.shashin",
+              "context": "Imagen tomada con una cámara.",
+              "note": "Sentido candidato con referencia léxica institucional; pendiente de revisión humana."
+            },
+            {
+              "id": "example.word.shumi.lexical",
+              "itemId": "word.shumi",
+              "context": "Actividad que alguien disfruta en su tiempo libre.",
+              "note": "Sentido candidato con referencia léxica institucional; pendiente de revisión humana."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.marugoto-yoon-lexicon",
+        "source.jpf.irodori.yoon-chart"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "lessonId": "batch.yoon.f06-2",
+      "steps": [
+        {
+          "id": "f06-2.pattern",
+          "kind": "explanation",
+          "title": "Yōon con S, J y T",
+          "paragraphs": [
+            "La base de vocal い se combina con ゃ, ゅ o ょ de tamaño pequeño para formar una lectura.",
+            "Recupera por escrito la lectura visual en romaji. La tarea no pide producir kana ni demostrar destreza de teclado."
+          ],
+          "itemIds": [
+            "kana.sha",
+            "kana.shu",
+            "kana.sho",
+            "kana.ja",
+            "kana.ju",
+            "kana.jo",
+            "kana.cha",
+            "kana.chu",
+            "kana.cho"
+          ],
+          "introducedObjectiveIds": [
+            "obj.kana.sha.kana-decoding",
+            "obj.kana.shu.kana-decoding",
+            "obj.kana.sho.kana-decoding",
+            "obj.kana.ja.kana-decoding",
+            "obj.kana.ju.kana-decoding",
+            "obj.kana.jo.kana-decoding",
+            "obj.kana.cha.kana-decoding",
+            "obj.kana.chu.kana-decoding",
+            "obj.kana.cho.kana-decoding"
+          ],
+          "examples": [
+            {
+              "id": "example.kana.sha.shape",
+              "itemId": "kana.sha",
+              "context": "Compara しゃ: una base en い seguida de kana pequeño; lectura sha.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.shu.shape",
+              "itemId": "kana.shu",
+              "context": "Compara しゅ: una base en い seguida de kana pequeño; lectura shu.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.sho.shape",
+              "itemId": "kana.sho",
+              "context": "Compara しょ: una base en い seguida de kana pequeño; lectura sho.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.ja.shape",
+              "itemId": "kana.ja",
+              "context": "Compara じゃ: una base en い seguida de kana pequeño; lectura ja.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.ju.shape",
+              "itemId": "kana.ju",
+              "context": "Compara じゅ: una base en い seguida de kana pequeño; lectura ju.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.jo.shape",
+              "itemId": "kana.jo",
+              "context": "Compara じょ: una base en い seguida de kana pequeño; lectura jo.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.cha.shape",
+              "itemId": "kana.cha",
+              "context": "Compara ちゃ: una base en い seguida de kana pequeño; lectura cha.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.chu.shape",
+              "itemId": "kana.chu",
+              "context": "Compara ちゅ: una base en い seguida de kana pequeño; lectura chu.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.cho.shape",
+              "itemId": "kana.cho",
+              "context": "Compara ちょ: una base en い seguida de kana pequeño; lectura cho.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.irodori.yoon-chart",
+        "source.jpf.irodori.kana-pdf"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "lessonId": "batch.yoon.f06-3",
+      "steps": [
+        {
+          "id": "f06-3.pattern",
+          "kind": "explanation",
+          "title": "Yōon con N",
+          "paragraphs": [
+            "La base de vocal い se combina con ゃ, ゅ o ょ de tamaño pequeño para formar una lectura.",
+            "Recupera por escrito la lectura visual en romaji. La tarea no pide producir kana ni demostrar destreza de teclado."
+          ],
+          "itemIds": [
+            "kana.nya",
+            "kana.nyu",
+            "kana.nyo"
+          ],
+          "introducedObjectiveIds": [
+            "obj.kana.nya.kana-decoding",
+            "obj.kana.nyu.kana-decoding",
+            "obj.kana.nyo.kana-decoding"
+          ],
+          "examples": [
+            {
+              "id": "example.kana.nya.shape",
+              "itemId": "kana.nya",
+              "context": "Compara にゃ: una base en い seguida de kana pequeño; lectura nya.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.nyu.shape",
+              "itemId": "kana.nyu",
+              "context": "Compara にゅ: una base en い seguida de kana pequeño; lectura nyu.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.nyo.shape",
+              "itemId": "kana.nyo",
+              "context": "Compara にょ: una base en い seguida de kana pequeño; lectura nyo.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.irodori.yoon-chart",
+        "source.jpf.irodori.kana-pdf"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "lessonId": "batch.yoon.f06-4",
+      "steps": [
+        {
+          "id": "f06-4.pattern",
+          "kind": "explanation",
+          "title": "Yōon con H, B y P",
+          "paragraphs": [
+            "La base de vocal い se combina con ゃ, ゅ o ょ de tamaño pequeño para formar una lectura.",
+            "Recupera por escrito la lectura visual en romaji. La tarea no pide producir kana ni demostrar destreza de teclado."
+          ],
+          "itemIds": [
+            "kana.hya",
+            "kana.hyu",
+            "kana.hyo",
+            "kana.bya",
+            "kana.byu",
+            "kana.byo",
+            "kana.pya",
+            "kana.pyu",
+            "kana.pyo"
+          ],
+          "introducedObjectiveIds": [
+            "obj.kana.hya.kana-decoding",
+            "obj.kana.hyu.kana-decoding",
+            "obj.kana.hyo.kana-decoding",
+            "obj.kana.bya.kana-decoding",
+            "obj.kana.byu.kana-decoding",
+            "obj.kana.byo.kana-decoding",
+            "obj.kana.pya.kana-decoding",
+            "obj.kana.pyu.kana-decoding",
+            "obj.kana.pyo.kana-decoding"
+          ],
+          "examples": [
+            {
+              "id": "example.kana.hya.shape",
+              "itemId": "kana.hya",
+              "context": "Compara ひゃ: una base en い seguida de kana pequeño; lectura hya.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.hyu.shape",
+              "itemId": "kana.hyu",
+              "context": "Compara ひゅ: una base en い seguida de kana pequeño; lectura hyu.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.hyo.shape",
+              "itemId": "kana.hyo",
+              "context": "Compara ひょ: una base en い seguida de kana pequeño; lectura hyo.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.bya.shape",
+              "itemId": "kana.bya",
+              "context": "Compara びゃ: una base en い seguida de kana pequeño; lectura bya.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.byu.shape",
+              "itemId": "kana.byu",
+              "context": "Compara びゅ: una base en い seguida de kana pequeño; lectura byu.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.byo.shape",
+              "itemId": "kana.byo",
+              "context": "Compara びょ: una base en い seguida de kana pequeño; lectura byo.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.pya.shape",
+              "itemId": "kana.pya",
+              "context": "Compara ぴゃ: una base en い seguida de kana pequeño; lectura pya.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.pyu.shape",
+              "itemId": "kana.pyu",
+              "context": "Compara ぴゅ: una base en い seguida de kana pequeño; lectura pyu.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.pyo.shape",
+              "itemId": "kana.pyo",
+              "context": "Compara ぴょ: una base en い seguida de kana pequeño; lectura pyo.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.irodori.yoon-chart",
+        "source.jpf.irodori.kana-pdf"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "lessonId": "batch.yoon.f06-5",
+      "steps": [
+        {
+          "id": "f06-5.pattern",
+          "kind": "explanation",
+          "title": "Yōon con M y R",
+          "paragraphs": [
+            "La base de vocal い se combina con ゃ, ゅ o ょ de tamaño pequeño para formar una lectura.",
+            "Recupera por escrito la lectura visual en romaji. La tarea no pide producir kana ni demostrar destreza de teclado."
+          ],
+          "itemIds": [
+            "kana.mya",
+            "kana.myu",
+            "kana.myo",
+            "kana.rya",
+            "kana.ryu",
+            "kana.ryo"
+          ],
+          "introducedObjectiveIds": [
+            "obj.kana.mya.kana-decoding",
+            "obj.kana.myu.kana-decoding",
+            "obj.kana.myo.kana-decoding",
+            "obj.kana.rya.kana-decoding",
+            "obj.kana.ryu.kana-decoding",
+            "obj.kana.ryo.kana-decoding"
+          ],
+          "examples": [
+            {
+              "id": "example.kana.mya.shape",
+              "itemId": "kana.mya",
+              "context": "Compara みゃ: una base en い seguida de kana pequeño; lectura mya.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.myu.shape",
+              "itemId": "kana.myu",
+              "context": "Compara みゅ: una base en い seguida de kana pequeño; lectura myu.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.myo.shape",
+              "itemId": "kana.myo",
+              "context": "Compara みょ: una base en い seguida de kana pequeño; lectura myo.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.rya.shape",
+              "itemId": "kana.rya",
+              "context": "Compara りゃ: una base en い seguida de kana pequeño; lectura rya.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.ryu.shape",
+              "itemId": "kana.ryu",
+              "context": "Compara りゅ: una base en い seguida de kana pequeño; lectura ryu.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            },
+            {
+              "id": "example.kana.ryo.shape",
+              "itemId": "kana.ryo",
+              "context": "Compara りょ: una base en い seguida de kana pequeño; lectura ryo.",
+              "note": "Inventario institucional parafraseado; pendiente de revisión."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.irodori.yoon-chart",
+        "source.jpf.irodori.kana-pdf"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "lessonId": "batch.yoon.f06-6",
+      "steps": [
+        {
+          "id": "f06-6.standard",
+          "kind": "contrast",
+          "title": "Base estándar y exclusiones",
+          "paragraphs": [
+            "El patrón estándar combina bases de la fila い con ゃ/ゅ/ょ de tamaño pequeño. Recupera la vocal de la base y el tamaño de esos kana.",
+            "く/ぐ tienen base en u y て/で en e; esos grupos quedan fuera del inventario estándar de yōon. Esto no declara imposibles todos los usos extendidos o préstamos."
+          ],
+          "itemIds": [
+            "kana.ku",
+            "kana.gu",
+            "kana.te",
+            "kana.de",
+            "kana.kya",
+            "kana.sha"
+          ],
+          "introducedObjectiveIds": [
+            "obj.structure.yoon-standard.base-vowel",
+            "obj.structure.yoon-standard.small-kana",
+            "obj.structure.yoon-exclusion.ku",
+            "obj.structure.yoon-exclusion.gu",
+            "obj.structure.yoon-exclusion.te",
+            "obj.structure.yoon-exclusion.de"
+          ],
+          "examples": [
+            {
+              "id": "example.f06-6.base-vowel",
+              "itemId": "kana.kya",
+              "context": "きゃ: base relacionada con い, clasificada frente al patrón estándar.",
+              "note": "La regla describe el inventario estándar; no afirma imposibilidad absoluta para usos extendidos o préstamos."
+            },
+            {
+              "id": "example.f06-6.small-kana",
+              "itemId": "kana.sha",
+              "context": "しゃ: base relacionada con pequeños, clasificada frente al patrón estándar.",
+              "note": "La regla describe el inventario estándar; no afirma imposibilidad absoluta para usos extendidos o préstamos."
+            },
+            {
+              "id": "example.f06-6.ku",
+              "itemId": "kana.ku",
+              "context": "く: base relacionada con u, clasificada frente al patrón estándar.",
+              "note": "La regla describe el inventario estándar; no afirma imposibilidad absoluta para usos extendidos o préstamos."
+            },
+            {
+              "id": "example.f06-6.gu",
+              "itemId": "kana.gu",
+              "context": "ぐ: base relacionada con u, clasificada frente al patrón estándar.",
+              "note": "La regla describe el inventario estándar; no afirma imposibilidad absoluta para usos extendidos o préstamos."
+            },
+            {
+              "id": "example.f06-6.te",
+              "itemId": "kana.te",
+              "context": "て: base relacionada con e, clasificada frente al patrón estándar.",
+              "note": "La regla describe el inventario estándar; no afirma imposibilidad absoluta para usos extendidos o préstamos."
+            },
+            {
+              "id": "example.f06-6.de",
+              "itemId": "kana.de",
+              "context": "で: base relacionada con e, clasificada frente al patrón estándar.",
+              "note": "La regla describe el inventario estándar; no afirma imposibilidad absoluta para usos extendidos o préstamos."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.irodori.yoon-chart",
+        "source.jpf.irodori.kana-pdf"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    },
+    {
+      "lessonId": "batch.yoon.f06-7",
+      "steps": [
+        {
+          "id": "f06-7.mora",
+          "kind": "contrast",
+          "title": "Pequeño ゃ cambia lectura y cuenta",
+          "paragraphs": [
+            "En きゃ, き se combina con ゃ pequeño y forma una mora: kya. En きや, き y や son kana normales y forman dos moras: kiya.",
+            "El conteo, tamaño y lectura se recuperan por escrito. No se evalúan pronunciación ni escucha."
+          ],
+          "itemIds": [
+            "kana.kya"
+          ],
+          "introducedObjectiveIds": [
+            "obj.structure.yoon-mora-count",
+            "obj.structure.yoon-small-kana",
+            "obj.structure.yoon-readings"
+          ],
+          "examples": [
+            {
+              "id": "example.f06-7.mora-count",
+              "itemId": "kana.kya",
+              "context": "Escribe el número de moras, en este orden: きゃ / きや. Respuesta estructural declarada en el contrato de tarea.",
+              "note": "Paráfrasis de la explicación TUFS; pendiente de revisión humana."
+            },
+            {
+              "id": "example.f06-7.small-kana",
+              "itemId": "kana.kya",
+              "context": "¿En cuál forma や es pequeño? Respuesta estructural declarada en el contrato de tarea.",
+              "note": "Paráfrasis de la explicación TUFS; pendiente de revisión humana."
+            },
+            {
+              "id": "example.f06-7.readings",
+              "itemId": "kana.kya",
+              "context": "Escribe las lecturas en romaji, en este orden: きゃ / きや. Respuesta estructural declarada en el contrato de tarea.",
+              "note": "Paráfrasis de la explicación TUFS; pendiente de revisión humana."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.yoon-mora",
+        "source.coelang.mora-basics",
+        "source.jpf.irodori.yoon-chart"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular y lingüístico; requiere revisión humana antes de publicar."
+      }
+    }
+  ],
+  "_generated": {
+    "sourceSha256": "726ad307f67e0178522adea5af2920e1f17e05f3c944e27d518a13c8fde08a01"
+  }
+}

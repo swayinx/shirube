@@ -1,0 +1,98 @@
+{
+  "id": "N2-REGISTRO-INFERENCIA-BATCH-01",
+  "status": "draft-isolated",
+  "contract": {
+    "taskKind": "open-response",
+    "response": { "language": "ja", "system": "free-text", "input": "keyboard" },
+    "attempt": "one response, one task, one objectiveId; stimulus is never the learner response",
+    "evaluation": "submitted-for-review; human rubric only; no automatic mastery or independent-recall credit",
+    "rubricCriteria": ["contenido", "evidencia", "registro"]
+  },
+  "sources": [
+    { "id": "agency-keigo-2007", "href": "https://www.bunka.go.jp/seisaku/bunkashingikai/kokugo/hokoku/pdf/keigo_tosin.pdf", "locator": "pp. 5–11, 14–21, 33–35, 48–50; PDF pp. 7–13, 16–23, 35–37, 50–52", "use": "contextual and moderate honorific use; social, generational and regional variation; not a stock phrase key", "rights": "consulted as reference; no text or examples reproduced" },
+    { "id": "jf-standard", "href": "https://www.jfstandard.jpf.go.jp/summaryen/ja/render.do", "locator": "About JF Standard, lines 24–30, 51–68", "use": "task based observable objective framing; CEFR/JF bands are not JLPT lists", "rights": "descriptive reference only" },
+    { "id": "irodori-about", "href": "https://www.irodori.jpf.go.jp/en/about.html", "locator": "What is Irodori?, lines 137–169", "use": "real life task orientation and distinction between source materials and original scenarios", "rights": "no lessons, audio, images or text copied" },
+    { "id": "n2-editorial-map", "href": "../../docs/plan-curso-final/lote-n2-registro-inferencia.md", "locator": "Primer lote T1–T7; Matriz editorial y desempeño", "use": "seven exact IDs, objective boundaries, response granularity", "rights": "internal editorial source" },
+    { "id": "open-response-runtime", "href": "../../src/course/catalog.ts", "locator": "Task, validateTaskContract; src/course/session.ts recordAnswer/evaluateAttempt", "use": "actual contract: Japanese keyboard free text, prompt, non-empty textual stimulus, rubricRef; submitted-for-review", "rights": "internal executable contract; not evidence of content readiness" }
+  ],
+  "tasks": [
+    {
+      "taskId": "task.n2.register.relationship-fit", "objectiveId": "N2.01.1",
+      "source": "agency-keigo-2007 pp. 5–11, 33–35; n2-editorial-map T1",
+      "objective": "Redactar una breve apertura o cierre escrito que se ajuste a la relación, canal y propósito declarados, sin asumir una jerarquía universal.",
+      "priorTeaching": { "status": "gate-pending", "required": "enseñanza revisada de selección de registro según relación, canal y propósito; contrastes y variantes aceptables documentados", "evidence": "no se encontró unidad N2 ejecutable que declare esa enseñanza" },
+      "stimulus": "Escena original de trabajo: escribirás a una persona responsable de coordinar un proyecto. La comunicación será por correo interno; necesitas pedir una breve confirmación de recepción. La escena no impone edad, rango ni una fórmula única.",
+      "response": "Una sola respuesta en japonés por teclado: redacta únicamente la apertura o cierre que elijas e indica brevemente qué dato de la escena guio tu elección.",
+      "rubric": { "contenido": "la apertura/cierre cumple la función indicada sin agregar hechos", "evidencia": "la explicación remite a relación/canal/propósito presentes en la escena", "registro": "la forma resulta defendible para esos datos; aceptar alternativas justificadas y variantes revisadas" },
+      "variantLimit": "No acredita producción de honoríficos específicos ni una regla fija por cargo; revisión humana japonesa obligatoria.",
+      "status": "draft", "gate": "hold-until-prior-teaching-and-language-review"
+    },
+    {
+      "taskId": "task.n2.register.mitigated-request", "objectiveId": "N2.01.3",
+      "source": "agency-keigo-2007 pp. 35, 48–50; n2-editorial-map T2",
+      "objective": "Formular una petición escrita comprensible y proporcionada a una situación concreta, conservando su propósito sin acumular fórmulas por sí mismas.",
+      "priorTeaching": { "status": "gate-pending", "required": "formas lingüísticas de petición y estrategias de atenuación enseñadas y revisadas con variantes aceptables", "evidence": "no consta secuencia N2 ni selección lingüística aprobada en el catálogo" },
+      "stimulus": "Escena original: un equipo necesita que una colega revise una tabla antes de la reunión del jueves. Puede responder que no le alcanza el tiempo; no se ha acordado una hora exacta ni una obligación de aceptar.",
+      "response": "Una sola petición en japonés por teclado. No redactes una segunda versión ni una respuesta de rechazo.",
+      "rubric": { "contenido": "pide la revisión y preserva que aceptar no está garantizado", "evidencia": "la petición corresponde a la tarea y plazo expresos, sin inventar condiciones", "registro": "atenuación funcional y adecuada al vínculo descrito; no premiar longitud ni fórmulas acumuladas" },
+      "variantLimit": "No evalúa rechazo, disculpa y agradecimiento simultáneamente; no marca una alternativa lingüística como única sin dictamen de especialista.",
+      "status": "draft", "gate": "hold-until-prior-teaching-and-language-review"
+    },
+    {
+      "taskId": "task.n2.inference.imposition", "objectiveId": "N2.01.5",
+      "source": "n2-editorial-map T3; agency-keigo-2007 pp. 48–50 respalda sensibilidad al contexto, no el estímulo inferencial",
+      "objective": "Inferir una posible indirectividad o carga de una petición a partir de evidencia textual, separando lo dicho de lo inferido.",
+      "priorTeaching": { "status": "gate-pending", "required": "enseñanza de inferencia pragmática, lectura de japonés y distinción entre evidencia y conjetura", "evidence": "no se encontró preparación ejecutable declarada" },
+      "stimulus": "",
+      "response": "Pendiente: una respuesta abierta única debe identificar la inferencia posible y citar evidencia del estímulo japonés cuando exista.",
+      "rubric": { "contenido": "pendiente hasta contar con estímulo japonés revisado", "evidencia": "la cita será evidencia dentro de la misma respuesta, no un segundo producto", "registro": "no se evalúa producción de registro en esta tarea de lectura" },
+      "variantLimit": "No atribuir intención como hecho ni trasladar inferencias del español a japonés.",
+      "status": "pending-content", "gate": "hold-until-original-japanese-stimulus-prerequisite-and-review"
+    },
+    {
+      "taskId": "task.n2.inference.objection", "objectiveId": "N2.02.2",
+      "source": "n2-editorial-map T4; JF Standard lines 24–30 apoya objetivo como tarea, no la interpretación concreta",
+      "objective": "Identificar la objeción o reserva expresada en una intervención y señalar evidencia textual que la sustenta.",
+      "priorTeaching": { "status": "gate-pending", "required": "enseñanza de lectura de intercambio japonés, propuesta/reserva y evidencia textual", "evidence": "no hay diálogo japonés original ni prerequisito declarado en lecciones" },
+      "stimulus": "",
+      "response": "Pendiente: una respuesta abierta única deberá identificar la objeción expresada y citar parte del intercambio japonés revisado.",
+      "rubric": { "contenido": "reconoce la reserva efectivamente expresada y no confunde tema con desacuerdo", "evidencia": "cita textual pertinente dentro de la misma respuesta", "registro": "no se juzga la cortesía productiva del alumno en una tarea receptiva" },
+      "variantLimit": "Inferir una objeción no acredita N2.02.4, que requiere producción de desacuerdo; ambigüedad genuina requiere revisión del estímulo.",
+      "status": "pending-content", "gate": "hold-until-original-japanese-stimulus-prerequisite-and-review"
+    },
+    {
+      "taskId": "task.n2.register.decision-summary", "objectiveId": "N2.02.3",
+      "source": "n2-editorial-map T5; JF Standard lines 24–30 orienta la tarea observable",
+      "objective": "Reformular por escrito una decisión y confirmar su estado conservando responsable, acuerdo y asuntos pendientes dados.",
+      "priorTeaching": { "status": "gate-pending", "required": "enseñanza revisada de reformulación/resumen y registro de minuta", "evidence": "no se encontró contenido ejecutable que enseñe este desempeño" },
+      "stimulus": "Nota original de reunión: el equipo eligió comparar dos opciones antes de decidir. Aiko prepara la comparación; la próxima reunión será el martes. El presupuesto sigue pendiente.",
+      "response": "Una sola confirmación breve en japonés por teclado. No añadas una segunda nota o correo.",
+      "rubric": { "contenido": "conserva comparación, responsable y fecha; deja explícito que presupuesto no está decidido", "evidencia": "cada dato incluido coincide con la nota; no agrega consenso ni resultado", "registro": "formulación escrita adecuada al registro de una confirmación interna; variantes justificadas quedan a revisión" },
+      "variantLimit": "La escena es original y no ofrece modelo japonés. Aún requiere validación lingüística y de que la respuesta mida solo este objetivo.",
+      "status": "draft", "gate": "hold-until-prior-teaching-and-language-review"
+    },
+    {
+      "taskId": "task.n2.register.email-structure", "objectiveId": "N2.04.1",
+      "source": "n2-editorial-map T6; agency-keigo-2007 pp. 10, 33–35 respalda contexto/medio y adecuación, no una plantilla universal",
+      "objective": "Redactar un correo con asunto, saludo, propósito, petición y cierre para la relación declarada.",
+      "priorTeaching": { "status": "gate-pending", "required": "enseñanza revisada de estructura de correo y registro para colega de otro equipo", "evidence": "no consta unidad o prerrequisito de correo en el catálogo N2" },
+      "stimulus": "Escena original: escribirás a una colega de otro equipo con quien ya coordinas habitualmente. Necesitas pedir el archivo final de una presentación antes del viernes para preparar una reunión. No se especifica hora de envío ni cargo jerárquico.",
+      "response": "Un correo en japonés por teclado, con asunto, saludo, propósito, petición y cierre. Un envío constituye un intento de N2.04.1.",
+      "rubric": { "contenido": "incluye las cinco partes solicitadas y conserva archivo/fecha/propósito", "evidencia": "no inventa datos; las partes se identifican en el correo producido", "registro": "coherente con relación y canal declarados; admitir variaciones justificadas, sin puntuar por longitud" },
+      "variantLimit": "Solo un destinatario y una producción. No acredita N2.04.2; redacción y fórmulas requieren revisión humana.",
+      "status": "draft", "gate": "hold-until-prior-teaching-and-language-review"
+    },
+    {
+      "taskId": "task.n2.register.followup", "objectiveId": "N2.04.2",
+      "source": "n2-editorial-map T7; agency-keigo-2007 pp. 10, 33–35 respalda elección contextual, no texto de seguimiento específico",
+      "objective": "Escribir un mensaje de seguimiento que solicite confirmación de recepción sin convertir el silencio en aceptación.",
+      "priorTeaching": { "status": "gate-pending", "required": "enseñanza revisada de seguimiento escrito y relación externa/coordinación con proveedor", "evidence": "no consta contenido previo ni objetivo de seguimiento elegible" },
+      "stimulus": "Escena original, distinta de N2.04.1: escribes a una persona de soporte de una empresa proveedora. Enviaste una solicitud de cambio el lunes y aún no sabes si fue recibida. Necesitas confirmar recepción; el cambio todavía no está aprobado.",
+      "response": "Un mensaje de seguimiento en japonés por teclado, en un solo intento asociado exclusivamente a N2.04.2.",
+      "rubric": { "contenido": "pregunta por recepción y mantiene el cambio como no aprobado", "evidencia": "usa únicamente los datos de la escena, sin afirmar respuesta o aceptación inexistente", "registro": "adecuado a contacto de servicio externo y al propósito; alternativas justificadas requieren revisión" },
+      "variantLimit": "Relación, intención e intento distintos de N2.04.1; una respuesta no puede acreditarse a ambos IDs.",
+      "status": "draft", "gate": "hold-until-prior-teaching-and-language-review"
+    }
+  ],
+  "publication": { "runtimeIntegrated": false, "qa": false, "humanLanguageReview": false, "published": false, "coverageClaim": false }
+}
