@@ -1,8 +1,8 @@
 # Plan maestro de Shirube
 
-**Fecha:** 2026-10-19. **Estado:** plan propuesto; las decisiones de la Fase 1 lo
-confirman o corrigen. **Autoridad:** manda sobre el orden de trabajo. Los temarios
-mandan sobre el contenido. Las reglas de ejecución están en
+**Fecha:** 2026-10-19. **Estado:** vigente; Fases 0–2 cerradas y Fase 3 en curso,
+con portadas pendientes de Fundamentos/base como siguiente trabajo. **Autoridad:**
+manda sobre el orden de trabajo. Los temarios mandan sobre el contenido. Las reglas de ejecución están en
 [reglas-de-ejecucion.md](reglas-de-ejecucion.md).
 
 ## 0. Diagnóstico que motiva el plan (medido 2026-10-19)
@@ -102,6 +102,9 @@ Prompts listos en [prompts-planificacion.md](prompts-planificacion.md).
   (append-only).
 
 ### Fase 3 — Producir N5 por dominios (el grueso del trabajo)
+
+**Inicio (2026-10-19):** cerrar primero las portadas pendientes de Fundamentos/base;
+después producir los dominios `D01`–`D12` en el orden de prioridad documentado.
 
 Dominios de ≈ 10–15 lecciones: katakana, kanji N5 por campos, vocabulario por
 situación (familia, comida, lugares, tiempo, compras, transporte…), gramática N5,

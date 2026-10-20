@@ -592,3 +592,5 @@ Máximo 10 tareas (se definen **9 tareas**), clasificadas según [`reglas-de-eje
 
 **Resultado F2-T9 (2026-10-19):** esquema 6 y asignaciones de portada D01 implementados; 35/163 cubiertas asignadas, 128 pendientes. El build pasó con **180.292 bytes gzip** (cuatro bytes bajo 180.296); las cuatro cubiertas seleccionadas están enlazadas a navegación y la hoja visual fue inspeccionada. Los checks focales, `build:ui` y build completo pasan. Se cierra T9; siguiente acción: F2-T8. Revisión humana y publicación siguen pendientes. [Ejecución y límites](ejecucion-f2-t9.md).
 
+**Resultado F2-T8 (2026-10-19):** `metrics.mjs` registra 82 lemas (49 N5), 0 kanji (0/84), 102 patrones (85 N5), 108 lecciones curriculares/58 repasos, 628 tareas independientes, 35/163 cubiertas, 0 % audio y 0 % revisión humana. `npm run build` pasa con **180.292/180.296 bytes gzip**. Fase 2 queda cerrada; el estado vigente pasa a Fase 3: portadas pendientes de Fundamentos/base y después D01–D12 por dominio.
+
