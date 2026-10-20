@@ -15,9 +15,13 @@
   y `check:n5-communication` pasan. La ruta resuelve primero requisitos de
   presentación (`introduced`) y mantiene la recuperación independiente como
   evidencia, sin excepciones por lección.
-- `npm run build` completa las guardias y Vite, pero falla la guardia final:
-  **244.961/204.800 B gzip** (+40.161 B). La proyección media ya omite hashes y
-  notas que conserva el catálogo fuente; G0 no cumple todavía el presupuesto.
+- `npm run build` termina con código 0. `check-budget` mide **69.282/204.800 B
+  gzip** en el grafo estático de la entrada. `src/main.tsx` presenta primero un
+  estado accesible y después carga la app como módulo asíncrono. El manifiesto
+  calcula **243.891 B gzip** para la entrada más el módulo de inicio y sus
+  dependencias estáticas; `check-budget` no incluye imports dinámicos. La
+  proyección de medios omite hashes y notas consumidas solo por el catálogo
+  autoritativo. Session v1, contratos públicos y los 162 IDs siguen intactos.
 - El `docker run` solicitado falla por permiso denegado al socket
   `/var/run/docker.sock`; `GET /version` da conexión rechazada. `generate:audio`
   registró las 1.388 referencias productivas como `planned` y
@@ -28,8 +32,9 @@
   `batch.n5.d01.l01`, por audio no disponible en las tareas de escucha. Esta
   condición no se relaja: `pronunciation` sigue `pending` y no se inventan medios.
 
-**Estado:** G0 sigue abierto. Para completarlo faltan un runtime Docker accesible,
-audio F+N5 `available` suficiente y bajar el bundle al techo de 204.800 B; no se
+**Estado:** G0 sigue abierto. El comando de build pasa con el presupuesto de
+entrada estática vigente. Para completar la salida todavía hacen falta Docker
+accesible, audio F+N5 `available` suficiente y un recorrido sin bloqueos; no se
 abre G1 desde este trabajo.
 
 ## Secuencia
