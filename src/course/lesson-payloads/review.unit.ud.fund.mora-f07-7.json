@@ -118,10 +118,16 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.word.ai.kana-decoding",
+          "objectiveId": "obj.kana.a.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Requiere recuperación independiente de la lectura visual de la forma fuente antes de segmentarla; no estima dominio."
+          "reason": "Recuperar la lectura de あ antes de segmentar あい."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar la lectura de い antes de segmentar あい."
         }
       ],
       "review": {
@@ -138,10 +144,22 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.word.shashin.kana-decoding",
+          "objectiveId": "obj.kana.sha.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Requiere recuperación independiente de la lectura visual de la forma fuente antes de segmentarla; no estima dominio."
+          "reason": "Recuperar la lectura de しゃ antes de segmentar しゃしん."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar la lectura de し antes de segmentar しゃしん."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar la lectura de ん antes de segmentar しゃしん."
         }
       ],
       "review": {

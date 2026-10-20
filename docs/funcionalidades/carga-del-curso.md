@@ -1,6 +1,13 @@
 # PERF-01 · Índice didáctico ligero y carga de contenido
 
-**Estado (2026-10-19, F2-T9 y F2-T8 completadas):** el índice está en esquema 6.
+**Estado vigente, G0 parcial (2026-10-20):** la proyección está en esquema 8 y
+conserva los 162 IDs históricos con la paridad de payloads. La batería de
+`npm run build` completa sus guardias y Vite, pero la última comprobación mide
+**245.546/204.800 bytes gzip** (+40.746), por lo que PERF-01/G0 siguen abiertos.
+No se afirma build verde. Evidencia y bloqueos en
+[`ejecucion-g0.md`](../plan-maestro/ejecucion-g0.md).
+
+**Corte histórico (2026-10-19, F2-T9 y F2-T8 completadas):** el índice estaba en esquema 6.
 El build de cierre de Fase 2 mide **180.292/180.296 bytes gzip**; cumple el
 objetivo de no crecer frente a F2-T6 y deja margen de 24.508 al techo de 204.800.
 El runtime reconstruye el contrato y enlaza las cuatro portadas D01 al recorrido.
@@ -161,6 +168,18 @@ el índice omite el `mediaId` redundante cuando coincide con
 `cover.reference.thematic.<targetId>` y lo reconstruye desde el destino. Los
 IDs personalizados conservan su valor literal. `check:lesson-payloads` verifica
 integridad, orden, IDs, hashes y referencias después de rehidratar.
+
+El esquema 8 compacta tareas por objetivo y plantilla de tipo/modo/respuesta,
+deriva los IDs canónicos de tarea cuando su prefijo coincide y representa las
+aristas por índices a plantillas de modalidad/relación/motivo. Elimina del índice
+la copia de `introducedObjectiveIds` y la reconstruye desde los planes de
+enseñanza indexados, conserva `form`/`reading` en los ítems y reduce hashes/notas
+que el runtime inicial de medios no consulta. `teaching-index.generated.json`
+guarda las posiciones de lección y los objetivos introducidos por paso como
+índices. La guardia rehidrata los contratos y comprueba el prefijo histórico de
+162 lecciones por igualdad profunda. La compactación ya está implementada; el
+resultado actual aún excede el techo de 204.800 B y no autoriza dar por cerrado
+F3-T2.
 
 ## Fuente y derivados
 

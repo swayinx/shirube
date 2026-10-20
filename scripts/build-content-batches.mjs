@@ -116,6 +116,10 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
 
   const lexicons = new Map(lexiconFiles.map(({ file, data }) => [data.domainId, { file, batch: data }]));
   const grammars = new Map(grammarFiles.map(({ file, data }) => [data.domainId, { file, batch: data }]));
+  const prerequisiteLessonById = new Map([
+    ...lexiconFiles.flatMap(({ data }) => data.entries.map(entry => [entry.id, entry.lessonId])),
+    ...grammarFiles.flatMap(({ data }) => data.patterns.map(pattern => [pattern.id, pattern.lessonId])),
+  ]);
   const catalogItems = new Map(baselineCatalog.items.map(item => [item.id, item]));
   const catalogObjectives = baselineCatalog.objectives;
   const aliases = new Map();
@@ -200,7 +204,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
     if (!chosen) throw new Error(`${file}:${pathValue}: no hay objetivo canónico para ${sourceId}`);
     return { id: chosen.id, itemId: chosen.itemId };
   };
-  const prerequisiteEdges = (ids, file, pathValue, target, structureSupportIds = new Set()) => {
+  const prerequisiteEdges = (ids, file, pathValue, target, targetLessonId, structureSupportIds = new Set()) => {
     const edges = [];
     const seen = new Set();
     for (const sourceId of ids) {
@@ -212,11 +216,14 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       if (!objective) throw new Error(`${file}:${pathValue}: objetivo prerrequisito no proyectado: ${source.id}`);
       if (seen.has(source.id)) continue;
       seen.add(source.id);
+      const introducedBeforePractice = prerequisiteLessonById.get(aliases.get(sourceId) ?? sourceId) === targetLessonId;
       edges.push({
         objectiveId: source.id,
         modality: objective.modality,
-        relation: 'independent-recall',
-        reason: `Recuperar ${source.itemId ?? objective.itemId ?? sourceId} antes de ${target}.`,
+        relation: introducedBeforePractice ? 'introduced' : 'independent-recall',
+        reason: introducedBeforePractice
+          ? `Presentar ${source.itemId ?? objective.itemId ?? sourceId} antes de ${target}.`
+          : `Recuperar ${source.itemId ?? objective.itemId ?? sourceId} antes de ${target}.`,
       });
     }
     return edges;
@@ -240,7 +247,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         modality: 'reading',
         dimension: 'lexical-meaning-retrieval',
         status: 'draft',
-        prerequisites: prerequisiteEdges(prerequisiteItemIds, lexicons.get(domainId).file, `entries.${entry.id}.prerequisiteItemIds`, entry.id, explicitStructureSupportIds),
+        prerequisites: prerequisiteEdges(prerequisiteItemIds, lexicons.get(domainId).file, `entries.${entry.id}.prerequisiteItemIds`, entry.id, entry.lessonId, explicitStructureSupportIds),
         review: { status: 'draft', note: 'Objetivo generado; contenido y prerrequisitos requieren revisión.' },
       };
       const form = {
@@ -261,7 +268,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         modality: 'reading',
         dimension: 'kana-structure-retrieval',
         status: 'draft',
-        prerequisites: prerequisiteEdges(prerequisiteItemIds, lexicons.get(domainId).file, `entries.${entry.id}.prerequisiteItemIds`, entry.id, explicitStructureSupportIds),
+        prerequisites: prerequisiteEdges(prerequisiteItemIds, lexicons.get(domainId).file, `entries.${entry.id}.prerequisiteItemIds`, entry.id, entry.lessonId, explicitStructureSupportIds),
         review: { status: 'draft', note: 'Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión.' },
       } : undefined;
       if (kanji) objectives.push(kanji);
@@ -289,7 +296,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         modality: 'written-production',
         dimension: 'written-structure-retrieval',
         status: 'draft',
-        prerequisites: prerequisiteEdges(pattern.prerequisiteIds, grammars.get(domainId).file, `patterns.${pattern.id}.prerequisiteIds`, pattern.id),
+        prerequisites: prerequisiteEdges(pattern.prerequisiteIds, grammars.get(domainId).file, `patterns.${pattern.id}.prerequisiteIds`, pattern.id, pattern.lessonId),
         review: { status: 'draft', note: 'Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión.' },
       };
       objectiveRows.push(objective);

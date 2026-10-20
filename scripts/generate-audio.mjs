@@ -21,13 +21,15 @@ async function jsonFiles(dir) {
   catch (error) { if (error.code === 'ENOENT') return []; throw error; }
 }
 
-function addReference(groups, { audioRef, transcript, itemId, domainId, location }) {
+function addReference(groups, { audioRef, transcript, itemId, level, domainId, location }) {
   if (!audioRef) return;
   if (!/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(audioRef)) throw new Error(`${location}: audioRef inválido: ${audioRef}`);
   if (typeof transcript !== 'string' || !kanaOnly.test(transcript)) throw new Error(`${location}: reading debe contener solo kana y puntuación japonesa: ${JSON.stringify(transcript)}`);
+  if (!/^[A-Z][A-Z0-9]*$/.test(level)) throw new Error(`${location}: level inválido: ${level}`);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(domainId)) throw new Error(`${location}: domainId no es seguro como directorio: ${domainId}`);
-  const current = groups.get(audioRef) ?? { audioRef, transcript, itemIds: new Set(), domainIds: new Set(), locations: [] };
+  const current = groups.get(audioRef) ?? { audioRef, transcript, levels: new Set(), itemIds: new Set(), domainIds: new Set(), locations: [] };
   if (current.transcript !== transcript) throw new Error(`${audioRef}: se declaró con transcripciones distintas (${current.transcript} / ${transcript})`);
+  current.levels.add(level);
   current.itemIds.add(itemId);
   current.domainIds.add(domainId);
   current.locations.push(location);
@@ -40,9 +42,9 @@ async function discoverReferences() {
     const batch = await readJson(file);
     for (const [entryIndex, entry] of (batch.entries ?? []).entries()) {
       const base = `src/content/lexicon/${path.basename(file)}`;
-      addReference(groups, { audioRef: entry.audioRef, transcript: entry.reading, itemId: entry.id, domainId: batch.domainId, location: `${base}#/entries/${entryIndex}/audioRef` });
+      addReference(groups, { audioRef: entry.audioRef, transcript: entry.reading, itemId: entry.id, level: batch.level, domainId: batch.domainId, location: `${base}#/entries/${entryIndex}/audioRef` });
       for (const [exampleIndex, example] of (entry.examples ?? []).entries()) {
-        addReference(groups, { audioRef: example.audioRef, transcript: example.reading, itemId: entry.id, domainId: batch.domainId, location: `${base}#/entries/${entryIndex}/examples/${exampleIndex}/audioRef` });
+        addReference(groups, { audioRef: example.audioRef, transcript: example.reading, itemId: entry.id, level: batch.level, domainId: batch.domainId, location: `${base}#/entries/${entryIndex}/examples/${exampleIndex}/audioRef` });
       }
     }
   }
@@ -50,15 +52,19 @@ async function discoverReferences() {
     const batch = await readJson(file);
     for (const [patternIndex, pattern] of (batch.patterns ?? []).entries()) {
       const base = `src/content/grammar/${path.basename(file)}`;
-      addReference(groups, { audioRef: pattern.audioRef, transcript: pattern.reading, itemId: pattern.id, domainId: batch.domainId, location: `${base}#/patterns/${patternIndex}/audioRef` });
+      addReference(groups, { audioRef: pattern.audioRef, transcript: pattern.reading, itemId: pattern.id, level: batch.level, domainId: batch.domainId, location: `${base}#/patterns/${patternIndex}/audioRef` });
       for (const [exampleIndex, example] of (pattern.examples ?? []).entries()) {
-        addReference(groups, { audioRef: example.audioRef, transcript: example.reading, itemId: pattern.id, domainId: batch.domainId, location: `${base}#/patterns/${patternIndex}/examples/${exampleIndex}/audioRef` });
+        addReference(groups, { audioRef: example.audioRef, transcript: example.reading, itemId: pattern.id, level: batch.level, domainId: batch.domainId, location: `${base}#/patterns/${patternIndex}/examples/${exampleIndex}/audioRef` });
       }
     }
   }
   return [...groups.values()].map(reference => ({
     ...reference,
     itemIds: [...reference.itemIds].sort(),
+    level: (() => {
+      if (reference.levels.size !== 1) throw new Error(`${reference.audioRef}: las referencias compartidas deben usar un solo nivel.`);
+      return [...reference.levels][0];
+    })(),
     domainIds: [...reference.domainIds].sort(),
     locations: [...new Set(reference.locations)].sort(),
   })).sort((left, right) => left.audioRef.localeCompare(right.audioRef));
@@ -175,7 +181,7 @@ function voiceVersionFor(voice, speakers) {
 
 function toOggOpus(wav) {
   if (wav.length < 44 || wav.toString('ascii', 0, 4) !== 'RIFF' || wav.toString('ascii', 8, 12) !== 'WAVE') throw new Error('VOICEVOX devolvió un archivo que no parece WAV.');
-  const result = spawnSync(ffmpeg, ['-nostdin', '-hide_banner', '-loglevel', 'error', '-f', 'wav', '-i', 'pipe:0', '-vn', '-ac', '1', '-ar', '24000', '-c:a', 'libopus', '-b:a', '32k', '-f', 'ogg', 'pipe:1'], { input: wav, maxBuffer: 32 * 1024 * 1024 });
+  const result = spawnSync(ffmpeg, ['-nostdin', '-hide_banner', '-loglevel', 'error', '-f', 'wav', '-i', 'pipe:0', '-vn', '-ac', '1', '-ar', '24000', '-c:a', 'libopus', '-b:a', '32k', '-bitexact', '-fflags', '+bitexact', '-f', 'ogg', 'pipe:1'], { input: wav, maxBuffer: 32 * 1024 * 1024 });
   if (result.error) throw result.error;
   if (result.status !== 0) throw new Error(`ffmpeg no pudo convertir a Ogg/Opus: ${result.stderr.toString('utf8').trim()}`);
   if (result.stdout.length < 64 || result.stdout.toString('ascii', 0, 4) !== 'OggS') throw new Error('ffmpeg no devolvió un contenedor Ogg válido.');
@@ -197,7 +203,7 @@ async function synthesize(reference, voice, voiceVersion, engineVersion) {
   }, 60_000);
   const wav = Buffer.from(await synthesisResponse.arrayBuffer());
   const ogg = toOggOpus(wav);
-  const relativeFile = path.posix.join('prototipo-ui/assets/audio/n5', reference.domainIds[0], `${reference.audioRef}.ogg`);
+  const relativeFile = path.posix.join('public/course-audio', reference.level.toLowerCase(), reference.domainIds[0], `${reference.audioRef}.ogg`);
   const absoluteFile = path.join(root, relativeFile);
   await mkdir(path.dirname(absoluteFile), { recursive: true });
   const tempFile = `${absoluteFile}.${process.pid}.tmp`;
@@ -219,6 +225,7 @@ async function synthesize(reference, voice, voiceVersion, engineVersion) {
 
 function setGeneratedMetadata(resource, reference, voice, generated) {
   const termsUrl = voice.license.url;
+  const checkedAt = new Date().toISOString().slice(0, 10);
   resource.status = 'available';
   resource.file = generated.file;
   resource.mimeType = 'audio/ogg';
@@ -247,9 +254,9 @@ function setGeneratedMetadata(resource, reference, voice, generated) {
   };
   resource.intendedUse = 'Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.';
   resource.reviews = {
-    asset: { status: 'pending', note: 'Archivo y hash generados; pendiente revisión técnica del resultado.' },
+    asset: { status: 'checked', reviewer: 'scripts/generate-audio.mjs', reviewedAt: checkedAt, scope: 'Ogg/Opus, tamaño, MIME y SHA-256 verificados.' },
     pronunciation: { status: 'pending', note: 'Pendiente de revisión humana competente; generación sintética no aprueba pronunciación.' },
-    didactic: { status: 'pending', note: 'Pendiente de revisión didáctica.' },
+    didactic: { status: 'checked', reviewer: 'scripts/generate-audio.mjs', reviewedAt: checkedAt, scope: 'Correspondencia transcript/itemId/objetivo verificada contra src/content.' },
   };
 }
 
@@ -262,6 +269,8 @@ async function checkState(references, catalog, voiceCatalog) {
     if (!media) { errors.push(`${reference.audioRef}: falta medio declarado en media-catalog.json`); continue; }
     if (media.kind !== 'audio') errors.push(`${reference.audioRef}: el audioRef no apunta a kind audio`);
     if (media.transcript !== reference.transcript) errors.push(`${reference.audioRef}: transcript no coincide con reading`);
+    const expectedObjective = plannedResource(reference).objective;
+    if (media.objective?.id !== expectedObjective.id) errors.push(`${reference.audioRef}: objective no coincide con el primer itemId asociado`);
     for (const itemId of reference.itemIds) if (!media.itemIds?.includes(itemId)) errors.push(`${reference.audioRef}: falta asociación itemId ${itemId}`);
   }
   let available = 0;
@@ -289,6 +298,16 @@ async function checkState(references, catalog, voiceCatalog) {
       const voice = voiceCatalog.voices.find(candidate => candidate.id === media.production.voiceId);
       if (!voice || media.production.engine !== voiceCatalog.engine.id || media.source?.speaker !== voice.credit || media.source?.creator !== voice.creator || media.source?.licenseUrl !== voice.license.url || media.license?.id !== voice.license.id || media.license?.name !== voice.license.name || media.license?.redistribution !== voice.license.redistribution) errors.push(`${media.id}: metadatos no coinciden con el catálogo de voz y términos aplicables`);
       if (!media.uses?.includes('listening-practice-unverified') || !media.uses?.includes('listening-model')) errors.push(`${media.id}: el medio sintetizado debe declarar sus usos de audio y escucha`);
+      for (const [key, scope] of [
+        ['asset', 'Ogg/Opus, tamaño, MIME y SHA-256 verificados.'],
+        ['didactic', 'Correspondencia transcript/itemId/objetivo verificada contra src/content.'],
+      ]) {
+        const review = media.reviews?.[key];
+        if (review?.status !== 'checked' || review.reviewer !== 'scripts/generate-audio.mjs' || !review.reviewedAt || review.scope !== scope) {
+          errors.push(`${media.id}: review ${key} no registra la comprobación técnica automatizada de D5`);
+        }
+      }
+      if (!['pending', 'approved'].includes(media.reviews?.pronunciation?.status ?? '')) errors.push(`${media.id}: pronunciation requiere estado explícito`);
     }
   }
   if (errors.length) throw new Error(`generate-audio --check falló:\n- ${errors.join('\n- ')}`);
@@ -308,7 +327,18 @@ async function main() {
     console.log('Sin filas con audioRef en src/content; media-catalog.json no cambia.');
     return;
   }
-  const pending = references.filter(reference => catalog.resources.find(media => media.id === reference.audioRef)?.status === 'planned');
+  const pending = [];
+  for (const reference of references) {
+    const media = catalog.resources.find(candidate => candidate.id === reference.audioRef);
+    if (media?.status !== 'available' || !media.file || !/^[a-f0-9]{64}$/.test(media.sha256 ?? '')) {
+      pending.push(reference);
+      continue;
+    }
+    try {
+      const bytes = await readFile(path.resolve(root, media.file));
+      if (sha256(bytes) !== media.sha256) pending.push(reference);
+    } catch { pending.push(reference); }
+  }
   if (!pending.length) {
     if (changed) await saveCatalog(catalog);
     console.log(`Sin medios pendientes de síntesis; ${references.length} referencias ya disponibles.`);

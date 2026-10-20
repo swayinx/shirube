@@ -69,10 +69,12 @@ try {
   assert.ok(catalog.lessons.every(lesson => !lesson.id.startsWith('review.unit.ud.n5.') || lesson.review));
 
   const prefix = JSON.parse(await readFile('src/course/teaching-index.generated.json', 'utf8'));
-  assert.deepEqual(prefix.lessonIds.slice(0, 90), catalog.lessons.slice(0, 90).map(lesson => lesson.id), 'Las posiciones persistidas 0–89 conservan sus lecciones.');
+  const teachingLessonIndices = new Set(prefix.plans.map(([lessonIndex]) => lessonIndex));
+  const nominalLessonIndices = batch.lessons.map(lesson => catalog.lessons.findIndex(candidate => candidate.id === lesson.id));
+  assert.ok(nominalLessonIndices.every(index => index >= 90 && teachingLessonIndices.has(index)), 'Las lecciones N5 se añaden después del prefijo persistido y conservan su plan indexado.');
   const expectedPrefix96 = [...catalog.lessons.slice(0, 90).map(lesson => lesson.id), ...batch.lessons.map(lesson => lesson.id), ...batch.units.map(unit => `review.unit.${unit.id}`)];
   assert.deepEqual(catalog.lessons.slice(0, 96).map(lesson => lesson.id), expectedPrefix96, 'Las 96 posiciones históricas quedan reconstruidas antes de F.07.');
-  assert.ok(batch.lessons.every(lesson => !prefix.lessonIds.slice(0,90).includes(lesson.id)), 'Las lecciones N5 se añaden después del prefijo persistido.');
+  assert.ok(batch.lessons.every(lesson => !catalog.lessons.slice(0, 90).some(candidate => candidate.id === lesson.id)), 'Las lecciones N5 no alteran el prefijo persistido.');
 
   const n5PrerequisiteIds = [...new Set(batch.objectives.flatMap(objective => objective.prerequisites.map(edge => edge.objectiveId)).filter(id => id.startsWith('obj.kana.')))];
   assert.ok(n5PrerequisiteIds.length > 0);
@@ -87,9 +89,10 @@ try {
   const enoughKana = { ...sessionApi.freshSession(), phase:'complete', attempts };
   const next = eligibility.nextLearningStep(enoughKana, { access:'preview' });
   assert.equal(enoughKana.completed.length, 0, 'La fixture no completa lecciones antiguas para forzar el resultado.');
-  assert.equal(catalog.learningPathLessonIds[0], 'batch.n5.nominal.lexicon');
-  assert.equal(next.lessonId, 'batch.n5.nominal.lexicon', 'N5 aparece tras sus kana concretos, aunque Fundamentos y aplicaciones antiguas sigan incompletos.');
+  assert.equal(catalog.learningPathLessonIds[0], 'batch.n5.nominal.lexicon', 'El recorrido conserva acceso temprano a N5.');
+  assert.equal(next.lessonId, 'batch.n5.nominal.lexicon', 'N5 aparece cuando sus requisitos kana ya tienen recuperación independiente.');
   assert.equal(next.kind, 'learn');
+  assert.equal(eligibility.eligibilityForLesson('batch.n5.nominal.lexicon', enoughKana, { access:'preview' }).eligible, true, 'La lección léxica N5 puede abrirse cuando sus requisitos kana ya tienen recuperación independiente.');
   assert.equal(eligibility.eligibilityForLesson('batch.n5.nominal.identity', enoughKana, { access:'preview' }).eligible, false, 'Las fórmulas esperan recuperación independiente de sus roles, presentados en la lección léxica anterior.');
   const roleAttempts = ['word.n5.gakusei','word.n5.kaishain'].map((itemId,index) => {
     const objectiveId = itemId;

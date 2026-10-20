@@ -145,6 +145,7 @@ try {
   const taskModeIndex = mode => { if (!taskModeIds.has(mode)) { taskModeIds.set(mode, taskModes.length); taskModes.push(mode); } return taskModeIds.get(mode); };
   const catalogLessons = lessons.map(({ intro, note, art, coverStatus, description: _description, items: lessonItems, ...lesson }) => ({
     ...lesson,
+    ...(coverStatus ? { coverStatus } : {}),
     itemIds: lessonItems.map(item => item.id),
     payloadLoading: 1,
     tasks: lesson.tasks.map(({ prompt, stimulus, acceptedAnswers, responseSpec, kind, mode, ...task }) => ({
@@ -180,6 +181,26 @@ try {
   const prerequisiteReasons = [...new Set(objectives.flatMap(objective => objective.prerequisites
     .filter(edge => reasonTemplateCode(edge.reason, objective, edge) === undefined)
     .map(edge => edge.reason)))];
+  const taskTemplates = [], taskTemplateIds = new Map();
+  const taskTemplateIndex = task => {
+    const key = JSON.stringify([task.kindIndex, task.modeIndex, task.responseSpecIndex]);
+    if (!taskTemplateIds.has(key)) {
+      taskTemplateIds.set(key, taskTemplates.length);
+      taskTemplates.push([task.kindIndex, task.modeIndex, task.responseSpecIndex]);
+    }
+    return taskTemplateIds.get(key);
+  };
+  const prerequisiteTemplates = [], prerequisiteTemplateIds = new Map();
+  const prerequisiteTemplateIndex = (edge, objective) => {
+    const reason = reasonTemplateCode(edge.reason, objective, edge) ?? prerequisiteReasons.indexOf(edge.reason);
+    const value = [modalities.indexOf(edge.modality), prerequisiteRelations.indexOf(edge.relation), reason];
+    const key = JSON.stringify(value);
+    if (!prerequisiteTemplateIds.has(key)) {
+      prerequisiteTemplateIds.set(key, prerequisiteTemplates.length);
+      prerequisiteTemplates.push(value);
+    }
+    return prerequisiteTemplateIds.get(key);
+  };
   const globalReview = catalog.lessons.find(lesson => lesson.id === 'review.all-introduced');
   if (!globalReview) throw new Error('Canonical global review bank is missing.');
   const globalReviewObjectiveIds = globalReview.tasks.map(task => task.objectiveId);
@@ -189,11 +210,13 @@ try {
     globalReviewIncluded.has(objective.id) ? [] : [index],
   );
   const compactCatalog = {
-    schema: 7,
+    schema: 8,
     modalities,
     dimensions,
     prerequisiteRelations,
     prerequisiteReasons,
+    prerequisiteTemplates,
+    taskTemplates,
     globalReviewExcludedObjectiveIndices,
     items: catalogItems.map(({ id, form, reading, readings, meaning, meanings, forms, type, license, sourceNote: _sourceNote, readingNote: _readingNote, reviewStatus, review, payloadLoading, ...extra }) => {
       const itemExtra = payloadLoading === 'deferred' || readings === undefined ? extra : { ...extra, readings };
@@ -205,8 +228,7 @@ try {
     }),
     objectives: catalogObjectives.map(({ id, itemId, unitId, modality, dimension, status, prerequisites, reviewStatus, review, supportEditorialIds, editorialId, ...extra }) => {
       const row = [id === `obj.${itemId}.${dimension}` ? null : id, itemIds.get(itemId), unitIds.get(unitId), modalities.indexOf(modality), dimensions.indexOf(dimension), status === 'draft' ? null : status,
-        prerequisites.map(edge => [objectiveIds.get(edge.objectiveId), modalities.indexOf(edge.modality), prerequisiteRelations.indexOf(edge.relation),
-          reasonTemplateCode(edge.reason, { itemId }, edge) ?? prerequisiteReasons.indexOf(edge.reason)]),
+        prerequisites.map(edge => [objectiveIds.get(edge.objectiveId), prerequisiteTemplateIndex(edge, { itemId })]),
         reviewStatus === 'draft' ? null : reviewStatus, review, supportEditorialIds, editorialId, emptyObject(extra) ? null : extra];
       if (reviewStatus === 'draft' && review == null && supportEditorialIds == null && editorialId == null && emptyObject(extra)) row.length = 7;
       return row;
@@ -215,33 +237,51 @@ try {
       if (reviewForUnitId !== undefined || reviewBank === true) {
         return [id, reviewForUnitId == null ? null : unitIds.get(reviewForUnitId), reviewBank === true ? true : null];
       }
-      const localItemIds = new Map(lessonItemIds.map((itemId, index) => [itemId, index]));
-      const localObjectiveIds = new Map(introducedObjectiveIds.map((objectiveId, index) => [objectiveId, index]));
+      const plan = planMap.get(id);
+      const taughtObjectiveIds = [...new Set((plan?.steps ?? []).flatMap(step => step.introducedObjectiveIds))];
+      if (!review && !plan) throw new Error(`${id}: teaching plan is required to reconstruct introduced objectives.`);
+      const localObjectiveIds = new Map(taughtObjectiveIds.map((objectiveId, index) => [objectiveId, index]));
       const taskOnlyObjectiveIndices = [];
       const lessonExtra = { ...extra, ...(coverStatus ? { coverStatus } : {}) };
-      const row = [id, reference, title, compactCoverMediaId(id, coverMediaId, coverStatus), introducedObjectiveIds.map(objectiveId => objectiveIds.get(objectiveId)), coverTone,
-        tasks.map(({ id: taskId, itemId, objectiveId, kindIndex, modeIndex, responseSpecIndex, audioRef }) => {
-          const localItemIndex = localItemIds.get(itemId);
+      const row = [id, reference, title, compactCoverMediaId(id, coverMediaId, coverStatus), null, coverTone,
+        (() => {
+          const runs = [];
+          for (const { id: taskId, itemId, objectiveId, kindIndex, modeIndex, responseSpecIndex, audioRef } of tasks) {
+          if (!lessonItemIds.includes(itemId)) throw new Error(`${id}/${taskId}: item is absent from the lesson item list.`);
+          const objectiveIndex = objectiveIds.get(objectiveId);
+          if (objectiveById.get(objectiveId)?.itemId !== itemId || objectiveIndex === undefined) throw new Error(`${id}/${taskId}: task objective does not identify its item.`);
           let localObjectiveIndex = localObjectiveIds.get(objectiveId);
-          if (localItemIndex === undefined) throw new Error(`${id}/${taskId}: item is absent from the lesson item list.`);
           if (localObjectiveIndex === undefined) {
-            let overflowIndex = taskOnlyObjectiveIndices.indexOf(objectiveIds.get(objectiveId));
-            if (overflowIndex < 0) { overflowIndex = taskOnlyObjectiveIndices.length; taskOnlyObjectiveIndices.push(objectiveIds.get(objectiveId)); }
+            let overflowIndex = taskOnlyObjectiveIndices.indexOf(objectiveIndex);
+            if (overflowIndex < 0) { overflowIndex = taskOnlyObjectiveIndices.length; taskOnlyObjectiveIndices.push(objectiveIndex); }
             localObjectiveIndex = introducedObjectiveIds.length + overflowIndex;
           }
           const taskIdPrefix = `${taskModes[modeIndex]}.${taskKinds[kindIndex]}.${itemId}`;
-          const compactTaskId = taskId.startsWith(taskIdPrefix)
-            ? (taskId.length === taskIdPrefix.length ? '' : `~${taskId.slice(taskIdPrefix.length)}`)
-            : taskId;
-          const compactTask = [compactTaskId, localItemIndex, localObjectiveIndex, kindIndex, modeIndex, responseSpecIndex];
-          return audioRef ? [...compactTask, audioRef] : compactTask;
-        }),
+          const contentTaskPrefix = `content.${itemId}.`;
+          const drillTaskPrefix = `drill.${itemId}.`;
+          const compactTaskId = taskId.startsWith(contentTaskPrefix) ? `~c${taskId.slice(contentTaskPrefix.length)}`
+            : taskId.startsWith(drillTaskPrefix) ? `~d${taskId.slice(drillTaskPrefix.length)}`
+              : taskId.startsWith(taskIdPrefix)
+                ? (taskId.length === taskIdPrefix.length ? '' : `~${taskId.slice(taskIdPrefix.length)}`)
+                : taskId;
+          const contentExamplePrefix = `~clistening.example.ex.${itemId}.`;
+          const drillExamplePrefix = `~dlistening.example.ex.${itemId}.`;
+          const encodedTaskId = compactTaskId.startsWith(contentExamplePrefix) ? `~c!${compactTaskId.slice(contentExamplePrefix.length)}`
+            : compactTaskId.startsWith(drillExamplePrefix) ? `~d!${compactTaskId.slice(drillExamplePrefix.length)}`
+              : compactTaskId;
+          const compactTask = [encodedTaskId, taskTemplateIndex({ kindIndex, modeIndex, responseSpecIndex })];
+          if (audioRef) compactTask.push(audioRef);
+          const lastRun = runs.at(-1);
+          if (lastRun?.[0] === localObjectiveIndex) lastRun[1].push(compactTask);
+          else runs.push([localObjectiveIndex, [compactTask]]);
+          }
+          return runs;
+        })(),
         lessonItemIds.map(itemId => itemIds.get(itemId)), payloadLoading, review, unitId === undefined ? null : unitIds.get(unitId), status, artAlias,
         emptyObject(lessonExtra) ? null : lessonExtra, taskOnlyObjectiveIndices];
-      const emptyTaskOnly = taskOnlyObjectiveIndices.length === 0;
-      if (emptyObject(lessonExtra) && emptyTaskOnly) row.length = 13;
+      if (emptyObject(lessonExtra) && taskOnlyObjectiveIndices.length === 0) row.length = 13;
       else if (emptyObject(lessonExtra)) row[13] = null;
-      if (emptyTaskOnly && row.length >= 15) row.length = 14;
+      if (taskOnlyObjectiveIndices.length === 0 && row.length >= 15) row.length = 14;
       return row;
     }),
     didacticUnits: catalogUnits.map(({ id, title, description: _description, coverTone, status, editorialIds: _editorialIds, objectiveIds: _objectiveIds, parts, lessons: unitLessonIds, cover, requirements, review, payloadLoading, supportObjectiveIds, ...extra }) => {

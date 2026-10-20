@@ -50,10 +50,14 @@ try {
   for (const [itemId, segments] of [['word.f07.kitte',['き','っ','て']],['word.f07.gakkou',['が','っ','こ','う']],['word.f07.kohi',['コ','ー','ヒ','ー']],['word.shashin',['しゃ','し','ん']],['kana.kya',['きゃ']]]) {
     assert.deepEqual(teachingExamples.find(example => example.itemId === itemId)?.segments, segments, `Segmentación visible de ${itemId}`);
   }
-  for (const itemId of ['word.ai','word.shashin','kana.kya']) {
+  for (const itemId of ['word.ai','word.shashin']) {
     const objective = source.objectives.find(entry => entry.itemId === itemId);
-    assert.ok(objective.prerequisites.some(edge => edge.objectiveId === `obj.${itemId}.kana-decoding` && edge.relation === 'independent-recall'), `${itemId} exige recuperación previa de lectura.`);
+    const components = catalog.items.find(item => item.id === itemId)?.componentIds ?? [];
+    assert.ok(components.length > 0, `${itemId} declara componentes kana para su segmentación.`);
+    assert.deepEqual(objective.prerequisites.map(edge => edge.objectiveId), components.map(id => `obj.${id}.kana-decoding`), `${itemId} exige recuperar los kana que forman su lectura.`);
+    assert.ok(objective.prerequisites.every(edge => edge.relation === 'independent-recall'));
   }
+  assert.ok(source.objectives.find(entry => entry.itemId === 'kana.kya').prerequisites.some(edge => edge.objectiveId === 'obj.kana.kya.kana-decoding' && edge.relation === 'independent-recall'), 'Yōon conserva la lectura independiente de la unidad compuesta.');
   assert.ok(source.lessons.some(lesson => lesson.tasks.some(task => task.acceptedAnswers.includes('き・っ・ぷ'))));
   assert.ok(source.lessons.every(lesson => !lesson.coverMediaId));
   for (const index of [2, 3, 5, 6, 7]) {

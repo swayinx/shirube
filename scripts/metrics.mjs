@@ -49,7 +49,7 @@ async function main() {
     readJson('docs/material/kanji/inventario.json'),
     readJson('src/course/cover-plan.json'),
   ]);
-  if (catalog.schema !== 7 || !Array.isArray(catalog.items) || !Array.isArray(catalog.objectives) || !Array.isArray(catalog.didacticUnits)) {
+  if (catalog.schema !== 8 || !Array.isArray(catalog.items) || !Array.isArray(catalog.objectives) || !Array.isArray(catalog.didacticUnits)) {
     throw new Error('El índice compacto del curso cambió de contrato; actualiza scripts/metrics.mjs.');
   }
 
