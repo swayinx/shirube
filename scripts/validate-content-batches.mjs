@@ -1,0 +1,140 @@
+#!/usr/bin/env node
+import assert from 'node:assert/strict';
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createServer } from 'vite';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const server = await createServer({ root, configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+
+const lexiconFixture = {
+  schema: 1,
+  domainId: 'fixture-lexicon',
+  level: 'N5',
+  unitId: 'ud.fixture.lexicon',
+  unitTitle: 'Fixture',
+  unitDescription: 'Fixture estructural del validador.',
+  coverTone: 'vocabulary',
+  editorialIds: ['TEST.1'],
+  lessons: [{ id: 'lesson.fixture.lexicon.1', editorialId: 'TEST.1', title: 'Fixture', description: 'Fixture.', intro: 'Fixture.' }],
+  entries: [{
+    id: 'word.fixture.a', lessonId: 'lesson.fixture.lexicon.1', lemma: 'あ', reading: 'あ', romaji: 'a',
+    meaningEs: 'a', acceptedMeaningsEs: ['a'], pos: 'particle', level: 'N5', editorialIds: ['TEST.1'], kanji: [],
+    prerequisiteItemIds: ['kana.a'], registerBand: 'consenso-registros', contextNoteEs: 'Ejemplo de prueba.',
+    examples: [{ id: 'example.fixture.a', ja: 'あ', reading: 'あ', segments: ['あ'], es: 'a' }],
+    source: { lexicon: 'Fixture', url: 'https://example.org/source', examplesAuthor: 'Fixture' },
+    license: { lexicon: 'Fixture-1.0', examples: 'Fixture-1.0' }, status: 'generado',
+    review: { status: 'draft', note: 'Fixture sin revisión humana.' },
+  }],
+};
+const grammarFixture = {
+  schema: 1,
+  domainId: 'fixture-lexicon',
+  level: 'N5',
+  unitId: 'ud.fixture.lexicon',
+  patterns: [{
+    id: 'pattern.fixture.a', lessonId: 'lesson.fixture.lexicon.1', editorialIds: ['TEST.1'], pattern: 'あ', reading: 'あ',
+    functionEs: 'Fixture.', structure: 'Fixture.', level: 'N5', prerequisiteIds: ['word.fixture.a', 'kana.a'],
+    explanationEs: ['Fixture.'], contrastNoteEs: 'Fixture.',
+    examples: [{ id: 'example.pattern.fixture.a', ja: 'あ', reading: 'あ', segments: ['あ'], es: 'a' }],
+    drills: [
+      { id: 'drill.fixture.guided', mode: 'guided', kind: 'short-answer', modality: 'written-production', dimension: 'written-structure-retrieval', prompt: 'Fixture.', stimulus: 'Fixture.', responseSpec: { language: 'ja', system: 'hiragana', input: 'keyboard' }, acceptedAnswers: ['あ'] },
+      { id: 'drill.fixture.independent.1', mode: 'independent', kind: 'short-answer', modality: 'written-production', dimension: 'written-structure-retrieval', prompt: 'Fixture.', stimulus: 'Fixture.', responseSpec: { language: 'ja', system: 'hiragana', input: 'keyboard' }, acceptedAnswers: ['あ'] },
+      { id: 'drill.fixture.independent.2', mode: 'independent', kind: 'short-answer', modality: 'written-production', dimension: 'written-structure-retrieval', prompt: 'Fixture.', stimulus: 'Fixture.', responseSpec: { language: 'ja', system: 'hiragana', input: 'keyboard' }, acceptedAnswers: ['あ'] },
+    ],
+    source: { reference: 'Fixture', author: 'Fixture' }, license: 'Fixture-1.0', status: 'generado',
+    review: { status: 'draft', note: 'Fixture sin revisión humana.' },
+  }],
+};
+
+function runFixtureChecks(validateContentBatchSet, catalog) {
+  const lexFile = { file: 'src/content/lexicon/fixture-lexicon.json', data: lexiconFixture };
+  const grammarFile = { file: 'src/content/grammar/fixture-lexicon.json', data: grammarFixture };
+  const valid = validateContentBatchSet([lexFile], [grammarFile], catalog);
+  assert.deepEqual(valid, [], `fixture positiva: ${JSON.stringify(valid)}`);
+
+  const invalidSchema = structuredClone(lexiconFixture);
+  invalidSchema.schema = 2;
+  const malformed = validateContentBatchSet([{ ...lexFile, data: invalidSchema }], [grammarFile], catalog);
+  assert(malformed.some(error => error.file === lexFile.file && error.path === '$.schema'), 'la fixture negativa debe señalar archivo y campo');
+
+  const missingReference = structuredClone(lexiconFixture);
+  missingReference.entries[0].prerequisiteItemIds = ['word.fixture.missing'];
+  const unresolved = validateContentBatchSet([{ ...lexFile, data: missingReference }], [grammarFile], catalog);
+  assert(unresolved.some(error => error.file === lexFile.file && error.path.endsWith('.prerequisiteItemIds') && error.message.includes('desconocido')), 'la fixture negativa debe rechazar referencias desconocidas');
+
+  const cyclicGrammar = structuredClone(grammarFixture);
+  cyclicGrammar.patterns[0].prerequisiteIds.push('pattern.fixture.a');
+  const cyclic = validateContentBatchSet([lexFile], [{ ...grammarFile, data: cyclicGrammar }], catalog);
+  assert(cyclic.some(error => error.message.includes('ciclo detectado')), 'la fixture negativa debe rechazar ciclos');
+  process.stdout.write('Fixtures: positiva aceptada; schema, referencia desconocida y ciclo rechazados con diagnóstico.\n');
+}
+
+async function readBatchDirectory(directory) {
+  let names;
+  try {
+    names = await readdir(path.join(root, directory), { withFileTypes: true });
+  } catch (error) {
+    if (error.code === 'ENOENT') return { files: [], parseIssues: [] };
+    throw error;
+  }
+  const files = [];
+  const parseIssues = [];
+  for (const entry of names.filter(item => item.isFile() && item.name.endsWith('.json')).sort((a, b) => a.name.localeCompare(b.name))) {
+    const relative = path.posix.join(directory, entry.name);
+    try {
+      files.push({ file: relative, data: JSON.parse(await readFile(path.join(root, directory, entry.name), 'utf8')) });
+    } catch (error) {
+      if (error instanceof SyntaxError) parseIssues.push({ file: relative, path: '$', message: `JSON inválido: ${error.message}` });
+      else throw error;
+    }
+  }
+  return { files, parseIssues };
+}
+
+try {
+  const [schema, catalogModule] = await Promise.all([
+    server.ssrLoadModule('/src/content/schema.ts'),
+    server.ssrLoadModule('/src/course/catalog.ts'),
+  ]);
+  const objectives = new Map(catalogModule.objectives.map(objective => [objective.id, objective]));
+  const taughtKanaItemIds = new Set();
+  for (const lesson of catalogModule.lessons) {
+    if (lesson.review) continue;
+    const recoverableObjectives = new Set(lesson.tasks.filter(task => task.mode !== 'review').map(task => task.objectiveId));
+    for (const objectiveId of lesson.introducedObjectiveIds) {
+      const objective = objectives.get(objectiveId);
+      if (objective?.dimension === 'kana-decoding' && recoverableObjectives.has(objectiveId)) taughtKanaItemIds.add(objective.itemId);
+    }
+  }
+  const catalog = {
+    items: catalogModule.items.map(({ id, form, forms, reading, readings }) => ({ id, form, forms, reading, readings })),
+    objectiveIds: catalogModule.objectives.map(objective => objective.id),
+    lessonIds: catalogModule.lessons.map(lesson => lesson.id),
+    unitIds: catalogModule.didacticUnits.map(unit => unit.id),
+    taughtKanaItemIds: [...taughtKanaItemIds],
+  };
+
+  runFixtureChecks(schema.validateContentBatchSet, catalog);
+  const [lexicon, grammar] = await Promise.all([
+    readBatchDirectory('src/content/lexicon'),
+    readBatchDirectory('src/content/grammar'),
+  ]);
+  const issues = [
+    ...lexicon.parseIssues,
+    ...grammar.parseIssues,
+    ...schema.validateContentBatchSet(lexicon.files, grammar.files, catalog),
+  ];
+  if (issues.length) {
+    for (const error of issues) process.stderr.write(`${error.file}:${error.path}: ${error.message}\n`);
+    process.exitCode = 1;
+  } else {
+    process.stdout.write(`Tablas válidas: ${lexicon.files.length} léxicas, ${grammar.files.length} gramaticales.\n`);
+  }
+} catch (error) {
+  process.stderr.write(`${error.stack ?? error}\n`);
+  process.exitCode = 1;
+} finally {
+  await server.close();
+}

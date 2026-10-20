@@ -1,11 +1,57 @@
 # Añadir contenido, grafo de requisitos y repasos sin rehacer el motor
 
-Investigación y propuesta documental, 2026-10-15. No se implementó esquema,
-validador, contenido, audio ni algoritmo de repaso en esta entrega. Se consultaron
+Investigación y propuesta documental, 2026-10-15. Esa entrega no implementó
+esquema, validador, contenido, audio ni algoritmo de repaso. F2-T2 incorporó
+después el contrato versionado de entrada y su validador; la generación de
+contenido, el audio y cambios al algoritmo de repaso continúan pendientes. Se consultaron
 las especificaciones de Shirube indicadas abajo y documentación/repositorios
 primarios actuales de Anki, FSRS, Kolibri y H5P, más reportes de usuarios. Las
 referencias externas sirven como patrones y límites; Shirube no adoptará sus
 modelos completos.
+
+## Implementación del validador de lotes (F2-T2)
+
+**Contrato.** Los lotes de léxico y gramática usan `schema: 1` y las formas
+documentadas en [Fase 2, §1](../plan-maestro/fase-2-tareas.md#1-esquema-json-exacto-de-las-tablas-de-léxico-y-gramática).
+La función `validateContentBatchSet` comprueba campos requeridos, dominio y
+unidad emparejados, IDs únicos, lecciones, referencias editoriales, prerrequisitos,
+orden local, ciclos, kana canónico ya enseñado, fuente/licencia explícitas y
+metadatos de revisión. También comprueba que `reusesCanonicalItemId` apunte a un
+ítem canónico con la misma forma y lectura.
+
+**Entradas y salidas.** `scripts/validate-content-batches.mjs` lee archivos JSON
+directos de `src/content/lexicon/` y `src/content/grammar/`, además del catálogo
+canónico que aporta IDs, formas, lecciones, unidades y objetivos de kana con una
+tarea de recuperación. Devuelve diagnósticos con archivo, ruta del campo y
+motivo; no produce ni modifica contenido. Las carpetas ausentes o vacías se
+aceptan antes del primer lote. La misma orden ejecuta fixtures positivas y
+negativas de schema y ciclos.
+
+**Puntos de extensión y modificación.** La forma versionada y las reglas viven en
+`src/content/schema.ts`; el escaneo, catálogo de entrada y fixtures viven en
+`scripts/validate-content-batches.mjs`. `npm run validate-content-batches` es
+el comando directo; `build:ui` lo consume junto con `check:course`,
+`check:lesson-payloads`, `check:media`, `check:themes`, `typecheck:ui` y la
+compilación Vite de la UI elegida. `npm run build` conserva la batería histórica
+completa. Para cambiar el formato, actualizar tipos, guardias, fixtures y §1 de
+`fase-2-tareas.md` en el mismo cambio.
+
+**Compatibilidad y límites.** La implementación no toca `catalog.ts`, IDs
+históricos, Session v1 ni payloads; las tablas de producción siguen vacías. La
+ordenación entre dominios usa el orden lexicográfico de los nombres de archivo;
+los prerrequisitos dentro del mismo dominio usan orden de lección/patrón. La
+comprobación de segmentos detecta formas exactas conocidas, no tokeniza japonés
+libre. Un estado `revisado` requiere campos nominales y fecha, pero el validador
+no autentica a la persona ni demuestra calidad lingüística, permiso legal o uso
+real; un `usado` necesita evidencia de perfiles fuera de esta tabla. El generador
+F2-T3 debe respetar la reutilización canónica sin crear objetivos nuevos.
+
+**Evidencia (2026-10-19).** `node scripts/validate-content-batches.mjs` pasó las
+fixtures positiva y negativa y encontró 0 lotes productivos. `npm run build:ui`
+y `npm run build` terminaron con código 0; el build completo midió 179.646 /
+204.800 bytes gzip. Quedan los avisos conocidos de chunks mayores a 500 kB e
+import dinámico ineficaz del índice de payloads. Siguiente: implementar F2-T3,
+que generará artefactos directamente desde las tablas.
 
 ## Diseño recomendado para Shirube
 
