@@ -3,7 +3,7 @@
 Investigación y propuesta documental, 2026-10-15. Esa entrega no implementó
 esquema, validador, contenido, audio ni algoritmo de repaso. F2-T2 incorporó
 después el contrato versionado de entrada y su validador; F2-T3 añadió la
-generación directa al catálogo. D01–D07 ya incorporan tablas productivas en
+generación directa al catálogo. D01–D11 ya incorporan tablas productivas en
 estado `validado`; su revisión humana sigue en `draft`. Audio publicable y
 cambios al algoritmo de repaso continúan pendientes. Se consultaron
 las especificaciones de Shirube indicadas abajo y documentación/repositorios
@@ -113,12 +113,13 @@ unitario/global y portadas pendientes. `npm run build` terminó con código 0 y
 midió 179.644/204.800 bytes gzip. No hay tablas productivas; la proyección
 vigente contiene cero ítems/lecciones y no produce contenido.
 
-**Lotes productivos (corte 2026-10-20).** D01–D07 se generan desde sus tablas y
+**Lotes productivos (corte 2026-10-20).** D01–D11 se generan desde sus tablas y
 mantienen fuentes/IDs append-only; D04 añade 55 entradas léxicas, 6 patrones y
 10 lecciones; D05, 54 lemas canónicos, 3 patrones y 10 lecciones; D06, 50 lemas
 canónicos, un alias reutilizado, 4 patrones y 10 lecciones; D07, 45 lemas
-canónicos, tres alias reutilizados, 6 patrones y 9 lecciones. La revisión humana
-permanece `draft`. `validate-content-batches`,
+canónicos, tres alias reutilizados, 6 patrones y 9 lecciones; D11, 45 lemas
+canónicos, 6 patrones y 9 lecciones. La revisión humana permanece `draft`.
+`validate-content-batches`,
 `check:content-batches`, `check:lesson-payloads`, `check:covers`, `check:media` y
 `build:ui` pasan. La guardia de recorrido compara cada parte editorial generada
 con el estado proyectado desde la tabla; admite `planned` cuando aún no hay
@@ -126,6 +127,32 @@ lección enlazada. La QA de D04 en navegador muestreó cinco tarjetas y la de D0
 L01, L02, L03, L04 y L06, sin enviar respuestas. Las portadas siguen en vista
 previa, los medios de audio de los lotes quedan `planned` y no se declara
 contenido `revisado` ni `usado`.
+
+### Lote D11: invitaciones, propuestas y causas (2026-10-20)
+
+- **Contrato y contenido:** las tablas [léxica](../../src/content/lexicon/d11-invitaciones-planes-motivos.json)
+  y [gramatical](../../src/content/grammar/d11-invitaciones-planes-motivos.json)
+  aportan 45 lemas canónicos, 6 patrones y 9 lecciones. Cubren invitaciones,
+  propuestas, respuestas, horario/lugar, causa con から, ayuda y cambios. Las
+  entradas anclan fuente JMdict/licencia CC BY-SA 4.0; los ejemplos son originales
+  de Shirube. Los candidatos `休・気・無` se integran según el reconocimiento
+  declarado por los ítems; las filas mantienen estado `validado` y `review: draft`.
+- **Integración y consumidores:** `validate-content-batches.mjs` valida las tablas;
+  `build-content-batches.mjs` conserva las diez selecciones de portada y proyecta
+  catálogo, objetivos, requisitos, enseñanza y repasos. VOICEVOX no responde y
+  las referencias de audio siguen `planned`. Los generadores de `lesson-payloads`
+  y `teaching-runtime` actualizan índice y payloads diferidos; no cambian IDs ni
+  eventos anteriores.
+- **Comprobaciones y evidencia (2026-10-20):** pasan
+  `validate-content-batches`, `check:content-batches`, `check:covers`, `check:media`,
+  `check:lesson-payloads`, `check:course-route`, `check:teaching`,
+  `check:eligibility` y `build:ui`. Chromium muestreó L01, L02, L04, L06 y L09
+  sin enviar respuestas. La hoja D11 se inspeccionó en claro/oscuro y tarjeta/
+  miniatura; 233/274 portadas quedan asignadas.
+- **Límites y siguiente acción:** ejemplos sin revisión lingüística humana, audio
+  `planned`, materiales draft y publicación pendientes. La entrada gzip inicial es
+  204.773/204.800 bytes. El build completo se reserva para D12; sigue ese dominio
+  según el [plan maestro](../plan-maestro/README.md).
 
 ### Lote D04: adjetivos (2026-10-20)
 
