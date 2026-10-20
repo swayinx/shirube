@@ -6,7 +6,7 @@
 
 1. **Plan corregido (commit propio):** aplicar los hallazgos bloqueantes/correctivos de Argon a los documentos de plan y registrar el opcional #10 pendiente. Mantener el contrato síncrono y los 162 IDs históricos.
 2. **Bundle:** medir primero con `npm run build`; completar el mínimo de F3-T2/esquema 8 hasta ≤ 204.800 B gzip. Conservar `form`/`reading` síncronos que Inicio y evidencia consumen. Compactar tareas/aristas repetidas y proyecciones de medios/enseñanza; actualizar guardias/medidor que leen el esquema. Detener compactaciones al pasar el techo.
-3. **Audio:** asignar referencias estables desde tablas, levantar el contenedor VOICEVOX indicado, confirmar `/version`, generar clips de forma reanudable y guardar binarios fuera de git. Verificar archivo, tamaño, hash y correspondencia con tabla antes de `available`; preservar créditos de cada voz y `pronunciation: pending`.
+3. **Audio:** asignar referencias estables desde tablas, levantar el contenedor VOICEVOX indicado, confirmar `/version`, generar clips de forma reanudable y guardar binarios fuera de git. Verificar Ogg/Opus, tamaño, hash, transcripción, asociaciones y objetivo antes de `available`; registrar esas comprobaciones técnicas como `asset/didactic: checked` con script/fecha/alcance, preservar créditos por voz y mantener `pronunciation: pending`.
 4. **Recorrido:** implementar `scripts/simulate-learner.mjs` con datos sintéticos señalados. Recorrer la ruta F→N5 en `preview`, registrar presentaciones y contestar correctamente. Afirmar un bloqueo si un requisito no tiene recuperación independiente anterior o una tarea de escucha carece de audio utilizable. Corregir la fuente de datos/orden topológico sin excepciones por lección y sin reordenar `lessons[]`.
 
 ## Cierre y evidencia
