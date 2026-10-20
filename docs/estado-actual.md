@@ -1,6 +1,6 @@
 # Shirube: estado vigente
 
-**Paso actual (2026-10-19): Fase 2 — F2-T6 (S), en curso.** Fase 0 quedó cerrada con commits temáticos; se retiraron del índice solo artefactos ignorados y se conservaron sus copias locales. D1–D7 están aprobadas; F2-T1–T5 están completadas. El usuario autorizó seguir el orden planificado hasta cerrar la Fase 2. Rigen el [plan maestro](plan-maestro/README.md) y las [reglas de ejecución](plan-maestro/reglas-de-ejecucion.md).
+**Paso actual (2026-10-19): Fase 2 — F2-T7 (M), en curso.** Fase 0 quedó cerrada con commits temáticos; se retiraron del índice solo artefactos ignorados y se conservaron sus copias locales. D1–D7 están aprobadas; F2-T1–T6 están completadas. El usuario autorizó seguir el orden planificado hasta cerrar la Fase 2. Rigen el [plan maestro](plan-maestro/README.md) y las [reglas de ejecución](plan-maestro/reglas-de-ejecucion.md).
 
 **Meta vigente:** «N5 usable de principio a fin». El último corte documentado antes de esta fase registra 162 lecciones, 54 unidades, 357 ítems, 500 objetivos y 1.683 tareas (`npm run check:course`); son cifras de ese corte, no una medición nueva de uso o revisión. Audio publicable, revisión humana del contenido y uso real: pendientes. [Contexto y límites del corte](historial/estado-2026-10-19.md) · [historial de continuidad](continuidad-y-orden.md).
 
@@ -29,7 +29,8 @@
 | F2-T3 | Completada (L): generador tabla → artefacto directo para catálogo/payloads, enseñanza y repasos; portada propia pendiente por unidad/lección. Resuelve unidades yōon y exige soporte explícito de estructura para símbolos como っ/ー. Sin tablas productivas. | [Plan/evidencia](plan-maestro/ejecucion-f2-t3.md) · [ficha](funcionalidades/contenido-grafo-y-repasos.md#implementación-del-generador-de-lotes-f2-t3). |
 | F2-T4 | Completada (L): escucha `preview` gated, audio completo requerido, transcripción oculta durante pregunta; modelo/publicación requieren pronunciación aprobada. Sin recursos de producción. | [Evidencia y límites](plan-maestro/ejecucion-f2-t4.md). |
 | F2-T5 | Completada (L): generador VOICEVOX/Ogg/Opus con SHA-256, términos por voz, créditos en Inicio/Ajustes y estado `planned` cuando el motor no responde. Sin audio sintetizado de producción ni tablas con `audioRef`. | [Evidencia](plan-maestro/ejecucion-f2-t5.md). |
-| F2-T6 | En curso (S): script de métricas reproducibles definido en §6 del plan maestro. | [Tarea y aceptación](plan-maestro/fase-2-tareas.md#7-lista-de-tareas-de-la-fase-2-en-orden-de-ejecución). |
+| F2-T6 | Completada (S): `node scripts/metrics.mjs` produce métricas desde payloads, tablas, medios e inventario; 0,18 s; `npm run typecheck` pasa. Corte 2026-10-19: 62 lemas (29 N5), 0 kanji (0/84), 100 patrones (83 N5), 105 lecciones + 57 repasos, 504 tareas independientes, 0 % audio disponible, 0 % revisado, 180.296 bytes gzip. | Salida reproducible: `node scripts/metrics.mjs`; [tarea](plan-maestro/fase-2-tareas.md#7-lista-de-tareas-de-la-fase-2-en-orden-de-ejecución). |
+| F2-T7 | En curso (M): lote piloto D01 inicial de 20 palabras de katakana en uso real; tablas y generación/validación antes de muestra UI. | [Tarea y aceptación](plan-maestro/fase-2-tareas.md#7-lista-de-tareas-de-la-fase-2-en-orden-de-ejecución). |
 | QA-01 | IME físico, Safari/Firefox, lector de pantalla y dispositivos reales pendientes. | [Historial y límites](historial/estado-2026-10-19.md#pendientes-vigentes). |
 | OPS-01 | Manifiesto y frescura automática de verificaciones: propuesta, sin implementación. | [Protocolo](plan-recursos-y-trabajo/README.md). |
 
