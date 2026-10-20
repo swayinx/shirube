@@ -254,3 +254,125 @@
 - **Qué se verifica:**
   `python3 scripts/generate-course-covers.py --check`, `npm run check:covers`, `npm run check:media` (`285 asignadas y 0 pendientes`) e inspección visual de `output/cover-sheets/`.
 
+---
+
+## D9 — Alcance global F–N1 y orden de trabajo (`G0`–`G8`, decisión del usuario 2026-10-20)
+
+- **Decisión:**
+  Por petición expresa del usuario el 2026-10-20 («quiero que termines de planificar completamente toda la app, no solo F o N5, todo, los 6 niveles, que estén para usar ya, si es que hay imágenes, svg de portadas después»), se amplía el alcance activo para producir **los 6 niveles (`Fundamentos`, `N5`, `N4`, `N3`, `N2` y `N1`) completos y usables en modo `preview`** siguiendo la secuencia de etapas `G0` → `G1` → `G2` → `G3 (N4)` → `G4 (N3)` → `G5 (N2)` → `G6 (N1)` → `G7 (Integración final)` → `G8 (Portadas tipográficas finales)` definida en [`plan-final-curso-completo.md`](plan-final-curso-completo.md):
+  1. **Desbloqueo inmediato (`G0`):** devolver `npm run build` a verde (`≤ 204.800 B gzip`), sintetizar el audio VOICEVOX de `F + N5` y verificar con un simulador de aprendiz (`scripts/simulate-learner.mjs`) que `F + N5` se recorre sin bloqueos.
+  2. **Capacidades de escala (`G1`) antes de producir `N4`–`N1`:** construir una sola vez la partición de datos por nivel (`D10`), índices `Map` $O(1)$ en memoria, soporte de perfiles de 20.000 intentos en IndexedDB, tabla `src/content/texts/*.json` para pasajes y diálogos, autoevaluación con modelo/rúbrica para `open-response`, cola diaria de repaso y vista de recorrido plegable por niveles.
+  3. **Portadas diferidas a `G8`:** la generación y selección del 100 % de las láminas tipográficas/caligráficas (`D8`) se mueve al cierre (`G8`) para no bloquear la producción ni el uso inmediato de `F`–`N1`.
+- **Hechos comprobados, supuestos y desconocidos:**
+  - *Hecho comprobado (usuario, 2026-10-20):* el usuario prioriza tener todo el contenido (`F` + `N5`–`N1`, lecturas, escucha, producción, repasos y UI conectada) listo para usar ya, dejando las portadas SVG para el final (`G8`).
+  - *Hecho comprobado:* el temario local ya está completo para los 6 tramos (`temario-01-fundamentos.md` a `temario-05-campos-tematicos.md`: 1.444 IDs `F`–`N1` + 160 IDs `T`).
+- **Alternativas:**
+  1. Detener toda planificación y ejecución en N5 durante varias semanas antes de diseñar la escala N4–N1.
+  2. Producir N4–N1 directamente sobre el índice monolítico actual sin hacer `G1`.
+- **Motivo:**
+  La alternativa 1 contradice la orden explícita del usuario; la alternativa 2 rompería el presupuesto de 200 KiB gzip y degradaría el rendimiento del navegador al llegar a ~10.000 lemas y ~50.000 tareas.
+- **Consecuencia:**
+  `plan-final-curso-completo.md` y `prompts-goal-luna.md` rigen la ejecución por etapas `G0`–`G8`.
+- **Qué la invalidaría:**
+  Que una etapa de contenido N4–N1 se intente abrir antes de pasar la puerta técnica de `G1`.
+- **Qué se verifica:**
+  Cumplimiento secuencial de las salidas `G0` a `G8` en `node scripts/metrics.mjs`, `node scripts/simulate-learner.mjs` y `npm run build`.
+
+---
+
+## D10 — Carga por nivel (`level-shards`) para el curso completo (`F`–`N1`)
+
+- **Decisión:**
+  Para escalar hasta ~10.000 lemas, ~1.400 lecciones y ~50.000 tareas sin superar los `204.800 bytes gzip` del bundle inicial de código/CSS (`scripts/check-budget.mjs`) ni reescribir las funciones síncronas del motor (`route.ts`, `eligibility.ts`, `overview.ts`, `reviews.ts`, `session.ts`):
+  1. **Mantener el Esquema 8 (`F3-T2`) en `G0`** para que `F + N5` baje inmediatamente de `301.301 B` a `≤ 195.000 B gzip`.
+  2. **Partir en `G1-A` los índices generados en shards por nivel (`F`, `N5`, `N4`, `N3`, `N2`, `N1`):**
+     - `public/course-payloads/level-shards/<level>.index.json` (cada shard `≤ 150 KiB gzip`; suma total de arranque F–N1 `≤ 1,2 MiB gzip`).
+     - Antes de montar el árbol principal de React (`await bootCourse()` en `src/main.tsx`), el cargador hidrata en memoria los shards requeridos y construye mapas `Map` $O(1)$ (`itemById`, `objectiveById`, `lessonById`, `unitById`, `attemptsByObjective`), manteniendo intactas todas las exportaciones síncronas de `src/course/catalog-runtime.ts` y `Session v1`.
+- **Hechos comprobados, supuestos y desconocidos:**
+  - *Hecho comprobado:* el esquema 7 actual ocupa `108.618 B gzip` solo para `F + N5`; multiplicar por 12 el volumen de datos para llegar a N1 en un único JSON estático importado por Vite superaría los 600 KiB gzip en el bundle JS.
+  - *Supuesto:* hidratar shards JSON precomprimidos antes de `createRoot` tarda `< 120 ms` en local y conserva el 100 % de las APIs síncronas del motor.
+- **Alternativas:**
+  1. Convertir todo el motor (`courseRoute`, `courseOverview`, `eligibilityForLesson`, `reviewOverview`) a funciones `async`.
+  2. Subir el límite de `check-budget.mjs` a 1,5 MB.
+- **Motivo:**
+  La alternativa 1 obliga a reescribir el motor y toda la UI; la alternativa 2 oculta regresiones de tamaño en el bundle JS/CSS inicial.
+- **Consecuencia:**
+  El bundle JS/CSS de entrada se mantiene `≤ 204.800 B gzip` incluso con `F`–`N1` completos, y las operaciones de ruta/repaso corren en `≤ 150 ms` verificados por `scripts/check-perf.mjs`.
+- **Qué la invalidaría:**
+  Que `check-perf.mjs` supere los `150 ms` con 10.000 ítems y 20.000 intentos; en ese caso `bootCourse()` hidrata inicialmente solo `F` + el nivel activo del perfil y carga los niveles superiores en segundo plano.
+- **Qué se verifica:**
+  `npm run build` (`≤ 204.800 B gzip`), `node scripts/check-perf.mjs` (`≤ 150 ms`) y restauración intacta de perfiles previos a `G1`.
+
+---
+
+## D11 — Fuente léxica y gramatical para `N4`–`N1`
+
+- **Decisión:**
+  1. **Pool léxico determinista (`scripts/build-lexicon-pool.mjs` en `G1-I`):** generar el inventario de candidatos para `N4`, `N3`, `N2` y `N1` combinando:
+     - Los **5.513 registros con kanji de OpenJLPT v0.3.0** (`docs/material/kanji/upstream/vocab/relationships.json`: N5 497, N4 481, N3 1.350, N2 1.224, N1 1.961) y las **1.611 relaciones adicionales de JMdict NG** (`docs/material/kanji/jmdict-candidatos.json`).
+     - Extracción directa desde el archivo local **`docs/material/kanji/upstream/jmdict-ng/JMdict_e_NG.gz`** (EDRDG, `CC BY-SA 4.0`) para palabras en kana, adverbios, préstamos en katakana y verbos/adjetivos frecuentes con etiquetas de prioridad `ichi1`, `news1`, `spec1`, `spec2`, `gai1` y bandas `nf01`–`nf48`, deduplicando por `(lemma, reading)` contra todo lo ya enseñado en niveles previos.
+  2. **Fuente gramatical y discursiva:** los capítulos de `temario-02-n5-n4.md` (`N4.01`–`N4.40`), `temario-03-n3.md` (`N3.01`–`N3.45`), `temario-04-n2-n1.md` (`N2.01`–`N2.54`, `N1.01`–`N1.52`) y `temario-05-campos-tematicos.md` (`T`).
+  3. **Glosas y ejemplos:** glosas en español y oraciones/pasajes 100 % originales redactados para Shirube (`Shirube-Original-1.0`), sin copiar glosas en inglés ni frases de corpus.
+- **Hechos comprobados, supuestos y desconocidos:**
+  - *Hecho comprobado:* `docs/material/kanji/upstream/vocab/relationships.json` y `JMdict_e_NG.gz` (11 MB) ya están en el repositorio bajo `CC BY-SA 4.0`.
+  - *Hecho comprobado:* los 5 kanji N1 sin palabra común en JMdict (`崚`, `彪`, `晟`, `舜`, `赳`, documentados en `licencias-y-carencias.md`) y otros caracteres exclusivamente antroponímicos/raros pueden diferirse con motivo sin inventar vocabulario artificial.
+- **Alternativas:**
+  1. Inventar listas de vocabulario de memoria desde el modelo sin anclaje en JMdict.
+  2. Descargar listas de sitios web sin licencia verificada.
+- **Motivo:**
+  Anclar todo el pool en `OpenJLPT` + `JMdict_e_NG.gz` garantiza grafías, lecturas y categorías gramaticales reales con licencia `CC BY-SA 4.0` ya auditada.
+- **Consecuencia:**
+  Ninguna palabra entra en `src/content/lexicon/*.json` de `N4`–`N1` si no resuelve contra el pool local de JMdict (salvo excepción explícitamente justificada).
+- **Qué la invalidaría:**
+  Que un dominio temático de `temario-05` requiera un compuesto transparente no listado como entrada independiente; en ese caso se documenta su descomposición por lemas JMdict.
+- **Qué se verifica:**
+  `node scripts/build-lexicon-pool.mjs --check` y `node scripts/validate-content-batches.mjs`.
+
+---
+
+## D12 — Audio a escala y almacenamiento fuera de git (`G1-H`)
+
+- **Decisión:**
+  1. **Generación por lotes reanudable con múltiples voces de VOICEVOX:** extender `scripts/generate-audio.mjs` para procesar por nivel/dominio (`--level N4 --domain d01`), saltando cualquier clip cuyo archivo local exista y coincida con el `sha256` registrado, y usando al menos dos voces (`VOICEVOX:四国めたん` `speakerId: 2` y `VOICEVOX:青山龍星` `speakerId: 13`) para alternar hablantes en los diálogos de `src/content/texts/*.json`.
+  2. **Archivos binarios de audio fuera de git; manifiesto con SHA-256 dentro de git:** dado que `F`–`N1` completo supone ~15.000–25.000 clips `.ogg` (~250–400 MB), los binarios generados en `public/course-audio/` o `prototipo-ui/assets/audio/generated/` se excluyen en `.gitignore` (conservando en git las 5 grabaciones WAV de Wikimedia Commons ya commiteadas), mientras que `src/course/media-catalog.json` versiona en git el `id`, `transcript`, `production` (motor, versión, `speakerId`, lectura en kana) y `sha256` exacto de cada clip.
+- **Hechos comprobados, supuestos y desconocidos:**
+  - *Hecho comprobado:* `/usr/bin/docker` y `/usr/bin/ffmpeg` están instalados localmente; meter 300 MB de binarios `.ogg` en git degradaría el repositorio.
+  - *Supuesto:* con la misma versión de contenedor `voicevox/voicevox_engine` y parámetros de síntesis, el audio se regenera localmente y `check:media` verifica su presencia y su `sha256`.
+- **Alternativas:**
+  1. Commitear decenas de miles de archivos `.ogg` en el historial de git.
+  2. No generar audio para `N4`–`N1`.
+- **Motivo:**
+  Separar el binario generado (local/persistente en disco) del manifiesto versionado en git permite tener 100 % de audio usable localmente sin inflar el repositorio.
+- **Consecuencia:**
+  `npm run check:media` valida todos los metadatos y hashes de los audios generados en disco y distingue claramente entre «archivo local pendiente de sintetizar» y «error de integridad/hash».
+- **Qué la invalidaría:**
+  Que el usuario despliegue la app en un servidor estático remoto en Fase 10; en ese momento la carpeta de audio generada se sube al bucket/CDN de estáticos junto con el build de Vite.
+- **Qué se verifica:**
+  `node scripts/generate-audio.mjs --check` y `npm run check:media`.
+
+---
+
+## D13 — Tamaño de lección y de lote por nivel (`N4`–`N1`)
+
+- **Decisión:**
+  Adaptar la densidad por lección y lote al crecimiento de vocabulario de cada nivel para que el número de lotes sea manejable sin hacer lecciones interminables:
+  - **N4 (`G3`):** **12 dominios** × ~62 lemas (~750 lemas nuevos, 169 kanji, 90–110 patrones, 30 pasajes, 60 tareas de escucha) → **5–7 lemas por lección de léxico** (~130 lecciones).
+  - **N3 (`G4`):** **18 dominios** × ~125 lemas (~2.250 lemas nuevos, 387 kanji, 110–130 patrones, 45 pasajes, 90 tareas de escucha, ≥ 1 tarea `open-response` por dominio) → **8–10 lemas por lección de léxico** (~300 lecciones).
+  - **N2 (`G5`):** **18 dominios** × ~125 lemas (~2.250 lemas nuevos, 398 kanji, 130–150 patrones, 54 pasajes, 108 tareas de escucha, ≥ 2 tareas `open-response` por dominio) → **8–10 lemas por lección de léxico** (~300 lecciones).
+  - **N1 (`G6`):** **25 dominios** × ~160 lemas (~4.000 lemas nuevos, hasta 1.345 kanji útiles en palabras, 130–150 patrones, 75 pasajes, 150 tareas de escucha, ≥ 2 tareas `open-response` por dominio) → **8–10 lemas por lección de léxico** (~450 lecciones).
+- **Hechos comprobados, supuestos y desconocidos:**
+  - *Hecho comprobado:* mantener 5 palabras por lección en N1 exigiría 800 lecciones solo en N1; subir a 8–10 lemas por lección en N3–N1 mantiene el total del curso en ~1.400 lecciones y ~73 lotes nuevos (`12 + 18 + 18 + 25`).
+  - *Supuesto:* un estudiante que ya superó N5 y N4 decodifica kana y kanji básicos con fluidez suficiente para abordar 8–10 lemas por lección en N3–N1.
+- **Alternativas:**
+  1. Mantener 5 palabras por lección en todos los niveles (> 2.200 lecciones totales).
+  2. Meter 25–30 palabras por lección (> 60 tareas por lección).
+- **Motivo:**
+  8–10 lemas por lección en N3–N1 equilibra sesiones de estudio razonables (16–20 tareas) con una estructura de 18–25 dominios por nivel.
+- **Consecuencia:**
+  `scripts/validate-content-batches.mjs` parametriza el máximo de ítems y tareas por lección según el campo `level` (`N5`/`N4`: 4–8 ítems y 8–18 tareas; `N3`–`N1`: 6–10 ítems y 12–24 tareas).
+- **Qué la invalidaría:**
+  Que en la práctica de N3 las lecciones de 10 lemas resulten largas; en ese caso el generador parte cada lista de 10 lemas en dos sublecciones `a`/`b` de 5 lemas sin tocar las tablas.
+- **Qué se verifica:**
+  `node scripts/validate-content-batches.mjs` y `node scripts/metrics.mjs` por nivel.
+
+
