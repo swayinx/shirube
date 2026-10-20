@@ -94,6 +94,14 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
   const generatedObjectiveIds = new Set(currentArtifact.objectives.map(objective => objective.id));
   const generatedLessonIds = new Set(currentArtifact.lessons.map(lesson => lesson.id));
   const generatedUnitIds = new Set(currentArtifact.units.map(unit => unit.id));
+  const selectedCoversByTarget = new Map(coverPlan.covers
+    .filter(cover => cover.status === 'selected')
+    .map(cover => [cover.targetId, cover]));
+  const selectedCover = targetId => selectedCoversByTarget.get(targetId);
+  const coverMediaId = targetId => {
+    const cover = selectedCover(targetId);
+    return cover ? `cover.reference.${cover.id}` : undefined;
+  };
   for (const unitId of generatedUnitIds) generatedLessonIds.add(`review.unit.${unitId}`);
   const baselineCatalog = {
     ...catalog,
@@ -336,7 +344,9 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         { modality: 'written-production', status: unitObjectiveIds.some(id => allObjectivesById.get(id)?.modality === 'written-production') ? 'present-demo' : 'not-applicable', basis: 'El lote declara producción escrita solo cuando tiene objetivos y tareas compatibles; su revisión editorial sigue pendiente.' },
         { modality: 'speaking', status: 'not-applicable', basis: 'Este lote no incluye evaluación oral.' },
       ],
-      cover: { status: 'pending-selection', unique: true, note: `Portada propia pendiente para ${batch.unitTitle}; sin relleno ni reutilización.` },
+      cover: selectedCover(batch.unitId)
+        ? { status: 'selected-preview', unique: true, mediaId: coverMediaId(batch.unitId), note: selectedCover(batch.unitId).note }
+        : { status: 'pending-selection', unique: true, note: `Portada propia pendiente para ${batch.unitTitle}; sin relleno ni reutilización.` },
       review: { status: 'draft', note: 'Unidad generada desde tabla; cobertura, revisión humana y derechos pendientes.' },
     });
 
@@ -429,7 +439,8 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         description: lesson.description,
         intro: lesson.intro,
         note: 'Contenido generado desde tablas schema:1; revisión editorial pendiente.',
-        coverStatus: 'pending-selection',
+        coverStatus: selectedCover(lesson.id) ? 'selected-preview' : 'pending-selection',
+        ...(coverMediaId(lesson.id) ? { coverMediaId: coverMediaId(lesson.id) } : {}),
         payloadLoading: 'deferred',
         introducedObjectiveIds,
         coverTone: batch.coverTone,
@@ -573,6 +584,10 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
   assert(generated.lessons[0].tasks.some(task => task.objectiveId === coffeeListening.id && task.audioRef === 'audio.fixture.coffee'));
   assert(generated.lessons[0].tasks.filter(task => task.mode === 'independent').length >= generated.objectives.length * 2);
   assert.equal(projection.coverPlan.covers.filter(cover => ['ud.fixture.content', 'lesson.fixture.content'].includes(cover.targetId)).length, 2);
+  for (const selected of coverPlan.covers.filter(cover => cover.status === 'selected')) {
+    assert.deepEqual(projection.coverPlan.covers.find(cover => cover.targetId === selected.targetId), selected,
+      `regenerar debe conservar la portada seleccionada ${selected.targetId}`);
+  }
 
   const originalArtifact = await readFile(artifactPath, 'utf8');
   const originalCoverPlan = await readFile(coverPlanPath, 'utf8');
@@ -581,7 +596,7 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
     await writeFile(coverPlanPath, pretty(projection.coverPlan));
     const server = await createServer({ root, configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
     try {
-      const [catalog, teaching, reviewCatalog, coverChecker, mediaChecker, mediaCatalog] = await Promise.all([
+      const [fixtureCatalog, teaching, reviewCatalog, coverChecker, mediaChecker, mediaCatalog] = await Promise.all([
         server.ssrLoadModule('/src/course/catalog.ts'),
         server.ssrLoadModule('/src/course/teaching.ts'),
         server.ssrLoadModule('/src/course/review-catalog.ts'),
@@ -589,22 +604,34 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
         import('./check-course-media.mjs'),
         readJson('src/course/media-catalog.json'),
       ]);
-      const courseReport = catalog.validateCatalog();
+      const courseReport = fixtureCatalog.validateCatalog();
       assert.equal(courseReport.valid, true, JSON.stringify(courseReport.errors ?? courseReport.checks.filter(check => !check.passed)));
       const teachingReport = teaching.validateTeaching();
       assert.equal(teachingReport.valid, true, teachingReport.errors.join('\n'));
-      const unitReview = catalog.lessons.find(lesson => lesson.id === 'review.unit.ud.fixture.content');
+      const unitReview = fixtureCatalog.lessons.find(lesson => lesson.id === 'review.unit.ud.fixture.content');
       assert.equal(unitReview?.tasks.length, generated.objectives.length - 1, 'la escucha queda exenta de los bancos hasta que exista una plantilla de repaso compatible.');
-      const globalReview = catalog.lessons.find(lesson => lesson.id === 'review.all-introduced');
+      const globalReview = fixtureCatalog.lessons.find(lesson => lesson.id === 'review.all-introduced');
       assert(generated.objectives.filter(objective => objective.dimension !== 'listening-comprehension').every(objective => globalReview.tasks.some(task => task.objectiveId === objective.id)));
-      const fixtureItemIds = new Set(catalog.items.map(item => item.id));
-      const fixtureMediaCatalog = { ...mediaCatalog, resources: mediaCatalog.resources.filter(media => media.kind !== 'audio' || (media.itemIds ?? []).every(id => fixtureItemIds.has(id))) };
+      const fixtureItemIds = new Set(fixtureCatalog.items.map(item => item.id));
+      const fixtureMediaCatalog = { ...mediaCatalog, resources: mediaCatalog.resources.filter(media =>
+        (media.kind !== 'audio' || (media.itemIds ?? []).every(id => fixtureItemIds.has(id))) &&
+        (!media.semantic || (media.semantic.itemIds ?? []).every(id => fixtureItemIds.has(id)))) };
       for (const id of ['audio.fixture.coffee', 'audio.fixture.coffee.example']) fixtureMediaCatalog.resources.push({ id, kind: 'audio', status: 'planned', source: { proposal: 'fixture' }, license: null,
         itemIds: ['word.fixture.5'], uses: ['listening-practice-unverified'], reviews: { asset: { status: 'pending' }, didactic: { status: 'pending' }, pronunciation: { status: 'pending' } } });
-      assert.deepEqual(mediaChecker.validateCourseReferences(catalog, fixtureMediaCatalog), []);
-      const regeneratedReviews = reviewCatalog.buildUnitReviews(catalog.didacticUnits, catalog.lessons, catalog.objectives, catalog.items);
-      assert.equal(regeneratedReviews.length, catalog.didacticUnits.length + 1);
-      const errors = coverChecker.validateSemanticCovers(catalog, projection.coverPlan, fixtureMediaCatalog.resources);
+      assert.deepEqual(mediaChecker.validateCourseReferences(fixtureCatalog, fixtureMediaCatalog), []);
+      const regeneratedReviews = reviewCatalog.buildUnitReviews(fixtureCatalog.didacticUnits, fixtureCatalog.lessons, fixtureCatalog.objectives, fixtureCatalog.items);
+      assert.equal(regeneratedReviews.length, fixtureCatalog.didacticUnits.length + 1);
+      const mergeById = (base, fixture) => {
+        const ids = new Set(base.map(item => item.id));
+        return [...base, ...fixture.filter(item => !ids.has(item.id))];
+      };
+      const semanticCatalog = {
+        ...fixtureCatalog,
+        items: mergeById(catalog.items, fixtureCatalog.items),
+        didacticUnits: mergeById(catalog.didacticUnits, fixtureCatalog.didacticUnits),
+        lessons: mergeById(catalog.lessons, fixtureCatalog.lessons),
+      };
+      const errors = coverChecker.validateSemanticCovers(semanticCatalog, projection.coverPlan, mediaCatalog.resources);
       assert.deepEqual(errors, [], errors.join('\n'));
       process.stdout.write('Generador fixture: catálogo, enseñanza, repasos y destinos de portada integrados.\n');
     } finally {
@@ -627,14 +654,12 @@ try {
     readBatchFiles('src/content/grammar'),
   ]);
   const currentArtifact = await readJson('src/course/content-batches.generated.json');
-  const priorTargets = new Set(currentArtifact.units.flatMap(unit => [unit.id, ...unit.lessons]));
-  const baseCoverPlan = { ...coverPlan, covers: coverPlan.covers.filter(cover => !priorTargets.has(cover.targetId)) };
-  const projection = buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, baseCoverPlan, schema, currentArtifact);
+  const projection = buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, coverPlan, schema, currentArtifact);
   const outputs = new Map([
     [artifactPath, pretty(projection.artifact)],
     [coverPlanPath, pretty(projection.coverPlan)],
   ]);
-  if (selfCheck) await runIntegrationSelfCheck(schema, catalog, editorialIndex, baseCoverPlan);
+  if (selfCheck) await runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPlan);
 
   const stale = [];
   if (!checkOnly) await mkdir(path.dirname(artifactPath), { recursive: true });

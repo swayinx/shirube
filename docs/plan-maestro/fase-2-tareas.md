@@ -590,3 +590,5 @@ Máximo 10 tareas (se definen **9 tareas**), clasificadas según [`reglas-de-eje
 
 **Resolución Argon para F2-T8 y apertura de F2-T9 (2026-10-19):** se resuelve la retención de `F2-T8` añadiendo `F2-T9` (compactación esquema 6 de plantillas de `prerequisiteReasons` + pipeline de portadas vectoriales progresivas `D8` con hoja de contacto visual para Luna). Al completarse `F2-T9` con build **≤ 180.296 bytes gzip** y las portadas del piloto `D01` generadas e inspeccionadas, se cierra `F2-T8` y se abre la Fase 3 (`Fundamentos pendientes de portada` + `D01` completo hasta `D12` bajo el techo absoluto de `≤ 204.800 bytes gzip`).
 
+**Resultado F2-T9 (2026-10-19):** esquema 6 y asignaciones de portada D01 implementados; 35/163 cubiertas asignadas, 128 pendientes. El build pasó con **180.292 bytes gzip** (cuatro bytes bajo 180.296); las cuatro cubiertas seleccionadas están enlazadas a navegación y la hoja visual fue inspeccionada. Los checks focales, `build:ui` y build completo pasan. Se cierra T9; siguiente acción: F2-T8. Revisión humana y publicación siguen pendientes. [Ejecución y límites](ejecucion-f2-t9.md).
+

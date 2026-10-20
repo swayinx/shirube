@@ -42,13 +42,14 @@ async function initialGzipBytes() {
 }
 
 async function main() {
-  const [catalog, payloadIndex, mediaCatalog, kanjiInventory] = await Promise.all([
+  const [catalog, payloadIndex, mediaCatalog, kanjiInventory, coverPlan] = await Promise.all([
     readJson('src/course/lesson-payloads/catalog-index.json'),
     readJson('src/course/lesson-payloads/index.json'),
     readJson('src/course/media-catalog.json'),
     readJson('docs/material/kanji/inventario.json'),
+    readJson('src/course/cover-plan.json'),
   ]);
-  if (catalog.schema !== 5 || !Array.isArray(catalog.items) || !Array.isArray(catalog.objectives) || !Array.isArray(catalog.didacticUnits)) {
+  if (catalog.schema !== 6 || !Array.isArray(catalog.items) || !Array.isArray(catalog.objectives) || !Array.isArray(catalog.didacticUnits)) {
     throw new Error('El índice compacto del curso cambió de contrato; actualiza scripts/metrics.mjs.');
   }
 
@@ -129,6 +130,7 @@ async function main() {
   const independentTasks = payloads.flatMap(payload => payload.review === true ? [] : payload.tasks ?? []).filter(task => task.mode === 'independent').length;
   const initialBytes = await initialGzipBytes();
   const pct = (numerator, denominator) => denominator ? `${(100 * numerator / denominator).toFixed(1)}% (${numerator}/${denominator})` : 'n/a (0/0)';
+  const assignedCovers = coverPlan.covers.filter(cover => cover.status === 'selected').length;
   const date = new Intl.DateTimeFormat('sv-SE').format(new Date());
   const rows = [
     ['Fecha', date],
@@ -142,6 +144,7 @@ async function main() {
     ['Lecciones de repaso', reviewLessons],
     ['Tareas independientes', independentTasks],
     ['Lemas con audio de enseñanza disponible', pct(withAudio, lexicalItems.size)],
+    ['Portadas asignadas / total', `${assignedCovers}/${coverPlan.covers.length} (${coverPlan.covers.length ? (100 * assignedCovers / coverPlan.covers.length).toFixed(1) : 'n/a'}%)`],
     ['Léxico/gramática revisados por persona', pct(reviewed, reviewedSubjects.length)],
     ['Entrada inicial gzip', initialBytes === undefined ? 'no medida (falta dist/.vite/manifest.json)' : `${initialBytes} bytes`],
   ];

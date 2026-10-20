@@ -317,8 +317,10 @@ async function loadExternalModules(coursePath) {
 }
 
 export async function runRuntimeSmoke(media, sourceCatalog) {
+  const coverPlan = JSON.parse(await readFile(path.join(root, 'src/course/cover-plan.json'), 'utf8'));
+  const selectedPlanIds = coverPlan.covers.filter(cover => cover.status === 'selected').map(cover => cover.id).sort();
   const covers = structuredClone(sourceCatalog.resources.filter(resource => resource.id.startsWith('cover.reference.') && !resource.semantic));
-  assert.equal(covers.length, 31, 'fixture needs thirty-one reference covers');
+  assert.ok(covers.length, 'fixtures need historical reference covers');
   assert.ok(covers.every(cover=>!cover.coverFor?.length),'Las referencias históricas no reciben destinos curriculares.');
   assert.ok(covers.every(cover=>!media.mediaResources.some(resource=>resource.id===cover.id)),'La entrada no incluye referencias históricas sin uso.');
   const runtimeLength=media.mediaResources.length;
@@ -339,7 +341,8 @@ export async function runRuntimeSmoke(media, sourceCatalog) {
     assert.equal(media.mediaUsable(covers[0].id,{purpose:'course-cover',access:'preview'}).usable,false,'La decoración aleatoria no se usa como portada curricular.');
   } finally {media.mediaResources.splice(runtimeLength);}
   const thematic = media.mediaResources.filter(resource=>resource.semantic);
-  assert.equal(thematic.length,31);
+  assert.deepEqual(thematic.map(resource => resource.semantic.planId).sort(), selectedPlanIds,
+    'runtime thematic covers must match the selected cover plan');
   for(const cover of thematic) {
     assert.equal(media.mediaUsable(cover.id,{purpose:'course-cover',access:'preview'}).usable,true);
     assert.equal(media.mediaUsable(cover.id,{purpose:'course-cover',access:'published'}).usable,false);

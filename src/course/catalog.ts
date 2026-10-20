@@ -402,7 +402,7 @@ export function validateCatalog(): CatalogValidationReport {
   const duplicateCoverMediaIds = [...coverOwners].filter(([, owners]) => owners.length > 1).map(([mediaId]) => mediaId);
   for (const mediaId of duplicateCoverMediaIds) missingReferences.push(`duplicate-unit-cover:${mediaId}`);
   for (const lesson of lessons) {
-    if (!lesson.review && lesson.coverStatus!=='pending-selection' && lesson.coverMediaId !== `cover.reference.${lesson.art}`) missingReferences.push(`lesson:${lesson.id}->coverMediaId:${lesson.coverMediaId}`);
+    if (!lesson.review && lesson.coverStatus !== 'pending-selection' && lesson.coverMediaId !== `cover.reference.thematic.${lesson.id}` && lesson.coverMediaId !== `cover.reference.${lesson.art}`) missingReferences.push(`lesson:${lesson.id}->coverMediaId:${lesson.coverMediaId}`);
     if (!Array.isArray(lesson.introducedObjectiveIds) || lesson.introducedObjectiveIds.some(id => typeof id !== 'string') || new Set(lesson.introducedObjectiveIds).size !== lesson.introducedObjectiveIds.length) {
       missingReferences.push(`lesson:${lesson.id}->introduced-objectives:invalid-or-duplicate`);
     }

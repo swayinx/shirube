@@ -69,7 +69,7 @@ try {
     assert.ok(unit.lessons.find(lesson => lesson.id === row));
     assert.ok(unit.lessons.find(lesson => lesson.id === application));
   }
-  assert.equal(fresh.units.slice(3).flatMap(unit => unit.unit.cover.mediaId ? [unit.unit.cover.mediaId] : []).length, 8, 'Las ocho unidades tienen preview propio asociado.');
+  assert.equal(fresh.units.slice(3).flatMap(unit => unit.unit.cover.mediaId ? [unit.unit.cover.mediaId] : []).length, 9, 'Las ocho unidades previas y el panorama D01 tienen preview propio asociado.');
 
   const covers = fresh.units.map(unit => unit.unit.cover);
   assert.deepEqual(covers.slice(0, 3).map(cover => cover.mediaId), [
@@ -80,7 +80,14 @@ try {
   assert.ok(covers.slice(0, 11).every(cover => cover.status === 'selected-preview' && cover.unique && !('note' in cover)));
   const coverNotes = await Promise.all(fresh.units.slice(0, 11).map(unit => loadUnitNotes(unit.unit.id).then(notes => notes.coverNote)));
   assert.ok(coverNotes.every(note => /vista previa/u.test(note)), 'Las notas de portada se conservan en la proyección diferida por unidad.');
-  assert.ok(covers.slice(11).every(cover => cover.status === 'pending-selection' && cover.unique && !cover.mediaId), 'El lote extendido mantiene portadas pendientes sin relleno.');
+  assert.ok(fresh.units.slice(11).filter(unit => unit.unit.id !== 'ud.n5.d01.katakana-usos').every(unit => unit.unit.cover.status === 'pending-selection' && unit.unit.cover.unique && !unit.unit.cover.mediaId), 'El resto del lote mantiene portadas pendientes sin relleno.');
+  const d01Route = fresh.units.find(unit => unit.unit.id === 'ud.n5.d01.katakana-usos');
+  assert.equal(d01Route?.unit.cover.mediaId, 'cover.reference.thematic.ud.n5.d01.katakana-usos');
+  assert.deepEqual(d01Route?.lessons.map(lesson => lesson.coverMediaId), [
+    'cover.reference.thematic.batch.n5.d01.l01',
+    'cover.reference.thematic.batch.n5.d01.l02',
+    'cover.reference.thematic.batch.n5.d01.l03',
+  ], 'El panorama y las tres escenas D01 llegan al recorrido del curso por ID propio.');
   for (const unit of fresh.units) {
     assert.deepEqual(unit.unit.editorialIds, [...new Set(unit.unit.parts.map(part => part.editorialId))]);
     assert.ok(unit.unit.parts.every(part => {

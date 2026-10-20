@@ -33,7 +33,7 @@ if (index.schema !== 1 || !Array.isArray(index.catalogLessonIds) || !Array.isArr
 if (JSON.stringify(index.catalogLessonIds) !== JSON.stringify(catalogIndex.lessonIds)) fail('Catalog projection does not preserve complete catalog lesson order.');
 if (new Set(index.lessonIds).size !== index.lessonIds.length) fail('Duplicate lesson IDs in payload index.');
 if (index.lessonIds.some(id => !index.catalogLessonIds.includes(id))) fail('Deferred payload ID is absent from complete catalog index.');
-if (runtimeIndex.schema !== 5 || JSON.stringify(runtimeCatalog.lessons.map(lesson => lesson.id)) !== JSON.stringify(index.catalogLessonIds)) fail('Compact runtime lesson index does not preserve source catalog identity/order.');
+if (runtimeIndex.schema !== 6 || JSON.stringify(runtimeCatalog.lessons.map(lesson => lesson.id)) !== JSON.stringify(index.catalogLessonIds)) fail('Compact runtime lesson index does not preserve source catalog identity/order.');
 const historicalLessonCount = 162;
 const canonicalHistoricalIds = sourceCatalog.lessons.slice(0, historicalLessonCount).map(lesson => lesson.id);
 const compactHistoricalIds = runtimeCatalog.lessons.slice(0, historicalLessonCount).map(lesson => lesson.id);
@@ -78,6 +78,8 @@ for (const lessonId of index.lessonIds) {
     const { reviewStatus: _reviewStatus, ...indexedBody } = indexed ?? {};
     const indexedReview = indexed?.review ?? (indexed?.reviewStatus ? { status: indexed.reviewStatus } : undefined);
     const payloadReview = objective.review?.status === 'draft' ? { status: 'draft' } : objective.review;
+    assert.deepStrictEqual(indexed?.prerequisites?.map(edge => edge.reason), objective.prerequisites.map(edge => edge.reason),
+      `${lessonId}/${objective.id}: las razones de prerrequisito deben rehidratarse exactamente`);
     if (!indexed || !isDeepStrictEqual({ ...indexedBody, review: indexedReview }, { ...objective, review: payloadReview })) fail(`${lessonId}/${objective.id}: objective/gate differs between index and payload.`);
   }
   const indexedLesson = runtimeCatalog.lessons.find(lesson => lesson.id === lessonId);

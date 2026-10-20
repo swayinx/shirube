@@ -9,6 +9,8 @@ const sourceIndexPath = resolve(root, 'src/course/catalog-sources.json');
 const unitRequirementsPath = resolve(root, 'src/course/unit-requirements.runtime.json');
 const check = process.argv.includes('--check');
 const hash = value => createHash('sha256').update(value).digest('hex');
+const emptyObject = value => value != null && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === 0;
+const compactCoverMediaId = (targetId, mediaId, coverStatus) => coverStatus === 'selected-preview' && mediaId === `cover.reference.thematic.${targetId}` ? null : mediaId;
 const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
 try {
   const [catalog, teaching, f12Builder, f12Teaching, reviewCatalog, n5BridgeRuntime, n5InflectionsRuntime, n5VerbTeaching, n4Builder, n4Teaching, n5SmallBuilder] = await Promise.all([
@@ -158,7 +160,22 @@ try {
   const modalities = [...new Set(objectives.map(objective => objective.modality))];
   const dimensions = [...new Set(objectives.map(objective => objective.dimension))];
   const prerequisiteRelations = [...new Set(objectives.flatMap(objective => objective.prerequisites.map(edge => edge.relation)))];
-  const prerequisiteReasons = [...new Set(objectives.flatMap(objective => objective.prerequisites.map(edge => edge.reason)))];
+  const objectiveById = new Map(catalogObjectives.map(candidate => [candidate.id, candidate]));
+  const itemById = new Map(items.map(candidate => [candidate.id, candidate]));
+  const reasonTemplateCode = (reason, objective, edge) => {
+    const source = objectiveById.get(edge.objectiveId);
+    const sourceItemId = source?.itemId ?? edge.objectiveId;
+    const targetItem = itemById.get(objective.itemId);
+    const form = targetItem?.form ?? objective.itemId;
+    if (reason === `Recuperar ${sourceItemId} antes de ${objective.itemId}.`) return -1;
+    if (reason === `Presentar el significado de ${form} antes de pedir su forma.`) return -2;
+    if (reason === `Presentar el significado escrito de ${form} antes de recuperar su comprensión auditiva.`) return -3;
+    if (reason === `Presentar la estructura de ${form} antes de recuperar su comprensión auditiva.`) return -4;
+    return undefined;
+  };
+  const prerequisiteReasons = [...new Set(objectives.flatMap(objective => objective.prerequisites
+    .filter(edge => reasonTemplateCode(edge.reason, objective, edge) === undefined)
+    .map(edge => edge.reason)))];
   const globalReview = catalog.lessons.find(lesson => lesson.id === 'review.all-introduced');
   if (!globalReview) throw new Error('Canonical global review bank is missing.');
   const globalReviewObjectiveIds = globalReview.tasks.map(task => task.objectiveId);
@@ -168,26 +185,35 @@ try {
     globalReviewIncluded.has(objective.id) ? [] : [index],
   );
   const compactCatalog = {
-    schema: 5,
+    schema: 6,
     modalities,
     dimensions,
     prerequisiteRelations,
     prerequisiteReasons,
     globalReviewExcludedObjectiveIndices,
-    items: catalogItems.map(({ id, form, reading, meaning, meanings, forms, type, license, sourceNote: _sourceNote, readingNote: _readingNote, reviewStatus, review, ...extra }) =>
-      [id, form, reading, meaning, meanings, forms, type, license, reviewStatus, review, extra]),
-    objectives: catalogObjectives.map(({ id, itemId, unitId, modality, dimension, status, prerequisites, reviewStatus, review, supportEditorialIds, editorialId, ...extra }) =>
-      [id, itemIds.get(itemId), unitIds.get(unitId), modalities.indexOf(modality), dimensions.indexOf(dimension), status,
-        prerequisites.map(edge => [objectiveIds.get(edge.objectiveId), modalities.indexOf(edge.modality), prerequisiteRelations.indexOf(edge.relation), prerequisiteReasons.indexOf(edge.reason)]),
-        reviewStatus, review, supportEditorialIds, editorialId, extra]),
-    lessons: catalogLessons.map(({ id, reference, title, coverMediaId, introducedObjectiveIds, coverTone, tasks, itemIds: lessonItemIds, payloadLoading, review, unitId, status, artAlias, reviewForUnitId, reviewBank, ...extra }) => {
+    items: catalogItems.map(({ id, form, reading, meaning, meanings, forms, type, license, sourceNote: _sourceNote, readingNote: _readingNote, reviewStatus, review, ...extra }) => {
+      const row = [id, form, reading, meaning, meanings, forms, type, license, reviewStatus, review, emptyObject(extra) ? null : extra];
+      if (reviewStatus === 'draft' && review == null && emptyObject(extra)) row.length = 8;
+      else if (emptyObject(extra)) row.length = 10;
+      return row;
+    }),
+    objectives: catalogObjectives.map(({ id, itemId, unitId, modality, dimension, status, prerequisites, reviewStatus, review, supportEditorialIds, editorialId, ...extra }) => {
+      const row = [id === `obj.${itemId}.${dimension}` ? null : id, itemIds.get(itemId), unitIds.get(unitId), modalities.indexOf(modality), dimensions.indexOf(dimension), status === 'draft' ? null : status,
+        prerequisites.map(edge => [objectiveIds.get(edge.objectiveId), modalities.indexOf(edge.modality), prerequisiteRelations.indexOf(edge.relation),
+          reasonTemplateCode(edge.reason, { itemId }, edge) ?? prerequisiteReasons.indexOf(edge.reason)]),
+        reviewStatus, review, supportEditorialIds, editorialId, emptyObject(extra) ? null : extra];
+      if (reviewStatus === 'draft' && review == null && supportEditorialIds == null && editorialId == null && emptyObject(extra)) row.length = 7;
+      return row;
+    }),
+    lessons: catalogLessons.map(({ id, reference, title, coverMediaId, coverStatus, introducedObjectiveIds, coverTone, tasks, itemIds: lessonItemIds, payloadLoading, review, unitId, status, artAlias, reviewForUnitId, reviewBank, ...extra }) => {
       if (reviewForUnitId !== undefined || reviewBank === true) {
         return [id, reviewForUnitId == null ? null : unitIds.get(reviewForUnitId), reviewBank === true ? true : null];
       }
       const localItemIds = new Map(lessonItemIds.map((itemId, index) => [itemId, index]));
       const localObjectiveIds = new Map(introducedObjectiveIds.map((objectiveId, index) => [objectiveId, index]));
       const taskOnlyObjectiveIndices = [];
-      return [id, reference, title, coverMediaId, introducedObjectiveIds.map(objectiveId => objectiveIds.get(objectiveId)), coverTone,
+      const lessonExtra = { ...extra, ...(coverStatus ? { coverStatus } : {}) };
+      const row = [id, reference, title, compactCoverMediaId(id, coverMediaId, coverStatus), introducedObjectiveIds.map(objectiveId => objectiveIds.get(objectiveId)), coverTone,
         tasks.map(({ id: taskId, itemId, objectiveId, kindIndex, modeIndex, responseSpecIndex, audioRef }) => {
           const localItemIndex = localItemIds.get(itemId);
           let localObjectiveIndex = localObjectiveIds.get(objectiveId);
@@ -197,17 +223,34 @@ try {
             if (overflowIndex < 0) { overflowIndex = taskOnlyObjectiveIndices.length; taskOnlyObjectiveIndices.push(objectiveIds.get(objectiveId)); }
             localObjectiveIndex = introducedObjectiveIds.length + overflowIndex;
           }
-          const compactTask = [taskId, localItemIndex, localObjectiveIndex, kindIndex, modeIndex, responseSpecIndex];
+          const taskIdPrefix = `${taskModes[modeIndex]}.${taskKinds[kindIndex]}.${itemId}`;
+          const compactTaskId = taskId.startsWith(taskIdPrefix)
+            ? (taskId.length === taskIdPrefix.length ? '' : `~${taskId.slice(taskIdPrefix.length)}`)
+            : taskId;
+          const compactTask = [compactTaskId, localItemIndex, localObjectiveIndex, kindIndex, modeIndex, responseSpecIndex];
           return audioRef ? [...compactTask, audioRef] : compactTask;
         }),
-        lessonItemIds.map(itemId => itemIds.get(itemId)), payloadLoading, review, unitId === undefined ? null : unitIds.get(unitId), status, artAlias, extra, taskOnlyObjectiveIndices];
+        lessonItemIds.map(itemId => itemIds.get(itemId)), payloadLoading, review, unitId === undefined ? null : unitIds.get(unitId), status, artAlias,
+        emptyObject(lessonExtra) ? null : lessonExtra, taskOnlyObjectiveIndices];
+      const emptyTaskOnly = taskOnlyObjectiveIndices.length === 0;
+      if (emptyObject(lessonExtra) && emptyTaskOnly) row.length = 13;
+      else if (emptyObject(lessonExtra)) row[13] = null;
+      if (emptyTaskOnly && row.length >= 15) row.length = 14;
+      return row;
     }),
-    didacticUnits: catalogUnits.map(({ id, title, description: _description, coverTone, status, editorialIds: _editorialIds, objectiveIds: _objectiveIds, parts, lessons: unitLessonIds, cover, requirements, review, payloadLoading, supportObjectiveIds, ...extra }) =>
-      [id, title, coverTone, status,
-        parts.map(({ id: partId, editorialId, sourceHref, scope, status: partStatus, lessonIds: partLessonIds, ...partExtra }) =>
-          [partId, editorialId, sourceHref, scope, partStatus, partLessonIds.map(lessonId => lessonIds.get(lessonId)), partExtra]),
-        unitLessonIds.map(lessonId => lessonIds.get(lessonId)), cover, review,
-        payloadLoading, supportObjectiveIds?.map(objectiveId => objectiveIds.get(objectiveId)), extra]),
+    didacticUnits: catalogUnits.map(({ id, title, description: _description, coverTone, status, editorialIds: _editorialIds, objectiveIds: _objectiveIds, parts, lessons: unitLessonIds, cover, requirements, review, payloadLoading, supportObjectiveIds, ...extra }) => {
+      const compactCover = cover?.status === 'selected-preview' && cover.mediaId === `cover.reference.thematic.${id}` ? { ...cover, mediaId: null } : cover;
+      const row = [id, title, coverTone, status === 'draft' ? null : status,
+        parts.map(({ id: partId, editorialId, sourceHref, scope, status: partStatus, lessonIds: partLessonIds, ...partExtra }) => {
+          const part = [partId, editorialId, sourceHref, scope, partStatus, partLessonIds.map(lessonId => lessonIds.get(lessonId)), emptyObject(partExtra) ? null : partExtra];
+          if (emptyObject(partExtra)) part.length = 6;
+          return part;
+        }),
+        unitLessonIds.map(lessonId => lessonIds.get(lessonId)), compactCover, review,
+        payloadLoading, supportObjectiveIds?.map(objectiveId => objectiveIds.get(objectiveId)), emptyObject(extra) ? null : extra];
+      if (emptyObject(extra)) row.length = 10;
+      return row;
+    }),
     learningPathLessonIds: catalog.learningPathLessonIds.map(lessonId => lessonIds.get(lessonId)),
     responseSpecs, taskKinds, taskModes,
   };

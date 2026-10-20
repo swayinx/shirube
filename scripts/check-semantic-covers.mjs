@@ -6,7 +6,7 @@ import { createServer } from 'vite';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const planPath = path.join(root, 'src/course/cover-plan.json');
-const knownKinds = new Set(['unit-overview', 'kana-detail', 'lexical-scene']);
+const knownKinds = new Set(['unit-overview', 'kana-detail', 'lexical-scene', 'pattern-scene']);
 const sorted = values => [...values].sort();
 const same = (left, right) => JSON.stringify(sorted(left)) === JSON.stringify(sorted(right));
 const isIdList = value => Array.isArray(value) && value.every(id => typeof id === 'string' && id.trim()) && new Set(value).size === value.length;
@@ -57,19 +57,23 @@ export function validateSemanticCovers(course, plan, resources) {
     prior.push(cover);
     coversByTarget.set(cover.targetId, prior);
     if (cover.status === 'pending') {
-      if (cover.kind !== undefined || cover.kanaItemIds !== undefined || cover.wordItemIds !== undefined || cover.focusItemId !== undefined) {
+      if (cover.kind !== undefined || cover.kanaItemIds !== undefined || cover.patternItemIds !== undefined || cover.wordItemIds !== undefined || cover.focusItemId !== undefined) {
         fail(where, 'una portada pendiente no declara arte ni selección de contenido');
       }
       continue;
     }
     if (cover.status !== undefined && cover.status !== 'selected') fail(where, 'status debe ser selected o pending');
     if (!knownKinds.has(cover.kind)) fail(where, 'kind desconocido');
-    if (!isIdList(cover.kanaItemIds) || !isIdList(cover.wordItemIds)) fail(where, 'kanaItemIds y wordItemIds deben ser listas de IDs únicas');
+    if (!isIdList(cover.kanaItemIds) || !isIdList(cover.wordItemIds) || (cover.patternItemIds !== undefined && !isIdList(cover.patternItemIds))) fail(where, 'kanaItemIds, patternItemIds y wordItemIds deben ser listas de IDs únicas');
     if (cover.focusItemId !== undefined && (typeof cover.focusItemId !== 'string' || !cover.focusItemId.trim())) fail(where, 'focusItemId debe ser un ID no vacío');
 
     const target = expected.get(cover.targetId);
     if (!target) continue;
     const isUnit = target.kind === 'unit';
+    if (cover.status === 'selected') {
+      const assignedId = isUnit ? target.unit.cover?.mediaId : target.lesson.coverMediaId;
+      if (assignedId !== `cover.reference.${cover.id}`) fail(where, `la portada seleccionada debe estar asignada al destino ${cover.targetId}`);
+    }
     if (cover.kind === 'unit-overview' && !isUnit) fail(where, 'unit-overview solo corresponde a unidad');
     if (cover.kind !== 'unit-overview' && isUnit) fail(where, 'una unidad requiere unit-overview');
     if (cover.kind === 'kana-detail' && !cover.focusItemId) fail(where, 'kana-detail requiere focusItemId');
@@ -84,11 +88,11 @@ export function validateSemanticCovers(course, plan, resources) {
       for (const componentId of itemsById.get(itemId)?.componentIds ?? []) overviewItems.add(componentId);
     }
     const allowedItems = isUnit && cover.kind === 'unit-overview' ? overviewItems : relevantItems;
-    const relevantKana = [...allowedItems].filter(id => id.startsWith('kana.'));
-    const relevantWords = [...relevantItems].filter(id => id.startsWith('word.'));
     const kanaIds = Array.isArray(cover.kanaItemIds) ? cover.kanaItemIds : [];
+    const patternIds = Array.isArray(cover.patternItemIds) ? cover.patternItemIds : [];
     const wordIds = Array.isArray(cover.wordItemIds) ? cover.wordItemIds : [];
-    const allIds = [...kanaIds, ...wordIds];
+    const allIds = [...kanaIds, ...patternIds, ...wordIds];
+    if (new Set(allIds).size !== allIds.length) fail(where, 'un mismo ítem no puede repetirse entre listas de contenido');
     if (!allIds.length) fail(where, 'la cubierta debe vincularse a contenido real');
     for (const itemId of kanaIds) {
       if (!itemsById.has(itemId)) fail(where, `kana inexistente: ${itemId}`);
@@ -100,17 +104,30 @@ export function validateSemanticCovers(course, plan, resources) {
       else if (!itemId.startsWith('word.')) fail(where, `${itemId} no es ID léxico`);
       if (!relevantItems.has(itemId)) fail(where, `${itemId} no pertenece al destino ni a su unidad`);
     }
+    for (const itemId of patternIds) {
+      if (!itemsById.has(itemId)) fail(where, `patrón inexistente: ${itemId}`);
+      else if (!itemId.startsWith('pattern.') && !itemId.startsWith('pat.')) fail(where, `${itemId} no es ID de patrón`);
+      if (!relevantItems.has(itemId)) fail(where, `${itemId} no pertenece al destino ni a su unidad`);
+    }
     if (cover.kind === 'unit-overview') {
-      if (relevantKana.length && !kanaIds.length) fail(where, 'el panorama debe incluir kana reales de la unidad');
-      if (wordIds.length) fail(where, 'los referentes léxicos se reservan para aplicaciones; la portada de unidad enfoca sus kana');
+      const editorialIds = target.unit.editorialIds ?? target.unit.parts?.map(part => part.editorialId) ?? [];
+      const kanaRow = editorialIds.length > 0 && editorialIds.every(id => /^F\.0[1-6](?:\.|$)/.test(id));
+      if (kanaRow) {
+        if (!kanaIds.length || wordIds.length || patternIds.length) fail(where, 'una fila F.01–F.06 enfoca sus kana, sin referentes léxicos ni patrones');
+      } else {
+        if (wordIds.length < 2 || wordIds.length > 4) fail(where, 'un panorama no-kana requiere 2–4 referentes léxicos reales');
+        const kanjiWords = wordIds.some(id => /\p{Script=Han}/u.test(itemsById.get(id)?.form ?? ''));
+        if (!kanaIds.length && !patternIds.length && !kanjiWords) fail(where, 'un panorama no-kana necesita trazos kana/patrón o referentes léxicos con kanji');
+        if (kanaIds.length + patternIds.length > 5) fail(where, 'un panorama mixto admite hasta 5 glifos de kana/patrón');
+      }
     } else if (cover.kind === 'kana-detail') {
-      if (kanaIds.length !== 1 || wordIds.length) fail(where, 'kana-detail debe enfocar exactamente un kana real');
+      if (kanaIds.length < 1 || kanaIds.length > 5 || wordIds.length || patternIds.length) fail(where, 'kana-detail enfoca entre 1 y 5 kana de la lección');
       if (cover.focusItemId && (!kanaIds.includes(cover.focusItemId) || !relevantItems.has(cover.focusItemId))) fail(where, 'focusItemId debe ser kana elegido y pertenecer a la lección');
     } else if (cover.kind === 'lexical-scene') {
-      if (!wordIds.length || kanaIds.length) fail(where, 'lexical-scene admite solo palabras reales');
+      if (wordIds.length < 1 || wordIds.length > 3 || kanaIds.length > 4 || patternIds.length > 3) fail(where, 'lexical-scene requiere 1–3 palabras y admite glifos kana/patrón de la misma lección');
+    } else if (cover.kind === 'pattern-scene') {
+      if (patternIds.length < 1 || patternIds.length > 3 || wordIds.length > 3 || kanaIds.length > 4) fail(where, 'pattern-scene requiere 1–3 patrones y admite hasta 3 referentes y 4 kana de la misma lección');
     }
-    if (cover.kind === 'kana-detail' && relevantWords.length) fail(where, 'la lección kana-detail contiene palabras fuera de su alcance');
-    if (cover.kind === 'lexical-scene' && relevantKana.length) fail(where, 'la lección lexical-scene contiene kana fuera de su alcance');
   }
 
   const expectedTargets = new Set(expected.keys());
@@ -134,7 +151,7 @@ export function validateSemanticCovers(course, plan, resources) {
     const cover = plan.covers.find(candidate => candidate?.id === planId);
     if (!cover) { fail(`media:${resource.id ?? 'sin-id'}`, `semantic.planId sin plan: ${String(planId)}`); continue; }
     const where = `media:${resource.id ?? 'sin-id'}`;
-    const linkedItems = [...(cover.kanaItemIds ?? []), ...(cover.wordItemIds ?? [])];
+    const linkedItems = [...(cover.kanaItemIds ?? []), ...(cover.patternItemIds ?? []), ...(cover.wordItemIds ?? [])];
     if (resource.kind !== 'image') fail(where, 'una cubierta semántica debe ser image');
     if (semantic.relation !== cover.kind) fail(where, 'semantic.relation no coincide con kind del plan');
     if (!same(semantic.itemIds ?? [], linkedItems)) fail(where, 'semantic.itemIds no coincide con los IDs de contenido del plan');
@@ -180,6 +197,15 @@ export function runSemanticCoverFixtures(course, plan, resources) {
     fn(copy);
     assert.ok(validateSemanticCovers(course, plan, copy).length, 'fixture de manifest inválido debe fallar');
   };
+  const mutateCourse = fn => {
+    const copy = {
+      ...course,
+      didacticUnits: course.didacticUnits.map(unit => ({ ...unit, cover: { ...unit.cover } })),
+      lessons: course.lessons.map(lesson => ({ ...lesson })),
+    };
+    fn(copy);
+    assert.ok(validateSemanticCovers(copy, plan, resources).length, 'fixture de asignación curricular ausente debe fallar');
+  };
   mutatePlan(copy => { copy.covers[0].targetId = 'lesson.review'; });
   mutatePlan(copy => { copy.covers[0].kanaItemIds[0] = 'kana.unknown'; });
   mutatePlan(copy => { copy.covers.push(structuredClone(copy.covers[0])); });
@@ -187,6 +213,14 @@ export function runSemanticCoverFixtures(course, plan, resources) {
   mutateResources(copy => { const cover = copy.find(resource => resource.semantic?.planId); cover.semantic.planId = 'plan.unknown'; });
   mutateResources(copy => { const cover = copy.find(resource => resource.semantic?.planId); delete cover.semantic; });
   mutateResources(copy => { const cover = copy.find(resource => resource.semantic?.planId); cover.source = { ...cover.source, provider: 'Open Doodles' }; });
+  mutateCourse(copy => {
+    const cover = plan.covers.find(candidate => candidate.status === 'selected' && candidate.kind !== 'unit-overview');
+    copy.lessons.find(lesson => lesson.id === cover.targetId).coverMediaId = undefined;
+  });
+  mutateCourse(copy => {
+    const cover = plan.covers.find(candidate => candidate.status === 'selected' && candidate.kind === 'unit-overview');
+    copy.didacticUnits.find(unit => unit.id === cover.targetId).cover.mediaId = undefined;
+  });
 }
 
 if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
