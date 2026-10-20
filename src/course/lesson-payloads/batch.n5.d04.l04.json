@@ -1,0 +1,1209 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d04.l04",
+  "lessonContent": {
+    "intro": "Elige el adjetivo de temperatura según el contexto.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d04.atsui-weather",
+      "form": "暑い",
+      "reading": "あつい",
+      "meaning": "caluroso; hace calor",
+      "meanings": [
+        "caluroso",
+        "hace calor"
+      ],
+      "forms": [
+        "あつい"
+      ],
+      "context": "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+      "source": "JMdict:1343460 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d04.samui",
+      "form": "寒い",
+      "reading": "さむい",
+      "meaning": "frío; hace frío",
+      "meanings": [
+        "frío",
+        "hace frío"
+      ],
+      "forms": [
+        "さむい"
+      ],
+      "context": "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+      "source": "JMdict:1210360 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d04.atsui-object",
+      "form": "熱い",
+      "reading": "あつい",
+      "meaning": "caliente al tacto",
+      "meanings": [
+        "caliente al tacto"
+      ],
+      "forms": [
+        "あつい"
+      ],
+      "context": "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+      "source": "JMdict:1467720 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d04.tsumetai",
+      "form": "冷たい",
+      "reading": "つめたい",
+      "meaning": "frío al tacto",
+      "meanings": [
+        "frío al tacto"
+      ],
+      "forms": [
+        "つめたい"
+      ],
+      "context": "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+      "source": "JMdict:1556730 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d04.atatakai",
+      "form": "暖かい",
+      "reading": "あたたかい",
+      "meaning": "cálido; templado",
+      "meanings": [
+        "cálido",
+        "templado"
+      ],
+      "forms": [
+        "あたたかい"
+      ],
+      "context": "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+      "source": "JMdict:1586420 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d04.atsui-weather.meaning.guided",
+      "itemId": "word.n5.d04.atsui-weather",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d04.atsui-weather.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 暑い y escribe su significado.",
+      "stimulus": "暑い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atsui-weather.meaning.isolated",
+      "itemId": "word.n5.d04.atsui-weather",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atsui-weather.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 暑い.",
+      "stimulus": "暑い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atsui-weather.meaning.context",
+      "itemId": "word.n5.d04.atsui-weather",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atsui-weather.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "暑いです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atsui-weather.form.gloss",
+      "itemId": "word.n5.d04.atsui-weather",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atsui-weather.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "caluroso; hace calor",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atsui-weather.form.context",
+      "itemId": "word.n5.d04.atsui-weather",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atsui-weather.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "暑いです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atsui-weather.listening.word",
+      "itemId": "word.n5.d04.atsui-weather",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atsui-weather.listening-comprehension",
+      "audioRef": "audio.n5.d04.word.atsui-weather",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "caluroso",
+        "hace calor"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atsui-weather.listening.example.ex.word.n5.d04.atsui-weather.1",
+      "itemId": "word.n5.d04.atsui-weather",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atsui-weather.listening-comprehension",
+      "audioRef": "audio.n5.d04.example.word.atsui-weather.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Hace calor."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.samui.meaning.guided",
+      "itemId": "word.n5.d04.samui",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d04.samui.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 寒い y escribe su significado.",
+      "stimulus": "寒い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.samui.meaning.isolated",
+      "itemId": "word.n5.d04.samui",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.samui.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 寒い.",
+      "stimulus": "寒い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.samui.meaning.context",
+      "itemId": "word.n5.d04.samui",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.samui.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "寒いです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.samui.form.gloss",
+      "itemId": "word.n5.d04.samui",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.samui.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "frío; hace frío",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.samui.form.context",
+      "itemId": "word.n5.d04.samui",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.samui.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "寒いです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.samui.listening.word",
+      "itemId": "word.n5.d04.samui",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.samui.listening-comprehension",
+      "audioRef": "audio.n5.d04.word.samui",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "frío",
+        "hace frío"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.samui.listening.example.ex.word.n5.d04.samui.1",
+      "itemId": "word.n5.d04.samui",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.samui.listening-comprehension",
+      "audioRef": "audio.n5.d04.example.word.samui.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Hace frío."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atsui-object.meaning.guided",
+      "itemId": "word.n5.d04.atsui-object",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d04.atsui-object.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 熱い y escribe su significado.",
+      "stimulus": "熱い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atsui-object.meaning.isolated",
+      "itemId": "word.n5.d04.atsui-object",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atsui-object.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 熱い.",
+      "stimulus": "熱い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atsui-object.meaning.context",
+      "itemId": "word.n5.d04.atsui-object",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atsui-object.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "これは熱いです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atsui-object.form.gloss",
+      "itemId": "word.n5.d04.atsui-object",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atsui-object.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "caliente al tacto",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atsui-object.form.context",
+      "itemId": "word.n5.d04.atsui-object",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atsui-object.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "これは熱いです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atsui-object.listening.word",
+      "itemId": "word.n5.d04.atsui-object",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atsui-object.listening-comprehension",
+      "audioRef": "audio.n5.d04.word.atsui-object",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "caliente al tacto"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atsui-object.listening.example.ex.word.n5.d04.atsui-object.1",
+      "itemId": "word.n5.d04.atsui-object",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atsui-object.listening-comprehension",
+      "audioRef": "audio.n5.d04.example.word.atsui-object.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Esto está caliente."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.tsumetai.meaning.guided",
+      "itemId": "word.n5.d04.tsumetai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d04.tsumetai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 冷たい y escribe su significado.",
+      "stimulus": "冷たい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.tsumetai.meaning.isolated",
+      "itemId": "word.n5.d04.tsumetai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.tsumetai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 冷たい.",
+      "stimulus": "冷たい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.tsumetai.meaning.context",
+      "itemId": "word.n5.d04.tsumetai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.tsumetai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "これは冷たいです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.tsumetai.form.gloss",
+      "itemId": "word.n5.d04.tsumetai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.tsumetai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "frío al tacto",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.tsumetai.form.context",
+      "itemId": "word.n5.d04.tsumetai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.tsumetai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "これは冷たいです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.tsumetai.listening.word",
+      "itemId": "word.n5.d04.tsumetai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.tsumetai.listening-comprehension",
+      "audioRef": "audio.n5.d04.word.tsumetai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "frío al tacto"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.tsumetai.listening.example.ex.word.n5.d04.tsumetai.1",
+      "itemId": "word.n5.d04.tsumetai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.tsumetai.listening-comprehension",
+      "audioRef": "audio.n5.d04.example.word.tsumetai.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Esto está frío."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atatakai.meaning.guided",
+      "itemId": "word.n5.d04.atatakai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d04.atatakai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 暖かい y escribe su significado.",
+      "stimulus": "暖かい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atatakai.meaning.isolated",
+      "itemId": "word.n5.d04.atatakai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atatakai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 暖かい.",
+      "stimulus": "暖かい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atatakai.meaning.context",
+      "itemId": "word.n5.d04.atatakai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atatakai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "家は暖かいです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atatakai.form.gloss",
+      "itemId": "word.n5.d04.atatakai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atatakai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cálido; templado",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atatakai.form.context",
+      "itemId": "word.n5.d04.atatakai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atatakai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "家は暖かいです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atatakai.listening.word",
+      "itemId": "word.n5.d04.atatakai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atatakai.listening-comprehension",
+      "audioRef": "audio.n5.d04.word.atatakai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cálido",
+        "templado"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.atatakai.listening.example.ex.word.n5.d04.atatakai.1",
+      "itemId": "word.n5.d04.atatakai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.atatakai.listening-comprehension",
+      "audioRef": "audio.n5.d04.example.word.atatakai.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "La casa es cálida."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d04.atsui-weather.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.atsui-weather",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d04.atsui-weather."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d04.atsui-weather."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.atsui-weather."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.atsui-weather.written-form-production",
+      "itemId": "word.n5.d04.atsui-weather",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.atsui-weather.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 暑い antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.atsui-weather.listening-comprehension",
+      "itemId": "word.n5.d04.atsui-weather",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.atsui-weather.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 暑い antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.samui.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.samui",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d04.samui."
+        },
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mu antes de word.n5.d04.samui."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.samui."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.samui.written-form-production",
+      "itemId": "word.n5.d04.samui",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.samui.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 寒い antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.samui.listening-comprehension",
+      "itemId": "word.n5.d04.samui",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.samui.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 寒い antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.atsui-object.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.atsui-object",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d04.atsui-object."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d04.atsui-object."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.atsui-object."
+        },
+        {
+          "objectiveId": "obj.word.n5.kore.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.kore antes de word.n5.d04.atsui-object."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d04.atsui-object."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.atsui-object.written-form-production",
+      "itemId": "word.n5.d04.atsui-object",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.atsui-object.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 熱い antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.atsui-object.listening-comprehension",
+      "itemId": "word.n5.d04.atsui-object",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.atsui-object.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 熱い antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.tsumetai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.tsumetai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d04.tsumetai."
+        },
+        {
+          "objectiveId": "obj.kana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.me antes de word.n5.d04.tsumetai."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d04.tsumetai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.tsumetai."
+        },
+        {
+          "objectiveId": "obj.word.n5.kore.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.kore antes de word.n5.d04.tsumetai."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d04.tsumetai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.tsumetai.written-form-production",
+      "itemId": "word.n5.d04.tsumetai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.tsumetai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 冷たい antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.tsumetai.listening-comprehension",
+      "itemId": "word.n5.d04.tsumetai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.tsumetai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 冷たい antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.atatakai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.atatakai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d04.atatakai."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d04.atatakai."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d04.atatakai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.atatakai."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.ie antes de word.n5.d04.atatakai."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d04.atatakai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.atatakai.written-form-production",
+      "itemId": "word.n5.d04.atatakai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.atatakai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 暖かい antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.atatakai.listening-comprehension",
+      "itemId": "word.n5.d04.atatakai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.atatakai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 暖かい antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d04.l04",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1343460",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 暑い; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 寒い; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 熱い; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 冷たい; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 暖かい; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d04.l04.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto."
+        ],
+        "itemIds": [
+          "word.n5.d04.atsui-weather",
+          "word.n5.d04.samui",
+          "word.n5.d04.atsui-object"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d04.atsui-weather.lexical-meaning-retrieval",
+          "obj.word.n5.d04.atsui-weather.written-form-production",
+          "obj.word.n5.d04.atsui-weather.listening-comprehension",
+          "obj.word.n5.d04.samui.lexical-meaning-retrieval",
+          "obj.word.n5.d04.samui.written-form-production",
+          "obj.word.n5.d04.samui.listening-comprehension",
+          "obj.word.n5.d04.atsui-object.lexical-meaning-retrieval",
+          "obj.word.n5.d04.atsui-object.written-form-production",
+          "obj.word.n5.d04.atsui-object.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d04.atsui-weather.1",
+            "itemId": "word.n5.d04.atsui-weather",
+            "context": "暑いです。",
+            "note": "Hace calor.",
+            "segments": [
+              "暑い",
+              "です"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d04.samui.1",
+            "itemId": "word.n5.d04.samui",
+            "context": "寒いです。",
+            "note": "Hace frío.",
+            "segments": [
+              "寒い",
+              "です"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d04.atsui-object.1",
+            "itemId": "word.n5.d04.atsui-object",
+            "context": "これは熱いです。",
+            "note": "Esto está caliente.",
+            "segments": [
+              "これ",
+              "は",
+              "熱い",
+              "です"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d04.l04.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto."
+        ],
+        "itemIds": [
+          "word.n5.d04.tsumetai",
+          "word.n5.d04.atatakai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d04.tsumetai.lexical-meaning-retrieval",
+          "obj.word.n5.d04.tsumetai.written-form-production",
+          "obj.word.n5.d04.tsumetai.listening-comprehension",
+          "obj.word.n5.d04.atatakai.lexical-meaning-retrieval",
+          "obj.word.n5.d04.atatakai.written-form-production",
+          "obj.word.n5.d04.atatakai.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d04.tsumetai.1",
+            "itemId": "word.n5.d04.tsumetai",
+            "context": "これは冷たいです。",
+            "note": "Esto está frío.",
+            "segments": [
+              "これ",
+              "は",
+              "冷たい",
+              "です"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d04.atatakai.1",
+            "itemId": "word.n5.d04.atatakai",
+            "context": "家は暖かいです。",
+            "note": "La casa es cálida.",
+            "segments": [
+              "家",
+              "は",
+              "暖かい",
+              "です"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
