@@ -1,0 +1,9 @@
+.open-response-card .open-response-prompt { margin-bottom: 24px; }
+.open-response-card .open-response-prompt > p { white-space: pre-wrap; }
+.open-response-card .open-response-prompt h2[lang="ja"] { white-space: pre-wrap; line-height: 1.8; }
+.open-response-answer { min-height: 8rem; resize: vertical; line-height: 1.8; }
+.open-response-answer:focus-visible { outline: 3px solid var(--tblr-primary); outline-offset: 2px; }
+.open-response-status { display: grid; gap: 12px; }
+.open-response-status h2, .open-response-status p { margin: 0; }
+.open-response-submission { display: grid; gap: 8px; padding: 16px; border: 1px solid var(--tblr-border-color); border-radius: 6px; background: var(--tblr-bg-surface-secondary); white-space: pre-wrap; overflow-wrap: anywhere; }
+.open-response-submission [lang="ja"] { line-height: 1.8; }

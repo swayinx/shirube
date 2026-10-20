@@ -1,3 +1,4 @@
+import themeContract from '../theme-contract.json';
 import { units, questionFor, unitFor, type Unit } from './content';
 import { responseSpec, type InputMode } from './study-contract';
 import { validPendingLatin, type PendingLatinBuffer } from './input-conversion';
@@ -9,7 +10,7 @@ export type Feedback = { outcome: Outcome; independent: boolean; text: string };
 export type Session = { unitId: string; phase: 'explanation' | 'guided' | 'independent' | 'complete'; index: number; response: string; inputMode?: InputMode; pendingLatin?: PendingLatinBuffer; helped: boolean; played: boolean; feedback: Feedback | null; reviewQuestionId: string | null };
 export type Snapshot = { schemaVersion: 1; profileId: string; revision: number; events: Attempt[]; session: Session; resume: Session | null; theme: string };
 export const freshSession = (unitId = units[0].id): Session => ({ unitId, phase: 'explanation', index: 0, response: '', helped: false, played: false, feedback: null, reviewQuestionId: null });
-export const freshSnapshot = (): Snapshot => ({ schemaVersion: 1, profileId: crypto.randomUUID(), revision: 0, events: [], session: freshSession(), resume: null, theme: 'papel' });
+export const freshSnapshot = (): Snapshot => ({ schemaVersion: 1, profileId: crypto.randomUUID(), revision: 0, events: [], session: freshSession(), resume: null, theme: themeContract.defaultThemeId });
 export function normalize(value: string) {
   // No elimina partículas, negación, kana pequeños ni vocales largas.
   return value.normalize('NFC').trim().replace(/[。.!！?？]$/u, '').replace(/[\s\u3000]+/gu, '').toLocaleLowerCase('es');
