@@ -1,6 +1,6 @@
 # RECORRIDO-01 · Unidades reales y recorrido curricular
 
-**Estado:** catálogo, proyección e interfaz integrados/comprobados para 33 unidades draft y 37 partes; portadas seleccionadas en preview o explícitamente pendientes. Aprobación humana pendiente. No acredita revisión curricular ni dominio. Actualizado el 18/10/2026.
+**Estado:** catálogo, proyección e interfaz integrados/comprobados para 57 unidades draft y 136 partes; portadas seleccionadas en preview o explícitamente pendientes. Aprobación humana pendiente. No acredita revisión curricular ni dominio. Actualizado el 20/10/2026.
 
 ### Identidad y nombres homónimos en controles
 
@@ -53,12 +53,19 @@ Los repasos salen en `reviews`, fuera de las unidades. No agregan una unidad edi
 - Editar descripciones, `coverTone`, partes, alcances, IDs de origen, hrefs y requisitos solo en `src/course/catalog.ts`. No editar estas declaraciones en componentes.
 - Para añadir/quitar una lección, actualizar `DidacticUnit.lessons`, la parte correspondiente, objetivos y el orden editorial según el caso. No colocar una ruta de repaso en una unidad.
 - Conservar `catalogVersion: 'shirube-course-demo-v2'` y los IDs existentes; este read-model no cambia sesión ni respuestas.
-- Verificar `node src/course/validate-catalog.mjs` y `node scripts/check-course-route.mjs`. El primero informa contrato/catalogo/ruta inicial; el segundo cubre proyección con sesiones vacías, intentos apoyados, checkpoints, repetición/pausa con finalización histórica preservada, parte K, repasos separados y catálogo inválido.
+- Verificar `node src/course/validate-catalog.mjs` y `node scripts/check-course-route.mjs`. El primero informa contrato/catalogo/ruta inicial; el segundo cubre proyección con sesiones vacías, intentos apoyados, checkpoints, repetición/pausa con finalización histórica preservada, partes generadas `partial`/`planned` contrastadas con la fuente, repasos separados y catálogo inválido.
 - Para producir la interfaz, consumir `courseRoute` desde el componente de recorrido; no recalcular evidencia ni ordenar capítulos en UI.
+
+**Evidencia de D03 (2026-10-20).** `npm run check:course-route` pasa con 57
+unidades y 136 partes. Se corrigió la guardia genérica para comprobar el estado
+proyectado de cada parte generada: con lecciones enlazadas corresponde `partial`,
+sin ellas `planned`; las unidades nuevas siguen en borrador y las partes se
+contrastan con los datos fuente del lote. Así se conservan los seis apartados
+editoriales de D03 sin lección como pendientes, sin excepciones por dominio.
 
 ## Límites actuales
 
-Las 33 unidades y sus objetivos siguen draft, las revisiones editoriales están pendientes y el acceso configurado en app es preview. Las partes parciales no certifican cobertura de un capítulo; la fuente histórica F.02.1/.2 sigue planeada y F.02.3/.4 contienen alcances acotados. F.03.2 cubre solo la parte K de su muestra. La ficha del [lote kana](../plan-curso-final/lote-kana-extension.md) detalla los límites restantes de F.04/F.05.
+Las 57 unidades y sus objetivos siguen draft, las revisiones editoriales están pendientes y el acceso configurado en app es preview. Las partes parciales no certifican cobertura de un capítulo; la fuente histórica F.02.1/.2 sigue planeada y F.02.3/.4 contienen alcances acotados. F.03.2 cubre solo la parte K de su muestra. La ficha del [lote kana](../plan-curso-final/lote-kana-extension.md) detalla los límites restantes de F.04/F.05.
 
 No hay porcentaje de dominio, calendario, vencimientos ni selector de memoria en esta proyección. La unicidad de IDs no prueba distinción visual de cubiertas; la [inspección técnica de portadas](../plan-curso-final/revision-portadas-iniciales.md) documenta las obras y sus límites, sin aprobación humana ni revisión japonesa.
 

@@ -1,0 +1,1478 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d03.l03",
+  "lessonContent": {
+    "intro": "Compara los parentescos uno por uno con las formas colectivas.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d03.kodomo",
+      "form": "子供",
+      "reading": "こども",
+      "meaning": "niño",
+      "meanings": [
+        "niño",
+        "niña",
+        "niños"
+      ],
+      "forms": [
+        "こども"
+      ],
+      "context": "Persona en la infancia; 供 queda como exposición.",
+      "source": "JMdict:1307850 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.ane",
+      "form": "姉",
+      "reading": "あね",
+      "meaning": "hermana mayor",
+      "meanings": [
+        "hermana mayor"
+      ],
+      "forms": [
+        "あね"
+      ],
+      "context": "Forma habitual al hablar de la propia hermana mayor.",
+      "source": "JMdict:1307630 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.otouto",
+      "form": "弟",
+      "reading": "おとうと",
+      "meaning": "hermano menor",
+      "meanings": [
+        "hermano menor"
+      ],
+      "forms": [
+        "おとうと"
+      ],
+      "context": "Forma habitual al hablar del propio hermano menor.",
+      "source": "JMdict:1581930 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.imouto",
+      "form": "妹",
+      "reading": "いもうと",
+      "meaning": "hermana menor",
+      "meanings": [
+        "hermana menor"
+      ],
+      "forms": [
+        "いもうと"
+      ],
+      "context": "Forma habitual al hablar de la propia hermana menor.",
+      "source": "JMdict:1524590 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.kyoudai",
+      "form": "兄弟",
+      "reading": "きょうだい",
+      "meaning": "hermanos",
+      "meanings": [
+        "hermanos",
+        "hermanos y hermanas"
+      ],
+      "forms": [
+        "きょうだい"
+      ],
+      "context": "Puede referirse al conjunto de hermanos y hermanas.",
+      "source": "JMdict:1249960 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.shimai",
+      "form": "姉妹",
+      "reading": "しまい",
+      "meaning": "hermanas",
+      "meanings": [
+        "hermanas"
+      ],
+      "forms": [
+        "しまい"
+      ],
+      "context": "Conjunto de hermanas.",
+      "source": "JMdict:1579490 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d03.kodomo.meaning.guided",
+      "itemId": "word.n5.d03.kodomo",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.kodomo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 子供 y escribe su significado.",
+      "stimulus": "子供",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kodomo.meaning.isolated",
+      "itemId": "word.n5.d03.kodomo",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kodomo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 子供.",
+      "stimulus": "子供",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kodomo.meaning.context",
+      "itemId": "word.n5.d03.kodomo",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kodomo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "子供",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kodomo.form.gloss",
+      "itemId": "word.n5.d03.kodomo",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kodomo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "niño",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kodomo.form.context",
+      "itemId": "word.n5.d03.kodomo",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kodomo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "子供",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kodomo.reading.guided",
+      "itemId": "word.n5.d03.kodomo",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.kodomo.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "子供",
+      "acceptedAnswers": [
+        "こども"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kodomo.reading.isolated",
+      "itemId": "word.n5.d03.kodomo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kodomo.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "子供",
+      "acceptedAnswers": [
+        "こども"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kodomo.reading.context",
+      "itemId": "word.n5.d03.kodomo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kodomo.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "子供",
+      "acceptedAnswers": [
+        "こども"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kodomo.listening.word",
+      "itemId": "word.n5.d03.kodomo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kodomo.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.kodomo",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "niño",
+        "niña",
+        "niños"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kodomo.listening.example.ex.word.n5.d03.kodomo.1",
+      "itemId": "word.n5.d03.kodomo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kodomo.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.kodomo",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "niño"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.ane.meaning.guided",
+      "itemId": "word.n5.d03.ane",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.ane.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 姉 y escribe su significado.",
+      "stimulus": "姉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.ane.meaning.isolated",
+      "itemId": "word.n5.d03.ane",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.ane.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 姉.",
+      "stimulus": "姉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.ane.meaning.context",
+      "itemId": "word.n5.d03.ane",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.ane.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "姉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.ane.form.gloss",
+      "itemId": "word.n5.d03.ane",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.ane.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "hermana mayor",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.ane.form.context",
+      "itemId": "word.n5.d03.ane",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.ane.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "姉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.ane.listening.word",
+      "itemId": "word.n5.d03.ane",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.ane.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.ane",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "hermana mayor"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.ane.listening.example.ex.word.n5.d03.ane.1",
+      "itemId": "word.n5.d03.ane",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.ane.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.ane",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "hermana mayor"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.otouto.meaning.guided",
+      "itemId": "word.n5.d03.otouto",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.otouto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 弟 y escribe su significado.",
+      "stimulus": "弟",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.otouto.meaning.isolated",
+      "itemId": "word.n5.d03.otouto",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.otouto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 弟.",
+      "stimulus": "弟",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.otouto.meaning.context",
+      "itemId": "word.n5.d03.otouto",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.otouto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "弟",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.otouto.form.gloss",
+      "itemId": "word.n5.d03.otouto",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.otouto.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "hermano menor",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.otouto.form.context",
+      "itemId": "word.n5.d03.otouto",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.otouto.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "弟",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.otouto.listening.word",
+      "itemId": "word.n5.d03.otouto",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.otouto.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.otouto",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "hermano menor"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.otouto.listening.example.ex.word.n5.d03.otouto.1",
+      "itemId": "word.n5.d03.otouto",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.otouto.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.otouto",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "hermano menor"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.imouto.meaning.guided",
+      "itemId": "word.n5.d03.imouto",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.imouto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 妹 y escribe su significado.",
+      "stimulus": "妹",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.imouto.meaning.isolated",
+      "itemId": "word.n5.d03.imouto",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.imouto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 妹.",
+      "stimulus": "妹",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.imouto.meaning.context",
+      "itemId": "word.n5.d03.imouto",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.imouto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "妹",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.imouto.form.gloss",
+      "itemId": "word.n5.d03.imouto",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.imouto.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "hermana menor",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.imouto.form.context",
+      "itemId": "word.n5.d03.imouto",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.imouto.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "妹",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.imouto.listening.word",
+      "itemId": "word.n5.d03.imouto",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.imouto.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.imouto",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "hermana menor"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.imouto.listening.example.ex.word.n5.d03.imouto.1",
+      "itemId": "word.n5.d03.imouto",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.imouto.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.imouto",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "hermana menor"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kyoudai.meaning.guided",
+      "itemId": "word.n5.d03.kyoudai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.kyoudai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 兄弟 y escribe su significado.",
+      "stimulus": "兄弟",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kyoudai.meaning.isolated",
+      "itemId": "word.n5.d03.kyoudai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kyoudai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 兄弟.",
+      "stimulus": "兄弟",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kyoudai.meaning.context",
+      "itemId": "word.n5.d03.kyoudai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kyoudai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "兄弟",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kyoudai.form.gloss",
+      "itemId": "word.n5.d03.kyoudai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kyoudai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "hermanos",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kyoudai.form.context",
+      "itemId": "word.n5.d03.kyoudai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kyoudai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "兄弟",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kyoudai.listening.word",
+      "itemId": "word.n5.d03.kyoudai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kyoudai.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.kyoudai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "hermanos",
+        "hermanos y hermanas"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kyoudai.listening.example.ex.word.n5.d03.kyoudai.1",
+      "itemId": "word.n5.d03.kyoudai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kyoudai.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.kyoudai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "hermanos"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.shimai.meaning.guided",
+      "itemId": "word.n5.d03.shimai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.shimai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 姉妹 y escribe su significado.",
+      "stimulus": "姉妹",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.shimai.meaning.isolated",
+      "itemId": "word.n5.d03.shimai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.shimai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 姉妹.",
+      "stimulus": "姉妹",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.shimai.meaning.context",
+      "itemId": "word.n5.d03.shimai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.shimai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "姉妹",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.shimai.form.gloss",
+      "itemId": "word.n5.d03.shimai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.shimai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "hermanas",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.shimai.form.context",
+      "itemId": "word.n5.d03.shimai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.shimai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "姉妹",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.shimai.listening.word",
+      "itemId": "word.n5.d03.shimai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.shimai.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.shimai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "hermanas"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.shimai.listening.example.ex.word.n5.d03.shimai.1",
+      "itemId": "word.n5.d03.shimai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.shimai.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.shimai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "hermanas"
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d03.kodomo.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.kodomo",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d03.kodomo."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d03.kodomo."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n5.d03.kodomo."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.ko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.ko antes de word.n5.d03.kodomo."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.kodomo.written-form-production",
+      "itemId": "word.n5.d03.kodomo",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.kodomo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 子供 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.kodomo.kana-structure-retrieval",
+      "itemId": "word.n5.d03.kodomo",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d03.kodomo."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d03.kodomo."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n5.d03.kodomo."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.ko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.ko antes de word.n5.d03.kodomo."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.kodomo.listening-comprehension",
+      "itemId": "word.n5.d03.kodomo",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.kodomo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 子供 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.ane.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.ane",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d03.ane."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de word.n5.d03.ane."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.ane.written-form-production",
+      "itemId": "word.n5.d03.ane",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.ane.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 姉 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.ane.listening-comprehension",
+      "itemId": "word.n5.d03.ane",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.ane.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 姉 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.otouto.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.otouto",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d03.otouto."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d03.otouto."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d03.otouto."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.otouto.written-form-production",
+      "itemId": "word.n5.d03.otouto",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.otouto.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 弟 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.otouto.listening-comprehension",
+      "itemId": "word.n5.d03.otouto",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.otouto.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 弟 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.imouto.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.imouto",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.imouto."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n5.d03.imouto."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d03.imouto."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d03.imouto."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.imouto.written-form-production",
+      "itemId": "word.n5.d03.imouto",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.imouto.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 妹 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.imouto.listening-comprehension",
+      "itemId": "word.n5.d03.imouto",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.imouto.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 妹 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.kyoudai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.kyoudai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.kyo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.kyo antes de word.n5.d03.kyoudai."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d03.kyoudai."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.da antes de word.n5.d03.kyoudai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.kyoudai."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.ani.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.ani antes de word.n5.d03.kyoudai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.kyoudai.written-form-production",
+      "itemId": "word.n5.d03.kyoudai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.kyoudai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 兄弟 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.kyoudai.listening-comprehension",
+      "itemId": "word.n5.d03.kyoudai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.kyoudai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 兄弟 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.shimai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.shimai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d03.shimai."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d03.shimai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.shimai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.shimai.written-form-production",
+      "itemId": "word.n5.d03.shimai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.shimai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 姉妹 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.shimai.listening-comprehension",
+      "itemId": "word.n5.d03.shimai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.shimai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 姉妹 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d03.l03",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1307850",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 子供; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 姉; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 弟; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 妹; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 兄弟; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 姉妹; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d03.l03.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Persona en la infancia; 供 queda como exposición.",
+          "Forma habitual al hablar de la propia hermana mayor.",
+          "Forma habitual al hablar del propio hermano menor."
+        ],
+        "itemIds": [
+          "word.n5.d03.kodomo",
+          "word.n5.d03.ane",
+          "word.n5.d03.otouto"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d03.kodomo.lexical-meaning-retrieval",
+          "obj.word.n5.d03.kodomo.written-form-production",
+          "obj.word.n5.d03.kodomo.kana-structure-retrieval",
+          "obj.word.n5.d03.kodomo.listening-comprehension",
+          "obj.word.n5.d03.ane.lexical-meaning-retrieval",
+          "obj.word.n5.d03.ane.written-form-production",
+          "obj.word.n5.d03.ane.listening-comprehension",
+          "obj.word.n5.d03.otouto.lexical-meaning-retrieval",
+          "obj.word.n5.d03.otouto.written-form-production",
+          "obj.word.n5.d03.otouto.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d03.kodomo.1",
+            "itemId": "word.n5.d03.kodomo",
+            "context": "子供",
+            "note": "niño",
+            "segments": [
+              "子供"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.ane.1",
+            "itemId": "word.n5.d03.ane",
+            "context": "姉",
+            "note": "hermana mayor",
+            "segments": [
+              "姉"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.otouto.1",
+            "itemId": "word.n5.d03.otouto",
+            "context": "弟",
+            "note": "hermano menor",
+            "segments": [
+              "弟"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d03.l03.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Forma habitual al hablar de la propia hermana menor.",
+          "Puede referirse al conjunto de hermanos y hermanas.",
+          "Conjunto de hermanas."
+        ],
+        "itemIds": [
+          "word.n5.d03.imouto",
+          "word.n5.d03.kyoudai",
+          "word.n5.d03.shimai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d03.imouto.lexical-meaning-retrieval",
+          "obj.word.n5.d03.imouto.written-form-production",
+          "obj.word.n5.d03.imouto.listening-comprehension",
+          "obj.word.n5.d03.kyoudai.lexical-meaning-retrieval",
+          "obj.word.n5.d03.kyoudai.written-form-production",
+          "obj.word.n5.d03.kyoudai.listening-comprehension",
+          "obj.word.n5.d03.shimai.lexical-meaning-retrieval",
+          "obj.word.n5.d03.shimai.written-form-production",
+          "obj.word.n5.d03.shimai.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d03.imouto.1",
+            "itemId": "word.n5.d03.imouto",
+            "context": "妹",
+            "note": "hermana menor",
+            "segments": [
+              "妹"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.kyoudai.1",
+            "itemId": "word.n5.d03.kyoudai",
+            "context": "兄弟",
+            "note": "hermanos",
+            "segments": [
+              "兄弟"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.shimai.1",
+            "itemId": "word.n5.d03.shimai",
+            "context": "姉妹",
+            "note": "hermanas",
+            "segments": [
+              "姉妹"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

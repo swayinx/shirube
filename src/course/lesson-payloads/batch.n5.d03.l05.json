@@ -1,0 +1,1534 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d03.l05",
+  "lessonContent": {
+    "intro": "Lee los términos según el rol escolar y la relación entre las personas, no solo por edad.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d03.sensei",
+      "form": "先生",
+      "reading": "せんせい",
+      "meaning": "docente",
+      "meanings": [
+        "docente",
+        "profesor",
+        "profesora"
+      ],
+      "forms": [
+        "せんせい"
+      ],
+      "context": "先生 también funciona como tratamiento respetuoso; no equivale siempre a una profesión.",
+      "source": "JMdict:1387990 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.gakusei",
+      "form": "学生",
+      "reading": "がくせい",
+      "meaning": "estudiante",
+      "meanings": [
+        "estudiante"
+      ],
+      "forms": [
+        "がくせい"
+      ],
+      "context": "La entrada consultada destaca el uso para estudiantes universitarios.",
+      "source": "JMdict:1206900 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.seito",
+      "form": "生徒",
+      "reading": "せいと",
+      "meaning": "alumno o alumna",
+      "meanings": [
+        "alumno",
+        "alumna",
+        "estudiante"
+      ],
+      "forms": [
+        "せいと"
+      ],
+      "context": "Se usa para alumnado escolar; se contrasta con 学生.",
+      "source": "JMdict:1379380 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.senpai",
+      "form": "先輩",
+      "reading": "せんぱい",
+      "meaning": "persona con más antigüedad",
+      "meanings": [
+        "persona con más antigüedad",
+        "compañero de curso superior"
+      ],
+      "forms": [
+        "せんぱい"
+      ],
+      "context": "Relación de antigüedad en un grupo; no indica necesariamente edad.",
+      "source": "JMdict:1388410 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.kouhai",
+      "form": "後輩",
+      "reading": "こうはい",
+      "meaning": "persona de menor antigüedad",
+      "meanings": [
+        "persona de menor antigüedad",
+        "compañero de curso inferior"
+      ],
+      "forms": [
+        "こうはい"
+      ],
+      "context": "Relación de menor antigüedad en escuela o trabajo; no indica necesariamente edad.",
+      "source": "JMdict:1270010 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d03.sensei.meaning.guided",
+      "itemId": "word.n5.d03.sensei",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.sensei.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 先生 y escribe su significado.",
+      "stimulus": "先生",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.sensei.meaning.isolated",
+      "itemId": "word.n5.d03.sensei",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.sensei.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 先生.",
+      "stimulus": "先生",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.sensei.meaning.context",
+      "itemId": "word.n5.d03.sensei",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.sensei.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "先生",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.sensei.form.gloss",
+      "itemId": "word.n5.d03.sensei",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.sensei.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "docente",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.sensei.form.context",
+      "itemId": "word.n5.d03.sensei",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.sensei.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "先生",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.sensei.reading.guided",
+      "itemId": "word.n5.d03.sensei",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.sensei.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "先生",
+      "acceptedAnswers": [
+        "せんせい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.sensei.reading.isolated",
+      "itemId": "word.n5.d03.sensei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.sensei.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "先生",
+      "acceptedAnswers": [
+        "せんせい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.sensei.reading.context",
+      "itemId": "word.n5.d03.sensei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.sensei.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "先生",
+      "acceptedAnswers": [
+        "せんせい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.sensei.listening.word",
+      "itemId": "word.n5.d03.sensei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.sensei.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.sensei",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "docente",
+        "profesor",
+        "profesora"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.sensei.listening.example.ex.word.n5.d03.sensei.1",
+      "itemId": "word.n5.d03.sensei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.sensei.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.sensei",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "docente"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.gakusei.meaning.guided",
+      "itemId": "word.n5.d03.gakusei",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.gakusei.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 学生 y escribe su significado.",
+      "stimulus": "学生",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.gakusei.meaning.isolated",
+      "itemId": "word.n5.d03.gakusei",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.gakusei.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 学生.",
+      "stimulus": "学生",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.gakusei.meaning.context",
+      "itemId": "word.n5.d03.gakusei",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.gakusei.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "学生",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.gakusei.form.gloss",
+      "itemId": "word.n5.d03.gakusei",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.gakusei.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "estudiante",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.gakusei.form.context",
+      "itemId": "word.n5.d03.gakusei",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.gakusei.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "学生",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.gakusei.reading.guided",
+      "itemId": "word.n5.d03.gakusei",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.gakusei.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "学生",
+      "acceptedAnswers": [
+        "がくせい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.gakusei.reading.isolated",
+      "itemId": "word.n5.d03.gakusei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.gakusei.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "学生",
+      "acceptedAnswers": [
+        "がくせい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.gakusei.reading.context",
+      "itemId": "word.n5.d03.gakusei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.gakusei.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "学生",
+      "acceptedAnswers": [
+        "がくせい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.gakusei.listening.word",
+      "itemId": "word.n5.d03.gakusei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.gakusei.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.gakusei",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "estudiante"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.gakusei.listening.example.ex.word.n5.d03.gakusei.1",
+      "itemId": "word.n5.d03.gakusei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.gakusei.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.gakusei",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "estudiante"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.seito.meaning.guided",
+      "itemId": "word.n5.d03.seito",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.seito.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 生徒 y escribe su significado.",
+      "stimulus": "生徒",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.seito.meaning.isolated",
+      "itemId": "word.n5.d03.seito",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.seito.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 生徒.",
+      "stimulus": "生徒",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.seito.meaning.context",
+      "itemId": "word.n5.d03.seito",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.seito.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "生徒",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.seito.form.gloss",
+      "itemId": "word.n5.d03.seito",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.seito.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "alumno o alumna",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.seito.form.context",
+      "itemId": "word.n5.d03.seito",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.seito.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "生徒",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.seito.reading.guided",
+      "itemId": "word.n5.d03.seito",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.seito.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "生徒",
+      "acceptedAnswers": [
+        "せいと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.seito.reading.isolated",
+      "itemId": "word.n5.d03.seito",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.seito.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "生徒",
+      "acceptedAnswers": [
+        "せいと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.seito.reading.context",
+      "itemId": "word.n5.d03.seito",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.seito.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "生徒",
+      "acceptedAnswers": [
+        "せいと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.seito.listening.word",
+      "itemId": "word.n5.d03.seito",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.seito.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.seito",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "alumno",
+        "alumna",
+        "estudiante"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.seito.listening.example.ex.word.n5.d03.seito.1",
+      "itemId": "word.n5.d03.seito",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.seito.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.seito",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "alumno o alumna"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.senpai.meaning.guided",
+      "itemId": "word.n5.d03.senpai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.senpai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 先輩 y escribe su significado.",
+      "stimulus": "先輩",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.senpai.meaning.isolated",
+      "itemId": "word.n5.d03.senpai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.senpai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 先輩.",
+      "stimulus": "先輩",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.senpai.meaning.context",
+      "itemId": "word.n5.d03.senpai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.senpai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "先輩",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.senpai.form.gloss",
+      "itemId": "word.n5.d03.senpai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.senpai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "persona con más antigüedad",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.senpai.form.context",
+      "itemId": "word.n5.d03.senpai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.senpai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "先輩",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.senpai.reading.guided",
+      "itemId": "word.n5.d03.senpai",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.senpai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "先輩",
+      "acceptedAnswers": [
+        "せんぱい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.senpai.reading.isolated",
+      "itemId": "word.n5.d03.senpai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.senpai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "先輩",
+      "acceptedAnswers": [
+        "せんぱい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.senpai.reading.context",
+      "itemId": "word.n5.d03.senpai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.senpai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "先輩",
+      "acceptedAnswers": [
+        "せんぱい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.senpai.listening.word",
+      "itemId": "word.n5.d03.senpai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.senpai.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.senpai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "persona con más antigüedad",
+        "compañero de curso superior"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.senpai.listening.example.ex.word.n5.d03.senpai.1",
+      "itemId": "word.n5.d03.senpai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.senpai.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.senpai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "persona con más antigüedad"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kouhai.meaning.guided",
+      "itemId": "word.n5.d03.kouhai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.kouhai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 後輩 y escribe su significado.",
+      "stimulus": "後輩",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kouhai.meaning.isolated",
+      "itemId": "word.n5.d03.kouhai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kouhai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 後輩.",
+      "stimulus": "後輩",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kouhai.meaning.context",
+      "itemId": "word.n5.d03.kouhai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kouhai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "後輩",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kouhai.form.gloss",
+      "itemId": "word.n5.d03.kouhai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kouhai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "persona de menor antigüedad",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kouhai.form.context",
+      "itemId": "word.n5.d03.kouhai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kouhai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "後輩",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kouhai.listening.word",
+      "itemId": "word.n5.d03.kouhai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kouhai.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.kouhai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "persona de menor antigüedad",
+        "compañero de curso inferior"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.kouhai.listening.example.ex.word.n5.d03.kouhai.1",
+      "itemId": "word.n5.d03.kouhai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.kouhai.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.kouhai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "persona de menor antigüedad"
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d03.sensei.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.sensei",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d03.sensei."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.sensei."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.sensei."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.sensei.written-form-production",
+      "itemId": "word.n5.d03.sensei",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.sensei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 先生 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.sensei.kana-structure-retrieval",
+      "itemId": "word.n5.d03.sensei",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d03.sensei."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.sensei."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.sensei."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.sensei.listening-comprehension",
+      "itemId": "word.n5.d03.sensei",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.sensei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 先生 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.gakusei.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.gakusei",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d03.gakusei."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d03.gakusei."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d03.gakusei."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.gakusei."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.gakusei.written-form-production",
+      "itemId": "word.n5.d03.gakusei",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.gakusei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 学生 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.gakusei.kana-structure-retrieval",
+      "itemId": "word.n5.d03.gakusei",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d03.gakusei."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d03.gakusei."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d03.gakusei."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.gakusei."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.gakusei.listening-comprehension",
+      "itemId": "word.n5.d03.gakusei",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.gakusei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 学生 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.seito.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.seito",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d03.seito."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.seito."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d03.seito."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.seito.written-form-production",
+      "itemId": "word.n5.d03.seito",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.seito.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 生徒 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.seito.kana-structure-retrieval",
+      "itemId": "word.n5.d03.seito",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d03.seito."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.seito."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d03.seito."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.seito.listening-comprehension",
+      "itemId": "word.n5.d03.seito",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.seito.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 生徒 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.senpai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.senpai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d03.senpai."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.senpai."
+        },
+        {
+          "objectiveId": "obj.kana.pa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pa antes de word.n5.d03.senpai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.senpai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.senpai.written-form-production",
+      "itemId": "word.n5.d03.senpai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.senpai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 先輩 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.senpai.kana-structure-retrieval",
+      "itemId": "word.n5.d03.senpai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d03.senpai."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.senpai."
+        },
+        {
+          "objectiveId": "obj.kana.pa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pa antes de word.n5.d03.senpai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.senpai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.senpai.listening-comprehension",
+      "itemId": "word.n5.d03.senpai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.senpai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 先輩 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.kouhai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.kouhai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d03.kouhai."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d03.kouhai."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d03.kouhai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.kouhai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.kouhai.written-form-production",
+      "itemId": "word.n5.d03.kouhai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.kouhai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 後輩 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.kouhai.listening-comprehension",
+      "itemId": "word.n5.d03.kouhai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.kouhai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 後輩 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d03.l05",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1387990",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 先生; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 学生; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 生徒; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 先輩; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 後輩; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d03.l05.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "先生 también funciona como tratamiento respetuoso; no equivale siempre a una profesión.",
+          "La entrada consultada destaca el uso para estudiantes universitarios.",
+          "Se usa para alumnado escolar; se contrasta con 学生."
+        ],
+        "itemIds": [
+          "word.n5.d03.sensei",
+          "word.n5.d03.gakusei",
+          "word.n5.d03.seito"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d03.sensei.lexical-meaning-retrieval",
+          "obj.word.n5.d03.sensei.written-form-production",
+          "obj.word.n5.d03.sensei.kana-structure-retrieval",
+          "obj.word.n5.d03.sensei.listening-comprehension",
+          "obj.word.n5.d03.gakusei.lexical-meaning-retrieval",
+          "obj.word.n5.d03.gakusei.written-form-production",
+          "obj.word.n5.d03.gakusei.kana-structure-retrieval",
+          "obj.word.n5.d03.gakusei.listening-comprehension",
+          "obj.word.n5.d03.seito.lexical-meaning-retrieval",
+          "obj.word.n5.d03.seito.written-form-production",
+          "obj.word.n5.d03.seito.kana-structure-retrieval",
+          "obj.word.n5.d03.seito.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d03.sensei.1",
+            "itemId": "word.n5.d03.sensei",
+            "context": "先生",
+            "note": "docente",
+            "segments": [
+              "先生"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.gakusei.1",
+            "itemId": "word.n5.d03.gakusei",
+            "context": "学生",
+            "note": "estudiante",
+            "segments": [
+              "学生"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.seito.1",
+            "itemId": "word.n5.d03.seito",
+            "context": "生徒",
+            "note": "alumno o alumna",
+            "segments": [
+              "生徒"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d03.l05.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Relación de antigüedad en un grupo; no indica necesariamente edad.",
+          "Relación de menor antigüedad en escuela o trabajo; no indica necesariamente edad."
+        ],
+        "itemIds": [
+          "word.n5.d03.senpai",
+          "word.n5.d03.kouhai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d03.senpai.lexical-meaning-retrieval",
+          "obj.word.n5.d03.senpai.written-form-production",
+          "obj.word.n5.d03.senpai.kana-structure-retrieval",
+          "obj.word.n5.d03.senpai.listening-comprehension",
+          "obj.word.n5.d03.kouhai.lexical-meaning-retrieval",
+          "obj.word.n5.d03.kouhai.written-form-production",
+          "obj.word.n5.d03.kouhai.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d03.senpai.1",
+            "itemId": "word.n5.d03.senpai",
+            "context": "先輩",
+            "note": "persona con más antigüedad",
+            "segments": [
+              "先輩"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.kouhai.1",
+            "itemId": "word.n5.d03.kouhai",
+            "context": "後輩",
+            "note": "persona de menor antigüedad",
+            "segments": [
+              "後輩"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

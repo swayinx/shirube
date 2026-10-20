@@ -1,0 +1,1307 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d03.l08",
+  "lessonContent": {
+    "intro": "Distingue la pregunta 何歳 de un nombre general de ocupación.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d03.denwabangou",
+      "form": "電話番号",
+      "reading": "でんわばんごう",
+      "meaning": "número de teléfono",
+      "meanings": [
+        "número de teléfono"
+      ],
+      "forms": [
+        "でんわばんごう"
+      ],
+      "context": "El curso no solicita un número personal real.",
+      "source": "JMdict:1443940 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.keitaidenwa",
+      "form": "携帯電話",
+      "reading": "けいたいでんわ",
+      "meaning": "teléfono móvil",
+      "meanings": [
+        "teléfono móvil",
+        "celular"
+      ],
+      "forms": [
+        "けいたいでんわ"
+      ],
+      "context": "No presupone una función de smartphone.",
+      "source": "JMdict:1250690 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.nansai",
+      "form": "何歳",
+      "reading": "なんさい",
+      "meaning": "qué edad",
+      "meanings": [
+        "qué edad",
+        "cuántos años"
+      ],
+      "forms": [
+        "なんさい"
+      ],
+      "context": "何 se lee なん en esta combinación.",
+      "source": "JMdict:1188730 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.tenin",
+      "form": "店員",
+      "reading": "てんいん",
+      "meaning": "empleado de tienda",
+      "meanings": [
+        "empleado de tienda",
+        "dependiente",
+        "vendedor"
+      ],
+      "forms": [
+        "てんいん"
+      ],
+      "context": "Sentido JMdict seleccionado para este dominio funcional; pendiente de revisión lingüística humana.",
+      "source": "JMdict:1440670 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.isha",
+      "form": "医者",
+      "reading": "いしゃ",
+      "meaning": "médico o médica",
+      "meanings": [
+        "médico",
+        "médica"
+      ],
+      "forms": [
+        "いしゃ"
+      ],
+      "context": "La grafía y lectura no indican el género de la persona.",
+      "source": "JMdict:1159980 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d03.denwabangou.meaning.guided",
+      "itemId": "word.n5.d03.denwabangou",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.denwabangou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 電話番号 y escribe su significado.",
+      "stimulus": "電話番号",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.denwabangou.meaning.isolated",
+      "itemId": "word.n5.d03.denwabangou",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.denwabangou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 電話番号.",
+      "stimulus": "電話番号",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.denwabangou.meaning.context",
+      "itemId": "word.n5.d03.denwabangou",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.denwabangou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "電話番号",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.denwabangou.form.gloss",
+      "itemId": "word.n5.d03.denwabangou",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.denwabangou.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "número de teléfono",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.denwabangou.form.context",
+      "itemId": "word.n5.d03.denwabangou",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.denwabangou.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "電話番号",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.denwabangou.listening.word",
+      "itemId": "word.n5.d03.denwabangou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.denwabangou.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.denwabangou",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "número de teléfono"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.denwabangou.listening.example.ex.word.n5.d03.denwabangou.1",
+      "itemId": "word.n5.d03.denwabangou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.denwabangou.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.denwabangou",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "número de teléfono"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.keitaidenwa.meaning.guided",
+      "itemId": "word.n5.d03.keitaidenwa",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.keitaidenwa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 携帯電話 y escribe su significado.",
+      "stimulus": "携帯電話",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.keitaidenwa.meaning.isolated",
+      "itemId": "word.n5.d03.keitaidenwa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.keitaidenwa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 携帯電話.",
+      "stimulus": "携帯電話",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.keitaidenwa.meaning.context",
+      "itemId": "word.n5.d03.keitaidenwa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.keitaidenwa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "携帯電話",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.keitaidenwa.form.gloss",
+      "itemId": "word.n5.d03.keitaidenwa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.keitaidenwa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "teléfono móvil",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.keitaidenwa.form.context",
+      "itemId": "word.n5.d03.keitaidenwa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.keitaidenwa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "携帯電話",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.keitaidenwa.listening.word",
+      "itemId": "word.n5.d03.keitaidenwa",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.keitaidenwa.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.keitaidenwa",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "teléfono móvil",
+        "celular"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.keitaidenwa.listening.example.ex.word.n5.d03.keitaidenwa.1",
+      "itemId": "word.n5.d03.keitaidenwa",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.keitaidenwa.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.keitaidenwa",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "teléfono móvil"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.nansai.meaning.guided",
+      "itemId": "word.n5.d03.nansai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.nansai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 何歳 y escribe su significado.",
+      "stimulus": "何歳",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.nansai.meaning.isolated",
+      "itemId": "word.n5.d03.nansai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.nansai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 何歳.",
+      "stimulus": "何歳",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.nansai.meaning.context",
+      "itemId": "word.n5.d03.nansai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.nansai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "何歳",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.nansai.form.gloss",
+      "itemId": "word.n5.d03.nansai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.nansai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "qué edad",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.nansai.form.context",
+      "itemId": "word.n5.d03.nansai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.nansai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "何歳",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.nansai.reading.guided",
+      "itemId": "word.n5.d03.nansai",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.nansai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "何歳",
+      "acceptedAnswers": [
+        "なんさい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.nansai.reading.isolated",
+      "itemId": "word.n5.d03.nansai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.nansai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "何歳",
+      "acceptedAnswers": [
+        "なんさい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.nansai.reading.context",
+      "itemId": "word.n5.d03.nansai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.nansai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "何歳",
+      "acceptedAnswers": [
+        "なんさい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.nansai.listening.word",
+      "itemId": "word.n5.d03.nansai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.nansai.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.nansai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "qué edad",
+        "cuántos años"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.nansai.listening.example.ex.word.n5.d03.nansai.1",
+      "itemId": "word.n5.d03.nansai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.nansai.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.nansai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "qué edad"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.tenin.meaning.guided",
+      "itemId": "word.n5.d03.tenin",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.tenin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 店員 y escribe su significado.",
+      "stimulus": "店員",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.tenin.meaning.isolated",
+      "itemId": "word.n5.d03.tenin",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.tenin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 店員.",
+      "stimulus": "店員",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.tenin.meaning.context",
+      "itemId": "word.n5.d03.tenin",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.tenin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "店員",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.tenin.form.gloss",
+      "itemId": "word.n5.d03.tenin",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.tenin.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "empleado de tienda",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.tenin.form.context",
+      "itemId": "word.n5.d03.tenin",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.tenin.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "店員",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.tenin.listening.word",
+      "itemId": "word.n5.d03.tenin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.tenin.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.tenin",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "empleado de tienda",
+        "dependiente",
+        "vendedor"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.tenin.listening.example.ex.word.n5.d03.tenin.1",
+      "itemId": "word.n5.d03.tenin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.tenin.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.tenin",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "empleado de tienda"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.isha.meaning.guided",
+      "itemId": "word.n5.d03.isha",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.isha.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 医者 y escribe su significado.",
+      "stimulus": "医者",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.isha.meaning.isolated",
+      "itemId": "word.n5.d03.isha",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.isha.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 医者.",
+      "stimulus": "医者",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.isha.meaning.context",
+      "itemId": "word.n5.d03.isha",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.isha.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "医者",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.isha.form.gloss",
+      "itemId": "word.n5.d03.isha",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.isha.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "médico o médica",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.isha.form.context",
+      "itemId": "word.n5.d03.isha",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.isha.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "医者",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.isha.listening.word",
+      "itemId": "word.n5.d03.isha",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.isha.listening-comprehension",
+      "audioRef": "audio.n5.d03.word.isha",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "médico",
+        "médica"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.isha.listening.example.ex.word.n5.d03.isha.1",
+      "itemId": "word.n5.d03.isha",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.isha.listening-comprehension",
+      "audioRef": "audio.n5.d03.example.word.isha",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "médico o médica"
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d03.denwabangou.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.denwabangou",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d03.denwabangou."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.denwabangou."
+        },
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wa antes de word.n5.d03.denwabangou."
+        },
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n5.d03.denwabangou."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d03.denwabangou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d03.denwabangou."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.denwa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.denwa antes de word.n5.d03.denwabangou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.denwabangou.written-form-production",
+      "itemId": "word.n5.d03.denwabangou",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.denwabangou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 電話番号 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.denwabangou.listening-comprehension",
+      "itemId": "word.n5.d03.denwabangou",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.denwabangou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 電話番号 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.keitaidenwa.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.keitaidenwa",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ke antes de word.n5.d03.keitaidenwa."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.keitaidenwa."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d03.keitaidenwa."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d03.keitaidenwa."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.keitaidenwa."
+        },
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wa antes de word.n5.d03.keitaidenwa."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.denwa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.denwa antes de word.n5.d03.keitaidenwa."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.keitaidenwa.written-form-production",
+      "itemId": "word.n5.d03.keitaidenwa",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.keitaidenwa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 携帯電話 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.keitaidenwa.listening-comprehension",
+      "itemId": "word.n5.d03.keitaidenwa",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.keitaidenwa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 携帯電話 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.nansai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.nansai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d03.nansai."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.nansai."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d03.nansai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.nansai."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.nani.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.nani antes de word.n5.d03.nansai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.nansai.written-form-production",
+      "itemId": "word.n5.d03.nansai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.nansai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 何歳 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.nansai.kana-structure-retrieval",
+      "itemId": "word.n5.d03.nansai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d03.nansai."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.nansai."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d03.nansai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.nansai."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.nani.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.nani antes de word.n5.d03.nansai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.nansai.listening-comprehension",
+      "itemId": "word.n5.d03.nansai",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.nansai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 何歳 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.tenin.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.tenin",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n5.d03.tenin."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.tenin."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.tenin."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.tenin.written-form-production",
+      "itemId": "word.n5.d03.tenin",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.tenin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 店員 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.tenin.listening-comprehension",
+      "itemId": "word.n5.d03.tenin",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.tenin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 店員 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.isha.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.isha",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.isha."
+        },
+        {
+          "objectiveId": "obj.kana.sha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sha antes de word.n5.d03.isha."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.isha.written-form-production",
+      "itemId": "word.n5.d03.isha",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.isha.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 医者 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.isha.listening-comprehension",
+      "itemId": "word.n5.d03.isha",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.isha.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 医者 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d03.l08",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1443940",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 電話番号; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 携帯電話; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 何歳; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 店員; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 医者; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d03.l08.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "El curso no solicita un número personal real.",
+          "No presupone una función de smartphone.",
+          "何 se lee なん en esta combinación."
+        ],
+        "itemIds": [
+          "word.n5.d03.denwabangou",
+          "word.n5.d03.keitaidenwa",
+          "word.n5.d03.nansai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d03.denwabangou.lexical-meaning-retrieval",
+          "obj.word.n5.d03.denwabangou.written-form-production",
+          "obj.word.n5.d03.denwabangou.listening-comprehension",
+          "obj.word.n5.d03.keitaidenwa.lexical-meaning-retrieval",
+          "obj.word.n5.d03.keitaidenwa.written-form-production",
+          "obj.word.n5.d03.keitaidenwa.listening-comprehension",
+          "obj.word.n5.d03.nansai.lexical-meaning-retrieval",
+          "obj.word.n5.d03.nansai.written-form-production",
+          "obj.word.n5.d03.nansai.kana-structure-retrieval",
+          "obj.word.n5.d03.nansai.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d03.denwabangou.1",
+            "itemId": "word.n5.d03.denwabangou",
+            "context": "電話番号",
+            "note": "número de teléfono",
+            "segments": [
+              "電話番号"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.keitaidenwa.1",
+            "itemId": "word.n5.d03.keitaidenwa",
+            "context": "携帯電話",
+            "note": "teléfono móvil",
+            "segments": [
+              "携帯電話"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.nansai.1",
+            "itemId": "word.n5.d03.nansai",
+            "context": "何歳",
+            "note": "qué edad",
+            "segments": [
+              "何歳"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d03.l08.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Sentido JMdict seleccionado para este dominio funcional; pendiente de revisión lingüística humana.",
+          "La grafía y lectura no indican el género de la persona."
+        ],
+        "itemIds": [
+          "word.n5.d03.tenin",
+          "word.n5.d03.isha"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d03.tenin.lexical-meaning-retrieval",
+          "obj.word.n5.d03.tenin.written-form-production",
+          "obj.word.n5.d03.tenin.listening-comprehension",
+          "obj.word.n5.d03.isha.lexical-meaning-retrieval",
+          "obj.word.n5.d03.isha.written-form-production",
+          "obj.word.n5.d03.isha.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d03.tenin.1",
+            "itemId": "word.n5.d03.tenin",
+            "context": "店員",
+            "note": "empleado de tienda",
+            "segments": [
+              "店員"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.isha.1",
+            "itemId": "word.n5.d03.isha",
+            "context": "医者",
+            "note": "médico o médica",
+            "segments": [
+              "医者"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

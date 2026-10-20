@@ -1,0 +1,690 @@
+{
+  "schema": 1,
+  "domainId": "d03-entorno-familia-personas",
+  "level": "N5",
+  "unitId": "ud.n5.d03.people-family-belonging",
+  "patterns": [
+    {
+      "id": "pat.n5.d03.identity-questions",
+      "lessonId": "batch.n5.d03.l01",
+      "editorialIds": [
+        "N5.01.4",
+        "N5.01.5"
+      ],
+      "pattern": "N は 何ですか／誰ですか",
+      "reading": "めいしはなんですか だれですか",
+      "functionEs": "Preguntar por el nombre, la identidad de una persona o la identificación de una cosa.",
+      "structure": "Referente は + 何／誰ですか. 誰 pregunta por personas; 何 por cosas o información. どなた es más cortés.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d03.hito",
+        "word.n5.d03.namae",
+        "word.n5.d03.nani",
+        "word.n5.d03.dare-kanji",
+        "word.n5.dare",
+        "word.n5.donata",
+        "word.n5.d02.kono",
+        "kana.ha",
+        "kana.ko",
+        "kana.no",
+        "kana.hi",
+        "kana.to",
+        "kana.da",
+        "kana.re",
+        "kana.de",
+        "kana.su",
+        "kana.ka",
+        "kana.na",
+        "kana.n",
+        "kana.do",
+        "kana.ta",
+        "word.n5.kore",
+        "word.n5.nan"
+      ],
+      "explanationEs": [
+        "だれ pregunta quién; 何 se lee なん en これは何ですか.",
+        "どなた pregunta por una persona con mayor cortesía."
+      ],
+      "contrastNoteEs": "No se pregunta 何 a una persona cuando se busca su identidad; para ello se usa 誰 o どなた.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d03.identity-questions.1",
+          "ja": "このひとはだれですか。",
+          "reading": "このひとはだれですか",
+          "segments": [
+            "この",
+            "ひと",
+            "は",
+            "だれ",
+            "ですか。"
+          ],
+          "es": "¿Quién es esta persona?",
+          "audioRef": "audio.n5.d03.example.pattern.identity-questions.1"
+        },
+        {
+          "id": "ex.pat.n5.d03.identity-questions.2",
+          "ja": "これはなんですか。",
+          "reading": "これはなんですか",
+          "segments": [
+            "これ",
+            "は",
+            "なん",
+            "ですか。"
+          ],
+          "es": "¿Qué es esto?",
+          "audioRef": "audio.n5.d03.example.pattern.identity-questions.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d03.identity-questions.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe «¿Quién es esta persona?»",
+          "stimulus": "¿Quién es esta persona?",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このひとはだれですか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d03.identity-questions.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe «¿Qué es esto?»",
+          "stimulus": "¿Qué es esto?",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "これはなんですか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d03.identity-questions.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe con más cortesía «¿Quién es esta persona?»",
+          "stimulus": "¿Quién es esta persona? (forma cortés)",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このひとはどなたですか"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d03.pattern.identity-questions",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-01",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; pendiente de revisión humana de lengua y alcance."
+      }
+    },
+    {
+      "id": "pat.n5.d03.nominal-identity",
+      "lessonId": "batch.n5.d03.l06",
+      "editorialIds": [
+        "N5.01.1",
+        "N5.01.2"
+      ],
+      "pattern": "N は N です／N じゃありません",
+      "reading": "めいしはめいしです めいしじゃありません",
+      "functionEs": "Presentar una ocupación o afiliación y negarla con una forma nominal básica.",
+      "structure": "Tema は + nombre + です; en la negación coloquial-polite se usa nombre + じゃありません.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d03.haha",
+        "word.n5.d03.gakusei",
+        "word.n5.d03.chichi",
+        "word.n5.d03.kaishain",
+        "kana.ha",
+        "kana.ga",
+        "kana.ku",
+        "kana.se",
+        "kana.i",
+        "kana.de",
+        "kana.su",
+        "kana.chi",
+        "kana.ka",
+        "kana.sha",
+        "kana.n",
+        "kana.ja",
+        "kana.a",
+        "kana.ri",
+        "kana.ma",
+        "word.n5.gakusei",
+        "word.n5.kaishain"
+      ],
+      "explanationEs": [
+        "El predicado nominal va al final.",
+        "じゃありません niega la identificación; no modifica el nombre anterior."
+      ],
+      "contrastNoteEs": "じゃありません es una negación nominal; no se conjuga como el verbo ありません de existencia.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d03.nominal-identity.1",
+          "ja": "はははがくせいです。",
+          "reading": "はははがくせいです",
+          "segments": [
+            "はは",
+            "は",
+            "がくせい",
+            "です。"
+          ],
+          "es": "Mi madre es estudiante.",
+          "audioRef": "audio.n5.d03.example.pattern.nominal-identity.1"
+        },
+        {
+          "id": "ex.pat.n5.d03.nominal-identity.2",
+          "ja": "ちちはかいしゃいんじゃありません。",
+          "reading": "ちちはかいしゃいんじゃありません",
+          "segments": [
+            "ちち",
+            "は",
+            "かいしゃいん",
+            "じゃありません。"
+          ],
+          "es": "Mi padre no es empleado de empresa.",
+          "audioRef": "audio.n5.d03.example.pattern.nominal-identity.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d03.nominal-identity.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe «Mi madre es estudiante».",
+          "stimulus": "Mi madre es estudiante.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "はははがくせいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d03.nominal-identity.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe «Mi padre no es empleado de empresa».",
+          "stimulus": "Mi padre no es empleado de empresa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ちちはかいしゃいんじゃありません"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d03.nominal-identity.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe «Mi padre es empleado de empresa».",
+          "stimulus": "Mi padre es empleado de empresa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ちちはかいしゃいんです"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d03.pattern.nominal-identity",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-01",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; pendiente de revisión humana de lengua y alcance."
+      }
+    },
+    {
+      "id": "pat.n5.d03.locative-presence",
+      "lessonId": "batch.n5.d03.l06",
+      "editorialIds": [
+        "N5.03.1",
+        "N5.03.2",
+        "N5.11.4"
+      ],
+      "pattern": "N は lugar に います",
+      "reading": "めいしはばしょにいます",
+      "functionEs": "Ubicar a una persona en un lugar conocido.",
+      "structure": "Entidad animada は + lugar に + います.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d03.kazoku",
+        "word.n5.d03.sensei",
+        "word.n5.d03.gakkou",
+        "word.n5.d02.ie",
+        "word.ie",
+        "word.n5.d02.iru",
+        "word.n5.d02.doko",
+        "kana.ha",
+        "kana.ni",
+        "kana.ka",
+        "kana.zo",
+        "kana.ku",
+        "kana.i",
+        "kana.e",
+        "kana.ma",
+        "kana.su",
+        "kana.se",
+        "kana.n",
+        "kana.ga",
+        "word.f07.kitte",
+        "kana.ko",
+        "kana.u",
+        "kana.do",
+        "word.n5.sensei",
+        "word.f07.gakkou"
+      ],
+      "explanationEs": [
+        "います se usa aquí para una persona; に marca el lugar donde está.",
+        "El curso ya presentó la existencia; aquí aparecen personas, familia y escuela."
+      ],
+      "contrastNoteEs": "Para una cosa inanimada se usa あります; no se sustituye por います.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d03.locative-presence.1",
+          "ja": "かぞくはいえにいます。",
+          "reading": "かぞくはいえにいます",
+          "segments": [
+            "かぞく",
+            "は",
+            "いえ",
+            "に",
+            "います。"
+          ],
+          "es": "La familia está en casa.",
+          "audioRef": "audio.n5.d03.example.pattern.locative-presence.1"
+        },
+        {
+          "id": "ex.pat.n5.d03.locative-presence.2",
+          "ja": "せんせいはがっこうにいます。",
+          "reading": "せんせいはがっこうにいます",
+          "segments": [
+            "せんせい",
+            "は",
+            "がっこう",
+            "に",
+            "います。"
+          ],
+          "es": "El docente está en la escuela.",
+          "audioRef": "audio.n5.d03.example.pattern.locative-presence.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d03.locative-presence.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe «La familia está en casa».",
+          "stimulus": "La familia está en casa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かぞくはいえにいます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d03.locative-presence.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe «El docente está en la escuela».",
+          "stimulus": "El docente está en la escuela.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "せんせいはがっこうにいます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d03.locative-presence.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta dónde está el docente.",
+          "stimulus": "¿Dónde está el docente?",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "せんせいはどこにいますか"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d03.pattern.locative-presence",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-11",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; pendiente de revisión humana de lengua y alcance."
+      }
+    },
+    {
+      "id": "pat.n5.d03.existence-ga",
+      "lessonId": "batch.n5.d03.l09",
+      "editorialIds": [
+        "N5.03.2",
+        "N5.11.3",
+        "N5.11.4"
+      ],
+      "pattern": "N が います／あります",
+      "reading": "めいしがいます あります",
+      "functionEs": "Presentar una persona o cosa cuya existencia es relevante en el contexto.",
+      "structure": "Nombre + が + います para personas o animales; nombre + が + あります para cosas.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d03.kyoudai",
+        "word.n5.d03.kaban",
+        "word.n5.d03.shashin",
+        "word.n5.d02.iru",
+        "word.n5.d02.aru",
+        "kana.ga",
+        "kana.kyo",
+        "kana.u",
+        "kana.da",
+        "kana.i",
+        "kana.ma",
+        "kana.su",
+        "kana.ka",
+        "kana.ba",
+        "kana.n",
+        "kana.a",
+        "kana.ri",
+        "kana.sha",
+        "kana.shi"
+      ],
+      "explanationEs": [
+        "En respuesta a una pregunta sobre hermanos, 兄弟がいます puede traducirse como «tengo hermanos».",
+        "La construcción presenta existencia; «hay» o «tener» dependen del contexto."
+      ],
+      "contrastNoteEs": "います se refiere a seres animados; あります, a cosas inanimadas.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d03.existence-ga.1",
+          "ja": "きょうだいがいます。",
+          "reading": "きょうだいがいます",
+          "segments": [
+            "きょうだい",
+            "が",
+            "います。"
+          ],
+          "es": "Tengo hermanos.",
+          "audioRef": "audio.n5.d03.example.pattern.existence-ga.1"
+        },
+        {
+          "id": "ex.pat.n5.d03.existence-ga.2",
+          "ja": "かばんがあります。",
+          "reading": "かばんがあります",
+          "segments": [
+            "かばん",
+            "が",
+            "あります。"
+          ],
+          "es": "Hay un bolso.",
+          "audioRef": "audio.n5.d03.example.pattern.existence-ga.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d03.existence-ga.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe «Tengo hermanos».",
+          "stimulus": "Tengo hermanos.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "きょうだいがいます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d03.existence-ga.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe «Hay una foto».",
+          "stimulus": "Hay una foto.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しゃしんがあります"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d03.existence-ga.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe «Hay un bolso».",
+          "stimulus": "Hay un bolso.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かばんがあります"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d03.pattern.existence-ga",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-03",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; pendiente de revisión humana de lengua y alcance."
+      }
+    },
+    {
+      "id": "pat.n5.d03.possessive-no",
+      "lessonId": "batch.n5.d03.l09",
+      "editorialIds": [
+        "N5.11.1",
+        "N5.11.2"
+      ],
+      "pattern": "N1 の N2",
+      "reading": "めいしのめいし",
+      "functionEs": "Relacionar dos nombres mediante posesión, pertenencia o modificación.",
+      "structure": "N1 の + N2; N1 precisa a quién pertenece o con qué se relaciona N2.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d03.haha",
+        "word.n5.d03.chichi",
+        "word.n5.d03.kaban",
+        "word.n5.d03.shashin",
+        "word.n5.d03.kasa",
+        "kana.no",
+        "kana.ha",
+        "kana.ko",
+        "kana.re",
+        "kana.sha",
+        "kana.shi",
+        "kana.n",
+        "kana.de",
+        "kana.su",
+        "kana.so",
+        "kana.chi",
+        "kana.ka",
+        "kana.ba",
+        "kana.sa",
+        "word.n5.kore",
+        "word.n5.sore",
+        "word.shashin"
+      ],
+      "explanationEs": [
+        "の enlaza dos nombres: ははのしゃしん, «la foto de mi madre».",
+        "El segundo nombre es el núcleo de la expresión."
+      ],
+      "contrastNoteEs": "La relación no siempre es de posesión; puede indicar autoría, tipo u otra asociación según el contexto.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d03.possessive-no.1",
+          "ja": "これはははのしゃしんです。",
+          "reading": "これはははのしゃしんです",
+          "segments": [
+            "これ",
+            "は",
+            "はは",
+            "の",
+            "しゃしん",
+            "です。"
+          ],
+          "es": "Esta es la foto de mi madre.",
+          "audioRef": "audio.n5.d03.example.pattern.possessive-no.1"
+        },
+        {
+          "id": "ex.pat.n5.d03.possessive-no.2",
+          "ja": "それはちちのかばんです。",
+          "reading": "それはちちのかばんです",
+          "segments": [
+            "それ",
+            "は",
+            "ちち",
+            "の",
+            "かばん",
+            "です。"
+          ],
+          "es": "Ese es el bolso de mi padre.",
+          "audioRef": "audio.n5.d03.example.pattern.possessive-no.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d03.possessive-no.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Completa «el bolso de mi madre».",
+          "stimulus": "はは＿＿かばん。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "の"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d03.possessive-no.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe «Esta es la foto de mi madre».",
+          "stimulus": "Esta es la foto de mi madre.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "これはははのしゃしんです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d03.possessive-no.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe «el paraguas de mi padre».",
+          "stimulus": "el paraguas de mi padre",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ちちのかさ"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d03.pattern.possessive-no",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-11",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; pendiente de revisión humana de lengua y alcance."
+      }
+    }
+  ]
+}
