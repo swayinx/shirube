@@ -1,0 +1,3649 @@
+{
+  "schema": 1,
+  "domainId": "d07-desplazamientos-estaciones",
+  "level": "N5",
+  "unitId": "ud.n5.d07.movement-stations",
+  "unitTitle": "Desplazamientos, estaciones y compañía",
+  "unitDescription": "Movimiento hacia y desde lugares, transporte, orientación, información de estación y compañía. Consolida N5.09–N5.10 y amplía N5.21. Lectura, audio usable y revisión humana siguen pendientes.",
+  "coverTone": "vocabulary",
+  "editorialIds": [
+    "N5.09.2",
+    "N5.09.3",
+    "N5.09.4",
+    "N5.09.5",
+    "N5.09.6",
+    "N5.10.1",
+    "N5.10.2",
+    "N5.10.3",
+    "N5.10.4",
+    "N5.10.5",
+    "N5.10.6",
+    "N5.21.1",
+    "N5.21.2",
+    "N5.21.3",
+    "N5.21.4",
+    "N5.21.5",
+    "N5.25.3",
+    "N5.25.4",
+    "N5.25.6",
+    "N5.25.7"
+  ],
+  "lessons": [
+    {
+      "id": "batch.n5.d07.l01",
+      "editorialId": "N5.21.1",
+      "title": "Ir, venir y volver",
+      "description": "Presenta los verbos de movimiento y los puntos de partida y llegada.",
+      "intro": "Compara el movimiento hacia un destino, hacia quien habla y de regreso."
+    },
+    {
+      "id": "batch.n5.d07.l02",
+      "editorialId": "N5.21.2",
+      "title": "Tren, metro y aeropuerto",
+      "description": "Nombra transporte público, aeropuertos y el precio del trayecto.",
+      "intro": "Reconoce medios de transporte y pregunta por su coste."
+    },
+    {
+      "id": "batch.n5.d07.l03",
+      "editorialId": "N5.09.4",
+      "title": "Coche, bicicleta, avión y barco",
+      "description": "Amplía los medios de transporte y el vocabulario general de circulación.",
+      "intro": "Relaciona cada medio con el tipo de trayecto donde se usa."
+    },
+    {
+      "id": "batch.n5.d07.l04",
+      "editorialId": "N5.21.5",
+      "title": "Billetes e información de estación",
+      "description": "Lee billetes, puertas de acceso, andenes y horarios de tren.",
+      "intro": "Busca en una estación el billete, el andén y la información de salida."
+    },
+    {
+      "id": "batch.n5.d07.l05",
+      "editorialId": "N5.21.4",
+      "title": "Subir, bajar, cambiar y esperar",
+      "description": "Nombra acciones frecuentes al viajar en transporte público.",
+      "intro": "Sigue una secuencia breve en una estación."
+    },
+    {
+      "id": "batch.n5.d07.l06",
+      "editorialId": "N5.21.5",
+      "title": "Calles, mapas y señales",
+      "description": "Lee referentes urbanos para orientarse y pedir una dirección.",
+      "intro": "Ubica una calle, una intersección y un semáforo en un mapa sencillo."
+    },
+    {
+      "id": "batch.n5.d07.l07",
+      "editorialId": "N5.09.3",
+      "title": "Recorrer un camino",
+      "description": "Expresa acciones de desplazamiento por una ruta y al salir.",
+      "intro": "Describe por qué camino se mueve una persona."
+    },
+    {
+      "id": "batch.n5.d07.l08",
+      "editorialId": "N5.10.3",
+      "title": "Acompañarse y encontrarse",
+      "description": "Expresa si se desplaza con alguien, solo, o para recoger a una persona.",
+      "intro": "Distingue ir en compañía de encontrarse o acompañar a alguien."
+    },
+    {
+      "id": "batch.n5.d07.l09",
+      "editorialId": "N5.21.3",
+      "title": "Un viaje de principio a fin",
+      "description": "Nombra el viaje, la salida, la llegada, el destino y el trayecto intermedio.",
+      "intro": "Combina destino y propósito con vocabulario de viaje ya conocido."
+    }
+  ],
+  "entries": [
+    {
+      "id": "word.n5.d07.iku",
+      "lessonId": "batch.n5.d07.l01",
+      "lemma": "行く",
+      "reading": "いく",
+      "romaji": "iku",
+      "meaningEs": "ir; ir a",
+      "acceptedMeaningsEs": [
+        "ir; ir a"
+      ],
+      "pos": "verb-godan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.1",
+        "N5.09.2",
+        "N5.25.4",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "行",
+          "role": "recognition",
+          "readingInWord": "いく"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d03.gakkou",
+        "kana.i",
+        "kana.ku",
+        "kana.ga",
+        "kana.ko",
+        "kana.u",
+        "kana.he",
+        "kana.ki",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Verbo de movimiento; se elige la lectura いく para el uso cotidiano de ir a un destino.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.iku.1",
+          "ja": "学校へ行きます。",
+          "reading": "がっこうへいきます",
+          "segments": [
+            "学校",
+            "へ",
+            "行きます。"
+          ],
+          "es": "Voy a la escuela.",
+          "audioRef": "audio.n5.d07.example.iku.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.iku",
+      "source": {
+        "lexicon": "JMdict:1578850",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.kuru",
+      "lessonId": "batch.n5.d07.l01",
+      "lemma": "来る",
+      "reading": "くる",
+      "romaji": "kuru",
+      "meaningEs": "venir",
+      "acceptedMeaningsEs": [
+        "venir"
+      ],
+      "pos": "verb-irregular",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.1",
+        "N5.09.2",
+        "N5.25.4",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "来",
+          "role": "recognition",
+          "readingInWord": "くる"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d03.tomodachi",
+        "kana.ku",
+        "kana.ru",
+        "kana.to",
+        "kana.mo",
+        "kana.da",
+        "kana.chi",
+        "kana.ga",
+        "kana.ki",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "La forma de diccionario es 来る y se lee くる.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.kuru.1",
+          "ja": "友達が来ます。",
+          "reading": "ともだちがきます",
+          "segments": [
+            "友達",
+            "が",
+            "来ます。"
+          ],
+          "es": "Viene un amigo.",
+          "audioRef": "audio.n5.d07.example.kuru.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.kuru",
+      "source": {
+        "lexicon": "JMdict:1547720",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.kaeru",
+      "lessonId": "batch.n5.d07.l01",
+      "lemma": "帰る",
+      "reading": "かえる",
+      "romaji": "kaeru",
+      "meaningEs": "volver; regresar",
+      "acceptedMeaningsEs": [
+        "volver; regresar"
+      ],
+      "pos": "verb-godan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.1",
+        "N5.09.2",
+        "N5.25.4",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "帰",
+          "role": "exposure",
+          "readingInWord": "かえる"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.ie",
+        "kana.ka",
+        "kana.e",
+        "kana.ru",
+        "kana.i",
+        "kana.he",
+        "kana.ri",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Indica regresar al lugar de referencia, normalmente el hogar.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.kaeru.1",
+          "ja": "家へ帰ります。",
+          "reading": "いえへかえります",
+          "segments": [
+            "家",
+            "へ",
+            "帰ります。"
+          ],
+          "es": "Vuelvo a casa.",
+          "audioRef": "audio.n5.d07.example.kaeru.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.kaeru",
+      "source": {
+        "lexicon": "JMdict:1221270",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.deru",
+      "lessonId": "batch.n5.d07.l01",
+      "lemma": "出る",
+      "reading": "でる",
+      "romaji": "deru",
+      "meaningEs": "salir",
+      "acceptedMeaningsEs": [
+        "salir"
+      ],
+      "pos": "verb-ichidan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.1",
+        "N5.09.2",
+        "N5.25.4",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "出",
+          "role": "recognition",
+          "readingInWord": "でる"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.eki",
+        "kana.de",
+        "kana.ru",
+        "kana.e",
+        "kana.ki",
+        "kana.wo",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "El lugar que se deja puede marcarse con を en este uso de movimiento.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.deru.1",
+          "ja": "駅を出ます。",
+          "reading": "えきをでます",
+          "segments": [
+            "駅",
+            "を",
+            "出ます。"
+          ],
+          "es": "Salgo de la estación.",
+          "audioRef": "audio.n5.d07.example.deru.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.deru",
+      "source": {
+        "lexicon": "JMdict:1338240",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.hairu",
+      "lessonId": "batch.n5.d07.l01",
+      "lemma": "入る",
+      "reading": "はいる",
+      "romaji": "hairu",
+      "meaningEs": "entrar",
+      "acceptedMeaningsEs": [
+        "entrar"
+      ],
+      "pos": "verb-godan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.1",
+        "N5.09.2",
+        "N5.25.4",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "入",
+          "role": "recognition",
+          "readingInWord": "はいる"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.ie",
+        "kana.ha",
+        "kana.i",
+        "kana.ru",
+        "kana.e",
+        "kana.ni",
+        "kana.ri",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Se usa la lectura はいる para el verbo 入る.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.hairu.1",
+          "ja": "家に入ります。",
+          "reading": "いえにはいります",
+          "segments": [
+            "家",
+            "に",
+            "入ります。"
+          ],
+          "es": "Entro en casa.",
+          "audioRef": "audio.n5.d07.example.hairu.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.hairu",
+      "source": {
+        "lexicon": "JMdict:1465590",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.densha",
+      "lessonId": "batch.n5.d07.l02",
+      "lemma": "電車",
+      "reading": "でんしゃ",
+      "romaji": "densha",
+      "meaningEs": "tren eléctrico",
+      "acceptedMeaningsEs": [
+        "tren eléctrico"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.09.4",
+        "N5.21.2",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "電",
+          "role": "recognition",
+          "readingInWord": "でんしゃ"
+        },
+        {
+          "char": "車",
+          "role": "recognition",
+          "readingInWord": "でんしゃ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.eki",
+        "word.n5.d07.kuru",
+        "kana.de",
+        "kana.n",
+        "kana.sha",
+        "kana.ga",
+        "kana.e",
+        "kana.ki",
+        "kana.ni",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Medio de transporte ferroviario eléctrico.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.densha.1",
+          "ja": "電車が駅に来ます。",
+          "reading": "でんしゃがえきにきます",
+          "segments": [
+            "電車",
+            "が",
+            "駅",
+            "に",
+            "来ます。"
+          ],
+          "es": "El tren llega a la estación.",
+          "audioRef": "audio.n5.d07.example.densha.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.densha",
+      "source": {
+        "lexicon": "JMdict:1443530",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.chikatetsu",
+      "lessonId": "batch.n5.d07.l02",
+      "lemma": "地下鉄",
+      "reading": "ちかてつ",
+      "romaji": "chikatetsu",
+      "meaningEs": "metro; tren subterráneo",
+      "acceptedMeaningsEs": [
+        "metro; tren subterráneo"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.09.4",
+        "N5.21.2",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "地",
+          "role": "exposure",
+          "readingInWord": "ちかてつ"
+        },
+        {
+          "char": "下",
+          "role": "exposure",
+          "readingInWord": "ちかてつ"
+        },
+        {
+          "char": "鉄",
+          "role": "exposure",
+          "readingInWord": "ちかてつ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d03.gakkou",
+        "word.n5.d07.iku",
+        "kana.chi",
+        "kana.ka",
+        "kana.te",
+        "kana.tsu",
+        "kana.de",
+        "kana.ga",
+        "kana.ko",
+        "kana.u",
+        "kana.he",
+        "kana.i",
+        "kana.ki",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Sistema ferroviario urbano que circula bajo tierra en parte de su recorrido.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.chikatetsu.1",
+          "ja": "地下鉄で学校へ行きます。",
+          "reading": "ちかてつでがっこうへいきます",
+          "segments": [
+            "地下鉄",
+            "で",
+            "学校",
+            "へ",
+            "行きます。"
+          ],
+          "es": "Voy a la escuela en metro.",
+          "audioRef": "audio.n5.d07.example.chikatetsu.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.chikatetsu",
+      "source": {
+        "lexicon": "JMdict:1420900",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.shinkansen",
+      "lessonId": "batch.n5.d07.l02",
+      "lemma": "新幹線",
+      "reading": "しんかんせん",
+      "romaji": "shinkansen",
+      "meaningEs": "tren bala; Shinkansen",
+      "acceptedMeaningsEs": [
+        "tren bala; Shinkansen"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.09.4",
+        "N5.21.2",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "新",
+          "role": "exposure",
+          "readingInWord": "しんかんせん"
+        },
+        {
+          "char": "幹",
+          "role": "exposure",
+          "readingInWord": "しんかんせん"
+        },
+        {
+          "char": "線",
+          "role": "exposure",
+          "readingInWord": "しんかんせん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.shi",
+        "kana.n",
+        "kana.ka",
+        "kana.se",
+        "kana.de",
+        "kana.e",
+        "kana.ki",
+        "kana.he",
+        "kana.i",
+        "kana.ma",
+        "kana.su",
+        "word.n5.d04.hayai-speed",
+        "kana.ha"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Nombre del servicio ferroviario de alta velocidad de Japón.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.shinkansen.1",
+          "ja": "新幹線は速いです。",
+          "reading": "しんかんせんははやいです",
+          "segments": [
+            "新幹線",
+            "は",
+            "速い",
+            "です。"
+          ],
+          "es": "El Shinkansen es rápido.",
+          "audioRef": "audio.n5.d07.example.shinkansen.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.shinkansen",
+      "source": {
+        "lexicon": "JMdict:1361590",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.kuukou",
+      "lessonId": "batch.n5.d07.l02",
+      "lemma": "空港",
+      "reading": "くうこう",
+      "romaji": "kuukou",
+      "meaningEs": "aeropuerto",
+      "acceptedMeaningsEs": [
+        "aeropuerto"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.09.4",
+        "N5.21.2",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "空",
+          "role": "exposure",
+          "readingInWord": "くうこう"
+        },
+        {
+          "char": "港",
+          "role": "exposure",
+          "readingInWord": "くうこう"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d07.iku",
+        "kana.ku",
+        "kana.u",
+        "kana.ko",
+        "kana.he",
+        "kana.i",
+        "kana.ki",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Instalación de salida y llegada de vuelos.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.kuukou.1",
+          "ja": "空港へ行きます。",
+          "reading": "くうこうへいきます",
+          "segments": [
+            "空港",
+            "へ",
+            "行きます。"
+          ],
+          "es": "Voy al aeropuerto.",
+          "audioRef": "audio.n5.d07.example.kuukou.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.kuukou",
+      "source": {
+        "lexicon": "JMdict:1245570",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.ryoukin",
+      "lessonId": "batch.n5.d07.l02",
+      "lemma": "料金",
+      "reading": "りょうきん",
+      "romaji": "ryoukin",
+      "meaningEs": "tarifa; precio del servicio",
+      "acceptedMeaningsEs": [
+        "tarifa; precio del servicio"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.09.4",
+        "N5.21.2",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "料",
+          "role": "exposure",
+          "readingInWord": "りょうきん"
+        },
+        {
+          "char": "金",
+          "role": "exposure",
+          "readingInWord": "りょうきん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d04.takai",
+        "kana.ryo",
+        "kana.u",
+        "kana.ki",
+        "kana.n",
+        "kana.ha",
+        "kana.ta",
+        "kana.ka",
+        "kana.i",
+        "kana.de",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Precio que se paga por un servicio o trayecto.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.ryoukin.1",
+          "ja": "料金は高いです。",
+          "reading": "りょうきんはたかいです",
+          "segments": [
+            "料金",
+            "は",
+            "高い",
+            "です。"
+          ],
+          "es": "La tarifa es alta.",
+          "audioRef": "audio.n5.d07.example.ryoukin.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.ryoukin",
+      "source": {
+        "lexicon": "JMdict:1554280",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.kuruma",
+      "lessonId": "batch.n5.d07.l03",
+      "lemma": "車",
+      "reading": "くるま",
+      "romaji": "kuruma",
+      "meaningEs": "coche; automóvil",
+      "acceptedMeaningsEs": [
+        "coche; automóvil"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.09.4",
+        "N5.21.2",
+        "N5.25.4",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "車",
+          "role": "recognition",
+          "readingInWord": "くるま"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d03.gakkou",
+        "word.n5.d07.iku",
+        "kana.ku",
+        "kana.ru",
+        "kana.ma",
+        "kana.de",
+        "kana.ga",
+        "kana.ko",
+        "kana.u",
+        "kana.he",
+        "kana.i",
+        "kana.ki",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "En esta entrada se enseña el sentido cotidiano de automóvil.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.kuruma.1",
+          "ja": "車で学校へ行きます。",
+          "reading": "くるまでがっこうへいきます",
+          "segments": [
+            "車",
+            "で",
+            "学校",
+            "へ",
+            "行きます。"
+          ],
+          "es": "Voy a la escuela en coche.",
+          "audioRef": "audio.n5.d07.example.kuruma.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.kuruma",
+      "source": {
+        "lexicon": "JMdict:1323080",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.jitensha",
+      "lessonId": "batch.n5.d07.l03",
+      "lemma": "自転車",
+      "reading": "じてんしゃ",
+      "romaji": "jitensha",
+      "meaningEs": "bicicleta",
+      "acceptedMeaningsEs": [
+        "bicicleta"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.09.4",
+        "N5.21.2",
+        "N5.25.4",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "自",
+          "role": "exposure",
+          "readingInWord": "じてんしゃ"
+        },
+        {
+          "char": "転",
+          "role": "exposure",
+          "readingInWord": "じてんしゃ"
+        },
+        {
+          "char": "車",
+          "role": "recognition",
+          "readingInWord": "じてんしゃ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d03.gakkou",
+        "word.n5.d07.iku",
+        "kana.ji",
+        "kana.te",
+        "kana.n",
+        "kana.sha",
+        "kana.de",
+        "kana.ga",
+        "kana.ko",
+        "kana.u",
+        "kana.he",
+        "kana.i",
+        "kana.ki",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Medio de transporte de dos ruedas impulsado con pedales.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.jitensha.1",
+          "ja": "自転車で学校へ行きます。",
+          "reading": "じてんしゃでがっこうへいきます",
+          "segments": [
+            "自転車",
+            "で",
+            "学校",
+            "へ",
+            "行きます。"
+          ],
+          "es": "Voy a la escuela en bicicleta.",
+          "audioRef": "audio.n5.d07.example.jitensha.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.jitensha",
+      "source": {
+        "lexicon": "JMdict:1318290",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.hikouki",
+      "lessonId": "batch.n5.d07.l03",
+      "lemma": "飛行機",
+      "reading": "ひこうき",
+      "romaji": "hikouki",
+      "meaningEs": "avión",
+      "acceptedMeaningsEs": [
+        "avión"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.09.4",
+        "N5.21.2",
+        "N5.25.4",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "飛",
+          "role": "exposure",
+          "readingInWord": "ひこうき"
+        },
+        {
+          "char": "行",
+          "role": "recognition",
+          "readingInWord": "ひこうき"
+        },
+        {
+          "char": "機",
+          "role": "exposure",
+          "readingInWord": "ひこうき"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d04.ookii",
+        "kana.hi",
+        "kana.ko",
+        "kana.u",
+        "kana.ki",
+        "kana.ha",
+        "kana.o",
+        "kana.i",
+        "kana.de",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Vehículo aéreo de ala fija.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.hikouki.1",
+          "ja": "飛行機は大きいです。",
+          "reading": "ひこうきはおおきいです",
+          "segments": [
+            "飛行機",
+            "は",
+            "大きい",
+            "です。"
+          ],
+          "es": "El avión es grande.",
+          "audioRef": "audio.n5.d07.example.hikouki.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.hikouki",
+      "source": {
+        "lexicon": "JMdict:1485470",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.fune",
+      "lessonId": "batch.n5.d07.l03",
+      "lemma": "船",
+      "reading": "ふね",
+      "romaji": "fune",
+      "meaningEs": "barco; embarcación",
+      "acceptedMeaningsEs": [
+        "barco; embarcación"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.09.4",
+        "N5.21.2",
+        "N5.25.4",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "船",
+          "role": "exposure",
+          "readingInWord": "ふね"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d07.iku",
+        "kana.fu",
+        "kana.ne",
+        "kana.de",
+        "kana.i",
+        "kana.ki",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Vehículo que se desplaza por el agua.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.fune.1",
+          "ja": "船で行きます。",
+          "reading": "ふねでいきます",
+          "segments": [
+            "船",
+            "で",
+            "行きます。"
+          ],
+          "es": "Voy en barco.",
+          "audioRef": "audio.n5.d07.example.fune.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.fune",
+      "source": {
+        "lexicon": "JMdict:1602800",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.koutsuu",
+      "lessonId": "batch.n5.d07.l03",
+      "lemma": "交通",
+      "reading": "こうつう",
+      "romaji": "koutsuu",
+      "meaningEs": "tráfico; transporte",
+      "acceptedMeaningsEs": [
+        "tráfico; transporte"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.09.4",
+        "N5.21.2",
+        "N5.25.4",
+        "N5.25.6"
+      ],
+      "kanji": [
+        {
+          "char": "交",
+          "role": "exposure",
+          "readingInWord": "こうつう"
+        },
+        {
+          "char": "通",
+          "role": "exposure",
+          "readingInWord": "こうつう"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ko",
+        "kana.u",
+        "kana.tsu",
+        "kana.ha",
+        "kana.o",
+        "kana.i",
+        "kana.de",
+        "kana.su",
+        "word.n5.d04.benri"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Término general para la circulación o el transporte de personas y vehículos.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.koutsuu.1",
+          "ja": "交通は便利です。",
+          "reading": "こうつうはべんりです",
+          "segments": [
+            "交通",
+            "は",
+            "便利",
+            "です。"
+          ],
+          "es": "El transporte es conveniente.",
+          "audioRef": "audio.n5.d07.example.koutsuu.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.koutsuu",
+      "source": {
+        "lexicon": "JMdict:1272280",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.kippu",
+      "lessonId": "batch.n5.d07.l04",
+      "lemma": "切符",
+      "reading": "きっぷ",
+      "romaji": "kippu",
+      "meaningEs": "billete; boleto",
+      "acceptedMeaningsEs": [
+        "billete; boleto"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.5",
+        "N5.09.6",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "切",
+          "role": "exposure",
+          "readingInWord": "きっぷ"
+        },
+        {
+          "char": "符",
+          "role": "exposure",
+          "readingInWord": "きっぷ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d05.kau",
+        "kana.ki",
+        "kana.pu",
+        "kana.wo",
+        "kana.ka",
+        "kana.i",
+        "kana.ma",
+        "kana.su",
+        "pattern.f07.sokuon"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Billete físico o título de transporte; el uso puede variar según el servicio.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.kippu.1",
+          "ja": "切符を買います。",
+          "reading": "きっぷをかいます",
+          "segments": [
+            "切符",
+            "を",
+            "買います。"
+          ],
+          "es": "Compro un billete.",
+          "audioRef": "audio.n5.d07.example.kippu.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.kippu",
+      "source": {
+        "lexicon": "JMdict:1385170",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.kaisatsu",
+      "lessonId": "batch.n5.d07.l04",
+      "lemma": "改札",
+      "reading": "かいさつ",
+      "romaji": "kaisatsu",
+      "meaningEs": "control de acceso de la estación",
+      "acceptedMeaningsEs": [
+        "control de acceso de la estación"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.5",
+        "N5.09.6",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "改",
+          "role": "exposure",
+          "readingInWord": "かいさつ"
+        },
+        {
+          "char": "札",
+          "role": "exposure",
+          "readingInWord": "かいさつ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.eki",
+        "kana.ka",
+        "kana.i",
+        "kana.sa",
+        "kana.tsu",
+        "kana.e",
+        "kana.ki",
+        "kana.no",
+        "kana.de",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Zona o puerta donde se valida el acceso al andén.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.kaisatsu.1",
+          "ja": "駅の改札です。",
+          "reading": "えきのかいさつです",
+          "segments": [
+            "駅",
+            "の",
+            "改札",
+            "です。"
+          ],
+          "es": "Es el control de acceso de la estación.",
+          "audioRef": "audio.n5.d07.example.kaisatsu.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.kaisatsu",
+      "source": {
+        "lexicon": "JMdict:1200840",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.noriba",
+      "lessonId": "batch.n5.d07.l04",
+      "lemma": "乗り場",
+      "reading": "のりば",
+      "romaji": "noriba",
+      "meaningEs": "andén; lugar de embarque",
+      "acceptedMeaningsEs": [
+        "andén; lugar de embarque"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.5",
+        "N5.09.6",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "乗",
+          "role": "exposure",
+          "readingInWord": "のりば"
+        },
+        {
+          "char": "場",
+          "role": "exposure",
+          "readingInWord": "のりば"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.eki",
+        "kana.no",
+        "kana.ri",
+        "kana.ba",
+        "kana.e",
+        "kana.ki",
+        "kana.de",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Lugar indicado para subir a un vehículo o tomar un servicio.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.noriba.1",
+          "ja": "駅の乗り場です。",
+          "reading": "えきののりばです",
+          "segments": [
+            "駅",
+            "の",
+            "乗り場",
+            "です。"
+          ],
+          "es": "Es el lugar de embarque de la estación.",
+          "audioRef": "audio.n5.d07.example.noriba.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.noriba",
+      "source": {
+        "lexicon": "JMdict:1600520",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.bansen",
+      "lessonId": "batch.n5.d07.l04",
+      "lemma": "番線",
+      "reading": "ばんせん",
+      "romaji": "bansen",
+      "meaningEs": "número de andén o vía",
+      "acceptedMeaningsEs": [
+        "número de andén o vía"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.5",
+        "N5.09.6",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "番",
+          "role": "exposure",
+          "readingInWord": "ばんせん"
+        },
+        {
+          "char": "線",
+          "role": "exposure",
+          "readingInWord": "ばんせん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d03.nani",
+        "word.n5.d07.densha",
+        "kana.ba",
+        "kana.n",
+        "kana.se",
+        "kana.de",
+        "kana.sha",
+        "kana.ha",
+        "kana.na",
+        "kana.su",
+        "kana.ka"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Número que identifica una vía o andén en una estación.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.bansen.1",
+          "ja": "電車は何番線ですか。",
+          "reading": "でんしゃはなんばんせんですか",
+          "segments": [
+            "電車",
+            "は",
+            "何",
+            "番線",
+            "ですか。"
+          ],
+          "es": "¿En qué vía sale el tren?",
+          "audioRef": "audio.n5.d07.example.bansen.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.bansen",
+      "source": {
+        "lexicon": "JMdict:1482330",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.jikokuhyou",
+      "lessonId": "batch.n5.d07.l04",
+      "lemma": "時刻表",
+      "reading": "じこくひょう",
+      "romaji": "jikokuhyou",
+      "meaningEs": "horario; tabla de horarios",
+      "acceptedMeaningsEs": [
+        "horario; tabla de horarios"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.5",
+        "N5.09.6",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "時",
+          "role": "exposure",
+          "readingInWord": "じこくひょう"
+        },
+        {
+          "char": "刻",
+          "role": "exposure",
+          "readingInWord": "じこくひょう"
+        },
+        {
+          "char": "表",
+          "role": "exposure",
+          "readingInWord": "じこくひょう"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d06.miru",
+        "kana.ji",
+        "kana.ko",
+        "kana.ku",
+        "kana.hyo",
+        "kana.u",
+        "kana.wo",
+        "kana.mi",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Tabla con los horarios programados de un servicio.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.jikokuhyou.1",
+          "ja": "時刻表を見ます。",
+          "reading": "じこくひょうをみます",
+          "segments": [
+            "時刻表",
+            "を",
+            "見ます。"
+          ],
+          "es": "Miro el horario.",
+          "audioRef": "audio.n5.d07.example.jikokuhyou.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.jikokuhyou",
+      "source": {
+        "lexicon": "JMdict:1316230",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.noru",
+      "lessonId": "batch.n5.d07.l05",
+      "lemma": "乗る",
+      "reading": "のる",
+      "romaji": "noru",
+      "meaningEs": "subir a; montar en",
+      "acceptedMeaningsEs": [
+        "subir a; montar en"
+      ],
+      "pos": "verb-godan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.4",
+        "N5.09.2",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "乗",
+          "role": "exposure",
+          "readingInWord": "のる"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d07.densha",
+        "kana.no",
+        "kana.ru",
+        "kana.de",
+        "kana.n",
+        "kana.sha",
+        "kana.ni",
+        "kana.ri",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Indica subir a un vehículo o montarlo; el vehículo suele marcarse con に.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.noru.1",
+          "ja": "電車に乗ります。",
+          "reading": "でんしゃにのります",
+          "segments": [
+            "電車",
+            "に",
+            "乗ります。"
+          ],
+          "es": "Subo al tren.",
+          "audioRef": "audio.n5.d07.example.noru.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.noru",
+      "source": {
+        "lexicon": "JMdict:1355120",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.oriru",
+      "lessonId": "batch.n5.d07.l05",
+      "lemma": "降りる",
+      "reading": "おりる",
+      "romaji": "oriru",
+      "meaningEs": "bajar de; apearse",
+      "acceptedMeaningsEs": [
+        "bajar de; apearse"
+      ],
+      "pos": "verb-ichidan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.4",
+        "N5.09.2",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "降",
+          "role": "exposure",
+          "readingInWord": "おりる"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.eki",
+        "kana.o",
+        "kana.ri",
+        "kana.ru",
+        "kana.e",
+        "kana.ki",
+        "kana.de",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Indica bajar de un vehículo o apearse en un lugar.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.oriru.1",
+          "ja": "駅で降ります。",
+          "reading": "えきでおります",
+          "segments": [
+            "駅",
+            "で",
+            "降ります。"
+          ],
+          "es": "Me bajo en la estación.",
+          "audioRef": "audio.n5.d07.example.oriru.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.oriru",
+      "source": {
+        "lexicon": "JMdict:1589500",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.norikaeru",
+      "lessonId": "batch.n5.d07.l05",
+      "lemma": "乗り換える",
+      "reading": "のりかえる",
+      "romaji": "norikaeru",
+      "meaningEs": "hacer transbordo; cambiar de vehículo",
+      "acceptedMeaningsEs": [
+        "hacer transbordo; cambiar de vehículo"
+      ],
+      "pos": "verb-ichidan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.4",
+        "N5.09.2",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "乗",
+          "role": "exposure",
+          "readingInWord": "のりかえる"
+        },
+        {
+          "char": "換",
+          "role": "exposure",
+          "readingInWord": "のりかえる"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.eki",
+        "word.n5.d07.densha",
+        "kana.no",
+        "kana.ri",
+        "kana.ka",
+        "kana.e",
+        "kana.ru",
+        "kana.ki",
+        "kana.de",
+        "kana.n",
+        "kana.sha",
+        "kana.wo",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Cambiar de una línea o vehículo a otro durante un trayecto.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.norikaeru.1",
+          "ja": "駅で電車を乗り換えます。",
+          "reading": "えきででんしゃをのりかえます",
+          "segments": [
+            "駅",
+            "で",
+            "電車",
+            "を",
+            "乗り換えます。"
+          ],
+          "es": "Hago transbordo en la estación.",
+          "audioRef": "audio.n5.d07.example.norikaeru.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.norikaeru",
+      "source": {
+        "lexicon": "JMdict:1600470",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.tsuku",
+      "lessonId": "batch.n5.d07.l05",
+      "lemma": "着く",
+      "reading": "つく",
+      "romaji": "tsuku",
+      "meaningEs": "llegar",
+      "acceptedMeaningsEs": [
+        "llegar"
+      ],
+      "pos": "verb-godan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.4",
+        "N5.09.2",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "着",
+          "role": "exposure",
+          "readingInWord": "つく"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.eki",
+        "kana.tsu",
+        "kana.ku",
+        "kana.e",
+        "kana.ki",
+        "kana.ni",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "En este sentido se refiere a llegar a un destino.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.tsuku.1",
+          "ja": "駅に着きます。",
+          "reading": "えきにつきます",
+          "segments": [
+            "駅",
+            "に",
+            "着きます。"
+          ],
+          "es": "Llego a la estación.",
+          "audioRef": "audio.n5.d07.example.tsuku.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.tsuku",
+      "source": {
+        "lexicon": "JMdict:1422970",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.matsu",
+      "lessonId": "batch.n5.d07.l05",
+      "lemma": "待つ",
+      "reading": "まつ",
+      "romaji": "matsu",
+      "meaningEs": "esperar",
+      "acceptedMeaningsEs": [
+        "esperar"
+      ],
+      "pos": "verb-godan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.4",
+        "N5.09.2",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "待",
+          "role": "exposure",
+          "readingInWord": "まつ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.eki",
+        "word.n5.d03.tomodachi",
+        "kana.ma",
+        "kana.tsu",
+        "kana.e",
+        "kana.ki",
+        "kana.de",
+        "kana.to",
+        "kana.mo",
+        "kana.da",
+        "kana.chi",
+        "kana.wo",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Esperar a una persona o a un servicio.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.matsu.1",
+          "ja": "駅で友達を待ちます。",
+          "reading": "えきでともだちをまちます",
+          "segments": [
+            "駅",
+            "で",
+            "友達",
+            "を",
+            "待ちます。"
+          ],
+          "es": "Espero a un amigo en la estación.",
+          "audioRef": "audio.n5.d07.example.matsu.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.matsu",
+      "source": {
+        "lexicon": "JMdict:1410590",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.michi",
+      "lessonId": "batch.n5.d07.l06",
+      "lemma": "道",
+      "reading": "みち",
+      "romaji": "michi",
+      "meaningEs": "camino; calle",
+      "acceptedMeaningsEs": [
+        "camino; calle"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.5",
+        "N5.09.5",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "道",
+          "role": "exposure",
+          "readingInWord": "みち"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.koko",
+        "kana.mi",
+        "kana.chi",
+        "kana.ha",
+        "kana.ko",
+        "kana.de",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Puede referirse a una calle o a un camino, según el contexto.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.michi.1",
+          "ja": "道はここです。",
+          "reading": "みちはここです",
+          "segments": [
+            "道",
+            "は",
+            "ここ",
+            "です。"
+          ],
+          "es": "El camino está aquí.",
+          "audioRef": "audio.n5.d07.example.michi.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.michi",
+      "source": {
+        "lexicon": "JMdict:1454080",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.chizu",
+      "lessonId": "batch.n5.d07.l06",
+      "lemma": "地図",
+      "reading": "ちず",
+      "romaji": "chizu",
+      "meaningEs": "mapa",
+      "acceptedMeaningsEs": [
+        "mapa"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.5",
+        "N5.09.5",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "地",
+          "role": "exposure",
+          "readingInWord": "ちず"
+        },
+        {
+          "char": "図",
+          "role": "exposure",
+          "readingInWord": "ちず"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d06.miru",
+        "kana.chi",
+        "kana.zu",
+        "kana.wo",
+        "kana.mi",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Representación gráfica de un lugar o una zona.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.chizu.1",
+          "ja": "地図を見ます。",
+          "reading": "ちずをみます",
+          "segments": [
+            "地図",
+            "を",
+            "見ます。"
+          ],
+          "es": "Miro el mapa.",
+          "audioRef": "audio.n5.d07.example.chizu.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.chizu",
+      "source": {
+        "lexicon": "JMdict:1421290",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.kousaten",
+      "lessonId": "batch.n5.d07.l06",
+      "lemma": "交差点",
+      "reading": "こうさてん",
+      "romaji": "kousaten",
+      "meaningEs": "intersección; cruce",
+      "acceptedMeaningsEs": [
+        "intersección; cruce"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.5",
+        "N5.09.5",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "交",
+          "role": "exposure",
+          "readingInWord": "こうさてん"
+        },
+        {
+          "char": "差",
+          "role": "exposure",
+          "readingInWord": "こうさてん"
+        },
+        {
+          "char": "点",
+          "role": "exposure",
+          "readingInWord": "こうさてん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.doko",
+        "kana.ko",
+        "kana.u",
+        "kana.sa",
+        "kana.te",
+        "kana.n",
+        "kana.ha",
+        "kana.do",
+        "kana.de",
+        "kana.su",
+        "kana.ka"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Punto donde se cruzan calles o caminos.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.kousaten.1",
+          "ja": "交差点はどこですか。",
+          "reading": "こうさてんはどこですか",
+          "segments": [
+            "交差点",
+            "は",
+            "どこ",
+            "ですか。"
+          ],
+          "es": "¿Dónde está la intersección?",
+          "audioRef": "audio.n5.d07.example.kousaten.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.kousaten",
+      "source": {
+        "lexicon": "JMdict:1592970",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.shingou",
+      "lessonId": "batch.n5.d07.l06",
+      "lemma": "信号",
+      "reading": "しんごう",
+      "romaji": "shingou",
+      "meaningEs": "semáforo; señal",
+      "acceptedMeaningsEs": [
+        "semáforo; señal"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.5",
+        "N5.09.5",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "信",
+          "role": "exposure",
+          "readingInWord": "しんごう"
+        },
+        {
+          "char": "号",
+          "role": "exposure",
+          "readingInWord": "しんごう"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d06.miru",
+        "kana.shi",
+        "kana.n",
+        "kana.go",
+        "kana.u",
+        "kana.wo",
+        "kana.mi",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "En esta unidad se prioriza el sentido de semáforo vial.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.shingou.1",
+          "ja": "信号を見ます。",
+          "reading": "しんごうをみます",
+          "segments": [
+            "信号",
+            "を",
+            "見ます。"
+          ],
+          "es": "Miro el semáforo.",
+          "audioRef": "audio.n5.d07.example.shingou.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.shingou",
+      "source": {
+        "lexicon": "JMdict:1359240",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.magaru",
+      "lessonId": "batch.n5.d07.l06",
+      "lemma": "曲がる",
+      "reading": "まがる",
+      "romaji": "magaru",
+      "meaningEs": "girar; doblar",
+      "acceptedMeaningsEs": [
+        "girar; doblar"
+      ],
+      "pos": "verb-godan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.5",
+        "N5.09.5",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "曲",
+          "role": "exposure",
+          "readingInWord": "まがる"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ma",
+        "kana.ga",
+        "kana.ru",
+        "kana.ko",
+        "kana.u",
+        "kana.sa",
+        "kana.te",
+        "kana.n",
+        "kana.de",
+        "kana.ri",
+        "kana.su",
+        "word.n5.d02.koko"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Cambiar de dirección en un cruce o al seguir una ruta.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.magaru.1",
+          "ja": "ここで曲がります。",
+          "reading": "ここでまがります",
+          "segments": [
+            "ここ",
+            "で",
+            "曲がります。"
+          ],
+          "es": "Giro aquí.",
+          "audioRef": "audio.n5.d07.example.magaru.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.magaru",
+      "source": {
+        "lexicon": "JMdict:1239730",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.aruku",
+      "lessonId": "batch.n5.d07.l07",
+      "lemma": "歩く",
+      "reading": "あるく",
+      "romaji": "aruku",
+      "meaningEs": "caminar",
+      "acceptedMeaningsEs": [
+        "caminar"
+      ],
+      "pos": "verb-godan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.4",
+        "N5.09.3",
+        "N5.09.4",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "歩",
+          "role": "exposure",
+          "readingInWord": "あるく"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.eki",
+        "kana.a",
+        "kana.ru",
+        "kana.ku",
+        "kana.e",
+        "kana.ki",
+        "kana.ma",
+        "kana.de",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Desplazarse a pie.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.aruku.1",
+          "ja": "駅まで歩きます。",
+          "reading": "えきまであるきます",
+          "segments": [
+            "駅",
+            "まで",
+            "歩きます。"
+          ],
+          "es": "Camino hasta la estación.",
+          "audioRef": "audio.n5.d07.example.aruku.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.aruku",
+      "source": {
+        "lexicon": "JMdict:1514320",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.wataru",
+      "lessonId": "batch.n5.d07.l07",
+      "lemma": "渡る",
+      "reading": "わたる",
+      "romaji": "wataru",
+      "meaningEs": "cruzar; atravesar",
+      "acceptedMeaningsEs": [
+        "cruzar; atravesar"
+      ],
+      "pos": "verb-godan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.4",
+        "N5.09.3",
+        "N5.09.4",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "渡",
+          "role": "exposure",
+          "readingInWord": "わたる"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d07.michi",
+        "kana.wa",
+        "kana.ta",
+        "kana.ru",
+        "kana.mi",
+        "kana.chi",
+        "kana.wo",
+        "kana.ri",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Atravesar un espacio o pasar al otro lado.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.wataru.1",
+          "ja": "道を渡ります。",
+          "reading": "みちをわたります",
+          "segments": [
+            "道",
+            "を",
+            "渡ります。"
+          ],
+          "es": "Cruzo la calle.",
+          "audioRef": "audio.n5.d07.example.wataru.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.wataru",
+      "source": {
+        "lexicon": "JMdict:1444680",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.tooru",
+      "lessonId": "batch.n5.d07.l07",
+      "lemma": "通る",
+      "reading": "とおる",
+      "romaji": "tooru",
+      "meaningEs": "pasar por; atravesar",
+      "acceptedMeaningsEs": [
+        "pasar por; atravesar"
+      ],
+      "pos": "verb-godan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.4",
+        "N5.09.3",
+        "N5.09.4",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "通",
+          "role": "exposure",
+          "readingInWord": "とおる"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d07.michi",
+        "kana.to",
+        "kana.o",
+        "kana.ru",
+        "kana.mi",
+        "kana.chi",
+        "kana.wo",
+        "kana.ri",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "En esta unidad expresa desplazarse por una ruta o lugar.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.tooru.1",
+          "ja": "道を通ります。",
+          "reading": "みちをとおります",
+          "segments": [
+            "道",
+            "を",
+            "通ります。"
+          ],
+          "es": "Paso por el camino.",
+          "audioRef": "audio.n5.d07.example.tooru.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.tooru",
+      "source": {
+        "lexicon": "JMdict:1433030",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.tomaru",
+      "lessonId": "batch.n5.d07.l07",
+      "lemma": "止まる",
+      "reading": "とまる",
+      "romaji": "tomaru",
+      "meaningEs": "pararse; detenerse",
+      "acceptedMeaningsEs": [
+        "pararse; detenerse"
+      ],
+      "pos": "verb-godan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.4",
+        "N5.09.3",
+        "N5.09.4",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "止",
+          "role": "exposure",
+          "readingInWord": "とまる"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d07.shingou",
+        "word.n5.d02.mae",
+        "kana.to",
+        "kana.ma",
+        "kana.ru",
+        "kana.shi",
+        "kana.n",
+        "kana.go",
+        "kana.u",
+        "kana.no",
+        "kana.e",
+        "kana.de",
+        "kana.ri",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Detener el movimiento; se distingue del uso homógrafo de estancias nocturnas.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.tomaru.1",
+          "ja": "信号の前で止まります。",
+          "reading": "しんごうのまえでとまります",
+          "segments": [
+            "信号",
+            "の",
+            "前",
+            "で",
+            "止まります。"
+          ],
+          "es": "Me detengo delante del semáforo.",
+          "audioRef": "audio.n5.d07.example.tomaru.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.tomaru",
+      "source": {
+        "lexicon": "JMdict:1310620",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.dekakeru",
+      "lessonId": "batch.n5.d07.l07",
+      "lemma": "出かける",
+      "reading": "でかける",
+      "romaji": "dekakeru",
+      "meaningEs": "salir; ir a algún lugar",
+      "acceptedMeaningsEs": [
+        "salir; ir a algún lugar"
+      ],
+      "pos": "verb-ichidan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.4",
+        "N5.09.3",
+        "N5.09.4",
+        "N5.25.4"
+      ],
+      "kanji": [
+        {
+          "char": "出",
+          "role": "recognition",
+          "readingInWord": "でかける"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.ie",
+        "kana.de",
+        "kana.ka",
+        "kana.ke",
+        "kana.ru",
+        "kana.i",
+        "kana.e",
+        "kana.ra",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Salir de casa para ir a otro lugar.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.dekakeru.1",
+          "ja": "家から出かけます。",
+          "reading": "いえからでかけます",
+          "segments": [
+            "家",
+            "から",
+            "出かけます。"
+          ],
+          "es": "Salgo de casa.",
+          "audioRef": "audio.n5.d07.example.dekakeru.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.dekakeru",
+      "source": {
+        "lexicon": "JMdict:1598550",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.issho",
+      "lessonId": "batch.n5.d07.l08",
+      "lemma": "一緒",
+      "reading": "いっしょ",
+      "romaji": "issho",
+      "meaningEs": "juntos; en compañía",
+      "acceptedMeaningsEs": [
+        "juntos; en compañía"
+      ],
+      "pos": "adverb",
+      "level": "N5",
+      "editorialIds": [
+        "N5.10.3",
+        "N5.10.6",
+        "N5.21.1",
+        "N5.25.3"
+      ],
+      "kanji": [
+        {
+          "char": "一",
+          "role": "exposure",
+          "readingInWord": "いっしょ"
+        },
+        {
+          "char": "緒",
+          "role": "exposure",
+          "readingInWord": "いっしょ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d03.tomodachi",
+        "word.n5.d07.iku",
+        "kana.i",
+        "kana.sho",
+        "kana.to",
+        "kana.mo",
+        "kana.da",
+        "kana.chi",
+        "kana.ni",
+        "kana.ki",
+        "kana.ma",
+        "kana.su",
+        "pattern.f07.sokuon"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Expresa que dos o más personas realizan algo en compañía.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.issho.1",
+          "ja": "友達と一緒に行きます。",
+          "reading": "ともだちといっしょにいきます",
+          "segments": [
+            "友達",
+            "と",
+            "一緒",
+            "に",
+            "行きます。"
+          ],
+          "es": "Voy junto con un amigo.",
+          "audioRef": "audio.n5.d07.example.issho.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.issho",
+      "source": {
+        "lexicon": "JMdict:1163400",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.hitori",
+      "lessonId": "batch.n5.d07.l08",
+      "lemma": "一人",
+      "reading": "ひとり",
+      "romaji": "hitori",
+      "meaningEs": "una persona; solo",
+      "acceptedMeaningsEs": [
+        "una persona; solo"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.10.3",
+        "N5.10.6",
+        "N5.21.1",
+        "N5.25.3"
+      ],
+      "kanji": [
+        {
+          "char": "一",
+          "role": "exposure",
+          "readingInWord": "ひとり"
+        },
+        {
+          "char": "人",
+          "role": "exposure",
+          "readingInWord": "ひとり"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.eki",
+        "word.n5.d07.iku",
+        "kana.hi",
+        "kana.to",
+        "kana.ri",
+        "kana.de",
+        "kana.e",
+        "kana.ki",
+        "kana.he",
+        "kana.i",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "La lectura ひとり se usa para una persona o para indicar que alguien está solo.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.hitori.1",
+          "ja": "一人で駅へ行きます。",
+          "reading": "ひとりでえきへいきます",
+          "segments": [
+            "一人",
+            "で",
+            "駅",
+            "へ",
+            "行きます。"
+          ],
+          "es": "Voy solo a la estación.",
+          "audioRef": "audio.n5.d07.example.hitori.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.hitori",
+      "source": {
+        "lexicon": "JMdict:1576150",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.au",
+      "lessonId": "batch.n5.d07.l08",
+      "lemma": "会う",
+      "reading": "あう",
+      "romaji": "au",
+      "meaningEs": "encontrarse con; ver a alguien",
+      "acceptedMeaningsEs": [
+        "encontrarse con; ver a alguien"
+      ],
+      "pos": "verb-godan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.10.3",
+        "N5.10.6",
+        "N5.21.1",
+        "N5.25.3"
+      ],
+      "kanji": [
+        {
+          "char": "会",
+          "role": "exposure",
+          "readingInWord": "あう"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.eki",
+        "word.n5.d03.tomodachi",
+        "kana.a",
+        "kana.u",
+        "kana.e",
+        "kana.ki",
+        "kana.de",
+        "kana.to",
+        "kana.mo",
+        "kana.da",
+        "kana.chi",
+        "kana.ni",
+        "kana.i",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "会う suele marcar a la persona con に o と, según la construcción.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.au.1",
+          "ja": "駅で友達に会います。",
+          "reading": "えきでともだちにあいます",
+          "segments": [
+            "駅",
+            "で",
+            "友達",
+            "に",
+            "会います。"
+          ],
+          "es": "Me encuentro con un amigo en la estación.",
+          "audioRef": "audio.n5.d07.example.au.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.au",
+      "source": {
+        "lexicon": "JMdict:1198180",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.mukaeru",
+      "lessonId": "batch.n5.d07.l08",
+      "lemma": "迎える",
+      "reading": "むかえる",
+      "romaji": "mukaeru",
+      "meaningEs": "recibir; ir a buscar",
+      "acceptedMeaningsEs": [
+        "recibir; ir a buscar"
+      ],
+      "pos": "verb-ichidan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.10.3",
+        "N5.10.6",
+        "N5.21.1",
+        "N5.25.3"
+      ],
+      "kanji": [
+        {
+          "char": "迎",
+          "role": "exposure",
+          "readingInWord": "むかえる"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d07.kuukou",
+        "word.n5.d03.tomodachi",
+        "kana.mu",
+        "kana.ka",
+        "kana.e",
+        "kana.ru",
+        "kana.ku",
+        "kana.u",
+        "kana.ko",
+        "kana.de",
+        "kana.to",
+        "kana.mo",
+        "kana.da",
+        "kana.chi",
+        "kana.wo",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Ir a un lugar para recibir a alguien que llega.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.mukaeru.1",
+          "ja": "空港で友達を迎えます。",
+          "reading": "くうこうでともだちをむかえます",
+          "segments": [
+            "空港",
+            "で",
+            "友達",
+            "を",
+            "迎えます。"
+          ],
+          "es": "Voy a recibir a un amigo al aeropuerto.",
+          "audioRef": "audio.n5.d07.example.mukaeru.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.mukaeru",
+      "source": {
+        "lexicon": "JMdict:1253190",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.okuru",
+      "lessonId": "batch.n5.d07.l08",
+      "lemma": "送る",
+      "reading": "おくる",
+      "romaji": "okuru",
+      "meaningEs": "acompañar; llevar; enviar",
+      "acceptedMeaningsEs": [
+        "acompañar; llevar; enviar"
+      ],
+      "pos": "verb-godan",
+      "level": "N5",
+      "editorialIds": [
+        "N5.10.3",
+        "N5.10.6",
+        "N5.21.1",
+        "N5.25.3"
+      ],
+      "kanji": [
+        {
+          "char": "送",
+          "role": "exposure",
+          "readingInWord": "おくる"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d03.tomodachi",
+        "word.n5.d02.eki",
+        "kana.o",
+        "kana.ku",
+        "kana.ru",
+        "kana.to",
+        "kana.mo",
+        "kana.da",
+        "kana.chi",
+        "kana.wo",
+        "kana.e",
+        "kana.ki",
+        "kana.ma",
+        "kana.de",
+        "kana.ri",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "El verbo también significa enviar objetos; aquí se enseña acompañar a una persona.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.okuru.1",
+          "ja": "友達を駅まで送ります。",
+          "reading": "ともだちをえきまでおくります",
+          "segments": [
+            "友達",
+            "を",
+            "駅",
+            "まで",
+            "送ります。"
+          ],
+          "es": "Acompaño a un amigo hasta la estación.",
+          "audioRef": "audio.n5.d07.example.okuru.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.okuru",
+      "source": {
+        "lexicon": "JMdict:1402730",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.ryokou",
+      "lessonId": "batch.n5.d07.l09",
+      "lemma": "旅行",
+      "reading": "りょこう",
+      "romaji": "ryokou",
+      "meaningEs": "viaje; viajar",
+      "acceptedMeaningsEs": [
+        "viaje; viajar"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.3",
+        "N5.21.5",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "旅",
+          "role": "exposure",
+          "readingInWord": "りょこう"
+        },
+        {
+          "char": "行",
+          "role": "recognition",
+          "readingInWord": "りょこう"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d03.tomodachi",
+        "kana.ryo",
+        "kana.ko",
+        "kana.u",
+        "kana.to",
+        "kana.mo",
+        "kana.da",
+        "kana.chi",
+        "kana.shi",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Sustantivo que también se combina con する para expresar viajar.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.ryokou.1",
+          "ja": "友達と旅行します。",
+          "reading": "ともだちとりょこうします",
+          "segments": [
+            "友達",
+            "と",
+            "旅行します。"
+          ],
+          "es": "Viajo con un amigo.",
+          "audioRef": "audio.n5.d07.example.ryokou.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.ryokou",
+      "source": {
+        "lexicon": "JMdict:1553170",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.shuppatsu",
+      "lessonId": "batch.n5.d07.l09",
+      "lemma": "出発",
+      "reading": "しゅっぱつ",
+      "romaji": "shuppatsu",
+      "meaningEs": "salida; partida",
+      "acceptedMeaningsEs": [
+        "salida; partida"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.3",
+        "N5.21.5",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "出",
+          "role": "recognition",
+          "readingInWord": "しゅっぱつ"
+        },
+        {
+          "char": "発",
+          "role": "exposure",
+          "readingInWord": "しゅっぱつ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.eki",
+        "kana.shu",
+        "kana.pa",
+        "kana.tsu",
+        "kana.e",
+        "kana.ki",
+        "kana.ka",
+        "kana.ra",
+        "kana.shi",
+        "kana.ma",
+        "kana.su",
+        "pattern.f07.sokuon"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Inicio de un viaje o trayecto desde un punto.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.shuppatsu.1",
+          "ja": "駅から出発します。",
+          "reading": "えきからしゅっぱつします",
+          "segments": [
+            "駅",
+            "から",
+            "出発します。"
+          ],
+          "es": "Salgo de la estación.",
+          "audioRef": "audio.n5.d07.example.shuppatsu.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.shuppatsu",
+      "source": {
+        "lexicon": "JMdict:1340000",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.touchaku",
+      "lessonId": "batch.n5.d07.l09",
+      "lemma": "到着",
+      "reading": "とうちゃく",
+      "romaji": "touchaku",
+      "meaningEs": "llegada",
+      "acceptedMeaningsEs": [
+        "llegada"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.3",
+        "N5.21.5",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "到",
+          "role": "exposure",
+          "readingInWord": "とうちゃく"
+        },
+        {
+          "char": "着",
+          "role": "exposure",
+          "readingInWord": "とうちゃく"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.eki",
+        "kana.to",
+        "kana.u",
+        "kana.cha",
+        "kana.ku",
+        "kana.e",
+        "kana.ki",
+        "kana.ni",
+        "kana.shi",
+        "kana.ma",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Llegada al destino; se combina con する para expresar llegar.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.touchaku.1",
+          "ja": "駅に到着します。",
+          "reading": "えきにとうちゃくします",
+          "segments": [
+            "駅",
+            "に",
+            "到着します。"
+          ],
+          "es": "Llego a la estación.",
+          "audioRef": "audio.n5.d07.example.touchaku.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.touchaku",
+      "source": {
+        "lexicon": "JMdict:1449870",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.mokutekichi",
+      "lessonId": "batch.n5.d07.l09",
+      "lemma": "目的地",
+      "reading": "もくてきち",
+      "romaji": "mokutekichi",
+      "meaningEs": "destino",
+      "acceptedMeaningsEs": [
+        "destino"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.3",
+        "N5.21.5",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "目",
+          "role": "exposure",
+          "readingInWord": "もくてきち"
+        },
+        {
+          "char": "的",
+          "role": "exposure",
+          "readingInWord": "もくてきち"
+        },
+        {
+          "char": "地",
+          "role": "exposure",
+          "readingInWord": "もくてきち"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d03.gakkou",
+        "kana.mo",
+        "kana.ku",
+        "kana.te",
+        "kana.ki",
+        "kana.chi",
+        "kana.ga",
+        "kana.ko",
+        "kana.u",
+        "kana.de",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Lugar al que se dirige un trayecto.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.mokutekichi.1",
+          "ja": "学校が目的地です。",
+          "reading": "がっこうがもくてきちです",
+          "segments": [
+            "学校",
+            "が",
+            "目的地",
+            "です。"
+          ],
+          "es": "La escuela es el destino.",
+          "audioRef": "audio.n5.d07.example.mokutekichi.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.mokutekichi",
+      "source": {
+        "lexicon": "JMdict:1535580",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.tochuu",
+      "lessonId": "batch.n5.d07.l09",
+      "lemma": "途中",
+      "reading": "とちゅう",
+      "romaji": "tochuu",
+      "meaningEs": "en el camino; a mitad de trayecto",
+      "acceptedMeaningsEs": [
+        "en el camino; a mitad de trayecto"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.3",
+        "N5.21.5",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "途",
+          "role": "exposure",
+          "readingInWord": "とちゅう"
+        },
+        {
+          "char": "中",
+          "role": "exposure",
+          "readingInWord": "とちゅう"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d03.gakkou",
+        "word.n5.d07.iku",
+        "word.n5.d06.yasumu",
+        "kana.to",
+        "kana.chu",
+        "kana.u",
+        "kana.ga",
+        "kana.ko",
+        "kana.he",
+        "kana.i",
+        "kana.ku",
+        "kana.de",
+        "kana.ya",
+        "kana.su",
+        "kana.mi",
+        "kana.ma"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Parte intermedia de un recorrido, proceso o actividad.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.tochuu.1",
+          "ja": "学校へ行く途中で休みます。",
+          "reading": "がっこうへいくとちゅうでやすみます",
+          "segments": [
+            "学校",
+            "へ",
+            "行く",
+            "途中",
+            "で",
+            "休みます。"
+          ],
+          "es": "Descanso en el camino a la escuela.",
+          "audioRef": "audio.n5.d07.example.tochuu.1"
+        }
+      ],
+      "audioRef": "audio.n5.d07.word.tochuu",
+      "source": {
+        "lexicon": "JMdict:1582200",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "word.n5.d07.basu",
+      "lessonId": "batch.n5.d07.l03",
+      "lemma": "バス",
+      "reading": "バス",
+      "romaji": "basu",
+      "meaningEs": "autobús",
+      "acceptedMeaningsEs": [
+        "autobús"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.09.4",
+        "N5.21.2",
+        "N5.25.4",
+        "N5.25.6"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.ba",
+        "kana.katakana.su",
+        "kana.su"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Se reutiliza el objetivo canónico word.n5.d01.basu; no duplica el ítem ni crea objetivos nuevos.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.basu.1",
+          "ja": "バス",
+          "reading": "ばす",
+          "segments": [
+            "バス"
+          ],
+          "es": "autobús"
+        }
+      ],
+      "source": {
+        "lexicon": "JMdict:1098390",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Alias contextual de word.n5.d01.basu; no duplica objetivo ni añade audio."
+      },
+      "reusesCanonicalItemId": "word.n5.d01.basu"
+    },
+    {
+      "id": "word.n5.d07.takushii",
+      "lessonId": "batch.n5.d07.l03",
+      "lemma": "タクシー",
+      "reading": "タクシー",
+      "romaji": "takushii",
+      "meaningEs": "taxi",
+      "acceptedMeaningsEs": [
+        "taxi"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.09.4",
+        "N5.21.2",
+        "N5.25.4",
+        "N5.25.6"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.ta",
+        "kana.katakana.ku",
+        "kana.katakana.shi",
+        "kana.ta",
+        "kana.ku",
+        "kana.shi",
+        "pattern.f07.long-duration"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Se reutiliza el objetivo canónico word.n5.d01.takushii; no duplica el ítem ni crea objetivos nuevos.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.takushii.1",
+          "ja": "タクシー",
+          "reading": "たくしー",
+          "segments": [
+            "タクシー"
+          ],
+          "es": "taxi"
+        }
+      ],
+      "source": {
+        "lexicon": "JMdict:1076190",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Alias contextual de word.n5.d01.takushii; no duplica objetivo ni añade audio."
+      },
+      "reusesCanonicalItemId": "word.n5.d01.takushii"
+    },
+    {
+      "id": "word.n5.d07.eki",
+      "lessonId": "batch.n5.d07.l04",
+      "lemma": "駅",
+      "reading": "えき",
+      "romaji": "eki",
+      "meaningEs": "estación",
+      "acceptedMeaningsEs": [
+        "estación"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.21.5",
+        "N5.09.6",
+        "N5.25.4",
+        "N5.25.7"
+      ],
+      "kanji": [
+        {
+          "char": "駅",
+          "role": "exposure",
+          "readingInWord": "えき"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "word.n5.d02.eki",
+        "kana.e",
+        "kana.ki"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Se reutiliza el objetivo canónico word.n5.d02.eki; no duplica el ítem ni crea objetivos nuevos.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d07.eki.1",
+          "ja": "駅",
+          "reading": "えき",
+          "segments": [
+            "駅"
+          ],
+          "es": "estación"
+        }
+      ],
+      "source": {
+        "lexicon": "JMdict:1175140",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Alias contextual de word.n5.d02.eki; no duplica objetivo ni añade audio."
+      },
+      "reusesCanonicalItemId": "word.n5.d02.eki"
+    }
+  ]
+}

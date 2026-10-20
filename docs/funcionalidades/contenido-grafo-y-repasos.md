@@ -3,7 +3,7 @@
 Investigación y propuesta documental, 2026-10-15. Esa entrega no implementó
 esquema, validador, contenido, audio ni algoritmo de repaso. F2-T2 incorporó
 después el contrato versionado de entrada y su validador; F2-T3 añadió la
-generación directa al catálogo. D01–D05 ya incorporan tablas productivas en
+generación directa al catálogo. D01–D07 ya incorporan tablas productivas en
 estado `validado`; su revisión humana sigue en `draft`. Audio publicable y
 cambios al algoritmo de repaso continúan pendientes. Se consultaron
 las especificaciones de Shirube indicadas abajo y documentación/repositorios
@@ -113,16 +113,19 @@ unitario/global y portadas pendientes. `npm run build` terminó con código 0 y
 midió 179.644/204.800 bytes gzip. No hay tablas productivas; la proyección
 vigente contiene cero ítems/lecciones y no produce contenido.
 
-**Lotes productivos (corte 2026-10-20).** D01–D05 se generan desde sus tablas y
+**Lotes productivos (corte 2026-10-20).** D01–D07 se generan desde sus tablas y
 mantienen fuentes/IDs append-only; D04 añade 55 entradas léxicas, 6 patrones y
-10 lecciones; D05 añade 54 lemas canónicos, 3 patrones y 10 lecciones. La
-revisión humana permanece `draft`. `validate-content-batches`,
+10 lecciones; D05, 54 lemas canónicos, 3 patrones y 10 lecciones; D06, 50 lemas
+canónicos, un alias reutilizado, 4 patrones y 10 lecciones; D07, 45 lemas
+canónicos, tres alias reutilizados, 6 patrones y 9 lecciones. La revisión humana
+permanece `draft`. `validate-content-batches`,
 `check:content-batches`, `check:lesson-payloads`, `check:covers`, `check:media` y
 `build:ui` pasan. La guardia de recorrido compara cada parte editorial generada
 con el estado proyectado desde la tabla; admite `planned` cuando aún no hay
-lección enlazada. La QA de D04 en navegador muestreó cinco tarjetas sin enviar
-respuestas. Las portadas siguen en vista previa, los medios de audio de los
-lotes quedan `planned` y no se declara contenido `revisado` ni `usado`.
+lección enlazada. La QA de D04 en navegador muestreó cinco tarjetas y la de D07
+L01, L02, L03, L04 y L06, sin enviar respuestas. Las portadas siguen en vista
+previa, los medios de audio de los lotes quedan `planned` y no se declara
+contenido `revisado` ni `usado`.
 
 ### Lote D04: adjetivos (2026-10-20)
 
@@ -199,6 +202,56 @@ lotes quedan `planned` y no se declara contenido `revisado` ni `usado`.
   disponible 0/321 y revisión humana 0/445. El build raíz se difiere hasta D12;
   no hay audio publicable ni revisión humana lingüística/didáctica. El siguiente
   dominio es D06, siguiendo el [orden maestro](../plan-maestro/README.md).
+
+### Lote D07: desplazamientos, estaciones y compañía (2026-10-20)
+
+- **Finalidad y contenido:** consolidar destinos, direcciones, medios de
+  transporte, viaje, información de estación y compañía. Las tablas
+  [léxica](../../src/content/lexicon/d07-desplazamientos-estaciones.json) y
+  [gramatical](../../src/content/grammar/d07-desplazamientos-estaciones.json)
+  añaden 45 lemas canónicos, 6 patrones y 9 lecciones. Tres formas contextuales
+  (`バス`, `タクシー`, `駅`) enlazan ítems canónicos de D01/D02 y no crean
+  objetivos nuevos. Los seis candidatos del lote son `行・来・出・入・車・電`.
+- **Contrato, reglas y fuentes:** se conservan IDs editoriales N5.09, N5.10,
+  N5.21 y N5.25 con alcances parciales explícitos. Las entradas léxicas
+  registran fuente JMdict y licencia CC BY-SA 4.0; ejemplos y patrones son
+  originales de Shirube. Los seis caracteres candidatos se marcan para
+  reconocimiento según cada lectura; otros kanji quedan en exposición. Los
+  destinos de unidad y lección se seleccionan por IDs de contenido reales en
+  `src/course/cover-plan.json`, y las obras/versiones/licencias están en
+  `prototipo-ui/assets/sources/provenance.json`.
+- **Entradas, salidas y consumidores:** el validador recibe las dos tablas JSON;
+  `build-content-batches.mjs` resuelve los tres alias a `word.n5.d01.basu`,
+  `word.n5.d01.takushii` y `word.n5.d02.eki` antes de producir catálogo,
+  objetivos, requisitos, enseñanza y repaso. `generate-lesson-payloads.mjs`
+  crea nueve payloads diferidos y sus índices; `generate-teaching-runtime.mjs`
+  incorpora los planes. Diez cubiertas propias (unidad + nueve lecciones) se
+  generan desde el plan y sus fuentes, sin cambiar los consumidores de UI.
+- **Modificación y efecto en datos anteriores:** editar primero las tablas y
+  asignaciones por ID; registrar fuentes de imagen en `provenance.json`; ejecutar
+  `generate:content-batches`, `generate:lesson-payloads`,
+  `generate:teaching-runtime`, `generate:covers` y `render-cover-sheet.mjs`.
+  El lote se anexa sin migrar IDs ni eventos históricos; los alias apuntan a
+  ítems existentes. La fuente visual de estación `1F689` también reemplaza el
+  pictograma genérico de tren anterior en la portada de D02 para distinguir el
+  referente; la regeneración actualiza esos SVG/hashes y sus créditos, sin
+  cambiar IDs de contenido.
+- **Comprobaciones y evidencia:** el 2026-10-20 pasaron
+  `validate-content-batches`, `check:content-batches`, `check:lesson-payloads`,
+  `check:course-route`, `check:eligibility`, `check:teaching`,
+  `check:teaching-flow`, `check:teaching-index`, `check:course`, `check:covers`,
+  `check:media`, `build:ui` y `git diff --check`. Chromium mostró L01, L02, L03,
+  L04 y L06 en vista previa con gates y sin enviar respuestas. La hoja
+  [D07](../../output/cover-sheets/d07-desplazamientos-estaciones.png) se
+  inspeccionó técnicamente: las diez escenas son distintas y muestran medios,
+  trayectos y referentes enseñados en cada destino.
+- **Métricas y límites:** `metrics.mjs` mide 416 lemas únicos (383 N5), 279
+  kanji (72/84 candidatos N5), 134 patrones (117 N5), 172/64 lecciones
+  curriculares/repaso, 3.008 tareas independientes y 192/233 portadas. Audio
+  disponible 0/416, revisión humana 0/550 y 204.773/204.800 bytes gzip. El audio
+  sigue `planned` porque VOICEVOX no respondió; las tablas continúan con
+  `review: draft`, las cubiertas son vista previa y el build raíz se difiere
+  hasta D12. Sigue D08, según el [orden maestro](../plan-maestro/README.md).
 
 ## Diseño recomendado para Shirube
 

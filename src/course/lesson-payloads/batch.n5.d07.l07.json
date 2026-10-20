@@ -1,0 +1,1845 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d07.l07",
+  "lessonContent": {
+    "intro": "Describe por qué camino se mueve una persona.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d07.aruku",
+      "form": "歩く",
+      "reading": "あるく",
+      "meaning": "caminar",
+      "meanings": [
+        "caminar"
+      ],
+      "forms": [
+        "あるく"
+      ],
+      "context": "Desplazarse a pie.",
+      "source": "JMdict:1514320 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.wataru",
+      "form": "渡る",
+      "reading": "わたる",
+      "meaning": "cruzar; atravesar",
+      "meanings": [
+        "cruzar; atravesar"
+      ],
+      "forms": [
+        "わたる"
+      ],
+      "context": "Atravesar un espacio o pasar al otro lado.",
+      "source": "JMdict:1444680 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.tooru",
+      "form": "通る",
+      "reading": "とおる",
+      "meaning": "pasar por; atravesar",
+      "meanings": [
+        "pasar por; atravesar"
+      ],
+      "forms": [
+        "とおる"
+      ],
+      "context": "En esta unidad expresa desplazarse por una ruta o lugar.",
+      "source": "JMdict:1433030 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.tomaru",
+      "form": "止まる",
+      "reading": "とまる",
+      "meaning": "pararse; detenerse",
+      "meanings": [
+        "pararse; detenerse"
+      ],
+      "forms": [
+        "とまる"
+      ],
+      "context": "Detener el movimiento; se distingue del uso homógrafo de estancias nocturnas.",
+      "source": "JMdict:1310620 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.dekakeru",
+      "form": "出かける",
+      "reading": "でかける",
+      "meaning": "salir; ir a algún lugar",
+      "meanings": [
+        "salir; ir a algún lugar"
+      ],
+      "forms": [
+        "でかける"
+      ],
+      "context": "Salir de casa para ir a otro lugar.",
+      "source": "JMdict:1598550 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "pat.n5.d07.route-kara-made-o",
+      "form": "Lugar から lugar まで; ruta を 通ります",
+      "reading": "いえからえきまであるきます",
+      "meaning": "Marcar el origen, el límite o el trayecto de un desplazamiento.",
+      "context": "から señala el punto de partida, まで el límite o destino y を puede marcar el espacio por el que se desplaza una persona.",
+      "source": "temario-02-n5-n4.md#N5-09",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d07.aruku.meaning.guided",
+      "itemId": "word.n5.d07.aruku",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.aruku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 歩く y escribe su significado.",
+      "stimulus": "歩く",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.aruku.meaning.isolated",
+      "itemId": "word.n5.d07.aruku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.aruku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 歩く.",
+      "stimulus": "歩く",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.aruku.meaning.context",
+      "itemId": "word.n5.d07.aruku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.aruku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "駅まで歩きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.aruku.form.gloss",
+      "itemId": "word.n5.d07.aruku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.aruku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "caminar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.aruku.form.context",
+      "itemId": "word.n5.d07.aruku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.aruku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "駅まで歩きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.aruku.listening.word",
+      "itemId": "word.n5.d07.aruku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.aruku.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.aruku",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "caminar"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.aruku.listening.example.ex.word.n5.d07.aruku.1",
+      "itemId": "word.n5.d07.aruku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.aruku.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.aruku.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Camino hasta la estación."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.wataru.meaning.guided",
+      "itemId": "word.n5.d07.wataru",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.wataru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 渡る y escribe su significado.",
+      "stimulus": "渡る",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.wataru.meaning.isolated",
+      "itemId": "word.n5.d07.wataru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.wataru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 渡る.",
+      "stimulus": "渡る",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.wataru.meaning.context",
+      "itemId": "word.n5.d07.wataru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.wataru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "道を渡ります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.wataru.form.gloss",
+      "itemId": "word.n5.d07.wataru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.wataru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cruzar; atravesar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.wataru.form.context",
+      "itemId": "word.n5.d07.wataru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.wataru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "道を渡ります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.wataru.listening.word",
+      "itemId": "word.n5.d07.wataru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.wataru.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.wataru",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cruzar; atravesar"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.wataru.listening.example.ex.word.n5.d07.wataru.1",
+      "itemId": "word.n5.d07.wataru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.wataru.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.wataru.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Cruzo la calle."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.tooru.meaning.guided",
+      "itemId": "word.n5.d07.tooru",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.tooru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 通る y escribe su significado.",
+      "stimulus": "通る",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.tooru.meaning.isolated",
+      "itemId": "word.n5.d07.tooru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.tooru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 通る.",
+      "stimulus": "通る",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.tooru.meaning.context",
+      "itemId": "word.n5.d07.tooru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.tooru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "道を通ります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.tooru.form.gloss",
+      "itemId": "word.n5.d07.tooru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.tooru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "pasar por; atravesar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.tooru.form.context",
+      "itemId": "word.n5.d07.tooru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.tooru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "道を通ります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.tooru.listening.word",
+      "itemId": "word.n5.d07.tooru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.tooru.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.tooru",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "pasar por; atravesar"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.tooru.listening.example.ex.word.n5.d07.tooru.1",
+      "itemId": "word.n5.d07.tooru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.tooru.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.tooru.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Paso por el camino."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.tomaru.meaning.guided",
+      "itemId": "word.n5.d07.tomaru",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.tomaru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 止まる y escribe su significado.",
+      "stimulus": "止まる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.tomaru.meaning.isolated",
+      "itemId": "word.n5.d07.tomaru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.tomaru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 止まる.",
+      "stimulus": "止まる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.tomaru.meaning.context",
+      "itemId": "word.n5.d07.tomaru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.tomaru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "信号の前で止まります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.tomaru.form.gloss",
+      "itemId": "word.n5.d07.tomaru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.tomaru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "pararse; detenerse",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.tomaru.form.context",
+      "itemId": "word.n5.d07.tomaru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.tomaru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "信号の前で止まります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.tomaru.listening.word",
+      "itemId": "word.n5.d07.tomaru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.tomaru.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.tomaru",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "pararse; detenerse"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.tomaru.listening.example.ex.word.n5.d07.tomaru.1",
+      "itemId": "word.n5.d07.tomaru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.tomaru.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.tomaru.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Me detengo delante del semáforo."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.dekakeru.meaning.guided",
+      "itemId": "word.n5.d07.dekakeru",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.dekakeru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 出かける y escribe su significado.",
+      "stimulus": "出かける",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.dekakeru.meaning.isolated",
+      "itemId": "word.n5.d07.dekakeru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.dekakeru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 出かける.",
+      "stimulus": "出かける",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.dekakeru.meaning.context",
+      "itemId": "word.n5.d07.dekakeru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.dekakeru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "家から出かけます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.dekakeru.form.gloss",
+      "itemId": "word.n5.d07.dekakeru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.dekakeru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "salir; ir a algún lugar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.dekakeru.form.context",
+      "itemId": "word.n5.d07.dekakeru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.dekakeru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "家から出かけます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.dekakeru.reading.guided",
+      "itemId": "word.n5.d07.dekakeru",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.dekakeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "出かける",
+      "acceptedAnswers": [
+        "でかける"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.dekakeru.reading.isolated",
+      "itemId": "word.n5.d07.dekakeru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.dekakeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "出かける",
+      "acceptedAnswers": [
+        "でかける"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.dekakeru.reading.context",
+      "itemId": "word.n5.d07.dekakeru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.dekakeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "家から出かけます。",
+      "acceptedAnswers": [
+        "でかける"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.dekakeru.listening.word",
+      "itemId": "word.n5.d07.dekakeru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.dekakeru.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.dekakeru",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "salir; ir a algún lugar"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.dekakeru.listening.example.ex.word.n5.d07.dekakeru.1",
+      "itemId": "word.n5.d07.dekakeru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.dekakeru.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.dekakeru.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Salgo de casa."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d07.route-kara-made-o.guided",
+      "itemId": "pat.n5.d07.route-kara-made-o",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n5.d07.route-kara-made-o.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Di que caminas desde casa hasta la estación.",
+      "stimulus": "Camino desde casa hasta la estación.",
+      "acceptedAnswers": [
+        "いえからえきまであるきます"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d07.route-kara-made-o.independent.1",
+      "itemId": "pat.n5.d07.route-kara-made-o",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.route-kara-made-o.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Di que pasas por el camino.",
+      "stimulus": "Paso por el camino.",
+      "acceptedAnswers": [
+        "みちをとおります"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d07.route-kara-made-o.independent.2",
+      "itemId": "pat.n5.d07.route-kara-made-o",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.route-kara-made-o.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Di que caminas hasta la estación.",
+      "stimulus": "Camino hasta la estación.",
+      "acceptedAnswers": [
+        "えきまであるきます"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d07.route-kara-made-o.listening.pattern",
+      "itemId": "pat.n5.d07.route-kara-made-o",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.route-kara-made-o.listening-comprehension",
+      "audioRef": "audio.n5.d07.pattern.route-kara-made-o",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el patrón y escribe qué expresa en español.",
+      "acceptedAnswers": [
+        "Marcar el origen, el límite o el trayecto de un desplazamiento."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d07.route-kara-made-o.listening.example.ex.pat.n5.d07.route-kara-made-o.1",
+      "itemId": "pat.n5.d07.route-kara-made-o",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.route-kara-made-o.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.pattern.route-kara-made-o.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Camino desde casa hasta la estación."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d07.route-kara-made-o.listening.example.ex.pat.n5.d07.route-kara-made-o.2",
+      "itemId": "pat.n5.d07.route-kara-made-o",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.route-kara-made-o.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.pattern.route-kara-made-o.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Paso por el camino."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d07.aruku.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.aruku",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.eki antes de word.n5.d07.aruku."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d07.aruku."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d07.aruku."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d07.aruku."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d07.aruku."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d07.aruku."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.aruku."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.aruku."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.aruku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.aruku.written-form-production",
+      "itemId": "word.n5.d07.aruku",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.aruku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 歩く antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.aruku.listening-comprehension",
+      "itemId": "word.n5.d07.aruku",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.aruku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 歩く antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.wataru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.wataru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.michi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.michi antes de word.n5.d07.wataru."
+        },
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wa antes de word.n5.d07.wataru."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d07.wataru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d07.wataru."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d07.wataru."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d07.wataru."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d07.wataru."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d07.wataru."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.wataru."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.wataru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.wataru.written-form-production",
+      "itemId": "word.n5.d07.wataru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.wataru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 渡る antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.wataru.listening-comprehension",
+      "itemId": "word.n5.d07.wataru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.wataru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 渡る antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.tooru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.tooru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.michi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.michi antes de word.n5.d07.tooru."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d07.tooru."
+        },
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d07.tooru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d07.tooru."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d07.tooru."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d07.tooru."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d07.tooru."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d07.tooru."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.tooru."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.tooru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.tooru.written-form-production",
+      "itemId": "word.n5.d07.tooru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.tooru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 通る antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.tooru.listening-comprehension",
+      "itemId": "word.n5.d07.tooru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.tooru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 通る antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.tomaru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.tomaru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.shingou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.shingou antes de word.n5.d07.tomaru."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.mae.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.mae antes de word.n5.d07.tomaru."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d07.tomaru."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.tomaru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d07.tomaru."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d07.tomaru."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d07.tomaru."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d07.tomaru."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d07.tomaru."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d07.tomaru."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d07.tomaru."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.tomaru."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d07.tomaru."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.tomaru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.tomaru.written-form-production",
+      "itemId": "word.n5.d07.tomaru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.tomaru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 止まる antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.tomaru.listening-comprehension",
+      "itemId": "word.n5.d07.tomaru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.tomaru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 止まる antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.dekakeru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.dekakeru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.ie antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ke antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.dekakeru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.dekakeru.written-form-production",
+      "itemId": "word.n5.d07.dekakeru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.dekakeru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 出かける antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.dekakeru.kana-structure-retrieval",
+      "itemId": "word.n5.d07.dekakeru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.ie antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ke antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.dekakeru."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.dekakeru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.dekakeru.listening-comprehension",
+      "itemId": "word.n5.d07.dekakeru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.dekakeru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 出かける antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d07.route-kara-made-o.written-structure-retrieval",
+      "itemId": "pat.n5.d07.route-kara-made-o",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.ie antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.eki antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.word.n5.d07.aruku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.aruku antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.word.n5.d07.tooru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.tooru antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.word.n5.d07.michi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.michi antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de pat.n5.d07.route-kara-made-o."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de pat.n5.d07.route-kara-made-o."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d07.route-kara-made-o.listening-comprehension",
+      "itemId": "pat.n5.d07.route-kara-made-o",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d07.route-kara-made-o.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de Lugar から lugar まで; ruta を 通ります antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d07.l07",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1514320",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 歩く; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 渡る; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 通る; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 止まる; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 出かける; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      },
+      {
+        "id": "source.content.98f28c4d0ca0",
+        "title": "temario-02-n5-n4.md#N5-09",
+        "url": "temario-02-n5-n4.md#N5-09",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n5.d07.route-kara-made-o; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d07.l07.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Desplazarse a pie.",
+          "Atravesar un espacio o pasar al otro lado.",
+          "En esta unidad expresa desplazarse por una ruta o lugar."
+        ],
+        "itemIds": [
+          "word.n5.d07.aruku",
+          "word.n5.d07.wataru",
+          "word.n5.d07.tooru"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d07.aruku.lexical-meaning-retrieval",
+          "obj.word.n5.d07.aruku.written-form-production",
+          "obj.word.n5.d07.aruku.listening-comprehension",
+          "obj.word.n5.d07.wataru.lexical-meaning-retrieval",
+          "obj.word.n5.d07.wataru.written-form-production",
+          "obj.word.n5.d07.wataru.listening-comprehension",
+          "obj.word.n5.d07.tooru.lexical-meaning-retrieval",
+          "obj.word.n5.d07.tooru.written-form-production",
+          "obj.word.n5.d07.tooru.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d07.aruku.1",
+            "itemId": "word.n5.d07.aruku",
+            "context": "駅まで歩きます。",
+            "note": "Camino hasta la estación.",
+            "segments": [
+              "駅",
+              "まで",
+              "歩きます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.wataru.1",
+            "itemId": "word.n5.d07.wataru",
+            "context": "道を渡ります。",
+            "note": "Cruzo la calle.",
+            "segments": [
+              "道",
+              "を",
+              "渡ります。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.tooru.1",
+            "itemId": "word.n5.d07.tooru",
+            "context": "道を通ります。",
+            "note": "Paso por el camino.",
+            "segments": [
+              "道",
+              "を",
+              "通ります。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d07.l07.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Detener el movimiento; se distingue del uso homógrafo de estancias nocturnas.",
+          "Salir de casa para ir a otro lugar."
+        ],
+        "itemIds": [
+          "word.n5.d07.tomaru",
+          "word.n5.d07.dekakeru"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d07.tomaru.lexical-meaning-retrieval",
+          "obj.word.n5.d07.tomaru.written-form-production",
+          "obj.word.n5.d07.tomaru.listening-comprehension",
+          "obj.word.n5.d07.dekakeru.lexical-meaning-retrieval",
+          "obj.word.n5.d07.dekakeru.written-form-production",
+          "obj.word.n5.d07.dekakeru.kana-structure-retrieval",
+          "obj.word.n5.d07.dekakeru.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d07.tomaru.1",
+            "itemId": "word.n5.d07.tomaru",
+            "context": "信号の前で止まります。",
+            "note": "Me detengo delante del semáforo.",
+            "segments": [
+              "信号",
+              "の",
+              "前",
+              "で",
+              "止まります。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.dekakeru.1",
+            "itemId": "word.n5.d07.dekakeru",
+            "context": "家から出かけます。",
+            "note": "Salgo de casa.",
+            "segments": [
+              "家",
+              "から",
+              "出かけます。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d07.l07.grammar.pat.n5.d07.route-kara-made-o",
+        "kind": "explanation",
+        "title": "Lugar から lugar まで; ruta を 通ります",
+        "paragraphs": [
+          "から y まで enmarcan el trayecto entre dos lugares.",
+          "Con verbos de movimiento, を puede señalar el camino o espacio recorrido.",
+          "を marca aquí el trayecto; en patrones anteriores puede marcar el objeto directo de una acción."
+        ],
+        "itemIds": [
+          "pat.n5.d07.route-kara-made-o"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n5.d07.route-kara-made-o.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n5.d07.route-kara-made-o.1",
+            "itemId": "pat.n5.d07.route-kara-made-o",
+            "context": "家から駅まで歩きます。",
+            "note": "Camino desde casa hasta la estación.",
+            "segments": [
+              "家",
+              "から",
+              "駅",
+              "まで",
+              "歩きます。"
+            ]
+          },
+          {
+            "id": "ex.pat.n5.d07.route-kara-made-o.2",
+            "itemId": "pat.n5.d07.route-kara-made-o",
+            "context": "道を通ります。",
+            "note": "Paso por el camino.",
+            "segments": [
+              "道",
+              "を",
+              "通ります。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

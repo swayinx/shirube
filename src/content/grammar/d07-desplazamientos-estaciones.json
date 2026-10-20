@@ -1,0 +1,831 @@
+{
+  "schema": 1,
+  "domainId": "d07-desplazamientos-estaciones",
+  "level": "N5",
+  "unitId": "ud.n5.d07.movement-stations",
+  "patterns": [
+    {
+      "id": "pat.n5.d07.destination-ni-e",
+      "lessonId": "batch.n5.d07.l01",
+      "editorialIds": [
+        "N5.09.2",
+        "N5.21.1"
+      ],
+      "pattern": "Lugar に／へ 行きます",
+      "reading": "がっこうへいきます",
+      "functionEs": "Indicar un destino o dirección con verbos de movimiento.",
+      "structure": "Nombre de lugar + に／へ + verbo de movimiento. En ejemplos básicos, ambas partículas pueden señalar el destino; へ enfoca la dirección.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d07.iku",
+        "word.n5.d07.kuru",
+        "word.n5.d07.kaeru",
+        "word.n5.d03.gakkou",
+        "word.n5.d02.eki",
+        "kana.ga",
+        "kana.ko",
+        "kana.u",
+        "kana.he",
+        "kana.i",
+        "kana.ki",
+        "kana.ma",
+        "kana.su",
+        "kana.to",
+        "kana.mo",
+        "kana.da",
+        "kana.chi",
+        "kana.e",
+        "kana.ni",
+        "word.n5.d03.tomodachi",
+        "pattern.f07.sokuon"
+      ],
+      "explanationEs": [
+        "に señala el destino como punto de llegada; へ presenta la dirección del movimiento.",
+        "行く, 来る y 帰る aportan el tipo y la perspectiva del desplazamiento."
+      ],
+      "contrastNoteEs": "No confundas に de destino con に de ubicación estática: con あります／います indica dónde se encuentra algo.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d07.destination-ni-e.1",
+          "ja": "学校へ行きます。",
+          "reading": "がっこうへいきます",
+          "segments": [
+            "学校",
+            "へ",
+            "行きます。"
+          ],
+          "es": "Voy a la escuela.",
+          "audioRef": "audio.n5.d07.example.pattern.destination-ni-e.1"
+        },
+        {
+          "id": "ex.pat.n5.d07.destination-ni-e.2",
+          "ja": "友達が駅に来ます。",
+          "reading": "ともだちがえきにきます",
+          "segments": [
+            "友達",
+            "が",
+            "駅",
+            "に",
+            "来ます。"
+          ],
+          "es": "Un amigo viene a la estación.",
+          "audioRef": "audio.n5.d07.example.pattern.destination-ni-e.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d07.destination-ni-e.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que vas a la escuela.",
+          "stimulus": "Voy a la escuela.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "がっこうへいきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d07.destination-ni-e.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que un amigo viene a la estación.",
+          "stimulus": "Un amigo viene a la estación.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ともだちがえきにきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d07.destination-ni-e.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que vuelves a casa.",
+          "stimulus": "Vuelvo a casa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いえへかえります"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d07.pattern.destination-ni-e",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-09",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d07.transport-de",
+      "lessonId": "batch.n5.d07.l02",
+      "editorialIds": [
+        "N5.09.4",
+        "N5.21.2",
+        "N5.10.4"
+      ],
+      "pattern": "Medio de transporte で 行きます",
+      "reading": "でんしゃでいきます",
+      "functionEs": "Indicar el medio usado para desplazarse.",
+      "structure": "Medio de transporte + で + verbo de movimiento. En este uso, で marca el vehículo o medio con el que se realiza el trayecto.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d07.densha",
+        "word.n5.d07.chikatetsu",
+        "word.n5.d07.iku",
+        "word.n5.d03.gakkou",
+        "kana.de",
+        "kana.n",
+        "kana.sha",
+        "kana.i",
+        "kana.ki",
+        "kana.ma",
+        "kana.su",
+        "kana.chi",
+        "kana.ka",
+        "kana.te",
+        "kana.tsu",
+        "kana.ga",
+        "kana.ko",
+        "kana.u",
+        "kana.he",
+        "word.n5.d01.basu",
+        "pattern.f07.sokuon"
+      ],
+      "explanationEs": [
+        "Nombra el vehículo antes de で y añade después el destino o el verbo de movimiento.",
+        "La misma partícula で puede marcar el lugar donde se realiza una acción; el contexto distingue ambas funciones."
+      ],
+      "contrastNoteEs": "で no marca aquí el destino: el destino se expresa con に o へ.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d07.transport-de.1",
+          "ja": "電車で行きます。",
+          "reading": "でんしゃでいきます",
+          "segments": [
+            "電車",
+            "で",
+            "行きます。"
+          ],
+          "es": "Voy en tren.",
+          "audioRef": "audio.n5.d07.example.pattern.transport-de.1"
+        },
+        {
+          "id": "ex.pat.n5.d07.transport-de.2",
+          "ja": "地下鉄で学校へ行きます。",
+          "reading": "ちかてつでがっこうへいきます",
+          "segments": [
+            "地下鉄",
+            "で",
+            "学校",
+            "へ",
+            "行きます。"
+          ],
+          "es": "Voy a la escuela en metro.",
+          "audioRef": "audio.n5.d07.example.pattern.transport-de.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d07.transport-de.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que vas en tren.",
+          "stimulus": "Voy en tren.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "でんしゃでいきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d07.transport-de.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que vas a la escuela en metro.",
+          "stimulus": "Voy a la escuela en metro.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ちかてつでがっこうへいきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d07.transport-de.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que vas en autobús a la escuela.",
+          "stimulus": "Voy en autobús a la escuela.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ばすでがっこうへいきます"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d07.pattern.transport-de",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-09",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d07.route-kara-made-o",
+      "lessonId": "batch.n5.d07.l07",
+      "editorialIds": [
+        "N5.09.3",
+        "N5.09.4",
+        "N5.21.4"
+      ],
+      "pattern": "Lugar から lugar まで; ruta を 通ります",
+      "reading": "いえからえきまであるきます",
+      "functionEs": "Marcar el origen, el límite o el trayecto de un desplazamiento.",
+      "structure": "から señala el punto de partida, まで el límite o destino y を puede marcar el espacio por el que se desplaza una persona.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d02.ie",
+        "word.n5.d02.eki",
+        "word.n5.d07.aruku",
+        "word.n5.d07.tooru",
+        "word.n5.d07.michi",
+        "kana.i",
+        "kana.e",
+        "kana.ka",
+        "kana.ra",
+        "kana.ki",
+        "kana.ma",
+        "kana.de",
+        "kana.a",
+        "kana.ru",
+        "kana.su",
+        "kana.mi",
+        "kana.chi",
+        "kana.wo",
+        "kana.to",
+        "kana.o",
+        "kana.ri"
+      ],
+      "explanationEs": [
+        "から y まで enmarcan el trayecto entre dos lugares.",
+        "Con verbos de movimiento, を puede señalar el camino o espacio recorrido."
+      ],
+      "contrastNoteEs": "を marca aquí el trayecto; en patrones anteriores puede marcar el objeto directo de una acción.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d07.route-kara-made-o.1",
+          "ja": "家から駅まで歩きます。",
+          "reading": "いえからえきまであるきます",
+          "segments": [
+            "家",
+            "から",
+            "駅",
+            "まで",
+            "歩きます。"
+          ],
+          "es": "Camino desde casa hasta la estación.",
+          "audioRef": "audio.n5.d07.example.pattern.route-kara-made-o.1"
+        },
+        {
+          "id": "ex.pat.n5.d07.route-kara-made-o.2",
+          "ja": "道を通ります。",
+          "reading": "みちをとおります",
+          "segments": [
+            "道",
+            "を",
+            "通ります。"
+          ],
+          "es": "Paso por el camino.",
+          "audioRef": "audio.n5.d07.example.pattern.route-kara-made-o.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d07.route-kara-made-o.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que caminas desde casa hasta la estación.",
+          "stimulus": "Camino desde casa hasta la estación.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いえからえきまであるきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d07.route-kara-made-o.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que pasas por el camino.",
+          "stimulus": "Paso por el camino.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みちをとおります"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d07.route-kara-made-o.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que caminas hasta la estación.",
+          "stimulus": "Camino hasta la estación.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "えきまであるきます"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d07.pattern.route-kara-made-o",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-09",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d07.action-place-de-location-ni",
+      "lessonId": "batch.n5.d07.l06",
+      "editorialIds": [
+        "N5.10.1",
+        "N5.10.2",
+        "N5.10.5"
+      ],
+      "pattern": "Lugar de acción で／ubicación に",
+      "reading": "えきでちずをみます",
+      "functionEs": "Distinguir el lugar donde ocurre una acción de la ubicación estática de algo.",
+      "structure": "Lugar de una acción + で; lugar donde algo existe o se encuentra + に, seguido de あります／います.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d02.eki",
+        "word.n5.d06.miru",
+        "word.n5.d03.gakkou",
+        "word.n5.d03.hito",
+        "word.n5.d02.iru",
+        "word.n5.d07.chizu",
+        "kana.e",
+        "kana.ki",
+        "kana.de",
+        "kana.chi",
+        "kana.zu",
+        "kana.wo",
+        "kana.mi",
+        "kana.ma",
+        "kana.su",
+        "kana.ga",
+        "kana.ko",
+        "kana.u",
+        "kana.ni",
+        "kana.hi",
+        "kana.to",
+        "kana.i"
+      ],
+      "explanationEs": [
+        "で presenta el escenario donde alguien realiza una acción.",
+        "に señala dónde está una persona, animal u objeto con います／あります."
+      ],
+      "contrastNoteEs": "Usa で con una acción como 見ます y に con una ubicación como います; no son intercambiables en estos usos.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d07.action-place-de-location-ni.1",
+          "ja": "駅で地図を見ます。",
+          "reading": "えきでちずをみます",
+          "segments": [
+            "駅",
+            "で",
+            "地図",
+            "を",
+            "見ます。"
+          ],
+          "es": "Miro un mapa en la estación.",
+          "audioRef": "audio.n5.d07.example.pattern.action-place-de-location-ni.1"
+        },
+        {
+          "id": "ex.pat.n5.d07.action-place-de-location-ni.2",
+          "ja": "学校に人がいます。",
+          "reading": "がっこうにひとがいます",
+          "segments": [
+            "学校",
+            "に",
+            "人",
+            "が",
+            "います。"
+          ],
+          "es": "Hay personas en la escuela.",
+          "audioRef": "audio.n5.d07.example.pattern.action-place-de-location-ni.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d07.action-place-de-location-ni.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que miras un mapa en la estación.",
+          "stimulus": "Miro un mapa en la estación.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "えきでちずをみます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d07.action-place-de-location-ni.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que hay una persona en la escuela.",
+          "stimulus": "Hay una persona en la escuela.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "がっこうにひとがいます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d07.action-place-de-location-ni.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que estudio en la escuela.",
+          "stimulus": "Estudio en la escuela.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "がっこうでべんきょうします"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d07.pattern.action-place-de-location-ni",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-10",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d07.companion-to",
+      "lessonId": "batch.n5.d07.l08",
+      "editorialIds": [
+        "N5.10.3",
+        "N5.10.6"
+      ],
+      "pattern": "Persona と 一緒に movimiento",
+      "reading": "ともだちといっしょにいきます",
+      "functionEs": "Indicar con quién se realiza un desplazamiento o una actividad.",
+      "structure": "Persona + と + acción. 一緒に puede añadirse para enfatizar que se hace algo en compañía.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d03.tomodachi",
+        "word.n5.d07.issho",
+        "word.n5.d07.iku",
+        "word.n5.d07.hitori",
+        "word.n5.d02.eki",
+        "kana.to",
+        "kana.mo",
+        "kana.da",
+        "kana.chi",
+        "kana.i",
+        "kana.sho",
+        "kana.ni",
+        "kana.ki",
+        "kana.ma",
+        "kana.su",
+        "kana.ha",
+        "kana.ku",
+        "kana.u",
+        "kana.ko",
+        "kana.he",
+        "word.n5.d03.haha",
+        "word.n5.d07.kuukou",
+        "pattern.f07.sokuon"
+      ],
+      "explanationEs": [
+        "と señala a la persona que acompaña al sujeto en esta construcción.",
+        "一緒に refuerza la lectura de “juntos”; 一人で expresa la situación de ir sin compañía."
+      ],
+      "contrastNoteEs": "と marca compañía; no debe confundirse con と de cita o con enumeraciones.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d07.companion-to.1",
+          "ja": "友達と一緒に行きます。",
+          "reading": "ともだちといっしょにいきます",
+          "segments": [
+            "友達",
+            "と",
+            "一緒",
+            "に",
+            "行きます。"
+          ],
+          "es": "Voy junto con un amigo.",
+          "audioRef": "audio.n5.d07.example.pattern.companion-to.1"
+        },
+        {
+          "id": "ex.pat.n5.d07.companion-to.2",
+          "ja": "母と空港へ行きます。",
+          "reading": "ははとくうこうへいきます",
+          "segments": [
+            "母",
+            "と",
+            "空港",
+            "へ",
+            "行きます。"
+          ],
+          "es": "Voy al aeropuerto con mi madre.",
+          "audioRef": "audio.n5.d07.example.pattern.companion-to.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d07.companion-to.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que vas con un amigo.",
+          "stimulus": "Voy con un amigo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ともだちといっしょにいきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d07.companion-to.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que vas al aeropuerto con tu madre.",
+          "stimulus": "Voy al aeropuerto con mi madre.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ははとくうこうへいきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d07.companion-to.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que vas solo a la estación.",
+          "stimulus": "Voy solo a la estación.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ひとりでえきへいきます"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d07.pattern.companion-to",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-10",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d07.purpose-ni-iku",
+      "lessonId": "batch.n5.d07.l09",
+      "editorialIds": [
+        "N5.21.3",
+        "N5.09.2"
+      ],
+      "pattern": "Sustantivo／raíz ます + に行きます",
+      "reading": "きっぷをかいにいきます",
+      "functionEs": "Expresar el propósito de un desplazamiento con 〜に行きます.",
+      "structure": "Sustantivo de actividad o raíz del verbo en forma ます + に + 行く／来る. El destino se marca con に o へ.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d07.iku",
+        "word.n5.d03.gakkou",
+        "word.n5.d02.eki",
+        "word.n5.d07.kippu",
+        "word.n5.d05.kau",
+        "word.n5.d06.yomu",
+        "word.n5.d02.hon",
+        "word.n5.d07.au",
+        "kana.e",
+        "kana.ki",
+        "kana.he",
+        "kana.pu",
+        "kana.wo",
+        "kana.ka",
+        "kana.i",
+        "kana.ni",
+        "kana.ma",
+        "kana.su",
+        "kana.ga",
+        "kana.ko",
+        "kana.u",
+        "kana.ho",
+        "kana.n",
+        "kana.yo",
+        "kana.mi",
+        "pattern.f07.sokuon"
+      ],
+      "explanationEs": [
+        "Un sustantivo de actividad o la raíz de un verbo seguida de に expresa para qué se realiza el movimiento.",
+        "Para formar la raíz, retira ます de la forma cortés: 買います → 買いに行きます."
+      ],
+      "contrastNoteEs": "Este patrón expresa propósito; no equivale a un destino seguido de に.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d07.purpose-ni-iku.1",
+          "ja": "駅へ切符を買いに行きます。",
+          "reading": "えきへきっぷをかいにいきます",
+          "segments": [
+            "駅",
+            "へ",
+            "切符",
+            "を",
+            "買いに",
+            "行きます。"
+          ],
+          "es": "Voy a la estación a comprar un billete.",
+          "audioRef": "audio.n5.d07.example.pattern.purpose-ni-iku.1"
+        },
+        {
+          "id": "ex.pat.n5.d07.purpose-ni-iku.2",
+          "ja": "学校へ本を読みに行きます。",
+          "reading": "がっこうへほんをよみにいきます",
+          "segments": [
+            "学校",
+            "へ",
+            "本",
+            "を",
+            "読みに",
+            "行きます。"
+          ],
+          "es": "Voy a la escuela a leer un libro.",
+          "audioRef": "audio.n5.d07.example.pattern.purpose-ni-iku.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d07.purpose-ni-iku.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que vas a la estación a comprar un billete.",
+          "stimulus": "Voy a la estación a comprar un billete.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "えきへきっぷをかいにいきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d07.purpose-ni-iku.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que vas a la escuela a leer un libro.",
+          "stimulus": "Voy a la escuela a leer un libro.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "がっこうへほんをよみにいきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d07.purpose-ni-iku.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que vas a la estación a encontrarte con un amigo.",
+          "stimulus": "Voy a la estación a encontrarme con un amigo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "えきへともだちにあいにいきます"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d07.pattern.purpose-ni-iku",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-21",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; pendiente de revisión lingüística humana."
+      }
+    }
+  ]
+}
