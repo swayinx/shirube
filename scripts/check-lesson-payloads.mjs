@@ -39,6 +39,13 @@ const canonicalHistoricalIds = sourceCatalog.lessons.slice(0, historicalLessonCo
 const compactHistoricalIds = runtimeCatalog.lessons.slice(0, historicalLessonCount).map(lesson => lesson.id);
 if (canonicalHistoricalIds.length !== historicalLessonCount) fail(`The source catalog must contain the ${historicalLessonCount} historical lesson IDs.`);
 assert.deepStrictEqual(compactHistoricalIds, canonicalHistoricalIds, `The first ${historicalLessonCount} historical lesson IDs must remain at their persisted Session v1 positions.`);
+const sourceLessons = new Map(sourceCatalog.lessons.map(lesson => [lesson.id, lesson]));
+for (const lesson of runtimeCatalog.lessons.filter(lesson => !lesson.reviewForUnitId && !lesson.reviewBank)) {
+  const source = sourceLessons.get(lesson.id);
+  if (!source || !isDeepStrictEqual(lesson.items.map(item => item.id), source.items.map(item => item.id))) {
+    fail(`${lesson.id}: compact/derived lesson item IDs differ from the canonical lesson order.`);
+  }
+}
 const compactReviewSlots = runtimeIndex.lessons.filter(row => row.length === 3);
 const canonicalReviewIds = sourceCatalog.lessons.filter(lesson => lesson.reviewForUnitId || lesson.reviewBank).map(lesson => lesson.id);
 if (!isDeepStrictEqual(compactReviewSlots.map(row => row[0]), canonicalReviewIds)) fail('Generated review slots must retain their source positions and ID order.');

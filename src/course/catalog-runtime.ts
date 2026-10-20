@@ -103,10 +103,18 @@ for (const plan of teachingProjection.plans) {
 const lessonSlots = catalog.lessons.map((row, lessonIndex) => {
   if (row.length === 3) return undefined;
   const [id, reference, title, coverMediaId, , coverTone, taskRuns, itemIndices, payloadLoading, review, unitIndex, status, artAlias, extra, taskOnlyObjectiveIndices] = row;
-  const lessonItemIds = (itemIndices as number[]).map(index => itemIds[index]);
   const introducedIndices = introducedByLessonIndex.get(lessonIndex) ?? [];
   if (review !== true && !introducedByLessonIndex.has(lessonIndex)) throw new RangeError(`Missing generated teaching plan for lesson ${String(id)}.`);
   const taskObjectiveIds = [...(introducedIndices as number[]), ...((taskOnlyObjectiveIndices ?? []) as number[])].map(index => objectiveIds[index]);
+  const derivedTaskItemIds = [...new Set((taskRuns as unknown[][]).map(([objectiveIndexValue]) => {
+    const objectiveId = taskObjectiveIds[objectiveIndexValue as number];
+    const itemId = objectiveById.get(objectiveId)?.itemId;
+    if (!itemId) throw new RangeError(`Cannot derive lesson item from task objective in ${String(id)}.`);
+    return itemId;
+  }))];
+  const lessonItemIds = itemIndices === null
+    ? derivedTaskItemIds
+    : (itemIndices as number[]).map(index => itemIds[index]);
   const taskIdFor = (encoded: unknown, itemId: string, kindIndex: number, modeIndex: number) => {
     if (typeof encoded !== 'string') throw new TypeError(`Invalid compact task ID in ${String(id)}.`);
     const stem = `${catalog.taskModes[modeIndex]}.${catalog.taskKinds[kindIndex]}.${itemId}`;

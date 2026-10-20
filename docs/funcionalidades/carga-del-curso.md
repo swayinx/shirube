@@ -182,6 +182,12 @@ guarda las posiciones de lección y los objetivos introducidos por paso como
 resultado actual aún excede el techo de 204.800 B y no autoriza dar por cerrado
 F3-T2.
 
+En el mismo esquema, `catalog-index.json` omite la tabla redundante de IDs de ítem
+por lección cuando coincide en orden con los ítems de las tareas compactas; el
+runtime la reconstruye desde los objetivos de esas tareas. Si hay ítems didácticos
+sin tarea, conserva la lista explícita. `check:lesson-payloads` compara ambos
+órdenes con el catálogo fuente antes de aceptar el derivado.
+
 ## Fuente y derivados
 
 `fundamentals-batch.json` sigue siendo la fuente editable completa. El generador
