@@ -1,0 +1,983 @@
+{
+  "schema": 1,
+  "domainId": "d08-coordinacion-naturaleza",
+  "level": "N5",
+  "unitId": "ud.n5.d08.coordination-nature",
+  "patterns": [
+    {
+      "id": "pat.n5.d08.to-ya-lists",
+      "lessonId": "batch.n5.d08.l02",
+      "editorialIds": [
+        "N5.15.1",
+        "N5.25.5"
+      ],
+      "pattern": "Listas cerradas と y listas abiertas や〜など",
+      "reading": "やまとかわをみます",
+      "functionEs": "Coordinar una lista cerrada con と y presentar ejemplos no exhaustivos con や〜など.",
+      "structure": "N1 と N2: se nombran todos los elementos de la lista. N1 や N2 など: se citan ejemplos sin afirmar que sean los únicos.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d08.yama",
+        "word.n5.d08.kawa",
+        "word.n5.d08.mori",
+        "word.n5.d08.hayashi",
+        "word.n5.d02.aru",
+        "word.n5.d06.miru",
+        "kana.ya",
+        "kana.ma",
+        "kana.to",
+        "kana.ka",
+        "kana.wa",
+        "kana.wo",
+        "kana.mi",
+        "kana.su",
+        "kana.mo",
+        "kana.ri",
+        "kana.ha",
+        "kana.shi",
+        "kana.na",
+        "kana.do",
+        "kana.ga",
+        "kana.a"
+      ],
+      "explanationEs": [
+        "と presenta una lista cerrada; や suele ir seguido de など y deja claro que hay otros elementos posibles.",
+        "Para una lista completa, usa と. Para mencionar algunos ejemplos, usa や〜など."
+      ],
+      "contrastNoteEs": "や no significa que la lista esté completa. など ayuda a marcar que los elementos citados son ejemplos.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d08.to-ya-lists.1",
+          "ja": "山と川を見ます。",
+          "reading": "やまとかわをみます",
+          "segments": [
+            "山",
+            "と",
+            "川",
+            "を",
+            "見ます。"
+          ],
+          "es": "Veo montañas y ríos.",
+          "audioRef": "audio.n5.d08.example.pattern.to-ya-lists.1"
+        },
+        {
+          "id": "ex.pat.n5.d08.to-ya-lists.2",
+          "ja": "森や林などがあります。",
+          "reading": "もりやはやしなどがあります",
+          "segments": [
+            "森",
+            "や",
+            "林",
+            "など",
+            "が",
+            "あります。"
+          ],
+          "es": "Hay, entre otras cosas, bosques y arboledas.",
+          "audioRef": "audio.n5.d08.example.pattern.to-ya-lists.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d08.to-ya-lists.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Veo montañas y ríos.",
+          "stimulus": "Veo montañas y ríos.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "やまとかわをみます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d08.to-ya-lists.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Hay montañas y ríos.",
+          "stimulus": "Hay montañas y ríos.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "やまとかわがあります"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d08.to-ya-lists.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Hay, entre otras cosas, bosques y arboledas.",
+          "stimulus": "Hay, entre otras cosas, bosques y arboledas.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "もりやはやしなどがあります"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d08.pattern.to-ya-lists",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-15",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d08.mo-scope",
+      "lessonId": "batch.n5.d08.l03",
+      "editorialIds": [
+        "N5.15.2",
+        "N5.15.6"
+      ],
+      "pattern": "N も + predicado; contraste con は en negación",
+      "reading": "やまもたかいです",
+      "functionEs": "Añadir otro elemento al tema y observar si も queda dentro del alcance de una negación.",
+      "structure": "N も + predicado. Para negar también el segundo tema: この N も + predicado negativo.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d08.yama",
+        "word.n5.d08.kawa",
+        "word.n5.d02.kono",
+        "word.n5.d04.takai",
+        "word.n5.d04.nagai",
+        "pat.n5.d04.i-present",
+        "kana.ya",
+        "kana.ma",
+        "kana.mo",
+        "kana.ta",
+        "kana.ka",
+        "kana.i",
+        "kana.de",
+        "kana.su",
+        "kana.ko",
+        "kana.no",
+        "kana.ku",
+        "kana.a",
+        "kana.ri",
+        "kana.se",
+        "kana.n"
+      ],
+      "explanationEs": [
+        "も sustituye a は cuando se añade otro elemento: expresa también.",
+        "En この山も高くありません, も está dentro de la afirmación negada: esta montaña tampoco es alta. El contraste entre は y も depende del alcance en la frase, no de una pista visual."
+      ],
+      "contrastNoteEs": "No se añade も además de は en el mismo punto: この山は…, この山も…. El uso negativo se enseña como contraste de alcance, sin inferir dominio por una respuesta asistida.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d08.mo-scope.1",
+          "ja": "山も高いです。",
+          "reading": "やまもたかいです",
+          "segments": [
+            "山",
+            "も",
+            "高い",
+            "です。"
+          ],
+          "es": "La montaña también es alta.",
+          "audioRef": "audio.n5.d08.example.pattern.mo-scope.1"
+        },
+        {
+          "id": "ex.pat.n5.d08.mo-scope.2",
+          "ja": "この山も高くありません。",
+          "reading": "このやまもたかくありません",
+          "segments": [
+            "この",
+            "山",
+            "も",
+            "高くありません。"
+          ],
+          "es": "Esta montaña tampoco es alta.",
+          "audioRef": "audio.n5.d08.example.pattern.mo-scope.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d08.mo-scope.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "La montaña también es alta.",
+          "stimulus": "La montaña también es alta.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "やまもたかいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d08.mo-scope.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "El río también es largo.",
+          "stimulus": "El río también es largo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かわもながいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d08.mo-scope.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Esta montaña tampoco es alta.",
+          "stimulus": "Esta montaña tampoco es alta.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このやまもたかくありません"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d08.pattern.mo-scope",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-15",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d08.ka-choice",
+      "lessonId": "batch.n5.d08.l04",
+      "editorialIds": [
+        "N5.15.3",
+        "N5.25.5"
+      ],
+      "pattern": "N1 か N2: elección sencilla",
+      "reading": "やまかうみへいきます",
+      "functionEs": "Presentar dos alternativas sencillas con か.",
+      "structure": "N1 か N2 + partícula necesaria + predicado.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d08.yama",
+        "word.n5.d08.umi",
+        "word.n5.d08.haru",
+        "word.n5.d08.natsu",
+        "word.n5.d08.shima",
+        "word.n5.d07.iku",
+        "kana.ya",
+        "kana.ma",
+        "kana.ka",
+        "kana.u",
+        "kana.mi",
+        "kana.he",
+        "kana.i",
+        "kana.ki",
+        "kana.su",
+        "kana.ha",
+        "kana.ru",
+        "kana.na",
+        "kana.tsu",
+        "kana.ni"
+      ],
+      "explanationEs": [
+        "か separa opciones entre las que se elige.",
+        "La partícula de destino o tiempo se coloca después de la alternativa elegida como conjunto."
+      ],
+      "contrastNoteEs": "Aquí か conecta dos sustantivos posibles; no es la partícula de pregunta final か.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d08.ka-choice.1",
+          "ja": "山か海へ行きます。",
+          "reading": "やまかうみへいきます",
+          "segments": [
+            "山",
+            "か",
+            "海",
+            "へ",
+            "行きます。"
+          ],
+          "es": "Voy a la montaña o al mar.",
+          "audioRef": "audio.n5.d08.example.pattern.ka-choice.1"
+        },
+        {
+          "id": "ex.pat.n5.d08.ka-choice.2",
+          "ja": "春か夏に行きます。",
+          "reading": "はるかなつにいきます",
+          "segments": [
+            "春",
+            "か",
+            "夏",
+            "に",
+            "行きます。"
+          ],
+          "es": "Voy en primavera o en verano.",
+          "audioRef": "audio.n5.d08.example.pattern.ka-choice.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d08.ka-choice.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Voy a la montaña o al mar.",
+          "stimulus": "Voy a la montaña o al mar.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "やまかうみへいきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d08.ka-choice.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Voy en primavera o en verano.",
+          "stimulus": "Voy en primavera o en verano.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "はるかなつにいきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d08.ka-choice.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Elige una opción: voy a la isla o al mar.",
+          "stimulus": "Elige una opción: voy a la isla o al mar.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しまかうみへいきます"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d08.pattern.ka-choice",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-15",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d08.weather-desu-past",
+      "lessonId": "batch.n5.d08.l06",
+      "editorialIds": [
+        "N5.15.4",
+        "N5.25.5"
+      ],
+      "pattern": "Tiempo atmosférico + です／でした",
+      "reading": "きょうははれです",
+      "functionEs": "Describir el tiempo atmosférico con predicados nominales en presente y pasado.",
+      "structure": "Hoy: 今日は + estado del tiempo + です. Ayer: 昨日は + estado del tiempo + でした.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d06.kyou",
+        "word.n5.d06.kinou",
+        "word.n5.d06.ame",
+        "word.n5.d08.hare",
+        "word.n5.d08.kumori",
+        "kana.kyo",
+        "kana.u",
+        "kana.ha",
+        "kana.re",
+        "kana.de",
+        "kana.su",
+        "kana.ki",
+        "kana.no",
+        "kana.ku",
+        "kana.mo",
+        "kana.ri",
+        "kana.shi",
+        "kana.ta"
+      ],
+      "explanationEs": [
+        "Los nombres 晴れ y 曇り funcionan como predicados con です.",
+        "でした sitúa el predicado en pasado; el nombre del tiempo no cambia."
+      ],
+      "contrastNoteEs": "でした marca pasado en el predicado. No se agrega la flexión de adjetivo かった a 晴れ／曇り.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d08.weather-desu-past.1",
+          "ja": "今日は晴れです。",
+          "reading": "きょうははれです",
+          "segments": [
+            "今日",
+            "は",
+            "晴れ",
+            "です。"
+          ],
+          "es": "Hoy está despejado.",
+          "audioRef": "audio.n5.d08.example.pattern.weather-desu-past.1"
+        },
+        {
+          "id": "ex.pat.n5.d08.weather-desu-past.2",
+          "ja": "昨日は曇りでした。",
+          "reading": "きのうはくもりでした",
+          "segments": [
+            "昨日",
+            "は",
+            "曇り",
+            "でした。"
+          ],
+          "es": "Ayer estuvo nublado.",
+          "audioRef": "audio.n5.d08.example.pattern.weather-desu-past.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d08.weather-desu-past.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Hoy está despejado.",
+          "stimulus": "Hoy está despejado.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "きょうははれです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d08.weather-desu-past.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Ayer estuvo nublado.",
+          "stimulus": "Ayer estuvo nublado.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "きのうはくもりでした"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d08.weather-desu-past.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Ayer estuvo despejado.",
+          "stimulus": "Ayer estuvo despejado.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "きのうははれでした"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d08.pattern.weather-desu-past",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-15",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d08.adjective-link-te",
+      "lessonId": "batch.n5.d08.l06",
+      "editorialIds": [
+        "N5.15.5",
+        "N5.25.5"
+      ],
+      "pattern": "Adjetivos い／な en enlace: 〜くて／〜で",
+      "reading": "やまはたかくてかわはながいです",
+      "functionEs": "Enlazar descripciones sencillas con la forma conectiva de adjetivos.",
+      "structure": "Adjetivo い: se reemplaza い por くて. Adjetivo な: se usa で. El último predicado conserva su forma completa.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d08.yama",
+        "word.n5.d08.kawa",
+        "word.n5.d08.hayashi",
+        "word.n5.d08.mori",
+        "word.n5.d04.takai",
+        "word.n5.d04.nagai",
+        "word.n5.d04.shizuka",
+        "word.n5.d04.hiroi",
+        "kana.ya",
+        "kana.ma",
+        "kana.ha",
+        "kana.ta",
+        "kana.ka",
+        "kana.ku",
+        "kana.te",
+        "kana.wa",
+        "kana.na",
+        "kana.ga",
+        "kana.i",
+        "kana.de",
+        "kana.su",
+        "kana.shi",
+        "kana.zu",
+        "kana.mo",
+        "kana.ri",
+        "kana.hi",
+        "kana.ro"
+      ],
+      "explanationEs": [
+        "Para enlazar dos adjetivos い, la primera forma cambia: 高い → 高くて.",
+        "Con un adjetivo な, el enlace es で: 静か → 静かで. La forma て verbal queda fuera de esta lección y se verá en D09."
+      ],
+      "contrastNoteEs": "くて no es la forma て de un verbo. Se forma desde el adjetivo; el predicado final muestra tiempo y cortesía.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d08.adjective-link-te.1",
+          "ja": "山は高くて、川は長いです。",
+          "reading": "やまはたかくてかわはながいです",
+          "segments": [
+            "山は",
+            "高くて、",
+            "川",
+            "は",
+            "長い",
+            "です。"
+          ],
+          "es": "La montaña es alta y el río es largo.",
+          "audioRef": "audio.n5.d08.example.pattern.adjective-link-te.1"
+        },
+        {
+          "id": "ex.pat.n5.d08.adjective-link-te.2",
+          "ja": "林は静かで、森は広いです。",
+          "reading": "はやしはしずかでもりはひろいです",
+          "segments": [
+            "林は",
+            "静かで、",
+            "森",
+            "は",
+            "広い",
+            "です。"
+          ],
+          "es": "La arboleda es tranquila y el bosque es amplio.",
+          "audioRef": "audio.n5.d08.example.pattern.adjective-link-te.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d08.adjective-link-te.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "La montaña es alta y el río es largo.",
+          "stimulus": "La montaña es alta y el río es largo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "やまはたかくてかわはながいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d08.adjective-link-te.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "El bosque es amplio y el río es largo.",
+          "stimulus": "El bosque es amplio y el río es largo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "もりはひろくてかわはながいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d08.adjective-link-te.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "La arboleda es tranquila y la montaña es alta.",
+          "stimulus": "La arboleda es tranquila y la montaña es alta.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "はやしはしずかでやまはたかいです"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d08.pattern.adjective-link-te",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-15",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d08.soshite-ga-connectors",
+      "lessonId": "batch.n5.d08.l07",
+      "editorialIds": [
+        "N5.15.5",
+        "N5.25.5"
+      ],
+      "pattern": "Cláusulas sencillas: そして／が",
+      "reading": "きょうははれですそしてうみへいきます",
+      "functionEs": "Añadir una cláusula o presentar un contraste elemental entre dos cláusulas.",
+      "structure": "Oración. そして、 oración. / Cláusula A が、cláusula B.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d06.kyou",
+        "word.n5.d08.hare",
+        "word.n5.d08.umi",
+        "word.n5.d07.iku",
+        "word.n5.d08.natsu",
+        "word.n5.d08.fuyu",
+        "word.n5.d08.yama",
+        "word.n5.d04.atsui-weather",
+        "word.n5.d04.samui",
+        "kana.kyo",
+        "kana.u",
+        "kana.ha",
+        "kana.re",
+        "kana.de",
+        "kana.su",
+        "kana.so",
+        "kana.shi",
+        "kana.te",
+        "kana.mi",
+        "kana.he",
+        "kana.i",
+        "kana.ki",
+        "kana.ma",
+        "kana.na",
+        "kana.tsu",
+        "kana.a",
+        "kana.ga",
+        "kana.fu",
+        "kana.yu",
+        "kana.sa",
+        "kana.mu"
+      ],
+      "explanationEs": [
+        "そして enlaza con una continuación o consecuencia discursiva y suele iniciar una nueva oración.",
+        "が, colocado entre dos cláusulas, puede presentar un contraste sencillo. La pausa y la relación entre ideas ayudan a distinguirlo."
+      ],
+      "contrastNoteEs": "Aquí が conecta cláusulas en sentido de pero; el が que marca el sujeto, como en 雨が降ります, cumple otra función.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d08.soshite-ga-connectors.1",
+          "ja": "今日は晴れです。そして、海へ行きます。",
+          "reading": "きょうははれですそしてうみへいきます",
+          "segments": [
+            "今日",
+            "は",
+            "晴れ",
+            "です。",
+            "そして、",
+            "海",
+            "へ",
+            "行きます。"
+          ],
+          "es": "Hoy está despejado. Y luego voy al mar.",
+          "audioRef": "audio.n5.d08.example.pattern.soshite-ga-connectors.1"
+        },
+        {
+          "id": "ex.pat.n5.d08.soshite-ga-connectors.2",
+          "ja": "夏は暑いですが、冬は寒いです。",
+          "reading": "なつはあついですがふゆはさむいです",
+          "segments": [
+            "夏は",
+            "暑い",
+            "ですが、",
+            "冬",
+            "は",
+            "寒い",
+            "です。"
+          ],
+          "es": "El verano es caluroso, pero el invierno es frío.",
+          "audioRef": "audio.n5.d08.example.pattern.soshite-ga-connectors.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d08.soshite-ga-connectors.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Hoy está despejado y luego voy al mar.",
+          "stimulus": "Hoy está despejado y luego voy al mar.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "きょうははれですそしてうみへいきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d08.soshite-ga-connectors.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "El verano es caluroso, pero el invierno es frío.",
+          "stimulus": "El verano es caluroso, pero el invierno es frío.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "なつはあついですがふゆはさむいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d08.soshite-ga-connectors.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "La primavera es templada. Y luego veo las flores.",
+          "stimulus": "La primavera es templada. Y luego veo las flores.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "はるはあたたかいですそしてはなをみます"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d08.pattern.soshite-ga-connectors",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-15",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d08.kara-reason",
+      "lessonId": "batch.n5.d08.l08",
+      "editorialIds": [
+        "N5.15.5",
+        "N5.25.5"
+      ],
+      "pattern": "Cláusula + から: motivo sencillo",
+      "reading": "てんきがいいですからうみへいきます",
+      "functionEs": "Expresar un motivo cotidiano antes de la consecuencia con から.",
+      "structure": "Motivo en forma cortés + から, consecuencia. En esta lección se practica primero el orden motivo–consecuencia.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d08.tenki",
+        "word.n5.d04.ii",
+        "word.n5.d08.umi",
+        "word.n5.d07.iku",
+        "word.n5.d08.haru",
+        "word.n5.d08.hana",
+        "word.n5.d08.saku",
+        "word.n5.d08.sunahama",
+        "kana.te",
+        "kana.n",
+        "kana.ki",
+        "kana.ga",
+        "kana.i",
+        "kana.de",
+        "kana.su",
+        "kana.ka",
+        "kana.ra",
+        "kana.u",
+        "kana.mi",
+        "kana.he",
+        "kana.ma",
+        "kana.ha",
+        "kana.ru",
+        "kana.na",
+        "kana.sa"
+      ],
+      "explanationEs": [
+        "から al final del motivo puede expresar porque; después se presenta la decisión o consecuencia.",
+        "El motivo conserva su predicado cortés: 天気がいいですから、…. D11 retomará から con más situaciones de invitación y explicación."
+      ],
+      "contrastNoteEs": "Se distingue de から de origen enseñado en D07: en 天気がいいですから, から sigue una cláusula completa y expresa motivo.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d08.kara-reason.1",
+          "ja": "天気がいいですから、海へ行きます。",
+          "reading": "てんきがいいですからうみへいきます",
+          "segments": [
+            "天気",
+            "が",
+            "いい",
+            "ですから、",
+            "海",
+            "へ",
+            "行きます。"
+          ],
+          "es": "Como hace buen tiempo, voy al mar.",
+          "audioRef": "audio.n5.d08.example.pattern.kara-reason.1"
+        },
+        {
+          "id": "ex.pat.n5.d08.kara-reason.2",
+          "ja": "春ですから、花が咲きます。",
+          "reading": "はるですからはながさきます",
+          "segments": [
+            "春",
+            "ですから、",
+            "花",
+            "が",
+            "咲きます。"
+          ],
+          "es": "Como es primavera, florecen las flores.",
+          "audioRef": "audio.n5.d08.example.pattern.kara-reason.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d08.kara-reason.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Como hace buen tiempo, voy al mar.",
+          "stimulus": "Como hace buen tiempo, voy al mar.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "てんきがいいですからうみへいきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d08.kara-reason.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Como es primavera, florecen las flores.",
+          "stimulus": "Como es primavera, florecen las flores.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "はるですからはながさきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d08.kara-reason.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Como hace buen tiempo, voy a la playa de arena.",
+          "stimulus": "Como hace buen tiempo, voy a la playa de arena.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "てんきがいいですからすなはまへいきます"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d08.pattern.kara-reason",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-15",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    }
+  ]
+}
