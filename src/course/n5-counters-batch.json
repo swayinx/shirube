@@ -1,0 +1,854 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "editorialIds": [
+    "N5.05.2",
+    "N5.05.3",
+    "N5.05.4",
+    "N5.05.5"
+  ],
+  "contract": {
+    "response": {
+      "language": "ja",
+      "system": "hiragana",
+      "input": "keyboard"
+    },
+    "unit": "Una respuesta y un objetivo por tarea. acceptedAnswers es explícito; no se convierten separadores ni se admiten respuestas dobles.",
+    "sessionVersion": 1,
+    "appendOnly": true,
+    "historicalLessonCount": 110,
+    "integration": "implemented-preview",
+    "humanReview": "pending",
+    "projection": "Fuente JSON → adaptador canónico → metadata esquema 2 y payload diferido SHA-256; los requisitos kana síncronos se resuelven por ID."
+  },
+  "sources": [
+    {
+      "id": "marugoto-starter-a1-wordbook",
+      "title": "Marugoto Starter A1 Wordbook",
+      "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterWordbook_EN.pdf",
+      "pages": [
+        81
+      ],
+      "accessed": "2026-10-18",
+      "supports": "Tabla impresa p.81, contadores seleccionados e interrogativos; referencia de alcance, no licencia.",
+      "verificationNote": "PDF descargado y pdftotext verificado en 2026-10-18: p.81 impresa contiene la tabla 1–10 y los renglones ～つ/～こ/～人/～冊/～本/～枚/～さい/～いくつ. Respalda formas seleccionadas; no licencia ni aprobación."
+    },
+    {
+      "id": "irodori-starter-grammar",
+      "title": "Irodori Starter Grammar Notes (Grammar_all.pdf)",
+      "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "pages": [
+        15
+      ],
+      "accessed": "2026-10-18",
+      "supports": "No se usa como respaldo curricular del paquete.",
+      "verificationNote": "PDF consultado: el número de página 15 mostrado corresponde a L6-18 (comida/pedido), no a contadores; no se usa en la enseñanza ni se infiere respaldo."
+    }
+  ],
+  "prerequisites": [],
+  "tasks": [
+    {
+      "id": "task.n5counter.people.1",
+      "itemId": "pattern.n5counter.people.1",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.people.1",
+      "prompt": "Una persona está en el grupo. Escribe cuántas personas son.",
+      "stimulus": "Una persona está en el grupo. Escribe cuántas personas son.",
+      "answer": "ひとり",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "ひとり"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "～人: una persona"
+    },
+    {
+      "id": "task.n5counter.people.2",
+      "itemId": "pattern.n5counter.people.2",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.people.2",
+      "prompt": "Dos amistades están en el grupo. Escribe cuántas personas son.",
+      "stimulus": "Dos amistades están en el grupo. Escribe cuántas personas son.",
+      "answer": "ふたり",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "ふたり"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "～人: dos personas"
+    },
+    {
+      "id": "task.n5counter.age.3",
+      "itemId": "pattern.n5counter.age.3",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.age.3",
+      "prompt": "La persona tiene tres años. Escribe la edad con contador.",
+      "stimulus": "La persona tiene tres años. Escribe la edad con contador.",
+      "answer": "さんさい",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "さんさい"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "～さい: tres años"
+    },
+    {
+      "id": "task.n5counter.age.10",
+      "itemId": "pattern.n5counter.age.10",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.age.10",
+      "prompt": "La persona tiene diez años. Escribe la edad con contador.",
+      "stimulus": "La persona tiene diez años. Escribe la edad con contador.",
+      "answer": "じゅっさい",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "じゅっさい"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "～さい: diez años"
+    },
+    {
+      "id": "task.n5counter.sheets.2",
+      "itemId": "pattern.n5counter.sheets.2",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.sheets.2",
+      "prompt": "Hay dos hojas de papel. Escribe la cantidad y el contador.",
+      "stimulus": "Hay dos hojas de papel. Escribe la cantidad y el contador.",
+      "answer": "にまい",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "にまい"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "～枚"
+    },
+    {
+      "id": "task.n5counter.books.2",
+      "itemId": "pattern.n5counter.books.2",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.books.2",
+      "prompt": "Hay dos libros. Escribe la cantidad y el contador.",
+      "stimulus": "Hay dos libros. Escribe la cantidad y el contador.",
+      "answer": "にさつ",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "にさつ"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "～冊"
+    },
+    {
+      "id": "task.n5counter.bottles.3",
+      "itemId": "pattern.n5counter.bottles.3",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.bottles.3",
+      "prompt": "Hay tres botellas de agua. Escribe la cantidad y el contador.",
+      "stimulus": "Hay tres botellas de agua. Escribe la cantidad y el contador.",
+      "answer": "さんぼん",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "さんぼん"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "～本: contraste さんぼん"
+    },
+    {
+      "id": "task.n5counter.apples.2",
+      "itemId": "pattern.n5counter.apples.2",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.apples.2",
+      "prompt": "Hay dos manzanas. Escribe la cantidad con つ.",
+      "stimulus": "Hay dos manzanas. Escribe la cantidad con つ.",
+      "answer": "ふたつ",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "ふたつ"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "～つ"
+    },
+    {
+      "id": "task.n5counter.question.ikutsu",
+      "itemId": "pattern.n5counter.question.ikutsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.question.ikutsu",
+      "prompt": "Una persona pregunta por la cantidad de manzanas. Escribe solo la palabra interrogativa que se usa para preguntar cuántas unidades hay.",
+      "stimulus": "Una persona pregunta por la cantidad de manzanas. Escribe solo la palabra interrogativa que se usa para preguntar cuántas unidades hay.",
+      "answer": "いくつ",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "いくつ"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "いくつ"
+    },
+    {
+      "id": "task.n5counter.people.irregular.1",
+      "itemId": "pattern.n5counter.people.irregular.1",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.people.irregular.1",
+      "prompt": "Hay una persona. Escribe la cantidad con ～人.",
+      "stimulus": "Hay una persona. Escribe la cantidad con ～人.",
+      "answer": "ひとり",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "ひとり"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "～人 irregular: ひとり"
+    },
+    {
+      "id": "task.n5counter.people.irregular.2",
+      "itemId": "pattern.n5counter.people.irregular.2",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.people.irregular.2",
+      "prompt": "Hay dos personas. Escribe la cantidad con ～人.",
+      "stimulus": "Hay dos personas. Escribe la cantidad con ～人.",
+      "answer": "ふたり",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "ふたり"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "～人 irregular: ふたり"
+    },
+    {
+      "id": "task.n5counter.units.irregular.1",
+      "itemId": "pattern.n5counter.units.irregular.1",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.units.irregular.1",
+      "prompt": "Hay una manzana. Escribe la cantidad con ～つ.",
+      "stimulus": "Hay una manzana. Escribe la cantidad con ～つ.",
+      "answer": "ひとつ",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "ひとつ"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "～つ irregular: ひとつ"
+    },
+    {
+      "id": "task.n5counter.units.irregular.2",
+      "itemId": "pattern.n5counter.units.irregular.2",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.units.irregular.2",
+      "prompt": "Hay dos manzanas. Escribe la cantidad con ～つ.",
+      "stimulus": "Hay dos manzanas. Escribe la cantidad con ～つ.",
+      "answer": "ふたつ",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "ふたつ"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "～つ irregular: ふたつ"
+    },
+    {
+      "id": "task.n5counter.bottles.irregular.1",
+      "itemId": "pattern.n5counter.bottles.irregular.1",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.bottles.irregular.1",
+      "prompt": "Hay una botella de agua. Escribe la cantidad y el contador.",
+      "stimulus": "Hay una botella de agua. Escribe la cantidad y el contador.",
+      "answer": "いっぽん",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "いっぽん"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "～本 irregular: いっぽん"
+    },
+    {
+      "id": "task.n5counter.bottles.irregular.3",
+      "itemId": "pattern.n5counter.bottles.3",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.n5counter.bottles.3",
+      "prompt": "Hay tres botellas de agua en una reserva nueva. Escribe la cantidad y el contador.",
+      "stimulus": "Hay tres botellas de agua en una reserva nueva. Escribe la cantidad y el contador.",
+      "answer": "さんぼん",
+      "acceptedVariants": [],
+      "acceptedAnswers": [
+        "さんぼん"
+      ],
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "teachingKey": "～本: transferencia さんぼん"
+    }
+  ],
+  "coverage": [
+    {
+      "editorialId": "N5.05.2",
+      "objectiveId": "obj.n5counter.people.1",
+      "itemId": "pattern.n5counter.people.1",
+      "teachingId": "teach.n5counter.people.1",
+      "target": "～人: una persona",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "～人: una persona",
+            "text": "Una persona está en el grupo. Escribe cuántas personas son. La forma que se enseña es ひとり.",
+            "examples": [
+              {
+                "stimulus": "Una persona está en el grupo. Escribe cuántas personas son.",
+                "answer": "ひとり"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.people.1"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "Una persona está en el grupo. Escribe cuántas personas son."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    },
+    {
+      "editorialId": "N5.05.2",
+      "objectiveId": "obj.n5counter.people.2",
+      "itemId": "pattern.n5counter.people.2",
+      "teachingId": "teach.n5counter.people.2",
+      "target": "～人: dos personas",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "～人: dos personas",
+            "text": "Dos amistades están en el grupo. Escribe cuántas personas son. La forma que se enseña es ふたり.",
+            "examples": [
+              {
+                "stimulus": "Dos amistades están en el grupo. Escribe cuántas personas son.",
+                "answer": "ふたり"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.people.2"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "Dos amistades están en el grupo. Escribe cuántas personas son."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    },
+    {
+      "editorialId": "N5.05.2",
+      "objectiveId": "obj.n5counter.age.3",
+      "itemId": "pattern.n5counter.age.3",
+      "teachingId": "teach.n5counter.age.3",
+      "target": "～さい: tres años",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "～さい: tres años",
+            "text": "La persona tiene tres años. Escribe la edad con contador. La forma que se enseña es さんさい.",
+            "examples": [
+              {
+                "stimulus": "La persona tiene tres años. Escribe la edad con contador.",
+                "answer": "さんさい"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.age.3"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "La persona tiene tres años. Escribe la edad con contador."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    },
+    {
+      "editorialId": "N5.05.2",
+      "objectiveId": "obj.n5counter.age.10",
+      "itemId": "pattern.n5counter.age.10",
+      "teachingId": "teach.n5counter.age.10",
+      "target": "～さい: diez años",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "～さい: diez años",
+            "text": "La persona tiene diez años. Escribe la edad con contador. La forma que se enseña es じゅっさい.",
+            "examples": [
+              {
+                "stimulus": "La persona tiene diez años. Escribe la edad con contador.",
+                "answer": "じゅっさい"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.age.10"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "La persona tiene diez años. Escribe la edad con contador."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    },
+    {
+      "editorialId": "N5.05.3",
+      "objectiveId": "obj.n5counter.sheets.2",
+      "itemId": "pattern.n5counter.sheets.2",
+      "teachingId": "teach.n5counter.sheets.2",
+      "target": "～枚",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "～枚",
+            "text": "Hay dos hojas de papel. Escribe la cantidad y el contador. La forma que se enseña es にまい.",
+            "examples": [
+              {
+                "stimulus": "Hay dos hojas de papel. Escribe la cantidad y el contador.",
+                "answer": "にまい"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.sheets.2"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "Hay dos hojas de papel. Escribe la cantidad y el contador."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    },
+    {
+      "editorialId": "N5.05.3",
+      "objectiveId": "obj.n5counter.books.2",
+      "itemId": "pattern.n5counter.books.2",
+      "teachingId": "teach.n5counter.books.2",
+      "target": "～冊",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "～冊",
+            "text": "Hay dos libros. Escribe la cantidad y el contador. La forma que se enseña es にさつ.",
+            "examples": [
+              {
+                "stimulus": "Hay dos libros. Escribe la cantidad y el contador.",
+                "answer": "にさつ"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.books.2"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "Hay dos libros. Escribe la cantidad y el contador."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    },
+    {
+      "editorialId": "N5.05.3",
+      "objectiveId": "obj.n5counter.bottles.3",
+      "itemId": "pattern.n5counter.bottles.3",
+      "teachingId": "teach.n5counter.bottles.3",
+      "target": "～本: contraste さんぼん",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "～本: contraste さんぼん",
+            "text": "Hay tres botellas de agua. Escribe la cantidad y el contador. La forma que se enseña es さんぼん.",
+            "examples": [
+              {
+                "stimulus": "Hay tres botellas de agua. Escribe la cantidad y el contador.",
+                "answer": "さんぼん"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.bottles.3"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "Hay tres botellas de agua. Escribe la cantidad y el contador."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    },
+    {
+      "editorialId": "N5.05.4",
+      "objectiveId": "obj.n5counter.apples.2",
+      "itemId": "pattern.n5counter.apples.2",
+      "teachingId": "teach.n5counter.apples.2",
+      "target": "～つ",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "～つ",
+            "text": "Hay dos manzanas. Escribe la cantidad con つ. La forma que se enseña es ふたつ.",
+            "examples": [
+              {
+                "stimulus": "Hay dos manzanas. Escribe la cantidad con つ.",
+                "answer": "ふたつ"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.apples.2"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "Hay dos manzanas. Escribe la cantidad con つ."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    },
+    {
+      "editorialId": "N5.05.4",
+      "objectiveId": "obj.n5counter.question.ikutsu",
+      "itemId": "pattern.n5counter.question.ikutsu",
+      "teachingId": "teach.n5counter.question.ikutsu",
+      "target": "いくつ",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "いくつ",
+            "text": "Una persona pregunta por la cantidad de manzanas. Escribe solo la palabra interrogativa que se usa para preguntar cuántas unidades hay. La forma que se enseña es いくつ.",
+            "examples": [
+              {
+                "stimulus": "Una persona pregunta por la cantidad de manzanas. Escribe solo la palabra interrogativa que se usa para preguntar cuántas unidades hay.",
+                "answer": "いくつ"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.question.ikutsu"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "Una persona pregunta por la cantidad de manzanas. Escribe solo la palabra interrogativa que se usa para preguntar cuántas unidades hay."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    },
+    {
+      "editorialId": "N5.05.5",
+      "objectiveId": "obj.n5counter.people.irregular.1",
+      "itemId": "pattern.n5counter.people.irregular.1",
+      "teachingId": "teach.n5counter.people.irregular.1",
+      "target": "～人 irregular: ひとり",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "～人 irregular: ひとり",
+            "text": "Hay una persona. Escribe la cantidad con ～人. La forma que se enseña es ひとり.",
+            "examples": [
+              {
+                "stimulus": "Hay una persona. Escribe la cantidad con ～人.",
+                "answer": "ひとり"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.people.irregular.1"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "Hay una persona. Escribe la cantidad con ～人."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    },
+    {
+      "editorialId": "N5.05.5",
+      "objectiveId": "obj.n5counter.people.irregular.2",
+      "itemId": "pattern.n5counter.people.irregular.2",
+      "teachingId": "teach.n5counter.people.irregular.2",
+      "target": "～人 irregular: ふたり",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "～人 irregular: ふたり",
+            "text": "Hay dos personas. Escribe la cantidad con ～人. La forma que se enseña es ふたり.",
+            "examples": [
+              {
+                "stimulus": "Hay dos personas. Escribe la cantidad con ～人.",
+                "answer": "ふたり"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.people.irregular.2"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "Hay dos personas. Escribe la cantidad con ～人."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    },
+    {
+      "editorialId": "N5.05.5",
+      "objectiveId": "obj.n5counter.units.irregular.1",
+      "itemId": "pattern.n5counter.units.irregular.1",
+      "teachingId": "teach.n5counter.units.irregular.1",
+      "target": "～つ irregular: ひとつ",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "～つ irregular: ひとつ",
+            "text": "Hay una manzana. Escribe la cantidad con ～つ. La forma que se enseña es ひとつ.",
+            "examples": [
+              {
+                "stimulus": "Hay una manzana. Escribe la cantidad con ～つ.",
+                "answer": "ひとつ"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.units.irregular.1"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "Hay una manzana. Escribe la cantidad con ～つ."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    },
+    {
+      "editorialId": "N5.05.5",
+      "objectiveId": "obj.n5counter.units.irregular.2",
+      "itemId": "pattern.n5counter.units.irregular.2",
+      "teachingId": "teach.n5counter.units.irregular.2",
+      "target": "～つ irregular: ふたつ",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "～つ irregular: ふたつ",
+            "text": "Hay dos manzanas. Escribe la cantidad con ～つ. La forma que se enseña es ふたつ.",
+            "examples": [
+              {
+                "stimulus": "Hay dos manzanas. Escribe la cantidad con ～つ.",
+                "answer": "ふたつ"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.units.irregular.2"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "Hay dos manzanas. Escribe la cantidad con ～つ."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    },
+    {
+      "editorialId": "N5.05.5",
+      "objectiveId": "obj.n5counter.bottles.irregular.1",
+      "itemId": "pattern.n5counter.bottles.irregular.1",
+      "teachingId": "teach.n5counter.bottles.irregular.1",
+      "target": "～本 irregular: いっぽん",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "～本 irregular: いっぽん",
+            "text": "Hay una botella de agua. Escribe la cantidad y el contador. La forma que se enseña es いっぽん.",
+            "examples": [
+              {
+                "stimulus": "Hay una botella de agua. Escribe la cantidad y el contador.",
+                "answer": "いっぽん"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.bottles.irregular.1"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "Hay una botella de agua. Escribe la cantidad y el contador."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    },
+    {
+      "editorialId": "N5.05.5",
+      "objectiveId": "obj.n5counter.bottles.3",
+      "itemId": "pattern.n5counter.bottles.3",
+      "teachingId": "teach.n5counter.bottles.irregular.3",
+      "target": "～本: transferencia さんぼん",
+      "teaching": {
+        "kind": "explanation",
+        "steps": [
+          {
+            "title": "～本: transferencia さんぼん",
+            "text": "Hay tres botellas de agua en una reserva nueva. Escribe la cantidad y el contador. La forma que se enseña es さんぼん.",
+            "examples": [
+              {
+                "stimulus": "Hay tres botellas de agua en una reserva nueva. Escribe la cantidad y el contador.",
+                "answer": "さんぼん"
+              }
+            ]
+          }
+        ]
+      },
+      "taskIds": [
+        "task.n5counter.bottles.irregular.3"
+      ],
+      "modality": "written-production",
+      "prerequisiteIds": [],
+      "lexemes": [],
+      "referents": [
+        "Hay tres botellas de agua en una reserva nueva. Escribe la cantidad y el contador."
+      ],
+      "range": "Alcance restringido a este reactivo; variantes adicionales excluidas salvo declaración explícita."
+    }
+  ],
+  "exclusions": [
+    "～個 y ～回: no se cubren hasta aportar enseñanza y fuente primaria pertinente; no simular cobertura editorial completa de N5.05.4.",
+    "Otras lecturas irregulares, cantidades mayores, ～本/～冊/～枚 completos, kanji manuscrito, escucha y habla.",
+    "No se usa opción múltiple como evidencia principal; no se crean medios ni portadas de relleno.",
+    "～個 y ～回 siguen fuera; N5.05.4 es cobertura parcial.",
+    "Edad se limita a 3さい y 10さい en esta muestra; はたち queda excluida.",
+    "La pregunta de esta muestra recupera únicamente いくつ; no requiere frase, partículas ni vocabulario de cesta.",
+    "Ninguna tarea acepta respuestas dobles separadas por puntuación; acceptedAnswers contiene solo formas lingüísticamente previstas."
+  ],
+  "integrationDecision": "Transferencia contextual propuesta, pero la respuesta さんぼん y la construcción evaluada coinciden con N5.05.3. Se conserva como segunda tarea de práctica para el mismo objetivo y no como un dominio nuevo; la evidencia suma al objetivo canónico compartido.",
+  "scope": {
+    "included": [
+      "N5.05.2: ～人 y ～さい; ひとり／ふたり, 3さい／10さい.",
+      "N5.05.3: ～枚／～冊／～本; dos hojas, dos libros, tres botellas.",
+      "N5.05.4: ～つ e いくつ; dos manzanas y recuperación de いくつ.",
+      "N5.05.5: práctica de formas irregulares seleccionadas; repite さんぼん como segundo reactivo del mismo objetivo compartido."
+    ],
+    "excluded": [
+      "～個 y ～回; otros rangos, paradigmas no enseñados."
+    ]
+  }
+}

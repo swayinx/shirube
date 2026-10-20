@@ -1,0 +1,433 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createServer } from 'vite';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const mimeByExtension = new Map([['.svg', 'image/svg+xml'], ['.png', 'image/png'], ['.jpg', 'image/jpeg'], ['.jpeg', 'image/jpeg'], ['.webp', 'image/webp'], ['.mp3', 'audio/mpeg'], ['.ogg', 'audio/ogg'], ['.wav', 'audio/wav'], ['.m4a', 'audio/mp4']]);
+const validReviewStates = new Set(['pending', 'checked', 'approved', 'rejected', 'not-required']);
+const validDate = value => {
+  if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}(?:T\d{2}:\d{2}:\d{2}(?:\.\d{1,3})?(?:Z|[+-]\d{2}:\d{2})?)?$/.test(value) || Number.isNaN(Date.parse(value))) return false;
+  const [year, month, day] = value.slice(0, 10).split('-').map(Number);
+  const date = new Date(Date.UTC(year, month - 1, day));
+  return date.getUTCFullYear() === year && date.getUTCMonth() === month - 1 && date.getUTCDate() === day;
+};
+
+export async function validateCourseMedia(catalog, baseDir = root) {
+  const errors = [];
+  const pending = [];
+  const present = [];
+  const publishable = [];
+  const duplicateHashes = [];
+  if (catalog?.schema !== 'shirube.course-media.v1' || !Array.isArray(catalog.resources)) return { errors: ['schema o resources inválidos'], pending, present, publishable, duplicateHashes };
+  const ids = new Set();
+  const hashOwners = new Map();
+  for (const [index, media] of catalog.resources.entries()) {
+    const where = `resources[${index}] (${media?.id ?? 'sin id'})`;
+    const mediaErrors = [];
+    const fail = message => mediaErrors.push(`${where}: ${message}`);
+    if (!media?.id || !/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(media.id)) fail('ID ausente o inestable');
+    if (ids.has(media?.id)) fail('ID duplicado');
+    ids.add(media?.id);
+    if (!['image', 'audio'].includes(media?.kind)) fail('kind debe ser image o audio');
+    if (!['available', 'planned'].includes(media?.status)) fail('status debe ser available o planned');
+    if (!media?.source || (media.status === 'available' ? !media.source.url : !(media.source.url || media.source.proposal))) fail('falta procedencia verificable');
+    if (!media?.reviews?.asset || !media?.reviews?.didactic) fail('faltan revisiones separadas de asset/didactic');
+    if (media?.kind === 'audio') {
+      if (!Array.isArray(media.itemIds) || !media.itemIds.length || media.itemIds.some(id => typeof id !== 'string' || !id.trim()) || new Set(media.itemIds).size !== media.itemIds.length) fail('audio requiere itemIds únicos y no vacíos');
+      if (!Array.isArray(media.uses) || !media.uses.includes('teaching-audio')) fail('audio requiere declarar teaching-audio en uses');
+      if (media.uses?.some(use => !['teaching-audio', 'listening-model'].includes(use))) fail('uses de audio contiene un propósito desconocido');
+    }
+    for (const [key, review] of Object.entries(media?.reviews ?? {})) {
+      if (!validReviewStates.has(review?.status)) fail(`estado de revisión ${key} inválido`);
+      if (['checked', 'approved'].includes(review?.status) && (
+        typeof review.reviewer !== 'string' || !review.reviewer.trim() ||
+        typeof review.scope !== 'string' || !review.scope.trim() ||
+        !validDate(review.reviewedAt)
+      )) fail(`revisión ${key} aprobada sin revisor, fecha válida y alcance`);
+      if (review?.status === 'not-required' && (typeof review.note !== 'string' || !review.note.trim())) fail(`revisión ${key} not-required requiere justificación`);
+    }
+    if (media?.kind === 'image' && (media.decorative === true ? media.alt !== '' : typeof media.alt !== 'string' || !media.alt.trim())) fail('alt debe estar vacío solo para arte decorativo; en otro caso debe describir la imagen');
+    if (media?.coverFor !== undefined && (
+      media.kind !== 'image' || !(media.decorative === true && media.alt === '' || media.uses?.includes('course-cover') && media.semantic && media.decorative === false && media.alt?.trim()) || !Array.isArray(media.coverFor) || !media.coverFor.length ||
+      media.coverFor.some(id => typeof id !== 'string' || !/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(id)) ||
+      new Set(media.coverFor).size !== media.coverFor.length
+    )) fail('coverFor requiere IDs únicos y no vacíos en un medio image');
+    if (Array.isArray(media?.coverFor) && media.coverFor.length && (typeof media.source?.workId !== 'string' || !media.source.workId.trim())) fail('una cubierta con coverFor requiere source.workId para identificar la obra');
+    if (media?.kind === 'audio' && (!media.language || !media.transcript || !media.system || !media.objective?.id || !media.objective?.statement)) fail('audio requiere idioma, transcript, sistema y objetivo');
+    if (media?.production !== undefined) {
+      const production = media.production;
+      if (media.kind !== 'audio' || production?.method !== 'synthesized' ||
+          ![production.engine, production.engineVersion, production.voiceId, production.voiceVersion].every(value => typeof value === 'string' && value.trim()) ||
+          (production.settings !== undefined && (!production.settings || typeof production.settings !== 'object' || Array.isArray(production.settings) ||
+            Object.values(production.settings).some(value => !['string', 'number'].includes(typeof value) || (typeof value === 'number' && !Number.isFinite(value)))))) {
+        fail('synthesis metadata requiere audio, motor/versión, voz/versión y settings escalares');
+      }
+    }
+
+    if (media?.status === 'planned') {
+      if (media.file || media.sha256 || media.mimeType) fail('planned no puede afirmar archivo, MIME o hash');
+      pending.push(media.id);
+      errors.push(...mediaErrors);
+      continue;
+    }
+    if (!media.file || !media.sha256 || !/^[a-f0-9]{64}$/.test(media.sha256)) { fail('available requiere archivo y SHA-256 válido'); errors.push(...mediaErrors); continue; }
+    const relative = media.file.replaceAll('\\', '/');
+    if (path.isAbsolute(relative) || relative.split('/').includes('..')) { fail('ruta de archivo debe ser relativa y permanecer dentro del proyecto'); continue; }
+    const expectedMime = mimeByExtension.get(path.extname(relative).toLowerCase());
+    if (!expectedMime || expectedMime !== media.mimeType || (media.kind === 'image') !== expectedMime.startsWith('image/')) fail('extensión, MIME y kind no coinciden');
+    let fileVerified = false;
+    try {
+      const bytes = await readFile(path.join(baseDir, relative));
+      const actual = createHash('sha256').update(bytes).digest('hex');
+      if (actual !== media.sha256) fail(`hash no coincide (actual ${actual})`);
+      else fileVerified = expectedMime === media.mimeType && (media.kind === 'image') === expectedMime.startsWith('image/');
+    } catch { fail(`archivo no encontrado: ${relative}`); }
+    if (!media.license?.id || !media.license?.name || !media.license?.redistribution) fail('available requiere licencia y alcance de redistribución');
+    if (media.kind === 'audio' && (!media.source?.provider || !media.source?.workId || !media.source?.title || !media.source?.creator || !media.source?.speaker || !validDate(media.source?.recordedAt) || !media.source?.licenseUrl)) fail('audio available requiere título/obra, autoría/voz, fecha de grabación y URL de licencia verificables');
+    if (hashOwners.has(media.sha256)) duplicateHashes.push({ sha256: media.sha256, ids: [hashOwners.get(media.sha256), media.id] });
+    else hashOwners.set(media.sha256, media.id);
+    if (fileVerified) present.push(media.id);
+    const requiredReviews = media.kind === 'audio' ? ['asset', 'pronunciation', 'didactic'] : ['asset', media.decorative === true ? 'decorative' : 'didactic'];
+    const approved = requiredReviews.every(key => media.reviews?.[key]?.status === 'approved');
+    if (fileVerified && media.license?.id && media.license?.name && media.license?.redistribution && media.source?.url && approved && !mediaErrors.length) publishable.push(media.id);
+    errors.push(...mediaErrors);
+  }
+  return { errors, pending, present, publishable, duplicateHashes };
+}
+
+export function validateCourseReferences(course, mediaCatalog, { partialItems = false } = {}) {
+  const errors = [];
+  if (!Array.isArray(course?.lessons)) return ['el módulo externo no exporta lessons[]'];
+  const mediaIds = new Set(mediaCatalog?.resources?.map(media => media.id) ?? []);
+  const itemIds = new Set(course?.items?.map(item => item.id) ?? []);
+  if (!partialItems) for (const media of mediaCatalog?.resources ?? []) {
+    for (const itemId of media.itemIds ?? []) if (!itemIds.has(itemId)) errors.push(`media:${media.id}->itemId:${itemId}`);
+  }
+  for (const lesson of course?.lessons ?? []) {
+    if (lesson.coverMediaId && !mediaIds.has(lesson.coverMediaId)) errors.push(`lesson:${lesson.id}->coverMediaId:${lesson.coverMediaId}`);
+    for (const task of lesson.tasks ?? []) {
+      const refs = [...(Array.isArray(task.mediaIds) ? task.mediaIds : []), ...(typeof task.mediaId === 'string' ? [task.mediaId] : [])];
+      for (const mediaId of refs) if (!mediaIds.has(mediaId)) errors.push(`task:${task.id}->mediaId:${mediaId}`);
+    }
+  }
+  return errors;
+}
+
+export function validateCourseUnitCovers(course, mediaCatalog) {
+  const errors = [];
+  const pending = [];
+  const selected = [];
+  if (!Array.isArray(course?.didacticUnits)) return { errors: ['el módulo externo no exporta didacticUnits[]'], pending, selected };
+  const byId = new Map(mediaCatalog?.resources?.map(media => [media.id, media]) ?? []);
+  const seen = { mediaId: new Map(), file: new Map(), sha256: new Map(), workId: new Map() };
+  const lessonsById = new Map((course.lessons ?? []).map(lesson => [lesson.id, lesson]));
+  const curricularLessonIds = new Set(course.didacticUnits.flatMap(unit => unit.lessons ?? []));
+  const assignmentsByTarget = new Map();
+  const mappedOwners = { mediaId: new Map(), file: new Map(), sha256: new Map(), workId: new Map() };
+  for (const media of mediaCatalog?.resources ?? []) {
+    for (const targetId of media.coverFor ?? []) {
+      const previous = assignmentsByTarget.get(targetId);
+      if (previous) errors.push(`coverFor:${targetId}: asignado a ${previous} y ${media.id}`);
+      else assignmentsByTarget.set(targetId, media.id);
+      for (const [key, value] of [['mediaId', media.id], ['file', media.file], ['sha256', media.sha256], ['workId', media.source?.workId]]) {
+        if (!value) continue;
+        const prior = mappedOwners[key].get(value);
+        if (prior && prior.targetId !== targetId) errors.push(`coverFor:${targetId}: ${key} ya asignado a ${prior.targetId}; las cubiertas curriculares requieren obras distintas`);
+        else if (!prior) mappedOwners[key].set(value, { mediaId: media.id, targetId });
+      }
+    }
+  }
+  const validateAssignment = (label, mediaId, ownerId) => {
+    const media = byId.get(mediaId);
+    if (!media) { errors.push(`${label}->${mediaId}: medio desconocido`); return; }
+    if (media.kind !== 'image') errors.push(`${label}->${mediaId}: la cubierta debe ser image`);
+    if (media.status !== 'available' || !media.file || !media.sha256) errors.push(`${label}->${mediaId}: el archivo debe estar disponible con hash`);
+    if (!(media.decorative === true || media.uses?.includes('course-cover') && media.semantic && media.alt?.trim())) errors.push(`${label}->${mediaId}: la cubierta seleccionada necesita un propósito y alternativa válidos`);
+    if (typeof media.source?.workId !== 'string' || !media.source.workId.trim()) errors.push(`${label}->${mediaId}: falta identidad de obra workId`);
+    selected.push({ label, mediaId, file: media.file, sha256: media.sha256, workId: media.source?.workId });
+    for (const [key, value] of [['mediaId', mediaId], ['file', media.file], ['sha256', media.sha256], ['workId', media.source?.workId]]) {
+      if (!value) continue;
+      const prior = seen[key].get(value);
+      if (prior) errors.push(`${label}: ${key} ya asignado a ${prior}; unidades y subunidades curriculares requieren obras distintas`);
+      else seen[key].set(value, ownerId);
+    }
+  };
+  for (const unit of course.didacticUnits) {
+    const label = `unit:${unit.id}:cover`;
+    const cover = unit.cover;
+    const mappedId = assignmentsByTarget.get(unit.id);
+    if (mappedId && typeof cover?.mediaId === 'string' && cover.mediaId !== mappedId) errors.push(`${label}: coverFor resuelve ${mappedId}, pero la unidad selecciona ${cover.mediaId}`);
+    if (!mappedId && typeof cover?.mediaId === 'string') errors.push(`${label}: mediaId no tiene correspondencia coverFor en el manifiesto`);
+    if (!cover || cover.status === 'pending-selection' || !cover.mediaId) {
+      pending.push({ targetId: unit.id, reason: 'falta una asignación propia de portada' });
+      continue;
+    }
+    if (cover?.status !== 'selected-preview') errors.push(`${label}: estado debe ser selected-preview`);
+    if (cover?.unique !== true) errors.push(`${label}: unique debe ser true`);
+    if (typeof cover?.note !== 'string' || !cover.note.trim()) errors.push(`${label}: falta nota de alcance/revisión`);
+    if (typeof cover?.mediaId !== 'string') { errors.push(`${label}: falta mediaId`); continue; }
+    validateAssignment(label, cover.mediaId, `unit:${unit.id}`);
+  }
+  for (const lessonId of curricularLessonIds) {
+    const lesson = lessonsById.get(lessonId);
+    if (!lesson) { errors.push(`lesson:${lessonId}: unidad referencia lección curricular inexistente`); continue; }
+    if (lesson.review === true) { errors.push(`lesson:${lessonId}: un repaso no debe aparecer como subunidad curricular`); continue; }
+    const label = `lesson:${lesson.id}:cover`;
+    const mappedId = assignmentsByTarget.get(lesson.id);
+    if (mappedId && lesson.coverMediaId && lesson.coverMediaId !== mappedId) errors.push(`${label}: coverFor resuelve ${mappedId}, pero la lección selecciona ${lesson.coverMediaId}`);
+    if (!mappedId && lesson.coverMediaId) errors.push(`${label}: coverMediaId no tiene correspondencia coverFor en el manifiesto`);
+    if (typeof lesson.coverMediaId !== 'string' || !lesson.coverMediaId) {
+      pending.push({ targetId: lesson.id, lessonId: lesson.id, reason: 'falta una asignación propia de portada' });
+      continue;
+    }
+    const media = byId.get(lesson.coverMediaId);
+    if (media?.status === 'planned') {
+      pending.push({ targetId: lesson.id, lessonId: lesson.id, mediaId: media.id, reason: 'el medio está planeado y aún no tiene archivo verificable' });
+      continue;
+    }
+    validateAssignment(label, lesson.coverMediaId, `lesson:${lesson.id}`);
+  }
+  const knownTargets = new Set([...course.didacticUnits.map(unit => unit.id), ...curricularLessonIds]);
+  for (const [targetId, mediaId] of assignmentsByTarget) {
+    if (!knownTargets.has(targetId)) pending.push({ targetId, mediaId, reason: 'el destino aún no aparece en el catálogo cargado' });
+  }
+  return { errors, pending, selected };
+}
+
+export function runItemReferenceSmoke(course, mediaCatalog) {
+  assert.deepEqual(validateCourseReferences(course, mediaCatalog), [], 'manifest item references must resolve in course.items');
+  const testMedia = structuredClone(mediaCatalog);
+  const audio = testMedia.resources.find(resource => resource.kind === 'audio');
+  assert.ok(audio?.itemIds?.length, 'fixture requires manifest-owned audio itemIds');
+  audio.itemIds[0] = 'item.unknown';
+  assert.ok(validateCourseReferences(course, testMedia).some(error => error.includes('item.unknown')),
+    'unresolved media item references must fail');
+}
+
+export function runUnitCoverSmokeFixtures(course, mediaCatalog) {
+  assert.ok(course?.didacticUnits?.length >= 2, 'fixture requires at least two didactic units');
+  const mutate = fn => {
+    const testCourse = { ...course, didacticUnits: course.didacticUnits.map(unit => ({ ...unit, cover: { ...unit.cover } })), lessons: course.lessons.map(lesson => ({ ...lesson })) };
+    const testMedia = structuredClone(mediaCatalog);
+    fn(testCourse, testMedia);
+    assert.ok(validateCourseUnitCovers(testCourse, testMedia).errors.length > 0);
+  };
+  mutate(testCourse => { testCourse.didacticUnits[1].cover.mediaId = testCourse.didacticUnits[0].cover.mediaId; });
+  mutate((testCourse, testMedia) => {
+    const first = testMedia.resources.find(media => media.id === testCourse.didacticUnits[0].cover.mediaId);
+    const second = testMedia.resources.find(media => media.id === testCourse.didacticUnits[1].cover.mediaId);
+    second.coverFor = [...first.coverFor];
+  });
+  mutate(testCourse => { testCourse.didacticUnits[0].cover.mediaId = 'cover.reference.unknown'; });
+  mutate((testCourse, testMedia) => {
+    const resource = testMedia.resources.find(media => media.id === testCourse.didacticUnits[0].cover.mediaId);
+    resource.kind = 'audio';
+  });
+  mutate((testCourse, testMedia) => {
+    const second = testMedia.resources.find(media => media.id === testCourse.didacticUnits[1].cover.mediaId);
+    const first = testMedia.resources.find(media => media.id === testCourse.didacticUnits[0].cover.mediaId);
+    second.source.workId = first.source.workId;
+  });
+  mutate((testCourse, testMedia) => {
+    const second = testMedia.resources.find(media => media.id === testCourse.didacticUnits[1].cover.mediaId);
+    const first = testMedia.resources.find(media => media.id === testCourse.didacticUnits[0].cover.mediaId);
+    second.file = first.file;
+  });
+  mutate((testCourse, testMedia) => {
+    const second = testMedia.resources.find(media => media.id === testCourse.didacticUnits[1].cover.mediaId);
+    const first = testMedia.resources.find(media => media.id === testCourse.didacticUnits[0].cover.mediaId);
+    second.sha256 = first.sha256;
+  });
+  mutate((testCourse, testMedia) => {
+    const resource = testMedia.resources.find(media => media.id === testCourse.didacticUnits[0].cover.mediaId);
+    resource.status = 'planned'; resource.file = undefined; resource.sha256 = undefined;
+  });
+  mutate(testCourse => {
+    const lesson = testCourse.lessons.find(candidate => testCourse.didacticUnits.some(unit => unit.lessons.includes(candidate.id)) && !candidate.review);
+    lesson.coverMediaId = testCourse.didacticUnits[0].cover.mediaId;
+  });
+  mutate((testCourse, testMedia) => {
+    const lesson = testCourse.lessons.find(candidate => testCourse.didacticUnits.some(unit => unit.lessons.includes(candidate.id)) && !candidate.review);
+    const selectedId = testCourse.didacticUnits[0].cover.mediaId;
+    const selected = testMedia.resources.find(media => media.id === selectedId);
+    const recolorClone = structuredClone(selected);
+    recolorClone.id = `${selected.id}.clone`;
+    recolorClone.file = 'fixture/recolored.svg';
+    recolorClone.sha256 = 'c'.repeat(64);
+    recolorClone.source.workId = selected.source.workId;
+    testMedia.resources.push(recolorClone);
+    lesson.coverMediaId = recolorClone.id;
+  });
+  const pendingCourse = { ...course, didacticUnits: course.didacticUnits.map(unit => ({ ...unit, cover: { ...unit.cover } })), lessons: course.lessons.map(lesson => ({ ...lesson })) };
+  const curricularLesson = pendingCourse.lessons.find(lesson => pendingCourse.didacticUnits.some(unit => unit.lessons.includes(lesson.id)) && !lesson.review);
+  curricularLesson.coverMediaId = undefined;
+  const pendingCoverage = validateCourseUnitCovers(pendingCourse, mediaCatalog);
+  assert.ok(!pendingCoverage.errors.some(error => error.startsWith(`lesson:${curricularLesson.id}:cover`)), 'missing child art is not converted to an assignment error');
+  assert.ok(pendingCoverage.pending.some(item => item.lessonId === curricularLesson.id), 'missing child art is separately reported as pending');
+  const pendingUnitCourse = { ...course, didacticUnits: course.didacticUnits.map(unit => ({ ...unit, cover: { ...unit.cover } })), lessons: course.lessons.map(lesson => ({ ...lesson })) };
+  const pendingUnit = pendingUnitCourse.didacticUnits[0];
+  pendingUnit.cover = { status: 'pending-selection' };
+  const pendingUnitCoverage = validateCourseUnitCovers(pendingUnitCourse, mediaCatalog);
+  assert.ok(!pendingUnitCoverage.errors.some(error => error.startsWith(`unit:${pendingUnit.id}:cover`)), 'missing parent art is not an assignment error');
+  assert.ok(pendingUnitCoverage.pending.some(item => item.targetId === pendingUnit.id), 'missing parent art is separately reported as pending');
+}
+
+async function loadExternalModules(coursePath) {
+  const vite = await createServer({ root, configFile: false, server: { middlewareMode: true }, appType: 'custom', logLevel: 'error' });
+  try {
+    const media = await vite.ssrLoadModule('/src/course/media.ts');
+    const loadedCourse = await vite.ssrLoadModule(coursePath);
+    const course = Array.isArray(loadedCourse.didacticUnits) && Array.isArray(loadedCourse.lessons)
+      ? loadedCourse
+      : {
+          didacticUnits: loadedCourse.batchUnits,
+          lessons: loadedCourse.batchLessons,
+          items: loadedCourse.batchItems,
+        };
+    return { media, course };
+  } finally { await vite.close(); }
+}
+
+export async function runRuntimeSmoke(media, sourceCatalog) {
+  const covers = structuredClone(sourceCatalog.resources.filter(resource => resource.id.startsWith('cover.reference.') && !resource.semantic));
+  assert.equal(covers.length, 31, 'fixture needs thirty-one reference covers');
+  assert.ok(covers.every(cover=>!cover.coverFor?.length),'Las referencias históricas no reciben destinos curriculares.');
+  assert.ok(covers.every(cover=>!media.mediaResources.some(resource=>resource.id===cover.id)),'La entrada no incluye referencias históricas sin uso.');
+  const runtimeLength=media.mediaResources.length;
+  // Probar las compuertas de los recursos archivados mediante clones temporales.
+  media.mediaResources.push(...covers);
+  try {
+  for (const cover of covers) {
+    assert.equal(media.mediaUsable(cover.id, { purpose: 'decorative-cover', access: 'preview' }).usable, true, `${cover.id} must preview decoratively`);
+    assert.equal(media.mediaUsable(cover.id, { purpose: 'didactic', access: 'preview' }).usable, false, `${cover.id} must not be didactic`);
+    assert.equal(media.mediaUsable(cover.id, { purpose: 'decorative-cover', access: 'published' }).usable, false, `${cover.id} must not be published`);
+  }
+  const firstCover = covers[0];
+  const originalReviewStatus = firstCover.reviews.decorative.status;
+  try {
+    firstCover.reviews.decorative.status = 'not-required';
+    assert.equal(media.mediaUsable(firstCover.id, { purpose: 'decorative-cover', access: 'published' }).usable, false, 'not-required is not an approval');
+  } finally { firstCover.reviews.decorative.status = originalReviewStatus; }
+    assert.equal(media.mediaUsable(covers[0].id,{purpose:'course-cover',access:'preview'}).usable,false,'La decoración aleatoria no se usa como portada curricular.');
+  } finally {media.mediaResources.splice(runtimeLength);}
+  const thematic = media.mediaResources.filter(resource=>resource.semantic);
+  assert.equal(thematic.length,31);
+  for(const cover of thematic) {
+    assert.equal(media.mediaUsable(cover.id,{purpose:'course-cover',access:'preview'}).usable,true);
+    assert.equal(media.mediaUsable(cover.id,{purpose:'course-cover',access:'published'}).usable,false);
+    assert.equal(media.mediaUsable(cover.id,{purpose:'didactic',access:'preview'}).usable,false,'La portada no acredita enseñanza o evidencia revisada.');
+  }
+  assert.throws(()=>media.mediaFor(covers[0].id),RangeError,'Los clones de prueba no permanecen en runtime.');
+  const declaredAudios = sourceCatalog.resources.filter(resource => resource.kind === 'audio');
+  assert.equal(declaredAudios.length, 16, 'source fixture needs sixteen declared audio models');
+  const audios = media.mediaResources.filter(resource => resource.kind === 'audio');
+  assert.deepEqual(audios.map(audio => audio.id), declaredAudios.filter(audio => audio.status === 'available').map(audio => audio.id),
+    'runtime must retain every available audio model and omit planned models');
+  const plannedAudios = declaredAudios.filter(audio => audio.status === 'planned');
+  const audioRuntimeLength = media.mediaResources.length;
+  media.mediaResources.push(...plannedAudios.map(audio => structuredClone(audio)));
+  try {
+  for (const audio of audios) {
+    assert.equal(media.mediaUsable(audio.id, { purpose: 'listening-model', access: 'preview' }).usable, false, `${audio.id} must not evaluate without approved pronunciation/didactic reviews`);
+    assert.equal(media.mediaUsable(audio.id, { purpose: 'teaching-audio', access: 'published' }).usable, false, `${audio.id} must not be published without approvals`);
+  }
+  for (const audio of plannedAudios) assert.equal(media.mediaUsable(audio.id, { purpose: 'teaching-audio', access: 'preview' }).usable, false, `${audio.id} planned must not play`);
+  const vowelIds = ['kana.a', 'kana.i', 'kana.u', 'kana.e', 'kana.o'];
+  for (const itemId of vowelIds) {
+    const candidates = media.teachingAudioForItem(itemId);
+    assert.equal(candidates.length, 1, `${itemId} has one manifest-owned teaching audio candidate`);
+    assert.equal(candidates[0].status, 'available', `${itemId} vowel audio is locally available`);
+    assert.equal(media.mediaUsable(candidates[0].id, { purpose: 'teaching-audio', access: 'preview' }).usable, true,
+      `${itemId} audio may be an opt-in teaching example without pronunciation approval`);
+    assert.equal(media.mediaUsable(candidates[0].id, { purpose: 'listening-model', access: 'preview' }).usable, false,
+      `${itemId} teaching example is not an evaluation model`);
+  }
+  assert.deepEqual(media.teachingAudioForItem('item.unknown'), []);
+  // Fixture sintética: fuente de audio disponible sin licencia no debe pasar el contrato.
+  const audioFixture = audios.find(audio => audio.status === 'available');
+  assert.ok(audioFixture, 'fixture needs at least one available audio file');
+  const originalAudio = structuredClone(audioFixture);
+  try {
+    audioFixture.reviews.pronunciation = { status: 'pending', note: 'sin revisión lingüística en fixture' };
+    audioFixture.reviews.didactic = { status: 'pending', note: 'sin revisión didáctica en fixture' };
+    assert.equal(media.mediaUsable(audioFixture.id, { purpose: 'teaching-audio', access: 'preview' }).usable, true);
+    assert.equal(media.mediaUsable(audioFixture.id, { purpose: 'listening-model', access: 'preview' }).usable, false);
+    const attribution = audioFixture.source.creator;
+    audioFixture.source.creator = '';
+    assert.equal(media.mediaUsable(audioFixture.id, { purpose: 'teaching-audio', access: 'preview' }).usable, false,
+      'el preview necesita atribución completa');
+    audioFixture.source.creator = attribution;
+    const assetStatus = audioFixture.reviews.asset.status;
+    audioFixture.reviews.asset.status = 'pending';
+    assert.equal(media.mediaUsable(audioFixture.id, { purpose: 'teaching-audio', access: 'preview' }).usable, false,
+      'el preview necesita verificación técnica del archivo/metadatos');
+    audioFixture.reviews.asset.status = assetStatus;
+  } finally {
+    Object.keys(audioFixture).forEach(key => delete audioFixture[key]);
+    Object.assign(audioFixture, originalAudio);
+  }
+  } finally { media.mediaResources.splice(audioRuntimeLength); }
+  assert.throws(() => media.mediaFor('media.unknown'), RangeError);
+}
+
+export const invalidSmokeFixtures = [
+  { name: 'hash alterado', mutate: media => ({ ...media, sha256: '0'.repeat(64) }) },
+  { name: 'archivo ausente en available', mutate: media => ({ ...media, file: 'no-existe.svg' }) },
+  { name: 'MIME incompatible', mutate: media => ({ ...media, mimeType: 'image/png' }) },
+  { name: 'procedencia ausente en available', mutate: media => ({ ...media, source: {} }) },
+  { name: 'solo propuesta como procedencia de available', mutate: media => ({ ...media, source: { proposal: 'docs/pendiente.md' } }) },
+  { name: 'licencia ausente en available', mutate: media => ({ ...media, license: null }) },
+  { name: 'audio available sin licencia verificable', mutate: media => ({ ...media, license: null }) , audio: true},
+  { name: 'audio available sin metadatos de voz', mutate: media => ({ ...media, source: { url: 'https://fixture.invalid/source' } }), audio: true},
+  { name: 'revisión aprobada sin revisor no vacío', mutate: media => ({ ...media, reviews: { ...media.reviews, asset: { status: 'approved', reviewer: ' ', reviewedAt: '2026-10-15', scope: 'asset hash' } } }) },
+  { name: 'revisión aprobada con fecha inválida', mutate: media => ({ ...media, reviews: { ...media.reviews, asset: { status: 'approved', reviewer: 'Revisor', reviewedAt: '2026-02-31', scope: 'asset hash' } } }) },
+  { name: 'síntesis sin versión de voz', mutate: media => ({ ...media, production: { method: 'synthesized', engine: 'synth', engineVersion: '1', voiceId: 'voice' } }) },
+  { name: 'ID duplicado', duplicate: true },
+];
+
+export async function runSmokeFixtures(catalog) {
+  const sample = catalog.resources.find(media => media.kind === 'image' && media.status === 'available');
+  assert.ok(sample, 'fixture base needs available image');
+  for (const fixture of invalidSmokeFixtures) {
+    const audioSample = catalog.resources.find(media => media.kind === 'audio' && media.status === 'available');
+    const base = fixture.audio ? audioSample : sample;
+    assert.ok(base, `${fixture.name} needs a base resource`);
+    const resources = fixture.duplicate ? [...catalog.resources, structuredClone(sample)] : catalog.resources.map(media => media.id === base.id ? fixture.mutate(structuredClone(media)) : media);
+    const result = await validateCourseMedia({ ...catalog, resources });
+    assert.ok(result.errors.length > 0, `fixture debe fallar: ${fixture.name}`);
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const catalog = JSON.parse(await readFile(path.join(root, 'src/course/media-catalog.json'), 'utf8'));
+  const result = await validateCourseMedia(catalog);
+  await runSmokeFixtures(catalog);
+  const requestedCoursePath = process.argv.includes('--catalog') ? process.argv[process.argv.indexOf('--catalog') + 1] : 'src/course/catalog.ts';
+  if (!requestedCoursePath || requestedCoursePath.startsWith('-')) throw new Error('--catalog requiere una ruta de módulo dentro del proyecto');
+  const absoluteCoursePath = path.resolve(root, requestedCoursePath);
+  const courseRelativePath = path.relative(root, absoluteCoursePath);
+  if (courseRelativePath.startsWith('..') || path.isAbsolute(courseRelativePath)) throw new Error('el catálogo externo debe estar dentro del proyecto');
+  const modules = await loadExternalModules(`/${courseRelativePath.replaceAll('\\', '/')}`);
+  await runRuntimeSmoke(modules.media,catalog);
+  runUnitCoverSmokeFixtures(modules.course, catalog);
+  const partialItems = courseRelativePath !== 'src/course/catalog.ts';
+  if (!partialItems) runItemReferenceSmoke(modules.course, catalog);
+  const referenceErrors = validateCourseReferences(modules.course, catalog, { partialItems });
+  const coverCoverage = validateCourseUnitCovers(modules.course, catalog);
+  if (result.errors.length) {
+    console.error(result.errors.map(error => `ERROR ${error}`).join('\n'));
+    process.exitCode = 1;
+  } else if (referenceErrors.length || coverCoverage.errors.length) {
+    console.error([...referenceErrors.map(error => `ERROR referencia: ${error}`), ...coverCoverage.errors.map(error => `ERROR cubierta: ${error}`)].join('\n'));
+    process.exitCode = 1;
+  } else {
+    console.log(`Medios: ${catalog.resources.length}; archivos presentes con hash válido: ${result.present.length}; aptos para publicar: ${result.publishable.length}; propuestas pendientes: ${result.pending.length}.`);
+    if (result.pending.length) console.log(`Pendientes: ${result.pending.join(', ')}`);
+    if (result.duplicateHashes.length) console.warn(`Hashes compartidos (revisar intención): ${result.duplicateHashes.map(value => value.ids.join(' ↔ ')).join(', ')}`);
+    console.log(`Referencias y cubiertas de ${courseRelativePath}: ${coverCoverage.selected.length} asignaciones propias verificadas entre unidades/subunidades; ${coverCoverage.pending.length} destinos con cubierta pendiente o aún no incluidos en el catálogo cargado.`);
+    for (const pending of coverCoverage.pending) console.log(`Cubierta pendiente ${pending.targetId}${pending.mediaId ? ` (${pending.mediaId})` : ''}: ${pending.reason}.`);
+  }
+}

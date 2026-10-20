@@ -39,5 +39,5 @@ assert.deepEqual([...chapters.map(c => c.id)].sort(), [...listed].sort(), 'Índi
 await rm('src/generated', { recursive: true, force: true });
 await mkdir('src/generated/chapters', { recursive: true });
 for (const chapter of chapters) await writeFile(`src/generated/chapters/${chapter.id}.json`, JSON.stringify(chapter));
-await writeFile('src/generated/curriculum-index.json', JSON.stringify(chapters.map(({ id, level, title, subtopics }) => ({ id, level, title, subtopicCount: subtopics.length }))));
+await writeFile('src/generated/curriculum-index.json', JSON.stringify(chapters.map(({ id, level, title, source, subtopics }) => ({ id, level, title, source, subtopics, subtopicCount: subtopics.length }))));
 console.log(`Temario verificado: ${chapters.length} capítulos, ${topicIds.size} subtemas; ${files.length} volúmenes.`);

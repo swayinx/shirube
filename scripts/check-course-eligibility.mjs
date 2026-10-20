@@ -1,0 +1,154 @@
+import assert from 'node:assert/strict';
+import { createServer } from 'vite';
+
+const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+try {
+  const catalog = await server.ssrLoadModule('/src/course/catalog.ts');
+  const runtimeCatalog = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
+  const sessionApi = await server.ssrLoadModule('/src/course/session.ts');
+  const eligibility = await server.ssrLoadModule('/src/course/eligibility.ts');
+  const report = catalog.validateCatalog();
+  const pathReport = eligibility.validateLearningPath();
+  assert.equal(report.valid, true, JSON.stringify(report.checks.filter(check => !check.passed)));
+  assert.equal(catalog.objectives.filter(objective => objective.review.status === 'approved').length, 0);
+  assert.equal(catalog.items.filter(item => item.review.status === 'approved').length, 0);
+  assert.equal(pathReport.valid, true, pathReport.errors.join('; '));
+  assert.deepEqual(report.prerequisiteCycles, []);
+  assert.deepEqual(report.missingReferences, []);
+  assert.ok(report.prerequisites.every(edge => edge.passed));
+
+  const empty = sessionApi.freshSession();
+  assert.equal(eligibility.learningFacts(empty).introduced.length, 0, 'La sesión nueva no fabrica presentaciones.');
+  const vowels = eligibility.eligibilityForLesson('demo.vowels', empty, { access: 'preview' });
+  assert.equal(vowels.eligible, true);
+  assert.equal(vowels.newObjectiveIds.length, 5);
+  assert.equal(eligibility.eligibilityForLesson('demo.k-row', empty, { access: 'preview' }).eligible, false);
+  assert.equal(eligibility.eligibilityForLesson('demo.vowel-words', empty, { access: 'preview' }).eligible, false);
+  assert.equal(eligibility.eligibilityForLesson('demo.review-vowels', empty, { access: 'preview' }).eligible, false, 'Un repaso no presenta objetivos por primera vez.');
+  assert.equal(eligibility.eligibilityForLesson('demo.vowels', empty, { access: 'published' }).eligible, false);
+  assert.equal(eligibility.eligibilityForTask(catalog.lessons[0].tasks[0], empty, { access: 'published' }).newObjectiveIds.length, 0);
+  assert.match(eligibility.eligibilityForLesson('demo.vowels', empty, { access: 'preview' }).reasons.join(' '), /borrador/u);
+
+  const presented = sessionApi.beginLessonPractice(empty);
+  assert.equal(presented.phase, 'practice');
+  assert.equal(presented.started, true);
+  assert.equal(presented.presentations.length, 1);
+  assert.equal(Date.parse(presented.presentations[0].at) > 0, true);
+  assert.deepEqual(sessionApi.decodeSession(JSON.parse(JSON.stringify(presented))), presented);
+  assert.throws(() => sessionApi.decodeSession({ ...presented, presentations: [presented.presentations[0], presented.presentations[0]] }), TypeError);
+  assert.throws(() => sessionApi.decodeSession({ ...presented, presentations: [{ ...presented.presentations[0], objectiveIds: [] }] }), TypeError);
+  const reviewStart = sessionApi.beginLessonPractice({ ...empty, lessonIndex: 2 });
+  assert.equal(reviewStart.presentations.length, 0, 'Un repaso no registra una primera presentación.');
+  assert.deepEqual(eligibility.nextLearningStep(empty, { access: 'preview' }), {
+    lessonId: 'demo.vowels', reason: 'Siguiente contenido disponible según sus requisitos declarados. 5 objetivo(s) siguen en borrador; el acceso de vista previa no afirma revisión editorial.', kind: 'learn',
+  });
+
+  const legacy = { ...empty, completed: ['demo.vowels'] };
+  delete legacy.presentations;
+  const decodedLegacy = sessionApi.decodeSession(JSON.parse(JSON.stringify(legacy)));
+  assert.equal(Object.hasOwn(decodedLegacy, 'presentations'), false);
+  const legacyFacts = eligibility.learningFacts(decodedLegacy);
+  assert.ok(legacyFacts.introduced.every(fact => fact.source === 'legacy-sin-fecha' && fact.at === undefined));
+  assert.equal(legacyFacts.independentRecall.length, 0, 'Completar la lección no acredita recuperación independiente.');
+  const legacyWords = sessionApi.decodeSession(JSON.parse(JSON.stringify({ ...legacy, completed: ['demo.vowel-words'] })));
+  assert.ok(eligibility.learningFacts(legacyWords).introduced.some(fact => fact.objectiveId === 'obj.word.ai.kana-decoding'),
+    'La proyección legacy usa lo que la introducción presenta, aunque no sea tarea evaluada.');
+  const resumeSession = { ...empty, started: true, lessonIndex: 1, completed: ['demo.vowel-words'] };
+  assert.equal(eligibility.nextLearningStep(resumeSession, { access: 'preview' }).kind, 'resume', 'La introducción elegida se puede retomar aunque se repita una lección completada.');
+  assert.doesNotMatch(eligibility.nextLearningStep(resumeSession, { access: 'preview' }).reason, /obj\.[\w.-]+/u, 'Los motivos visibles no exponen IDs internos.');
+  const activePractice = { ...resumeSession, phase: 'practice' };
+  const blockedPublishedResume = eligibility.nextLearningStep(activePractice, { access: 'published' });
+  assert.equal(blockedPublishedResume.kind, 'blocked');
+  assert.equal(blockedPublishedResume.lessonId, catalog.lessons[1].id);
+  assert.deepEqual(activePractice, { ...resumeSession, phase: 'practice' }, 'La sugerencia no modifica la sesión activa.');
+  assert.equal(eligibility.nextLearningStep(activePractice, { access: 'preview' }).kind, 'resume', 'La vista previa puede reanudar actividad legacy con aviso.');
+
+  const publicationFixture = runtimeCatalog.objectives.find(objective => objective.id === 'obj.kana.a.kana-decoding');
+  const sourcePublicationFixture = catalog.objectives.find(objective => objective.id === publicationFixture.id);
+  const originalStatus = publicationFixture.status;
+  publicationFixture.status = 'published';
+  sourcePublicationFixture.status = 'published';
+  const invalidPublishedCatalog = catalog.validateCatalog();
+  assert.equal(invalidPublishedCatalog.valid, false, 'El validador también rechaza published con revisiones draft.');
+  assert.ok(invalidPublishedCatalog.missingReferences.some(reference => reference.includes('published-without-approved-review')));
+  const publicationTask = catalog.lessons[0].tasks.find(task => task.objectiveId === publicationFixture.id);
+  const unreviewedPublication = eligibility.eligibilityForTask(publicationTask, empty, { access: 'published' });
+  assert.equal(unreviewedPublication.eligible, false, 'published con review draft no abre acceso publicado.');
+  assert.match(unreviewedPublication.reasons.join(' '), /revisión aprobada/u);
+  publicationFixture.status = originalStatus;
+  sourcePublicationFixture.status = originalStatus;
+
+  const makeAttempt = (lessonId, task, id, overrides = {}) => ({
+    id, at: '2026-10-15T12:00:00.000Z', lessonId, taskId: task.id, itemId: task.itemId,
+    kind: task.kind, mode: task.mode, answer: sessionApi.expectedAnswer(catalog.itemFor(task.itemId), task.kind),
+    outcome: 'correct', assisted: false, correction: false, round: 0, ...overrides,
+  });
+  const taskForObjective = (lessonId, objectiveId) => {
+    const lesson = catalog.lessons.find(candidate => candidate.id === lessonId);
+    const task = lesson.tasks.find(candidate => candidate.objectiveId === objectiveId && candidate.mode === 'independent');
+    assert.ok(task, `Falta tarea independiente ${objectiveId} en ${lessonId}`);
+    return task;
+  };
+  const vowelEvidence = { ...empty, attempts: [
+    ...['a', 'i', 'u', 'e', 'o'].map(reading => makeAttempt('demo.vowels', taskForObjective('demo.vowels', `obj.kana.${reading}.kana-decoding`), `event-${reading}`)),
+  ] };
+  const vowelApplication = catalog.lessons.find(lesson => lesson.id === 'demo.vowel-words');
+  const wordAiTask = vowelApplication.tasks.find(task => task.objectiveId === 'obj.word.ai.written-form-production');
+  assert.equal(eligibility.eligibilityForTask(wordAiTask, { ...empty, attempts: vowelEvidence.attempts.slice(0, 2) }, { access: 'preview' }).eligible, true,
+    'Una palabra puede habilitarse por sus propios componentes sin completar F.03.');
+  const vowelWordEligibility = eligibility.eligibilityForLesson('demo.vowel-words', vowelEvidence, { access: 'preview' });
+  assert.equal(vowelEvidence.completed.length, 0);
+  assert.equal(vowelWordEligibility.eligible, true, 'La aplicación no depende de marcar completa la lección previa.');
+  assert.ok(vowelWordEligibility.newObjectiveIds.includes('obj.word.ai.written-form-production'));
+  const nextAfterVowels = eligibility.nextLearningStep({ ...vowelEvidence, completed: ['demo.vowels'], phase: 'complete', lessonIndex: 0 }, { access: 'preview' });
+  assert.equal(nextAfterVowels.lessonId, 'demo.vowel-words');
+  assert.equal(nextAfterVowels.kind, 'learn');
+
+  const kEvidence = { ...empty, attempts: [
+    ...vowelEvidence.attempts,
+    ...['ka', 'ko', 'ke'].map(reading => makeAttempt('demo.k-row', taskForObjective('demo.k-row', `obj.kana.${reading}.kana-decoding`), `event-${reading}`)),
+  ] };
+  const kWordEligibility = eligibility.eligibilityForLesson('demo.k-words', kEvidence, { access: 'preview' });
+  assert.equal(kEvidence.completed.length, 0);
+  assert.equal(kWordEligibility.eligible, true, 'La aplicación K no espera a recuperar ki/ku ni cerrar toda la fila.');
+  assert.ok(kWordEligibility.newObjectiveIds.includes('obj.word.kao.written-form-production'));
+
+  const vowelIntro = sessionApi.beginLessonPractice(empty);
+  const wordsIntro = sessionApi.beginLessonPractice({ ...empty, lessonIndex: 1 });
+  const kIntro = sessionApi.beginLessonPractice({ ...empty, lessonIndex: 3 });
+  const kWordsIntro = sessionApi.beginLessonPractice({ ...empty, lessonIndex: 4 });
+  const samplePresentationFacts = eligibility.learningFacts({ ...empty, presentations: [
+    ...vowelIntro.presentations, ...wordsIntro.presentations, ...kIntro.presentations, ...kWordsIntro.presentations,
+  ] });
+  const sampleIntroduced = new Set(samplePresentationFacts.introduced.map(fact => fact.objectiveId));
+  const finalReview = catalog.lessons.find(lesson => lesson.id === 'demo.review-mixed');
+  assert.ok(finalReview.tasks.every(task => sampleIntroduced.has(task.objectiveId)),
+    'El recorrido presenta todos los objetivos que pregunta el repaso final.');
+  assert.ok(sampleIntroduced.has('obj.word.ai.kana-decoding'), 'La lectura de あい consta como presentada en Forms.');
+  assert.equal(samplePresentationFacts.independentRecall.some(fact => fact.objectiveId === 'obj.word.ai.kana-decoding'), false,
+    'Presentar la lectura de あい no acredita que se haya recuperado independientemente.');
+  const reviewWordTask = catalog.lessons.find(lesson => lesson.id === 'demo.review-vowels').tasks.find(task => task.objectiveId === 'obj.word.ie.written-form-production');
+  const reviewFacts = { ...empty, presentations: [...vowelIntro.presentations, ...wordsIntro.presentations], attempts: vowelEvidence.attempts };
+  assert.equal(eligibility.eligibilityForTask(reviewWordTask, reviewFacts, { access: 'preview' }).eligible, true);
+
+  const helped = makeAttempt('demo.vowels', taskForObjective('demo.vowels', 'obj.kana.a.kana-decoding'), 'event-helped', { assisted: true });
+  assert.equal(eligibility.learningFacts({ ...empty, attempts: [helped] }).independentRecall.length, 0);
+  const redirected = makeAttempt('demo.review-mixed', catalog.lessons.find(lesson => lesson.id === 'demo.review-mixed').tasks.find(task => task.id === 'review.reading.word.ai'), 'event-redirected', { answer: 'amor', outcome: 'wrong', assisted: false });
+  assert.equal(eligibility.learningFacts({ ...empty, attempts: [redirected] }).independentRecall.length, 0, 'El significado redirigido no acredita lectura.');
+  assert.notEqual(catalog.objectives.find(objective => objective.id === 'obj.word.ai.kana-decoding').id,
+    catalog.objectives.find(objective => objective.id === 'obj.word.ai.lexical-meaning-retrieval').id);
+  assert.equal(catalog.objectives.some(objective => objective.modality === 'listening'), false, 'No se infiere escucha desde lectura.');
+
+  const reportLine = {
+    catalog: report.counts,
+    prerequisiteEdges: report.prerequisites.length,
+    prerequisitesPassed: report.prerequisites.filter(edge => edge.passed).length,
+    cycles: report.prerequisiteCycles.length,
+    references: report.missingReferences.length,
+    learningPath: pathReport.valid,
+    checks: ['fresh-access', 'draft-publication-gate', 'approved-review-publication-gate', 'active-published-block', 'human-readable-resume', 'review-introduction-gate', 'presentation-roundtrip', 'duplicate-presentation-rejected', 'legacy-no-date', 'declared-introductions', 'final-review-intro-coverage', 'assistance-excluded', 'partial-word-applications', 'redirected-meaning-excluded'],
+  };
+  process.stdout.write(`${JSON.stringify(reportLine, null, 2)}\n`);
+} finally {
+  await server.close();
+}

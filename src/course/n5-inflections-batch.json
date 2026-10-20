@@ -1,0 +1,1074 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "title": "N5 flexión inicial · autoría preparada, no integrada",
+  "editorialIds": [
+    "N5.08.1",
+    "N5.08.2",
+    "N5.08.3",
+    "N5.08.4",
+    "N5.08.5"
+  ],
+  "sourceRefs": [
+    {
+      "id": "source.jpf.irodori.elementary1.grammar-all",
+      "title": "The Japan Foundation, IRODORI Elementary 1, Grammar_all, L1-18",
+      "url": "https://www.irodori.jpf.go.jp/assets/data/elementary01/pdf/Y_all.pdf",
+      "sha256": "7ab9a18ee37abcc0466d6f6c1b63278d19e72ef464d815992a8ef244132759f2",
+      "license": "© The Japan Foundation. Fuente primaria consultada; este lote contiene notas y ejemplos propios, no reproduce páginas ni ejercicios.",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "L1-18 clasifica los verbos en tres grupos y muestra 働く→働きます, 作る→作ります, 見る→見ます, 食べる→食べます, する→します, 勉強する→勉強します y 来る→来ます.",
+        "La tabla How to make the タ-form, 初級1 L8-17, define la conversión de テ形 a タ形 y muestra los patrones de grupos 1-3, incluidos 働く→働いた, 飲む→飲んだ, 見る→見た, する→した, 来る→来た y la excepción 行く→行った.",
+        "La tabla How to make the ナイ-form, 初級1 L13-18, presenta patrones de grupos 1-3, incluida la alternancia う→わない y los modelos 見る→見ない, 食べる→食べない, する→しない y 来る→来ない.",
+        "Las tablas respaldan reglas y modelos, pero no certifican cada lectura/significado del inventario ni completitud editorial de N5.08.1-.5; la revisión humana sigue pendiente."
+      ]
+    },
+    {
+      "id": "source.shirube.temario.n5.08",
+      "title": "Temario editorial Shirube, N5.08.1–.6",
+      "url": "../../temario-02-n5-n4.md#N5-08",
+      "license": "Documento propio del proyecto.",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "Define el alcance editorial; no es fuente lingüística primaria ni evidencia de disponibilidad/aprendizaje."
+      ]
+    }
+  ],
+  "citationExcerpts": [
+    {
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all",
+      "location": "初級1 L1-18, tabla Verb groups (PDF p. 59; pie de página L1-18)",
+      "quote": "働く → 働きます",
+      "note": "Ejemplo del grupo 1."
+    },
+    {
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all",
+      "location": "初級1 L1-18, tabla Verb groups",
+      "quote": "見る → 見ます",
+      "note": "Ejemplo del grupo 2."
+    },
+    {
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all",
+      "location": "初級1 L8-17, tabla How to make the タ-form (PDF p. 177)",
+      "quote": "行く → 行った",
+      "note": "Excepción de pasado documentada directamente; el lote conserva el par cerrado いく→いった."
+    },
+    {
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all",
+      "location": "初級1 L13-18, tabla How to make the ナイ-form (PDF p. 284)",
+      "quote": "来る → 来ない",
+      "note": "Modelo irregular; la lectura de la forma en el inventario se deja explícita en kana."
+    }
+  ],
+  "teaching": [
+    {
+      "id": "teach.n5.inflection.godan-masu",
+      "lessonId": "batch.n5.inflection.godan-masu",
+      "rule": "En el inventario mostrado, cambia la mora final de diccionario a la mora de la fila い y añade ます. Se enseña con modelos antes de retirar la tabla.",
+      "examples": [
+        "はたらく→はたらきます",
+        "つくる→つくります",
+        "のむ→のみます",
+        "およぐ→およぎます",
+        "はなす→はなします"
+      ],
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all"
+    },
+    {
+      "id": "teach.n5.inflection.ichidan-masu",
+      "lessonId": "batch.n5.inflection.ichidan-masu",
+      "rule": "Para estos verbos de grupo 2, quita る y añade ます; る por sí sola no clasifica cualquier verbo.",
+      "examples": [
+        "みる→みます",
+        "たべる→たべます"
+      ],
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all"
+    },
+    {
+      "id": "teach.n5.inflection.irregular-masu",
+      "lessonId": "batch.n5.inflection.irregular-masu",
+      "rule": "Presentar como formas irregulares cerradas する→します y くる→きます; compuestos productivos quedan fuera.",
+      "examples": [
+        "する→します",
+        "くる→きます"
+      ],
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all"
+    },
+    {
+      "id": "teach.n5.inflection.nai",
+      "lessonId": "batch.n5.inflection.nai",
+      "rule": "Desde diccionario, el grupo 1 usa la fila あ + ない (う→わない); grupo 2 quita る + ない; する→しない y くる→こない se presentan como modelos irregulares. Contrastar por significado con ～ません sin tratarlos como idéntico registro.",
+      "examples": [
+        "かう→かわない",
+        "のむ→のまない",
+        "つくる→つくらない",
+        "みる→みない",
+        "たべる→たべない",
+        "する→しない",
+        "くる→こない"
+      ],
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all"
+    },
+    {
+      "id": "teach.n5.inflection.ta",
+      "lessonId": "batch.n5.inflection.ta",
+      "rule": "Enseñar por terminación los patrones cerrados de ～た/～だ respaldados por la tabla de タ形; 行く→行った es la excepción léxica explícita de este lote.",
+      "examples": [
+        "つくる→つくった",
+        "のむ→のんだ",
+        "はたらく→はたらいた",
+        "およぐ→およいだ",
+        "はなす→はなした",
+        "みる→みた",
+        "たべる→たべた",
+        "する→した",
+        "くる→きた",
+        "いく→いった"
+      ],
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all"
+    }
+  ],
+  "inventory": [
+    {
+      "id": "verb.n5inf.hataraku",
+      "dictionary": "はたらく",
+      "group": "godan",
+      "meaning": "trabajar",
+      "forms": {
+        "masu": "はたらきます",
+        "nai": "はたらかない",
+        "ta": "はたらいた"
+      },
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all"
+    },
+    {
+      "id": "verb.n5inf.tsukuru",
+      "dictionary": "つくる",
+      "group": "godan",
+      "meaning": "hacer",
+      "forms": {
+        "masu": "つくります",
+        "nai": "つくらない",
+        "ta": "つくった"
+      },
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all",
+      "meanings": [
+        "fabricar"
+      ],
+      "meaningReview": "draft-source-supported"
+    },
+    {
+      "id": "verb.n5inf.nomu",
+      "dictionary": "のむ",
+      "group": "godan",
+      "meaning": "beber",
+      "forms": {
+        "masu": "のみます",
+        "nai": "のまない",
+        "ta": "のんだ"
+      },
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all"
+    },
+    {
+      "id": "verb.n5inf.oyogu",
+      "dictionary": "およぐ",
+      "group": "godan",
+      "meaning": "nadar",
+      "forms": {
+        "masu": "およぎます",
+        "nai": "およがない",
+        "ta": "およいだ"
+      },
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all"
+    },
+    {
+      "id": "verb.n5inf.hanasu",
+      "dictionary": "はなす",
+      "group": "godan",
+      "meaning": "hablar",
+      "forms": {
+        "masu": "はなします",
+        "nai": "はなさない",
+        "ta": "はなした"
+      },
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all"
+    },
+    {
+      "id": "verb.n5inf.kau",
+      "dictionary": "かう",
+      "group": "godan",
+      "meaning": "comprar",
+      "forms": {
+        "masu": "かいます",
+        "nai": "かわない",
+        "ta": "かった"
+      },
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all"
+    },
+    {
+      "id": "verb.n5inf.miru",
+      "dictionary": "みる",
+      "group": "ichidan",
+      "meaning": "ver",
+      "forms": {
+        "masu": "みます",
+        "nai": "みない",
+        "ta": "みた"
+      },
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all"
+    },
+    {
+      "id": "verb.n5inf.taberu",
+      "dictionary": "たべる",
+      "group": "ichidan",
+      "meaning": "comer",
+      "forms": {
+        "masu": "たべます",
+        "nai": "たべない",
+        "ta": "たべた"
+      },
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all"
+    },
+    {
+      "id": "verb.n5inf.suru",
+      "dictionary": "する",
+      "group": "irregular-suru",
+      "meaning": "hacer",
+      "forms": {
+        "masu": "します",
+        "nai": "しない",
+        "ta": "した"
+      },
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all"
+    },
+    {
+      "id": "verb.n5inf.kuru",
+      "dictionary": "くる",
+      "group": "irregular-kuru",
+      "meaning": "venir",
+      "forms": {
+        "masu": "きます",
+        "nai": "こない",
+        "ta": "きた"
+      },
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all"
+    },
+    {
+      "id": "verb.n5inf.iku",
+      "dictionary": "いく",
+      "group": "godan-exception-ta",
+      "meaning": "ir",
+      "forms": {
+        "masu": "いきます",
+        "nai": "いかない",
+        "ta": "いった"
+      },
+      "sourceRef": "source.jpf.irodori.elementary1.grammar-all",
+      "note": "Solo el par lexical いく→いった; no acreditar transferencia a otros verbos en ～く."
+    }
+  ],
+  "lessons": [
+    {
+      "id": "batch.n5.inflection.godan-masu",
+      "editorialId": "N5.08.1",
+      "title": "Godan: ～ます",
+      "teachingId": "teach.n5.inflection.godan-masu",
+      "objectives": [
+        "objective.n5.inflection.godan-masu.meaning",
+        "objective.n5.inflection.godan-masu"
+      ],
+      "taskIds": [
+        "task.n5.inflection.godan-masu.recognition",
+        "task.n5.inflection.godan-masu.production"
+      ],
+      "requirements": {
+        "reading": "Reconocimiento escrito en hiragana; requiere kana del inventario, no se afirma disponible hasta vinculación.",
+        "keyboard": "Producción por teclado en hiragana tras enseñanza/modelos; conversor/IME deben validarse al integrar.",
+        "handwriting": "No evaluada.",
+        "listening": "No incluida.",
+        "speaking": "No incluida."
+      },
+      "priorEditorialId": "N5.07.1",
+      "priorTaskPrefix": "independent.affirmative."
+    },
+    {
+      "id": "batch.n5.inflection.ichidan-masu",
+      "editorialId": "N5.08.2",
+      "title": "Ichidan: ～ます",
+      "teachingId": "teach.n5.inflection.ichidan-masu",
+      "objectives": [
+        "objective.n5.inflection.ichidan-masu.meaning",
+        "objective.n5.inflection.ichidan-masu"
+      ],
+      "taskIds": [
+        "task.n5.inflection.ichidan-masu.recognition",
+        "task.n5.inflection.ichidan-masu.production"
+      ],
+      "requirements": {
+        "reading": "Reconocimiento escrito en hiragana; requiere kana del inventario, no se afirma disponible hasta vinculación.",
+        "keyboard": "Producción por teclado en hiragana tras enseñanza/modelos; conversor/IME deben validarse al integrar.",
+        "handwriting": "No evaluada.",
+        "listening": "No incluida.",
+        "speaking": "No incluida."
+      },
+      "priorEditorialId": "N5.07.1",
+      "priorTaskPrefix": "independent.affirmative."
+    },
+    {
+      "id": "batch.n5.inflection.irregular-masu",
+      "editorialId": "N5.08.3",
+      "title": "する／くる: ～ます",
+      "teachingId": "teach.n5.inflection.irregular-masu",
+      "objectives": [
+        "objective.n5.inflection.irregular-masu.meaning",
+        "objective.n5.inflection.irregular-masu"
+      ],
+      "taskIds": [
+        "task.n5.inflection.irregular-masu.recognition",
+        "task.n5.inflection.irregular-masu.production"
+      ],
+      "requirements": {
+        "reading": "Reconocimiento escrito en hiragana, incluidas lecturas distintas de くる／きます.",
+        "keyboard": "Producción por teclado de las formas presentadas; no incluye compuestos de する.",
+        "handwriting": "No evaluada.",
+        "listening": "No incluida.",
+        "speaking": "No incluida."
+      },
+      "editorialRemainder": "Muestra inicial de する／くる en ～ます; faltan compuestos frecuentes de する y su revisión antes de considerar completa la parte editorial.",
+      "priorEditorialId": "N5.07.1",
+      "priorTaskPrefix": "independent.affirmative."
+    },
+    {
+      "id": "batch.n5.inflection.nai",
+      "editorialId": "N5.08.4",
+      "title": "Negativa corta ～ない",
+      "teachingId": "teach.n5.inflection.nai",
+      "objectives": [
+        "objective.n5.inflection.nai.meaning",
+        "objective.n5.inflection.nai"
+      ],
+      "taskIds": [
+        "task.n5.inflection.nai.recognition",
+        "task.n5.inflection.nai.production"
+      ],
+      "requirements": {
+        "reading": "Reconocimiento escrito frente a ～ません solo con modelos explícitos.",
+        "keyboard": "Producción por teclado en hiragana después de explicación; requiere revisar respuestas acentuadas/variantes al integrar.",
+        "handwriting": "No evaluada.",
+        "listening": "No incluida.",
+        "speaking": "No incluida."
+      },
+      "priorEditorialId": "N5.07.2",
+      "priorTaskPrefix": "independent.negative."
+    },
+    {
+      "id": "batch.n5.inflection.ta",
+      "editorialId": "N5.08.5",
+      "title": "Pasado corto ～た／～だ",
+      "teachingId": "teach.n5.inflection.ta",
+      "objectives": [
+        "objective.n5.inflection.ta.meaning",
+        "objective.n5.inflection.ta"
+      ],
+      "taskIds": [
+        "task.n5.inflection.ta.recognition",
+        "task.n5.inflection.ta.production"
+      ],
+      "requirements": {
+        "reading": "Reconocimiento escrito en hiragana después de modelos; incluye el par cerrado いく→いった.",
+        "keyboard": "Producción por teclado de formas declaradas; la excepción no autoriza generalización a N5.08.6.",
+        "handwriting": "No evaluada.",
+        "listening": "No incluida.",
+        "speaking": "No incluida."
+      },
+      "editorialRemainder": "Inventario aislado de formas; faltan frases frecuentes contextualizadas para no considerar completa la parte editorial.",
+      "priorEditorialId": "N5.07.3",
+      "priorTaskPrefix": "independent.past."
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task.n5.inflection.godan-masu.recognition",
+      "objectiveId": "objective.n5.inflection.godan-masu.meaning",
+      "mode": "recognition",
+      "prompt": "Lee la forma conjugada y escribe en español el significado del verbo.",
+      "response": "written-meaning",
+      "modelsHiddenDuringRecovery": true,
+      "formKey": "masu",
+      "answerMap": [
+        {
+          "inventoryId": "verb.n5inf.hataraku",
+          "formKey": "masu",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.tsukuru",
+          "formKey": "masu",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms",
+          "acceptedMeaningsFrom": "inventory.meanings"
+        },
+        {
+          "inventoryId": "verb.n5inf.nomu",
+          "formKey": "masu",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.oyogu",
+          "formKey": "masu",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.hanasu",
+          "formKey": "masu",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.kau",
+          "formKey": "masu",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        }
+      ],
+      "kind": "meaning"
+    },
+    {
+      "id": "task.n5.inflection.godan-masu.production",
+      "objectiveId": "objective.n5.inflection.godan-masu",
+      "mode": "keyboard-production",
+      "prompt": "Escribe en hiragana la forma ～ます del verbo indicado.",
+      "response": "exact-kana-form",
+      "modelsHiddenDuringRecovery": true,
+      "formKey": "masu",
+      "answerMap": [
+        {
+          "inventoryId": "verb.n5inf.hataraku",
+          "formKey": "masu",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.tsukuru",
+          "formKey": "masu",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.nomu",
+          "formKey": "masu",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.oyogu",
+          "formKey": "masu",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.hanasu",
+          "formKey": "masu",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.kau",
+          "formKey": "masu",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        }
+      ],
+      "kind": "writing"
+    },
+    {
+      "id": "task.n5.inflection.ichidan-masu.recognition",
+      "objectiveId": "objective.n5.inflection.ichidan-masu.meaning",
+      "mode": "recognition",
+      "prompt": "Lee la forma conjugada y escribe en español el significado del verbo.",
+      "response": "written-meaning",
+      "modelsHiddenDuringRecovery": true,
+      "formKey": "masu",
+      "answerMap": [
+        {
+          "inventoryId": "verb.n5inf.miru",
+          "formKey": "masu",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.taberu",
+          "formKey": "masu",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        }
+      ],
+      "kind": "meaning"
+    },
+    {
+      "id": "task.n5.inflection.ichidan-masu.production",
+      "objectiveId": "objective.n5.inflection.ichidan-masu",
+      "mode": "keyboard-production",
+      "prompt": "Escribe en hiragana la forma ～ます del verbo indicado.",
+      "response": "exact-kana-form",
+      "modelsHiddenDuringRecovery": true,
+      "formKey": "masu",
+      "answerMap": [
+        {
+          "inventoryId": "verb.n5inf.miru",
+          "formKey": "masu",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.taberu",
+          "formKey": "masu",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        }
+      ],
+      "kind": "writing"
+    },
+    {
+      "id": "task.n5.inflection.irregular-masu.recognition",
+      "objectiveId": "objective.n5.inflection.irregular-masu.meaning",
+      "mode": "recognition",
+      "prompt": "Lee la forma conjugada y escribe en español el significado del verbo.",
+      "response": "written-meaning",
+      "modelsHiddenDuringRecovery": true,
+      "formKey": "masu",
+      "answerMap": [
+        {
+          "inventoryId": "verb.n5inf.suru",
+          "formKey": "masu",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.kuru",
+          "formKey": "masu",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        }
+      ],
+      "kind": "meaning"
+    },
+    {
+      "id": "task.n5.inflection.irregular-masu.production",
+      "objectiveId": "objective.n5.inflection.irregular-masu",
+      "mode": "keyboard-production",
+      "prompt": "Escribe en hiragana la forma ～ます del verbo indicado.",
+      "response": "exact-kana-form",
+      "modelsHiddenDuringRecovery": true,
+      "formKey": "masu",
+      "answerMap": [
+        {
+          "inventoryId": "verb.n5inf.suru",
+          "formKey": "masu",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.kuru",
+          "formKey": "masu",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        }
+      ],
+      "kind": "writing"
+    },
+    {
+      "id": "task.n5.inflection.nai.recognition",
+      "objectiveId": "objective.n5.inflection.nai.meaning",
+      "mode": "recognition",
+      "prompt": "Lee la forma conjugada y escribe en español el significado del verbo.",
+      "response": "written-meaning",
+      "modelsHiddenDuringRecovery": true,
+      "formKey": "nai",
+      "answerMap": [
+        {
+          "inventoryId": "verb.n5inf.hataraku",
+          "formKey": "nai",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.tsukuru",
+          "formKey": "nai",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms",
+          "acceptedMeaningsFrom": "inventory.meanings"
+        },
+        {
+          "inventoryId": "verb.n5inf.nomu",
+          "formKey": "nai",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.oyogu",
+          "formKey": "nai",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.hanasu",
+          "formKey": "nai",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.kau",
+          "formKey": "nai",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.miru",
+          "formKey": "nai",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.taberu",
+          "formKey": "nai",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.suru",
+          "formKey": "nai",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.kuru",
+          "formKey": "nai",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        }
+      ],
+      "kind": "meaning"
+    },
+    {
+      "id": "task.n5.inflection.nai.production",
+      "objectiveId": "objective.n5.inflection.nai",
+      "mode": "keyboard-production",
+      "prompt": "Escribe en hiragana la forma ～ない del verbo indicado.",
+      "response": "exact-kana-form",
+      "modelsHiddenDuringRecovery": true,
+      "formKey": "nai",
+      "answerMap": [
+        {
+          "inventoryId": "verb.n5inf.hataraku",
+          "formKey": "nai",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.tsukuru",
+          "formKey": "nai",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.nomu",
+          "formKey": "nai",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.oyogu",
+          "formKey": "nai",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.hanasu",
+          "formKey": "nai",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.kau",
+          "formKey": "nai",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.miru",
+          "formKey": "nai",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.taberu",
+          "formKey": "nai",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.suru",
+          "formKey": "nai",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.kuru",
+          "formKey": "nai",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        }
+      ],
+      "kind": "writing"
+    },
+    {
+      "id": "task.n5.inflection.ta.recognition",
+      "objectiveId": "objective.n5.inflection.ta.meaning",
+      "mode": "recognition",
+      "prompt": "Lee la forma conjugada y escribe en español el significado del verbo.",
+      "response": "written-meaning",
+      "modelsHiddenDuringRecovery": true,
+      "formKey": "ta",
+      "answerMap": [
+        {
+          "inventoryId": "verb.n5inf.hataraku",
+          "formKey": "ta",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.tsukuru",
+          "formKey": "ta",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms",
+          "acceptedMeaningsFrom": "inventory.meanings"
+        },
+        {
+          "inventoryId": "verb.n5inf.nomu",
+          "formKey": "ta",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.oyogu",
+          "formKey": "ta",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.hanasu",
+          "formKey": "ta",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.kau",
+          "formKey": "ta",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.miru",
+          "formKey": "ta",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.taberu",
+          "formKey": "ta",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.suru",
+          "formKey": "ta",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.kuru",
+          "formKey": "ta",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        },
+        {
+          "inventoryId": "verb.n5inf.iku",
+          "formKey": "ta",
+          "meaningFrom": "inventory.meaning",
+          "promptFrom": "inventory.forms"
+        }
+      ],
+      "kind": "meaning"
+    },
+    {
+      "id": "task.n5.inflection.ta.production",
+      "objectiveId": "objective.n5.inflection.ta",
+      "mode": "keyboard-production",
+      "prompt": "Escribe en hiragana la forma ～た／～だ del verbo indicado.",
+      "response": "exact-kana-form",
+      "modelsHiddenDuringRecovery": true,
+      "formKey": "ta",
+      "answerMap": [
+        {
+          "inventoryId": "verb.n5inf.hataraku",
+          "formKey": "ta",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.tsukuru",
+          "formKey": "ta",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.nomu",
+          "formKey": "ta",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.oyogu",
+          "formKey": "ta",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.hanasu",
+          "formKey": "ta",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.kau",
+          "formKey": "ta",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.miru",
+          "formKey": "ta",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.taberu",
+          "formKey": "ta",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.suru",
+          "formKey": "ta",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.kuru",
+          "formKey": "ta",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        },
+        {
+          "inventoryId": "verb.n5inf.iku",
+          "formKey": "ta",
+          "expectedFrom": "inventory.forms",
+          "promptFrom": "inventory.dictionary"
+        }
+      ],
+      "kind": "writing"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "objective.n5.inflection.godan-masu.meaning",
+      "lessonId": "batch.n5.inflection.godan-masu",
+      "skill": "lexical-meaning-retrieval",
+      "inventoryIds": [
+        "verb.n5inf.hataraku",
+        "verb.n5inf.tsukuru",
+        "verb.n5inf.nomu",
+        "verb.n5inf.oyogu",
+        "verb.n5inf.hanasu",
+        "verb.n5inf.kau"
+      ],
+      "formKey": "masu",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval"
+    },
+    {
+      "id": "objective.n5.inflection.godan-masu",
+      "lessonId": "batch.n5.inflection.godan-masu",
+      "skill": "written-form-production",
+      "inventoryIds": [
+        "verb.n5inf.hataraku",
+        "verb.n5inf.tsukuru",
+        "verb.n5inf.nomu",
+        "verb.n5inf.oyogu",
+        "verb.n5inf.hanasu",
+        "verb.n5inf.kau"
+      ],
+      "formKey": "masu",
+      "modality": "written-production",
+      "dimension": "written-form-production"
+    },
+    {
+      "id": "objective.n5.inflection.ichidan-masu.meaning",
+      "lessonId": "batch.n5.inflection.ichidan-masu",
+      "skill": "lexical-meaning-retrieval",
+      "inventoryIds": [
+        "verb.n5inf.miru",
+        "verb.n5inf.taberu"
+      ],
+      "formKey": "masu",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval"
+    },
+    {
+      "id": "objective.n5.inflection.ichidan-masu",
+      "lessonId": "batch.n5.inflection.ichidan-masu",
+      "skill": "written-form-production",
+      "inventoryIds": [
+        "verb.n5inf.miru",
+        "verb.n5inf.taberu"
+      ],
+      "formKey": "masu",
+      "modality": "written-production",
+      "dimension": "written-form-production"
+    },
+    {
+      "id": "objective.n5.inflection.irregular-masu.meaning",
+      "lessonId": "batch.n5.inflection.irregular-masu",
+      "skill": "lexical-meaning-retrieval",
+      "inventoryIds": [
+        "verb.n5inf.suru",
+        "verb.n5inf.kuru"
+      ],
+      "formKey": "masu",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval"
+    },
+    {
+      "id": "objective.n5.inflection.irregular-masu",
+      "lessonId": "batch.n5.inflection.irregular-masu",
+      "skill": "written-form-production",
+      "inventoryIds": [
+        "verb.n5inf.suru",
+        "verb.n5inf.kuru"
+      ],
+      "formKey": "masu",
+      "modality": "written-production",
+      "dimension": "written-form-production"
+    },
+    {
+      "id": "objective.n5.inflection.nai.meaning",
+      "lessonId": "batch.n5.inflection.nai",
+      "skill": "lexical-meaning-retrieval",
+      "inventoryIds": [
+        "verb.n5inf.hataraku",
+        "verb.n5inf.tsukuru",
+        "verb.n5inf.nomu",
+        "verb.n5inf.oyogu",
+        "verb.n5inf.hanasu",
+        "verb.n5inf.kau",
+        "verb.n5inf.miru",
+        "verb.n5inf.taberu",
+        "verb.n5inf.suru",
+        "verb.n5inf.kuru"
+      ],
+      "formKey": "nai",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval"
+    },
+    {
+      "id": "objective.n5.inflection.nai",
+      "lessonId": "batch.n5.inflection.nai",
+      "skill": "written-form-production",
+      "inventoryIds": [
+        "verb.n5inf.hataraku",
+        "verb.n5inf.tsukuru",
+        "verb.n5inf.nomu",
+        "verb.n5inf.oyogu",
+        "verb.n5inf.hanasu",
+        "verb.n5inf.kau",
+        "verb.n5inf.miru",
+        "verb.n5inf.taberu",
+        "verb.n5inf.suru",
+        "verb.n5inf.kuru"
+      ],
+      "formKey": "nai",
+      "modality": "written-production",
+      "dimension": "written-form-production"
+    },
+    {
+      "id": "objective.n5.inflection.ta.meaning",
+      "lessonId": "batch.n5.inflection.ta",
+      "skill": "lexical-meaning-retrieval",
+      "inventoryIds": [
+        "verb.n5inf.hataraku",
+        "verb.n5inf.tsukuru",
+        "verb.n5inf.nomu",
+        "verb.n5inf.oyogu",
+        "verb.n5inf.hanasu",
+        "verb.n5inf.kau",
+        "verb.n5inf.miru",
+        "verb.n5inf.taberu",
+        "verb.n5inf.suru",
+        "verb.n5inf.kuru",
+        "verb.n5inf.iku"
+      ],
+      "formKey": "ta",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval"
+    },
+    {
+      "id": "objective.n5.inflection.ta",
+      "lessonId": "batch.n5.inflection.ta",
+      "skill": "written-form-production",
+      "inventoryIds": [
+        "verb.n5inf.hataraku",
+        "verb.n5inf.tsukuru",
+        "verb.n5inf.nomu",
+        "verb.n5inf.oyogu",
+        "verb.n5inf.hanasu",
+        "verb.n5inf.kau",
+        "verb.n5inf.miru",
+        "verb.n5inf.taberu",
+        "verb.n5inf.suru",
+        "verb.n5inf.kuru",
+        "verb.n5inf.iku"
+      ],
+      "formKey": "ta",
+      "modality": "written-production",
+      "dimension": "written-form-production"
+    }
+  ],
+  "kanaRequirements": [
+    "はたらくきますかないつるりっのむみんだおよぐぎがしさうわべこ"
+  ],
+  "scope": {
+    "included": [
+      "N5.08.1–.5 como paquete draft parcial; .3 (する／くる ～ます) y .5 (～た／～だ) conservan saldos editoriales explícitos.",
+      "Inventario finito y formas explícitas; enseñanza/modelos antes de recuperar",
+      "いく→いった como caso explícito, no regla transferible"
+    ],
+    "excluded": [
+      "N5.08.6 y excepciones adicionales",
+      "compuestos productivos de する",
+      "audio, escucha, habla, escritura manual, kanji, portadas",
+      "No se declara disponible, aprendido, integrado o publicado"
+    ]
+  },
+  "integrationDependencies": [
+    "N5.07 runtime aún ausente/no confirmado; no heredar su integración ni elegibilidad.",
+    "Vincular cada kana de consigna, inventario y respuesta a objetivos canónicos realmente recuperables: F.05.1 para dakuten requerido (が/ぎ/ぐ/べ) y F.07 para っ/ん donde corresponda.",
+    "Definir adapters de enseñanza/catálogo/tareas/objetivos, prerequisitos y requisitos modales con propietarios compartidos.",
+    "Declarar variantes de español y entrada japonesa exactas en el contrato runtime; reconocimiento no puede sustituir producción.",
+    "Revisión humana de formas/lecturas/registro, particularmente ～ない/～た, excepciones y semántica de prompts."
+  ]
+}

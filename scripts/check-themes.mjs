@@ -1,12 +1,8 @@
 import { readdir, readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
-const keys = ['canvas','panel','subtle','hover','text','muted','border','controlBorder','accent','accentText','accentSoft','success','successSoft','warning','warningSoft','danger','dangerSoft','focus'];
-const pairs = [
-  ...['canvas','panel','subtle','hover'].flatMap(bg => [['text',bg,4.5],['muted',bg,4.5]]),
-  ['accentText','accent',4.5],['accent','accentSoft',4.5],['success','successSoft',4.5],
-  ['warning','warningSoft',4.5],['danger','dangerSoft',4.5],['focus','panel',3],['focus','canvas',3],
-  ['controlBorder','panel',3],['controlBorder','canvas',3]
-];
+import contract from '../src/theme-contract.json' with {type:'json'};
+const keys = contract.colorKeys;
+const pairs = contract.contrastPairs;
 const luminance = hex => {
   const c = hex.slice(1).match(/../g).map(n => parseInt(n,16)/255).map(n => n <= .04045 ? n / 12.92 : ((n+.055)/1.055)**2.4);
   return c[0]*.2126+c[1]*.7152+c[2]*.0722;
@@ -27,10 +23,16 @@ for (const file of (await readdir('src/themes')).filter(f=>f.endsWith('.json')))
   }
   console.log(`${theme.name}: ${pairs.length} pares AA comprobados; mínimo ${lowest.toFixed(2)}:1.`);
 }
-// Fuera de los archivos de tema, los componentes solo consumen colores semánticos.
-const walk = async dir => (await Promise.all((await readdir(dir,{withFileTypes:true})).map(async e => e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]))).flat();
-for (const file of (await walk('src')).filter(f=>/\.(css|tsx)$/.test(f))) {
+assert(ids.has(contract.defaultThemeId), 'El tema de respaldo no está instalado.');
+const settings=JSON.parse(await readFile('prototipo-ui/ui-settings.json','utf8'));
+assert(ids.has(settings.defaultThemeId), 'El tema inicial de la UI no está instalado.');
+// Solo paletas, distribuciones externas intactas y medios originales pueden contener colores crudos.
+const excluded = new Set(['src/themes','src/generated','prototipo-ui/vendor','prototipo-ui/assets']);
+const walk = async dir => (await Promise.all((await readdir(dir,{withFileTypes:true})).filter(e=>!excluded.has(`${dir}/${e.name}`)).map(async e => e.isDirectory() ? walk(`${dir}/${e.name}`) : [`${dir}/${e.name}`]))).flat();
+const authored=[...await walk('src'),...await walk('prototipo-ui')].filter(f=>/\.(css|tsx?|jsx?|json|html)$/.test(f));
+for (const file of authored) {
   const source=await readFile(file,'utf8');
-  assert(!/#(?:[0-9a-f]{3,8})\b|\b(?:rgb|rgba|hsl|hsla|oklch|oklab)\(/i.test(source), `Color literal fuera del tema: ${file}`);
+  assert(!/#(?:[0-9a-f]{3,8})\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklch|oklab)\(/i.test(source), `Color literal fuera del tema: ${file}`);
+  assert(!/(?:color|background|fill|stroke)\s*:\s*(?:white|black|red|blue|green|yellow|orange|purple|pink|gray|grey|rebeccapurple)\b/i.test(source), `Color nombrado fuera del tema: ${file}`);
 }
-console.log(`${ids.size} temas descubiertos; sin colores literales en CSS/componentes.`);
+console.log(`${ids.size} temas descubiertos; ${authored.length} archivos de autoría revisados en src/ y prototipo-ui/. Sin colores literales detectados.`);

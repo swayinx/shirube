@@ -1,0 +1,2357 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "editorialSource": "F.07.1–F.07.7: patrones de mora y vocales en secuencias escritas; lote parcial con lectura escrita y segmentación. Escucha, habla y pronunciación no se evalúan.",
+  "sourceRefs": [
+    {
+      "id": "source.coelang.f07-obstruent",
+      "title": "Tokyo University of Foreign Studies — Mora obstruent",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-01-01.php",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "Describe っ como una mora; para p/t/k corresponde a cierre y silencio durante esa mora, mientras que en la fila s se prolonga la consonante siguiente."
+      ]
+    },
+    {
+      "id": "source.coelang.f07-long-vowels",
+      "title": "Tokyo University of Foreign Studies — Long vowels",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-02-01.php",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "Una vocal larga ocupa dos moras; katakana usa ー y las vocales largas en hiragana siguen patrones de escritura por vocal. La ortografía no permite inferir siempre la pronunciación y e/o admiten alternativas."
+      ]
+    },
+    {
+      "id": "source.coelang.f07-nasal",
+      "title": "Tokyo University of Foreign Studies — Mora nasal 1",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-03-01.php",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "ん es una mora y su realización fonética varía según el sonido que sigue; ofrece ejemplos como さんま, みんな y げんき."
+      ]
+    },
+    {
+      "id": "source.jpf.marugoto.f07-starter",
+      "title": "The Japan Foundation, Marugoto Starter — Competences and Vocabulary Index 2",
+      "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_c/MarugotoStarterCompetencesVocabularyIndex2_EN.pdf",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "p. 1 registra ざっし, てんぷら, ほん y コーヒー; p. 3 registra おにいさん; p. 5 registra がっこう y しんぶん. Se reutilizan solo como ejemplos de formas, sin añadir objetivos de significado."
+      ]
+    },
+    {
+      "id": "source.jpf.marugoto.f07-elementary",
+      "title": "The Japan Foundation, Marugoto Elementary 1 Activities — Vocabulary Index",
+      "url": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "p. 3 registra おばさん y おばあさん en contexto familiar; p. 4 registra きって y きっぷ; p. 5 registra こうこう."
+      ]
+    },
+    {
+      "id": "source.jpf.marugoto.f07-starter-activities",
+      "title": "The Japan Foundation, Marugoto Starter Activities — Vocabulary Index 2",
+      "url": "https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "El índice de vocabulario incluye せんせい como lexema candidato; se usa solo como ejemplo ortográfico, sin añadir una evaluación de significado."
+      ]
+    },
+    {
+      "id": "source.jpf.marugoto-yoon-lexicon",
+      "title": "The Japan Foundation, Marugoto Elementary 1 — Vocabulary Index, part 2",
+      "url": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_c/MarugotoElementary1CompetencesVocabularyIndex2_EN.pdf",
+      "publishedAt": "2024-07-17",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "El índice, p. 4, registra しゃしん; aquí se reutiliza el ítem canónico para mostrar segmentación moraica, sin volver a evaluar significado."
+      ]
+    },
+    {
+      "id": "source.coelang.yoon-mora",
+      "title": "Tokyo University of Foreign Studies — Yōon and mora",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-11-01.php",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "Compara combinaciones de yōon con kana pequeños y su cuenta de mora; se parafrasea sin evaluar pronunciación."
+      ]
+    },
+    {
+      "id": "source.coelang.mora-basics",
+      "title": "Tokyo University of Foreign Studies — Mora",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-10-01.php",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "Explica el conteo de mora; se usa para distinguir きゃ de la secuencia de kana grandes, sin evaluar pronunciación."
+      ]
+    }
+  ],
+  "supportItemIds": [
+    "word.ai",
+    "word.shashin",
+    "kana.kya",
+    "word.n5.sensei"
+  ],
+  "items": [
+    {
+      "id": "word.f07.kitte",
+      "form": "きって",
+      "reading": "",
+      "meaning": "sello",
+      "context": "Sello postal, entrada de vocabulario de Marugoto Elementary 1, p. 4.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.kippu",
+      "form": "きっぷ",
+      "reading": "",
+      "meaning": "boleto",
+      "context": "Boleto, entrada de vocabulario de Marugoto Elementary 1, p. 4.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.gakkou",
+      "form": "がっこう",
+      "reading": "",
+      "meaning": "escuela",
+      "context": "Escuela, entrada de vocabulario de Marugoto Starter, p. 5.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_c/MarugotoStarterCompetencesVocabularyIndex2_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.zasshi",
+      "form": "ざっし",
+      "reading": "",
+      "meaning": "revista",
+      "context": "Revista, entrada de vocabulario de Marugoto Starter, p. 1.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_c/MarugotoStarterCompetencesVocabularyIndex2_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.oniisan",
+      "form": "おにいさん",
+      "reading": "",
+      "meaning": "hermano mayor",
+      "context": "Término familiar, entrada de vocabulario de Marugoto Starter, p. 3.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_c/MarugotoStarterCompetencesVocabularyIndex2_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.koukou",
+      "form": "こうこう",
+      "reading": "",
+      "meaning": "escuela secundaria superior",
+      "context": "Escuela secundaria superior, entrada de Marugoto Elementary 1, p. 5.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.kohi",
+      "form": "コーヒー",
+      "reading": "",
+      "meaning": "café",
+      "context": "Bebida café, entrada de vocabulario de Marugoto Starter, p. 1.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_c/MarugotoStarterCompetencesVocabularyIndex2_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.hon",
+      "form": "ほん",
+      "reading": "",
+      "meaning": "libro",
+      "context": "Libro, entrada de vocabulario de Marugoto Starter, p. 1.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_c/MarugotoStarterCompetencesVocabularyIndex2_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.tenpura",
+      "form": "てんぷら",
+      "reading": "",
+      "meaning": "tempura",
+      "context": "Tempura, entrada de vocabulario de Marugoto Starter, p. 1.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_c/MarugotoStarterCompetencesVocabularyIndex2_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.shinbun",
+      "form": "しんぶん",
+      "reading": "",
+      "meaning": "periódico",
+      "context": "Periódico, entrada de vocabulario de Marugoto Starter, p. 5.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/starter_c/MarugotoStarterCompetencesVocabularyIndex2_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.obasan",
+      "form": "おばさん",
+      "reading": "",
+      "meaning": "tía",
+      "context": "Término familiar dirigido a una tía o referido a otra persona, según el índice de Marugoto Elementary 1, p. 3.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "word.f07.obaasan",
+      "form": "おばあさん",
+      "reading": "",
+      "meaning": "abuela",
+      "context": "Término familiar dirigido a una abuela o referido a otra persona, según el índice de Marugoto Elementary 1, p. 3.",
+      "source": "https://marugoto.jpf.go.jp/assets/docs/download/elementary1_a/MarugotoElementary1ActivitiesVocabularyIndex_EN.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.sokuon",
+      "form": "っ／ッ",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.sokuon-ptk",
+      "form": "っ ante k／t／p",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.sokuon-s",
+      "form": "っ ante s",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.long-a-i-u",
+      "form": "あ／い／う",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.long-e-o",
+      "form": "えい・えー／おう・おー",
+      "reading": "ei / eː · ou / oː",
+      "meaning": "Patrones candidatos para las vocales largas e y o.",
+      "context": "Registro histórico sin objetivo, lección ni evaluación tras dividir las formas e/o en dos reglas atómicas; se conserva el ID por compatibilidad.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-02-01.php",
+      "review": {
+        "status": "draft",
+        "note": "Ítem heredado sin objetivo ni uso curricular; se conserva para compatibilidad y no cuenta como cobertura."
+      }
+    },
+    {
+      "id": "pattern.f07.nasal-context",
+      "form": "ん／ン según el contexto",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.obasan-contrast",
+      "form": "おばさん／おばあさん",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.tsusmall",
+      "form": "つ／っ",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.long-duration",
+      "form": "おばあさん・コーヒー",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.long-e",
+      "form": "え＋い／え",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pattern.f07.long-o",
+      "form": "お＋う／お",
+      "reading": "",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador de fuente y contenido; revisión humana pendiente."
+      }
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.f07.sokuon.kana-structure-retrieval",
+      "itemId": "pattern.f07.sokuon",
+      "unitId": "ud.fund.mora-f07-1",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.kitte.kana-structure-retrieval",
+      "itemId": "word.f07.kitte",
+      "unitId": "ud.fund.mora-f07-1",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.sokuon-ptk.kana-structure-retrieval",
+      "itemId": "pattern.f07.sokuon-ptk",
+      "unitId": "ud.fund.mora-f07-2",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.sokuon-s.kana-structure-retrieval",
+      "itemId": "pattern.f07.sokuon-s",
+      "unitId": "ud.fund.mora-f07-2",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.gakkou.kana-structure-retrieval",
+      "itemId": "word.f07.gakkou",
+      "unitId": "ud.fund.mora-f07-2",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.zasshi.kana-structure-retrieval",
+      "itemId": "word.f07.zasshi",
+      "unitId": "ud.fund.mora-f07-2",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.kitte.kana-structure-retrieval.f07-2",
+      "itemId": "word.f07.kitte",
+      "unitId": "ud.fund.mora-f07-2",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.kippu.kana-structure-retrieval",
+      "itemId": "word.f07.kippu",
+      "unitId": "ud.fund.mora-f07-2",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.long-a-i-u.kana-structure-retrieval",
+      "itemId": "pattern.f07.long-a-i-u",
+      "unitId": "ud.fund.mora-f07-3",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.oniisan.kana-structure-retrieval",
+      "itemId": "word.f07.oniisan",
+      "unitId": "ud.fund.mora-f07-3",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.koukou.kana-structure-retrieval",
+      "itemId": "word.f07.koukou",
+      "unitId": "ud.fund.mora-f07-3",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.kohi.kana-structure-retrieval",
+      "itemId": "word.f07.kohi",
+      "unitId": "ud.fund.mora-f07-4",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.hon.kana-structure-retrieval",
+      "itemId": "word.f07.hon",
+      "unitId": "ud.fund.mora-f07-5",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.shinbun.kana-structure-retrieval",
+      "itemId": "word.f07.shinbun",
+      "unitId": "ud.fund.mora-f07-5",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.tenpura.kana-structure-retrieval",
+      "itemId": "word.f07.tenpura",
+      "unitId": "ud.fund.mora-f07-5",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.nasal-context.kana-structure-retrieval",
+      "itemId": "pattern.f07.nasal-context",
+      "unitId": "ud.fund.mora-f07-5",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.obasan.kana-structure-retrieval",
+      "itemId": "word.f07.obasan",
+      "unitId": "ud.fund.mora-f07-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.f07.obaasan.kana-structure-retrieval",
+      "itemId": "word.f07.obaasan",
+      "unitId": "ud.fund.mora-f07-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.obasan-contrast.kana-structure-retrieval",
+      "itemId": "pattern.f07.obasan-contrast",
+      "unitId": "ud.fund.mora-f07-6",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.ai.kana-structure-retrieval",
+      "itemId": "word.ai",
+      "unitId": "ud.fund.mora-f07-7",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.ai.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de la lectura visual de la forma fuente antes de segmentarla; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.word.shashin.kana-structure-retrieval",
+      "itemId": "word.shashin",
+      "unitId": "ud.fund.mora-f07-7",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.shashin.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de la lectura visual de la forma fuente antes de segmentarla; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.kana.kya.kana-structure-retrieval",
+      "itemId": "kana.kya",
+      "unitId": "ud.fund.mora-f07-7",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.kya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Requiere recuperación independiente de la lectura visual de la forma fuente antes de segmentarla; no estima dominio."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.tsusmall.kana-structure-retrieval",
+      "itemId": "pattern.f07.tsusmall",
+      "unitId": "ud.fund.mora-f07-1",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.long-duration.kana-structure-retrieval",
+      "itemId": "pattern.f07.long-duration",
+      "unitId": "ud.fund.mora-f07-3",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.long-e.kana-structure-retrieval",
+      "itemId": "pattern.f07.long-e",
+      "unitId": "ud.fund.mora-f07-3",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    },
+    {
+      "id": "obj.pattern.f07.long-o.kana-structure-retrieval",
+      "itemId": "pattern.f07.long-o",
+      "unitId": "ud.fund.mora-f07-3",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de estructura propuesto; revisión de contenido y prerequisitos pendiente."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "batch.f07.f07-1",
+      "reference": "F.07.1",
+      "unitId": "ud.fund.mora-f07-1",
+      "title": "Pequeño っ／ッ: una mora propia",
+      "description": "Identifica la mora de cierre escrita y segmenta una forma lexical verificada.",
+      "intro": "Identifica la mora de cierre escrita y segmenta una forma lexical verificada. Observa los ejemplos y practica las respuestas indicadas.",
+      "note": "Alcance parcial; escucha, habla y revisión editorial pendientes.",
+      "coverTone": "pattern",
+      "introducedObjectiveIds": [
+        "obj.pattern.f07.sokuon.kana-structure-retrieval",
+        "obj.word.f07.kitte.kana-structure-retrieval",
+        "obj.pattern.f07.tsusmall.kana-structure-retrieval"
+      ],
+      "items": [
+        "pattern.f07.sokuon",
+        "word.f07.kitte",
+        "pattern.f07.tsusmall"
+      ],
+      "tasks": [
+        {
+          "id": "independent.short-answer.pattern.f07.sokuon.f07-1",
+          "itemId": "pattern.f07.sokuon",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.f07.sokuon.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "¿Cuántas moras cuenta っ／ッ? Responde con un número.",
+          "acceptedAnswers": [
+            "1"
+          ]
+        },
+        {
+          "id": "independent.short-answer.word.f07.kitte.f07-1",
+          "itemId": "word.f07.kitte",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa きって en moras con el separador ・.",
+          "acceptedAnswers": [
+            "き・っ・て",
+            "き・っ・て。",
+            "き っ て"
+          ]
+        },
+        {
+          "id": "independent.short-answer.pattern.f07.tsusmall.f07-1",
+          "itemId": "pattern.f07.tsusmall",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.f07.tsusmall.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "¿Cuál de estos dos signos es pequeño y cuenta como mora propia en el patrón de sokuon: つ o っ?",
+          "acceptedAnswers": [
+            "っ",
+            "っ。"
+          ]
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "batch.f07.f07-2",
+      "reference": "F.07.2",
+      "unitId": "ud.fund.mora-f07-2",
+      "title": "Patrones escritos con っ",
+      "description": "Compara ejemplos de k/s/t/p y recupera la segmentación sin evaluar el habla.",
+      "intro": "Compara ejemplos de k/s/t/p y recupera la segmentación sin evaluar el habla. Observa los ejemplos y practica las respuestas indicadas.",
+      "note": "Alcance parcial; escucha, habla y revisión editorial pendientes.",
+      "coverTone": "pattern",
+      "introducedObjectiveIds": [
+        "obj.pattern.f07.sokuon-ptk.kana-structure-retrieval",
+        "obj.pattern.f07.sokuon-s.kana-structure-retrieval",
+        "obj.word.f07.gakkou.kana-structure-retrieval",
+        "obj.word.f07.zasshi.kana-structure-retrieval",
+        "obj.word.f07.kitte.kana-structure-retrieval.f07-2",
+        "obj.word.f07.kippu.kana-structure-retrieval"
+      ],
+      "items": [
+        "pattern.f07.sokuon-ptk",
+        "pattern.f07.sokuon-s",
+        "word.f07.gakkou",
+        "word.f07.zasshi",
+        "word.f07.kitte",
+        "word.f07.kippu"
+      ],
+      "tasks": [
+        {
+          "id": "independent.short-answer.pattern.f07.sokuon-ptk.f07-2",
+          "itemId": "pattern.f07.sokuon-ptk",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.f07.sokuon-ptk.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Según la descripción de TUFS, ¿qué ocurre durante la mora de っ antes de k, t o p?",
+          "acceptedAnswers": [
+            "cierre y silencio",
+            "hay cierre y silencio",
+            "cierre/silencio"
+          ]
+        },
+        {
+          "id": "independent.short-answer.pattern.f07.sokuon-s.f07-2",
+          "itemId": "pattern.f07.sokuon-s",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.f07.sokuon-s.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Según la descripción de TUFS, ¿qué se prolonga después de っ antes de s?",
+          "acceptedAnswers": [
+            "se prolonga la consonante siguiente",
+            "la consonante siguiente se prolonga",
+            "se alarga la consonante siguiente",
+            "prolongación de la consonante siguiente"
+          ]
+        },
+        {
+          "id": "independent.short-answer.word.f07.gakkou.f07-2",
+          "itemId": "word.f07.gakkou",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f07.gakkou.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa がっこう en moras con el separador ・.",
+          "acceptedAnswers": [
+            "が・っ・こ・う",
+            "が っ こ う"
+          ]
+        },
+        {
+          "id": "independent.short-answer.word.f07.zasshi.f07-2",
+          "itemId": "word.f07.zasshi",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f07.zasshi.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa ざっし en moras con el separador ・.",
+          "acceptedAnswers": [
+            "ざ・っ・し",
+            "ざ っ し"
+          ]
+        },
+        {
+          "id": "independent.short-answer.word.f07.kitte.f07-2",
+          "itemId": "word.f07.kitte",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval.f07-2",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa きって en moras con el separador ・.",
+          "acceptedAnswers": [
+            "き・っ・て",
+            "き っ て"
+          ]
+        },
+        {
+          "id": "independent.short-answer.word.f07.kippu.f07-2",
+          "itemId": "word.f07.kippu",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f07.kippu.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa きっぷ en moras con el separador ・.",
+          "acceptedAnswers": [
+            "き・っ・ぷ",
+            "き っ ぷ"
+          ]
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "batch.f07.f07-3",
+      "reference": "F.07.3",
+      "unitId": "ud.fund.mora-f07-3",
+      "title": "Vocales largas en hiragana",
+      "description": "Relaciona patrones ortográficos con moras y segmenta ejemplos verificados.",
+      "intro": "Relaciona patrones ortográficos con moras y segmenta ejemplos verificados. Observa los ejemplos y practica las respuestas indicadas.",
+      "note": "Alcance parcial; escucha, habla y revisión editorial pendientes.",
+      "coverTone": "pattern",
+      "introducedObjectiveIds": [
+        "obj.pattern.f07.long-a-i-u.kana-structure-retrieval",
+        "obj.word.f07.oniisan.kana-structure-retrieval",
+        "obj.word.f07.koukou.kana-structure-retrieval",
+        "obj.pattern.f07.long-duration.kana-structure-retrieval",
+        "obj.pattern.f07.long-e.kana-structure-retrieval",
+        "obj.pattern.f07.long-o.kana-structure-retrieval"
+      ],
+      "items": [
+        "pattern.f07.long-a-i-u",
+        "word.f07.oniisan",
+        "word.f07.koukou",
+        "word.n5.sensei",
+        "pattern.f07.long-duration",
+        "pattern.f07.long-e",
+        "pattern.f07.long-o"
+      ],
+      "tasks": [
+        {
+          "id": "independent.short-answer.pattern.f07.long-a-i-u.f07-3",
+          "itemId": "pattern.f07.long-a-i-u",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.f07.long-a-i-u.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "En el cuadro de vocales largas de TUFS, ¿qué kana se añade en hiragana para alargar a, i y u, en ese orden?",
+          "acceptedAnswers": [
+            "あ・い・う",
+            "あ い う",
+            "あいう"
+          ]
+        },
+        {
+          "id": "independent.short-answer.word.f07.oniisan.f07-3",
+          "itemId": "word.f07.oniisan",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f07.oniisan.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa おにいさん en moras con el separador ・.",
+          "acceptedAnswers": [
+            "お・に・い・さ・ん",
+            "お に い さ ん"
+          ]
+        },
+        {
+          "id": "independent.short-answer.word.f07.koukou.f07-3",
+          "itemId": "word.f07.koukou",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f07.koukou.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa こうこう en moras con el separador ・.",
+          "acceptedAnswers": [
+            "こ・う・こ・う",
+            "こ う こ う"
+          ]
+        },
+        {
+          "id": "independent.short-answer.pattern.f07.long-duration.f07-3",
+          "itemId": "pattern.f07.long-duration",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.f07.long-duration.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "¿Cuántas moras ocupa una vocal larga escrita?",
+          "acceptedAnswers": [
+            "dos moras",
+            "2 moras",
+            "dos"
+          ]
+        },
+        {
+          "id": "independent.short-answer.pattern.f07.long-e.f07-3",
+          "itemId": "pattern.f07.long-e",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.f07.long-e.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "¿Qué dos kana pueden escribirse tras la fila え para representar una vocal larga? Respóndelos con ・.",
+          "acceptedAnswers": [
+            "い・え",
+            "え・い"
+          ]
+        },
+        {
+          "id": "independent.short-answer.pattern.f07.long-o.f07-3",
+          "itemId": "pattern.f07.long-o",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.f07.long-o.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "¿Qué dos kana pueden escribirse tras la fila お para representar una vocal larga? Respóndelos con ・.",
+          "acceptedAnswers": [
+            "う・お",
+            "お・う"
+          ]
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "batch.f07.f07-4",
+      "reference": "F.07.4",
+      "unitId": "ud.fund.mora-f07-4",
+      "title": "La marca ー en katakana",
+      "description": "Reconoce y segmenta la marca larga en un ejemplo verificado.",
+      "intro": "Reconoce y segmenta la marca larga en un ejemplo verificado. Observa los ejemplos y practica las respuestas indicadas.",
+      "note": "Alcance parcial; escucha, habla y revisión editorial pendientes.",
+      "coverTone": "pattern",
+      "introducedObjectiveIds": [
+        "obj.word.f07.kohi.kana-structure-retrieval"
+      ],
+      "items": [
+        "word.f07.kohi"
+      ],
+      "tasks": [
+        {
+          "id": "independent.short-answer.word.f07.kohi.f07-4",
+          "itemId": "word.f07.kohi",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa コーヒー en moras con el separador ・.",
+          "acceptedAnswers": [
+            "コ・ー・ヒ・ー",
+            "コ ー ヒ ー"
+          ]
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "batch.f07.f07-5",
+      "reference": "F.07.5",
+      "unitId": "ud.fund.mora-f07-5",
+      "title": "La mora nasal ん／ン",
+      "description": "Cuenta y segmenta ん en interior y final; la variación fonética queda pendiente.",
+      "intro": "Cuenta y segmenta ん en interior y final; la variación fonética queda pendiente. Observa los ejemplos y practica las respuestas indicadas.",
+      "note": "Alcance parcial; escucha, habla y revisión editorial pendientes.",
+      "coverTone": "pattern",
+      "introducedObjectiveIds": [
+        "obj.word.f07.hon.kana-structure-retrieval",
+        "obj.word.f07.shinbun.kana-structure-retrieval",
+        "obj.word.f07.tenpura.kana-structure-retrieval",
+        "obj.pattern.f07.nasal-context.kana-structure-retrieval"
+      ],
+      "items": [
+        "word.f07.hon",
+        "word.f07.shinbun",
+        "word.f07.tenpura",
+        "pattern.f07.nasal-context"
+      ],
+      "tasks": [
+        {
+          "id": "independent.short-answer.word.f07.hon.f07-5",
+          "itemId": "word.f07.hon",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f07.hon.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa ほん en moras con el separador ・.",
+          "acceptedAnswers": [
+            "ほ・ん",
+            "ほ ん"
+          ]
+        },
+        {
+          "id": "independent.short-answer.word.f07.shinbun.f07-5",
+          "itemId": "word.f07.shinbun",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f07.shinbun.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa しんぶん en moras con el separador ・.",
+          "acceptedAnswers": [
+            "し・ん・ぶ・ん",
+            "し ん ぶ ん"
+          ]
+        },
+        {
+          "id": "independent.short-answer.word.f07.tenpura.f07-5",
+          "itemId": "word.f07.tenpura",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f07.tenpura.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa てんぷら en moras con el separador ・.",
+          "acceptedAnswers": [
+            "て・ん・ぷ・ら",
+            "て ん ぷ ら"
+          ]
+        },
+        {
+          "id": "independent.short-answer.pattern.f07.nasal-context.f07-5",
+          "itemId": "pattern.f07.nasal-context",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.f07.nasal-context.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Según TUFS, ¿qué elemento que sigue influye en la realización fonética de ん?",
+          "acceptedAnswers": [
+            "la consonante siguiente",
+            "el sonido consonántico siguiente",
+            "la consonante que sigue"
+          ]
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "batch.f07.f07-6",
+      "reference": "F.07.6",
+      "unitId": "ud.fund.mora-f07-6",
+      "title": "Contrastes de cantidad escrita",
+      "description": "Compara dos términos familiares verificados y cuenta la mora añadida.",
+      "intro": "Compara dos términos familiares verificados y cuenta la mora añadida. Observa los ejemplos y practica las respuestas indicadas.",
+      "note": "Alcance parcial; escucha, habla y revisión editorial pendientes.",
+      "coverTone": "application",
+      "introducedObjectiveIds": [
+        "obj.word.f07.obasan.kana-structure-retrieval",
+        "obj.word.f07.obaasan.kana-structure-retrieval",
+        "obj.pattern.f07.obasan-contrast.kana-structure-retrieval"
+      ],
+      "items": [
+        "word.f07.obasan",
+        "word.f07.obaasan",
+        "pattern.f07.obasan-contrast"
+      ],
+      "tasks": [
+        {
+          "id": "independent.short-answer.word.f07.obasan.f07-6",
+          "itemId": "word.f07.obasan",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f07.obasan.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa おばさん en moras con el separador ・.",
+          "acceptedAnswers": [
+            "お・ば・さ・ん",
+            "お ば さ ん"
+          ]
+        },
+        {
+          "id": "independent.short-answer.word.f07.obaasan.f07-6",
+          "itemId": "word.f07.obaasan",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f07.obaasan.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa おばあさん en moras con el separador ・.",
+          "acceptedAnswers": [
+            "お・ば・あ・さ・ん",
+            "お ば あ さ ん"
+          ]
+        },
+        {
+          "id": "independent.short-answer.pattern.f07.obasan-contrast.f07-6",
+          "itemId": "pattern.f07.obasan-contrast",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pattern.f07.obasan-contrast.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "¿Qué kana aparece una vez más en おばあさん respecto de おばさん?",
+          "acceptedAnswers": [
+            "あ",
+            "あ。"
+          ]
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "batch.f07.f07-7",
+      "reference": "F.07.7",
+      "unitId": "ud.fund.mora-f07-7",
+      "title": "Vocales seguidas y deslizamientos",
+      "description": "Segmenta secuencias reales y conserva cada mora escrita, incluida una combinación pequeña.",
+      "intro": "Segmenta secuencias reales y conserva cada mora escrita, incluida una combinación pequeña. Observa los ejemplos y practica las respuestas indicadas.",
+      "note": "Alcance parcial; escucha, habla y revisión editorial pendientes.",
+      "coverTone": "application",
+      "introducedObjectiveIds": [
+        "obj.word.ai.kana-structure-retrieval",
+        "obj.word.shashin.kana-structure-retrieval",
+        "obj.kana.kya.kana-structure-retrieval"
+      ],
+      "items": [
+        "word.ai",
+        "word.shashin",
+        "kana.kya"
+      ],
+      "tasks": [
+        {
+          "id": "independent.short-answer.word.ai.f07-7",
+          "itemId": "word.ai",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.ai.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa あい en moras con el separador ・.",
+          "acceptedAnswers": [
+            "あ・い",
+            "あ い"
+          ]
+        },
+        {
+          "id": "independent.short-answer.word.shashin.f07-7",
+          "itemId": "word.shashin",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.shashin.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Separa しゃしん en moras con el separador ・.",
+          "acceptedAnswers": [
+            "しゃ・し・ん",
+            "しゃ し ん"
+          ]
+        },
+        {
+          "id": "independent.short-answer.kana.kya.f07-7",
+          "itemId": "kana.kya",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.kana.kya.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "¿Cuántas moras ocupa きゃ? Es una combinación yōon con kana pequeño.",
+          "acceptedAnswers": [
+            "una mora",
+            "1 mora",
+            "cuenta una mora"
+          ]
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "units": [
+    {
+      "id": "ud.fund.mora-f07-1",
+      "title": "Pequeño っ／ッ: una mora propia",
+      "description": "Identifica la mora de cierre escrita y segmenta una forma lexical verificada.",
+      "coverTone": "pattern",
+      "status": "draft",
+      "editorialIds": [
+        "F.07.1"
+      ],
+      "parts": [
+        {
+          "id": "part.f07.1",
+          "editorialId": "F.07.1",
+          "sourceHref": "temario-01-fundamentos.md#F-07",
+          "scope": "Identifica la mora de cierre escrita y segmenta una forma lexical verificada.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.f07.f07-1"
+          ]
+        }
+      ],
+      "lessons": [
+        "batch.f07.f07-1"
+      ],
+      "objectiveIds": [
+        "obj.pattern.f07.sokuon.kana-structure-retrieval",
+        "obj.word.f07.kitte.kana-structure-retrieval",
+        "obj.pattern.f07.tsusmall.kana-structure-retrieval"
+      ],
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "present-demo",
+          "basis": "Recuperación escrita de forma, patrón o segmentación; no demuestra pronunciación."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "Escucha y adaptación auditiva pendientes de audio revisado."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "El teclado es canal de respuesta; no se evalúa destreza de entrada."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "Las respuestas de segmentación no miden producción japonesa desde significado; son análisis escrito de formas presentadas."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Habla y producción fonética pendientes de evaluación oral."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Cobertura parcial; revisión de contenidos, modalidades y portadas pendiente."
+      }
+    },
+    {
+      "id": "ud.fund.mora-f07-2",
+      "title": "Patrones escritos con っ",
+      "description": "Compara ejemplos de k/s/t/p y recupera la segmentación sin evaluar el habla.",
+      "coverTone": "pattern",
+      "status": "draft",
+      "editorialIds": [
+        "F.07.2"
+      ],
+      "parts": [
+        {
+          "id": "part.f07.2",
+          "editorialId": "F.07.2",
+          "sourceHref": "temario-01-fundamentos.md#F-07",
+          "scope": "Compara ejemplos de k/s/t/p y recupera la segmentación sin evaluar el habla.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.f07.f07-2"
+          ]
+        }
+      ],
+      "lessons": [
+        "batch.f07.f07-2"
+      ],
+      "objectiveIds": [
+        "obj.pattern.f07.sokuon-ptk.kana-structure-retrieval",
+        "obj.pattern.f07.sokuon-s.kana-structure-retrieval",
+        "obj.word.f07.gakkou.kana-structure-retrieval",
+        "obj.word.f07.zasshi.kana-structure-retrieval",
+        "obj.word.f07.kitte.kana-structure-retrieval",
+        "obj.word.f07.kippu.kana-structure-retrieval"
+      ],
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "present-demo",
+          "basis": "Recuperación escrita de forma, patrón o segmentación; no demuestra pronunciación."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "Escucha y adaptación auditiva pendientes de audio revisado."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "El teclado es canal de respuesta; no se evalúa destreza de entrada."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "Las respuestas de segmentación no miden producción japonesa desde significado; son análisis escrito de formas presentadas."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Habla y producción fonética pendientes de evaluación oral."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Cobertura parcial; revisión de contenidos, modalidades y portadas pendiente."
+      }
+    },
+    {
+      "id": "ud.fund.mora-f07-3",
+      "title": "Vocales largas en hiragana",
+      "description": "Relaciona patrones ortográficos con moras y segmenta ejemplos verificados.",
+      "coverTone": "pattern",
+      "status": "draft",
+      "editorialIds": [
+        "F.07.3"
+      ],
+      "parts": [
+        {
+          "id": "part.f07.3",
+          "editorialId": "F.07.3",
+          "sourceHref": "temario-01-fundamentos.md#F-07",
+          "scope": "Relaciona patrones ortográficos con moras y segmenta ejemplos verificados.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.f07.f07-3"
+          ]
+        }
+      ],
+      "lessons": [
+        "batch.f07.f07-3"
+      ],
+      "objectiveIds": [
+        "obj.pattern.f07.long-a-i-u.kana-structure-retrieval",
+        "obj.word.f07.oniisan.kana-structure-retrieval",
+        "obj.word.f07.koukou.kana-structure-retrieval",
+        "obj.pattern.f07.long-duration.kana-structure-retrieval",
+        "obj.pattern.f07.long-e.kana-structure-retrieval",
+        "obj.pattern.f07.long-o.kana-structure-retrieval"
+      ],
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "present-demo",
+          "basis": "Recuperación escrita de forma, patrón o segmentación; no demuestra pronunciación."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "Escucha y adaptación auditiva pendientes de audio revisado."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "El teclado es canal de respuesta; no se evalúa destreza de entrada."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "Las respuestas de segmentación no miden producción japonesa desde significado; son análisis escrito de formas presentadas."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Habla y producción fonética pendientes de evaluación oral."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Cobertura parcial; revisión de contenidos, modalidades y portadas pendiente."
+      }
+    },
+    {
+      "id": "ud.fund.mora-f07-4",
+      "title": "La marca ー en katakana",
+      "description": "Reconoce y segmenta la marca larga en un ejemplo verificado.",
+      "coverTone": "pattern",
+      "status": "draft",
+      "editorialIds": [
+        "F.07.4"
+      ],
+      "parts": [
+        {
+          "id": "part.f07.4",
+          "editorialId": "F.07.4",
+          "sourceHref": "temario-01-fundamentos.md#F-07",
+          "scope": "Reconoce y segmenta la marca larga en un ejemplo verificado.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.f07.f07-4"
+          ]
+        }
+      ],
+      "lessons": [
+        "batch.f07.f07-4"
+      ],
+      "objectiveIds": [
+        "obj.word.f07.kohi.kana-structure-retrieval"
+      ],
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "present-demo",
+          "basis": "Recuperación escrita de forma, patrón o segmentación; no demuestra pronunciación."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "Escucha y adaptación auditiva pendientes de audio revisado."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "El teclado es canal de respuesta; no se evalúa destreza de entrada."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "Las respuestas de segmentación no miden producción japonesa desde significado; son análisis escrito de formas presentadas."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Habla y producción fonética pendientes de evaluación oral."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Cobertura parcial; revisión de contenidos, modalidades y portadas pendiente."
+      }
+    },
+    {
+      "id": "ud.fund.mora-f07-5",
+      "title": "La mora nasal ん／ン",
+      "description": "Cuenta y segmenta ん en interior y final; la variación fonética queda pendiente.",
+      "coverTone": "pattern",
+      "status": "draft",
+      "editorialIds": [
+        "F.07.5"
+      ],
+      "parts": [
+        {
+          "id": "part.f07.5",
+          "editorialId": "F.07.5",
+          "sourceHref": "temario-01-fundamentos.md#F-07",
+          "scope": "Cuenta y segmenta ん en interior y final; la variación fonética queda pendiente.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.f07.f07-5"
+          ]
+        }
+      ],
+      "lessons": [
+        "batch.f07.f07-5"
+      ],
+      "objectiveIds": [
+        "obj.word.f07.hon.kana-structure-retrieval",
+        "obj.word.f07.shinbun.kana-structure-retrieval",
+        "obj.word.f07.tenpura.kana-structure-retrieval",
+        "obj.pattern.f07.nasal-context.kana-structure-retrieval"
+      ],
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "present-demo",
+          "basis": "Recuperación escrita de forma, patrón o segmentación; no demuestra pronunciación."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "Escucha y adaptación auditiva pendientes de audio revisado."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "El teclado es canal de respuesta; no se evalúa destreza de entrada."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "Las respuestas de segmentación no miden producción japonesa desde significado; son análisis escrito de formas presentadas."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Habla y producción fonética pendientes de evaluación oral."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Cobertura parcial; revisión de contenidos, modalidades y portadas pendiente."
+      }
+    },
+    {
+      "id": "ud.fund.mora-f07-6",
+      "title": "Contrastes de cantidad escrita",
+      "description": "Compara dos términos familiares verificados y cuenta la mora añadida.",
+      "coverTone": "application",
+      "status": "draft",
+      "editorialIds": [
+        "F.07.6"
+      ],
+      "parts": [
+        {
+          "id": "part.f07.6",
+          "editorialId": "F.07.6",
+          "sourceHref": "temario-01-fundamentos.md#F-07",
+          "scope": "Compara dos términos familiares verificados y cuenta la mora añadida.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.f07.f07-6"
+          ]
+        }
+      ],
+      "lessons": [
+        "batch.f07.f07-6"
+      ],
+      "objectiveIds": [
+        "obj.word.f07.obasan.kana-structure-retrieval",
+        "obj.word.f07.obaasan.kana-structure-retrieval",
+        "obj.pattern.f07.obasan-contrast.kana-structure-retrieval"
+      ],
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "present-demo",
+          "basis": "Recuperación escrita de forma, patrón o segmentación; no demuestra pronunciación."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "Escucha y adaptación auditiva pendientes de audio revisado."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "El teclado es canal de respuesta; no se evalúa destreza de entrada."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "Las respuestas de segmentación no miden producción japonesa desde significado; son análisis escrito de formas presentadas."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Habla y producción fonética pendientes de evaluación oral."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Cobertura parcial; revisión de contenidos, modalidades y portadas pendiente."
+      }
+    },
+    {
+      "id": "ud.fund.mora-f07-7",
+      "title": "Vocales seguidas y deslizamientos",
+      "description": "Segmenta secuencias reales y conserva cada mora escrita, incluida una combinación pequeña.",
+      "coverTone": "application",
+      "status": "draft",
+      "editorialIds": [
+        "F.07.7"
+      ],
+      "parts": [
+        {
+          "id": "part.f07.7",
+          "editorialId": "F.07.7",
+          "sourceHref": "temario-01-fundamentos.md#F-07",
+          "scope": "Segmenta secuencias reales y conserva cada mora escrita, incluida una combinación pequeña.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.f07.f07-7"
+          ]
+        }
+      ],
+      "lessons": [
+        "batch.f07.f07-7"
+      ],
+      "objectiveIds": [
+        "obj.word.ai.kana-structure-retrieval",
+        "obj.word.shashin.kana-structure-retrieval",
+        "obj.kana.kya.kana-structure-retrieval"
+      ],
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "present-demo",
+          "basis": "Recuperación escrita de forma, patrón o segmentación; no demuestra pronunciación."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "Escucha y adaptación auditiva pendientes de audio revisado."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "El teclado es canal de respuesta; no se evalúa destreza de entrada."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "Las respuestas de segmentación no miden producción japonesa desde significado; son análisis escrito de formas presentadas."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Habla y producción fonética pendientes de evaluación oral."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Cobertura parcial; revisión de contenidos, modalidades y portadas pendiente."
+      }
+    }
+  ],
+  "learningPathLessonIds": [
+    "batch.f07.f07-1",
+    "batch.f07.f07-2",
+    "batch.f07.f07-3",
+    "batch.f07.f07-4",
+    "batch.f07.f07-5",
+    "batch.f07.f07-6",
+    "batch.f07.f07-7"
+  ],
+  "teachingPlans": [
+    {
+      "lessonId": "batch.f07.f07-1",
+      "steps": [
+        {
+          "id": "f07-1.teaching",
+          "kind": "explanation",
+          "title": "Pequeño っ／ッ: una mora propia",
+          "paragraphs": [
+            "La serie つ tiene un kana grande つ y una forma pequeña っ; no son intercambiables.",
+            "En estos patrones, っ pequeño cuenta como una mora propia. En きって se separa き・っ・て."
+          ],
+          "itemIds": [
+            "pattern.f07.sokuon",
+            "word.f07.kitte",
+            "pattern.f07.tsusmall"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.f07.sokuon.kana-structure-retrieval",
+            "obj.word.f07.kitte.kana-structure-retrieval",
+            "obj.pattern.f07.tsusmall.kana-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f07.1.1.1",
+              "itemId": "pattern.f07.sokuon",
+              "context": "Forma escrita de referencia: っ／ッ. っ/ッ cuenta como una mora; los ejemplos yōon o léxicos se analizan por separado. Ejemplo de referencia: っ.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.1.1.2",
+              "itemId": "pattern.f07.sokuon",
+              "context": "Forma escrita de referencia: っ／ッ. っ/ッ cuenta como una mora; los ejemplos yōon o léxicos se analizan por separado. Ejemplo de referencia: ッ.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.1.2.1",
+              "itemId": "word.f07.kitte",
+              "context": "きって significa sello. Sello postal, entrada de vocabulario de Marugoto Elementary 1, p. 4.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "き",
+                "っ",
+                "て"
+              ]
+            },
+            {
+              "id": "example.f07.1.4",
+              "itemId": "pattern.f07.tsusmall",
+              "context": "Forma escrita de referencia: つ／っ. El signo pequeño っ se distingue de つ grande y ocupa una mora en estos patrones. Ejemplo: つ grande frente a っ pequeño.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f07-obstruent",
+        "source.jpf.marugoto.f07-elementary"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.f07.f07-2",
+      "steps": [
+        {
+          "id": "f07-2.teaching",
+          "kind": "explanation",
+          "title": "Patrones escritos con っ",
+          "paragraphs": [
+            "El pequeño っ se escribe antes de la consonante que sigue. Compara las formas léxicas がっこう, ざっし, きって y きっぷ.",
+            "Para k, t y p, TUFS describe un cierre y silencio durante la mora de っ. En el patrón s, se prolonga la consonante siguiente."
+          ],
+          "itemIds": [
+            "pattern.f07.sokuon-ptk",
+            "pattern.f07.sokuon-s",
+            "word.f07.gakkou",
+            "word.f07.zasshi",
+            "word.f07.kitte",
+            "word.f07.kippu"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.f07.sokuon-ptk.kana-structure-retrieval",
+            "obj.pattern.f07.sokuon-s.kana-structure-retrieval",
+            "obj.word.f07.gakkou.kana-structure-retrieval",
+            "obj.word.f07.zasshi.kana-structure-retrieval",
+            "obj.word.f07.kitte.kana-structure-retrieval.f07-2",
+            "obj.word.f07.kippu.kana-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f07.2.1.1",
+              "itemId": "pattern.f07.sokuon-ptk",
+              "context": "Forma escrita de referencia: っ ante k／t／p. En k/t/p, la descripción asigna a っ un intervalo de cierre y silencio. Ejemplo de referencia: っ + k.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.2.1.2",
+              "itemId": "pattern.f07.sokuon-ptk",
+              "context": "Forma escrita de referencia: っ ante k／t／p. En k/t/p, la descripción asigna a っ un intervalo de cierre y silencio. Ejemplo de referencia: っ + t.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.2.1.3",
+              "itemId": "pattern.f07.sokuon-ptk",
+              "context": "Forma escrita de referencia: っ ante k／t／p. En k/t/p, la descripción asigna a っ un intervalo de cierre y silencio. Ejemplo de referencia: っ + p.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.2.2.1",
+              "itemId": "pattern.f07.sokuon-s",
+              "context": "Forma escrita de referencia: っ ante s. En el patrón s, se alarga la consonante siguiente; esa formulación describe el patrón, no evalúa la pronunciación de quien responde. Ejemplo de referencia: っ + s.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.2.3.1",
+              "itemId": "word.f07.gakkou",
+              "context": "がっこう significa escuela. Escuela, entrada de vocabulario de Marugoto Starter, p. 5.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "が",
+                "っ",
+                "こ",
+                "う"
+              ]
+            },
+            {
+              "id": "example.f07.2.4.1",
+              "itemId": "word.f07.zasshi",
+              "context": "ざっし significa revista. Revista, entrada de vocabulario de Marugoto Starter, p. 1.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "ざ",
+                "っ",
+                "し"
+              ]
+            },
+            {
+              "id": "example.f07.2.5.1",
+              "itemId": "word.f07.kitte",
+              "context": "きって significa sello. Sello postal, entrada de vocabulario de Marugoto Elementary 1, p. 4.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "き",
+                "っ",
+                "て"
+              ]
+            },
+            {
+              "id": "example.f07.2.6.1",
+              "itemId": "word.f07.kippu",
+              "context": "きっぷ significa boleto. Boleto, entrada de vocabulario de Marugoto Elementary 1, p. 4.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "き",
+                "っ",
+                "ぷ"
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f07-obstruent",
+        "source.jpf.marugoto.f07-starter",
+        "source.jpf.marugoto.f07-elementary"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.f07.f07-3",
+      "steps": [
+        {
+          "id": "f07-3.teaching",
+          "kind": "explanation",
+          "title": "Vocales largas en hiragana",
+          "paragraphs": [
+            "Una vocal larga ocupa dos moras. En hiragana, a/i/u suelen llevar la vocal correspondiente; después de la fila e pueden aparecer い o え, y después de la fila o pueden aparecer う u お.",
+            "También hay escrituras con え y お. La secuencia escrita ei u ou no basta por sí sola para afirmar que siempre haya una vocal larga. Compara おにいさん, こうこう y せんせい."
+          ],
+          "itemIds": [
+            "pattern.f07.long-a-i-u",
+            "word.f07.oniisan",
+            "word.f07.koukou",
+            "word.n5.sensei",
+            "pattern.f07.long-duration",
+            "pattern.f07.long-e",
+            "pattern.f07.long-o"
+          ],
+          "introducedObjectiveIds": [
+            "obj.pattern.f07.long-a-i-u.kana-structure-retrieval",
+            "obj.word.f07.oniisan.kana-structure-retrieval",
+            "obj.word.f07.koukou.kana-structure-retrieval",
+            "obj.pattern.f07.long-duration.kana-structure-retrieval",
+            "obj.pattern.f07.long-e.kana-structure-retrieval",
+            "obj.pattern.f07.long-o.kana-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f07.3.1.1",
+              "itemId": "pattern.f07.long-a-i-u",
+              "context": "Forma escrita de referencia: あ／い／う. En hiragana se usa la vocal correspondiente en los patrones de a/i/u; esta pregunta recupera las tres grafías de forma escrita. Ejemplo de referencia: a+a → ああ.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.3.1.2",
+              "itemId": "pattern.f07.long-a-i-u",
+              "context": "Forma escrita de referencia: あ／い／う. En hiragana se usa la vocal correspondiente en los patrones de a/i/u; esta pregunta recupera las tres grafías de forma escrita. Ejemplo de referencia: i+i → いい.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.3.1.3",
+              "itemId": "pattern.f07.long-a-i-u",
+              "context": "Forma escrita de referencia: あ／い／う. En hiragana se usa la vocal correspondiente en los patrones de a/i/u; esta pregunta recupera las tres grafías de forma escrita. Ejemplo de referencia: u+u → うう.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.3.3.1",
+              "itemId": "word.f07.oniisan",
+              "context": "おにいさん significa hermano mayor. Término familiar, entrada de vocabulario de Marugoto Starter, p. 3.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "お",
+                "に",
+                "い",
+                "さ",
+                "ん"
+              ]
+            },
+            {
+              "id": "example.f07.3.4.1",
+              "itemId": "word.f07.koukou",
+              "context": "こうこう significa escuela secundaria superior. Escuela secundaria superior, entrada de Marugoto Elementary 1, p. 5.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "こ",
+                "う",
+                "こ",
+                "う"
+              ]
+            },
+            {
+              "id": "example.f07.3.5.1",
+              "itemId": "word.n5.sensei",
+              "context": "せんせい significa docente. Palabra de ocupación, fuente Marugoto Starter.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "せ",
+                "ん",
+                "せ",
+                "い"
+              ]
+            },
+            {
+              "id": "example.f07.3.7",
+              "itemId": "pattern.f07.long-duration",
+              "context": "Forma escrita de referencia: おばあさん・コーヒー. Cada vocal larga ocupa dos moras. En la secuencia escrita, conserva la vocal y el signo o kana que la acompaña. Ejemplo: おばあさん y コーヒー.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.3.8",
+              "itemId": "pattern.f07.long-e",
+              "context": "Forma escrita de referencia: え＋い／え. La vocal larga de la fila え suele escribirse añadiendo い, aunque también hay palabras con え. Ejemplo: fila え + い.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            },
+            {
+              "id": "example.f07.3.9",
+              "itemId": "pattern.f07.long-o",
+              "context": "Forma escrita de referencia: お＋う／お. La vocal larga de la fila お suele escribirse añadiendo う, aunque también hay palabras con お. Ejemplo: fila お + う.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f07-long-vowels",
+        "source.jpf.marugoto.f07-starter",
+        "source.jpf.marugoto.f07-elementary",
+        "source.jpf.marugoto.f07-starter-activities"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.f07.f07-4",
+      "steps": [
+        {
+          "id": "f07-4.teaching",
+          "kind": "explanation",
+          "title": "La marca ー en katakana",
+          "paragraphs": [
+            "En katakana, ー marca una vocal larga. Esa vocal ocupa dos moras: la vocal de la forma y la marca ー.",
+            "コーヒー es el ejemplo de vocabulario para café; segmenta la forma escrita sin cambiar ni omitir la marca."
+          ],
+          "itemIds": [
+            "word.f07.kohi"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.f07.kohi.kana-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f07.4.1.1",
+              "itemId": "word.f07.kohi",
+              "context": "コーヒー significa café. Bebida café, entrada de vocabulario de Marugoto Starter, p. 1.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "コ",
+                "ー",
+                "ヒ",
+                "ー"
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f07-long-vowels",
+        "source.jpf.marugoto.f07-starter"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.f07.f07-5",
+      "steps": [
+        {
+          "id": "f07-5.teaching",
+          "kind": "explanation",
+          "title": "La mora nasal ん／ン",
+          "paragraphs": [
+            "ん/ン cuenta como una mora, tanto al final como dentro de una forma. Mira ほん (libro), てんぷら (tempura) y しんぶん (periódico).",
+            "La realización fonética de ん varía según el sonido que sigue; este lote reconoce esa dependencia escrita y deja pendiente practicar sus variantes por escucha y habla."
+          ],
+          "itemIds": [
+            "word.f07.hon",
+            "word.f07.shinbun",
+            "word.f07.tenpura",
+            "pattern.f07.nasal-context"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.f07.hon.kana-structure-retrieval",
+            "obj.word.f07.shinbun.kana-structure-retrieval",
+            "obj.word.f07.tenpura.kana-structure-retrieval",
+            "obj.pattern.f07.nasal-context.kana-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f07.5.1.1",
+              "itemId": "word.f07.hon",
+              "context": "ほん significa libro. Libro, entrada de vocabulario de Marugoto Starter, p. 1.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "ほ",
+                "ん"
+              ]
+            },
+            {
+              "id": "example.f07.5.2.1",
+              "itemId": "word.f07.shinbun",
+              "context": "しんぶん significa periódico. Periódico, entrada de vocabulario de Marugoto Starter, p. 5.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "し",
+                "ん",
+                "ぶ",
+                "ん"
+              ]
+            },
+            {
+              "id": "example.f07.5.3.1",
+              "itemId": "word.f07.tenpura",
+              "context": "てんぷら significa tempura. Tempura, entrada de vocabulario de Marugoto Starter, p. 1.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "て",
+                "ん",
+                "ぷ",
+                "ら"
+              ]
+            },
+            {
+              "id": "example.f07.5.4.1",
+              "itemId": "pattern.f07.nasal-context",
+              "context": "Forma escrita de referencia: ん／ン según el contexto. La realización de ん cambia según lo que sigue; esta lección registra la regla escrita y deja pendiente escuchar/decir sus variantes. Ejemplo de referencia: ん + consonante siguiente.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f07-nasal",
+        "source.jpf.marugoto.f07-starter"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.f07.f07-6",
+      "steps": [
+        {
+          "id": "f07-6.teaching",
+          "kind": "explanation",
+          "title": "Contrastes de cantidad escrita",
+          "paragraphs": [
+            "Compara おばさん (tía) con おばあさん (abuela), en el contexto familiar registrado por Marugoto.",
+            "La segunda forma contiene una mora más: se añade あ. Segmenta cada forma antes de contrastarlas."
+          ],
+          "itemIds": [
+            "word.f07.obasan",
+            "word.f07.obaasan",
+            "pattern.f07.obasan-contrast"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.f07.obasan.kana-structure-retrieval",
+            "obj.word.f07.obaasan.kana-structure-retrieval",
+            "obj.pattern.f07.obasan-contrast.kana-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f07.6.1.1",
+              "itemId": "word.f07.obasan",
+              "context": "tía: forma candidata del término familiar en el índice de Marugoto.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "お",
+                "ば",
+                "さ",
+                "ん"
+              ]
+            },
+            {
+              "id": "example.f07.6.2.1",
+              "itemId": "word.f07.obaasan",
+              "context": "abuela: forma candidata del término familiar en el índice de Marugoto.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "お",
+                "ば",
+                "あ",
+                "さ",
+                "ん"
+              ]
+            },
+            {
+              "id": "example.f07.6.3.1",
+              "itemId": "pattern.f07.obasan-contrast",
+              "context": "Forma escrita de referencia: おばさん／おばあさん. El contraste escrito añade あ en おばあさん. Ejemplo de referencia: おばさん / おばあさん.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f07-long-vowels",
+        "source.jpf.marugoto.f07-elementary"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.f07.f07-7",
+      "steps": [
+        {
+          "id": "f07-7.teaching",
+          "kind": "explanation",
+          "title": "Vocales seguidas y deslizamientos",
+          "paragraphs": [
+            "あい conserva dos vocales seguidas y se segmenta あ・い.",
+            "En しゃしん, しゃ ocupa una mora aunque tenga dos kana; después se cuentan し y ん. En きゃ, la combinación con ゃ pequeño cuenta como una mora.",
+            "Al segmentar, conserva todos los signos escritos y no insertes kana intermedios."
+          ],
+          "itemIds": [
+            "word.ai",
+            "word.shashin",
+            "kana.kya"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.ai.kana-structure-retrieval",
+            "obj.word.shashin.kana-structure-retrieval",
+            "obj.kana.kya.kana-structure-retrieval"
+          ],
+          "examples": [
+            {
+              "id": "example.f07.7.1.1",
+              "itemId": "word.ai",
+              "context": "あい significa amor. Forma canónica del catálogo.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "あ",
+                "い"
+              ]
+            },
+            {
+              "id": "example.f07.7.2.1",
+              "itemId": "word.shashin",
+              "context": "しゃしん significa fotografía. Forma canónica del catálogo.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "しゃ",
+                "し",
+                "ん"
+              ]
+            },
+            {
+              "id": "example.f07.7.3.1",
+              "itemId": "kana.kya",
+              "context": "Forma escrita de referencia: きゃ. En きゃ, la combinación de kana base más ゃ pequeño se cuenta como una mora; no se agrega una vocal intermedia. Ejemplo de referencia: きゃ.",
+              "note": "Ejemplo de forma y contexto; revisión humana pendiente.",
+              "segments": [
+                "きゃ"
+              ]
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f07-long-vowels",
+        "source.coelang.f07-nasal",
+        "source.jpf.marugoto-yoon-lexicon",
+        "source.coelang.yoon-mora",
+        "source.coelang.mora-basics"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan y ejemplos requieren revisión humana."
+      }
+    }
+  ]
+}

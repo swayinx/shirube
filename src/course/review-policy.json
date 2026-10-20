@@ -1,0 +1,67 @@
+{
+  "schema": "shirube.review-policy.v1",
+  "policyVersion": "observed-objective-review-v2",
+  "supportedDimensions": {
+    "kana-decoding": "reading",
+    "written-form-production": "writing",
+    "lexical-meaning-retrieval": "meaning",
+    "kana-structure-retrieval": "short-answer",
+    "written-structure-retrieval": "short-answer"
+  },
+  "supportedModalities": {
+    "kana-decoding": "reading",
+    "written-form-production": "written-production",
+    "lexical-meaning-retrieval": "reading",
+    "kana-structure-retrieval": "reading",
+    "written-structure-retrieval": "written-production"
+  },
+  "responseSpecs": {
+    "kana-decoding": {
+      "language": "ja",
+      "system": "romaji",
+      "input": "keyboard"
+    },
+    "written-form-production": {
+      "language": "ja",
+      "system": "hiragana",
+      "input": "keyboard"
+    },
+    "lexical-meaning-retrieval": {
+      "language": "es",
+      "system": "free-text",
+      "input": "keyboard"
+    },
+    "kana-structure-retrieval": {
+      "language": "es",
+      "system": "free-text",
+      "input": "keyboard"
+    },
+    "written-structure-retrieval": {
+      "language": "ja",
+      "system": "free-text",
+      "input": "keyboard"
+    }
+  },
+  "eligibleWhen": "objective-introduced-and-eligibilityForTask-allows",
+  "availableWhen": "eligible-without-unresolved-recorded-failure",
+  "dueOutcomes": [
+    "wrong",
+    "omitted"
+  ],
+  "failureResolution": "a-later-independent-correct-attempt-for-the-same-objective-in-append-only-event-order",
+  "dueDateRule": "unresolved-failure-is-immediately-prioritized; expose-only-the-observed-failure-timestamp",
+  "redirectedOutcome": "not-a-failure-for-this-dimension; excluded-from-independent-recall-and-remains-voluntarily-available",
+  "supportedCorrectAttempt": "does-not-resolve-failure-or-create-independent-recall",
+  "legacyPresentation": "may-enable-through-explicit-legacy-sin-fecha-fact-without-date",
+  "unsupportedScheduling": [
+    "memory-confidence",
+    "retention-probability",
+    "mastery",
+    "interval-growth",
+    "latency-or-study-duration"
+  ],
+  "unsupportedReviewExemptions": [
+    "inferential-comprehension",
+    "register-production"
+  ]
+}

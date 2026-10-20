@@ -1,0 +1,1511 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "editorialSource": "Integrado en draft/preview: N5.07.1–.4. Inventario cerrado de cuatro verbos seleccionados para practicar el paradigma cortés y reconocer la forma de diccionario. No representa cobertura completa de N5.07 ni de vocabulario JLPT.",
+  "sourceRefs": [
+    {
+      "id": "source.jpf.irodori.n5-verb-forms",
+      "title": "The Japan Foundation, IRODORI Starter, Grammar Notes, 入門 L5-25–26",
+      "url": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "license": "© The Japan Foundation; fuente de consulta. El paquete redacta explicaciones propias y no redistribuye páginas, audio ni ejercicios del PDF.",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "L5-25 trata la forma マス como forma cortés y asocia el verbo 飲む (forma de diccionario) con 飲みます (forma マス); prioriza マス y recomienda aprender ambas formas juntas.",
+        "L5-26 presenta ～ません y ～ないです como formas negativas corteses. En este paquete se elige ～ません para conservar un paradigma acotado.",
+        "La nota pospone las reglas de conversión entre forma de diccionario y forma マス a 初級1; este paquete no evalúa esas reglas como conversión productiva.",
+        "La regla general de conversión forma de diccionario→forma マス no se evalúa en N5.07.4; する solo aparece como ejemplo aislado del repertorio cortés."
+      ]
+    },
+    {
+      "id": "source.jpf.irodori.starter-past",
+      "title": "The Japan Foundation, IRODORI Starter, Lesson 17, 映画を見に行きました",
+      "url": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "license": "© The Japan Foundation; fuente de consulta. El paquete redacta explicaciones propias y no redistribuye páginas, audio ni ejercicios del PDF.",
+      "accessedAt": "2026-10-17",
+      "claims": [
+        "L17-24 presenta ～ました／～ませんでした: el afirmativo cambia ～ます a ～ました, el negativo cambia ～ません a ～ませんでした; además explicita que el no pasado cubre hábitos/hechos presentes y futuro. La tarea de Shirube se limita a escritura contextual en hiragana y no copia ejercicios."
+      ]
+    }
+  ],
+  "inventory": [
+    {
+      "id": "verb.n5.nomu",
+      "dictionary": "のむ",
+      "meaning": "beber",
+      "forms": {
+        "affirmative": "のみます",
+        "negative": "のみません",
+        "past": "のみました",
+        "pastNegative": "のみませんでした"
+      },
+      "kana": "のむ・のみます・のみません・のみました・のみませんでした",
+      "sourceRef": "source.jpf.irodori.n5-verb-forms",
+      "review": {
+        "status": "draft",
+        "note": "Entrada candidata corroborada con el ejemplo de Irodori; lectura, uso y variantes requieren revisión humana."
+      }
+    },
+    {
+      "id": "verb.n5.taberu",
+      "dictionary": "たべる",
+      "meaning": "comer",
+      "forms": {
+        "affirmative": "たべます",
+        "negative": "たべません",
+        "past": "たべました",
+        "pastNegative": "たべませんでした"
+      },
+      "kana": "たべる・たべます・たべません・たべました・たべませんでした",
+      "sourceRef": "source.jpf.irodori.n5-verb-forms",
+      "review": {
+        "status": "draft",
+        "note": "Candidato de inventario didáctico; cotejo de entrada por especialista pendiente."
+      }
+    },
+    {
+      "id": "verb.n5.iku",
+      "dictionary": "いく",
+      "meaning": "ir",
+      "forms": {
+        "affirmative": "いきます",
+        "negative": "いきません",
+        "past": "いきました",
+        "pastNegative": "いきませんでした"
+      },
+      "kana": "いく・いきます・いきません・いきました・いきませんでした",
+      "sourceRef": "source.jpf.irodori.n5-verb-forms",
+      "review": {
+        "status": "draft",
+        "note": "Candidato de inventario didáctico; cotejo de entrada por especialista pendiente."
+      }
+    },
+    {
+      "id": "verb.n5.suru",
+      "dictionary": "する",
+      "meaning": "hacer",
+      "forms": {
+        "affirmative": "します",
+        "negative": "しません",
+        "past": "しました",
+        "pastNegative": "しませんでした"
+      },
+      "kana": "する・します・しません・しました・しませんでした",
+      "sourceRef": "source.jpf.irodori.n5-verb-forms",
+      "review": {
+        "status": "draft",
+        "note": "Candidato de inventario didáctico; cotejo de entrada por especialista pendiente."
+      }
+    }
+  ],
+  "editorialIds": [
+    "N5.07.1",
+    "N5.07.2",
+    "N5.07.3",
+    "N5.07.4"
+  ],
+  "kanaRequirements": [
+    {
+      "lessonId": "batch.n5.verb.affirmative",
+      "kana": [
+        "い",
+        "き",
+        "く",
+        "し",
+        "す",
+        "た",
+        "の",
+        "べ",
+        "ま",
+        "み",
+        "む",
+        "る"
+      ],
+      "purpose": "Lectura de los pares de entrada/formas presentados y escritura independiente de ～ます en hiragana.",
+      "dependencyStatus": "pendiente de vincular a objetivos canónicos de kana durante integración; no se afirma que todos estén enseñados o recuperados."
+    },
+    {
+      "lessonId": "batch.n5.verb.negative",
+      "kana": [
+        "い",
+        "き",
+        "し",
+        "す",
+        "せ",
+        "た",
+        "の",
+        "べ",
+        "ま",
+        "み",
+        "ん"
+      ],
+      "purpose": "Lectura de modelos y escritura de ～ません en hiragana.",
+      "dependencyStatus": "pendiente de vincular a objetivos canónicos de kana durante integración; no se afirma que todos estén enseñados o recuperados."
+    },
+    {
+      "lessonId": "batch.n5.verb.past",
+      "kana": [
+        "い",
+        "き",
+        "し",
+        "す",
+        "せ",
+        "た",
+        "で",
+        "の",
+        "べ",
+        "ま",
+        "み",
+        "ん"
+      ],
+      "purpose": "Referencia temporal «ayer» y escritura independiente de ～ました／～ませんでした.",
+      "dependencyStatus": "pendiente de vincular a objetivos canónicos de kana durante integración; no se afirma que todos estén enseñados o recuperados."
+    },
+    {
+      "lessonId": "batch.n5.verb.dictionary",
+      "kana": [
+        "い",
+        "き",
+        "く",
+        "し",
+        "す",
+        "た",
+        "の",
+        "べ",
+        "ま",
+        "み",
+        "む",
+        "る"
+      ],
+      "purpose": "Lectura de las cuatro formas de diccionario y sus modelos ～ます para recuperación de significado.",
+      "dependencyStatus": "pendiente de vincular a objetivos canónicos de kana durante integración; no se afirma que todos estén enseñados o recuperados."
+    }
+  ],
+  "scope": {
+    "included": [
+      "～ます afirmativo no pasado contextualizado como rutina",
+      "～ません negativo cortés",
+      "～ました y ～ませんでした con referencia temporal explícita",
+      "Uso como ejemplos emparejados de cuatro formas ya declaradas; la tarea N5.07.4 evalúa significado desde la entrada de diccionario, no reconocimiento ni conversión entrada→～ます."
+    ],
+    "excluded": [
+      "conversión productiva desde forma de diccionario",
+      "forma corta",
+      "preguntas orales",
+      "partículas y complementos",
+      "audio, habla, trazo manual, kanji y portadas",
+      "N5.07.5–.6"
+    ]
+  },
+  "units": [
+    {
+      "id": "ud.n5.verb-bridge",
+      "title": "N5 · Puente verbal cortés",
+      "description": "Paradigma cortés afirmativo, negativo y pasado, más reconocimiento de la forma de diccionario para cuatro verbos en inventario cerrado.",
+      "coverTone": "pattern",
+      "status": "draft",
+      "editorialIds": [
+        "N5.07.1",
+        "N5.07.2",
+        "N5.07.3",
+        "N5.07.4"
+      ],
+      "parts": [
+        {
+          "id": "part.n5.07.1",
+          "editorialId": "N5.07.1",
+          "sourceHref": "temario-02-n5-n4.md#N5-07",
+          "scope": "Afirmativo cortés no pasado contextualizado como rutina; no demuestra comprensión de planes ni atribuye presente/futuro al sufijo.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.n5.verb.affirmative"
+          ]
+        },
+        {
+          "id": "part.n5.07.2",
+          "editorialId": "N5.07.2",
+          "sourceHref": "temario-02-n5-n4.md#N5-07",
+          "scope": "Negación cortés contextualizada; contraste con afirmativo.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.n5.verb.negative"
+          ]
+        },
+        {
+          "id": "part.n5.07.3",
+          "editorialId": "N5.07.3",
+          "sourceHref": "temario-02-n5-n4.md#N5-07",
+          "scope": "Pasado cortés afirmativo y negativo con referencia temporal explícita.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.n5.verb.past"
+          ]
+        },
+        {
+          "id": "part.n5.07.4",
+          "editorialId": "N5.07.4",
+          "sourceHref": "temario-02-n5-n4.md#N5-07",
+          "scope": "Reconocimiento y recuperación de significado desde forma de diccionario; sin derivación productiva.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.n5.verb.dictionary"
+          ]
+        }
+      ],
+      "lessons": [
+        "batch.n5.verb.affirmative",
+        "batch.n5.verb.negative",
+        "batch.n5.verb.past",
+        "batch.n5.verb.dictionary"
+      ],
+      "objectiveIds": [
+        "obj.n5.verb.affirmative.nomu",
+        "obj.n5.verb.affirmative.taberu",
+        "obj.n5.verb.affirmative.iku",
+        "obj.n5.verb.affirmative.suru",
+        "obj.n5.verb.negative.nomu",
+        "obj.n5.verb.negative.taberu",
+        "obj.n5.verb.negative.iku",
+        "obj.n5.verb.negative.suru",
+        "obj.n5.verb.past.nomu",
+        "obj.n5.verb.past.taberu",
+        "obj.n5.verb.past.iku",
+        "obj.n5.verb.past.suru",
+        "obj.n5.verb.past-negative.nomu",
+        "obj.n5.verb.past-negative.taberu",
+        "obj.n5.verb.past-negative.iku",
+        "obj.n5.verb.past-negative.suru",
+        "obj.n5.verb.dictionary.nomu",
+        "obj.n5.verb.dictionary.taberu",
+        "obj.n5.verb.dictionary.iku",
+        "obj.n5.verb.dictionary.suru"
+      ],
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "present-demo",
+          "basis": "Las consignas/contextos escritos presentan forma y referencia temporal en kana; reconocimiento léxico es una meta separada."
+        },
+        {
+          "modality": "listening",
+          "status": "not-applicable",
+          "basis": "No se incluye audio ni evaluación de escucha."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "Teclado es medio de respuesta, no objetivo mecanográfico."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se evalúa trazo."
+        },
+        {
+          "modality": "written-production",
+          "status": "present-demo",
+          "basis": "Recuperación independiente escrita en hiragana de formas verbales declaradas."
+        },
+        {
+          "modality": "speaking",
+          "status": "not-applicable",
+          "basis": "No hay audio ni evaluación oral."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Partición parcial propuesta; revisión lingüística, curricular y humana pendiente."
+      }
+    }
+  ],
+  "items": [
+    {
+      "id": "pattern.n5.verb-affirmative.nomu",
+      "form": "のみます",
+      "meaning": "afirmativo cortés de beber",
+      "context": "Rutina: beber.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana."
+      },
+      "reading": "nomimasu"
+    },
+    {
+      "id": "pattern.n5.verb-affirmative.taberu",
+      "form": "たべます",
+      "meaning": "afirmativo cortés de comer",
+      "context": "Rutina: comer.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana."
+      },
+      "reading": "tabemasu"
+    },
+    {
+      "id": "pattern.n5.verb-affirmative.iku",
+      "form": "いきます",
+      "meaning": "afirmativo cortés de ir",
+      "context": "Rutina: ir.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana."
+      },
+      "reading": "ikimasu"
+    },
+    {
+      "id": "pattern.n5.verb-affirmative.suru",
+      "form": "します",
+      "meaning": "afirmativo cortés de hacer",
+      "context": "Rutina: hacer.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana. する se incluye como representante aislado del paradigma irregular する→します; no generaliza a compuestos en ～する ni prueba conversión productiva."
+      },
+      "reading": "shimasu"
+    },
+    {
+      "id": "pattern.n5.verb-negative.nomu",
+      "form": "のみません",
+      "meaning": "negativo cortés de beber",
+      "context": "Agenda de hoy: no beber.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana."
+      },
+      "reading": "nomimasen"
+    },
+    {
+      "id": "pattern.n5.verb-negative.taberu",
+      "form": "たべません",
+      "meaning": "negativo cortés de comer",
+      "context": "Agenda de hoy: no comer.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana."
+      },
+      "reading": "tabemasen"
+    },
+    {
+      "id": "pattern.n5.verb-negative.iku",
+      "form": "いきません",
+      "meaning": "negativo cortés de ir",
+      "context": "Agenda de hoy: no ir.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana."
+      },
+      "reading": "ikimasen"
+    },
+    {
+      "id": "pattern.n5.verb-negative.suru",
+      "form": "しません",
+      "meaning": "negativo cortés de hacer",
+      "context": "Agenda de hoy: no hacer.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana. する se incluye como representante aislado del paradigma irregular する→します; no generaliza a compuestos en ～する ni prueba conversión productiva."
+      },
+      "reading": "shimasen"
+    },
+    {
+      "id": "pattern.n5.verb-past.nomu",
+      "form": "のみました",
+      "meaning": "pasado cortés de beber",
+      "context": "Ayer: beber.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana."
+      },
+      "reading": "nomimashita"
+    },
+    {
+      "id": "pattern.n5.verb-past.taberu",
+      "form": "たべました",
+      "meaning": "pasado cortés de comer",
+      "context": "Ayer: comer.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana."
+      },
+      "reading": "tabemashita"
+    },
+    {
+      "id": "pattern.n5.verb-past.iku",
+      "form": "いきました",
+      "meaning": "pasado cortés de ir",
+      "context": "Ayer: ir.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana."
+      },
+      "reading": "ikimashita"
+    },
+    {
+      "id": "pattern.n5.verb-past.suru",
+      "form": "しました",
+      "meaning": "pasado cortés de hacer",
+      "context": "Ayer: hacer.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana. する se incluye como representante aislado del paradigma irregular する→します; no generaliza a compuestos en ～する ni prueba conversión productiva."
+      },
+      "reading": "shimashita"
+    },
+    {
+      "id": "pattern.n5.verb-past-negative.nomu",
+      "form": "のみませんでした",
+      "meaning": "past-negativo cortés de beber",
+      "context": "Ayer: no beber.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana."
+      },
+      "reading": "nomimasendeshita"
+    },
+    {
+      "id": "pattern.n5.verb-past-negative.taberu",
+      "form": "たべませんでした",
+      "meaning": "past-negativo cortés de comer",
+      "context": "Ayer: no comer.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana."
+      },
+      "reading": "tabemasendeshita"
+    },
+    {
+      "id": "pattern.n5.verb-past-negative.iku",
+      "form": "いきませんでした",
+      "meaning": "past-negativo cortés de ir",
+      "context": "Ayer: no ir.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana."
+      },
+      "reading": "ikimasendeshita"
+    },
+    {
+      "id": "pattern.n5.verb-past-negative.suru",
+      "form": "しませんでした",
+      "meaning": "past-negativo cortés de hacer",
+      "context": "Ayer: no hacer.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L17_au.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma cotejada con el paradigma indicado en sourceRefs; lexema requiere revisión humana. する se incluye como representante aislado del paradigma irregular する→します; no generaliza a compuestos en ～する ni prueba conversión productiva."
+      },
+      "reading": "shimasendeshita"
+    },
+    {
+      "id": "pattern.n5.verb-dictionary.nomu",
+      "form": "のむ",
+      "meaning": "beber",
+      "context": "Entrada de diccionario のむ.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma de entrada y significado propuestos; revisión humana pendiente."
+      },
+      "reading": "nomu"
+    },
+    {
+      "id": "pattern.n5.verb-dictionary.taberu",
+      "form": "たべる",
+      "meaning": "comer",
+      "context": "Entrada de diccionario たべる.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma de entrada y significado propuestos; revisión humana pendiente."
+      },
+      "reading": "taberu"
+    },
+    {
+      "id": "pattern.n5.verb-dictionary.iku",
+      "form": "いく",
+      "meaning": "ir",
+      "context": "Entrada de diccionario いく.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma de entrada y significado propuestos; revisión humana pendiente."
+      },
+      "reading": "iku"
+    },
+    {
+      "id": "pattern.n5.verb-dictionary.suru",
+      "form": "する",
+      "meaning": "hacer",
+      "context": "Entrada de diccionario する.",
+      "source": "https://www.irodori.jpf.go.jp/assets/data/Grammar_all.pdf",
+      "review": {
+        "status": "draft",
+        "note": "Forma de entrada y significado propuestos; revisión humana pendiente. する se incluye como representante aislado del paradigma irregular する→します; no generaliza a compuestos en ～する ni prueba conversión productiva."
+      },
+      "reading": "suru"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.n5.verb.affirmative.nomu",
+      "itemId": "pattern.n5.verb-affirmative.nomu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de affirmative para のむ; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.affirmative.taberu",
+      "itemId": "pattern.n5.verb-affirmative.taberu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de affirmative para たべる; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.affirmative.iku",
+      "itemId": "pattern.n5.verb-affirmative.iku",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de affirmative para いく; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.affirmative.suru",
+      "itemId": "pattern.n5.verb-affirmative.suru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de affirmative para する; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.negative.nomu",
+      "itemId": "pattern.n5.verb-negative.nomu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de negative para のむ; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.negative.taberu",
+      "itemId": "pattern.n5.verb-negative.taberu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de negative para たべる; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.negative.iku",
+      "itemId": "pattern.n5.verb-negative.iku",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de negative para いく; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.negative.suru",
+      "itemId": "pattern.n5.verb-negative.suru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de negative para する; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past.nomu",
+      "itemId": "pattern.n5.verb-past.nomu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past para のむ; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past.taberu",
+      "itemId": "pattern.n5.verb-past.taberu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past para たべる; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past.iku",
+      "itemId": "pattern.n5.verb-past.iku",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past para いく; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past.suru",
+      "itemId": "pattern.n5.verb-past.suru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past para する; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past-negative.nomu",
+      "itemId": "pattern.n5.verb-past-negative.nomu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past-negative para のむ; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past-negative.taberu",
+      "itemId": "pattern.n5.verb-past-negative.taberu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past-negative para たべる; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past-negative.iku",
+      "itemId": "pattern.n5.verb-past-negative.iku",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past-negative para いく; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.past-negative.suru",
+      "itemId": "pattern.n5.verb-past-negative.suru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de past-negative para する; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.dictionary.nomu",
+      "itemId": "pattern.n5.verb-dictionary.nomu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de dictionary para のむ; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.dictionary.taberu",
+      "itemId": "pattern.n5.verb-dictionary.taberu",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de dictionary para たべる; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.dictionary.iku",
+      "itemId": "pattern.n5.verb-dictionary.iku",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de dictionary para いく; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    },
+    {
+      "id": "obj.n5.verb.dictionary.suru",
+      "itemId": "pattern.n5.verb-dictionary.suru",
+      "unitId": "ud.n5.verb-bridge",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de dictionary para する; grafemas requeridos están anotados en kanaRequirements y sus prerrequisitos canónicos siguen pendientes."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "batch.n5.verb.affirmative",
+      "reference": "N5.07.1 · parcial",
+      "title": "Acciones en ～ます",
+      "description": "Escribe la forma cortés afirmativa para el contexto indicado.",
+      "intro": "Observa cuatro verbos del inventario, sus formas en ～ます y ejemplos propios. En esta muestra ～ます aparece en contextos de rutina; el sufijo por sí solo no determina presente o futuro.",
+      "note": "Escritura por teclado en hiragana. No se evalúa habla, escucha ni kanji.",
+      "status": "draft",
+      "coverStatus": "pending-selection",
+      "coverTone": "application",
+      "introducedObjectiveIds": [
+        "obj.n5.verb.affirmative.nomu",
+        "obj.n5.verb.affirmative.taberu",
+        "obj.n5.verb.affirmative.iku",
+        "obj.n5.verb.affirmative.suru"
+      ],
+      "items": [
+        "pattern.n5.verb-affirmative.nomu",
+        "pattern.n5.verb-affirmative.taberu",
+        "pattern.n5.verb-affirmative.iku",
+        "pattern.n5.verb-affirmative.suru"
+      ],
+      "tasks": [
+        {
+          "id": "independent.affirmative.verb-affirmative.nomu",
+          "itemId": "pattern.n5.verb-affirmative.nomu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.affirmative.nomu",
+          "prompt": "Escribe la forma cortés afirmativa del verbo en hiragana.",
+          "answer": "のみます",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "のみます"
+          ],
+          "inventoryId": "verb.n5.nomu"
+        },
+        {
+          "id": "independent.affirmative.verb-affirmative.taberu",
+          "itemId": "pattern.n5.verb-affirmative.taberu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.affirmative.taberu",
+          "prompt": "Escribe la forma cortés afirmativa del verbo en hiragana.",
+          "answer": "たべます",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "たべます"
+          ],
+          "inventoryId": "verb.n5.taberu"
+        },
+        {
+          "id": "independent.affirmative.verb-affirmative.iku",
+          "itemId": "pattern.n5.verb-affirmative.iku",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.affirmative.iku",
+          "prompt": "Escribe la forma cortés afirmativa del verbo en hiragana.",
+          "answer": "いきます",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いきます"
+          ],
+          "inventoryId": "verb.n5.iku"
+        },
+        {
+          "id": "independent.affirmative.verb-affirmative.suru",
+          "itemId": "pattern.n5.verb-affirmative.suru",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.affirmative.suru",
+          "prompt": "Escribe la forma cortés afirmativa del verbo en hiragana.",
+          "answer": "します",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "します"
+          ],
+          "inventoryId": "verb.n5.suru"
+        }
+      ],
+      "unitId": "ud.n5.verb-bridge"
+    },
+    {
+      "id": "batch.n5.verb.negative",
+      "reference": "N5.07.2 · parcial",
+      "title": "Negar una acción",
+      "description": "Recupera ～ません en una agenda con acción no realizada.",
+      "intro": "Añade ません al tema verbal presentado en la enseñanza; conserva el verbo y responde solo con la forma completa en hiragana.",
+      "note": "La consigna declara el verbo y el contexto; no se evalúa elección de partículas ni elipsis.",
+      "status": "draft",
+      "coverStatus": "pending-selection",
+      "coverTone": "application",
+      "introducedObjectiveIds": [
+        "obj.n5.verb.negative.nomu",
+        "obj.n5.verb.negative.taberu",
+        "obj.n5.verb.negative.iku",
+        "obj.n5.verb.negative.suru"
+      ],
+      "items": [
+        "pattern.n5.verb-negative.nomu",
+        "pattern.n5.verb-negative.taberu",
+        "pattern.n5.verb-negative.iku",
+        "pattern.n5.verb-negative.suru"
+      ],
+      "tasks": [
+        {
+          "id": "independent.negative.verb-negative.nomu",
+          "itemId": "pattern.n5.verb-negative.nomu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.negative.nomu",
+          "prompt": "Escribe la forma cortés negativa completa del verbo en hiragana.",
+          "answer": "のみません",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "のみません"
+          ],
+          "inventoryId": "verb.n5.nomu"
+        },
+        {
+          "id": "independent.negative.verb-negative.taberu",
+          "itemId": "pattern.n5.verb-negative.taberu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.negative.taberu",
+          "prompt": "Escribe la forma cortés negativa completa del verbo en hiragana.",
+          "answer": "たべません",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "たべません"
+          ],
+          "inventoryId": "verb.n5.taberu"
+        },
+        {
+          "id": "independent.negative.verb-negative.iku",
+          "itemId": "pattern.n5.verb-negative.iku",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.negative.iku",
+          "prompt": "Escribe la forma cortés negativa completa del verbo en hiragana.",
+          "answer": "いきません",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いきません"
+          ],
+          "inventoryId": "verb.n5.iku"
+        },
+        {
+          "id": "independent.negative.verb-negative.suru",
+          "itemId": "pattern.n5.verb-negative.suru",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.negative.suru",
+          "prompt": "Escribe la forma cortés negativa completa del verbo en hiragana.",
+          "answer": "しません",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しません"
+          ],
+          "inventoryId": "verb.n5.suru"
+        }
+      ],
+      "unitId": "ud.n5.verb-bridge"
+    },
+    {
+      "id": "batch.n5.verb.past",
+      "reference": "N5.07.3 · parcial",
+      "title": "Ayer: acciones y ausencia",
+      "description": "Escribe las formas corteses pasadas con marcador temporal explícito.",
+      "intro": "La referencia temporal «ayer» funciona como anclaje pasado. Compara ～ました y ～ませんでした; todo el estímulo japonés está en hiragana.",
+      "note": "Objetivo restringido a la terminación verbal escrita en kana.",
+      "status": "draft",
+      "coverStatus": "pending-selection",
+      "coverTone": "application",
+      "introducedObjectiveIds": [
+        "obj.n5.verb.past.nomu",
+        "obj.n5.verb.past.taberu",
+        "obj.n5.verb.past.iku",
+        "obj.n5.verb.past.suru",
+        "obj.n5.verb.past-negative.nomu",
+        "obj.n5.verb.past-negative.taberu",
+        "obj.n5.verb.past-negative.iku",
+        "obj.n5.verb.past-negative.suru"
+      ],
+      "items": [
+        "pattern.n5.verb-past.nomu",
+        "pattern.n5.verb-past.taberu",
+        "pattern.n5.verb-past.iku",
+        "pattern.n5.verb-past.suru",
+        "pattern.n5.verb-past-negative.nomu",
+        "pattern.n5.verb-past-negative.taberu",
+        "pattern.n5.verb-past-negative.iku",
+        "pattern.n5.verb-past-negative.suru"
+      ],
+      "tasks": [
+        {
+          "id": "independent.past.verb-past.nomu",
+          "itemId": "pattern.n5.verb-past.nomu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.past.nomu",
+          "prompt": "Escribe la forma cortés pasada afirmativa del verbo en hiragana.",
+          "answer": "のみました",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "のみました"
+          ],
+          "inventoryId": "verb.n5.nomu"
+        },
+        {
+          "id": "independent.past.verb-past.taberu",
+          "itemId": "pattern.n5.verb-past.taberu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.past.taberu",
+          "prompt": "Escribe la forma cortés pasada afirmativa del verbo en hiragana.",
+          "answer": "たべました",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "たべました"
+          ],
+          "inventoryId": "verb.n5.taberu"
+        },
+        {
+          "id": "independent.past.verb-past.iku",
+          "itemId": "pattern.n5.verb-past.iku",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.past.iku",
+          "prompt": "Escribe la forma cortés pasada afirmativa del verbo en hiragana.",
+          "answer": "いきました",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いきました"
+          ],
+          "inventoryId": "verb.n5.iku"
+        },
+        {
+          "id": "independent.past.verb-past.suru",
+          "itemId": "pattern.n5.verb-past.suru",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.past.suru",
+          "prompt": "Escribe la forma cortés pasada afirmativa del verbo en hiragana.",
+          "answer": "しました",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しました"
+          ],
+          "inventoryId": "verb.n5.suru"
+        },
+        {
+          "id": "independent.past.verb-past-negative.nomu",
+          "itemId": "pattern.n5.verb-past-negative.nomu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.past-negative.nomu",
+          "prompt": "Escribe la forma cortés pasada negativa completa del verbo en hiragana.",
+          "answer": "のみませんでした",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "のみませんでした"
+          ],
+          "inventoryId": "verb.n5.nomu"
+        },
+        {
+          "id": "independent.past.verb-past-negative.taberu",
+          "itemId": "pattern.n5.verb-past-negative.taberu",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.past-negative.taberu",
+          "prompt": "Escribe la forma cortés pasada negativa completa del verbo en hiragana.",
+          "answer": "たべませんでした",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "たべませんでした"
+          ],
+          "inventoryId": "verb.n5.taberu"
+        },
+        {
+          "id": "independent.past.verb-past-negative.iku",
+          "itemId": "pattern.n5.verb-past-negative.iku",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.past-negative.iku",
+          "prompt": "Escribe la forma cortés pasada negativa completa del verbo en hiragana.",
+          "answer": "いきませんでした",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いきませんでした"
+          ],
+          "inventoryId": "verb.n5.iku"
+        },
+        {
+          "id": "independent.past.verb-past-negative.suru",
+          "itemId": "pattern.n5.verb-past-negative.suru",
+          "kind": "writing",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.past-negative.suru",
+          "prompt": "Escribe la forma cortés pasada negativa completa del verbo en hiragana.",
+          "answer": "しませんでした",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しませんでした"
+          ],
+          "inventoryId": "verb.n5.suru"
+        }
+      ],
+      "unitId": "ud.n5.verb-bridge"
+    },
+    {
+      "id": "batch.n5.verb.dictionary",
+      "reference": "N5.07.4 · parcial",
+      "title": "La entrada del verbo",
+      "description": "Recupera significado de cuatro formas de diccionario familiares.",
+      "intro": "Cada verbo aparece emparejado con su forma en ～ます. Aquí reconoces la entrada y su significado; no deduces una conjugación ni produces una forma corta.",
+      "note": "Respuesta escrita en español desde la forma japonesa en hiragana; kana requerido limitado al lexema visible.",
+      "status": "draft",
+      "coverStatus": "pending-selection",
+      "coverTone": "vocabulary",
+      "introducedObjectiveIds": [
+        "obj.n5.verb.dictionary.nomu",
+        "obj.n5.verb.dictionary.taberu",
+        "obj.n5.verb.dictionary.iku",
+        "obj.n5.verb.dictionary.suru"
+      ],
+      "items": [
+        "pattern.n5.verb-dictionary.nomu",
+        "pattern.n5.verb-dictionary.taberu",
+        "pattern.n5.verb-dictionary.iku",
+        "pattern.n5.verb-dictionary.suru"
+      ],
+      "tasks": [
+        {
+          "id": "independent.dictionary.verb-dictionary.nomu",
+          "itemId": "pattern.n5.verb-dictionary.nomu",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.dictionary.nomu",
+          "prompt": "¿Qué significa? Responde en español.",
+          "answer": "beber",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "inventoryId": "verb.n5.nomu",
+          "acceptedAnswers": [
+            "beber"
+          ]
+        },
+        {
+          "id": "independent.dictionary.verb-dictionary.taberu",
+          "itemId": "pattern.n5.verb-dictionary.taberu",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.dictionary.taberu",
+          "prompt": "¿Qué significa? Responde en español.",
+          "answer": "comer",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "inventoryId": "verb.n5.taberu",
+          "acceptedAnswers": [
+            "comer"
+          ]
+        },
+        {
+          "id": "independent.dictionary.verb-dictionary.iku",
+          "itemId": "pattern.n5.verb-dictionary.iku",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.dictionary.iku",
+          "prompt": "¿Qué significa? Responde en español.",
+          "answer": "ir",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "inventoryId": "verb.n5.iku",
+          "acceptedAnswers": [
+            "ir"
+          ]
+        },
+        {
+          "id": "independent.dictionary.verb-dictionary.suru",
+          "itemId": "pattern.n5.verb-dictionary.suru",
+          "kind": "meaning",
+          "mode": "independent",
+          "objectiveId": "obj.n5.verb.dictionary.suru",
+          "prompt": "¿Qué significa? Responde en español.",
+          "answer": "hacer",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "inventoryId": "verb.n5.suru",
+          "acceptedAnswers": [
+            "hacer"
+          ]
+        }
+      ],
+      "unitId": "ud.n5.verb-bridge"
+    }
+  ],
+  "teachingPlans": [
+    {
+      "lessonId": "batch.n5.verb.affirmative",
+      "steps": [
+        {
+          "id": "n5.verb.affirmative.explain",
+          "kind": "explanation",
+          "title": "Afirmativo cortés",
+          "paragraphs": [
+            "El inventario enseña juntos cuatro pares de entrada y forma cortés: のむ→のみます, たべる→たべます, いく→いきます y する→します.",
+            "～ます no marca por sí solo presente o futuro. La etiqueta escrita de rutina determina el contexto. Practica con apoyo y luego responde la consigna independiente sin ver el modelo."
+          ],
+          "itemIds": [
+            "pattern.n5.verb-affirmative.nomu",
+            "pattern.n5.verb-affirmative.taberu",
+            "pattern.n5.verb-affirmative.iku",
+            "pattern.n5.verb-affirmative.suru"
+          ],
+          "introducedObjectiveIds": [
+            "obj.n5.verb.affirmative.nomu",
+            "obj.n5.verb.affirmative.taberu",
+            "obj.n5.verb.affirmative.iku",
+            "obj.n5.verb.affirmative.suru"
+          ]
+        },
+        {
+          "id": "n5.verb.affirmative.practice",
+          "kind": "guided-practice",
+          "title": "Práctica con modelo",
+          "paragraphs": [
+            "Con la tabla visible, escribe la forma en ～ます del verbo señalado; después oculta la tabla para la recuperación independiente."
+          ],
+          "itemIds": [
+            "pattern.n5.verb-affirmative.nomu",
+            "pattern.n5.verb-affirmative.taberu",
+            "pattern.n5.verb-affirmative.iku",
+            "pattern.n5.verb-affirmative.suru"
+          ],
+          "introducedObjectiveIds": []
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.irodori.n5-verb-forms"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Enseñanza original; requiere revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.n5.verb.negative",
+      "steps": [
+        {
+          "id": "n5.verb.negative.explain",
+          "kind": "explanation",
+          "title": "～ません",
+          "paragraphs": [
+            "～ません expresa la negación cortés del verbo en ～ます. Modelos propios: のみます／のみません, たべます／たべません, いきます／いきません, します／しません.",
+            "Lee la referencia de la agenda y completa primero con apoyo. Luego escribe la forma sin tabla; la ayuda no cuenta como recuperación independiente."
+          ],
+          "itemIds": [
+            "pattern.n5.verb-negative.nomu",
+            "pattern.n5.verb-negative.taberu",
+            "pattern.n5.verb-negative.iku",
+            "pattern.n5.verb-negative.suru"
+          ],
+          "introducedObjectiveIds": [
+            "obj.n5.verb.negative.nomu",
+            "obj.n5.verb.negative.taberu",
+            "obj.n5.verb.negative.iku",
+            "obj.n5.verb.negative.suru"
+          ]
+        },
+        {
+          "id": "n5.verb.negative.practice",
+          "kind": "guided-practice",
+          "title": "Práctica con modelo",
+          "paragraphs": [
+            "Con el par afirmativo/negativo visible, transforma el verbo de práctica; retira el modelo antes de la tarea independiente."
+          ],
+          "itemIds": [
+            "pattern.n5.verb-negative.nomu",
+            "pattern.n5.verb-negative.taberu",
+            "pattern.n5.verb-negative.iku",
+            "pattern.n5.verb-negative.suru"
+          ],
+          "introducedObjectiveIds": []
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.irodori.n5-verb-forms"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "La selección de ～ません frente a ～ないです es editorial y requiere validación."
+      }
+    },
+    {
+      "lessonId": "batch.n5.verb.past",
+      "steps": [
+        {
+          "id": "n5.verb.past.explain",
+          "kind": "explanation",
+          "title": "Pasado cortés",
+          "paragraphs": [
+            "Con la referencia temporal «ayer», presenta pares propios: のみます→のみました y のみません→のみませんでした; los otros lexemas del inventario siguen el mismo contraste en las formas declaradas.",
+            "Compara modelos con apoyo y después recupera cada terminación sin la tabla. No se mide conocimiento de kanji."
+          ],
+          "itemIds": [
+            "pattern.n5.verb-past.nomu",
+            "pattern.n5.verb-past.taberu",
+            "pattern.n5.verb-past.iku",
+            "pattern.n5.verb-past.suru",
+            "pattern.n5.verb-past-negative.nomu",
+            "pattern.n5.verb-past-negative.taberu",
+            "pattern.n5.verb-past-negative.iku",
+            "pattern.n5.verb-past-negative.suru"
+          ],
+          "introducedObjectiveIds": [
+            "obj.n5.verb.past.nomu",
+            "obj.n5.verb.past.taberu",
+            "obj.n5.verb.past.iku",
+            "obj.n5.verb.past.suru",
+            "obj.n5.verb.past-negative.nomu",
+            "obj.n5.verb.past-negative.taberu",
+            "obj.n5.verb.past-negative.iku",
+            "obj.n5.verb.past-negative.suru"
+          ]
+        },
+        {
+          "id": "n5.verb.past.practice",
+          "kind": "guided-practice",
+          "title": "Práctica con modelo",
+          "paragraphs": [
+            "Con el verbo y la referencia temporal dados, escribe primero el pasado afirmativo y luego el negativo; oculta los modelos antes de la recuperación independiente."
+          ],
+          "itemIds": [
+            "pattern.n5.verb-past.nomu",
+            "pattern.n5.verb-past.taberu",
+            "pattern.n5.verb-past.iku",
+            "pattern.n5.verb-past.suru",
+            "pattern.n5.verb-past-negative.nomu",
+            "pattern.n5.verb-past-negative.taberu",
+            "pattern.n5.verb-past-negative.iku",
+            "pattern.n5.verb-past-negative.suru"
+          ],
+          "introducedObjectiveIds": []
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.irodori.n5-verb-forms",
+        "source.jpf.irodori.starter-past"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Referencia temporal y formas requieren revisión humana."
+      }
+    },
+    {
+      "lessonId": "batch.n5.verb.dictionary",
+      "steps": [
+        {
+          "id": "n5.verb.dictionary.explain",
+          "kind": "explanation",
+          "title": "Forma de diccionario como entrada",
+          "paragraphs": [
+            "Aprende juntos estos pares: のむ→のみます (beber), たべる→たべます (comer), いく→いきます (ir), する→します (hacer). La forma de diccionario se reconoce como entrada; este lote no enseña reglas para derivar la forma en ～ます.",
+            "Practica localizar el significado con los pares visibles y luego responde en español sin que aparezca el significado asociado a la entrada consultada."
+          ],
+          "itemIds": [
+            "pattern.n5.verb-dictionary.nomu",
+            "pattern.n5.verb-dictionary.taberu",
+            "pattern.n5.verb-dictionary.iku",
+            "pattern.n5.verb-dictionary.suru"
+          ],
+          "introducedObjectiveIds": [
+            "obj.n5.verb.dictionary.nomu",
+            "obj.n5.verb.dictionary.taberu",
+            "obj.n5.verb.dictionary.iku",
+            "obj.n5.verb.dictionary.suru"
+          ]
+        },
+        {
+          "id": "n5.verb.dictionary.practice",
+          "kind": "guided-practice",
+          "title": "Práctica con pares",
+          "paragraphs": [
+            "Lee los pares de entrada y significado; después oculta la columna de significado para la recuperación independiente."
+          ],
+          "itemIds": [
+            "pattern.n5.verb-dictionary.nomu",
+            "pattern.n5.verb-dictionary.taberu",
+            "pattern.n5.verb-dictionary.iku",
+            "pattern.n5.verb-dictionary.suru"
+          ],
+          "introducedObjectiveIds": []
+        }
+      ],
+      "sourceRefs": [
+        "source.jpf.irodori.n5-verb-forms"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "La lectura de lista se distingue de recuperación de significado y requiere verificación humana."
+      }
+    }
+  ],
+  "learningPathLessonIds": [
+    "batch.n5.verb.affirmative",
+    "batch.n5.verb.negative",
+    "batch.n5.verb.past",
+    "batch.n5.verb.dictionary"
+  ]
+}
