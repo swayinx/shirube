@@ -1,0 +1,351 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d09.l10",
+  "lessonContent": {
+    "intro": "Reconoce la diferencia entre pedir permiso y una regla que prohíbe.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n5.d09.permission-introduction",
+      "form": "Permiso 〜てもいいですか y prohibición 〜てはいけません",
+      "reading": "ここでほんをよんでもいいですか",
+      "meaning": "Pedir permiso con てもいいですか y reconocer la prohibición てはいけません.",
+      "context": "Verbo en forma て + もいいですか。 Para reconocer una prohibición: verbo en forma て + はいけません。",
+      "source": "temario-02-n5-n4.md#N5-18",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n5.d09.permission-introduction.guided",
+      "itemId": "pat.n5.d09.permission-introduction",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n5.d09.permission-introduction.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "¿Puedo leer aquí?",
+      "stimulus": "¿Puedo leer aquí?",
+      "acceptedAnswers": [
+        "ここでほんをよんでもいいですか"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d09.permission-introduction.independent.1",
+      "itemId": "pat.n5.d09.permission-introduction",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.permission-introduction.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "¿Puedo beber agua aquí?",
+      "stimulus": "¿Puedo beber agua aquí?",
+      "acceptedAnswers": [
+        "ここでみずをのんでもいいですか"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d09.permission-introduction.independent.2",
+      "itemId": "pat.n5.d09.permission-introduction",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.permission-introduction.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "¿Puedo esperar aquí?",
+      "stimulus": "¿Puedo esperar aquí?",
+      "acceptedAnswers": [
+        "ここでまってもいいですか"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d09.permission-introduction.listening.pattern",
+      "itemId": "pat.n5.d09.permission-introduction",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.permission-introduction.listening-comprehension",
+      "audioRef": "audio.n5.d09.pattern.permission-introduction",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el patrón y escribe qué expresa en español.",
+      "acceptedAnswers": [
+        "Pedir permiso con てもいいですか y reconocer la prohibición てはいけません."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d09.permission-introduction.listening.example.ex.pat.n5.d09.permission-introduction.1",
+      "itemId": "pat.n5.d09.permission-introduction",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.permission-introduction.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.pattern.permission-introduction.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "¿Puedo leer aquí?"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d09.permission-introduction.listening.example.ex.pat.n5.d09.permission-introduction.2",
+      "itemId": "pat.n5.d09.permission-introduction",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.permission-introduction.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.pattern.permission-introduction.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Aquí no se puede comer."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n5.d09.permission-introduction.written-structure-retrieval",
+      "itemId": "pat.n5.d09.permission-introduction",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.koko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.koko antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.hon antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.word.n5.d06.yomu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.yomu antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.word.n5.d05.taberu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d05.taberu antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.be antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ke antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de pat.n5.d09.permission-introduction."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de pat.n5.d09.permission-introduction."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d09.permission-introduction.listening-comprehension",
+      "itemId": "pat.n5.d09.permission-introduction",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d09.permission-introduction.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de Permiso 〜てもいいですか y prohibición 〜てはいけません antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d09.l10",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.1c77981b2654",
+        "title": "temario-02-n5-n4.md#N5-18",
+        "url": "temario-02-n5-n4.md#N5-18",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n5.d09.permission-introduction; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d09.l10.grammar.pat.n5.d09.permission-introduction",
+        "kind": "explanation",
+        "title": "Permiso 〜てもいいですか y prohibición 〜てはいけません",
+        "paragraphs": [
+          "てもいいですか pregunta si una acción está permitida.",
+          "てはいけません expresa que una acción no está permitida; aquí se introduce para reconocerla, sin exigir todavía su producción independiente.",
+          "La pregunta de permiso no concede el permiso por sí misma; solicita una respuesta de la otra persona."
+        ],
+        "itemIds": [
+          "pat.n5.d09.permission-introduction"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n5.d09.permission-introduction.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n5.d09.permission-introduction.1",
+            "itemId": "pat.n5.d09.permission-introduction",
+            "context": "ここで本を読んでもいいですか。",
+            "note": "¿Puedo leer aquí?",
+            "segments": [
+              "ここで本を読んでもいいですか。"
+            ]
+          },
+          {
+            "id": "ex.pat.n5.d09.permission-introduction.2",
+            "itemId": "pat.n5.d09.permission-introduction",
+            "context": "ここで食べてはいけません。",
+            "note": "Aquí no se puede comer.",
+            "segments": [
+              "ここで食べてはいけません。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

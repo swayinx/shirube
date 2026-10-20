@@ -1,0 +1,1715 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d09.l07",
+  "lessonContent": {
+    "intro": "Lee una petición y formula una instrucción cortés.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d09.mondai",
+      "form": "問題",
+      "reading": "もんだい",
+      "meaning": "problema; ejercicio",
+      "meanings": [
+        "problema; ejercicio"
+      ],
+      "forms": [
+        "もんだい"
+      ],
+      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "source": "JMdict:1536010 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d09.shitsumon",
+      "form": "質問",
+      "reading": "しつもん",
+      "meaning": "pregunta; consulta",
+      "meanings": [
+        "pregunta; consulta"
+      ],
+      "forms": [
+        "しつもん"
+      ],
+      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "source": "JMdict:1320760 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d09.kanji",
+      "form": "漢字",
+      "reading": "かんじ",
+      "meaning": "kanji; carácter chino",
+      "meanings": [
+        "kanji; carácter chino"
+      ],
+      "forms": [
+        "かんじ"
+      ],
+      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "source": "JMdict:1213170 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d09.kotaeru",
+      "form": "答える",
+      "reading": "こたえる",
+      "meaning": "responder",
+      "meanings": [
+        "responder"
+      ],
+      "forms": [
+        "こたえる"
+      ],
+      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "source": "JMdict:1449540 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d09.jugyou",
+      "form": "授業",
+      "reading": "じゅぎょう",
+      "meaning": "clase; lección",
+      "meanings": [
+        "clase; lección"
+      ],
+      "forms": [
+        "じゅぎょう"
+      ],
+      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "source": "JMdict:1330290 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "pat.n5.d09.classroom-help",
+      "form": "Peticiones de aula: 〜てください",
+      "reading": "しつもんにこたえてください",
+      "meaning": "Formular instrucciones corteses con vocabulario de preguntas, respuestas y materiales de estudio.",
+      "context": "Sustantivo + partícula + verbo en forma て + ください.",
+      "source": "temario-02-n5-n4.md#N5-18",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d09.mondai.meaning.guided",
+      "itemId": "word.n5.d09.mondai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d09.mondai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 問題 y escribe su significado.",
+      "stimulus": "問題",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.mondai.meaning.isolated",
+      "itemId": "word.n5.d09.mondai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.mondai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 問題.",
+      "stimulus": "問題",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.mondai.meaning.context",
+      "itemId": "word.n5.d09.mondai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.mondai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "この問題があります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.mondai.form.gloss",
+      "itemId": "word.n5.d09.mondai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.mondai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "problema; ejercicio",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.mondai.form.context",
+      "itemId": "word.n5.d09.mondai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.mondai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "この問題があります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.mondai.listening.word",
+      "itemId": "word.n5.d09.mondai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.mondai.listening-comprehension",
+      "audioRef": "audio.n5.d09.word.mondai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "problema; ejercicio"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.mondai.listening.example.ex.word.n5.d09.mondai.1",
+      "itemId": "word.n5.d09.mondai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.mondai.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.mondai.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Hay este problema."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.shitsumon.meaning.guided",
+      "itemId": "word.n5.d09.shitsumon",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d09.shitsumon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 質問 y escribe su significado.",
+      "stimulus": "質問",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.shitsumon.meaning.isolated",
+      "itemId": "word.n5.d09.shitsumon",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.shitsumon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 質問.",
+      "stimulus": "質問",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.shitsumon.meaning.context",
+      "itemId": "word.n5.d09.shitsumon",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.shitsumon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "質問があります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.shitsumon.form.gloss",
+      "itemId": "word.n5.d09.shitsumon",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.shitsumon.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "pregunta; consulta",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.shitsumon.form.context",
+      "itemId": "word.n5.d09.shitsumon",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.shitsumon.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "質問があります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.shitsumon.listening.word",
+      "itemId": "word.n5.d09.shitsumon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.shitsumon.listening-comprehension",
+      "audioRef": "audio.n5.d09.word.shitsumon",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "pregunta; consulta"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.shitsumon.listening.example.ex.word.n5.d09.shitsumon.1",
+      "itemId": "word.n5.d09.shitsumon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.shitsumon.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.shitsumon.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Tengo una pregunta."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.kanji.meaning.guided",
+      "itemId": "word.n5.d09.kanji",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d09.kanji.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 漢字 y escribe su significado.",
+      "stimulus": "漢字",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.kanji.meaning.isolated",
+      "itemId": "word.n5.d09.kanji",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.kanji.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 漢字.",
+      "stimulus": "漢字",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.kanji.meaning.context",
+      "itemId": "word.n5.d09.kanji",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.kanji.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "漢字を読みます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.kanji.form.gloss",
+      "itemId": "word.n5.d09.kanji",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.kanji.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "kanji; carácter chino",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.kanji.form.context",
+      "itemId": "word.n5.d09.kanji",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.kanji.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "漢字を読みます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.kanji.listening.word",
+      "itemId": "word.n5.d09.kanji",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.kanji.listening-comprehension",
+      "audioRef": "audio.n5.d09.word.kanji",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "kanji; carácter chino"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.kanji.listening.example.ex.word.n5.d09.kanji.1",
+      "itemId": "word.n5.d09.kanji",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.kanji.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.kanji.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Leo kanji."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.kotaeru.meaning.guided",
+      "itemId": "word.n5.d09.kotaeru",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d09.kotaeru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 答える y escribe su significado.",
+      "stimulus": "答える",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.kotaeru.meaning.isolated",
+      "itemId": "word.n5.d09.kotaeru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.kotaeru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 答える.",
+      "stimulus": "答える",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.kotaeru.meaning.context",
+      "itemId": "word.n5.d09.kotaeru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.kotaeru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "先生に答えます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.kotaeru.form.gloss",
+      "itemId": "word.n5.d09.kotaeru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.kotaeru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "responder",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.kotaeru.form.context",
+      "itemId": "word.n5.d09.kotaeru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.kotaeru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "先生に答えます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.kotaeru.listening.word",
+      "itemId": "word.n5.d09.kotaeru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.kotaeru.listening-comprehension",
+      "audioRef": "audio.n5.d09.word.kotaeru",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "responder"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.kotaeru.listening.example.ex.word.n5.d09.kotaeru.1",
+      "itemId": "word.n5.d09.kotaeru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.kotaeru.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.kotaeru.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Le respondo al profesor."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.jugyou.meaning.guided",
+      "itemId": "word.n5.d09.jugyou",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d09.jugyou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 授業 y escribe su significado.",
+      "stimulus": "授業",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.jugyou.meaning.isolated",
+      "itemId": "word.n5.d09.jugyou",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.jugyou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 授業.",
+      "stimulus": "授業",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.jugyou.meaning.context",
+      "itemId": "word.n5.d09.jugyou",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.jugyou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "授業があります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.jugyou.form.gloss",
+      "itemId": "word.n5.d09.jugyou",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.jugyou.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "clase; lección",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.jugyou.form.context",
+      "itemId": "word.n5.d09.jugyou",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.jugyou.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "授業があります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.jugyou.listening.word",
+      "itemId": "word.n5.d09.jugyou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.jugyou.listening-comprehension",
+      "audioRef": "audio.n5.d09.word.jugyou",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "clase; lección"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.jugyou.listening.example.ex.word.n5.d09.jugyou.1",
+      "itemId": "word.n5.d09.jugyou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.jugyou.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.jugyou.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Hay clase."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d09.classroom-help.guided",
+      "itemId": "pat.n5.d09.classroom-help",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n5.d09.classroom-help.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Pida que responda la pregunta.",
+      "stimulus": "Pida que responda la pregunta.",
+      "acceptedAnswers": [
+        "しつもんにこたえてください"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d09.classroom-help.independent.1",
+      "itemId": "pat.n5.d09.classroom-help",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.classroom-help.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Pida que lea la carta.",
+      "stimulus": "Pida que lea la carta.",
+      "acceptedAnswers": [
+        "てがみをよんでください"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d09.classroom-help.independent.2",
+      "itemId": "pat.n5.d09.classroom-help",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.classroom-help.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Pida que mire el diccionario.",
+      "stimulus": "Pida que mire el diccionario.",
+      "acceptedAnswers": [
+        "じしょをみてください"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d09.classroom-help.listening.pattern",
+      "itemId": "pat.n5.d09.classroom-help",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.classroom-help.listening-comprehension",
+      "audioRef": "audio.n5.d09.pattern.classroom-help",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el patrón y escribe qué expresa en español.",
+      "acceptedAnswers": [
+        "Formular instrucciones corteses con vocabulario de preguntas, respuestas y materiales de estudio."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d09.classroom-help.listening.example.ex.pat.n5.d09.classroom-help.1",
+      "itemId": "pat.n5.d09.classroom-help",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.classroom-help.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.pattern.classroom-help.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Responda la pregunta, por favor."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d09.classroom-help.listening.example.ex.pat.n5.d09.classroom-help.2",
+      "itemId": "pat.n5.d09.classroom-help",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.classroom-help.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.pattern.classroom-help.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Lea la carta, por favor."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d09.mondai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.mondai",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.kono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.kono antes de word.n5.d09.mondai."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.aru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.aru antes de word.n5.d09.mondai."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n5.d09.mondai."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d09.mondai."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.da antes de word.n5.d09.mondai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d09.mondai."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d09.mondai."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d09.mondai."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d09.mondai."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d09.mondai."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d09.mondai."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.mondai."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.mondai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.mondai.written-form-production",
+      "itemId": "word.n5.d09.mondai",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.mondai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 問題 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.mondai.listening-comprehension",
+      "itemId": "word.n5.d09.mondai",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.mondai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 問題 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.shitsumon.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.shitsumon",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.aru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.aru antes de word.n5.d09.shitsumon."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d09.shitsumon."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d09.shitsumon."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n5.d09.shitsumon."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d09.shitsumon."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d09.shitsumon."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d09.shitsumon."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d09.shitsumon."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.shitsumon."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.shitsumon."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.shitsumon.written-form-production",
+      "itemId": "word.n5.d09.shitsumon",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.shitsumon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 質問 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.shitsumon.listening-comprehension",
+      "itemId": "word.n5.d09.shitsumon",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.shitsumon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 質問 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.kanji.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.kanji",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.yomu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.yomu antes de word.n5.d09.kanji."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d09.kanji."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d09.kanji."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de word.n5.d09.kanji."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d09.kanji."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d09.kanji."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d09.kanji."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.kanji."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.kanji."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.kanji.written-form-production",
+      "itemId": "word.n5.d09.kanji",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.kanji.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 漢字 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.kanji.listening-comprehension",
+      "itemId": "word.n5.d09.kanji",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.kanji.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 漢字 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.kotaeru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.kotaeru",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.sensei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.sensei antes de word.n5.d09.kotaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d09.kotaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d09.kotaeru."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d09.kotaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d09.kotaeru."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d09.kotaeru."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d09.kotaeru."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d09.kotaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d09.kotaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.kotaeru."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.kotaeru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.kotaeru.written-form-production",
+      "itemId": "word.n5.d09.kotaeru",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.kotaeru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 答える antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.kotaeru.listening-comprehension",
+      "itemId": "word.n5.d09.kotaeru",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.kotaeru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 答える antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.jugyou.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.jugyou",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.aru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.aru antes de word.n5.d09.jugyou."
+        },
+        {
+          "objectiveId": "obj.kana.ju.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ju antes de word.n5.d09.jugyou."
+        },
+        {
+          "objectiveId": "obj.kana.gyo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gyo antes de word.n5.d09.jugyou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d09.jugyou."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d09.jugyou."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d09.jugyou."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d09.jugyou."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.jugyou."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.jugyou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.jugyou.written-form-production",
+      "itemId": "word.n5.d09.jugyou",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.jugyou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 授業 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.jugyou.listening-comprehension",
+      "itemId": "word.n5.d09.jugyou",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.jugyou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 授業 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d09.classroom-help.written-structure-retrieval",
+      "itemId": "pat.n5.d09.classroom-help",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.shitsumon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d09.shitsumon antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.word.n5.d09.kotaeru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d09.kotaeru antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.sensei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.sensei antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.word.n5.d09.tegami.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d09.tegami antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.word.n5.d06.yomu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.yomu antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.da antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de pat.n5.d09.classroom-help."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de pat.n5.d09.classroom-help."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d09.classroom-help.listening-comprehension",
+      "itemId": "pat.n5.d09.classroom-help",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d09.classroom-help.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de Peticiones de aula: 〜てください antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d09.l07",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1536010",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 問題; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 質問; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 漢字; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 答える; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 授業; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      },
+      {
+        "id": "source.content.1c77981b2654",
+        "title": "temario-02-n5-n4.md#N5-18",
+        "url": "temario-02-n5-n4.md#N5-18",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n5.d09.classroom-help; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d09.l07.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos."
+        ],
+        "itemIds": [
+          "word.n5.d09.mondai",
+          "word.n5.d09.shitsumon",
+          "word.n5.d09.kanji"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d09.mondai.lexical-meaning-retrieval",
+          "obj.word.n5.d09.mondai.written-form-production",
+          "obj.word.n5.d09.mondai.listening-comprehension",
+          "obj.word.n5.d09.shitsumon.lexical-meaning-retrieval",
+          "obj.word.n5.d09.shitsumon.written-form-production",
+          "obj.word.n5.d09.shitsumon.listening-comprehension",
+          "obj.word.n5.d09.kanji.lexical-meaning-retrieval",
+          "obj.word.n5.d09.kanji.written-form-production",
+          "obj.word.n5.d09.kanji.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d09.mondai.1",
+            "itemId": "word.n5.d09.mondai",
+            "context": "この問題があります。",
+            "note": "Hay este problema.",
+            "segments": [
+              "この",
+              "問題",
+              "が",
+              "あります。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d09.shitsumon.1",
+            "itemId": "word.n5.d09.shitsumon",
+            "context": "質問があります。",
+            "note": "Tengo una pregunta.",
+            "segments": [
+              "質問",
+              "が",
+              "あります。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d09.kanji.1",
+            "itemId": "word.n5.d09.kanji",
+            "context": "漢字を読みます。",
+            "note": "Leo kanji.",
+            "segments": [
+              "漢字",
+              "を",
+              "読みます。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d09.l07.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos."
+        ],
+        "itemIds": [
+          "word.n5.d09.kotaeru",
+          "word.n5.d09.jugyou"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d09.kotaeru.lexical-meaning-retrieval",
+          "obj.word.n5.d09.kotaeru.written-form-production",
+          "obj.word.n5.d09.kotaeru.listening-comprehension",
+          "obj.word.n5.d09.jugyou.lexical-meaning-retrieval",
+          "obj.word.n5.d09.jugyou.written-form-production",
+          "obj.word.n5.d09.jugyou.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d09.kotaeru.1",
+            "itemId": "word.n5.d09.kotaeru",
+            "context": "先生に答えます。",
+            "note": "Le respondo al profesor.",
+            "segments": [
+              "先生",
+              "に",
+              "答えます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d09.jugyou.1",
+            "itemId": "word.n5.d09.jugyou",
+            "context": "授業があります。",
+            "note": "Hay clase.",
+            "segments": [
+              "授業",
+              "が",
+              "あります。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d09.l07.grammar.pat.n5.d09.classroom-help",
+        "kind": "explanation",
+        "title": "Peticiones de aula: 〜てください",
+        "paragraphs": [
+          "La forma てください puede acompañar acciones de aula o solicitudes de ayuda.",
+          "La partícula del sustantivo conserva su función: por ejemplo, に en 質問に答える.",
+          "El contenido de la petición depende del verbo y de la partícula; ください no cambia la forma て."
+        ],
+        "itemIds": [
+          "pat.n5.d09.classroom-help"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n5.d09.classroom-help.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n5.d09.classroom-help.1",
+            "itemId": "pat.n5.d09.classroom-help",
+            "context": "質問に答えてください。",
+            "note": "Responda la pregunta, por favor.",
+            "segments": [
+              "質問に答えてください。"
+            ]
+          },
+          {
+            "id": "ex.pat.n5.d09.classroom-help.2",
+            "itemId": "pat.n5.d09.classroom-help",
+            "context": "手紙を読んでください。",
+            "note": "Lea la carta, por favor.",
+            "segments": [
+              "手紙を読んでください。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
