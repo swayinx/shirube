@@ -5,7 +5,7 @@ import type { DidacticUnit, EditorialReview, EditorialReviewScope, Item, Lesson,
 export type * from './catalog';
 
 type CatalogIndex = {
-  schema: 5;
+  schema: 6;
   modalities: Objective['modality'][];
   dimensions: Objective['dimension'][];
   prerequisiteRelations: Objective['prerequisites'][number]['relation'][];
@@ -21,7 +21,7 @@ type CatalogIndex = {
   taskModes: Task['mode'][];
 };
 const catalog = index as CatalogIndex;
-if (catalog.schema !== 5) throw new TypeError('Unsupported generated catalog index.');
+if (catalog.schema !== 6) throw new TypeError('Unsupported generated catalog index.');
 export type DidacticUnitSummary = Omit<DidacticUnit, 'requirements'|'parts'|'cover'|'review'> & {
   parts: Array<Omit<DidacticUnit['parts'][number], 'scope'>>;
   cover: Omit<DidacticUnit['cover'], 'note'>;
@@ -30,35 +30,74 @@ export type DidacticUnitSummary = Omit<DidacticUnit, 'requirements'|'parts'|'cov
 
 const optional = (key: string, value: unknown) => value == null ? {} : { [key]: value };
 const itemIds = catalog.items.map(row => row[0] as string);
-const objectiveIds = catalog.objectives.map(row => row[0] as string);
+const objectiveIds = catalog.objectives.map(row => {
+  const [id, itemIndex, , , dimensionIndex] = row;
+  if (typeof id === 'string') return id;
+  if (id !== null) throw new TypeError('Invalid compact objective ID.');
+  const itemId = itemIds[itemIndex as number];
+  const dimension = catalog.dimensions[dimensionIndex as number];
+  if (!itemId || !dimension) throw new RangeError('Cannot reconstruct compact objective ID.');
+  return `obj.${itemId}.${dimension}`;
+});
 const lessonIds = catalog.lessons.map(row => row[0] as string);
 const unitIds = catalog.didacticUnits.map(row => row[0] as string);
 const itemEntries = catalog.items.map(([id, form, reading, meaning, meanings, forms, type, license, reviewStatus, review, extra]) => ({
   ...(extra as object), id, form, reading, ...optional('meaning', meaning), ...optional('meanings', meanings), ...optional('forms', forms),
   ...optional('type', type), ...optional('license', license),
-  review: review ?? { status: reviewStatus },
+  review: review ?? { status: reviewStatus ?? 'draft' },
 })) as unknown as Array<Item & { reviewStatus?: 'draft' }>;
 const items = itemEntries as Item[];
-const objectiveEntries = catalog.objectives.map(([id, itemIndex, unitIndex, modalityIndex, dimensionIndex, status, prerequisites, reviewStatus, review, supportEditorialIds, editorialId, extra]) => ({
-  ...(extra as object), id, itemId: itemIds[itemIndex as number], unitId: unitIds[unitIndex as number],
-  modality: catalog.modalities[modalityIndex as number], dimension: catalog.dimensions[dimensionIndex as number], status,
+const reasonFor = (code: number, sourceObjectiveIndex: number, targetItemIndex: number): string => {
+  if (code >= 0) {
+    const reason = catalog.prerequisiteReasons[code];
+    if (typeof reason !== 'string') throw new RangeError(`Unknown prerequisite reason: ${code}`);
+    return reason;
+  }
+  const target = items[targetItemIndex];
+  if (!target) throw new RangeError(`Unknown target item for prerequisite reason: ${targetItemIndex}`);
+  switch (code) {
+    case -1: {
+      const sourceIndex = catalog.objectives[sourceObjectiveIndex]?.[1] as number | undefined;
+      const sourceItemId = sourceIndex === undefined ? undefined : itemIds[sourceIndex];
+      if (!sourceItemId) throw new RangeError(`Unknown source objective for prerequisite reason: ${sourceObjectiveIndex}`);
+      return `Recuperar ${sourceItemId} antes de ${target.id}.`;
+    }
+    case -2: return `Presentar el significado de ${target.form} antes de pedir su forma.`;
+    case -3: return `Presentar el significado escrito de ${target.form} antes de recuperar su comprensión auditiva.`;
+    case -4: return `Presentar la estructura de ${target.form} antes de recuperar su comprensión auditiva.`;
+    default: throw new RangeError(`Unknown prerequisite reason template: ${code}`);
+  }
+};
+const objectiveEntries = catalog.objectives.map((row, objectiveIndex) => {
+  const [, itemIndex, unitIndex, modalityIndex, dimensionIndex, status, prerequisites, reviewStatus, review, supportEditorialIds, editorialId, extra] = row;
+  return ({
+  ...(extra as object), id: objectiveIds[objectiveIndex], itemId: itemIds[itemIndex as number], unitId: unitIds[unitIndex as number],
+  modality: catalog.modalities[modalityIndex as number], dimension: catalog.dimensions[dimensionIndex as number], status: status ?? 'draft',
   prerequisites: (prerequisites as unknown[][]).map(([objectiveIndex, prerequisiteModalityIndex, relationIndex, reasonIndex]) => ({
     objectiveId: objectiveIds[objectiveIndex as number], modality: catalog.modalities[prerequisiteModalityIndex as number],
-    relation: catalog.prerequisiteRelations[relationIndex as number], reason: catalog.prerequisiteReasons[reasonIndex as number],
+    relation: catalog.prerequisiteRelations[relationIndex as number], reason: reasonFor(reasonIndex as number, objectiveIndex as number, itemIndex as number),
   })),
-  review: review ?? { status: reviewStatus }, ...optional('supportEditorialIds', supportEditorialIds), ...optional('editorialId', editorialId),
-})) as unknown as Array<Objective & { reviewStatus?: 'draft' }>;
+  review: review ?? { status: reviewStatus ?? 'draft' }, ...optional('supportEditorialIds', supportEditorialIds), ...optional('editorialId', editorialId),
+  });
+}) as unknown as Array<Objective & { reviewStatus?: 'draft' }>;
 const objectives = objectiveEntries as Objective[];
 const lessonSlots = catalog.lessons.map(row => {
   if (row.length === 3) return undefined;
   const [id, reference, title, coverMediaId, introducedIndices, coverTone, tasks, itemIndices, payloadLoading, review, unitIndex, status, artAlias, extra, taskOnlyObjectiveIndices] = row;
   const lessonItemIds = (itemIndices as number[]).map(index => itemIds[index]);
   const taskObjectiveIds = [...(introducedIndices as number[]), ...((taskOnlyObjectiveIndices ?? []) as number[])].map(index => objectiveIds[index]);
+  const taskIdFor = (encoded: unknown, itemIndex: number, kindIndex: number, modeIndex: number) => {
+    if (typeof encoded !== 'string') throw new TypeError(`Invalid compact task ID in ${String(id)}.`);
+    const stem = `${catalog.taskModes[modeIndex]}.${catalog.taskKinds[kindIndex]}.${lessonItemIds[itemIndex]}`;
+    return encoded === '' ? stem : encoded.startsWith('~') ? `${stem}${encoded.slice(1)}` : encoded;
+  };
+  const resolvedCoverMediaId = coverMediaId == null && (extra as { coverStatus?: string } | null)?.coverStatus === 'selected-preview'
+    ? `cover.reference.thematic.${id}` : coverMediaId;
   return ({
-    ...(extra as object), id, reference, title, description: '', ...optional('coverMediaId', coverMediaId),
+    ...(extra as object), id, reference, title, description: '', ...optional('coverMediaId', resolvedCoverMediaId),
     introducedObjectiveIds: (introducedIndices as number[]).map(index => objectiveIds[index]), coverTone,
     tasks: (tasks as unknown[][]).map(([taskId, itemIndex, objectiveIndex, kindIndex, modeIndex, responseSpecIndex, audioRef]) => ({
-      id: taskId, itemId: lessonItemIds[itemIndex as number], objectiveId: taskObjectiveIds[objectiveIndex as number],
+      id: taskIdFor(taskId, itemIndex as number, kindIndex as number, modeIndex as number), itemId: lessonItemIds[itemIndex as number], objectiveId: taskObjectiveIds[objectiveIndex as number],
       kindIndex, modeIndex, responseSpecIndex, ...optional('audioRef', audioRef), payloadLoading: 'deferred' as const,
     })),
     itemIds: lessonItemIds, ...optional('payloadLoading', payloadLoading), ...optional('review', review),
@@ -67,15 +106,18 @@ const lessonSlots = catalog.lessons.map(row => {
 }) as Array<Lesson | undefined>;
 const didacticUnits = catalog.didacticUnits.map(([id, title, coverTone, status, rawParts, lessonIndices, cover, review, payloadLoading, supportObjectiveIndices, extra]) => {
   const parts = rawParts as unknown[][];
+  const coverData = cover as DidacticUnit['cover'];
+  const resolvedCover = coverData.status === 'selected-preview' && coverData.mediaId == null
+    ? { ...coverData, mediaId: `cover.reference.thematic.${id}` } : coverData;
   return ({
-  ...(extra as object), id, title, description: '', coverTone, status,
+  ...(extra as object), id, title, description: '', coverTone, status: status ?? 'draft',
   editorialIds: [...new Set(parts.map(part => part[1] as string))],
   parts: parts.map(([partId, editorialId, sourceHref, _scope, partStatus, partLessonIndices, partExtra]) => ({
     ...(partExtra as object), id: partId, editorialId, sourceHref, status: partStatus,
     lessonIds: (partLessonIndices as number[]).map(index => lessonIds[index]),
   })),
   lessons: (lessonIndices as number[]).map(index => lessonIds[index]),
-  objectiveIds: objectives.filter(objective => objective.unitId === id).map(objective => objective.id), cover, review,
+  objectiveIds: objectives.filter(objective => objective.unitId === id).map(objective => objective.id), cover: resolvedCover, review,
   ...optional('payloadLoading', payloadLoading),
   ...optional('supportObjectiveIds', supportObjectiveIndices == null ? undefined : (supportObjectiveIndices as number[]).map(index => objectiveIds[index])),
   });

@@ -1,13 +1,11 @@
 # PERF-01 · Índice didáctico ligero y carga de contenido
 
-**Estado (2026-10-19, F2-T7 completada; cierre de fase en auditoría T8):** el índice
-está en esquema 5. Las exclusiones del repaso transversal se compactan por
-objetivo, para admitir unidades con objetivos auditivos exentos y objetivos
-escritos repasables. `npm run build:ui` y `npm run build` pasan; la entrada pesa
-**185.685/204.800 bytes gzip**, +5.389 frente al corte F2-T6. Pasa el techo
-absoluto, pero incumple la salida de Fase 2 («el peso de entrada no crece»); la
-auditoría T8 debe dejar explícito que Fase 3 no se abre. Vite avisa de chunks
->500 kB y de un import dinámico ineficaz.
+**Estado (2026-10-19, F2-T9 completada; F2-T8 pendiente de cierre):** el índice
+está en esquema 6. El build con D01 mide **180.292/180.296 bytes gzip**; cumple
+el objetivo de no crecimiento frente a F2-T6 por 4 bytes y deja margen de 24.508
+al techo de 204.800. El runtime reconstruye el contrato y enlaza las cuatro
+portadas D01 al recorrido. `build:ui`, validadores focales y build completo pasan.
+Vite mantiene avisos no bloqueantes de chunks >500 kB e import dinámico ineficaz.
 
 **Estado histórico (2026-10-19, F2-T4 comprobada):** en esquema 4, `audioRef`
 se serializaba solo en las tareas auditivas y no agregaba ranuras `null` a las
@@ -131,6 +129,16 @@ autoritativo por consumidores runtime. Una carga de ID ausente devuelve
 igual que ante fallo de hash/módulo, y conserva la sesión. `check:lesson-payloads`
 verifica ese caso para evitar carga indefinida.
 
+El esquema 6 añade compactaciones con rehidratación en `catalog-runtime.ts`:
+las cuatro razones estándar de prerrequisito usan códigos `-1` a `-4` y vuelven
+a su texto exacto; los IDs canónicos de objetivo se derivan de ítem y dimensión;
+los IDs de tarea guardan solo su sufijo cuando coinciden con modo/tipo/ítem; y
+los defaults opcionales se omiten de las tuplas. Para una portada seleccionada,
+el índice omite el `mediaId` redundante cuando coincide con
+`cover.reference.thematic.<targetId>` y lo reconstruye desde el destino. Los
+IDs personalizados conservan su valor literal. `check:lesson-payloads` verifica
+integridad, orden, IDs, hashes y referencias después de rehidratar.
+
 ## Fuente y derivados
 
 `fundamentals-batch.json` sigue siendo la fuente editable completa. El generador
@@ -195,6 +203,18 @@ con el validador de enseñanza para cada lección.
    conserva su guardia de autoría.
 
 ## Evidencia y límites
+
+**F2-T9, esquema 6 y portadas enlazadas (2026-10-19):** `npm run build:ui` y
+`npm run build` pasan; la entrada inicial mide **180.292/204.800 bytes gzip** y
+queda 4 bytes bajo el límite de cierre de Fase 2 (180.296). El índice conserva
+los 162 IDs previos y el orden de repasos; `check:course-route` confirma que el
+panorama y las tres escenas D01 llegan a sus destinos mediante ID. `check:covers`
+verifica 35 SVG y 85 originales; hay 35/163 destinos asignados y 128 pendientes.
+El PNG `output/cover-sheets/d01-pilot.png` se inspeccionó a tamaños de unidad y
+miniatura con temas claro/oscuro; es revisión técnica, no aprobación didáctica
+humana. El checker informa 122 medios, 71 archivos con hash válido, 51 propuestas
+pendientes y cero publicables. D01 sigue en borrador y bloqueado por requisitos/
+revisión; las cubiertas no cambian esa elegibilidad. Vite conserva sus dos avisos.
 
 **F2-T7, esquema 5 (2026-10-19):** `scripts/generate-lesson-payloads.mjs`
 emite `globalReviewExcludedObjectiveIndices`; `src/course/catalog-runtime.ts`

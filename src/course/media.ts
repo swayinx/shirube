@@ -1,4 +1,5 @@
 import catalog from './media-runtime.json';
+import courseIndex from './lesson-payloads/catalog-index.json';
 
 export type MediaReview = { status: 'pending' | 'checked' | 'approved' | 'rejected' | 'not-required'; reviewer?: string; reviewedAt?: string; scope?: string; note?: string };
 export type CourseMedia = {
@@ -14,7 +15,7 @@ export type CourseMedia = {
   alt?: string;
   /** IDs exactos de unidades o lecciones que reciben esta obra como cubierta propia. */
   coverFor?: string[];
-  semantic?: { planId:string; itemIds:string[]; relation:'unit-overview'|'kana-detail'|'lexical-scene'; note:string };
+  semantic?: { planId:string; itemIds:string[]; relation:'unit-overview'|'kana-detail'|'lexical-scene'|'pattern-scene'; note:string };
   derivedFrom?: string[];
   objective?: { id: string; statement: string };
   /** Ítems del curso a los que pertenece este modelo; se guarda en el medio para evitar listas paralelas. */
@@ -41,7 +42,48 @@ export type AudioProduction = {
 export type MediaPurpose = 'decorative-cover' | 'course-cover' | 'didactic' | 'teaching-audio' | 'listening-practice-unverified' | 'listening-model';
 export type MediaAccess = 'preview' | 'published';
 
-export const mediaResources = catalog.resources as CourseMedia[];
+type CompactMediaCatalog = {
+  resources: Array<Omit<CourseMedia, 'id'|'kind'|'status'|'file'|'mimeType'|'source'|'license'|'decorative'|'coverFor'|'semantic'|'uses'|'reviews'> &
+    Partial<Pick<CourseMedia, 'id'|'kind'|'status'|'file'|'mimeType'|'source'|'license'|'decorative'|'coverFor'|'uses'|'reviews'>> & {
+      semantic?: Omit<NonNullable<CourseMedia['semantic']>, 'itemIds'> & { itemIds?: string[] };
+      semanticItemIndices?: number[];
+      coverAttributionIndex?: number;
+      coverLicenseIndex?: number;
+      coverSourceUrlIndex?: number;
+    }>;
+  coverAttributions?: Array<[provider: string, creator: string]>;
+  coverLicenses?: Array<CourseMedia['license']>;
+  coverSourceUrls?: string[];
+};
+const compactCatalog = catalog as unknown as CompactMediaCatalog;
+export const mediaResources: CourseMedia[] = compactCatalog.resources.map(({ coverAttributionIndex, coverLicenseIndex, coverSourceUrlIndex, ...media }) => {
+  const semanticItemIndices = (media as typeof media & { semanticItemIndices?: number[] }).semanticItemIndices;
+  delete (media as typeof media & { semanticItemIndices?: number[] }).semanticItemIndices;
+  if (coverAttributionIndex === undefined && coverLicenseIndex === undefined && coverSourceUrlIndex === undefined && semanticItemIndices === undefined) return media as CourseMedia;
+  const attribution = compactCatalog.coverAttributions?.[coverAttributionIndex ?? -1];
+  const license = compactCatalog.coverLicenses?.[coverLicenseIndex ?? -1];
+  const sourceUrl = compactCatalog.coverSourceUrls?.[coverSourceUrlIndex ?? -1];
+  const planId = media.semantic?.planId;
+  if (!attribution || license === undefined || !sourceUrl || !planId || !media.alt || !semanticItemIndices) throw new TypeError(`Incomplete compact cover attribution: ${media.id}`);
+  const targetId = planId.replace(/^thematic\./, '');
+  const semanticItemIds = semanticItemIndices.map(index => courseIndex.items[index]?.[0]);
+  if (semanticItemIds.some(id => typeof id !== 'string')) throw new RangeError(`Unknown compact cover item for ${planId}`);
+  return {
+    ...media,
+    id: media.id ?? `cover.reference.${planId}`,
+    kind: media.kind ?? 'image',
+    status: media.status ?? 'available',
+    file: `prototipo-ui/assets/course-covers/${planId}.svg`,
+    mimeType: media.mimeType ?? 'image/svg+xml',
+    source: { provider: attribution[0], creator: attribution[1], url: sourceUrl, title: media.alt, workId: `shirube-composition:${planId}` },
+    decorative: false,
+    coverFor: [targetId],
+    semantic: { ...media.semantic, itemIds: semanticItemIds as string[] } as CourseMedia['semantic'],
+    uses: ['course-cover'],
+    reviews: { asset: { status: 'checked' }, didactic: { status: 'pending' } },
+    license,
+  };
+});
 
 /** Candidatos declarados para enseñanza de un ítem; conserva los planned para que la UI explique la falta de audio. */
 export function teachingAudioForItem(itemId: string): CourseMedia[] {
