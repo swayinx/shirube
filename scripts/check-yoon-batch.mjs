@@ -25,7 +25,14 @@ try {
     const modalities = new Set(source.objectives.filter(objective => objective.unitId === unit.id).map(objective => objective.modality));
     for (const requirement of unit.requirements) assert.equal(requirement.status === 'present-demo', modalities.has(requirement.modality), `${unit.id}: modalidad evaluada y declaración coinciden`);
   }
-  assert.ok(catalog.didacticUnits.filter(unit => unit.id.startsWith('ud.fund.hiragana.yoon-')).every(unit => unit.cover.status === 'pending-selection' && !unit.cover.mediaId));
+  for (let index = 1; index <= 6; index += 1) {
+    const unit = catalog.didacticUnits.find(entry => entry.id === `ud.fund.hiragana.yoon-f06-${index}`);
+    assert.equal(unit.cover.status, 'selected-preview');
+    assert.equal(unit.cover.mediaId, `cover.reference.thematic.ud.fund.hiragana.yoon-f06-${index}`);
+  }
+  const yoonContrastUnit = catalog.didacticUnits.find(entry => entry.id === 'ud.fund.hiragana.yoon-f06-7');
+  assert.equal(yoonContrastUnit.cover.status, 'pending-selection');
+  assert.equal(yoonContrastUnit.cover.mediaId, undefined);
   assert.ok(source.lessons.every(lesson => lesson.status === 'draft' && !lesson.coverMediaId));
   assert.ok(source.sourceRefs.every(ref => ref.accessedAt === '2026-10-17'));
   const lexical = source.items.filter(item => item.id.startsWith('word.'));
@@ -124,5 +131,5 @@ try {
   const published = eligibility.eligibilityForLesson(f66.id,session.freshSession(),{access:'published'});
   assert.equal(published.eligible,false,'Contenido draft bloqueado en acceso publicado.');
   assert.ok(published.reasons.some(reason=>reason.includes('Publicación bloqueada')));
-  process.stdout.write(`${JSON.stringify({...report.counts,parts:7,legacy:'stable',forms:33,conceptualQuestions:9,reachability:'ok',review:'generated with declared answers',published:'blocked',covers:'pending'},null,2)}\n`);
+  process.stdout.write(`${JSON.stringify({...report.counts,parts:7,legacy:'stable',forms:33,conceptualQuestions:9,reachability:'ok',review:'generated with declared answers',published:'blocked',covers:'6/7 unit previews and 7/8 lesson scenes assigned'},null,2)}\n`);
 } finally { await server.close(); }

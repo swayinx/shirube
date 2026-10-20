@@ -40,8 +40,9 @@ const lightTheme = themes.find(theme => theme.scheme === 'light');
 const darkTheme = themes.find(theme => theme.scheme === 'dark');
 if (!lightTheme || !darkTheme) throw new Error('La hoja requiere al menos un tema claro y uno oscuro.');
 const esc = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
-const cellWidth = 350, rowHeight = 300, titleHeight = 52;
-const width = cellWidth*4, height = titleHeight+covers.length*rowHeight;
+const cellWidth = 350, rowHeight = 300, titleHeight = 52, coverColumns = 2;
+const coverWidth = cellWidth*4;
+const width = coverWidth*coverColumns, height = titleHeight+Math.ceil(covers.length/coverColumns)*rowHeight;
 const cells = [];
 const coverDir = path.join(root, 'prototipo-ui/assets/course-covers');
 for (const [index, cover] of covers.entries()) {
@@ -49,11 +50,12 @@ for (const [index, cover] of covers.entries()) {
   const embeddedSvg = (await readFile(file)).toString('base64'); // inline: librsvg does not load linked local SVGs
   const tone = coverTones.get(cover.targetId);
   if (!tone) throw new Error(`Falta coverTone para ${cover.targetId}.`);
-  const y = titleHeight+index*rowHeight;
-  cells.push(`<text x="10" y="${y+16}" font-family="sans-serif" font-size="10">${esc(cover.targetId)}</text>`);
-  cells.push(`<text x="10" y="${y+35}" font-family="sans-serif" font-size="13" font-weight="bold">${esc(titles.get(cover.targetId) ?? cover.targetId)}</text>`);
+  const groupX = (index%coverColumns)*coverWidth;
+  const y = titleHeight+Math.floor(index/coverColumns)*rowHeight;
+  cells.push(`<text x="${groupX+10}" y="${y+16}" font-family="sans-serif" font-size="10">${esc(cover.targetId)}</text>`);
+  cells.push(`<text x="${groupX+10}" y="${y+35}" font-family="sans-serif" font-size="13" font-weight="bold">${esc(titles.get(cover.targetId) ?? cover.targetId)}</text>`);
   for (let mode=0;mode<4;mode++) {
-    const x = mode*cellWidth+5;
+    const x = groupX+mode*cellWidth+5;
     const dark = mode>=2;
     const theme = dark ? darkTheme : lightTheme;
     const miniature = mode===1 || mode===3;

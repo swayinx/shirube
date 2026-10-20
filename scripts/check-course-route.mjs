@@ -69,7 +69,18 @@ try {
     assert.ok(unit.lessons.find(lesson => lesson.id === row));
     assert.ok(unit.lessons.find(lesson => lesson.id === application));
   }
-  assert.equal(fresh.units.slice(3).flatMap(unit => unit.unit.cover.mediaId ? [unit.unit.cover.mediaId] : []).length, 9, 'Las ocho unidades previas y el panorama D01 tienen preview propio asociado.');
+  const coverByTarget = new Map((contentBatchArtifact.coverAssignments ?? []).map(cover => [cover.targetId, cover.mediaId]));
+  const coverNoteByTarget = new Map((contentBatchArtifact.coverAssignments ?? []).map(cover => [cover.targetId, cover.note]));
+  for (const entry of fresh.units) {
+    const expectedMediaId = coverByTarget.get(entry.unit.id);
+    assert.equal(entry.unit.cover.status, expectedMediaId ? 'selected-preview' : 'pending-selection', `${entry.unit.id}: estado de portada según cover-plan.json`);
+    assert.equal(entry.unit.cover.mediaId, expectedMediaId, `${entry.unit.id}: portada seleccionada según cover-plan.json`);
+  }
+  assert.equal(fresh.units.slice(3).flatMap(unit => unit.unit.cover.mediaId ? [unit.unit.cover.mediaId] : []).length,
+    fresh.units.slice(3).filter(unit => coverByTarget.has(unit.unit.id)).length, 'Cada unidad seleccionada del curso proyecta su propia portada.');
+  for (const lesson of catalog.lessons.filter(lesson => !lesson.review && coverByTarget.has(lesson.id))) {
+    assert.equal(lesson.coverMediaId, coverByTarget.get(lesson.id), `${lesson.id}: portada de lección según cover-plan.json`);
+  }
 
   const covers = fresh.units.map(unit => unit.unit.cover);
   assert.deepEqual(covers.slice(0, 3).map(cover => cover.mediaId), [
@@ -79,8 +90,8 @@ try {
   ]);
   assert.ok(covers.slice(0, 11).every(cover => cover.status === 'selected-preview' && cover.unique && !('note' in cover)));
   const coverNotes = await Promise.all(fresh.units.slice(0, 11).map(unit => loadUnitNotes(unit.unit.id).then(notes => notes.coverNote)));
-  assert.ok(coverNotes.every(note => /vista previa/u.test(note)), 'Las notas de portada se conservan en la proyección diferida por unidad.');
-  assert.ok(fresh.units.slice(11).filter(unit => unit.unit.id !== 'ud.n5.d01.katakana-usos').every(unit => unit.unit.cover.status === 'pending-selection' && unit.unit.cover.unique && !unit.unit.cover.mediaId), 'El resto del lote mantiene portadas pendientes sin relleno.');
+  assert.deepEqual(coverNotes, fresh.units.slice(0, 11).map(unit => coverNoteByTarget.get(unit.unit.id)), 'Las notas de portada conservan el plan en la proyección diferida por unidad.');
+  assert.ok(fresh.units.slice(11).filter(unit => !coverByTarget.has(unit.unit.id)).every(unit => unit.unit.cover.status === 'pending-selection' && unit.unit.cover.unique && !unit.unit.cover.mediaId), 'Las unidades sin selección mantienen portadas pendientes sin relleno.');
   const d01Route = fresh.units.find(unit => unit.unit.id === 'ud.n5.d01.katakana-usos');
   assert.equal(d01Route?.unit.cover.mediaId, 'cover.reference.thematic.ud.n5.d01.katakana-usos');
   assert.deepEqual(d01Route?.lessons.map(lesson => lesson.coverMediaId), [
@@ -107,7 +118,8 @@ try {
   const kRecoveryUnit = fresh.units.find(unit => unit.unit.id === 'ud.fund.hiragana.k-recovery');
   assert.deepEqual(kRecoveryUnit.unit.lessons, ['curriculum.hiragana.k-recovery']);
   assert.deepEqual(kRecoveryUnit.unit.supportObjectiveIds, ['obj.kana.ka.kana-decoding','obj.kana.ki.kana-decoding','obj.kana.ku.kana-decoding','obj.kana.ke.kana-decoding']);
-  assert.equal(kRecoveryUnit.unit.cover.status, 'pending-selection');
+  assert.equal(kRecoveryUnit.unit.cover.status, 'selected-preview');
+  assert.equal(kRecoveryUnit.unit.cover.mediaId, 'cover.reference.thematic.ud.fund.hiragana.k-recovery');
   assert.equal(kRecoveryUnit.lessons[0].title, 'か・き・く・け: signos y lectura');
   assert.deepEqual(catalog.lessons.find(lesson => lesson.id === 'curriculum.hiragana.k-recovery').tasks.map(task => task.mode), ['guided','independent','guided','independent','guided','independent','guided','independent']);
   const koUnit = fresh.units.find(unit => unit.unit.id === 'ud.fund.hiragana.k-ko-recovery');

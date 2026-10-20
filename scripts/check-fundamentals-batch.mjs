@@ -138,7 +138,8 @@ try {
   assert.deepEqual(kUnit.objectiveIds, []);
   assert.deepEqual(kUnit.supportObjectiveIds, ['obj.kana.ka.kana-decoding', 'obj.kana.ki.kana-decoding', 'obj.kana.ku.kana-decoding', 'obj.kana.ke.kana-decoding']);
   assert.deepEqual(kUnit.parts.flatMap(part => part.lessonIds), [kLessonIdReal]);
-  assert.equal(kUnit.cover.status, 'pending-selection');
+  assert.equal(kUnit.cover.status, 'selected-preview');
+  assert.equal(kUnit.cover.mediaId, 'cover.reference.thematic.ud.fund.hiragana.k-recovery');
   assert.equal(eligibility.eligibilityForLesson(kLessonIdReal, progress, { access: 'preview' }).eligible, true,
     'La recuperación focal de か・き・く・け es elegible con los prerrequisitos alcanzables.');
 
@@ -159,7 +160,7 @@ try {
     n5MeaningPrerequisite: nihongoObjective.prerequisites.find(edge => edge.objectiveId === goObjective.id),
     n5Gates: n5Gate.map(({ reference, lessonId, eligibility: result }) => ({ reference, lessonId, blocked: !result.eligible, missingPrerequisiteCount: result.missingPrerequisites.length })),
   };
-  process.stdout.write(`${JSON.stringify({ ...report.counts, globalKana: kanaItems.length, legacyIdsAndIndexes: 'preserved', sessionVersion: emptyProfile.version, originalRowsPrefix: 's/t/n/h/m/y/r/w', added: { unit: 'ud.fund.hiragana.k-recovery', lesson: kLessonIdReal, units: 1, lessons: 1, tasks: kLesson.tasks.length, reusedObjectiveIds: kLesson.introducedObjectiveIds, newObjectiveNodes: 0, newItems: 0, cover: 'pending' }, recoveryMap, independentKUnlocksGRowWithoutDemo: 'ok', koLessonEligibility: 'ok', independentKoUnlocksGRow: 'ok', aliases: 'declarative-only', rowToApplicationReachability: 'ok', review: 'draft' }, null, 2)}\n`);
+  process.stdout.write(`${JSON.stringify({ ...report.counts, globalKana: kanaItems.length, legacyIdsAndIndexes: 'preserved', sessionVersion: emptyProfile.version, originalRowsPrefix: 's/t/n/h/m/y/r/w', added: { unit: 'ud.fund.hiragana.k-recovery', lesson: kLessonIdReal, units: 1, lessons: 1, tasks: kLesson.tasks.length, reusedObjectiveIds: kLesson.introducedObjectiveIds, newObjectiveNodes: 0, newItems: 0, cover: 'selected-preview' }, recoveryMap, independentKUnlocksGRowWithoutDemo: 'ok', koLessonEligibility: 'ok', independentKoUnlocksGRow: 'ok', aliases: 'declarative-only', rowToApplicationReachability: 'ok', review: 'draft' }, null, 2)}\n`);
 } finally {
   await server.close();
 }

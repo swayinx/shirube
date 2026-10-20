@@ -516,7 +516,18 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
     });
   }
   return {
-    artifact: { schema: 1, items: itemRows, objectives: objectiveRows, lessons: lessonRows, units: unitRows, teachingPlans, learningPathLessonIds },
+    artifact: {
+      schema: 1,
+      items: itemRows,
+      objectives: objectiveRows,
+      lessons: lessonRows,
+      units: unitRows,
+      teachingPlans,
+      learningPathLessonIds,
+      coverAssignments: coverPlan.covers
+        .filter(cover => cover.status === 'selected')
+        .map(({ id, targetId, note }) => ({ targetId, mediaId: `cover.reference.${id}`, note })),
+    },
     coverPlan: { ...coverPlan, covers: [...coverPlan.covers, ...pendingCovers] },
   };
 }
@@ -588,6 +599,9 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
     assert.deepEqual(projection.coverPlan.covers.find(cover => cover.targetId === selected.targetId), selected,
       `regenerar debe conservar la portada seleccionada ${selected.targetId}`);
   }
+  assert.deepEqual(projection.artifact.coverAssignments, coverPlan.covers
+    .filter(cover => cover.status === 'selected')
+    .map(({ id, targetId, note }) => ({ targetId, mediaId: `cover.reference.${id}`, note })));
 
   const originalArtifact = await readFile(artifactPath, 'utf8');
   const originalCoverPlan = await readFile(coverPlanPath, 'utf8');

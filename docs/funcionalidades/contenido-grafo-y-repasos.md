@@ -67,6 +67,11 @@ referenciados con `reusesCanonicalItemId` se reutilizan sin duplicar ítem ni
 objetivos. Las fuentes transfieren al plan `accessedAt` declarado por la tabla;
 el generador no asigna la fecha actual.
 
+El artefacto también lleva una proyección compacta de `coverAssignments` para
+todas las entradas `selected` de `src/course/cover-plan.json`. `catalog.ts` la
+aplica a los destinos estáticos y generados después de ensamblar el catálogo;
+el plan sigue siendo la única fuente de selección.
+
 **Tareas, repasos y portadas.** Cada lección léxica con entradas requiere 5–7
 palabras y dos pasos de enseñanza. Cada palabra nueva obtiene una tarea guiada
 de significado, dos recuperaciones independientes de significado y dos de forma
