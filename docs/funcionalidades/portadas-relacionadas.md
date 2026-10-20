@@ -1,6 +1,6 @@
 # VIS-02 — Portadas relacionadas con el contenido
 
-- **Finalidad y estado:** registrar y validar que la portada propia de cada unidad y subunidad curricular esté asociada a contenido real. Tras completar D03, el plan cubre 190 destinos (57 unidades + 133 lecciones curriculares; excluye repasos): 149 seleccionados y 41 pendientes con razón registrada. La asociación es explícita y verificable por IDs. No determina por sí sola que la imagen sea pedagógicamente adecuada. Las ilustraciones continúan en vista previa hasta revisión humana.
+- **Finalidad y estado:** registrar y validar que la portada propia de cada unidad y subunidad curricular esté asociada a contenido real. Al cierre de D07, el plan cubre 233 destinos (61 unidades + 172 lecciones curriculares; excluye repasos): 192 seleccionados y 41 pendientes con razón registrada. La asociación es explícita y verificable por IDs. No determina por sí sola que la imagen sea pedagógicamente adecuada. Las ilustraciones continúan en vista previa hasta revisión humana.
 - **Contrato:** `src/course/cover-plan.json` usa `shirube.cover-plan.v1` y contiene una entrada por destino, con `id`, `targetId`, `kind`, listas de kana/patrones/palabras y `note`. Los tipos son `unit-overview`, `kana-detail`, `lexical-scene` y `pattern-scene`. El plan cubre exactamente unidades y lecciones curriculares; los repasos no reciben cubiertas. Un panorama mixto puede combinar glifos enseñados y referentes léxicos de la unidad; las escenas de patrón vinculan estructuras y, si corresponde, palabras enseñadas. No se permite decoración de relleno.
 - **Relación con medios:** cada recurso de cubierta declara `coverFor: [targetId]` y `semantic: { planId, itemIds, relation, note }`. `planId` corresponde al ID del plan; `itemIds` enumera exactamente los IDs de contenido relacionados; `relation` coincide con `kind`, y `note` con la nota editorial. Una obra/archivo/hash no puede reutilizarse entre destinos. Los medios sin semántica, con referencias ajenas al contenido, o procedentes de Open Doodles no satisfacen el contrato de cubierta relacionada. No se añade aprobación, revisión lingüística ni licencia por pasar el checker.
 - **Fuente responsable:** `src/course/cover-plan.json` declara los objetivos de cada imagen; `src/course/catalog.ts` aporta las unidades, lecciones y los ítems disponibles; `src/course/media-catalog.json` registra recursos y procedencia. El checker no accede a sesión ni a UI. No intenta inferir significado desde una ilustración o su nombre de archivo.
@@ -88,3 +88,16 @@ amistades y pertenencias; las tres siguen bajo requisitos y revisión, sin respu
 registradas. `check:covers` confirma 149/190 asignaciones y 41 pendientes
 justificados. Es inspección técnica; revisión humana lingüística/didáctica y
 publicación siguen pendientes.
+
+**D07 (2026-10-20):** se seleccionó y generó una cubierta propia para la unidad y
+nueve para las lecciones de desplazamientos, estaciones y compañía. La hoja
+[`d07-desplazamientos-estaciones.png`](../../output/cover-sheets/d07-desplazamientos-estaciones.png)
+se inspeccionó en claro/oscuro y en tarjetas/miniaturas: los medios de transporte,
+mapas, señales, acciones de estación, compañía y viaje corresponden a los IDs de
+contenido de cada destino y las composiciones no se repiten. Se añadió el icono
+OpenMoji de estación `1F689`; al regenerar, la escena anterior de estación D02
+dejó de usar el pictograma genérico de tren. `check:covers` confirma 192/233
+asignaciones y 41 pendientes justificados; `check:media` valida los archivos y
+procedencias técnicas. Chromium mostró L01, L02, L03, L04 y L06 con gates, sin
+respuestas registradas. La inspección es técnica, no aprobación humana; derechos,
+adecuación didáctica/lingüística y publicación siguen pendientes.

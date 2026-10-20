@@ -1,0 +1,1682 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d07.l06",
+  "lessonContent": {
+    "intro": "Ubica una calle, una intersección y un semáforo en un mapa sencillo.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d07.michi",
+      "form": "道",
+      "reading": "みち",
+      "meaning": "camino; calle",
+      "meanings": [
+        "camino; calle"
+      ],
+      "forms": [
+        "みち"
+      ],
+      "context": "Puede referirse a una calle o a un camino, según el contexto.",
+      "source": "JMdict:1454080 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.chizu",
+      "form": "地図",
+      "reading": "ちず",
+      "meaning": "mapa",
+      "meanings": [
+        "mapa"
+      ],
+      "forms": [
+        "ちず"
+      ],
+      "context": "Representación gráfica de un lugar o una zona.",
+      "source": "JMdict:1421290 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.kousaten",
+      "form": "交差点",
+      "reading": "こうさてん",
+      "meaning": "intersección; cruce",
+      "meanings": [
+        "intersección; cruce"
+      ],
+      "forms": [
+        "こうさてん"
+      ],
+      "context": "Punto donde se cruzan calles o caminos.",
+      "source": "JMdict:1592970 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.shingou",
+      "form": "信号",
+      "reading": "しんごう",
+      "meaning": "semáforo; señal",
+      "meanings": [
+        "semáforo; señal"
+      ],
+      "forms": [
+        "しんごう"
+      ],
+      "context": "En esta unidad se prioriza el sentido de semáforo vial.",
+      "source": "JMdict:1359240 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.magaru",
+      "form": "曲がる",
+      "reading": "まがる",
+      "meaning": "girar; doblar",
+      "meanings": [
+        "girar; doblar"
+      ],
+      "forms": [
+        "まがる"
+      ],
+      "context": "Cambiar de dirección en un cruce o al seguir una ruta.",
+      "source": "JMdict:1239730 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "pat.n5.d07.action-place-de-location-ni",
+      "form": "Lugar de acción で／ubicación に",
+      "reading": "えきでちずをみます",
+      "meaning": "Distinguir el lugar donde ocurre una acción de la ubicación estática de algo.",
+      "context": "Lugar de una acción + で; lugar donde algo existe o se encuentra + に, seguido de あります／います.",
+      "source": "temario-02-n5-n4.md#N5-10",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d07.michi.meaning.guided",
+      "itemId": "word.n5.d07.michi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.michi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 道 y escribe su significado.",
+      "stimulus": "道",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.michi.meaning.isolated",
+      "itemId": "word.n5.d07.michi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.michi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 道.",
+      "stimulus": "道",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.michi.meaning.context",
+      "itemId": "word.n5.d07.michi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.michi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "道はここです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.michi.form.gloss",
+      "itemId": "word.n5.d07.michi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.michi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "camino; calle",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.michi.form.context",
+      "itemId": "word.n5.d07.michi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.michi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "道はここです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.michi.listening.word",
+      "itemId": "word.n5.d07.michi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.michi.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.michi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "camino; calle"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.michi.listening.example.ex.word.n5.d07.michi.1",
+      "itemId": "word.n5.d07.michi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.michi.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.michi.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "El camino está aquí."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.chizu.meaning.guided",
+      "itemId": "word.n5.d07.chizu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.chizu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 地図 y escribe su significado.",
+      "stimulus": "地図",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.chizu.meaning.isolated",
+      "itemId": "word.n5.d07.chizu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.chizu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 地図.",
+      "stimulus": "地図",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.chizu.meaning.context",
+      "itemId": "word.n5.d07.chizu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.chizu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "地図を見ます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.chizu.form.gloss",
+      "itemId": "word.n5.d07.chizu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.chizu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "mapa",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.chizu.form.context",
+      "itemId": "word.n5.d07.chizu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.chizu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "地図を見ます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.chizu.listening.word",
+      "itemId": "word.n5.d07.chizu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.chizu.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.chizu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "mapa"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.chizu.listening.example.ex.word.n5.d07.chizu.1",
+      "itemId": "word.n5.d07.chizu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.chizu.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.chizu.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Miro el mapa."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kousaten.meaning.guided",
+      "itemId": "word.n5.d07.kousaten",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.kousaten.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 交差点 y escribe su significado.",
+      "stimulus": "交差点",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kousaten.meaning.isolated",
+      "itemId": "word.n5.d07.kousaten",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kousaten.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 交差点.",
+      "stimulus": "交差点",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kousaten.meaning.context",
+      "itemId": "word.n5.d07.kousaten",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kousaten.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "交差点はどこですか。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kousaten.form.gloss",
+      "itemId": "word.n5.d07.kousaten",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kousaten.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "intersección; cruce",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kousaten.form.context",
+      "itemId": "word.n5.d07.kousaten",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kousaten.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "交差点はどこですか。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kousaten.listening.word",
+      "itemId": "word.n5.d07.kousaten",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kousaten.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.kousaten",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "intersección; cruce"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kousaten.listening.example.ex.word.n5.d07.kousaten.1",
+      "itemId": "word.n5.d07.kousaten",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kousaten.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.kousaten.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "¿Dónde está la intersección?"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.shingou.meaning.guided",
+      "itemId": "word.n5.d07.shingou",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.shingou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 信号 y escribe su significado.",
+      "stimulus": "信号",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.shingou.meaning.isolated",
+      "itemId": "word.n5.d07.shingou",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.shingou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 信号.",
+      "stimulus": "信号",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.shingou.meaning.context",
+      "itemId": "word.n5.d07.shingou",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.shingou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "信号を見ます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.shingou.form.gloss",
+      "itemId": "word.n5.d07.shingou",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.shingou.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "semáforo; señal",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.shingou.form.context",
+      "itemId": "word.n5.d07.shingou",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.shingou.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "信号を見ます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.shingou.listening.word",
+      "itemId": "word.n5.d07.shingou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.shingou.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.shingou",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "semáforo; señal"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.shingou.listening.example.ex.word.n5.d07.shingou.1",
+      "itemId": "word.n5.d07.shingou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.shingou.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.shingou.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Miro el semáforo."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.magaru.meaning.guided",
+      "itemId": "word.n5.d07.magaru",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.magaru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 曲がる y escribe su significado.",
+      "stimulus": "曲がる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.magaru.meaning.isolated",
+      "itemId": "word.n5.d07.magaru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.magaru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 曲がる.",
+      "stimulus": "曲がる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.magaru.meaning.context",
+      "itemId": "word.n5.d07.magaru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.magaru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "ここで曲がります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.magaru.form.gloss",
+      "itemId": "word.n5.d07.magaru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.magaru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "girar; doblar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.magaru.form.context",
+      "itemId": "word.n5.d07.magaru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.magaru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "ここで曲がります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.magaru.listening.word",
+      "itemId": "word.n5.d07.magaru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.magaru.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.magaru",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "girar; doblar"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.magaru.listening.example.ex.word.n5.d07.magaru.1",
+      "itemId": "word.n5.d07.magaru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.magaru.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.magaru.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Giro aquí."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d07.action-place-de-location-ni.guided",
+      "itemId": "pat.n5.d07.action-place-de-location-ni",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n5.d07.action-place-de-location-ni.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Di que miras un mapa en la estación.",
+      "stimulus": "Miro un mapa en la estación.",
+      "acceptedAnswers": [
+        "えきでちずをみます"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d07.action-place-de-location-ni.independent.1",
+      "itemId": "pat.n5.d07.action-place-de-location-ni",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.action-place-de-location-ni.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Di que hay una persona en la escuela.",
+      "stimulus": "Hay una persona en la escuela.",
+      "acceptedAnswers": [
+        "がっこうにひとがいます"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d07.action-place-de-location-ni.independent.2",
+      "itemId": "pat.n5.d07.action-place-de-location-ni",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.action-place-de-location-ni.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Di que estudio en la escuela.",
+      "stimulus": "Estudio en la escuela.",
+      "acceptedAnswers": [
+        "がっこうでべんきょうします"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d07.action-place-de-location-ni.listening.pattern",
+      "itemId": "pat.n5.d07.action-place-de-location-ni",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.action-place-de-location-ni.listening-comprehension",
+      "audioRef": "audio.n5.d07.pattern.action-place-de-location-ni",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el patrón y escribe qué expresa en español.",
+      "acceptedAnswers": [
+        "Distinguir el lugar donde ocurre una acción de la ubicación estática de algo."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d07.action-place-de-location-ni.listening.example.ex.pat.n5.d07.action-place-de-location-ni.1",
+      "itemId": "pat.n5.d07.action-place-de-location-ni",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.action-place-de-location-ni.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.pattern.action-place-de-location-ni.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Miro un mapa en la estación."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d07.action-place-de-location-ni.listening.example.ex.pat.n5.d07.action-place-de-location-ni.2",
+      "itemId": "pat.n5.d07.action-place-de-location-ni",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.action-place-de-location-ni.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.pattern.action-place-de-location-ni.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Hay personas en la escuela."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d07.michi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.michi",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.koko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.koko antes de word.n5.d07.michi."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d07.michi."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d07.michi."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d07.michi."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d07.michi."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.michi."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.michi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.michi.written-form-production",
+      "itemId": "word.n5.d07.michi",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.michi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 道 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.michi.listening-comprehension",
+      "itemId": "word.n5.d07.michi",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.michi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 道 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.chizu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.chizu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.miru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.miru antes de word.n5.d07.chizu."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d07.chizu."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zu antes de word.n5.d07.chizu."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d07.chizu."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d07.chizu."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.chizu."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.chizu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.chizu.written-form-production",
+      "itemId": "word.n5.d07.chizu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.chizu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 地図 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.chizu.listening-comprehension",
+      "itemId": "word.n5.d07.chizu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.chizu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 地図 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.kousaten.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.kousaten",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.doko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.doko antes de word.n5.d07.kousaten."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d07.kousaten."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d07.kousaten."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d07.kousaten."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n5.d07.kousaten."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d07.kousaten."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d07.kousaten."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d07.kousaten."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.kousaten."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.kousaten."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d07.kousaten."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.kousaten.written-form-production",
+      "itemId": "word.n5.d07.kousaten",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.kousaten.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 交差点 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.kousaten.listening-comprehension",
+      "itemId": "word.n5.d07.kousaten",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.kousaten.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 交差点 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.shingou.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.shingou",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.miru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.miru antes de word.n5.d07.shingou."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d07.shingou."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d07.shingou."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d07.shingou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d07.shingou."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d07.shingou."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d07.shingou."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.shingou."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.shingou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.shingou.written-form-production",
+      "itemId": "word.n5.d07.shingou",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.shingou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 信号 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.shingou.listening-comprehension",
+      "itemId": "word.n5.d07.shingou",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.shingou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 信号 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.magaru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.magaru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.magaru."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d07.magaru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d07.magaru."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d07.magaru."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d07.magaru."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d07.magaru."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n5.d07.magaru."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d07.magaru."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.magaru."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d07.magaru."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.magaru."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.koko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.koko antes de word.n5.d07.magaru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.magaru.written-form-production",
+      "itemId": "word.n5.d07.magaru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.magaru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 曲がる antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.magaru.listening-comprehension",
+      "itemId": "word.n5.d07.magaru",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.magaru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 曲がる antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d07.action-place-de-location-ni.written-structure-retrieval",
+      "itemId": "pat.n5.d07.action-place-de-location-ni",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.eki antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.word.n5.d06.miru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.miru antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.gakkou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.gakkou antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.hito.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.hito antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.iru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.iru antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.word.n5.d07.chizu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.chizu antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zu antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de pat.n5.d07.action-place-de-location-ni."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de pat.n5.d07.action-place-de-location-ni."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d07.action-place-de-location-ni.listening-comprehension",
+      "itemId": "pat.n5.d07.action-place-de-location-ni",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d07.action-place-de-location-ni.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de Lugar de acción で／ubicación に antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d07.l06",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1454080",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 道; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 地図; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 交差点; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 信号; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 曲がる; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      },
+      {
+        "id": "source.content.375bcb07ffae",
+        "title": "temario-02-n5-n4.md#N5-10",
+        "url": "temario-02-n5-n4.md#N5-10",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n5.d07.action-place-de-location-ni; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d07.l06.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Puede referirse a una calle o a un camino, según el contexto.",
+          "Representación gráfica de un lugar o una zona.",
+          "Punto donde se cruzan calles o caminos."
+        ],
+        "itemIds": [
+          "word.n5.d07.michi",
+          "word.n5.d07.chizu",
+          "word.n5.d07.kousaten"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d07.michi.lexical-meaning-retrieval",
+          "obj.word.n5.d07.michi.written-form-production",
+          "obj.word.n5.d07.michi.listening-comprehension",
+          "obj.word.n5.d07.chizu.lexical-meaning-retrieval",
+          "obj.word.n5.d07.chizu.written-form-production",
+          "obj.word.n5.d07.chizu.listening-comprehension",
+          "obj.word.n5.d07.kousaten.lexical-meaning-retrieval",
+          "obj.word.n5.d07.kousaten.written-form-production",
+          "obj.word.n5.d07.kousaten.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d07.michi.1",
+            "itemId": "word.n5.d07.michi",
+            "context": "道はここです。",
+            "note": "El camino está aquí.",
+            "segments": [
+              "道",
+              "は",
+              "ここ",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.chizu.1",
+            "itemId": "word.n5.d07.chizu",
+            "context": "地図を見ます。",
+            "note": "Miro el mapa.",
+            "segments": [
+              "地図",
+              "を",
+              "見ます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.kousaten.1",
+            "itemId": "word.n5.d07.kousaten",
+            "context": "交差点はどこですか。",
+            "note": "¿Dónde está la intersección?",
+            "segments": [
+              "交差点",
+              "は",
+              "どこ",
+              "ですか。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d07.l06.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "En esta unidad se prioriza el sentido de semáforo vial.",
+          "Cambiar de dirección en un cruce o al seguir una ruta."
+        ],
+        "itemIds": [
+          "word.n5.d07.shingou",
+          "word.n5.d07.magaru"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d07.shingou.lexical-meaning-retrieval",
+          "obj.word.n5.d07.shingou.written-form-production",
+          "obj.word.n5.d07.shingou.listening-comprehension",
+          "obj.word.n5.d07.magaru.lexical-meaning-retrieval",
+          "obj.word.n5.d07.magaru.written-form-production",
+          "obj.word.n5.d07.magaru.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d07.shingou.1",
+            "itemId": "word.n5.d07.shingou",
+            "context": "信号を見ます。",
+            "note": "Miro el semáforo.",
+            "segments": [
+              "信号",
+              "を",
+              "見ます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.magaru.1",
+            "itemId": "word.n5.d07.magaru",
+            "context": "ここで曲がります。",
+            "note": "Giro aquí.",
+            "segments": [
+              "ここ",
+              "で",
+              "曲がります。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d07.l06.grammar.pat.n5.d07.action-place-de-location-ni",
+        "kind": "explanation",
+        "title": "Lugar de acción で／ubicación に",
+        "paragraphs": [
+          "で presenta el escenario donde alguien realiza una acción.",
+          "に señala dónde está una persona, animal u objeto con います／あります.",
+          "Usa で con una acción como 見ます y に con una ubicación como います; no son intercambiables en estos usos."
+        ],
+        "itemIds": [
+          "pat.n5.d07.action-place-de-location-ni"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n5.d07.action-place-de-location-ni.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n5.d07.action-place-de-location-ni.1",
+            "itemId": "pat.n5.d07.action-place-de-location-ni",
+            "context": "駅で地図を見ます。",
+            "note": "Miro un mapa en la estación.",
+            "segments": [
+              "駅",
+              "で",
+              "地図",
+              "を",
+              "見ます。"
+            ]
+          },
+          {
+            "id": "ex.pat.n5.d07.action-place-de-location-ni.2",
+            "itemId": "pat.n5.d07.action-place-de-location-ni",
+            "context": "学校に人がいます。",
+            "note": "Hay personas en la escuela.",
+            "segments": [
+              "学校",
+              "に",
+              "人",
+              "が",
+              "います。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

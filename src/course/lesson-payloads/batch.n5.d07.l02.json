@@ -1,0 +1,1891 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d07.l02",
+  "lessonContent": {
+    "intro": "Reconoce medios de transporte y pregunta por su coste.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d07.densha",
+      "form": "電車",
+      "reading": "でんしゃ",
+      "meaning": "tren eléctrico",
+      "meanings": [
+        "tren eléctrico"
+      ],
+      "forms": [
+        "でんしゃ"
+      ],
+      "context": "Medio de transporte ferroviario eléctrico.",
+      "source": "JMdict:1443530 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.chikatetsu",
+      "form": "地下鉄",
+      "reading": "ちかてつ",
+      "meaning": "metro; tren subterráneo",
+      "meanings": [
+        "metro; tren subterráneo"
+      ],
+      "forms": [
+        "ちかてつ"
+      ],
+      "context": "Sistema ferroviario urbano que circula bajo tierra en parte de su recorrido.",
+      "source": "JMdict:1420900 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.shinkansen",
+      "form": "新幹線",
+      "reading": "しんかんせん",
+      "meaning": "tren bala; Shinkansen",
+      "meanings": [
+        "tren bala; Shinkansen"
+      ],
+      "forms": [
+        "しんかんせん"
+      ],
+      "context": "Nombre del servicio ferroviario de alta velocidad de Japón.",
+      "source": "JMdict:1361590 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.kuukou",
+      "form": "空港",
+      "reading": "くうこう",
+      "meaning": "aeropuerto",
+      "meanings": [
+        "aeropuerto"
+      ],
+      "forms": [
+        "くうこう"
+      ],
+      "context": "Instalación de salida y llegada de vuelos.",
+      "source": "JMdict:1245570 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.ryoukin",
+      "form": "料金",
+      "reading": "りょうきん",
+      "meaning": "tarifa; precio del servicio",
+      "meanings": [
+        "tarifa; precio del servicio"
+      ],
+      "forms": [
+        "りょうきん"
+      ],
+      "context": "Precio que se paga por un servicio o trayecto.",
+      "source": "JMdict:1554280 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "pat.n5.d07.transport-de",
+      "form": "Medio de transporte で 行きます",
+      "reading": "でんしゃでいきます",
+      "meaning": "Indicar el medio usado para desplazarse.",
+      "context": "Medio de transporte + で + verbo de movimiento. En este uso, で marca el vehículo o medio con el que se realiza el trayecto.",
+      "source": "temario-02-n5-n4.md#N5-09",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d07.densha.meaning.guided",
+      "itemId": "word.n5.d07.densha",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.densha.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 電車 y escribe su significado.",
+      "stimulus": "電車",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.densha.meaning.isolated",
+      "itemId": "word.n5.d07.densha",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.densha.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 電車.",
+      "stimulus": "電車",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.densha.meaning.context",
+      "itemId": "word.n5.d07.densha",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.densha.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "電車が駅に来ます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.densha.form.gloss",
+      "itemId": "word.n5.d07.densha",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.densha.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "tren eléctrico",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.densha.form.context",
+      "itemId": "word.n5.d07.densha",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.densha.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "電車が駅に来ます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.densha.reading.guided",
+      "itemId": "word.n5.d07.densha",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.densha.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "電車",
+      "acceptedAnswers": [
+        "でんしゃ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.densha.reading.isolated",
+      "itemId": "word.n5.d07.densha",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.densha.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "電車",
+      "acceptedAnswers": [
+        "でんしゃ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.densha.reading.context",
+      "itemId": "word.n5.d07.densha",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.densha.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "電車が駅に来ます。",
+      "acceptedAnswers": [
+        "でんしゃ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.densha.listening.word",
+      "itemId": "word.n5.d07.densha",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.densha.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.densha",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "tren eléctrico"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.densha.listening.example.ex.word.n5.d07.densha.1",
+      "itemId": "word.n5.d07.densha",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.densha.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.densha.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "El tren llega a la estación."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.chikatetsu.meaning.guided",
+      "itemId": "word.n5.d07.chikatetsu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.chikatetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 地下鉄 y escribe su significado.",
+      "stimulus": "地下鉄",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.chikatetsu.meaning.isolated",
+      "itemId": "word.n5.d07.chikatetsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.chikatetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 地下鉄.",
+      "stimulus": "地下鉄",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.chikatetsu.meaning.context",
+      "itemId": "word.n5.d07.chikatetsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.chikatetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "地下鉄で学校へ行きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.chikatetsu.form.gloss",
+      "itemId": "word.n5.d07.chikatetsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.chikatetsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "metro; tren subterráneo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.chikatetsu.form.context",
+      "itemId": "word.n5.d07.chikatetsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.chikatetsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "地下鉄で学校へ行きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.chikatetsu.listening.word",
+      "itemId": "word.n5.d07.chikatetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.chikatetsu.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.chikatetsu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "metro; tren subterráneo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.chikatetsu.listening.example.ex.word.n5.d07.chikatetsu.1",
+      "itemId": "word.n5.d07.chikatetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.chikatetsu.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.chikatetsu.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Voy a la escuela en metro."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.shinkansen.meaning.guided",
+      "itemId": "word.n5.d07.shinkansen",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.shinkansen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 新幹線 y escribe su significado.",
+      "stimulus": "新幹線",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.shinkansen.meaning.isolated",
+      "itemId": "word.n5.d07.shinkansen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.shinkansen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 新幹線.",
+      "stimulus": "新幹線",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.shinkansen.meaning.context",
+      "itemId": "word.n5.d07.shinkansen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.shinkansen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "新幹線は速いです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.shinkansen.form.gloss",
+      "itemId": "word.n5.d07.shinkansen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.shinkansen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "tren bala; Shinkansen",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.shinkansen.form.context",
+      "itemId": "word.n5.d07.shinkansen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.shinkansen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "新幹線は速いです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.shinkansen.listening.word",
+      "itemId": "word.n5.d07.shinkansen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.shinkansen.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.shinkansen",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "tren bala; Shinkansen"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.shinkansen.listening.example.ex.word.n5.d07.shinkansen.1",
+      "itemId": "word.n5.d07.shinkansen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.shinkansen.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.shinkansen.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "El Shinkansen es rápido."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kuukou.meaning.guided",
+      "itemId": "word.n5.d07.kuukou",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.kuukou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 空港 y escribe su significado.",
+      "stimulus": "空港",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kuukou.meaning.isolated",
+      "itemId": "word.n5.d07.kuukou",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kuukou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 空港.",
+      "stimulus": "空港",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kuukou.meaning.context",
+      "itemId": "word.n5.d07.kuukou",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kuukou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "空港へ行きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kuukou.form.gloss",
+      "itemId": "word.n5.d07.kuukou",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kuukou.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "aeropuerto",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kuukou.form.context",
+      "itemId": "word.n5.d07.kuukou",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kuukou.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "空港へ行きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kuukou.listening.word",
+      "itemId": "word.n5.d07.kuukou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kuukou.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.kuukou",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "aeropuerto"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kuukou.listening.example.ex.word.n5.d07.kuukou.1",
+      "itemId": "word.n5.d07.kuukou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kuukou.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.kuukou.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Voy al aeropuerto."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.ryoukin.meaning.guided",
+      "itemId": "word.n5.d07.ryoukin",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.ryoukin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 料金 y escribe su significado.",
+      "stimulus": "料金",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.ryoukin.meaning.isolated",
+      "itemId": "word.n5.d07.ryoukin",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.ryoukin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 料金.",
+      "stimulus": "料金",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.ryoukin.meaning.context",
+      "itemId": "word.n5.d07.ryoukin",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.ryoukin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "料金は高いです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.ryoukin.form.gloss",
+      "itemId": "word.n5.d07.ryoukin",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.ryoukin.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "tarifa; precio del servicio",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.ryoukin.form.context",
+      "itemId": "word.n5.d07.ryoukin",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.ryoukin.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "料金は高いです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.ryoukin.listening.word",
+      "itemId": "word.n5.d07.ryoukin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.ryoukin.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.ryoukin",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "tarifa; precio del servicio"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.ryoukin.listening.example.ex.word.n5.d07.ryoukin.1",
+      "itemId": "word.n5.d07.ryoukin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.ryoukin.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.ryoukin.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "La tarifa es alta."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d07.transport-de.guided",
+      "itemId": "pat.n5.d07.transport-de",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n5.d07.transport-de.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Di que vas en tren.",
+      "stimulus": "Voy en tren.",
+      "acceptedAnswers": [
+        "でんしゃでいきます"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d07.transport-de.independent.1",
+      "itemId": "pat.n5.d07.transport-de",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.transport-de.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Di que vas a la escuela en metro.",
+      "stimulus": "Voy a la escuela en metro.",
+      "acceptedAnswers": [
+        "ちかてつでがっこうへいきます"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d07.transport-de.independent.2",
+      "itemId": "pat.n5.d07.transport-de",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.transport-de.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Di que vas en autobús a la escuela.",
+      "stimulus": "Voy en autobús a la escuela.",
+      "acceptedAnswers": [
+        "ばすでがっこうへいきます"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d07.transport-de.listening.pattern",
+      "itemId": "pat.n5.d07.transport-de",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.transport-de.listening-comprehension",
+      "audioRef": "audio.n5.d07.pattern.transport-de",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el patrón y escribe qué expresa en español.",
+      "acceptedAnswers": [
+        "Indicar el medio usado para desplazarse."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d07.transport-de.listening.example.ex.pat.n5.d07.transport-de.1",
+      "itemId": "pat.n5.d07.transport-de",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.transport-de.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.pattern.transport-de.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Voy en tren."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d07.transport-de.listening.example.ex.pat.n5.d07.transport-de.2",
+      "itemId": "pat.n5.d07.transport-de",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.transport-de.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.pattern.transport-de.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Voy a la escuela en metro."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d07.densha.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.densha",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.eki antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.word.n5.d07.kuru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.kuru antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.sha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sha antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.densha."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.densha.written-form-production",
+      "itemId": "word.n5.d07.densha",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.densha.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 電車 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.densha.kana-structure-retrieval",
+      "itemId": "word.n5.d07.densha",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.eki antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.word.n5.d07.kuru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.kuru antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.sha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sha antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.densha."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.densha."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.densha.listening-comprehension",
+      "itemId": "word.n5.d07.densha",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.densha.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 電車 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.chikatetsu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.chikatetsu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.gakkou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.gakkou antes de word.n5.d07.chikatetsu."
+        },
+        {
+          "objectiveId": "obj.word.n5.d07.iku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.iku antes de word.n5.d07.chikatetsu."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d07.chikatetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d07.chikatetsu."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n5.d07.chikatetsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d07.chikatetsu."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.chikatetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d07.chikatetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d07.chikatetsu."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d07.chikatetsu."
+        },
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de word.n5.d07.chikatetsu."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d07.chikatetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d07.chikatetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.chikatetsu."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.chikatetsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.chikatetsu.written-form-production",
+      "itemId": "word.n5.d07.chikatetsu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.chikatetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 地下鉄 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.chikatetsu.listening-comprehension",
+      "itemId": "word.n5.d07.chikatetsu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.chikatetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 地下鉄 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.shinkansen.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.shinkansen",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d07.shinkansen."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d07.shinkansen."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d07.shinkansen."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d07.shinkansen."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.shinkansen."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d07.shinkansen."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d07.shinkansen."
+        },
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de word.n5.d07.shinkansen."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d07.shinkansen."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.shinkansen."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.shinkansen."
+        },
+        {
+          "objectiveId": "obj.word.n5.d04.hayai-speed.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d04.hayai-speed antes de word.n5.d07.shinkansen."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d07.shinkansen."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.shinkansen.written-form-production",
+      "itemId": "word.n5.d07.shinkansen",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.shinkansen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 新幹線 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.shinkansen.listening-comprehension",
+      "itemId": "word.n5.d07.shinkansen",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.shinkansen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 新幹線 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.kuukou.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.kuukou",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.iku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.iku antes de word.n5.d07.kuukou."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d07.kuukou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d07.kuukou."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d07.kuukou."
+        },
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de word.n5.d07.kuukou."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d07.kuukou."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d07.kuukou."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.kuukou."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.kuukou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.kuukou.written-form-production",
+      "itemId": "word.n5.d07.kuukou",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.kuukou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 空港 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.kuukou.listening-comprehension",
+      "itemId": "word.n5.d07.kuukou",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.kuukou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 空港 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.ryoukin.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.ryoukin",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.takai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d04.takai antes de word.n5.d07.ryoukin."
+        },
+        {
+          "objectiveId": "obj.kana.ryo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ryo antes de word.n5.d07.ryoukin."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d07.ryoukin."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d07.ryoukin."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d07.ryoukin."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d07.ryoukin."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d07.ryoukin."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d07.ryoukin."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d07.ryoukin."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.ryoukin."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.ryoukin."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.ryoukin.written-form-production",
+      "itemId": "word.n5.d07.ryoukin",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.ryoukin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 料金 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.ryoukin.listening-comprehension",
+      "itemId": "word.n5.d07.ryoukin",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.ryoukin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 料金 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d07.transport-de.written-structure-retrieval",
+      "itemId": "pat.n5.d07.transport-de",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.densha.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.densha antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.word.n5.d07.chikatetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.chikatetsu antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.word.n5.d07.iku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.iku antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.gakkou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.gakkou antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.sha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sha antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d01.basu antes de pat.n5.d07.transport-de."
+        },
+        {
+          "objectiveId": "obj.pattern.f07.sokuon.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar pattern.f07.sokuon antes de pat.n5.d07.transport-de."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d07.transport-de.listening-comprehension",
+      "itemId": "pat.n5.d07.transport-de",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d07.transport-de.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de Medio de transporte で 行きます antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d07.l02",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1443530",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 電車; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 地下鉄; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 新幹線; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 空港; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 料金; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      },
+      {
+        "id": "source.content.98f28c4d0ca0",
+        "title": "temario-02-n5-n4.md#N5-09",
+        "url": "temario-02-n5-n4.md#N5-09",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n5.d07.transport-de; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d07.l02.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Medio de transporte ferroviario eléctrico.",
+          "Sistema ferroviario urbano que circula bajo tierra en parte de su recorrido.",
+          "Nombre del servicio ferroviario de alta velocidad de Japón."
+        ],
+        "itemIds": [
+          "word.n5.d07.densha",
+          "word.n5.d07.chikatetsu",
+          "word.n5.d07.shinkansen"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d07.densha.lexical-meaning-retrieval",
+          "obj.word.n5.d07.densha.written-form-production",
+          "obj.word.n5.d07.densha.kana-structure-retrieval",
+          "obj.word.n5.d07.densha.listening-comprehension",
+          "obj.word.n5.d07.chikatetsu.lexical-meaning-retrieval",
+          "obj.word.n5.d07.chikatetsu.written-form-production",
+          "obj.word.n5.d07.chikatetsu.listening-comprehension",
+          "obj.word.n5.d07.shinkansen.lexical-meaning-retrieval",
+          "obj.word.n5.d07.shinkansen.written-form-production",
+          "obj.word.n5.d07.shinkansen.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d07.densha.1",
+            "itemId": "word.n5.d07.densha",
+            "context": "電車が駅に来ます。",
+            "note": "El tren llega a la estación.",
+            "segments": [
+              "電車",
+              "が",
+              "駅",
+              "に",
+              "来ます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.chikatetsu.1",
+            "itemId": "word.n5.d07.chikatetsu",
+            "context": "地下鉄で学校へ行きます。",
+            "note": "Voy a la escuela en metro.",
+            "segments": [
+              "地下鉄",
+              "で",
+              "学校",
+              "へ",
+              "行きます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.shinkansen.1",
+            "itemId": "word.n5.d07.shinkansen",
+            "context": "新幹線は速いです。",
+            "note": "El Shinkansen es rápido.",
+            "segments": [
+              "新幹線",
+              "は",
+              "速い",
+              "です。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d07.l02.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Instalación de salida y llegada de vuelos.",
+          "Precio que se paga por un servicio o trayecto."
+        ],
+        "itemIds": [
+          "word.n5.d07.kuukou",
+          "word.n5.d07.ryoukin"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d07.kuukou.lexical-meaning-retrieval",
+          "obj.word.n5.d07.kuukou.written-form-production",
+          "obj.word.n5.d07.kuukou.listening-comprehension",
+          "obj.word.n5.d07.ryoukin.lexical-meaning-retrieval",
+          "obj.word.n5.d07.ryoukin.written-form-production",
+          "obj.word.n5.d07.ryoukin.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d07.kuukou.1",
+            "itemId": "word.n5.d07.kuukou",
+            "context": "空港へ行きます。",
+            "note": "Voy al aeropuerto.",
+            "segments": [
+              "空港",
+              "へ",
+              "行きます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.ryoukin.1",
+            "itemId": "word.n5.d07.ryoukin",
+            "context": "料金は高いです。",
+            "note": "La tarifa es alta.",
+            "segments": [
+              "料金",
+              "は",
+              "高い",
+              "です。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d07.l02.grammar.pat.n5.d07.transport-de",
+        "kind": "explanation",
+        "title": "Medio de transporte で 行きます",
+        "paragraphs": [
+          "Nombra el vehículo antes de で y añade después el destino o el verbo de movimiento.",
+          "La misma partícula で puede marcar el lugar donde se realiza una acción; el contexto distingue ambas funciones.",
+          "で no marca aquí el destino: el destino se expresa con に o へ."
+        ],
+        "itemIds": [
+          "pat.n5.d07.transport-de"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n5.d07.transport-de.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n5.d07.transport-de.1",
+            "itemId": "pat.n5.d07.transport-de",
+            "context": "電車で行きます。",
+            "note": "Voy en tren.",
+            "segments": [
+              "電車",
+              "で",
+              "行きます。"
+            ]
+          },
+          {
+            "id": "ex.pat.n5.d07.transport-de.2",
+            "itemId": "pat.n5.d07.transport-de",
+            "context": "地下鉄で学校へ行きます。",
+            "note": "Voy a la escuela en metro.",
+            "segments": [
+              "地下鉄",
+              "で",
+              "学校",
+              "へ",
+              "行きます。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,1388 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d07.l04",
+  "lessonContent": {
+    "intro": "Busca en una estación el billete, el andén y la información de salida.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d07.kippu",
+      "form": "切符",
+      "reading": "きっぷ",
+      "meaning": "billete; boleto",
+      "meanings": [
+        "billete; boleto"
+      ],
+      "forms": [
+        "きっぷ"
+      ],
+      "context": "Billete físico o título de transporte; el uso puede variar según el servicio.",
+      "source": "JMdict:1385170 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.kaisatsu",
+      "form": "改札",
+      "reading": "かいさつ",
+      "meaning": "control de acceso de la estación",
+      "meanings": [
+        "control de acceso de la estación"
+      ],
+      "forms": [
+        "かいさつ"
+      ],
+      "context": "Zona o puerta donde se valida el acceso al andén.",
+      "source": "JMdict:1200840 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.noriba",
+      "form": "乗り場",
+      "reading": "のりば",
+      "meaning": "andén; lugar de embarque",
+      "meanings": [
+        "andén; lugar de embarque"
+      ],
+      "forms": [
+        "のりば"
+      ],
+      "context": "Lugar indicado para subir a un vehículo o tomar un servicio.",
+      "source": "JMdict:1600520 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.bansen",
+      "form": "番線",
+      "reading": "ばんせん",
+      "meaning": "número de andén o vía",
+      "meanings": [
+        "número de andén o vía"
+      ],
+      "forms": [
+        "ばんせん"
+      ],
+      "context": "Número que identifica una vía o andén en una estación.",
+      "source": "JMdict:1482330 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.jikokuhyou",
+      "form": "時刻表",
+      "reading": "じこくひょう",
+      "meaning": "horario; tabla de horarios",
+      "meanings": [
+        "horario; tabla de horarios"
+      ],
+      "forms": [
+        "じこくひょう"
+      ],
+      "context": "Tabla con los horarios programados de un servicio.",
+      "source": "JMdict:1316230 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.eki",
+      "form": "駅",
+      "reading": "えき",
+      "meaning": "estación",
+      "meanings": [
+        "estación",
+        "estación de tren"
+      ],
+      "forms": [
+        "えき"
+      ],
+      "context": "Nombra una estación, un punto frecuente para preguntar por dirección.",
+      "source": "JMdict:1175140 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d07.kippu.meaning.guided",
+      "itemId": "word.n5.d07.kippu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.kippu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 切符 y escribe su significado.",
+      "stimulus": "切符",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kippu.meaning.isolated",
+      "itemId": "word.n5.d07.kippu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kippu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 切符.",
+      "stimulus": "切符",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kippu.meaning.context",
+      "itemId": "word.n5.d07.kippu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kippu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "切符を買います。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kippu.form.gloss",
+      "itemId": "word.n5.d07.kippu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kippu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "billete; boleto",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kippu.form.context",
+      "itemId": "word.n5.d07.kippu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kippu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "切符を買います。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kippu.listening.word",
+      "itemId": "word.n5.d07.kippu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kippu.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.kippu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "billete; boleto"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kippu.listening.example.ex.word.n5.d07.kippu.1",
+      "itemId": "word.n5.d07.kippu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kippu.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.kippu.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Compro un billete."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kaisatsu.meaning.guided",
+      "itemId": "word.n5.d07.kaisatsu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.kaisatsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 改札 y escribe su significado.",
+      "stimulus": "改札",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kaisatsu.meaning.isolated",
+      "itemId": "word.n5.d07.kaisatsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kaisatsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 改札.",
+      "stimulus": "改札",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kaisatsu.meaning.context",
+      "itemId": "word.n5.d07.kaisatsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kaisatsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "駅の改札です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kaisatsu.form.gloss",
+      "itemId": "word.n5.d07.kaisatsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kaisatsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "control de acceso de la estación",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kaisatsu.form.context",
+      "itemId": "word.n5.d07.kaisatsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kaisatsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "駅の改札です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kaisatsu.listening.word",
+      "itemId": "word.n5.d07.kaisatsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kaisatsu.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.kaisatsu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "control de acceso de la estación"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.kaisatsu.listening.example.ex.word.n5.d07.kaisatsu.1",
+      "itemId": "word.n5.d07.kaisatsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.kaisatsu.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.kaisatsu.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es el control de acceso de la estación."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.noriba.meaning.guided",
+      "itemId": "word.n5.d07.noriba",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.noriba.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 乗り場 y escribe su significado.",
+      "stimulus": "乗り場",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.noriba.meaning.isolated",
+      "itemId": "word.n5.d07.noriba",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.noriba.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 乗り場.",
+      "stimulus": "乗り場",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.noriba.meaning.context",
+      "itemId": "word.n5.d07.noriba",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.noriba.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "駅の乗り場です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.noriba.form.gloss",
+      "itemId": "word.n5.d07.noriba",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.noriba.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "andén; lugar de embarque",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.noriba.form.context",
+      "itemId": "word.n5.d07.noriba",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.noriba.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "駅の乗り場です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.noriba.listening.word",
+      "itemId": "word.n5.d07.noriba",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.noriba.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.noriba",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "andén; lugar de embarque"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.noriba.listening.example.ex.word.n5.d07.noriba.1",
+      "itemId": "word.n5.d07.noriba",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.noriba.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.noriba.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es el lugar de embarque de la estación."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.bansen.meaning.guided",
+      "itemId": "word.n5.d07.bansen",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.bansen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 番線 y escribe su significado.",
+      "stimulus": "番線",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.bansen.meaning.isolated",
+      "itemId": "word.n5.d07.bansen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.bansen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 番線.",
+      "stimulus": "番線",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.bansen.meaning.context",
+      "itemId": "word.n5.d07.bansen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.bansen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "電車は何番線ですか。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.bansen.form.gloss",
+      "itemId": "word.n5.d07.bansen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.bansen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "número de andén o vía",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.bansen.form.context",
+      "itemId": "word.n5.d07.bansen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.bansen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "電車は何番線ですか。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.bansen.listening.word",
+      "itemId": "word.n5.d07.bansen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.bansen.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.bansen",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "número de andén o vía"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.bansen.listening.example.ex.word.n5.d07.bansen.1",
+      "itemId": "word.n5.d07.bansen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.bansen.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.bansen.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "¿En qué vía sale el tren?"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.jikokuhyou.meaning.guided",
+      "itemId": "word.n5.d07.jikokuhyou",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d07.jikokuhyou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 時刻表 y escribe su significado.",
+      "stimulus": "時刻表",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.jikokuhyou.meaning.isolated",
+      "itemId": "word.n5.d07.jikokuhyou",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.jikokuhyou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 時刻表.",
+      "stimulus": "時刻表",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.jikokuhyou.meaning.context",
+      "itemId": "word.n5.d07.jikokuhyou",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.jikokuhyou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "時刻表を見ます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.jikokuhyou.form.gloss",
+      "itemId": "word.n5.d07.jikokuhyou",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.jikokuhyou.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "horario; tabla de horarios",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.jikokuhyou.form.context",
+      "itemId": "word.n5.d07.jikokuhyou",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.jikokuhyou.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "時刻表を見ます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.jikokuhyou.listening.word",
+      "itemId": "word.n5.d07.jikokuhyou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.jikokuhyou.listening-comprehension",
+      "audioRef": "audio.n5.d07.word.jikokuhyou",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "horario; tabla de horarios"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.jikokuhyou.listening.example.ex.word.n5.d07.jikokuhyou.1",
+      "itemId": "word.n5.d07.jikokuhyou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.jikokuhyou.listening-comprehension",
+      "audioRef": "audio.n5.d07.example.jikokuhyou.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Miro el horario."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d07.kippu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.kippu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.kau.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d05.kau antes de word.n5.d07.kippu."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d07.kippu."
+        },
+        {
+          "objectiveId": "obj.kana.pu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pu antes de word.n5.d07.kippu."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d07.kippu."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d07.kippu."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d07.kippu."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.kippu."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.kippu."
+        },
+        {
+          "objectiveId": "obj.pattern.f07.sokuon.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar pattern.f07.sokuon antes de word.n5.d07.kippu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.kippu.written-form-production",
+      "itemId": "word.n5.d07.kippu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.kippu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 切符 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.kippu.listening-comprehension",
+      "itemId": "word.n5.d07.kippu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.kippu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 切符 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.kaisatsu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.kaisatsu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.eki antes de word.n5.d07.kaisatsu."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d07.kaisatsu."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d07.kaisatsu."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d07.kaisatsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d07.kaisatsu."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d07.kaisatsu."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d07.kaisatsu."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d07.kaisatsu."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.kaisatsu."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.kaisatsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.kaisatsu.written-form-production",
+      "itemId": "word.n5.d07.kaisatsu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.kaisatsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 改札 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.kaisatsu.listening-comprehension",
+      "itemId": "word.n5.d07.kaisatsu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.kaisatsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 改札 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.noriba.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.noriba",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.eki antes de word.n5.d07.noriba."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d07.noriba."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d07.noriba."
+        },
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n5.d07.noriba."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d07.noriba."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d07.noriba."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.noriba."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.noriba."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.noriba.written-form-production",
+      "itemId": "word.n5.d07.noriba",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.noriba.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 乗り場 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.noriba.listening-comprehension",
+      "itemId": "word.n5.d07.noriba",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.noriba.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 乗り場 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.bansen.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.bansen",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.nani.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.nani antes de word.n5.d07.bansen."
+        },
+        {
+          "objectiveId": "obj.word.n5.d07.densha.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.densha antes de word.n5.d07.bansen."
+        },
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n5.d07.bansen."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d07.bansen."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d07.bansen."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d07.bansen."
+        },
+        {
+          "objectiveId": "obj.kana.sha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sha antes de word.n5.d07.bansen."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d07.bansen."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d07.bansen."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.bansen."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d07.bansen."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.bansen.written-form-production",
+      "itemId": "word.n5.d07.bansen",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.bansen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 番線 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.bansen.listening-comprehension",
+      "itemId": "word.n5.d07.bansen",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.bansen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 番線 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.jikokuhyou.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.jikokuhyou",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.miru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.miru antes de word.n5.d07.jikokuhyou."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de word.n5.d07.jikokuhyou."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d07.jikokuhyou."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d07.jikokuhyou."
+        },
+        {
+          "objectiveId": "obj.kana.hyo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hyo antes de word.n5.d07.jikokuhyou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d07.jikokuhyou."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d07.jikokuhyou."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d07.jikokuhyou."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.jikokuhyou."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.jikokuhyou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.jikokuhyou.written-form-production",
+      "itemId": "word.n5.d07.jikokuhyou",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.jikokuhyou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 時刻表 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.jikokuhyou.listening-comprehension",
+      "itemId": "word.n5.d07.jikokuhyou",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.jikokuhyou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 時刻表 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d07.l04",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1385170",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 切符; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 改札; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 乗り場; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 番線; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 時刻表; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 駅; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d07.l04.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Billete físico o título de transporte; el uso puede variar según el servicio.",
+          "Zona o puerta donde se valida el acceso al andén.",
+          "Lugar indicado para subir a un vehículo o tomar un servicio."
+        ],
+        "itemIds": [
+          "word.n5.d07.kippu",
+          "word.n5.d07.kaisatsu",
+          "word.n5.d07.noriba"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d07.kippu.lexical-meaning-retrieval",
+          "obj.word.n5.d07.kippu.written-form-production",
+          "obj.word.n5.d07.kippu.listening-comprehension",
+          "obj.word.n5.d07.kaisatsu.lexical-meaning-retrieval",
+          "obj.word.n5.d07.kaisatsu.written-form-production",
+          "obj.word.n5.d07.kaisatsu.listening-comprehension",
+          "obj.word.n5.d07.noriba.lexical-meaning-retrieval",
+          "obj.word.n5.d07.noriba.written-form-production",
+          "obj.word.n5.d07.noriba.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d07.kippu.1",
+            "itemId": "word.n5.d07.kippu",
+            "context": "切符を買います。",
+            "note": "Compro un billete.",
+            "segments": [
+              "切符",
+              "を",
+              "買います。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.kaisatsu.1",
+            "itemId": "word.n5.d07.kaisatsu",
+            "context": "駅の改札です。",
+            "note": "Es el control de acceso de la estación.",
+            "segments": [
+              "駅",
+              "の",
+              "改札",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.noriba.1",
+            "itemId": "word.n5.d07.noriba",
+            "context": "駅の乗り場です。",
+            "note": "Es el lugar de embarque de la estación.",
+            "segments": [
+              "駅",
+              "の",
+              "乗り場",
+              "です。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d07.l04.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Número que identifica una vía o andén en una estación.",
+          "Tabla con los horarios programados de un servicio.",
+          "Se reutiliza el objetivo canónico word.n5.d02.eki; no duplica el ítem ni crea objetivos nuevos."
+        ],
+        "itemIds": [
+          "word.n5.d07.bansen",
+          "word.n5.d07.jikokuhyou",
+          "word.n5.d02.eki"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d07.bansen.lexical-meaning-retrieval",
+          "obj.word.n5.d07.bansen.written-form-production",
+          "obj.word.n5.d07.bansen.listening-comprehension",
+          "obj.word.n5.d07.jikokuhyou.lexical-meaning-retrieval",
+          "obj.word.n5.d07.jikokuhyou.written-form-production",
+          "obj.word.n5.d07.jikokuhyou.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d07.bansen.1",
+            "itemId": "word.n5.d07.bansen",
+            "context": "電車は何番線ですか。",
+            "note": "¿En qué vía sale el tren?",
+            "segments": [
+              "電車",
+              "は",
+              "何",
+              "番線",
+              "ですか。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.jikokuhyou.1",
+            "itemId": "word.n5.d07.jikokuhyou",
+            "context": "時刻表を見ます。",
+            "note": "Miro el horario.",
+            "segments": [
+              "時刻表",
+              "を",
+              "見ます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.eki.1",
+            "itemId": "word.n5.d02.eki",
+            "context": "駅",
+            "note": "estación",
+            "segments": [
+              "駅"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
