@@ -1,11 +1,13 @@
 # PERF-01 · Índice didáctico ligero y carga de contenido
 
-**Estado vigente, G0 parcial (2026-10-20):** la proyección está en esquema 8 y
-conserva los 162 IDs históricos con la paridad de payloads. La batería de
-`npm run build` completa sus guardias y Vite, pero la última comprobación mide
-**244.961/204.800 bytes gzip** (+40.161), una reducción adicional de 585 B tras
-omitir hashes/notas de la proyección media; PERF-01/G0 siguen abiertos.
-No se afirma build verde. Evidencia y bloqueos en
+**Estado vigente, G0 parcial (2026-10-20):** esquema 8 y paridad de payloads
+conservan por igualdad profunda los primeros 162 IDs históricos. `npm run build`
+termina con código 0 y `check-budget` mide **69.282/204.800 B gzip** en las
+importaciones estáticas de la entrada. `src/main.tsx` muestra un estado de carga
+accesible y después importa la app como módulo asíncrono. El manifiesto suma
+243.891 B gzip al incluir ese módulo de inicio y sus dependencias estáticas;
+la medición de entrada no representa el total descargado al abrir la app.
+PERF-01/G0 siguen abiertos por audio y recorrido bloqueado. Evidencia y límites en
 [`ejecucion-g0.md`](../plan-maestro/ejecucion-g0.md).
 
 **Corte histórico (2026-10-19, F2-T9 y F2-T8 completadas):** el índice estaba en esquema 6.
@@ -178,15 +180,27 @@ enseñanza indexados, conserva `form`/`reading` en los ítems y reduce hashes/no
 que el runtime inicial de medios no consulta. `teaching-index.generated.json`
 guarda las posiciones de lección y los objetivos introducidos por paso como
 índices. La guardia rehidrata los contratos y comprueba el prefijo histórico de
-162 lecciones por igualdad profunda. La compactación ya está implementada; el
-resultado actual aún excede el techo de 204.800 B y no autoriza dar por cerrado
-F3-T2.
+162 IDs por igualdad profunda. `scripts/check-budget.mjs` suma solo la entrada
+estática declarada en el manifiesto de Vite; no incluye imports dinámicos. El
+bootstrap carga la app de forma asíncrona después del primer estado.
 
 En el mismo esquema, `catalog-index.json` omite la tabla redundante de IDs de ítem
 por lección cuando coincide en orden con los ítems de las tareas compactas; el
 runtime la reconstruye desde los objetivos de esas tareas. Si hay ítems didácticos
 sin tarea, conserva la lista explícita. `check:lesson-payloads` compara ambos
 órdenes con el catálogo fuente antes de aceptar el derivado.
+
+Los medios VOICEVOX generados también se proyectan como tuplas con ID,
+transcripción, ítems, voz, producción/fecha y ruta. El adaptador reconstruye los
+créditos/licencia de cada voz y deja pronunciación `pending`; hashes, propuestas y
+notas siguen en `media-catalog.json`. Solo se usa la tupla cuando los metadatos
+coinciden con el contrato de generación; otros audios conservan la proyección
+completa necesaria.
+
+Tras el bootstrap, el grafo de primera apertura suma 243.891 B gzip según el
+manifiesto (entrada + módulo de app + dependencias estáticas de ese módulo). El
+límite de `check-budget` se aplica a la entrada estática, no a ese grafo; no se
+presenta el valor de 69.282 B como tamaño total de la app.
 
 ## Fuente y derivados
 
