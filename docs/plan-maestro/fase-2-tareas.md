@@ -14,6 +14,11 @@ Todo el contenido nuevo de N5 vive en dos directorios dueños bajo `src/content/
 
 Cada archivo declara el metadato del lote (`schema`, `domainId`, `level`, `unitId`, `unitTitle`, `unitDescription`, `coverTone`, `editorialIds`) y el arreglo `entries`. Cada fila de `entries` representa **un único sentido pedagógico** (`lema + lectura + sentido`):
 
+Las fuentes llevan `accessedAt` (fecha real `YYYY-MM-DD`) para que el generador
+pueda crear `TeachingSourceRef` sin inventar cuándo se consultó una referencia.
+Las fechas de los ejemplos de este documento ilustran el formato; la tabla
+productiva registra la consulta efectivamente realizada.
+
 Toda palabra de apoyo usada por un ejemplo, explicación o ejercicio debe estar en el lote o declarada mediante `prerequisiteItemIds`/`prerequisiteIds`, y existir antes de que el objetivo la necesite. El validador rechaza referencias ausentes o no enseñadas.
 
 ```json
@@ -67,6 +72,7 @@ Toda palabra de apoyo usada por un ejemplo, explicación o ejercicio debe estar 
       "source": {
         "lexicon": "JMdict:1191730",
         "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-19",
         "examplesAuthor": "Shirube"
       },
       "license": {
@@ -108,6 +114,7 @@ Toda palabra de apoyo usada por un ejemplo, explicación o ejercicio debe estar 
       "source": {
         "lexicon": "JMdict:1577980",
         "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-19",
         "examplesAuthor": "Shirube"
       },
       "license": {
@@ -151,6 +158,7 @@ Toda palabra de apoyo usada por un ejemplo, explicación o ejercicio debe estar 
       "source": {
         "lexicon": "JMdict:1423310",
         "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-19",
         "examplesAuthor": "Shirube"
       },
       "license": {
@@ -169,7 +177,9 @@ Toda palabra de apoyo usada por un ejemplo, explicación o ejercicio debe estar 
 
 ### 1.2. Contrato JSON de la tabla de gramática (`src/content/grammar/<domainId>.json`)
 
-Cada fila de `patterns` representa un patrón funcional o morfológico evaluable mediante las familias existentes (`short-answer` y `meaning`):
+Cada fila de `patterns` representa un patrón funcional o morfológico evaluable
+mediante `short-answer` de texto por teclado. `source.accessedAt` registra la
+fecha real de consulta usada por el plan de enseñanza:
 
 ```json
 {
@@ -241,6 +251,7 @@ Cada fila de `patterns` representa un patrón funcional o morfológico evaluable
       "audioRef": "audio.n5.d02.ex.pat.ni-arimasu.1",
       "source": {
         "reference": "temario-02-n5-n4.md#N5-11",
+        "accessedAt": "2026-10-19",
         "author": "Shirube"
       },
       "license": "Shirube-Original-1.0",
@@ -310,6 +321,7 @@ Cada fila de `patterns` representa un patrón funcional o morfológico evaluable
       "audioRef": "audio.n5.d02.ex.iru.1",
       "source": {
         "reference": "temario-02-n5-n4.md#N5-11",
+        "accessedAt": "2026-10-19",
         "author": "Shirube"
       },
       "license": "Shirube-Original-1.0",
@@ -379,6 +391,7 @@ Cada fila de `patterns` representa un patrón funcional o morfológico evaluable
       "audioRef": "audio.n5.d02.ex.naka.1",
       "source": {
         "reference": "temario-02-n5-n4.md#N5-11",
+        "accessedAt": "2026-10-19",
         "author": "Shirube"
       },
       "license": "Shirube-Original-1.0",
@@ -398,11 +411,11 @@ Cada fila de `patterns` representa un patrón funcional o morfológico evaluable
 El generador lee todos los archivos `src/content/lexicon/*.json` y `src/content/grammar/*.json` y proyecta sin intervención manual las entidades que consume `src/course/catalog.ts` y `scripts/generate-lesson-payloads.mjs`:
 
 1. **`Item`:**
-   - Cada fila de `lexicon` sin `reusesCanonicalItemId` genera un `Item` (`id`, `form: entry.lemma`, `reading: entry.reading`, `meaning: entry.meaningEs`, `meanings: entry.acceptedMeaningsEs`, `context: entry.contextNoteEs`, `source: "${entry.source.lexicon} (${entry.source.url})"`, `payloadLoading: 'deferred'`). Si declara `reusesCanonicalItemId`, solo puede reutilizar el mismo `Item` sin cambiar `form`/`reading` ni crear objetivos; si el lote enseña una forma nueva, crea su propio `Item` y declara el vínculo como prerrequisito.
+   - Cada fila de `lexicon` sin `reusesCanonicalItemId` genera un `Item` (`id`, `form: entry.lemma`, `reading: entry.reading`, `meaning: entry.meaningEs`, `meanings: entry.acceptedMeaningsEs`, `context: entry.contextNoteEs`, `source: "${entry.source.lexicon} (${entry.source.url})"`, `payloadLoading: 'deferred'`). Si declara `reusesCanonicalItemId`, solo puede reutilizar el mismo `Item` sin cambiar `form`/`reading` ni crear objetivos; si el lote enseña una forma nueva, crea su propio `Item` y declara el vínculo como prerrequisito. La fecha de fuente permanece en `TeachingPlan`, no se proyecta como contenido del Item.
    - Cada fila de `grammar` genera un `Item` estructural (`id: pat.id`, `form: pat.pattern`, `reading: pat.reading`, `meaning: pat.functionEs`, `payloadLoading: 'deferred'`).
 2. **`Objective` (con prerrequisitos calculados):**
    - Por cada palabra de léxico se generan 2 objetivos:
-     - `obj.<itemId>.lexical-meaning-retrieval` (`modality: 'reading'`, `dimension: 'lexical-meaning-retrieval'`), cuyos `prerequisites` apuntan automáticamente a `obj.<kanaId>.kana-decoding` (`relation: 'independent-recall'`) de cada signo kana de `entry.reading`.
+     - `obj.<itemId>.lexical-meaning-retrieval` (`modality: 'reading'`, `dimension: 'lexical-meaning-retrieval'`), cuyos `prerequisites` apuntan automáticamente a `obj.<kanaId>.kana-decoding` (`relation: 'independent-recall'`) de cada unidad canónica de `entry.reading`, eligiendo la coincidencia de mayor longitud (por ejemplo, `きゃ` → `kana.kya`). Los símbolos estructurales sin ítem canónico (como `っ` y `ー`) requieren un `prerequisiteItemId` explícito con objetivo de lectura enseñado; se proyecta su objetivo `kana-structure-retrieval`.
      - `obj.<itemId>.written-form-production` (`modality: 'written-production'`, `dimension: 'written-form-production'`), cuyo prerrequisito es `obj.<itemId>.lexical-meaning-retrieval` (`relation: 'introduced'`).
    - Por cada kanji con `role: "recognition"` se registra además `obj.<itemId>.kana-structure-retrieval` (`modality: 'reading'`, `dimension: 'kana-structure-retrieval'`) si `lemma !== reading`; se responde en hiragana con `kind: 'short-answer'` y `responseSpec: { language: 'ja', system: 'hiragana', input: 'keyboard' }`. No usar `kind: 'reading'`, que compara la respuesta latina contra `entry.reading`.
    - Por cada patrón de gramática se genera `obj.<patId>.written-structure-retrieval` (`modality: 'written-production'`, `dimension: 'written-structure-retrieval'`), con prerrequisitos hacia los objetivos de `pat.prerequisiteIds`.
@@ -495,7 +508,7 @@ La suma deduplicada de las listas marcadas «candidatos» es **84/84**, igual al
 La Fase 2 se declara **cerrada** únicamente cuando se cumplen todos estos criterios medidos por comando:
 
 1. **Tablas y generador operativos:** `node scripts/build-content-batches.mjs` transforma el lote piloto de **20 palabras y 2 patrones** (`src/content/lexicon/d01-katakana-usos.json` y `src/content/grammar/d01-katakana-usos.json`, 3 lecciones) en lecciones, objetivos, tareas y payloads sin escribir un archivo `.ts` manual para el lote.
-2. **Validador único de lote en verde:** `node scripts/validate-content-batches.mjs` pasa con código `0` verificando: IDs únicos y append-only, existencia de todos los prerrequisitos y de cada kana de `reading` en lecciones previas, coincidencia `lemma`/`reading` con JMdict (o excepción documentada), `source` y `license` presentes, prohibición de datos `CEJC`/`BCCWJ` y ≥ 2 tareas independientes por objetivo introducido.
+2. **Validador único de lote en verde:** `node scripts/validate-content-batches.mjs` pasa con código `0` verificando: IDs únicos y append-only, existencia de todos los prerrequisitos y de cada unidad canónica de `reading` en lecciones previas, soporte explícito de estructura para `っ`/`ー`, coincidencia `lemma`/`reading` con JMdict (o excepción documentada), `source` y `license` presentes, prohibición de datos `CEJC`/`BCCWJ` y ≥ 2 tareas independientes por objetivo introducido.
 3. **Presupuesto gzip de entrada no crece (baja respecto a la línea base):** `npm run build` termina con código `0` y `scripts/check-budget.mjs` reporta **≤ 185.000 bytes gzip** (inferior a la línea base de `199.920 bytes gzip` del 2026-10-19 a pesar de añadir las 20 palabras del piloto).
 4. **Audio y plantilla de escucha operativos en `preview`:** `node scripts/generate-audio.mjs --check` y `npm run check:media` pasan en verde para los clips del lote piloto con metadatos `AudioProduction` y estado `pronunciation: "pending"`; la plantilla de escucha en `prototipo-ui/beginner-practice.tsx` oculta la transcripción japonesa durante la pregunta y la muestra en el feedback.
 5. **Métricas por script:** `node scripts/metrics.mjs` imprime la tabla canónica (lemas únicos, kanji únicos, patrones, lecciones, tareas independientes, `% con audio`, `% revisado`, bytes gzip iniciales).

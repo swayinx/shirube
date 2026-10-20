@@ -26,7 +26,7 @@ export type LexiconEntry = {
   contextNoteEs: string;
   examples: ContentExample[];
   audioRef?: string;
-  source: { lexicon: string; url: string; examplesAuthor: string };
+  source: { lexicon: string; url: string; accessedAt: string; examplesAuthor: string };
   license: { lexicon: string; examples: string };
   status: ContentStatus;
   review: EditorialReview;
@@ -39,7 +39,7 @@ export type LexiconBatch = {
   unitId: string;
   unitTitle: string;
   unitDescription: string;
-  coverTone: string;
+  coverTone: 'foundation' | 'vocabulary' | 'pattern' | 'application' | 'mixed';
   editorialIds: string[];
   lessons: ContentLesson[];
   entries: LexiconEntry[];
@@ -52,7 +52,7 @@ export type GrammarDrill = {
   dimension: 'written-structure-retrieval';
   prompt: string;
   stimulus: string;
-  responseSpec: { language: 'ja' | 'es'; system: 'hiragana' | 'katakana' | 'romaji' | 'free-text'; input: 'keyboard' | 'mouse' };
+  responseSpec: { language: 'ja' | 'es'; system: 'hiragana' | 'katakana' | 'romaji' | 'free-text'; input: 'keyboard' };
   acceptedAnswers: string[];
 };
 export type GrammarPattern = {
@@ -70,7 +70,7 @@ export type GrammarPattern = {
   examples: ContentExample[];
   drills: GrammarDrill[];
   audioRef?: string;
-  source: { reference: string; author: string };
+  source: { reference: string; accessedAt: string; author: string };
   license: string;
   status: ContentStatus;
   review: EditorialReview;
@@ -82,7 +82,12 @@ export type CatalogSnapshot = {
   objectiveIds?: string[];
   lessonIds: string[];
   unitIds: string[];
-  taughtKanaItemIds: string[];
+  taughtKanaSupportItemIds: string[];
+};
+export type KanaPrerequisiteResolution = {
+  canonicalItemIds: string[];
+  missingCanonicalForms: Array<{ form: string; candidateItemIds: string[] }>;
+  symbolRequirements: Array<{ symbol: string; candidateItemIds: string[] }>;
 };
 export type ContentIssue = { file: string; path: string; message: string };
 
@@ -91,8 +96,77 @@ const isRecord = (value: unknown): value is JsonRecord => typeof value === 'obje
 const isText = (value: unknown): value is string => typeof value === 'string' && value.trim().length > 0;
 const statuses = new Set<ContentStatus>(['generado', 'validado', 'revisado', 'usado']);
 const registerBands = new Set<RegisterBand>(['consenso-registros', 'sesgo-escrito', 'sesgo-conversacional', 'funcional-n5']);
+const coverTones = new Set(['foundation', 'vocabulary', 'pattern', 'application', 'mixed']);
 const kanaPattern = /^[\u3041-\u3096\u30a1-\u30fa\u30fc・\s]+$/u;
-const kanaChar = /^[\u3041-\u3096\u30a1-\u30fa\u30fc]$/u;
+function normalizeKana(value: string): string {
+  return [...value].map(char => /[\u30a1-\u30f6]/u.test(char)
+    ? String.fromCharCode(char.charCodeAt(0) - 0x60)
+    : char).join('');
+}
+
+export function resolveKanaPrerequisites(reading: string, catalog: CatalogSnapshot): KanaPrerequisiteResolution {
+  const canonicalForms = catalog.items
+    .filter(item => item.id.startsWith('kana.'))
+    .flatMap(item => [item.form, ...(item.forms ?? [])].filter(Boolean).map(form => ({ id: item.id, form, normalized: normalizeKana(form) })))
+    .sort((a, b) => b.normalized.length - a.normalized.length || a.id.localeCompare(b.id));
+  const taught = new Set(catalog.taughtKanaSupportItemIds);
+  const canonicalItemIds = new Set<string>();
+  const missingCanonicalForms = new Map<string, Set<string>>();
+  const symbolRequirements = new Map<string, Set<string>>();
+  const supportForms = catalog.items
+    .filter(item => taught.has(item.id))
+    .map(item => ({ id: item.id, forms: [item.form, ...(item.forms ?? [])].filter(Boolean).map(normalizeKana) }));
+  const normalizedReading = normalizeKana(reading);
+  const chars = [...normalizedReading];
+  const sourceChars = [...reading];
+  const structuralKana = new Set(['っ', 'ゃ', 'ゅ', 'ょ', 'ぁ', 'ぃ', 'ぅ', 'ぇ', 'ぉ', 'ゎ', 'ゕ', 'ゖ', 'ー']);
+  let offset = 0;
+  while (offset < chars.length) {
+    const char = chars[offset];
+    if (/\s|・/u.test(char)) {
+      offset += 1;
+      continue;
+    }
+    const match = canonicalForms.find(candidate => normalizedReading.startsWith(candidate.normalized, offset));
+    if (match) {
+      const matchingIds = canonicalForms
+        .filter(candidate => candidate.normalized.length === match.normalized.length && normalizedReading.startsWith(candidate.normalized, offset))
+        .map(candidate => candidate.id);
+      const rawForm = sourceChars.slice(offset, offset + [...match.normalized].length).join('');
+      const exactIds = canonicalForms
+        .filter(candidate => candidate.form === rawForm && candidate.normalized.length === match.normalized.length)
+        .map(candidate => candidate.id);
+      const candidateIds = exactIds.length ? exactIds : matchingIds;
+      const taughtIds = candidateIds.filter(id => taught.has(id));
+      if (taughtIds.length) for (const id of taughtIds) canonicalItemIds.add(id);
+      else for (const id of candidateIds) {
+        const ids = missingCanonicalForms.get(match.normalized) ?? new Set<string>();
+        ids.add(id);
+        missingCanonicalForms.set(match.normalized, ids);
+      }
+      offset += [...match.normalized].length;
+      continue;
+    }
+    if (!structuralKana.has(char)) {
+      const ids = canonicalForms.filter(candidate => candidate.normalized.includes(char)).map(candidate => candidate.id);
+      const missing = missingCanonicalForms.get(char) ?? new Set<string>();
+      for (const id of ids) missing.add(id);
+      missingCanonicalForms.set(char, missing);
+      offset += 1;
+      continue;
+    }
+    const candidates = supportForms.filter(item => item.forms.some(form => form.includes(char))).map(item => item.id);
+    const ids = symbolRequirements.get(char) ?? new Set<string>();
+    for (const id of candidates) ids.add(id);
+    symbolRequirements.set(char, ids);
+    offset += 1;
+  }
+  return {
+    canonicalItemIds: [...canonicalItemIds],
+    missingCanonicalForms: [...missingCanonicalForms].map(([form, ids]) => ({ form, candidateItemIds: [...ids] })),
+    symbolRequirements: [...symbolRequirements].map(([symbol, ids]) => ({ symbol, candidateItemIds: [...ids] })),
+  };
+}
 
 function issue(issues: ContentIssue[], file: string, path: string, message: string): void {
   issues.push({ file, path, message });
@@ -141,6 +215,12 @@ function isIsoDate(value: string): boolean {
   return !Number.isNaN(date.getTime()) && date.toISOString() === value;
 }
 
+function isIsoDay(value: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/u.test(value)) return false;
+  const date = new Date(`${value}T00:00:00.000Z`);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
 function checkStatus(value: unknown, file: string, path: string, issues: ContentIssue[]): void {
   if (!statuses.has(value as ContentStatus)) issue(issues, file, path, 'debe ser generado, validado, revisado o usado');
 }
@@ -183,7 +263,7 @@ function checkLexiconBatch(value: unknown, file: string, issues: ContentIssue[])
   requiredText(value.unitId, file, '$.unitId', issues);
   requiredText(value.unitTitle, file, '$.unitTitle', issues);
   requiredText(value.unitDescription, file, '$.unitDescription', issues);
-  requiredText(value.coverTone, file, '$.coverTone', issues);
+  if (!coverTones.has(String(value.coverTone))) issue(issues, file, '$.coverTone', 'rol de portada desconocido');
   const editorialIds = new Set(textList(value.editorialIds, file, '$.editorialIds', issues));
 
   if (!Array.isArray(value.lessons) || value.lessons.length === 0) issue(issues, file, '$.lessons', 'requiere al menos una lección');
@@ -246,6 +326,8 @@ function checkLexiconBatch(value: unknown, file: string, issues: ContentIssue[])
     if (!isRecord(entry.source)) issue(issues, file, `${path}.source`, 'requiere fuente');
     else {
       requiredText(entry.source.lexicon, file, `${path}.source.lexicon`, issues);
+      const accessedAt = requiredText(entry.source.accessedAt, file, `${path}.source.accessedAt`, issues);
+      if (accessedAt && !isIsoDay(accessedAt)) issue(issues, file, `${path}.source.accessedAt`, 'debe ser una fecha ISO YYYY-MM-DD');
       const url = requiredText(entry.source.url, file, `${path}.source.url`, issues);
       try { if (new URL(url).protocol !== 'https:') issue(issues, file, `${path}.source.url`, 'debe usar HTTPS'); }
       catch { if (url) issue(issues, file, `${path}.source.url`, 'debe ser una URL válida'); }
@@ -318,7 +400,7 @@ function checkGrammarBatch(value: unknown, file: string, issues: ContentIssue[])
         else {
           if (drill.responseSpec.language !== 'ja' && drill.responseSpec.language !== 'es') issue(issues, file, `${p}.responseSpec.language`, 'debe ser ja o es');
           if (!['hiragana', 'katakana', 'romaji', 'free-text'].includes(String(drill.responseSpec.system))) issue(issues, file, `${p}.responseSpec.system`, 'sistema de respuesta desconocido');
-          if (drill.responseSpec.input !== 'keyboard' && drill.responseSpec.input !== 'mouse') issue(issues, file, `${p}.responseSpec.input`, 'debe ser keyboard o mouse');
+          if (drill.responseSpec.input !== 'keyboard') issue(issues, file, `${p}.responseSpec.input`, 'debe ser keyboard para las tareas de texto actuales');
         }
         textList(drill.acceptedAnswers, file, `${p}.acceptedAnswers`, issues);
       }
@@ -329,6 +411,8 @@ function checkGrammarBatch(value: unknown, file: string, issues: ContentIssue[])
     if (!isRecord(pattern.source)) issue(issues, file, `${path}.source`, 'requiere fuente');
     else {
       requiredText(pattern.source.reference, file, `${path}.source.reference`, issues);
+      const accessedAt = requiredText(pattern.source.accessedAt, file, `${path}.source.accessedAt`, issues);
+      if (accessedAt && !isIsoDay(accessedAt)) issue(issues, file, `${path}.source.accessedAt`, 'debe ser una fecha ISO YYYY-MM-DD');
       requiredText(pattern.source.author, file, `${path}.source.author`, issues);
     }
     requiredText(pattern.license, file, `${path}.license`, issues);
@@ -430,7 +514,7 @@ export function validateContentBatchSet(
     }
   }
 
-  const knownItems = new Set([...catalogItems.keys(), ...lexEntries.keys()]);
+  const knownItems = new Set([...catalogItems.keys(), ...[...lexEntries.values()].filter(({ entry }) => !entry.reusesCanonicalItemId).map(({ entry }) => entry.id)]);
   const knownPrerequisites = new Set([...knownItems, ...patterns.keys()]);
   const formIds = (form: string): string[] => itemForms.get(form) ?? [...lexEntries.values()].filter(({ entry }) => entry.lemma === form).map(({ entry }) => entry.id);
   const dependencyGraph = new Map<string, string[]>();
@@ -444,11 +528,16 @@ export function validateContentBatchSet(
       }
     }
     dependencyGraph.set(entry.id, [...prerequisites].filter(id => lexEntries.has(id)));
-    for (const char of new Set([...entry.reading].filter(value => kanaChar.test(value)))) {
-      const candidates = (itemForms.get(char) ?? []).filter(id => id.startsWith('kana.'));
-      const taught = candidates.filter(id => catalog.taughtKanaItemIds.includes(id));
-      if (taught.length === 0) issue(issues, file, `entries.${entry.id}.reading`, `kana sin ítem canónico enseñado previamente: ${char}`);
-      else if (!taught.some(id => prerequisites.has(id))) issue(issues, file, `entries.${entry.id}.prerequisiteItemIds`, `falta el prerrequisito de kana enseñado para ${char} (${taught.join(', ')})`);
+    const kanaResolution = resolveKanaPrerequisites(entry.reading, catalog);
+    for (const { form, candidateItemIds } of kanaResolution.missingCanonicalForms) {
+      issue(issues, file, `entries.${entry.id}.reading`, `unidad de kana sin ítem canónico enseñado previamente: ${form} (${candidateItemIds.join(', ')})`);
+    }
+    for (const itemId of kanaResolution.canonicalItemIds) {
+      if (!prerequisites.has(itemId)) issue(issues, file, `entries.${entry.id}.prerequisiteItemIds`, `falta el prerrequisito de kana enseñado para ${itemId}`);
+    }
+    for (const { symbol, candidateItemIds } of kanaResolution.symbolRequirements) {
+      if (candidateItemIds.length === 0) issue(issues, file, `entries.${entry.id}.reading`, `símbolo de lectura sin soporte enseñado: ${symbol}`);
+      else if (!candidateItemIds.some(id => prerequisites.has(id))) issue(issues, file, `entries.${entry.id}.prerequisiteItemIds`, `falta el prerrequisito explícito de estructura para ${symbol} (uno de: ${candidateItemIds.join(', ')})`);
     }
     for (const example of entry.examples ?? []) for (const segment of example.segments ?? []) {
       if (segment === entry.lemma) continue;

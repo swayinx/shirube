@@ -6,6 +6,7 @@ import { n5NominalTeachingPlans } from './n5-nominal-teaching';
 import { f07TeachingPlans } from './f07-teaching';
 import { n5CommunicationTeachingPlans, n5CommunicationItemSources } from './n5-communication-teaching';
 import { teachingPublicationIssuesFromIndex } from './teaching-index';
+import contentBatchMetadata from './content-batches.generated.json';
 
 export type TeachingExample = {
   id: string;
@@ -182,6 +183,7 @@ teachingPlans.push(...yoonTeachingPlans);
 teachingPlans.push(...n5NominalTeachingPlans);
 teachingPlans.push(...f07TeachingPlans);
 teachingPlans.push(...n5CommunicationTeachingPlans);
+teachingPlans.push(...(contentBatchMetadata as unknown as { teachingPlans: TeachingPlan[] }).teachingPlans);
 teachingPlans.push({lessonId:'curriculum.hiragana.k-recovery',review:{status:'draft',note:'Borrador; falta revisión lingüística y de fuente.'},sourceRefs:[kanaSource],steps:[{id:'curriculum.hiragana.k-recovery.intro',kind:'explanation',title:'か・き・く・け → ka, ki, ku, ke',paragraphs:['か, き, く, け se leen ka, ki, ku, ke. Obsérvalos y después recupera sus lecturas sin modelo. La tarea mide lectura visual por teclado, no escucha, pronunciación ni trazo.'],itemIds:['kana.ka','kana.ki','kana.ku','kana.ke'],introducedObjectiveIds:['obj.kana.ka.kana-decoding','obj.kana.ki.kana-decoding','obj.kana.ku.kana-decoding','obj.kana.ke.kana-decoding']}]});
 teachingPlans.push({lessonId:'curriculum.hiragana.ko-recovery',review:{status:'draft',note:'Borrador; falta revisión lingüística y de fuente.'},sourceRefs:[kanaSource],steps:[{id:'curriculum.hiragana.ko-recovery.intro',kind:'explanation',title:'こ → ko',paragraphs:['こ se lee ko. Obsérvalo y después recupera ko sin modelo. La tarea mide lectura visual por teclado, no escucha, pronunciación ni trazo.'],itemIds:['kana.ko'],introducedObjectiveIds:['obj.kana.ko.kana-decoding'],examples:[{id:'example.kana.ko.identify.f032',itemId:'kana.ko',context:'Lee こ como ko.'}]}]});
 const planByLesson = new Map(teachingPlans.map(plan => [plan.lessonId, plan]));

@@ -23,7 +23,7 @@ const lexiconFixture = {
     meaningEs: 'a', acceptedMeaningsEs: ['a'], pos: 'particle', level: 'N5', editorialIds: ['TEST.1'], kanji: [],
     prerequisiteItemIds: ['kana.a'], registerBand: 'consenso-registros', contextNoteEs: 'Ejemplo de prueba.',
     examples: [{ id: 'example.fixture.a', ja: 'あ', reading: 'あ', segments: ['あ'], es: 'a' }],
-    source: { lexicon: 'Fixture', url: 'https://example.org/source', examplesAuthor: 'Fixture' },
+    source: { lexicon: 'Fixture', url: 'https://example.org/source', accessedAt: '2026-10-19', examplesAuthor: 'Fixture' },
     license: { lexicon: 'Fixture-1.0', examples: 'Fixture-1.0' }, status: 'generado',
     review: { status: 'draft', note: 'Fixture sin revisión humana.' },
   }],
@@ -43,7 +43,7 @@ const grammarFixture = {
       { id: 'drill.fixture.independent.1', mode: 'independent', kind: 'short-answer', modality: 'written-production', dimension: 'written-structure-retrieval', prompt: 'Fixture.', stimulus: 'Fixture.', responseSpec: { language: 'ja', system: 'hiragana', input: 'keyboard' }, acceptedAnswers: ['あ'] },
       { id: 'drill.fixture.independent.2', mode: 'independent', kind: 'short-answer', modality: 'written-production', dimension: 'written-structure-retrieval', prompt: 'Fixture.', stimulus: 'Fixture.', responseSpec: { language: 'ja', system: 'hiragana', input: 'keyboard' }, acceptedAnswers: ['あ'] },
     ],
-    source: { reference: 'Fixture', author: 'Fixture' }, license: 'Fixture-1.0', status: 'generado',
+    source: { reference: 'Fixture', accessedAt: '2026-10-19', author: 'Fixture' }, license: 'Fixture-1.0', status: 'generado',
     review: { status: 'draft', note: 'Fixture sin revisión humana.' },
   }],
 };
@@ -98,22 +98,37 @@ try {
     server.ssrLoadModule('/src/content/schema.ts'),
     server.ssrLoadModule('/src/course/catalog.ts'),
   ]);
-  const objectives = new Map(catalogModule.objectives.map(objective => [objective.id, objective]));
-  const taughtKanaItemIds = new Set();
-  for (const lesson of catalogModule.lessons) {
+  const currentArtifact = await readFile(path.join(root, 'src/course/content-batches.generated.json'), 'utf8')
+    .then(JSON.parse)
+    .catch(error => {
+      if (error.code === 'ENOENT') return { items: [], objectives: [], lessons: [], units: [] };
+      throw error;
+    });
+  const generatedItemIds = new Set(currentArtifact.items.map(item => item.id));
+  const generatedObjectiveIds = new Set(currentArtifact.objectives.map(objective => objective.id));
+  const generatedLessonIds = new Set(currentArtifact.lessons.map(lesson => lesson.id));
+  const generatedUnitIds = new Set(currentArtifact.units.map(unit => unit.id));
+  for (const unitId of generatedUnitIds) generatedLessonIds.add(`review.unit.${unitId}`);
+  const items = catalogModule.items.filter(item => !generatedItemIds.has(item.id));
+  const objectivesList = catalogModule.objectives.filter(objective => !generatedObjectiveIds.has(objective.id));
+  const lessons = catalogModule.lessons.filter(lesson => !generatedLessonIds.has(lesson.id));
+  const units = catalogModule.didacticUnits.filter(unit => !generatedUnitIds.has(unit.id));
+  const objectives = new Map(objectivesList.map(objective => [objective.id, objective]));
+  const taughtKanaSupportItemIds = new Set();
+  for (const lesson of lessons) {
     if (lesson.review) continue;
     const recoverableObjectives = new Set(lesson.tasks.filter(task => task.mode !== 'review').map(task => task.objectiveId));
     for (const objectiveId of lesson.introducedObjectiveIds) {
       const objective = objectives.get(objectiveId);
-      if (objective?.dimension === 'kana-decoding' && recoverableObjectives.has(objectiveId)) taughtKanaItemIds.add(objective.itemId);
+      if (objective?.modality === 'reading' && ['kana-decoding', 'kana-structure-retrieval'].includes(objective.dimension) && recoverableObjectives.has(objectiveId)) taughtKanaSupportItemIds.add(objective.itemId);
     }
   }
   const catalog = {
-    items: catalogModule.items.map(({ id, form, forms, reading, readings }) => ({ id, form, forms, reading, readings })),
-    objectiveIds: catalogModule.objectives.map(objective => objective.id),
-    lessonIds: catalogModule.lessons.map(lesson => lesson.id),
-    unitIds: catalogModule.didacticUnits.map(unit => unit.id),
-    taughtKanaItemIds: [...taughtKanaItemIds],
+    items: items.map(({ id, form, forms, reading, readings }) => ({ id, form, forms, reading, readings })),
+    objectiveIds: objectivesList.map(objective => objective.id),
+    lessonIds: lessons.map(lesson => lesson.id),
+    unitIds: units.map(unit => unit.id),
+    taughtKanaSupportItemIds: [...taughtKanaSupportItemIds],
   };
 
   runFixtureChecks(schema.validateContentBatchSet, catalog);
