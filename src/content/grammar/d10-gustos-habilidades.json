@@ -1,0 +1,738 @@
+{
+  "schema": 1,
+  "domainId": "d10-gustos-habilidades",
+  "level": "N5",
+  "unitId": "ud.n5.d10.likes-skills",
+  "patterns": [
+    {
+      "id": "pat.n5.d10.likes-dislikes",
+      "lessonId": "batch.n5.d10.l02",
+      "editorialIds": [
+        "N5.16.1"
+      ],
+      "pattern": "Preferencias: N が 好きです／嫌いです",
+      "reading": "おんがくがすきです",
+      "functionEs": "Expresar gusto o rechazo por un objeto o actividad con が y 好き／嫌い.",
+      "structure": "N が 好きです。／N が 嫌いです。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d10.ongaku",
+        "word.n5.d05.sakana",
+        "kana.o",
+        "kana.n",
+        "kana.ga",
+        "kana.ku",
+        "kana.su",
+        "kana.ki",
+        "kana.de",
+        "kana.sa",
+        "kana.ka",
+        "kana.na",
+        "kana.ra",
+        "kana.i"
+      ],
+      "explanationEs": [
+        "El objeto que gusta o no gusta se marca con が.",
+        "好き y 嫌い funcionan como predicados nominales y van con です en esta forma cortés."
+      ],
+      "contrastNoteEs": "好き／嫌い describen preferencia; 欲しい se usa para desear un objeto y たい para querer realizar una acción.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d10.likes-dislikes.1",
+          "ja": "音楽が好きです。",
+          "reading": "おんがくがすきです",
+          "segments": [
+            "音楽が好きです。"
+          ],
+          "es": "Me gusta la música.",
+          "audioRef": "audio.n5.d10.example.pattern.likes-dislikes.1"
+        },
+        {
+          "id": "ex.pat.n5.d10.likes-dislikes.2",
+          "ja": "魚が嫌いです。",
+          "reading": "さかながきらいです",
+          "segments": [
+            "魚が嫌いです。"
+          ],
+          "es": "No me gusta el pescado.",
+          "audioRef": "audio.n5.d10.example.pattern.likes-dislikes.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d10.likes-dislikes.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: Me gusta el cine.",
+          "stimulus": "Expresa: Me gusta el cine.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "えいががすきです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d10.likes-dislikes.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: Me gustan los gatos.",
+          "stimulus": "Expresa: Me gustan los gatos.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ねこがすきです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d10.likes-dislikes.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: No me gusta el pescado.",
+          "stimulus": "Expresa: No me gusta el pescado.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "さかながきらいです"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d10.pattern.likes-dislikes",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-16",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d10.ask-preference",
+      "lessonId": "batch.n5.d10.l02",
+      "editorialIds": [
+        "N5.16.6"
+      ],
+      "pattern": "Preguntar por gustos: 何が好きですか",
+      "reading": "なにがすきですか",
+      "functionEs": "Preguntar qué le gusta a otra persona y responder con un objeto marcado por が.",
+      "structure": "何が 好きですか。／[objeto] が 好きです。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d03.nani",
+        "word.n5.d10.ongaku",
+        "word.n5.d09.eiga",
+        "kana.na",
+        "kana.ni",
+        "kana.ga",
+        "kana.su",
+        "kana.ki",
+        "kana.de",
+        "kana.ka",
+        "kana.o",
+        "kana.n",
+        "kana.ku"
+      ],
+      "explanationEs": [
+        "何 pregunta por el objeto de la preferencia y ocupa la posición marcada por が.",
+        "En la respuesta se puede repetir が antes del objeto que gusta."
+      ],
+      "contrastNoteEs": "La pregunta abierta 何が好きですか no pide una actividad con たい ni una habilidad.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d10.ask-preference.1",
+          "ja": "何が好きですか。",
+          "reading": "なにがすきですか",
+          "segments": [
+            "何が好きですか。"
+          ],
+          "es": "¿Qué te gusta?",
+          "audioRef": "audio.n5.d10.example.pattern.ask-preference.1"
+        },
+        {
+          "id": "ex.pat.n5.d10.ask-preference.2",
+          "ja": "音楽が好きです。",
+          "reading": "おんがくがすきです",
+          "segments": [
+            "音楽が好きです。"
+          ],
+          "es": "Me gusta la música.",
+          "audioRef": "audio.n5.d10.example.pattern.ask-preference.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d10.ask-preference.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta qué le gusta a alguien.",
+          "stimulus": "Pregunta qué le gusta a alguien.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "なにがすきですか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d10.ask-preference.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta si le gusta la música.",
+          "stimulus": "Pregunta si le gusta la música.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "おんがくがすきですか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d10.ask-preference.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta si le gusta el cine.",
+          "stimulus": "Pregunta si le gusta el cine.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "えいががすきですか"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d10.pattern.ask-preference",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-16",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d10.skill-na-adjectives",
+      "lessonId": "batch.n5.d10.l07",
+      "editorialIds": [
+        "N5.16.2"
+      ],
+      "pattern": "Habilidad: N が 上手／下手／得意／苦手です",
+      "reading": "うたがじょうずです",
+      "functionEs": "Describir si una actividad se da bien o mal mediante un nombre con が y un predicado de habilidad.",
+      "structure": "[persona] は N が 上手／下手／得意／苦手です。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d10.uta",
+        "word.n5.d10.suiei",
+        "word.n5.d03.tomodachi",
+        "word.n5.d01.piano",
+        "kana.u",
+        "kana.ta",
+        "kana.ga",
+        "kana.jo",
+        "kana.zu",
+        "kana.de",
+        "kana.su",
+        "kana.to",
+        "kana.mo",
+        "kana.da",
+        "kana.chi",
+        "kana.ha",
+        "kana.i",
+        "kana.e",
+        "kana.ni",
+        "kana.te"
+      ],
+      "explanationEs": [
+        "El área o actividad que se evalúa se marca con が.",
+        "上手／得意 expresan facilidad; 下手／苦手 expresan dificultad o poca destreza."
+      ],
+      "contrastNoteEs": "Las formas dependen del tema y del registro; una autoevaluación puede sonar modesta. No se presenta como una medida objetiva de competencia.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d10.skill-na-adjectives.1",
+          "ja": "友達は歌が上手です。",
+          "reading": "ともだちはうたがじょうずです",
+          "segments": [
+            "友達は歌が上手です。"
+          ],
+          "es": "A mi amigo se le da bien cantar.",
+          "audioRef": "audio.n5.d10.example.pattern.skill-na-adjectives.1"
+        },
+        {
+          "id": "ex.pat.n5.d10.skill-na-adjectives.2",
+          "ja": "水泳が苦手です。",
+          "reading": "すいえいがにがてです",
+          "segments": [
+            "水泳が苦手です。"
+          ],
+          "es": "No se me da bien nadar.",
+          "audioRef": "audio.n5.d10.example.pattern.skill-na-adjectives.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d10.skill-na-adjectives.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: Se me da bien nadar.",
+          "stimulus": "Expresa: Se me da bien nadar.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "すいえいがとくいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d10.skill-na-adjectives.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: Toco mal el piano.",
+          "stimulus": "Expresa: Toco mal el piano.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ぴあのがへたです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d10.skill-na-adjectives.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: Se me da bien cantar.",
+          "stimulus": "Expresa: Se me da bien cantar.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "うたがじょうずです"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d10.pattern.skill-na-adjectives",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-16",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d10.ability-dekiru-wakaru",
+      "lessonId": "batch.n5.d10.l09",
+      "editorialIds": [
+        "N5.16.3"
+      ],
+      "pattern": "Capacidad y comprensión: N が できます／分かります",
+      "reading": "りょうりができます",
+      "functionEs": "Expresar que se sabe hacer una actividad o que se comprende algo.",
+      "structure": "Actividad u objeto + が + できます／分かります。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d09.ryouri",
+        "word.n5.d10.kotoba",
+        "word.n5.d10.dekiru",
+        "word.n5.d10.wakaru",
+        "kana.ryo",
+        "kana.u",
+        "kana.ri",
+        "kana.ga",
+        "kana.de",
+        "kana.ki",
+        "kana.ma",
+        "kana.su",
+        "kana.ko",
+        "kana.no",
+        "kana.to",
+        "kana.ba",
+        "kana.wa",
+        "kana.ka"
+      ],
+      "explanationEs": [
+        "できます expresa capacidad para realizar una actividad.",
+        "分かります expresa comprensión; el contenido comprendido suele marcarse con が."
+      ],
+      "contrastNoteEs": "できます se practica con actividades; 分かります se practica con información o palabras. No se usa una pista como evidencia de comprensión.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d10.ability-dekiru-wakaru.1",
+          "ja": "料理ができます。",
+          "reading": "りょうりができます",
+          "segments": [
+            "料理ができます。"
+          ],
+          "es": "Sé cocinar.",
+          "audioRef": "audio.n5.d10.example.pattern.ability-dekiru-wakaru.1"
+        },
+        {
+          "id": "ex.pat.n5.d10.ability-dekiru-wakaru.2",
+          "ja": "この言葉が分かります。",
+          "reading": "このことばがわかります",
+          "segments": [
+            "この言葉が分かります。"
+          ],
+          "es": "Entiendo esta palabra.",
+          "audioRef": "audio.n5.d10.example.pattern.ability-dekiru-wakaru.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d10.ability-dekiru-wakaru.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: Entiendo esta palabra.",
+          "stimulus": "Expresa: Entiendo esta palabra.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このことばがわかります"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d10.ability-dekiru-wakaru.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: Sé nadar.",
+          "stimulus": "Expresa: Sé nadar.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "すいえいができます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d10.ability-dekiru-wakaru.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: Sé cocinar.",
+          "stimulus": "Expresa: Sé cocinar.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "りょうりができます"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d10.pattern.ability-dekiru-wakaru",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-16",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d10.desire-tai",
+      "lessonId": "batch.n5.d10.l09",
+      "editorialIds": [
+        "N5.16.5"
+      ],
+      "pattern": "Deseo de acción: raíz de ます + たいです",
+      "reading": "ほんをよみたいです",
+      "functionEs": "Expresar que se quiere realizar una acción mediante la raíz de ます + たいです.",
+      "structure": "Verbo en forma ます − ます + たいです。 El objeto conserva を.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d02.hon",
+        "word.n5.d06.yomu",
+        "word.n5.d09.eiga",
+        "word.n5.d06.miru",
+        "word.n5.d10.ongaku",
+        "word.n5.d06.kiku",
+        "kana.ho",
+        "kana.n",
+        "kana.wo",
+        "kana.yo",
+        "kana.mi",
+        "kana.ta",
+        "kana.i",
+        "kana.de",
+        "kana.su",
+        "kana.e",
+        "kana.ga"
+      ],
+      "explanationEs": [
+        "Se reemplaza ます por たい para expresar el deseo de realizar la acción.",
+        "La forma たい se conjuga como adjetivo い; aquí se practica en presente cortés afirmativo."
+      ],
+      "contrastNoteEs": "たい expresa deseo de hacer algo; 欲しい expresa deseo de tener un objeto.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d10.desire-tai.1",
+          "ja": "本を読みたいです。",
+          "reading": "ほんをよみたいです",
+          "segments": [
+            "本を読みたいです。"
+          ],
+          "es": "Quiero leer un libro.",
+          "audioRef": "audio.n5.d10.example.pattern.desire-tai.1"
+        },
+        {
+          "id": "ex.pat.n5.d10.desire-tai.2",
+          "ja": "映画を見たいです。",
+          "reading": "えいがをみたいです",
+          "segments": [
+            "映画を見たいです。"
+          ],
+          "es": "Quiero ver una película.",
+          "audioRef": "audio.n5.d10.example.pattern.desire-tai.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d10.desire-tai.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: Quiero leer un libro.",
+          "stimulus": "Expresa: Quiero leer un libro.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ほんをよみたいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d10.desire-tai.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: Quiero ver una película.",
+          "stimulus": "Expresa: Quiero ver una película.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "えいがをみたいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d10.desire-tai.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: Quiero escuchar música.",
+          "stimulus": "Expresa: Quiero escuchar música.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "おんがくをききたいです"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d10.pattern.desire-tai",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-16",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d10.desire-hoshii",
+      "lessonId": "batch.n5.d10.l09",
+      "editorialIds": [
+        "N5.16.5"
+      ],
+      "pattern": "Deseo de objeto: N が 欲しいです",
+      "reading": "ほんがほしいです",
+      "functionEs": "Expresar que se desea poseer u obtener un objeto con が 欲しいです.",
+      "structure": "Objeto + が + 欲しいです。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d02.hon",
+        "word.n5.d05.mizu",
+        "word.n5.d09.jisho",
+        "kana.ho",
+        "kana.n",
+        "kana.ga",
+        "kana.shi",
+        "kana.i",
+        "kana.de",
+        "kana.su",
+        "kana.mi",
+        "kana.zu"
+      ],
+      "explanationEs": [
+        "El objeto deseado se marca con が.",
+        "欲しい se comporta aquí como adjetivo い y expresa deseo de un objeto."
+      ],
+      "contrastNoteEs": "N が 欲しい expresa querer un objeto; verbo + たい expresa querer hacer una acción.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d10.desire-hoshii.1",
+          "ja": "本が欲しいです。",
+          "reading": "ほんがほしいです",
+          "segments": [
+            "本が欲しいです。"
+          ],
+          "es": "Quiero un libro.",
+          "audioRef": "audio.n5.d10.example.pattern.desire-hoshii.1"
+        },
+        {
+          "id": "ex.pat.n5.d10.desire-hoshii.2",
+          "ja": "水が欲しいです。",
+          "reading": "みずがほしいです",
+          "segments": [
+            "水が欲しいです。"
+          ],
+          "es": "Quiero agua.",
+          "audioRef": "audio.n5.d10.example.pattern.desire-hoshii.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d10.desire-hoshii.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: Quiero un diccionario.",
+          "stimulus": "Expresa: Quiero un diccionario.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "じしょがほしいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d10.desire-hoshii.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: Quiero un libro.",
+          "stimulus": "Expresa: Quiero un libro.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ほんがほしいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d10.desire-hoshii.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa: Quiero agua.",
+          "stimulus": "Expresa: Quiero agua.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みずがほしいです"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d10.pattern.desire-hoshii",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-16",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    }
+  ]
+}

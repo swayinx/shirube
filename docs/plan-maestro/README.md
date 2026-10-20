@@ -1,7 +1,7 @@
 # Plan maestro de Shirube
 
 **Fecha:** 2026-10-20. **Estado:** vigente; Fases 0–2 cerradas y Fase 3 en curso.
-VIS-01 base y D01–D09 están cerrados; D09 validado (50 lemas canónicos, dos aliases reutilizados de D05/D06, 11 patrones, 11 lecciones, 12 portadas propias); sigue D10. **Autoridad:**
+VIS-01 base y D01–D10 están cerrados; D10 validado (45 lemas canónicos, 6 patrones, 9 lecciones, 10 portadas propias); sigue D11. **Autoridad:**
 manda sobre el orden de trabajo. Los temarios mandan sobre el contenido. Las reglas de ejecución están en
 [reglas-de-ejecucion.md](reglas-de-ejecucion.md).
 
@@ -115,10 +115,11 @@ propias; D07 añade 45 lemas canónicos, tres alias reutilizados de D01/D02, 6
 patrones, 9 lecciones y 10 portadas propias; D08 añade 45 lemas canónicos, un
 alias reutilizado de D06, 7 patrones, 8 lecciones y 9 portadas propias; D09
 añade 50 lemas canónicos, dos aliases reutilizados de D05/D06, 11 patrones, 11
-lecciones y 12 portadas propias. D01–D09 están en `validado`, con revisión
+lecciones y 12 portadas propias; D10 añade 45 lemas canónicos, 6 patrones, 9
+lecciones y 10 portadas propias. D01–D10 están en `validado`, con revisión
 humana `draft`; seis apartados editoriales de D03 sin lección enlazada siguen
-`planned`. El audio de D06–D09 sigue `planned` porque VOICEVOX no respondió.
-Sigue D10; producir `D10`–`D12` en el orden de prioridad documentado.
+`planned`. El audio sigue `planned` porque VOICEVOX no respondió. Sigue D11;
+producir `D11`–`D12` en el orden de prioridad documentado.
 
 Dominios de ≈ 10–15 lecciones: katakana, kanji N5 por campos, vocabulario por
 situación (familia, comida, lugares, tiempo, compras, transporte…), gramática N5,
