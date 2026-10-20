@@ -7,12 +7,14 @@ const root = process.cwd();
 const sourcePaths = ['src/course/fundamentals-batch.json', 'src/course/kana-extension.json', 'src/course/yoon-batch.json', 'src/course/n5-nominal-batch.json', 'src/course/f07-batch.json', 'src/course/n5-communication-batch.json', 'src/course/f12-particles-batch.json'].map(path => resolve(root, path));
 const teachingPath = resolve(root, 'src/course/teaching.ts');
 const mediaSourcePath = resolve(root, 'src/course/media-catalog.json');
+const audioVoiceCatalogPath = resolve(root, 'src/course/audio-voice-catalog.json');
 const digest = value => createHash('sha256').update(value).digest('hex');
 const pretty = value => `${JSON.stringify(value, null, 2)}\n`;
 const sourceEntries = await Promise.all(sourcePaths.map(async path => ({ path, text: await readFile(path, 'utf8') })));
 const sources = sourceEntries.map(entry => JSON.parse(entry.text));
 const mediaSourceText = await readFile(mediaSourcePath, 'utf8');
 const mediaSource = JSON.parse(mediaSourceText);
+const audioVoiceCatalog = JSON.parse(await readFile(audioVoiceCatalogPath, 'utf8'));
 const sourceHash = digest(sourceEntries.map(entry => digest(entry.text)).join('\n'));
 const teachingSourceHash = digest(await readFile(teachingPath));
 const mediaSourceHash = digest(mediaSourceText);
@@ -116,8 +118,54 @@ try {
     coverRelations: [],
   };
 const attributionIndices = new Map(), licenseIndices = new Map(), sourceUrlIndices = new Map(), relationIndices = new Map();
+const voicevoxVoices = [], voicevoxVoiceIndices = new Map();
+const voicevoxProductions = [], voicevoxProductionIndices = new Map();
+const voicevoxDates = [], voicevoxDateIndices = new Map();
+const intern = (index, table, value) => {
+  const key = JSON.stringify(value);
+  if (!index.has(key)) { index.set(key, table.length); table.push(value); }
+  return index.get(key);
+};
+const compactVoicevoxAudio = media => {
+  const production = media.production, source = media.source, reviews = media.reviews;
+  const sourceVoiceIndex = audioVoiceCatalog.voices.findIndex(voice => voice.id === production?.voiceId);
+  const voice = audioVoiceCatalog.voices[sourceVoiceIndex];
+  const settings = { container: 'ogg', codec: 'libopus', sampleRateHz: 24000, channels: 1, bitrateKbps: 32 };
+  const reviewMatches = review => review?.status === 'checked' && review.reviewer === 'scripts/generate-audio.mjs' &&
+    review.reviewedAt === source.recordedAt && review.scope === (review === reviews.asset
+      ? 'Ogg/Opus, tamaño, MIME y SHA-256 verificados.'
+      : 'Correspondencia transcript/itemId/objetivo verificada contra src/content.') &&
+    Object.keys(review).every(key => ['status', 'reviewer', 'reviewedAt', 'scope'].includes(key));
+  if (!voice || media.kind !== 'audio' || media.status !== 'available' || media.mimeType !== 'audio/ogg' ||
+      media.language !== 'ja' || media.system !== 'kana' || !Array.isArray(media.itemIds) || !media.itemIds.length ||
+      !Array.isArray(media.uses) || JSON.stringify(media.uses) !== JSON.stringify(['teaching-audio', 'listening-practice-unverified', 'listening-model']) ||
+      media.objective?.id !== `obj.${media.itemIds[0]}.listening-comprehension` ||
+      media.objective?.statement !== 'Comprender de forma auditiva el contenido asociado a esta pregunta.' ||
+      production?.method !== 'synthesized' || production.engine !== audioVoiceCatalog.engine.id || production.voiceId !== voice.id ||
+      JSON.stringify(production.settings) !== JSON.stringify(settings) ||
+      source.provider !== 'VOICEVOX' || source.workId !== `voicevox:${voice.id}:${media.id}` ||
+      source.title !== `Audio sintetizado en kana: ${media.transcript}` || source.creator !== voice.creator ||
+      source.speaker !== voice.credit || source.url !== voice.license.url || source.licenseUrl !== voice.license.url ||
+      !/^\d{4}-\d{2}-\d{2}$/u.test(source.recordedAt ?? '') ||
+      Object.keys(source).some(key => !['proposal', 'url', 'provider', 'workId', 'title', 'creator', 'speaker', 'recordedAt', 'licenseUrl'].includes(key)) ||
+      !media.file?.startsWith('public/course-audio/') || !media.file.endsWith('.ogg') ||
+      media.license?.id !== voice.license.id || media.license?.name !== voice.license.name ||
+      media.license?.redistribution !== voice.license.redistribution || media.license?.url !== voice.license.url ||
+      !reviewMatches(reviews.asset) || reviews.pronunciation?.status !== 'pending' ||
+      Object.keys(reviews.pronunciation).some(key => !['status', 'note'].includes(key)) || !reviewMatches(reviews.didactic)) return undefined;
+  const voiceIndex = intern(voicevoxVoiceIndices, voicevoxVoices,
+    [voice.id, voice.creator, voice.credit, voice.license]);
+  const productionIndex = intern(voicevoxProductionIndices, voicevoxProductions,
+    [production.engineVersion, production.voiceVersion]);
+  const dateIndex = intern(voicevoxDateIndices, voicevoxDates, source.recordedAt);
+  return ['voicevox', media.id, media.transcript, media.itemIds, voiceIndex, productionIndex, dateIndex, media.file];
+};
 for (const media of mediaSource.resources.filter(media => media.kind === 'audio' && media.status === 'available' || media.coverFor?.length || referencedMedia.has(media.id))) {
   if (media.kind !== 'image' || !media.semantic?.planId) {
+    if (media.kind === 'audio') {
+      const compact = compactVoicevoxAudio(media);
+      if (compact) { runtimeMedia.resources.push(compact); continue; }
+    }
     runtimeMedia.resources.push(media.kind === 'audio' ? (() => {
       const { sha256: _sha256, intendedUse: _intendedUse, source, reviews, ...audio } = media;
       const { proposal: _proposal, ...attribution } = source;
@@ -176,6 +224,11 @@ for (const media of mediaSource.resources.filter(media => media.kind === 'audio'
     sourceUrlIndices.get(media.source.url),
   ]);
 }
+if (voicevoxVoices.length) Object.assign(runtimeMedia, {
+  voicevoxVoices,
+  voicevoxProductions,
+  voicevoxDates,
+});
   outputs.set('src/course/media-runtime.json', pretty(runtimeMedia));
   if (plans.some(([lessonIndex]) => typeof lessonIds[lessonIndex] !== 'string')) throw new Error('Índice contiene planes para lecciones ausentes.');
   const index = {
