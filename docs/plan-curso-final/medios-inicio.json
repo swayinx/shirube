@@ -1,0 +1,92 @@
+{
+  "schema": "shirube.plan-curso-final.medios-inicio.v1",
+  "estado": "necesidades propuestas; no se produjeron ni revisaron medios para esta muestra",
+  "derivadoDe": "inicio-muestra.md",
+  "audio": {
+    "estadoGeneral": "16 modelos lógicos propuestos, 0 archivos nuevos producidos para este plan",
+    "modeloKana": [
+      { "id": "audio.modelo.kana.a", "estimulo": "あ", "uso": "modelo de la vocal /a/", "estado": "propuesto; grabación y revisión humana pendientes" },
+      { "id": "audio.modelo.kana.i", "estimulo": "い", "uso": "modelo de la vocal /i/", "estado": "propuesto; grabación y revisión humana pendientes" },
+      { "id": "audio.modelo.kana.u", "estimulo": "う", "uso": "modelo de la vocal japonesa /ɯ/; comprobar realización y descripción para hispanohablantes", "estado": "propuesto; grabación y revisión humana pendientes" },
+      { "id": "audio.modelo.kana.e", "estimulo": "え", "uso": "modelo de la vocal /e/", "estado": "propuesto; grabación y revisión humana pendientes" },
+      { "id": "audio.modelo.kana.o", "estimulo": "お", "uso": "modelo de la vocal /o/", "estado": "propuesto; grabación y revisión humana pendientes" },
+      { "id": "audio.modelo.kana.ka", "estimulo": "か", "uso": "modelo de sílaba CV de fila K", "estado": "propuesto; grabación y revisión humana pendientes" },
+      { "id": "audio.modelo.kana.ki", "estimulo": "き", "uso": "modelo de sílaba CV de fila K", "estado": "propuesto; grabación y revisión humana pendientes" },
+      { "id": "audio.modelo.kana.ku", "estimulo": "く", "uso": "modelo de sílaba CV de fila K", "estado": "propuesto; grabación y revisión humana pendientes" },
+      { "id": "audio.modelo.kana.ke", "estimulo": "け", "uso": "modelo de sílaba CV de fila K", "estado": "propuesto; grabación y revisión humana pendientes" },
+      { "id": "audio.modelo.kana.ko", "estimulo": "こ", "uso": "modelo de sílaba CV de fila K", "estado": "propuesto; grabación y revisión humana pendientes" }
+    ],
+    "modeloPalabra": [
+      { "id": "audio.modelo.palabra.ie", "estimulo": "いえ", "uso": "modelo léxico/contextual reutilizable para ejemplo y práctica", "estado": "candidato; sentido, grabación y revisión pendientes" },
+      { "id": "audio.modelo.palabra.ao", "estimulo": "あお", "uso": "modelo léxico/contextual reutilizable para ejemplo y práctica", "estado": "candidato; sentido, grabación y revisión pendientes" },
+      { "id": "audio.modelo.palabra.ai", "estimulo": "あい", "uso": "modelo léxico/contextual reutilizable para ejemplo y práctica", "estado": "candidato; sentido, grabación y revisión pendientes" },
+      { "id": "audio.modelo.palabra.kao", "estimulo": "かお", "uso": "modelo léxico/contextual reutilizable para ejemplo y práctica", "estado": "candidato; sentido, grabación y revisión pendientes" },
+      { "id": "audio.modelo.palabra.koe", "estimulo": "こえ", "uso": "modelo léxico/contextual reutilizable para ejemplo y práctica", "estado": "candidato; sentido, grabación y revisión pendientes" },
+      { "id": "audio.modelo.palabra.ike", "estimulo": "いけ", "uso": "modelo léxico/contextual reutilizable para ejemplo y práctica", "estado": "candidato; sentido, grabación y revisión pendientes" }
+    ],
+    "secuencias": {
+      "idsCandidatos": [],
+      "cantidad": null,
+      "estado": "pendiente de definir con objetivos y ejemplos aprobados; no sumar automáticamente unidades moraicas y clips independientes",
+      "nota": "Algunas formas de palabras podrían cubrir práctica inicial. Para una prueba independiente de transferencia podrían necesitarse estímulos no vistos; no definidos ni producidos aquí."
+    },
+    "dialogos": {
+      "cantidad": null,
+      "estado": "fuera de la muestra de arranque; necesidad y cantidad pendientes de diseñar",
+      "archivosExistentesDelProyecto": [
+        { "id": "audio.p1-a", "archivo": "/media/p1-a.wav", "estado": "borrador existente no asignado a este plan; audio de otro diálogo" },
+        { "id": "audio.p1-b", "archivo": "/media/p1-b.wav", "estado": "borrador existente no asignado a este plan; audio de otro diálogo" }
+      ]
+    },
+    "conteoArchivos": {
+      "clipsNuevosEnEstePlan": 0,
+      "archivosParaLos16Modelos": "pendiente: depende de grabación, tomas, montaje y decisión entre clips individuales/agrupados; 16 es cantidad de objetivos de modelo, no de archivos finales",
+      "evaluacionEscucha": "los modelos oídos durante la enseñanza no se reutilizan automáticamente como evidencia independiente; definir estímulos de transferencia por separado"
+    },
+    "criterios": [
+      "Revisar hablante, texto y lectura antes de grabar; conservar la forma japonesa y la lectura efectivamente pronunciada.",
+      "Registrar voz/persona o proveedor/modelo/versión, sesión, edición, procedencia, licencia y permiso de uso.",
+      "Escuchar cada salida con revisor competente: lectura, límites de palabra, volumen, ruido/cortes y realización natural.",
+      "TTS puede ser candidato a práctica si se comprueba clip por clip; no es pronunciación nativa ni audio revisado por defecto.",
+      "Probar control por teclado y dispositivo; transcripción oculta antes de la respuesta auditiva y revelada al revisar."
+    ]
+  },
+  "imagenes": {
+    "portadasExistentes": {
+      "cantidad": 6,
+      "archivos": [
+        { "id": "image.cover.reading-side", "archivo": "prototipo-ui/assets/reading-side.svg", "sha256": "bc98d93429c03fe206050649841d0cecab51c928fcb6f7e842ff4af6a5585593" },
+        { "id": "image.cover.coffee", "archivo": "prototipo-ui/assets/coffee.svg", "sha256": "b3d514f21436095dcb0a82673f43d347b428515c141acbaf47f98d2142ad69d6" },
+        { "id": "image.cover.groovy", "archivo": "prototipo-ui/assets/groovy.svg", "sha256": "12c591694ce270e464ebe99b61b5d0a638326b13c47876aba39eeb716258792d" },
+        { "id": "image.cover.sitting-reading", "archivo": "prototipo-ui/assets/sitting-reading.svg", "sha256": "957f2c9047d12fed332378f307609990934403b4e2421f49d027d6793faa81d5" },
+        { "id": "image.cover.meditating", "archivo": "prototipo-ui/assets/meditating.svg", "sha256": "fbd94062293864a062428c2d7ba1fb5eb4c6b01681c27ff5e27220368a1ea74d" },
+        { "id": "image.cover.strolling", "archivo": "prototipo-ui/assets/strolling.svg", "sha256": "b8e031d834dc3106969d8a6dbf74e47c487bab39e97c4ff600d270c98230909e" }
+      ],
+      "licenciaDeclarada": "Open Doodles CC0 en el manifiesto del prototipo",
+      "estado": "presentes como ilustraciones de prototipo; no aprobadas como arte didáctico ni portada del curso final"
+    },
+    "kanaComoTexto": {
+      "cantidadImagenesPropuestas": 0,
+      "decision": "mostrar kana como texto seleccionable y legible, no rasterizar cada signo"
+    },
+    "esquemaMoras": {
+      "id": "visual.esquema-moras.v1",
+      "medio": "HTML/SVG accesible con texto, marcas de pulso y alternativa textual",
+      "estado": "propuesto; no creado",
+      "motivo": "representa el agrupamiento temporal sin foto/arte ornamental"
+    },
+    "candidatosPorPalabra": [
+      { "lexema": "いえ", "idCandidato": "image.word.ie", "candidato": "ilustración/foto contextual de vivienda", "motivo": "anclar el referente 'casa' y un uso cotidiano", "necesaria": false, "alternativa": "frase aprobada más descripción textual" },
+      { "lexema": "あお", "idCandidato": "image.word.ao", "candidato": "objeto azul dentro de una escena cotidiana", "motivo": "hacer visible el sentido de color sin convertirlo en あおい", "necesaria": false, "alternativa": "muestra de color descrita y contraste textual aprobado" },
+      { "lexema": "あい", "idCandidato": null, "candidato": null, "motivo": "concepto abstracto; imagen romántica estereotipada añadiría interpretación no necesaria", "necesaria": false, "alternativa": "contexto de frase explicado; no ilustrar por defecto" },
+      { "lexema": "かお", "idCandidato": "image.word.kao", "candidato": "rostro ilustrado neutral si una tarea necesita señalar la parte", "motivo": "referente corporal observable", "necesaria": false, "alternativa": "descripción textual; evitar identificar personas reales" },
+      { "lexema": "こえ", "idCandidato": null, "candidato": null, "motivo": "una imagen no transmite una voz; el audio es el medio pertinente", "necesaria": false, "alternativa": "modelo de audio accesible y contexto escrito" },
+      { "lexema": "いけ", "idCandidato": "image.word.ike", "candidato": "escena de estanque/contexto del referente", "motivo": "puede apoyar significado y distinguir el lexema de homófonos", "necesaria": false, "alternativa": "definición y frase contextual; conservar kana objetivo visible solo fuera de prueba de escucha" }
+    ],
+    "conteoNuevas": {
+      "imagenesDidacticasProducidas": 0,
+      "candidatosNoObligatorios": 4,
+      "decision": "seleccionar y revisar solo cuando una actividad demuestre que la imagen aporta información; reutilizar por ID/hash"
+    }
+  }
+}

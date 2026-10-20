@@ -8,6 +8,11 @@ Complemento obligatorio de alcance: `metodo-adaptativo-frecuencia-kanji-y-despli
 El inventario y motor deben permitir aplicación temprana por requisitos,
 frecuencia documentada y auditoría real de kanji; la UI no estima minutos.
 
+Actualización 2026-10-15: UI aprobada, petición de app real y una portada distinta
+por unidad. [Orquestación actual y propuesta de goal global](plan-curso-final/orquestacion-app-real.md)
+y [partición inicial/portadas](plan-curso-final/unidades-y-portadas.md). Mantienen
+los seis hitos de este documento; el primer lote no reduce el alcance global.
+
 ## Decisión
 
 El objetivo de producto puede ser la app y el curso completos. La fila de vocales

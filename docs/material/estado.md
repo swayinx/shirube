@@ -4,6 +4,13 @@ Fecha: 2026-10-11, America/Lima. Especificación y auditoría entregadas para la
 solicitada por el usuario. Alcance F–N1 + campos T: especificación, catálogos y
 muestras; no autoría masiva ni implementación/publicación de app.
 
+**Actualización de planificación 2026-10-19:** se añadió el [plan cuantitativo y
+de cobertura F–N1](plan-cobertura-f-n1.md), con fuentes oficiales JLPT/JF,
+estimaciones no oficiales explícitas de vocabulario/kanji, mapa de desempeños por
+nivel, fórmula de recursos por modalidad y línea base de lo ya planificado. Esto
+completa el marco de qué debe producirse y cómo contabilizarlo; no completa el
+join de los 1.444 IDs F–N1 ni la autoría/revisión/QA/medios/publicación pendientes.
+
 ## Completado y comprobado
 
 1. Especificación compartida de lección, objetivos, vocabulario/kanji, medios,

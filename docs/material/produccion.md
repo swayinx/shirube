@@ -1,5 +1,11 @@
 # Producción por dependencias y matriz de situaciones
 
+La cobertura cualitativa y cuantitativa de las seis modalidades, las referencias
+de palabras/kanji y los conteos actuales de material están centralizados en el
+[plan cuantitativo F–N1](plan-cobertura-f-n1.md). Ese documento distingue norma,
+estimación externa y decisión provisional de Shirube; esta matriz conserva el
+flujo por lotes y puertas de producción.
+
 2026-10-11. Propuesta de producción, sin implementación ni despliegue. Las bandas
 son orientación editorial: una actividad accesible no espera a cerrar una banda.
 T aporta contextos a todas ellas; no constituye un nivel adicional obligatorio.
