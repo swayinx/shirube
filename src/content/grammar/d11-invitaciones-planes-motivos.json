@@ -1,0 +1,884 @@
+{
+  "schema": 1,
+  "domainId": "d11-invitaciones-planes-motivos",
+  "level": "N5",
+  "unitId": "ud.n5.d11.invites-reasons",
+  "patterns": [
+    {
+      "id": "pat.n5.d11.invitation-masenka",
+      "lessonId": "batch.n5.d11.l01",
+      "editorialIds": [
+        "N5.17.1",
+        "N5.17.6"
+      ],
+      "pattern": "Invitación cortés: 〜ませんか",
+      "reading": "にちようびにともだちとえいがをみませんか",
+      "functionEs": "Invitar cortésmente a otra persona a realizar una actividad en conjunto.",
+      "structure": "Vます → Vませんか。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "kana.be",
+        "kana.bi",
+        "kana.chi",
+        "kana.da",
+        "kana.de",
+        "kana.e",
+        "kana.ga",
+        "kana.go",
+        "kana.ha",
+        "kana.i",
+        "kana.ka",
+        "kana.ki",
+        "kana.ma",
+        "kana.mi",
+        "kana.mo",
+        "kana.n",
+        "kana.ni",
+        "kana.no",
+        "kana.se",
+        "kana.ta",
+        "kana.to",
+        "kana.u",
+        "kana.wo",
+        "kana.yo",
+        "word.n5.d02.ie",
+        "word.n5.d03.tomodachi",
+        "word.n5.d05.gohan",
+        "word.n5.d05.kaimono",
+        "word.n5.d05.taberu",
+        "word.n5.d06.miru",
+        "word.n5.d06.nichiyoubi",
+        "word.n5.d07.iku",
+        "word.n5.d09.eiga"
+      ],
+      "explanationEs": [
+        "La forma negativa interrogativa ませんか suaviza una invitación y propone compartir una actividad.",
+        "Se distingue de una pregunta informativa con ますか: aquí se espera una respuesta a una propuesta."
+      ],
+      "contrastNoteEs": "Una invitación con ませんか propone una actividad conjunta; una pregunta con ますか solicita información.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d11.invitation-masenka.1",
+          "ja": "日曜日に友達と映画を見ませんか。",
+          "reading": "にちようびにともだちとえいがをみませんか",
+          "segments": [
+            "日曜日",
+            "に",
+            "友達",
+            "と",
+            "映画",
+            "を",
+            "見ませんか。"
+          ],
+          "es": "¿Vemos una película el domingo?",
+          "audioRef": "audio.n5.d11.example.pattern.invitation-masenka.1"
+        },
+        {
+          "id": "ex.pat.n5.d11.invitation-masenka.2",
+          "ja": "日曜日に家でご飯を食べませんか。",
+          "reading": "にちようびにいえでごはんをたべませんか",
+          "segments": [
+            "日曜日",
+            "に",
+            "家",
+            "で",
+            "ご飯",
+            "を",
+            "食べませんか。"
+          ],
+          "es": "¿Comemos en casa el domingo?",
+          "audioRef": "audio.n5.d11.example.pattern.invitation-masenka.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d11.invitation-masenka.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Invita: ¿Vemos una película el domingo?",
+          "stimulus": "Invita: ¿Vemos una película el domingo?",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "にちようびにえいがをみませんか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d11.invitation-masenka.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Invita a un amigo a ir de compras.",
+          "stimulus": "Invita a un amigo a ir de compras.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ともだちとかいものにいきませんか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d11.invitation-masenka.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Invita a comer en casa el domingo.",
+          "stimulus": "Invita a comer en casa el domingo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "にちようびにいえでごはんをたべませんか"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d11.pattern.invitation-masenka",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-17",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d11.proposal-mashou",
+      "lessonId": "batch.n5.d11.l02",
+      "editorialIds": [
+        "N5.17.2"
+      ],
+      "pattern": "Propuesta conjunta: 〜ましょう",
+      "reading": "こんどえいがをみましょう",
+      "functionEs": "Proponer que dos o más personas realicen juntas una actividad.",
+      "structure": "Vます → Vましょう。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "kana.be",
+        "kana.chi",
+        "kana.da",
+        "kana.de",
+        "kana.do",
+        "kana.e",
+        "kana.ga",
+        "kana.go",
+        "kana.ha",
+        "kana.ho",
+        "kana.i",
+        "kana.ko",
+        "kana.ma",
+        "kana.mi",
+        "kana.mo",
+        "kana.n",
+        "kana.sho",
+        "kana.ta",
+        "kana.to",
+        "kana.u",
+        "kana.wo",
+        "kana.yo",
+        "word.n5.d02.hon",
+        "word.n5.d02.ie",
+        "word.n5.d03.tomodachi",
+        "word.n5.d05.gohan",
+        "word.n5.d05.taberu",
+        "word.n5.d06.miru",
+        "word.n5.d06.yomu",
+        "word.n5.d09.eiga",
+        "word.n5.d11.kondo"
+      ],
+      "explanationEs": [
+        "La forma ましょう presenta una propuesta conjunta y cortés.",
+        "La respuesta puede aceptar, rechazar con cortesía o proponer otra hora."
+      ],
+      "contrastNoteEs": "La propuesta se refiere a una actividad compartida; no es una orden informal.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d11.proposal-mashou.1",
+          "ja": "今度、映画を見ましょう。",
+          "reading": "こんどえいがをみましょう",
+          "segments": [
+            "今度",
+            "映画",
+            "を",
+            "見ましょう。"
+          ],
+          "es": "Veamos una película la próxima vez.",
+          "audioRef": "audio.n5.d11.example.pattern.proposal-mashou.1"
+        },
+        {
+          "id": "ex.pat.n5.d11.proposal-mashou.2",
+          "ja": "本を読みましょう。",
+          "reading": "ほんをよみましょう",
+          "segments": [
+            "本",
+            "を",
+            "読みましょう。"
+          ],
+          "es": "Leamos un libro.",
+          "audioRef": "audio.n5.d11.example.pattern.proposal-mashou.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d11.proposal-mashou.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Propón ver una película con un amigo.",
+          "stimulus": "Propón ver una película con un amigo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ともだちとえいがをみましょう"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d11.proposal-mashou.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Propón comer en casa.",
+          "stimulus": "Propón comer en casa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いえでごはんをたべましょう"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d11.proposal-mashou.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Propón leer un libro.",
+          "stimulus": "Propón leer un libro.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ほんをよみましょう"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d11.pattern.proposal-mashou",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-17",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d11.response-invitation",
+      "lessonId": "batch.n5.d11.l03",
+      "editorialIds": [
+        "N5.17.3"
+      ],
+      "pattern": "Respuesta a una invitación: いいですね／今日はちょっと…",
+      "reading": "いいですねこんやえいがをみましょう",
+      "functionEs": "Aceptar una invitación o rechazarla con cortesía y dejar abierta una alternativa.",
+      "structure": "いいですね。／すみません、今日はちょっと…。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "kana.cho",
+        "kana.de",
+        "kana.e",
+        "kana.ga",
+        "kana.ha",
+        "kana.i",
+        "kana.ko",
+        "kana.kyo",
+        "kana.ma",
+        "kana.mi",
+        "kana.n",
+        "kana.ne",
+        "kana.se",
+        "kana.sho",
+        "kana.su",
+        "kana.to",
+        "kana.u",
+        "kana.wo",
+        "kana.ya",
+        "word.f07.kitte",
+        "word.n5.d04.ii",
+        "word.n5.d06.kyou",
+        "word.n5.d06.miru",
+        "word.n5.d09.eiga",
+        "word.n5.d11.konya"
+      ],
+      "explanationEs": [
+        "いいですね expresa aceptación positiva de la propuesta.",
+        "今日はちょっと… puede suavizar un rechazo; la pausa deja implícito que el plan no resulta posible."
+      ],
+      "contrastNoteEs": "La respuesta depende del contexto social; no se exige una fórmula única para aceptar o declinar.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d11.response-invitation.1",
+          "ja": "いいですね。今夜、映画を見ましょう。",
+          "reading": "いいですねこんやえいがをみましょう",
+          "segments": [
+            "いいですね。",
+            "今夜",
+            "映画",
+            "を",
+            "見ましょう。"
+          ],
+          "es": "¡Me parece bien! Veamos una película esta noche.",
+          "audioRef": "audio.n5.d11.example.pattern.response-invitation.1"
+        },
+        {
+          "id": "ex.pat.n5.d11.response-invitation.2",
+          "ja": "すみません。今日はちょっと……。",
+          "reading": "すみませんきょうはちょっと",
+          "segments": [
+            "すみません。",
+            "今日",
+            "は",
+            "ちょっと……。"
+          ],
+          "es": "Lo siento, hoy se me complica un poco.",
+          "audioRef": "audio.n5.d11.example.pattern.response-invitation.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d11.response-invitation.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Acepta: Me parece bien.",
+          "stimulus": "Acepta: Me parece bien.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いいですね"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d11.response-invitation.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Acepta y propone ir al cine esta noche.",
+          "stimulus": "Acepta y propone ir al cine esta noche.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いいですねこんやえいがをみましょう"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d11.response-invitation.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Rechaza con cortesía: Hoy se me complica un poco.",
+          "stimulus": "Rechaza con cortesía: Hoy se me complica un poco.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "すみませんきょうはちょっと"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d11.pattern.response-invitation",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-17",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d11.schedule-time-place",
+      "lessonId": "batch.n5.d11.l04",
+      "editorialIds": [
+        "N5.17.4"
+      ],
+      "pattern": "Acordar hora o lugar: 〜は何時／どこがいいですか",
+      "reading": "にちようびはなんじがいいですか",
+      "functionEs": "Preguntar qué hora o lugar conviene para concretar un encuentro.",
+      "structure": "N は 何時／どこが いいですか。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "kana.bi",
+        "kana.chi",
+        "kana.de",
+        "kana.do",
+        "kana.ga",
+        "kana.go",
+        "kana.ha",
+        "kana.i",
+        "kana.ji",
+        "kana.ka",
+        "kana.ko",
+        "kana.n",
+        "kana.na",
+        "kana.ni",
+        "kana.shu",
+        "kana.su",
+        "kana.u",
+        "kana.yo",
+        "word.n5.d02.doko",
+        "word.n5.d04.ii",
+        "word.n5.d06.gogo",
+        "word.n5.d06.konshuu",
+        "word.n5.d06.nichiyoubi"
+      ],
+      "explanationEs": [
+        "何時 pregunta por la hora; どこ pregunta por el lugar.",
+        "La respuesta puede proponer un horario o sitio ya conocido por quienes conversan."
+      ],
+      "contrastNoteEs": "La pregunta consulta preferencia o disponibilidad; no confirma todavía que la reserva esté hecha.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d11.schedule-time-place.1",
+          "ja": "日曜日は何時がいいですか。",
+          "reading": "にちようびはなんじがいいですか",
+          "segments": [
+            "日曜日",
+            "は",
+            "何時",
+            "が",
+            "いいですか。"
+          ],
+          "es": "¿A qué hora te viene bien el domingo?",
+          "audioRef": "audio.n5.d11.example.pattern.schedule-time-place.1"
+        },
+        {
+          "id": "ex.pat.n5.d11.schedule-time-place.2",
+          "ja": "今週はどこがいいですか。",
+          "reading": "こんしゅうはどこがいいですか",
+          "segments": [
+            "今週",
+            "は",
+            "どこ",
+            "が",
+            "いいですか。"
+          ],
+          "es": "¿Qué lugar te viene bien esta semana?",
+          "audioRef": "audio.n5.d11.example.pattern.schedule-time-place.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d11.schedule-time-place.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta qué hora va bien el domingo.",
+          "stimulus": "Pregunta qué hora va bien el domingo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "にちようびはなんじがいいですか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d11.schedule-time-place.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta qué lugar va bien esta semana.",
+          "stimulus": "Pregunta qué lugar va bien esta semana.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "こんしゅうはどこがいいですか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d11.schedule-time-place.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Propón la tarde como horario.",
+          "stimulus": "Propón la tarde como horario.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ごごはどうですか"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d11.pattern.schedule-time-place",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-17",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d11.offer-mashouka",
+      "lessonId": "batch.n5.d11.l06",
+      "editorialIds": [
+        "N5.17.2",
+        "N5.17.5"
+      ],
+      "pattern": "Ofrecer ayuda: 〜ましょうか",
+      "reading": "にもつをもちましょうか",
+      "functionEs": "Ofrecer hacer algo por otra persona o preguntar si conviene realizar una acción.",
+      "structure": "Vます → Vましょうか。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "kana.bi",
+        "kana.chi",
+        "kana.da",
+        "kana.ga",
+        "kana.ha",
+        "kana.he",
+        "kana.ho",
+        "kana.i",
+        "kana.ka",
+        "kana.ko",
+        "kana.ma",
+        "kana.mo",
+        "kana.n",
+        "kana.ni",
+        "kana.sho",
+        "kana.te",
+        "kana.to",
+        "kana.tsu",
+        "kana.u",
+        "kana.wo",
+        "word.f07.kitte",
+        "word.n5.d02.hon",
+        "word.n5.d03.gakkou",
+        "word.n5.d03.tomodachi",
+        "word.n5.d09.motsu",
+        "word.n5.d11.hakobu",
+        "word.n5.d11.nimotsu",
+        "word.n5.d11.tetsudau"
+      ],
+      "explanationEs": [
+        "La forma interrogativa ましょうか puede ofrecer ayuda en una situación concreta.",
+        "Espera una respuesta de la otra persona; no expresa solo una actividad conjunta."
+      ],
+      "contrastNoteEs": "Con una actividad de interés común puede ser propuesta; con una necesidad visible suele funcionar como ofrecimiento.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d11.offer-mashouka.1",
+          "ja": "荷物を持ちましょうか。",
+          "reading": "にもつをもちましょうか",
+          "segments": [
+            "荷物",
+            "を",
+            "持ちましょうか。"
+          ],
+          "es": "¿Quiere que lleve el equipaje?",
+          "audioRef": "audio.n5.d11.example.pattern.offer-mashouka.1"
+        },
+        {
+          "id": "ex.pat.n5.d11.offer-mashouka.2",
+          "ja": "本を運びましょうか。",
+          "reading": "ほんをはこびましょうか",
+          "segments": [
+            "本",
+            "を",
+            "運びましょうか。"
+          ],
+          "es": "¿Quiere que lleve los libros?",
+          "audioRef": "audio.n5.d11.example.pattern.offer-mashouka.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d11.offer-mashouka.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Ofrece llevar el equipaje.",
+          "stimulus": "Ofrece llevar el equipaje.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "にもつをもちましょうか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d11.offer-mashouka.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Ofrece ayudar a un amigo.",
+          "stimulus": "Ofrece ayudar a un amigo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ともだちをてつだいましょうか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d11.offer-mashouka.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Ofrece llevar el libro a la escuela.",
+          "stimulus": "Ofrece llevar el libro a la escuela.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ほんをがっこうへはこびましょうか"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d11.pattern.offer-mashouka",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-17",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d11.reason-kara-dakara",
+      "lessonId": "batch.n5.d11.l07",
+      "editorialIds": [
+        "N5.19.1",
+        "N5.19.2",
+        "N5.19.3",
+        "N5.19.4",
+        "N5.19.5"
+      ],
+      "pattern": "Preguntar y explicar motivos: どうして／〜から／だから",
+      "reading": "どうしてきょうはやすみますかびょうきですから",
+      "functionEs": "Preguntar por una causa y enlazar una razón con la decisión o consecuencia.",
+      "structure": "どうして S か。／S から、T。／S。だから、T。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "kana.a",
+        "kana.byo",
+        "kana.da",
+        "kana.de",
+        "kana.do",
+        "kana.e",
+        "kana.ga",
+        "kana.ha",
+        "kana.i",
+        "kana.ka",
+        "kana.ki",
+        "kana.kyo",
+        "kana.ma",
+        "kana.me",
+        "kana.mi",
+        "kana.n",
+        "kana.ni",
+        "kana.ra",
+        "kana.se",
+        "kana.shi",
+        "kana.so",
+        "kana.su",
+        "kana.te",
+        "kana.u",
+        "kana.ya",
+        "word.n5.d02.ie",
+        "word.n5.d06.ame",
+        "word.n5.d06.kyou",
+        "word.n5.d06.yasumu",
+        "word.n5.d07.iku",
+        "word.n5.d09.eiga",
+        "word.n5.d11.byouki",
+        "word.n5.d11.isogashii"
+      ],
+      "explanationEs": [
+        "どうして pregunta por el motivo; una respuesta breve puede terminar en からです.",
+        "から conecta la causa con su consecuencia y puede aparecer al final de la razón o de la oración.",
+        "だから introduce una consecuencia en el discurso y suele ir después de una pausa."
+      ],
+      "contrastNoteEs": "から se adjunta a la cláusula que expresa la razón; だから enlaza la explicación previa con lo que sigue.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d11.reason-kara-dakara.1",
+          "ja": "どうして今日は休みますか。病気ですから。",
+          "reading": "どうしてきょうはやすみますかびょうきですから",
+          "segments": [
+            "どうして",
+            "今日",
+            "は",
+            "休みますか。",
+            "病気",
+            "ですから。"
+          ],
+          "es": "¿Por qué descansas hoy? Porque estoy enfermo.",
+          "audioRef": "audio.n5.d11.example.pattern.reason-kara-dakara.1"
+        },
+        {
+          "id": "ex.pat.n5.d11.reason-kara-dakara.2",
+          "ja": "忙しいです。だから、映画に行きません。",
+          "reading": "いそがしいですだからえいがにいきません",
+          "segments": [
+            "忙しい",
+            "です。",
+            "だから、",
+            "映画",
+            "に",
+            "行きません。"
+          ],
+          "es": "Estoy ocupado. Por eso no voy al cine.",
+          "audioRef": "audio.n5.d11.example.pattern.reason-kara-dakara.2"
+        },
+        {
+          "id": "ex.pat.n5.d11.reason-kara-dakara.3",
+          "ja": "雨ですから、家にいます。",
+          "reading": "あめですからいえにいます",
+          "segments": [
+            "雨",
+            "ですから、",
+            "家",
+            "に",
+            "います。"
+          ],
+          "es": "Como llueve, me quedo en casa.",
+          "audioRef": "audio.n5.d11.example.pattern.reason-kara-dakara.3"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d11.reason-kara-dakara.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta por qué descansa hoy.",
+          "stimulus": "Pregunta por qué descansa hoy.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "どうしてきょうはやすみますか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d11.reason-kara-dakara.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Explica: No voy porque estoy enfermo.",
+          "stimulus": "Explica: No voy porque estoy enfermo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "びょうきですからいきません"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d11.reason-kara-dakara.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Conecta: Estoy ocupado. Por eso no voy.",
+          "stimulus": "Conecta: Estoy ocupado. Por eso no voy.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いそがしいですだからいきません"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d11.pattern.reason-kara-dakara",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-19",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y ejercicios originales provisionales; pendiente de revisión lingüística humana."
+      }
+    }
+  ]
+}

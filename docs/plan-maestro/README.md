@@ -1,7 +1,7 @@
 # Plan maestro de Shirube
 
 **Fecha:** 2026-10-20. **Estado:** vigente; Fases 0–2 cerradas y Fase 3 en curso.
-VIS-01 base y D01–D10 están cerrados; D10 validado (45 lemas canónicos, 6 patrones, 9 lecciones, 10 portadas propias); sigue D11. **Autoridad:**
+VIS-01 base y D01–D11 están cerrados; D11 validado (45 lemas canónicos, 6 patrones, 9 lecciones, 10 portadas propias); sigue D12. **Autoridad:**
 manda sobre el orden de trabajo. Los temarios mandan sobre el contenido. Las reglas de ejecución están en
 [reglas-de-ejecucion.md](reglas-de-ejecucion.md).
 
@@ -115,11 +115,11 @@ propias; D07 añade 45 lemas canónicos, tres alias reutilizados de D01/D02, 6
 patrones, 9 lecciones y 10 portadas propias; D08 añade 45 lemas canónicos, un
 alias reutilizado de D06, 7 patrones, 8 lecciones y 9 portadas propias; D09
 añade 50 lemas canónicos, dos aliases reutilizados de D05/D06, 11 patrones, 11
-lecciones y 12 portadas propias; D10 añade 45 lemas canónicos, 6 patrones, 9
-lecciones y 10 portadas propias. D01–D10 están en `validado`, con revisión
-humana `draft`; seis apartados editoriales de D03 sin lección enlazada siguen
-`planned`. El audio sigue `planned` porque VOICEVOX no respondió. Sigue D11;
-producir `D11`–`D12` en el orden de prioridad documentado.
+lecciones y 12 portadas propias; D10 y D11 añaden cada uno 45 lemas canónicos,
+6 patrones, 9 lecciones y 10 portadas propias. D01–D11 están en `validado`, con
+revisión humana `draft`; seis apartados editoriales de D03 sin lección enlazada
+siguen `planned`. El audio sigue `planned` porque VOICEVOX no respondió. Sigue
+D12, último dominio de Fase 3.
 
 Dominios de ≈ 10–15 lecciones: katakana, kanji N5 por campos, vocabulario por
 situación (familia, comida, lugares, tiempo, compras, transporte…), gramática N5,
