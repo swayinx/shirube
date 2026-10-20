@@ -1,0 +1,1692 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d09.l08",
+  "lessonContent": {
+    "intro": "Relaciona una acción visible con ています.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d09.souji",
+      "form": "掃除",
+      "reading": "そうじ",
+      "meaning": "limpieza; limpiar",
+      "meanings": [
+        "limpieza; limpiar"
+      ],
+      "forms": [
+        "そうじ"
+      ],
+      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "source": "JMdict:1399790 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d09.ryouri",
+      "form": "料理",
+      "reading": "りょうり",
+      "meaning": "cocina; cocinar",
+      "meanings": [
+        "cocina; cocinar"
+      ],
+      "forms": [
+        "りょうり"
+      ],
+      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "source": "JMdict:1554310 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d09.sentaku",
+      "form": "洗濯",
+      "reading": "せんたく",
+      "meaning": "lavado de ropa; lavar la ropa",
+      "meanings": [
+        "lavado de ropa; lavar la ropa"
+      ],
+      "forms": [
+        "せんたく"
+      ],
+      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "source": "JMdict:1390980 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d09.sanpo",
+      "form": "散歩",
+      "reading": "さんぽ",
+      "meaning": "paseo; pasear",
+      "meanings": [
+        "paseo; pasear"
+      ],
+      "forms": [
+        "さんぽ"
+      ],
+      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "source": "JMdict:1303620 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d09.utau",
+      "form": "歌う",
+      "reading": "うたう",
+      "meaning": "cantar",
+      "meanings": [
+        "cantar"
+      ],
+      "forms": [
+        "うたう"
+      ],
+      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+      "source": "JMdict:1588120 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "pat.n5.d09.ongoing-action",
+      "form": "Acción en curso: 〜ています",
+      "reading": "きょうはほんをよんでいます",
+      "meaning": "Describir una acción que está ocurriendo con la forma cortés ています.",
+      "context": "Verbo en forma て + います.",
+      "source": "temario-02-n5-n4.md#N5-18",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d09.souji.meaning.guided",
+      "itemId": "word.n5.d09.souji",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d09.souji.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 掃除 y escribe su significado.",
+      "stimulus": "掃除",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.souji.meaning.isolated",
+      "itemId": "word.n5.d09.souji",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.souji.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 掃除.",
+      "stimulus": "掃除",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.souji.meaning.context",
+      "itemId": "word.n5.d09.souji",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.souji.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "毎日、掃除します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.souji.form.gloss",
+      "itemId": "word.n5.d09.souji",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.souji.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "limpieza; limpiar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.souji.form.context",
+      "itemId": "word.n5.d09.souji",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.souji.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "毎日、掃除します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.souji.listening.word",
+      "itemId": "word.n5.d09.souji",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.souji.listening-comprehension",
+      "audioRef": "audio.n5.d09.word.souji",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "limpieza; limpiar"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.souji.listening.example.ex.word.n5.d09.souji.1",
+      "itemId": "word.n5.d09.souji",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.souji.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.souji.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Limpio todos los días."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.ryouri.meaning.guided",
+      "itemId": "word.n5.d09.ryouri",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d09.ryouri.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 料理 y escribe su significado.",
+      "stimulus": "料理",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.ryouri.meaning.isolated",
+      "itemId": "word.n5.d09.ryouri",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.ryouri.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 料理.",
+      "stimulus": "料理",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.ryouri.meaning.context",
+      "itemId": "word.n5.d09.ryouri",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.ryouri.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "毎日、料理します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.ryouri.form.gloss",
+      "itemId": "word.n5.d09.ryouri",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.ryouri.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cocina; cocinar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.ryouri.form.context",
+      "itemId": "word.n5.d09.ryouri",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.ryouri.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "毎日、料理します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.ryouri.listening.word",
+      "itemId": "word.n5.d09.ryouri",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.ryouri.listening-comprehension",
+      "audioRef": "audio.n5.d09.word.ryouri",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cocina; cocinar"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.ryouri.listening.example.ex.word.n5.d09.ryouri.1",
+      "itemId": "word.n5.d09.ryouri",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.ryouri.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.ryouri.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Cocino todos los días."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.sentaku.meaning.guided",
+      "itemId": "word.n5.d09.sentaku",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d09.sentaku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 洗濯 y escribe su significado.",
+      "stimulus": "洗濯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.sentaku.meaning.isolated",
+      "itemId": "word.n5.d09.sentaku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.sentaku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 洗濯.",
+      "stimulus": "洗濯",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.sentaku.meaning.context",
+      "itemId": "word.n5.d09.sentaku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.sentaku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "毎日、洗濯します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.sentaku.form.gloss",
+      "itemId": "word.n5.d09.sentaku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.sentaku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "lavado de ropa; lavar la ropa",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.sentaku.form.context",
+      "itemId": "word.n5.d09.sentaku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.sentaku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "毎日、洗濯します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.sentaku.listening.word",
+      "itemId": "word.n5.d09.sentaku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.sentaku.listening-comprehension",
+      "audioRef": "audio.n5.d09.word.sentaku",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "lavado de ropa; lavar la ropa"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.sentaku.listening.example.ex.word.n5.d09.sentaku.1",
+      "itemId": "word.n5.d09.sentaku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.sentaku.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.sentaku.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Lavo la ropa todos los días."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.sanpo.meaning.guided",
+      "itemId": "word.n5.d09.sanpo",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d09.sanpo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 散歩 y escribe su significado.",
+      "stimulus": "散歩",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.sanpo.meaning.isolated",
+      "itemId": "word.n5.d09.sanpo",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.sanpo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 散歩.",
+      "stimulus": "散歩",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.sanpo.meaning.context",
+      "itemId": "word.n5.d09.sanpo",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.sanpo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "毎日、散歩します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.sanpo.form.gloss",
+      "itemId": "word.n5.d09.sanpo",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.sanpo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "paseo; pasear",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.sanpo.form.context",
+      "itemId": "word.n5.d09.sanpo",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.sanpo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "毎日、散歩します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.sanpo.listening.word",
+      "itemId": "word.n5.d09.sanpo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.sanpo.listening-comprehension",
+      "audioRef": "audio.n5.d09.word.sanpo",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "paseo; pasear"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.sanpo.listening.example.ex.word.n5.d09.sanpo.1",
+      "itemId": "word.n5.d09.sanpo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.sanpo.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.sanpo.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Paseo todos los días."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.utau.meaning.guided",
+      "itemId": "word.n5.d09.utau",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d09.utau.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 歌う y escribe su significado.",
+      "stimulus": "歌う",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.utau.meaning.isolated",
+      "itemId": "word.n5.d09.utau",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.utau.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 歌う.",
+      "stimulus": "歌う",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.utau.meaning.context",
+      "itemId": "word.n5.d09.utau",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.utau.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "友達と歌います。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.utau.form.gloss",
+      "itemId": "word.n5.d09.utau",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.utau.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cantar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.utau.form.context",
+      "itemId": "word.n5.d09.utau",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.utau.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "友達と歌います。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.utau.listening.word",
+      "itemId": "word.n5.d09.utau",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.utau.listening-comprehension",
+      "audioRef": "audio.n5.d09.word.utau",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cantar"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.utau.listening.example.ex.word.n5.d09.utau.1",
+      "itemId": "word.n5.d09.utau",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.utau.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.utau.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Canto con un amigo."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d09.ongoing-action.guided",
+      "itemId": "pat.n5.d09.ongoing-action",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n5.d09.ongoing-action.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Hoy estoy leyendo un libro.",
+      "stimulus": "Hoy estoy leyendo un libro.",
+      "acceptedAnswers": [
+        "きょうはほんをよんでいます"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d09.ongoing-action.independent.1",
+      "itemId": "pat.n5.d09.ongoing-action",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.ongoing-action.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "El profesor está escribiendo kanji.",
+      "stimulus": "El profesor está escribiendo kanji.",
+      "acceptedAnswers": [
+        "せんせいはかんじをかいています"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d09.ongoing-action.independent.2",
+      "itemId": "pat.n5.d09.ongoing-action",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.ongoing-action.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Estoy esperando aquí.",
+      "stimulus": "Estoy esperando aquí.",
+      "acceptedAnswers": [
+        "ここでまっています"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d09.ongoing-action.listening.pattern",
+      "itemId": "pat.n5.d09.ongoing-action",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.ongoing-action.listening-comprehension",
+      "audioRef": "audio.n5.d09.pattern.ongoing-action",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el patrón y escribe qué expresa en español.",
+      "acceptedAnswers": [
+        "Describir una acción que está ocurriendo con la forma cortés ています."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d09.ongoing-action.listening.example.ex.pat.n5.d09.ongoing-action.1",
+      "itemId": "pat.n5.d09.ongoing-action",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.ongoing-action.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.pattern.ongoing-action.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Hoy estoy leyendo un libro."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d09.ongoing-action.listening.example.ex.pat.n5.d09.ongoing-action.2",
+      "itemId": "pat.n5.d09.ongoing-action",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.ongoing-action.listening-comprehension",
+      "audioRef": "audio.n5.d09.example.pattern.ongoing-action.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "El profesor está escribiendo kanji."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d09.souji.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.souji",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.mainichi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.mainichi antes de word.n5.d09.souji."
+        },
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.so antes de word.n5.d09.souji."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d09.souji."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de word.n5.d09.souji."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.souji."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d09.souji."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d09.souji."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d09.souji."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d09.souji."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.souji."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.souji.written-form-production",
+      "itemId": "word.n5.d09.souji",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.souji.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 掃除 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.souji.listening-comprehension",
+      "itemId": "word.n5.d09.souji",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.souji.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 掃除 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.ryouri.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.ryouri",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.mainichi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.mainichi antes de word.n5.d09.ryouri."
+        },
+        {
+          "objectiveId": "obj.kana.ryo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ryo antes de word.n5.d09.ryouri."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d09.ryouri."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d09.ryouri."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.ryouri."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d09.ryouri."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d09.ryouri."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d09.ryouri."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d09.ryouri."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.ryouri."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.ryouri.written-form-production",
+      "itemId": "word.n5.d09.ryouri",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.ryouri.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 料理 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.ryouri.listening-comprehension",
+      "itemId": "word.n5.d09.ryouri",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.ryouri.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 料理 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.sentaku.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.sentaku",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.mainichi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.mainichi antes de word.n5.d09.sentaku."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d09.sentaku."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d09.sentaku."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d09.sentaku."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d09.sentaku."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.sentaku."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d09.sentaku."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d09.sentaku."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d09.sentaku."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d09.sentaku."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.sentaku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.sentaku.written-form-production",
+      "itemId": "word.n5.d09.sentaku",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.sentaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 洗濯 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.sentaku.listening-comprehension",
+      "itemId": "word.n5.d09.sentaku",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.sentaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 洗濯 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.sanpo.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.sanpo",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.mainichi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.mainichi antes de word.n5.d09.sanpo."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d09.sanpo."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d09.sanpo."
+        },
+        {
+          "objectiveId": "obj.kana.po.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.po antes de word.n5.d09.sanpo."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.sanpo."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d09.sanpo."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d09.sanpo."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d09.sanpo."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d09.sanpo."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.sanpo."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.sanpo.written-form-production",
+      "itemId": "word.n5.d09.sanpo",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.sanpo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 散歩 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.sanpo.listening-comprehension",
+      "itemId": "word.n5.d09.sanpo",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.sanpo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 散歩 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.utau.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.utau",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.tomodachi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.tomodachi antes de word.n5.d09.utau."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d09.utau."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d09.utau."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d09.utau."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n5.d09.utau."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.da antes de word.n5.d09.utau."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d09.utau."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d09.utau."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.utau."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.utau."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.utau.written-form-production",
+      "itemId": "word.n5.d09.utau",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.utau.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 歌う antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.utau.listening-comprehension",
+      "itemId": "word.n5.d09.utau",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.utau.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 歌う antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d09.ongoing-action.written-structure-retrieval",
+      "itemId": "pat.n5.d09.ongoing-action",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.kyou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.kyou antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.hon antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.word.n5.d06.yomu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.yomu antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.sensei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.sensei antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.word.n5.d09.kanji.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d09.kanji antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.word.n5.d06.kaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.kaku antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.kyo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.kyo antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de pat.n5.d09.ongoing-action."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de pat.n5.d09.ongoing-action."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d09.ongoing-action.listening-comprehension",
+      "itemId": "pat.n5.d09.ongoing-action",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d09.ongoing-action.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de Acción en curso: 〜ています antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d09.l08",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1399790",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 掃除; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 料理; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 洗濯; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 散歩; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 歌う; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      },
+      {
+        "id": "source.content.1c77981b2654",
+        "title": "temario-02-n5-n4.md#N5-18",
+        "url": "temario-02-n5-n4.md#N5-18",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n5.d09.ongoing-action; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d09.l08.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos."
+        ],
+        "itemIds": [
+          "word.n5.d09.souji",
+          "word.n5.d09.ryouri",
+          "word.n5.d09.sentaku"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d09.souji.lexical-meaning-retrieval",
+          "obj.word.n5.d09.souji.written-form-production",
+          "obj.word.n5.d09.souji.listening-comprehension",
+          "obj.word.n5.d09.ryouri.lexical-meaning-retrieval",
+          "obj.word.n5.d09.ryouri.written-form-production",
+          "obj.word.n5.d09.ryouri.listening-comprehension",
+          "obj.word.n5.d09.sentaku.lexical-meaning-retrieval",
+          "obj.word.n5.d09.sentaku.written-form-production",
+          "obj.word.n5.d09.sentaku.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d09.souji.1",
+            "itemId": "word.n5.d09.souji",
+            "context": "毎日、掃除します。",
+            "note": "Limpio todos los días.",
+            "segments": [
+              "毎日、",
+              "掃除します。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d09.ryouri.1",
+            "itemId": "word.n5.d09.ryouri",
+            "context": "毎日、料理します。",
+            "note": "Cocino todos los días.",
+            "segments": [
+              "毎日、",
+              "料理します。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d09.sentaku.1",
+            "itemId": "word.n5.d09.sentaku",
+            "context": "毎日、洗濯します。",
+            "note": "Lavo la ropa todos los días.",
+            "segments": [
+              "毎日、",
+              "洗濯します。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d09.l08.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos."
+        ],
+        "itemIds": [
+          "word.n5.d09.sanpo",
+          "word.n5.d09.utau"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d09.sanpo.lexical-meaning-retrieval",
+          "obj.word.n5.d09.sanpo.written-form-production",
+          "obj.word.n5.d09.sanpo.listening-comprehension",
+          "obj.word.n5.d09.utau.lexical-meaning-retrieval",
+          "obj.word.n5.d09.utau.written-form-production",
+          "obj.word.n5.d09.utau.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d09.sanpo.1",
+            "itemId": "word.n5.d09.sanpo",
+            "context": "毎日、散歩します。",
+            "note": "Paseo todos los días.",
+            "segments": [
+              "毎日、",
+              "散歩します。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d09.utau.1",
+            "itemId": "word.n5.d09.utau",
+            "context": "友達と歌います。",
+            "note": "Canto con un amigo.",
+            "segments": [
+              "友達",
+              "と",
+              "歌います。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d09.l08.grammar.pat.n5.d09.ongoing-action",
+        "kind": "explanation",
+        "title": "Acción en curso: 〜ています",
+        "paragraphs": [
+          "La forma て + います describe aquí una acción en curso.",
+          "La forma cortés se construye con la forma て del verbo seguida de います.",
+          "En este bloque se enseña el valor de acción en curso. Los usos resultativos o habituales quedan fuera."
+        ],
+        "itemIds": [
+          "pat.n5.d09.ongoing-action"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n5.d09.ongoing-action.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n5.d09.ongoing-action.1",
+            "itemId": "pat.n5.d09.ongoing-action",
+            "context": "今日は、本を読んでいます。",
+            "note": "Hoy estoy leyendo un libro.",
+            "segments": [
+              "今日は、本を読んでいます。"
+            ]
+          },
+          {
+            "id": "ex.pat.n5.d09.ongoing-action.2",
+            "itemId": "pat.n5.d09.ongoing-action",
+            "context": "先生は漢字を書いています。",
+            "note": "El profesor está escribiendo kanji.",
+            "segments": [
+              "先生は漢字を書いています。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
