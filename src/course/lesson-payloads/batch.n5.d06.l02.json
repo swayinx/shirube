@@ -1,0 +1,1752 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d06.l02",
+  "lessonContent": {
+    "intro": "Lee días de la semana en un calendario semanal.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d06.doyoubi",
+      "form": "土曜日",
+      "reading": "どようび",
+      "meaning": "sábado",
+      "meanings": [
+        "sábado"
+      ],
+      "forms": [
+        "どようび"
+      ],
+      "context": "Día de la semana dentro de un calendario.",
+      "source": "JMdict:1445590 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.getsuyoubi",
+      "form": "月曜日",
+      "reading": "げつようび",
+      "meaning": "lunes",
+      "meanings": [
+        "lunes"
+      ],
+      "forms": [
+        "げつようび"
+      ],
+      "context": "Día de la semana; 曜日 completa el nombre del día.",
+      "source": "JMdict:1255890 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.kayoubi",
+      "form": "火曜日",
+      "reading": "かようび",
+      "meaning": "martes",
+      "meanings": [
+        "martes"
+      ],
+      "forms": [
+        "かようび"
+      ],
+      "context": "Día de la semana; se presenta dentro del calendario semanal.",
+      "source": "JMdict:1194290 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.kinyoubi",
+      "form": "金曜日",
+      "reading": "きんようび",
+      "meaning": "viernes",
+      "meanings": [
+        "viernes"
+      ],
+      "forms": [
+        "きんようび"
+      ],
+      "context": "Día de la semana; no debe confundirse 金曜日 con 金 como dinero fuera de contexto.",
+      "source": "JMdict:1243320 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.mokuyoubi",
+      "form": "木曜日",
+      "reading": "もくようび",
+      "meaning": "jueves",
+      "meanings": [
+        "jueves"
+      ],
+      "forms": [
+        "もくようび"
+      ],
+      "context": "Día de la semana; 曜日 completa el nombre del día.",
+      "source": "JMdict:1534890 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d06.doyoubi.meaning.guided",
+      "itemId": "word.n5.d06.doyoubi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.doyoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 土曜日 y escribe su significado.",
+      "stimulus": "土曜日",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.doyoubi.meaning.isolated",
+      "itemId": "word.n5.d06.doyoubi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.doyoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 土曜日.",
+      "stimulus": "土曜日",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.doyoubi.meaning.context",
+      "itemId": "word.n5.d06.doyoubi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.doyoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "土曜日は家にいます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.doyoubi.form.gloss",
+      "itemId": "word.n5.d06.doyoubi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.doyoubi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "sábado",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.doyoubi.form.context",
+      "itemId": "word.n5.d06.doyoubi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.doyoubi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "土曜日は家にいます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.doyoubi.reading.guided",
+      "itemId": "word.n5.d06.doyoubi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.doyoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "土曜日",
+      "acceptedAnswers": [
+        "どようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.doyoubi.reading.isolated",
+      "itemId": "word.n5.d06.doyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.doyoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "土曜日",
+      "acceptedAnswers": [
+        "どようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.doyoubi.reading.context",
+      "itemId": "word.n5.d06.doyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.doyoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "土曜日は家にいます。",
+      "acceptedAnswers": [
+        "どようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.doyoubi.listening.word",
+      "itemId": "word.n5.d06.doyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.doyoubi.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.doyoubi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "sábado"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.doyoubi.listening.example.ex.word.n5.d06.doyoubi.1",
+      "itemId": "word.n5.d06.doyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.doyoubi.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.doyoubi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Los sábados estoy en casa."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.getsuyoubi.meaning.guided",
+      "itemId": "word.n5.d06.getsuyoubi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.getsuyoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 月曜日 y escribe su significado.",
+      "stimulus": "月曜日",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.getsuyoubi.meaning.isolated",
+      "itemId": "word.n5.d06.getsuyoubi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.getsuyoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 月曜日.",
+      "stimulus": "月曜日",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.getsuyoubi.meaning.context",
+      "itemId": "word.n5.d06.getsuyoubi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.getsuyoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "月曜日は学校です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.getsuyoubi.form.gloss",
+      "itemId": "word.n5.d06.getsuyoubi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.getsuyoubi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "lunes",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.getsuyoubi.form.context",
+      "itemId": "word.n5.d06.getsuyoubi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.getsuyoubi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "月曜日は学校です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.getsuyoubi.reading.guided",
+      "itemId": "word.n5.d06.getsuyoubi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.getsuyoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "月曜日",
+      "acceptedAnswers": [
+        "げつようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.getsuyoubi.reading.isolated",
+      "itemId": "word.n5.d06.getsuyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.getsuyoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "月曜日",
+      "acceptedAnswers": [
+        "げつようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.getsuyoubi.reading.context",
+      "itemId": "word.n5.d06.getsuyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.getsuyoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "月曜日は学校です。",
+      "acceptedAnswers": [
+        "げつようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.getsuyoubi.listening.word",
+      "itemId": "word.n5.d06.getsuyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.getsuyoubi.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.getsuyoubi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "lunes"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.getsuyoubi.listening.example.ex.word.n5.d06.getsuyoubi.1",
+      "itemId": "word.n5.d06.getsuyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.getsuyoubi.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.getsuyoubi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Los lunes tengo clases."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kayoubi.meaning.guided",
+      "itemId": "word.n5.d06.kayoubi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.kayoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 火曜日 y escribe su significado.",
+      "stimulus": "火曜日",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kayoubi.meaning.isolated",
+      "itemId": "word.n5.d06.kayoubi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kayoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 火曜日.",
+      "stimulus": "火曜日",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kayoubi.meaning.context",
+      "itemId": "word.n5.d06.kayoubi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kayoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "火曜日は仕事です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kayoubi.form.gloss",
+      "itemId": "word.n5.d06.kayoubi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kayoubi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "martes",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kayoubi.form.context",
+      "itemId": "word.n5.d06.kayoubi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kayoubi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "火曜日は仕事です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kayoubi.reading.guided",
+      "itemId": "word.n5.d06.kayoubi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.kayoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "火曜日",
+      "acceptedAnswers": [
+        "かようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kayoubi.reading.isolated",
+      "itemId": "word.n5.d06.kayoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kayoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "火曜日",
+      "acceptedAnswers": [
+        "かようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kayoubi.reading.context",
+      "itemId": "word.n5.d06.kayoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kayoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "火曜日は仕事です。",
+      "acceptedAnswers": [
+        "かようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kayoubi.listening.word",
+      "itemId": "word.n5.d06.kayoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kayoubi.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.kayoubi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "martes"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kayoubi.listening.example.ex.word.n5.d06.kayoubi.1",
+      "itemId": "word.n5.d06.kayoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kayoubi.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.kayoubi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Los martes trabajo."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kinyoubi.meaning.guided",
+      "itemId": "word.n5.d06.kinyoubi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.kinyoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 金曜日 y escribe su significado.",
+      "stimulus": "金曜日",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kinyoubi.meaning.isolated",
+      "itemId": "word.n5.d06.kinyoubi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kinyoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 金曜日.",
+      "stimulus": "金曜日",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kinyoubi.meaning.context",
+      "itemId": "word.n5.d06.kinyoubi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kinyoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "金曜日は会社です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kinyoubi.form.gloss",
+      "itemId": "word.n5.d06.kinyoubi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kinyoubi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "viernes",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kinyoubi.form.context",
+      "itemId": "word.n5.d06.kinyoubi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kinyoubi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "金曜日は会社です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kinyoubi.reading.guided",
+      "itemId": "word.n5.d06.kinyoubi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.kinyoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "金曜日",
+      "acceptedAnswers": [
+        "きんようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kinyoubi.reading.isolated",
+      "itemId": "word.n5.d06.kinyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kinyoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "金曜日",
+      "acceptedAnswers": [
+        "きんようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kinyoubi.reading.context",
+      "itemId": "word.n5.d06.kinyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kinyoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "金曜日は会社です。",
+      "acceptedAnswers": [
+        "きんようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kinyoubi.listening.word",
+      "itemId": "word.n5.d06.kinyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kinyoubi.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.kinyoubi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "viernes"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kinyoubi.listening.example.ex.word.n5.d06.kinyoubi.1",
+      "itemId": "word.n5.d06.kinyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kinyoubi.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.kinyoubi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Los viernes voy a la oficina."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.mokuyoubi.meaning.guided",
+      "itemId": "word.n5.d06.mokuyoubi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.mokuyoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 木曜日 y escribe su significado.",
+      "stimulus": "木曜日",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.mokuyoubi.meaning.isolated",
+      "itemId": "word.n5.d06.mokuyoubi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.mokuyoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 木曜日.",
+      "stimulus": "木曜日",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.mokuyoubi.meaning.context",
+      "itemId": "word.n5.d06.mokuyoubi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.mokuyoubi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "木曜日は大学です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.mokuyoubi.form.gloss",
+      "itemId": "word.n5.d06.mokuyoubi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.mokuyoubi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "jueves",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.mokuyoubi.form.context",
+      "itemId": "word.n5.d06.mokuyoubi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.mokuyoubi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "木曜日は大学です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.mokuyoubi.reading.guided",
+      "itemId": "word.n5.d06.mokuyoubi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.mokuyoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "木曜日",
+      "acceptedAnswers": [
+        "もくようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.mokuyoubi.reading.isolated",
+      "itemId": "word.n5.d06.mokuyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.mokuyoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "木曜日",
+      "acceptedAnswers": [
+        "もくようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.mokuyoubi.reading.context",
+      "itemId": "word.n5.d06.mokuyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.mokuyoubi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "木曜日は大学です。",
+      "acceptedAnswers": [
+        "もくようび"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.mokuyoubi.listening.word",
+      "itemId": "word.n5.d06.mokuyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.mokuyoubi.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.mokuyoubi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "jueves"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.mokuyoubi.listening.example.ex.word.n5.d06.mokuyoubi.1",
+      "itemId": "word.n5.d06.mokuyoubi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.mokuyoubi.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.mokuyoubi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Los jueves tengo universidad."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d06.doyoubi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.doyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.ie antes de word.n5.d06.doyoubi."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.iru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.iru antes de word.n5.d06.doyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d06.doyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d06.doyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d06.doyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bi antes de word.n5.d06.doyoubi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.doyoubi.written-form-production",
+      "itemId": "word.n5.d06.doyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.doyoubi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 土曜日 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.doyoubi.kana-structure-retrieval",
+      "itemId": "word.n5.d06.doyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.ie antes de word.n5.d06.doyoubi."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.iru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.iru antes de word.n5.d06.doyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d06.doyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d06.doyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d06.doyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bi antes de word.n5.d06.doyoubi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.doyoubi.listening-comprehension",
+      "itemId": "word.n5.d06.doyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.doyoubi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 土曜日 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.getsuyoubi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.getsuyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.gakkou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.gakkou antes de word.n5.d06.getsuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n5.d06.getsuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d06.getsuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d06.getsuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d06.getsuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bi antes de word.n5.d06.getsuyoubi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.getsuyoubi.written-form-production",
+      "itemId": "word.n5.d06.getsuyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.getsuyoubi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 月曜日 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.getsuyoubi.kana-structure-retrieval",
+      "itemId": "word.n5.d06.getsuyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.gakkou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.gakkou antes de word.n5.d06.getsuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n5.d06.getsuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d06.getsuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d06.getsuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d06.getsuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bi antes de word.n5.d06.getsuyoubi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.getsuyoubi.listening-comprehension",
+      "itemId": "word.n5.d06.getsuyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.getsuyoubi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 月曜日 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kayoubi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.kayoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.shigoto.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.shigoto antes de word.n5.d06.kayoubi."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d06.kayoubi."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d06.kayoubi."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d06.kayoubi."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bi antes de word.n5.d06.kayoubi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kayoubi.written-form-production",
+      "itemId": "word.n5.d06.kayoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.kayoubi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 火曜日 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kayoubi.kana-structure-retrieval",
+      "itemId": "word.n5.d06.kayoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.shigoto.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.shigoto antes de word.n5.d06.kayoubi."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d06.kayoubi."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d06.kayoubi."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d06.kayoubi."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bi antes de word.n5.d06.kayoubi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kayoubi.listening-comprehension",
+      "itemId": "word.n5.d06.kayoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.kayoubi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 火曜日 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kinyoubi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.kinyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.kaisha.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.kaisha antes de word.n5.d06.kinyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d06.kinyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.kinyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d06.kinyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d06.kinyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bi antes de word.n5.d06.kinyoubi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kinyoubi.written-form-production",
+      "itemId": "word.n5.d06.kinyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.kinyoubi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 金曜日 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kinyoubi.kana-structure-retrieval",
+      "itemId": "word.n5.d06.kinyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.kaisha.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.kaisha antes de word.n5.d06.kinyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d06.kinyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.kinyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d06.kinyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d06.kinyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bi antes de word.n5.d06.kinyoubi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kinyoubi.listening-comprehension",
+      "itemId": "word.n5.d06.kinyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.kinyoubi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 金曜日 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.mokuyoubi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.mokuyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.daigaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.daigaku antes de word.n5.d06.mokuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n5.d06.mokuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d06.mokuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d06.mokuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d06.mokuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bi antes de word.n5.d06.mokuyoubi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.mokuyoubi.written-form-production",
+      "itemId": "word.n5.d06.mokuyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.mokuyoubi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 木曜日 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.mokuyoubi.kana-structure-retrieval",
+      "itemId": "word.n5.d06.mokuyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.daigaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.daigaku antes de word.n5.d06.mokuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n5.d06.mokuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d06.mokuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d06.mokuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d06.mokuyoubi."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bi antes de word.n5.d06.mokuyoubi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.mokuyoubi.listening-comprehension",
+      "itemId": "word.n5.d06.mokuyoubi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.mokuyoubi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 木曜日 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d06.l02",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1445590",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 土曜日; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 月曜日; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 火曜日; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 金曜日; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 木曜日; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d06.l02.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Día de la semana dentro de un calendario.",
+          "Día de la semana; 曜日 completa el nombre del día.",
+          "Día de la semana; se presenta dentro del calendario semanal."
+        ],
+        "itemIds": [
+          "word.n5.d06.doyoubi",
+          "word.n5.d06.getsuyoubi",
+          "word.n5.d06.kayoubi"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d06.doyoubi.lexical-meaning-retrieval",
+          "obj.word.n5.d06.doyoubi.written-form-production",
+          "obj.word.n5.d06.doyoubi.kana-structure-retrieval",
+          "obj.word.n5.d06.doyoubi.listening-comprehension",
+          "obj.word.n5.d06.getsuyoubi.lexical-meaning-retrieval",
+          "obj.word.n5.d06.getsuyoubi.written-form-production",
+          "obj.word.n5.d06.getsuyoubi.kana-structure-retrieval",
+          "obj.word.n5.d06.getsuyoubi.listening-comprehension",
+          "obj.word.n5.d06.kayoubi.lexical-meaning-retrieval",
+          "obj.word.n5.d06.kayoubi.written-form-production",
+          "obj.word.n5.d06.kayoubi.kana-structure-retrieval",
+          "obj.word.n5.d06.kayoubi.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d06.doyoubi.1",
+            "itemId": "word.n5.d06.doyoubi",
+            "context": "土曜日は家にいます。",
+            "note": "Los sábados estoy en casa.",
+            "segments": [
+              "土曜日",
+              "は家にいます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.getsuyoubi.1",
+            "itemId": "word.n5.d06.getsuyoubi",
+            "context": "月曜日は学校です。",
+            "note": "Los lunes tengo clases.",
+            "segments": [
+              "月曜日",
+              "は学校です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.kayoubi.1",
+            "itemId": "word.n5.d06.kayoubi",
+            "context": "火曜日は仕事です。",
+            "note": "Los martes trabajo.",
+            "segments": [
+              "火曜日",
+              "は仕事です。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d06.l02.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Día de la semana; no debe confundirse 金曜日 con 金 como dinero fuera de contexto.",
+          "Día de la semana; 曜日 completa el nombre del día."
+        ],
+        "itemIds": [
+          "word.n5.d06.kinyoubi",
+          "word.n5.d06.mokuyoubi"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d06.kinyoubi.lexical-meaning-retrieval",
+          "obj.word.n5.d06.kinyoubi.written-form-production",
+          "obj.word.n5.d06.kinyoubi.kana-structure-retrieval",
+          "obj.word.n5.d06.kinyoubi.listening-comprehension",
+          "obj.word.n5.d06.mokuyoubi.lexical-meaning-retrieval",
+          "obj.word.n5.d06.mokuyoubi.written-form-production",
+          "obj.word.n5.d06.mokuyoubi.kana-structure-retrieval",
+          "obj.word.n5.d06.mokuyoubi.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d06.kinyoubi.1",
+            "itemId": "word.n5.d06.kinyoubi",
+            "context": "金曜日は会社です。",
+            "note": "Los viernes voy a la oficina.",
+            "segments": [
+              "金曜日",
+              "は会社です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.mokuyoubi.1",
+            "itemId": "word.n5.d06.mokuyoubi",
+            "context": "木曜日は大学です。",
+            "note": "Los jueves tengo universidad.",
+            "segments": [
+              "木曜日",
+              "は大学です。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

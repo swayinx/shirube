@@ -1,0 +1,1601 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d06.l05",
+  "lessonContent": {
+    "intro": "Lee referencias al año y conecta 朝 con una rutina matutina.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d06.asa",
+      "form": "朝",
+      "reading": "あさ",
+      "meaning": "mañana (parte del día); desayuno",
+      "meanings": [
+        "mañana",
+        "por la mañana",
+        "desayuno"
+      ],
+      "forms": [
+        "あさ"
+      ],
+      "context": "Parte del día, no el adverbio 明日 que se lee あした.",
+      "source": "JMdict:1428280 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.gozen",
+      "form": "午前",
+      "reading": "ごぜん",
+      "meaning": "a. m.; mañana antes del mediodía",
+      "meanings": [
+        "a. m.",
+        "antes del mediodía",
+        "mañana"
+      ],
+      "forms": [
+        "ごぜん"
+      ],
+      "context": "Se usa para precisar una hora antes del mediodía; no significa solo 朝.",
+      "source": "JMdict:1269060 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.kyonen",
+      "form": "去年",
+      "reading": "きょねん",
+      "meaning": "el año pasado",
+      "meanings": [
+        "el año pasado"
+      ],
+      "forms": [
+        "きょねん"
+      ],
+      "context": "Año inmediatamente anterior al actual; no confundir con 先年, que no fija necesariamente el año anterior.",
+      "source": "JMdict:1231690 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.maitoshi",
+      "form": "毎年",
+      "reading": "まいとし",
+      "meaning": "cada año; todos los años",
+      "meanings": [
+        "cada año",
+        "todos los años",
+        "anualmente"
+      ],
+      "forms": [
+        "まいとし"
+      ],
+      "context": "JMdict también registra la lectura まいねん; aquí se fija まいとし.",
+      "source": "JMdict:1584360 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.rainen",
+      "form": "来年",
+      "reading": "らいねん",
+      "meaning": "el próximo año",
+      "meanings": [
+        "el próximo año",
+        "el año que viene"
+      ],
+      "forms": [
+        "らいねん"
+      ],
+      "context": "Año que viene después del año actual.",
+      "source": "JMdict:1548220 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d06.asa.meaning.guided",
+      "itemId": "word.n5.d06.asa",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.asa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 朝 y escribe su significado.",
+      "stimulus": "朝",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.asa.meaning.isolated",
+      "itemId": "word.n5.d06.asa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.asa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 朝.",
+      "stimulus": "朝",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.asa.meaning.context",
+      "itemId": "word.n5.d06.asa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.asa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "朝、お茶を飲みます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.asa.form.gloss",
+      "itemId": "word.n5.d06.asa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.asa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "mañana (parte del día); desayuno",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.asa.form.context",
+      "itemId": "word.n5.d06.asa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.asa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "朝、お茶を飲みます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.asa.listening.word",
+      "itemId": "word.n5.d06.asa",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.asa.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.asa",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "mañana",
+        "por la mañana",
+        "desayuno"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.asa.listening.example.ex.word.n5.d06.asa.1",
+      "itemId": "word.n5.d06.asa",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.asa.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.asa",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Por la mañana tomo té."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.gozen.meaning.guided",
+      "itemId": "word.n5.d06.gozen",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.gozen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 午前 y escribe su significado.",
+      "stimulus": "午前",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.gozen.meaning.isolated",
+      "itemId": "word.n5.d06.gozen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.gozen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 午前.",
+      "stimulus": "午前",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.gozen.meaning.context",
+      "itemId": "word.n5.d06.gozen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.gozen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "午前は静かです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.gozen.form.gloss",
+      "itemId": "word.n5.d06.gozen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.gozen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "a. m.; mañana antes del mediodía",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.gozen.form.context",
+      "itemId": "word.n5.d06.gozen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.gozen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "午前は静かです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.gozen.reading.guided",
+      "itemId": "word.n5.d06.gozen",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.gozen.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "午前",
+      "acceptedAnswers": [
+        "ごぜん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.gozen.reading.isolated",
+      "itemId": "word.n5.d06.gozen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.gozen.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "午前",
+      "acceptedAnswers": [
+        "ごぜん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.gozen.reading.context",
+      "itemId": "word.n5.d06.gozen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.gozen.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "午前は静かです。",
+      "acceptedAnswers": [
+        "ごぜん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.gozen.listening.word",
+      "itemId": "word.n5.d06.gozen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.gozen.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.gozen",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "a. m.",
+        "antes del mediodía",
+        "mañana"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.gozen.listening.example.ex.word.n5.d06.gozen.1",
+      "itemId": "word.n5.d06.gozen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.gozen.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.gozen",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "La mañana antes del mediodía es tranquila."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kyonen.meaning.guided",
+      "itemId": "word.n5.d06.kyonen",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.kyonen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 去年 y escribe su significado.",
+      "stimulus": "去年",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kyonen.meaning.isolated",
+      "itemId": "word.n5.d06.kyonen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kyonen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 去年.",
+      "stimulus": "去年",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kyonen.meaning.context",
+      "itemId": "word.n5.d06.kyonen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kyonen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "去年は学生でした。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kyonen.form.gloss",
+      "itemId": "word.n5.d06.kyonen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kyonen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "el año pasado",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kyonen.form.context",
+      "itemId": "word.n5.d06.kyonen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kyonen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "去年は学生でした。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kyonen.reading.guided",
+      "itemId": "word.n5.d06.kyonen",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.kyonen.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "去年",
+      "acceptedAnswers": [
+        "きょねん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kyonen.reading.isolated",
+      "itemId": "word.n5.d06.kyonen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kyonen.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "去年",
+      "acceptedAnswers": [
+        "きょねん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kyonen.reading.context",
+      "itemId": "word.n5.d06.kyonen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kyonen.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "去年は学生でした。",
+      "acceptedAnswers": [
+        "きょねん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kyonen.listening.word",
+      "itemId": "word.n5.d06.kyonen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kyonen.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.kyonen",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "el año pasado"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kyonen.listening.example.ex.word.n5.d06.kyonen.1",
+      "itemId": "word.n5.d06.kyonen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kyonen.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.kyonen",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "El año pasado fui estudiante."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitoshi.meaning.guided",
+      "itemId": "word.n5.d06.maitoshi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.maitoshi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 毎年 y escribe su significado.",
+      "stimulus": "毎年",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitoshi.meaning.isolated",
+      "itemId": "word.n5.d06.maitoshi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitoshi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 毎年.",
+      "stimulus": "毎年",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitoshi.meaning.context",
+      "itemId": "word.n5.d06.maitoshi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitoshi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "毎年、友達に電話します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitoshi.form.gloss",
+      "itemId": "word.n5.d06.maitoshi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitoshi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cada año; todos los años",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitoshi.form.context",
+      "itemId": "word.n5.d06.maitoshi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitoshi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "毎年、友達に電話します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitoshi.reading.guided",
+      "itemId": "word.n5.d06.maitoshi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.maitoshi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "毎年",
+      "acceptedAnswers": [
+        "まいとし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitoshi.reading.isolated",
+      "itemId": "word.n5.d06.maitoshi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitoshi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "毎年",
+      "acceptedAnswers": [
+        "まいとし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitoshi.reading.context",
+      "itemId": "word.n5.d06.maitoshi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitoshi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "毎年、友達に電話します。",
+      "acceptedAnswers": [
+        "まいとし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitoshi.listening.word",
+      "itemId": "word.n5.d06.maitoshi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitoshi.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.maitoshi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cada año",
+        "todos los años",
+        "anualmente"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitoshi.listening.example.ex.word.n5.d06.maitoshi.1",
+      "itemId": "word.n5.d06.maitoshi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitoshi.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.maitoshi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Llamo a mis amistades todos los años."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.rainen.meaning.guided",
+      "itemId": "word.n5.d06.rainen",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.rainen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 来年 y escribe su significado.",
+      "stimulus": "来年",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.rainen.meaning.isolated",
+      "itemId": "word.n5.d06.rainen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.rainen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 来年.",
+      "stimulus": "来年",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.rainen.meaning.context",
+      "itemId": "word.n5.d06.rainen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.rainen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "来年は大学です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.rainen.form.gloss",
+      "itemId": "word.n5.d06.rainen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.rainen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "el próximo año",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.rainen.form.context",
+      "itemId": "word.n5.d06.rainen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.rainen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "来年は大学です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.rainen.reading.guided",
+      "itemId": "word.n5.d06.rainen",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.rainen.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "来年",
+      "acceptedAnswers": [
+        "らいねん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.rainen.reading.isolated",
+      "itemId": "word.n5.d06.rainen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.rainen.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "来年",
+      "acceptedAnswers": [
+        "らいねん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.rainen.reading.context",
+      "itemId": "word.n5.d06.rainen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.rainen.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "来年は大学です。",
+      "acceptedAnswers": [
+        "らいねん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.rainen.listening.word",
+      "itemId": "word.n5.d06.rainen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.rainen.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.rainen",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "el próximo año",
+        "el año que viene"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.rainen.listening.example.ex.word.n5.d06.rainen.1",
+      "itemId": "word.n5.d06.rainen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.rainen.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.rainen",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "El próximo año estaré en la universidad."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d06.asa.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.asa",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.ocha.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d05.ocha antes de word.n5.d06.asa."
+        },
+        {
+          "objectiveId": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d05.nomu antes de word.n5.d06.asa."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d06.asa."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d06.asa."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.asa.written-form-production",
+      "itemId": "word.n5.d06.asa",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.asa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 朝 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.asa.listening-comprehension",
+      "itemId": "word.n5.d06.asa",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.asa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 朝 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.gozen.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.gozen",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.shizuka.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d04.shizuka antes de word.n5.d06.gozen."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d06.gozen."
+        },
+        {
+          "objectiveId": "obj.kana.ze.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ze antes de word.n5.d06.gozen."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.gozen."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.gozen.written-form-production",
+      "itemId": "word.n5.d06.gozen",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.gozen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 午前 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.gozen.kana-structure-retrieval",
+      "itemId": "word.n5.d06.gozen",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.shizuka.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d04.shizuka antes de word.n5.d06.gozen."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d06.gozen."
+        },
+        {
+          "objectiveId": "obj.kana.ze.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ze antes de word.n5.d06.gozen."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.gozen."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.gozen.listening-comprehension",
+      "itemId": "word.n5.d06.gozen",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.gozen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 午前 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kyonen.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.kyonen",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.gakusei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.gakusei antes de word.n5.d06.kyonen."
+        },
+        {
+          "objectiveId": "obj.kana.kyo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.kyo antes de word.n5.d06.kyonen."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de word.n5.d06.kyonen."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.kyonen."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kyonen.written-form-production",
+      "itemId": "word.n5.d06.kyonen",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.kyonen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 去年 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kyonen.kana-structure-retrieval",
+      "itemId": "word.n5.d06.kyonen",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.gakusei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.gakusei antes de word.n5.d06.kyonen."
+        },
+        {
+          "objectiveId": "obj.kana.kyo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.kyo antes de word.n5.d06.kyonen."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de word.n5.d06.kyonen."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.kyonen."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kyonen.listening-comprehension",
+      "itemId": "word.n5.d06.kyonen",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.kyonen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 去年 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.maitoshi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.maitoshi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.tomodachi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.tomodachi antes de word.n5.d06.maitoshi."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.denwa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.denwa antes de word.n5.d06.maitoshi."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d06.maitoshi."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d06.maitoshi."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d06.maitoshi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d06.maitoshi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.maitoshi.written-form-production",
+      "itemId": "word.n5.d06.maitoshi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.maitoshi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 毎年 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.maitoshi.kana-structure-retrieval",
+      "itemId": "word.n5.d06.maitoshi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.tomodachi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.tomodachi antes de word.n5.d06.maitoshi."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.denwa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.denwa antes de word.n5.d06.maitoshi."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d06.maitoshi."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d06.maitoshi."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d06.maitoshi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d06.maitoshi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.maitoshi.listening-comprehension",
+      "itemId": "word.n5.d06.maitoshi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.maitoshi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 毎年 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.rainen.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.rainen",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.daigaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.daigaku antes de word.n5.d06.rainen."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n5.d06.rainen."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d06.rainen."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de word.n5.d06.rainen."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.rainen."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.rainen.written-form-production",
+      "itemId": "word.n5.d06.rainen",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.rainen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 来年 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.rainen.kana-structure-retrieval",
+      "itemId": "word.n5.d06.rainen",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.daigaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.daigaku antes de word.n5.d06.rainen."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n5.d06.rainen."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d06.rainen."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de word.n5.d06.rainen."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.rainen."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.rainen.listening-comprehension",
+      "itemId": "word.n5.d06.rainen",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.rainen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 来年 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d06.l05",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1428280",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 朝; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 午前; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 去年; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 毎年; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 来年; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d06.l05.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Parte del día, no el adverbio 明日 que se lee あした.",
+          "Se usa para precisar una hora antes del mediodía; no significa solo 朝.",
+          "Año inmediatamente anterior al actual; no confundir con 先年, que no fija necesariamente el año anterior."
+        ],
+        "itemIds": [
+          "word.n5.d06.asa",
+          "word.n5.d06.gozen",
+          "word.n5.d06.kyonen"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d06.asa.lexical-meaning-retrieval",
+          "obj.word.n5.d06.asa.written-form-production",
+          "obj.word.n5.d06.asa.listening-comprehension",
+          "obj.word.n5.d06.gozen.lexical-meaning-retrieval",
+          "obj.word.n5.d06.gozen.written-form-production",
+          "obj.word.n5.d06.gozen.kana-structure-retrieval",
+          "obj.word.n5.d06.gozen.listening-comprehension",
+          "obj.word.n5.d06.kyonen.lexical-meaning-retrieval",
+          "obj.word.n5.d06.kyonen.written-form-production",
+          "obj.word.n5.d06.kyonen.kana-structure-retrieval",
+          "obj.word.n5.d06.kyonen.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d06.asa.1",
+            "itemId": "word.n5.d06.asa",
+            "context": "朝、お茶を飲みます。",
+            "note": "Por la mañana tomo té.",
+            "segments": [
+              "朝",
+              "お茶を飲みます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.gozen.1",
+            "itemId": "word.n5.d06.gozen",
+            "context": "午前は静かです。",
+            "note": "La mañana antes del mediodía es tranquila.",
+            "segments": [
+              "午前",
+              "は静かです。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.kyonen.1",
+            "itemId": "word.n5.d06.kyonen",
+            "context": "去年は学生でした。",
+            "note": "El año pasado fui estudiante.",
+            "segments": [
+              "去年",
+              "は学生でした。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d06.l05.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "JMdict también registra la lectura まいねん; aquí se fija まいとし.",
+          "Año que viene después del año actual."
+        ],
+        "itemIds": [
+          "word.n5.d06.maitoshi",
+          "word.n5.d06.rainen"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d06.maitoshi.lexical-meaning-retrieval",
+          "obj.word.n5.d06.maitoshi.written-form-production",
+          "obj.word.n5.d06.maitoshi.kana-structure-retrieval",
+          "obj.word.n5.d06.maitoshi.listening-comprehension",
+          "obj.word.n5.d06.rainen.lexical-meaning-retrieval",
+          "obj.word.n5.d06.rainen.written-form-production",
+          "obj.word.n5.d06.rainen.kana-structure-retrieval",
+          "obj.word.n5.d06.rainen.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d06.maitoshi.1",
+            "itemId": "word.n5.d06.maitoshi",
+            "context": "毎年、友達に電話します。",
+            "note": "Llamo a mis amistades todos los años.",
+            "segments": [
+              "毎年",
+              "友達に電話します。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.rainen.1",
+            "itemId": "word.n5.d06.rainen",
+            "context": "来年は大学です。",
+            "note": "El próximo año estaré en la universidad.",
+            "segments": [
+              "来年",
+              "は大学です。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

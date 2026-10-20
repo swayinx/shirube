@@ -1,0 +1,1724 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d06.l04",
+  "lessonContent": {
+    "intro": "Ubica una actividad en el calendario sin convertirla en una fecha completa.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d06.kongetsu",
+      "form": "今月",
+      "reading": "こんげつ",
+      "meaning": "este mes",
+      "meanings": [
+        "este mes"
+      ],
+      "forms": [
+        "こんげつ"
+      ],
+      "context": "Mes que contiene el momento presente.",
+      "source": "JMdict:1289100 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.kotoshi",
+      "form": "今年",
+      "reading": "ことし",
+      "meaning": "este año",
+      "meanings": [
+        "este año"
+      ],
+      "forms": [
+        "ことし"
+      ],
+      "context": "Lectura irregular de la palabra; la forma completa se lee ことし.",
+      "source": "JMdict:1579130 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.maitsuki",
+      "form": "毎月",
+      "reading": "まいつき",
+      "meaning": "cada mes; todos los meses",
+      "meanings": [
+        "cada mes",
+        "todos los meses",
+        "mensualmente"
+      ],
+      "forms": [
+        "まいつき"
+      ],
+      "context": "Frecuencia mensual; JMdict también registra la lectura まいげつ.",
+      "source": "JMdict:1584350 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.raigetsu",
+      "form": "来月",
+      "reading": "らいげつ",
+      "meaning": "el próximo mes",
+      "meanings": [
+        "el próximo mes",
+        "el mes siguiente"
+      ],
+      "forms": [
+        "らいげつ"
+      ],
+      "context": "Mes que viene después del mes actual.",
+      "source": "JMdict:1547900 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.sengetsu",
+      "form": "先月",
+      "reading": "せんげつ",
+      "meaning": "el mes pasado",
+      "meanings": [
+        "el mes pasado",
+        "el mes anterior"
+      ],
+      "forms": [
+        "せんげつ"
+      ],
+      "context": "Mes inmediatamente anterior al actual.",
+      "source": "JMdict:1387500 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d06.kongetsu.meaning.guided",
+      "itemId": "word.n5.d06.kongetsu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.kongetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 今月 y escribe su significado.",
+      "stimulus": "今月",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kongetsu.meaning.isolated",
+      "itemId": "word.n5.d06.kongetsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kongetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 今月.",
+      "stimulus": "今月",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kongetsu.meaning.context",
+      "itemId": "word.n5.d06.kongetsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kongetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "今月は学生です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kongetsu.form.gloss",
+      "itemId": "word.n5.d06.kongetsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kongetsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "este mes",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kongetsu.form.context",
+      "itemId": "word.n5.d06.kongetsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kongetsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "今月は学生です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kongetsu.reading.guided",
+      "itemId": "word.n5.d06.kongetsu",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.kongetsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "今月",
+      "acceptedAnswers": [
+        "こんげつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kongetsu.reading.isolated",
+      "itemId": "word.n5.d06.kongetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kongetsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "今月",
+      "acceptedAnswers": [
+        "こんげつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kongetsu.reading.context",
+      "itemId": "word.n5.d06.kongetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kongetsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "今月は学生です。",
+      "acceptedAnswers": [
+        "こんげつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kongetsu.listening.word",
+      "itemId": "word.n5.d06.kongetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kongetsu.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.kongetsu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "este mes"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kongetsu.listening.example.ex.word.n5.d06.kongetsu.1",
+      "itemId": "word.n5.d06.kongetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kongetsu.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.kongetsu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Este mes soy estudiante."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kotoshi.meaning.guided",
+      "itemId": "word.n5.d06.kotoshi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.kotoshi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 今年 y escribe su significado.",
+      "stimulus": "今年",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kotoshi.meaning.isolated",
+      "itemId": "word.n5.d06.kotoshi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kotoshi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 今年.",
+      "stimulus": "今年",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kotoshi.meaning.context",
+      "itemId": "word.n5.d06.kotoshi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kotoshi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "今年は学生です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kotoshi.form.gloss",
+      "itemId": "word.n5.d06.kotoshi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kotoshi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "este año",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kotoshi.form.context",
+      "itemId": "word.n5.d06.kotoshi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kotoshi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "今年は学生です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kotoshi.reading.guided",
+      "itemId": "word.n5.d06.kotoshi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.kotoshi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "今年",
+      "acceptedAnswers": [
+        "ことし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kotoshi.reading.isolated",
+      "itemId": "word.n5.d06.kotoshi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kotoshi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "今年",
+      "acceptedAnswers": [
+        "ことし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kotoshi.reading.context",
+      "itemId": "word.n5.d06.kotoshi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kotoshi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "今年は学生です。",
+      "acceptedAnswers": [
+        "ことし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kotoshi.listening.word",
+      "itemId": "word.n5.d06.kotoshi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kotoshi.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.kotoshi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "este año"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.kotoshi.listening.example.ex.word.n5.d06.kotoshi.1",
+      "itemId": "word.n5.d06.kotoshi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.kotoshi.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.kotoshi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Este año soy estudiante."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitsuki.meaning.guided",
+      "itemId": "word.n5.d06.maitsuki",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.maitsuki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 毎月 y escribe su significado.",
+      "stimulus": "毎月",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitsuki.meaning.isolated",
+      "itemId": "word.n5.d06.maitsuki",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitsuki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 毎月.",
+      "stimulus": "毎月",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitsuki.meaning.context",
+      "itemId": "word.n5.d06.maitsuki",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitsuki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "毎月、家族に電話します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitsuki.form.gloss",
+      "itemId": "word.n5.d06.maitsuki",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitsuki.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cada mes; todos los meses",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitsuki.form.context",
+      "itemId": "word.n5.d06.maitsuki",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitsuki.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "毎月、家族に電話します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitsuki.reading.guided",
+      "itemId": "word.n5.d06.maitsuki",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.maitsuki.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "毎月",
+      "acceptedAnswers": [
+        "まいつき"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitsuki.reading.isolated",
+      "itemId": "word.n5.d06.maitsuki",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitsuki.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "毎月",
+      "acceptedAnswers": [
+        "まいつき"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitsuki.reading.context",
+      "itemId": "word.n5.d06.maitsuki",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitsuki.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "毎月、家族に電話します。",
+      "acceptedAnswers": [
+        "まいつき"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitsuki.listening.word",
+      "itemId": "word.n5.d06.maitsuki",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitsuki.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.maitsuki",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cada mes",
+        "todos los meses",
+        "mensualmente"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.maitsuki.listening.example.ex.word.n5.d06.maitsuki.1",
+      "itemId": "word.n5.d06.maitsuki",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.maitsuki.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.maitsuki",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Llamo a mi familia todos los meses."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.raigetsu.meaning.guided",
+      "itemId": "word.n5.d06.raigetsu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.raigetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 来月 y escribe su significado.",
+      "stimulus": "来月",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.raigetsu.meaning.isolated",
+      "itemId": "word.n5.d06.raigetsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.raigetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 来月.",
+      "stimulus": "来月",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.raigetsu.meaning.context",
+      "itemId": "word.n5.d06.raigetsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.raigetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "来月は大学です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.raigetsu.form.gloss",
+      "itemId": "word.n5.d06.raigetsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.raigetsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "el próximo mes",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.raigetsu.form.context",
+      "itemId": "word.n5.d06.raigetsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.raigetsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "来月は大学です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.raigetsu.reading.guided",
+      "itemId": "word.n5.d06.raigetsu",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.raigetsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "来月",
+      "acceptedAnswers": [
+        "らいげつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.raigetsu.reading.isolated",
+      "itemId": "word.n5.d06.raigetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.raigetsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "来月",
+      "acceptedAnswers": [
+        "らいげつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.raigetsu.reading.context",
+      "itemId": "word.n5.d06.raigetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.raigetsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "来月は大学です。",
+      "acceptedAnswers": [
+        "らいげつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.raigetsu.listening.word",
+      "itemId": "word.n5.d06.raigetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.raigetsu.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.raigetsu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "el próximo mes",
+        "el mes siguiente"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.raigetsu.listening.example.ex.word.n5.d06.raigetsu.1",
+      "itemId": "word.n5.d06.raigetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.raigetsu.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.raigetsu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "El próximo mes tengo universidad."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.sengetsu.meaning.guided",
+      "itemId": "word.n5.d06.sengetsu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.sengetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 先月 y escribe su significado.",
+      "stimulus": "先月",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.sengetsu.meaning.isolated",
+      "itemId": "word.n5.d06.sengetsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.sengetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 先月.",
+      "stimulus": "先月",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.sengetsu.meaning.context",
+      "itemId": "word.n5.d06.sengetsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.sengetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "先月は仕事がありました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.sengetsu.form.gloss",
+      "itemId": "word.n5.d06.sengetsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.sengetsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "el mes pasado",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.sengetsu.form.context",
+      "itemId": "word.n5.d06.sengetsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.sengetsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "先月は仕事がありました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.sengetsu.reading.guided",
+      "itemId": "word.n5.d06.sengetsu",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d06.sengetsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "先月",
+      "acceptedAnswers": [
+        "せんげつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.sengetsu.reading.isolated",
+      "itemId": "word.n5.d06.sengetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.sengetsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "先月",
+      "acceptedAnswers": [
+        "せんげつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.sengetsu.reading.context",
+      "itemId": "word.n5.d06.sengetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.sengetsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "先月は仕事がありました。",
+      "acceptedAnswers": [
+        "せんげつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.sengetsu.listening.word",
+      "itemId": "word.n5.d06.sengetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.sengetsu.listening-comprehension",
+      "audioRef": "audio.n5.d06.word.sengetsu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "el mes pasado",
+        "el mes anterior"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.sengetsu.listening.example.ex.word.n5.d06.sengetsu.1",
+      "itemId": "word.n5.d06.sengetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.sengetsu.listening-comprehension",
+      "audioRef": "audio.n5.d06.example.word.sengetsu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "El mes pasado tuve trabajo."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d06.kongetsu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.kongetsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.gakusei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.gakusei antes de word.n5.d06.kongetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d06.kongetsu."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.kongetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n5.d06.kongetsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d06.kongetsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kongetsu.written-form-production",
+      "itemId": "word.n5.d06.kongetsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.kongetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 今月 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kongetsu.kana-structure-retrieval",
+      "itemId": "word.n5.d06.kongetsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.gakusei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.gakusei antes de word.n5.d06.kongetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d06.kongetsu."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.kongetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n5.d06.kongetsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d06.kongetsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kongetsu.listening-comprehension",
+      "itemId": "word.n5.d06.kongetsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.kongetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 今月 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kotoshi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.kotoshi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.gakusei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.gakusei antes de word.n5.d06.kotoshi."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d06.kotoshi."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d06.kotoshi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d06.kotoshi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kotoshi.written-form-production",
+      "itemId": "word.n5.d06.kotoshi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.kotoshi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 今年 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kotoshi.kana-structure-retrieval",
+      "itemId": "word.n5.d06.kotoshi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.gakusei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.gakusei antes de word.n5.d06.kotoshi."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d06.kotoshi."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d06.kotoshi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d06.kotoshi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.kotoshi.listening-comprehension",
+      "itemId": "word.n5.d06.kotoshi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.kotoshi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 今年 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.maitsuki.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.maitsuki",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.kazoku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.kazoku antes de word.n5.d06.maitsuki."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.denwa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.denwa antes de word.n5.d06.maitsuki."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d06.maitsuki."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d06.maitsuki."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d06.maitsuki."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d06.maitsuki."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.maitsuki.written-form-production",
+      "itemId": "word.n5.d06.maitsuki",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.maitsuki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 毎月 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.maitsuki.kana-structure-retrieval",
+      "itemId": "word.n5.d06.maitsuki",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.kazoku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.kazoku antes de word.n5.d06.maitsuki."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.denwa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.denwa antes de word.n5.d06.maitsuki."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d06.maitsuki."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d06.maitsuki."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d06.maitsuki."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d06.maitsuki."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.maitsuki.listening-comprehension",
+      "itemId": "word.n5.d06.maitsuki",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.maitsuki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 毎月 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.raigetsu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.raigetsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.daigaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.daigaku antes de word.n5.d06.raigetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n5.d06.raigetsu."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d06.raigetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n5.d06.raigetsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d06.raigetsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.raigetsu.written-form-production",
+      "itemId": "word.n5.d06.raigetsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.raigetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 来月 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.raigetsu.kana-structure-retrieval",
+      "itemId": "word.n5.d06.raigetsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.daigaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.daigaku antes de word.n5.d06.raigetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n5.d06.raigetsu."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d06.raigetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n5.d06.raigetsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d06.raigetsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.raigetsu.listening-comprehension",
+      "itemId": "word.n5.d06.raigetsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.raigetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 来月 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.sengetsu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.sengetsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.shigoto.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.shigoto antes de word.n5.d06.sengetsu."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.aru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.aru antes de word.n5.d06.sengetsu."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d06.sengetsu."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.sengetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n5.d06.sengetsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d06.sengetsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.sengetsu.written-form-production",
+      "itemId": "word.n5.d06.sengetsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.sengetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 先月 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.sengetsu.kana-structure-retrieval",
+      "itemId": "word.n5.d06.sengetsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.shigoto.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.shigoto antes de word.n5.d06.sengetsu."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.aru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.aru antes de word.n5.d06.sengetsu."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d06.sengetsu."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.sengetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n5.d06.sengetsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d06.sengetsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.sengetsu.listening-comprehension",
+      "itemId": "word.n5.d06.sengetsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.sengetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 先月 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d06.l04",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1289100",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 今月; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 今年; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 毎月; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 来月; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 先月; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d06.l04.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Mes que contiene el momento presente.",
+          "Lectura irregular de la palabra; la forma completa se lee ことし.",
+          "Frecuencia mensual; JMdict también registra la lectura まいげつ."
+        ],
+        "itemIds": [
+          "word.n5.d06.kongetsu",
+          "word.n5.d06.kotoshi",
+          "word.n5.d06.maitsuki"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d06.kongetsu.lexical-meaning-retrieval",
+          "obj.word.n5.d06.kongetsu.written-form-production",
+          "obj.word.n5.d06.kongetsu.kana-structure-retrieval",
+          "obj.word.n5.d06.kongetsu.listening-comprehension",
+          "obj.word.n5.d06.kotoshi.lexical-meaning-retrieval",
+          "obj.word.n5.d06.kotoshi.written-form-production",
+          "obj.word.n5.d06.kotoshi.kana-structure-retrieval",
+          "obj.word.n5.d06.kotoshi.listening-comprehension",
+          "obj.word.n5.d06.maitsuki.lexical-meaning-retrieval",
+          "obj.word.n5.d06.maitsuki.written-form-production",
+          "obj.word.n5.d06.maitsuki.kana-structure-retrieval",
+          "obj.word.n5.d06.maitsuki.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d06.kongetsu.1",
+            "itemId": "word.n5.d06.kongetsu",
+            "context": "今月は学生です。",
+            "note": "Este mes soy estudiante.",
+            "segments": [
+              "今月",
+              "は学生です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.kotoshi.1",
+            "itemId": "word.n5.d06.kotoshi",
+            "context": "今年は学生です。",
+            "note": "Este año soy estudiante.",
+            "segments": [
+              "今年",
+              "は学生です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.maitsuki.1",
+            "itemId": "word.n5.d06.maitsuki",
+            "context": "毎月、家族に電話します。",
+            "note": "Llamo a mi familia todos los meses.",
+            "segments": [
+              "毎月",
+              "家族に電話します。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d06.l04.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Mes que viene después del mes actual.",
+          "Mes inmediatamente anterior al actual."
+        ],
+        "itemIds": [
+          "word.n5.d06.raigetsu",
+          "word.n5.d06.sengetsu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d06.raigetsu.lexical-meaning-retrieval",
+          "obj.word.n5.d06.raigetsu.written-form-production",
+          "obj.word.n5.d06.raigetsu.kana-structure-retrieval",
+          "obj.word.n5.d06.raigetsu.listening-comprehension",
+          "obj.word.n5.d06.sengetsu.lexical-meaning-retrieval",
+          "obj.word.n5.d06.sengetsu.written-form-production",
+          "obj.word.n5.d06.sengetsu.kana-structure-retrieval",
+          "obj.word.n5.d06.sengetsu.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d06.raigetsu.1",
+            "itemId": "word.n5.d06.raigetsu",
+            "context": "来月は大学です。",
+            "note": "El próximo mes tengo universidad.",
+            "segments": [
+              "来月",
+              "は大学です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.sengetsu.1",
+            "itemId": "word.n5.d06.sengetsu",
+            "context": "先月は仕事がありました。",
+            "note": "El mes pasado tuve trabajo.",
+            "segments": [
+              "先月",
+              "は仕事がありました。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
