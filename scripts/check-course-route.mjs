@@ -56,7 +56,21 @@ try {
   assert.equal(prerequisiteDetails([{ objectiveId: 'obj.kana.ka.kana-decoding', modality: 'reading', reason: 'F.03.2' }])[0].lessonId, 'curriculum.hiragana.k-recovery', 'El enlace contextual a las bases かきくけ prioriza la unidad curricular, sin usar demo.k-row.');
   assert.ok(fresh.units.slice(3,26).every(unit => unit.editorialStatus === 'draft' && unit.unit.parts.every(part => part.status === 'partial')));
   assert.ok(fresh.units.slice(26,33).every(unit => unit.editorialStatus === 'draft' && unit.unit.parts.every(part => part.status === 'implemented')));
-  assert.ok(fresh.units.slice(33).every(unit => unit.editorialStatus === 'draft' && unit.unit.parts.every(part => part.status === 'partial')));
+  const generatedUnitsById = new Map(contentBatchArtifact.units.map(unit => [unit.id, unit]));
+  for (const routedUnit of fresh.units.slice(33)) {
+    assert.equal(routedUnit.editorialStatus, 'draft', `${routedUnit.unit.id}: el material nuevo sigue en borrador editorial.`);
+    const generatedUnit = generatedUnitsById.get(routedUnit.unit.id);
+    if (!generatedUnit) {
+      assert.ok(routedUnit.unit.parts.every(part => part.status === 'partial'), `${routedUnit.unit.id}: los bloques existentes conservan su cobertura parcial.`);
+      continue;
+    }
+    assert.ok(generatedUnit.parts.every(part => ['partial', 'planned'].includes(part.status)), `${generatedUnit.id}: el generador solo asigna estados parciales o planificados.`);
+    assert.deepEqual(
+      routedUnit.unit.parts.map(({ id, status }) => ({ id, status })),
+      generatedUnit.parts.map(({ id, status }) => ({ id, status })),
+      `${generatedUnit.id}: la ruta conserva los estados de partes del lote generado.`,
+    );
+  }
   for (const key of ['s','t','n','h','m','y','r','w']) {
     const unit = fresh.units.find(entry => entry.unit.id === `ud.fund.hiragana.${key}`);
     const row = `batch.hiragana.${key}-row`;

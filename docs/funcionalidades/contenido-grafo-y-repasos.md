@@ -3,8 +3,9 @@
 Investigación y propuesta documental, 2026-10-15. Esa entrega no implementó
 esquema, validador, contenido, audio ni algoritmo de repaso. F2-T2 incorporó
 después el contrato versionado de entrada y su validador; F2-T3 añadió la
-generación directa al catálogo. Las tablas productivas, el audio y cambios al
-algoritmo de repaso continúan pendientes. Se consultaron
+generación directa al catálogo. D01–D03 ya incorporan tablas productivas en
+estado `validado`; su revisión humana sigue en `draft`. Audio publicable y
+cambios al algoritmo de repaso continúan pendientes. Se consultaron
 las especificaciones de Shirube indicadas abajo y documentación/repositorios
 primarios actuales de Anki, FSRS, Kolibri y H5P, más reportes de usuarios. Las
 referencias externas sirven como patrones y límites; Shirube no adoptará sus
@@ -103,12 +104,22 @@ fixture sintética demuestra integración técnica, no calidad lingüística,
 licencias, revisión humana, disponibilidad de medios ni uso real. Estados
 `generado`/`validado` de una tabla no se elevan por la transformación.
 
-**Evidencia (2026-10-19).** `npm run check:content-batches` pasó una fixture de
+**Evidencia inicial (2026-10-19).** `npm run check:content-batches` pasó una fixture de
 cinco entradas (incluido kanji de reconocimiento), un patrón y doce objetivos,
 con resolución yōon, soporte sokuon/marca larga, planes, tareas, repasos
 unitario/global y portadas pendientes. `npm run build` terminó con código 0 y
 midió 179.644/204.800 bytes gzip. No hay tablas productivas; la proyección
 vigente contiene cero ítems/lecciones y no produce contenido.
+
+**Lotes productivos (corte 2026-10-20).** D01–D03 se generan desde sus tablas y
+mantienen fuentes/IDs append-only; D03 añade 50 lemas, 5 patrones y 9 lecciones,
+con revisión `draft`. `validate-content-batches`, `check:content-batches`,
+`check:lesson-payloads`, `check:covers`, `check:media` y `build:ui` pasan. La
+guardia de recorrido también compara cada parte editorial generada con el estado
+proyectado desde la tabla; admite `planned` cuando aún no hay lección enlazada.
+La QA en navegador muestreó tres tarjetas sin enviar respuestas. Las portadas
+siguen en vista previa, el audio de D03 queda `planned` y no se declara contenido
+`revisado` ni `usado`.
 
 ## Diseño recomendado para Shirube
 
