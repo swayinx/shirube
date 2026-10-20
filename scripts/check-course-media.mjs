@@ -354,6 +354,8 @@ export async function runRuntimeSmoke(media, sourceCatalog) {
   const audios = media.mediaResources.filter(resource => resource.kind === 'audio');
   assert.deepEqual(audios.map(audio => audio.id), declaredAudios.filter(audio => audio.status === 'available').map(audio => audio.id),
     'runtime must retain every available audio model and omit planned models');
+  assert.ok(audios.every(audio => !Object.hasOwn(audio, 'sha256') && !audio.intendedUse && !audio.source.proposal && Object.values(audio.reviews).every(review => !review || !Object.hasOwn(review, 'note'))),
+    'runtime audio projection omits hashes and notes retained by media-catalog.json');
   const plannedAudios = declaredAudios.filter(audio => audio.status === 'planned');
   const audioRuntimeLength = media.mediaResources.length;
   media.mediaResources.push(...plannedAudios.map(audio => structuredClone(audio)));

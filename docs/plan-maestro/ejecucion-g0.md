@@ -16,7 +16,8 @@
   presentación (`introduced`) y mantiene la recuperación independiente como
   evidencia, sin excepciones por lección.
 - `npm run build` completa las guardias y Vite, pero falla la guardia final:
-  **245.546/204.800 B gzip** (+40.746 B). G0 no cumple todavía el presupuesto.
+  **244.961/204.800 B gzip** (+40.161 B). La proyección media ya omite hashes y
+  notas que conserva el catálogo fuente; G0 no cumple todavía el presupuesto.
 - El `docker run` solicitado falla por permiso denegado al socket
   `/var/run/docker.sock`; `GET /version` da conexión rechazada. `generate:audio`
   registró las 1.388 referencias productivas como `planned` y

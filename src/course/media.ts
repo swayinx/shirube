@@ -141,7 +141,7 @@ export function mediaUsable(id: string, options: { purpose: MediaPurpose; access
   const checked = (key: keyof CourseMedia['reviews']) => {
     if (!['checked', 'approved'].includes(media.reviews[key]?.status ?? '')) reasons.push(`${options.purpose}: revisión ${key} requiere comprobación identificada`);
   };
-  if (media.status !== 'available' || !media.file || !media.sha256) reasons.push('archivo disponible con hash requerido');
+  if (media.status !== 'available' || !media.file || !['checked', 'approved'].includes(media.reviews.asset?.status ?? '')) reasons.push('archivo disponible con comprobación técnica requerida');
   if (!media.license?.id || !media.license.name || !media.license.redistribution || !media.source.url) reasons.push('licencia y procedencia verificables requeridas');
 
   if (options.purpose === 'decorative-cover') {

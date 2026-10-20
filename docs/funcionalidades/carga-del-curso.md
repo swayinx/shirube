@@ -3,7 +3,8 @@
 **Estado vigente, G0 parcial (2026-10-20):** la proyección está en esquema 8 y
 conserva los 162 IDs históricos con la paridad de payloads. La batería de
 `npm run build` completa sus guardias y Vite, pero la última comprobación mide
-**245.546/204.800 bytes gzip** (+40.746), por lo que PERF-01/G0 siguen abiertos.
+**244.961/204.800 bytes gzip** (+40.161), una reducción adicional de 585 B tras
+omitir hashes/notas de la proyección media; PERF-01/G0 siguen abiertos.
 No se afirma build verde. Evidencia y bloqueos en
 [`ejecucion-g0.md`](../plan-maestro/ejecucion-g0.md).
 
