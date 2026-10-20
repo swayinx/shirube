@@ -1,6 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { createServer } from 'vite';
 
+const contentBatchArtifact = JSON.parse(await readFile(new URL('../src/course/content-batches.generated.json', import.meta.url), 'utf8'));
 const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
 const hasDuplicateSentencePeriod = text => /(?<!\.)\.\.(?!\.)/u.test(text.replace(/https?:\/\/\S+/gu, ''));
 try {
@@ -35,9 +37,9 @@ try {
   const report = teaching.validateTeaching(allPlans);
   assert.equal(report.valid, true, JSON.stringify(report.errors));
   assert.deepEqual(teaching.teachingPlans.filter(plan => plan.lessonId.startsWith('demo.')).map(plan => plan.lessonId), ['demo.vowels','demo.vowel-words','demo.k-row','demo.k-words'], 'Conserva los cuatro planes legacy y su orden.');
-  assert.deepEqual(teaching.teachingPlans.filter(plan => plan.lessonId.startsWith('batch.')).map(plan => plan.lessonId), [...batchTeaching.batchTeachingPlans, ...extensionTeaching.kanaExtensionTeachingPlans, ...yoonTeaching.yoonTeachingPlans, ...n5Teaching.n5NominalTeachingPlans, ...f07Teaching.f07TeachingPlans, ...n5CommunicationTeaching.n5CommunicationTeachingPlans].map(plan => plan.lessonId), 'El catálogo eager conserva planes no diferidos en orden curricular.');
-  assert.deepEqual(allPlans.filter(plan => plan.lessonId.startsWith('batch.')).map(plan => plan.lessonId), [...batchTeaching.batchTeachingPlans, ...extensionTeaching.kanaExtensionTeachingPlans, ...yoonTeaching.yoonTeachingPlans, ...n5Teaching.n5NominalTeachingPlans, ...f07Teaching.f07TeachingPlans, ...n5CommunicationTeaching.n5CommunicationTeachingPlans, ...f12Teaching.f12TeachingPlans, ...verbBridge.teachingPlans, ...inflections.teaching].map(plan => plan.lessonId));
-  assert.equal(teaching.teachingPlans.length, 77);
+  assert.deepEqual(teaching.teachingPlans.filter(plan => plan.lessonId.startsWith('batch.')).map(plan => plan.lessonId), [...batchTeaching.batchTeachingPlans, ...extensionTeaching.kanaExtensionTeachingPlans, ...yoonTeaching.yoonTeachingPlans, ...n5Teaching.n5NominalTeachingPlans, ...f07Teaching.f07TeachingPlans, ...n5CommunicationTeaching.n5CommunicationTeachingPlans, ...contentBatchArtifact.teachingPlans].map(plan => plan.lessonId), 'El catálogo eager conserva planes no diferidos en orden curricular.');
+  assert.deepEqual(allPlans.filter(plan => plan.lessonId.startsWith('batch.')).map(plan => plan.lessonId), [...batchTeaching.batchTeachingPlans, ...extensionTeaching.kanaExtensionTeachingPlans, ...yoonTeaching.yoonTeachingPlans, ...n5Teaching.n5NominalTeachingPlans, ...f07Teaching.f07TeachingPlans, ...n5CommunicationTeaching.n5CommunicationTeachingPlans, ...contentBatchArtifact.teachingPlans, ...f12Teaching.f12TeachingPlans, ...verbBridge.teachingPlans, ...inflections.teaching].map(plan => plan.lessonId));
+  assert.equal(teaching.teachingPlans.length, 77 + contentBatchArtifact.teachingPlans.length);
   const koRecoveryPlan = teaching.teachingForLesson('curriculum.hiragana.ko-recovery');
   assert.deepEqual(koRecoveryPlan.steps.flatMap(step => step.introducedObjectiveIds), ['obj.kana.ko.kana-decoding']);
   const kRecoveryPlan = teaching.teachingForLesson('curriculum.hiragana.k-recovery');

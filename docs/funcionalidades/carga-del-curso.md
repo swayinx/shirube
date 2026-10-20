@@ -1,11 +1,20 @@
 # PERF-01 · Índice didáctico ligero y carga de contenido
 
-**Estado (2026-10-19, F2-T4 comprobada):** el índice está en esquema 4: `audioRef`
-se serializa solo en las tareas auditivas y no agrega ranuras `null` a las demás.
-`npm run build` completo pasó: **179.553/204.800 bytes gzip**, margen 25.247;
-conserva los avisos Vite de chunk >500 kB e import dinámico ineficaz. Las
-guardias focales, `typecheck:ui` y QA de navegador de audio pasaron; evidencia y
-límites en [`ejecucion-f2-t4.md`](../plan-maestro/ejecucion-f2-t4.md).
+**Estado (2026-10-19, F2-T7 completada; cierre de fase en auditoría T8):** el índice
+está en esquema 5. Las exclusiones del repaso transversal se compactan por
+objetivo, para admitir unidades con objetivos auditivos exentos y objetivos
+escritos repasables. `npm run build:ui` y `npm run build` pasan; la entrada pesa
+**185.685/204.800 bytes gzip**, +5.389 frente al corte F2-T6. Pasa el techo
+absoluto, pero incumple la salida de Fase 2 («el peso de entrada no crece»); la
+auditoría T8 debe dejar explícito que Fase 3 no se abre. Vite avisa de chunks
+>500 kB y de un import dinámico ineficaz.
+
+**Estado histórico (2026-10-19, F2-T4 comprobada):** en esquema 4, `audioRef`
+se serializaba solo en las tareas auditivas y no agregaba ranuras `null` a las
+demás. `npm run build` completo pasó: **179.553/204.800 bytes gzip**, margen
+25.247; conserva los avisos Vite de chunk >500 kB e import dinámico ineficaz.
+Las guardias focales, `typecheck:ui` y QA de navegador de audio pasaron; evidencia
+y límites en [`ejecucion-f2-t4.md`](../plan-maestro/ejecucion-f2-t4.md).
 
 **Estado histórico (2026-10-19, F2-T1 comprobada):** el índice pasó a esquema 3 y midió
 **179.646 bytes gzip / 204.800** en `npm run build` (354 bytes bajo el objetivo
@@ -93,11 +102,13 @@ estructura necesaria para ruta y repaso. La Session sigue siendo v1; la ruta
 histórica 110 y los bancos de repaso no se reindexan ni migran.
 
 El esquema 3 compactó IDs de ítem, objetivo, lección y unidad como índices a sus
-tablas; el esquema 4 conserva esa proyección y añade `audioRef` solo para tareas
-que la declaran. Las tareas sin audio mantienen tuplas de seis posiciones. Todas
-usan referencias locales a las listas de su lección y las
+tablas; el esquema 4 conservó esa proyección y añadió `audioRef` solo para tareas
+que la declaran. Las tareas sin audio mantienen tuplas de seis posiciones. El
+esquema 5 guarda exclusiones del repaso transversal por índice de objetivo; así
+puede dejar fuera dimensiones exentas como escucha sin quitar el resto de su
+unidad. Todas las referencias usan listas locales a las lecciones y las
 unidades derivan sus objetivos desde `unitId`. Los repasos se reconstruyen en el
-orden canónico, con exclusiones por unidad. La guardia compara proyección,
+orden canónico. La guardia compara proyección,
 objetivos, tareas, respuestas y payloads con la fuente. Requisitos, notas y
 descripciones de unidad/lección se generan en `unit-requirements.runtime.json`;
 `loadCourseDescriptions()` las carga para Inicio y Recorrido, y
@@ -184,6 +195,21 @@ con el validador de enseñanza para cada lección.
    conserva su guardia de autoría.
 
 ## Evidencia y límites
+
+**F2-T7, esquema 5 (2026-10-19):** `scripts/generate-lesson-payloads.mjs`
+emite `globalReviewExcludedObjectiveIndices`; `src/course/catalog-runtime.ts`
+lo rehidrata y reconstruye el repaso global. La fuente sigue siendo el catálogo,
+los objetivos revisables y sus modalidades; no se mantienen excepciones por
+unidad. Consumidores: catálogo síncrono, elegibilidad y bancos de repaso. La
+paridad generada conserva los 162 IDs históricos, Session v1 y el orden de
+repasos; no requiere migración de perfiles. Para modificarlo, cambiar política/
+fuente responsable y regenerar índice/payloads, luego correr `check:reviews`,
+`check:lesson-payloads`, checks focales, `build:ui` y build completo cuando toque
+contrato. En el piloto: 562 objetivos, 55 repasos unitarios, 1 global y 1.084
+tareas de repaso; QA de tres rutas D01 confirmó los gates de revisión/prerrequisitos.
+Las vistas de estudio D01 no habilitaron práctica. Audio: 40 referencias/51
+medios `planned`, 0 nuevos disponibles; VOICEVOX local no respondió. La UI no
+declara D01 revisado, usable ni publicable. Vite mantiene sus dos avisos arriba.
 
 En `n5-catalog-index-final2-20261018`, tomado el 2026-10-18 a 15:30:59
 America/Lima, el cierre inicial fue 202.402 bytes gzip / 200 KiB; log,

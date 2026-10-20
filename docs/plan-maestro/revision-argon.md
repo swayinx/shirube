@@ -28,7 +28,7 @@ N5.27, el inventario de 84 candidatos y los ejemplos/prerrequisitos. El hallazgo
 el piloto M. El hallazgo 9 elimina la revisión IA por lote, el adaptador redundante
 y los checks históricos de `build:ui`; su implementación sigue pendiente en T2.
 
-El hallazgo 10 **sigue pendiente** como `ARGON-OPT-10` para F2-T5/T7: el
-generador registrará `planned` si VOICEVOX local no responde y usará `available`
-solo al verificar archivo y SHA-256. Esta anotación no declara implementados los
-hallazgos cuya solución depende de código futuro.
+El seguimiento del hallazgo opcional 10 permanece como `ARGON-OPT-10`: F2-T5
+implementó el fallback `planned` cuando VOICEVOX no responde y F2-T7 confirmó 40
+referencias `planned` con el servicio local ausente. No se generó audio nuevo;
+la salida de audio disponible y la pronunciación revisada siguen pendientes.

@@ -1,0 +1,220 @@
+{
+  "schema": 1,
+  "domainId": "d01-katakana-usos",
+  "level": "N5",
+  "unitId": "ud.n5.d01.katakana-usos",
+  "patterns": [
+    {
+      "id": "pat.n5.d01.long-vowel",
+      "lessonId": "batch.n5.d01.l02",
+      "editorialIds": [
+        "F.07.4"
+      ],
+      "pattern": "カタカナ語の長音符「ー」",
+      "reading": "かたかなごのちょうおんぷ",
+      "functionEs": "El signo ー prolonga la vocal de la mora anterior en palabras escritas en katakana, como スーパー.",
+      "structure": "La vocal larga de la palabra se representa con ー después de la mora que se prolonga; la forma completa se aprende con cada palabra.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d01.takushii",
+        "word.n5.d01.depaato",
+        "word.n5.d01.suupaa"
+      ],
+      "explanationEs": [
+        "En muchas palabras escritas en katakana, ー indica que la vocal anterior se mantiene una mora más.",
+        "La ubicación del signo pertenece a la escritura de cada palabra: por ejemplo, タクシー y スーパー."
+      ],
+      "contrastNoteEs": "No se omite ー al escribir la palabra; la longitud forma parte de su lectura.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d01.long-vowel.1",
+          "ja": "タクシー",
+          "reading": "タクシー",
+          "segments": [
+            "タクシー"
+          ],
+          "es": "taxi"
+        },
+        {
+          "id": "ex.pat.n5.d01.long-vowel.2",
+          "ja": "スーパー",
+          "reading": "スーパー",
+          "segments": [
+            "スーパー"
+          ],
+          "es": "supermercado"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d01.long-vowel.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en katakana la palabra «supermercado».",
+          "stimulus": "supermercado",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "スーパー"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d01.long-vowel.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en katakana la palabra «taxi».",
+          "stimulus": "taxi",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "タクシー"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d01.long-vowel.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en katakana la palabra «tienda por departamentos».",
+          "stimulus": "tienda por departamentos",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "デパート"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-01-fundamentos.md#F-07",
+        "accessedAt": "2026-10-19",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón original alineado con F.07.4; pendiente de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n5.d01.sokuon",
+      "lessonId": "batch.n5.d01.l03",
+      "editorialIds": [
+        "F.07.1",
+        "F.07.2"
+      ],
+      "pattern": "カタカナ語の促音「ッ」",
+      "reading": "かたかなごのそくおん",
+      "functionEs": "La pequeña ッ representa una mora de cierre antes de la consonante siguiente en préstamos como チケット y サンドイッチ.",
+      "structure": "La ッ pequeña se escribe antes de la consonante geminada; no se sustituye por la sílaba completa ツ.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d01.chiketto",
+        "word.n5.d01.sandoicchi"
+      ],
+      "explanationEs": [
+        "La ッ pequeña ocupa una posición en la escritura y cambia la secuencia de moras de la palabra.",
+        "En チケット y サンドイッチ se escribe antes del sonido consonántico duplicado."
+      ],
+      "contrastNoteEs": "La ッ no es intercambiable con ツ: ツ representa una mora completa.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d01.sokuon.1",
+          "ja": "チケット",
+          "reading": "チケット",
+          "segments": [
+            "チケット"
+          ],
+          "es": "boleto o entrada"
+        },
+        {
+          "id": "ex.pat.n5.d01.sokuon.2",
+          "ja": "サンドイッチ",
+          "reading": "サンドイッチ",
+          "segments": [
+            "サンドイッチ"
+          ],
+          "es": "sándwich"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d01.sokuon.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en katakana la palabra «boleto».",
+          "stimulus": "boleto",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "チケット"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d01.sokuon.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en katakana la palabra «sándwich».",
+          "stimulus": "sándwich",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "サンドイッチ"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d01.sokuon.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en katakana la palabra «boleto».",
+          "stimulus": "boleto",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "チケット"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-01-fundamentos.md#F-07",
+        "accessedAt": "2026-10-19",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón original alineado con F.07.1–F.07.2; pendiente de revisión humana."
+      }
+    }
+  ]
+}

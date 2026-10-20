@@ -5,12 +5,12 @@ import type { DidacticUnit, EditorialReview, EditorialReviewScope, Item, Lesson,
 export type * from './catalog';
 
 type CatalogIndex = {
-  schema: 4;
+  schema: 5;
   modalities: Objective['modality'][];
   dimensions: Objective['dimension'][];
   prerequisiteRelations: Objective['prerequisites'][number]['relation'][];
   prerequisiteReasons: string[];
-  globalReviewExcludedUnitIndices: number[];
+  globalReviewExcludedObjectiveIndices: number[];
   items: unknown[][];
   objectives: unknown[][];
   lessons: unknown[][];
@@ -21,7 +21,7 @@ type CatalogIndex = {
   taskModes: Task['mode'][];
 };
 const catalog = index as CatalogIndex;
-if (catalog.schema !== 4) throw new TypeError('Unsupported generated catalog index.');
+if (catalog.schema !== 5) throw new TypeError('Unsupported generated catalog index.');
 export type DidacticUnitSummary = Omit<DidacticUnit, 'requirements'|'parts'|'cover'|'review'> & {
   parts: Array<Omit<DidacticUnit['parts'][number], 'scope'>>;
   cover: Omit<DidacticUnit['cover'], 'note'>;
@@ -97,10 +97,10 @@ for (const lesson of lessonSlots) if (lesson) {
 }
 const curricularLessons = lessonSlots.filter((lesson): lesson is Lesson => !!lesson && !lesson.review);
 const generatedUnitReviews = buildUnitReviews(didacticUnits, curricularLessons, objectives, items);
-const excludedGlobalReviewUnits = catalog.globalReviewExcludedUnitIndices;
-if (!Array.isArray(excludedGlobalReviewUnits) || excludedGlobalReviewUnits.some(index => !Number.isInteger(index) || index < 0 || index >= unitIds.length) || new Set(excludedGlobalReviewUnits).size !== excludedGlobalReviewUnits.length) throw new RangeError('Invalid unit exclusions for global review bank.');
-const excludedGlobalReviewUnitIds = new Set(excludedGlobalReviewUnits.map(index => unitIds[index]));
-const generatedGlobalReview = buildUnitReviews([], curricularLessons, objectives.filter(objective => !excludedGlobalReviewUnitIds.has(objective.unitId)), items).at(-1);
+const excludedGlobalReviewObjectives = catalog.globalReviewExcludedObjectiveIndices;
+if (!Array.isArray(excludedGlobalReviewObjectives) || excludedGlobalReviewObjectives.some(index => !Number.isInteger(index) || index < 0 || index >= objectiveIds.length) || new Set(excludedGlobalReviewObjectives).size !== excludedGlobalReviewObjectives.length) throw new RangeError('Invalid objective exclusions for global review bank.');
+const excludedGlobalReviewObjectiveIndices = new Set(excludedGlobalReviewObjectives);
+const generatedGlobalReview = buildUnitReviews([], curricularLessons, objectives.filter((_, index) => !excludedGlobalReviewObjectiveIndices.has(index)), items).at(-1);
 if (!generatedGlobalReview?.reviewBank) throw new RangeError('Generated global review bank is missing.');
 const unitReviewById = new Map(generatedUnitReviews.filter(lesson => lesson.reviewForUnitId).map(lesson => [lesson.id, lesson]));
 const completedLessons = lessonSlots.map((lesson, index) => {

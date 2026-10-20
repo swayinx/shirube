@@ -164,19 +164,16 @@ try {
   const globalReviewObjectiveIds = globalReview.tasks.map(task => task.objectiveId);
   if (globalReviewObjectiveIds.some(id => !objectiveIds.has(id)) || new Set(globalReviewObjectiveIds).size !== globalReviewObjectiveIds.length) throw new Error('Canonical global review objective order is invalid.');
   const globalReviewIncluded = new Set(globalReviewObjectiveIds);
-  const globalReviewExcludedUnitIndices = didacticUnits.flatMap((unit, index) => {
-    const unitObjectives = objectives.filter(objective => objective.unitId === unit.id);
-    const included = unitObjectives.filter(objective => globalReviewIncluded.has(objective.id)).length;
-    if (included > 0 && included !== unitObjectives.length) throw new Error(`Global review cannot compact partial unit coverage: ${unit.id}`);
-    return unitObjectives.length && !included ? [index] : [];
-  });
+  const globalReviewExcludedObjectiveIndices = objectives.flatMap((objective, index) =>
+    globalReviewIncluded.has(objective.id) ? [] : [index],
+  );
   const compactCatalog = {
-    schema: 4,
+    schema: 5,
     modalities,
     dimensions,
     prerequisiteRelations,
     prerequisiteReasons,
-    globalReviewExcludedUnitIndices,
+    globalReviewExcludedObjectiveIndices,
     items: catalogItems.map(({ id, form, reading, meaning, meanings, forms, type, license, sourceNote: _sourceNote, readingNote: _readingNote, reviewStatus, review, ...extra }) =>
       [id, form, reading, meaning, meanings, forms, type, license, reviewStatus, review, extra]),
     objectives: catalogObjectives.map(({ id, itemId, unitId, modality, dimension, status, prerequisites, reviewStatus, review, supportEditorialIds, editorialId, ...extra }) =>
