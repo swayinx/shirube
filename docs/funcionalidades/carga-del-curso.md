@@ -1,13 +1,18 @@
 # PERF-01 · Índice didáctico ligero y carga de contenido
 
-**Estado vigente, G0 completada (2026-10-20):** esquema 8 y paridad de payloads
-conservan por `deepStrictEqual` los primeros 162 IDs históricos. `npm run build`
-termina con código 0; `check-budget` mide **69.285/204.800 B gzip** en la entrada
-estática. `src/main.tsx` muestra un estado accesible e importa la app como módulo
-asíncrono durante el primer render. La entrada más ese módulo y sus dependencias
-estáticas (incluido CSS) suman **273.616 B gzip**; esta medida de primera apertura
-se documenta aparte del presupuesto de entrada F3-T2. `level-shards` y mapas $O(1)$
-siguen en G1. Evidencia y límites en [`ejecucion-g0.md`](../plan-maestro/ejecucion-g0.md).
+**Estado vigente, G1.1 comprobada (2026-10-20):** `level-shards` divide catálogo,
+enseñanza, medios y requisitos entre `F`–`N1`; los seis shards y el manifiesto se
+hidratan completos al importar `course-shards.ts`, antes de poder llamar
+`bootstrap()` o `decodeSession()`. La API de curso sigue síncrona y el ensamblado
+conserva las 288 posiciones de `lessons[]`/Session v1. `check:level-shards` mide
+221.407 B gzip total; el mayor, N5, 149.043 B de 153.600. Los mapas compartidos
+por ID y los índices por snapshot Session permiten ruta, Inicio y repaso en
+**146,2 ms combinados** en la medición de cierre con 10.000 ítems, 1.400
+lecciones y 20.000 intentos. El build deja la entrada estática en
+**69.144/204.800 B gzip**; G1.1 y sus checks
+quedan documentados en [la ejecución](../plan-maestro/ejecucion-g1.md). G1.2 no
+iniciada. La medida histórica de primera apertura (273.616 B gzip en G0) cubría
+otro grafo y no se suma al presupuesto estático.
 
 **Corte histórico (2026-10-19, F2-T9 y F2-T8 completadas):** el índice estaba en esquema 6.
 El build de cierre de Fase 2 mide **180.292/180.296 bytes gzip**; cumple el
@@ -196,10 +201,11 @@ notas siguen en `media-catalog.json`. Solo se usa la tupla cuando los metadatos
 coinciden con el contrato de generación; otros audios conservan la proyección
 completa necesaria.
 
-Tras el bootstrap, el grafo de primera apertura suma 243.891 B gzip según el
-manifiesto (entrada + módulo de app + dependencias estáticas de ese módulo). El
-límite de `check-budget` se aplica a la entrada estática, no a ese grafo; no se
-presenta el valor de 69.282 B como tamaño total de la app.
+En G0, antes de `level-shards`, el grafo de primera apertura sumó 273.616 B gzip
+(entrada + módulo de app + dependencias estáticas). En G1-A los seis shards y el
+manifiesto suman 221.407 B gzip; `check-budget` sigue aplicándose a la entrada
+estática, que en el build G1.1 mide 69.144/204.800 B. Son medidas distintas y no
+se suman ni se presentan como si una sustituyera la otra.
 
 ## Fuente y derivados
 
@@ -242,6 +248,12 @@ reducir el bundle. Para añadir campos, clasifique primero si el consumidor los
 necesita al construir ruta/elegibilidad/revisión o solo al abrir el estudio, y
 actualice la paridad del generador y su guardia.
 
+`generate-level-shards.mjs` divide las salidas completas de catálogo, enseñanza,
+medios y requisitos entre `level-shards/{F,N5,N4,N3,N2,N1}.json` y escribe el
+manifiesto. `course-shards.ts` importa todos esos archivos, comprueba integridad
+y reconstruye los arrays en sus índices globales antes de exportar el runtime.
+Los shards son derivados completos, no payloads parciales por usuario o nivel.
+
 ## Modificación y comprobación
 
 1. Editar planes, fuentes y contenido únicamente en `fundamentals-batch.json` o
@@ -256,8 +268,10 @@ actualice la paridad del generador y su guardia.
    o desactualizados comparando el contenido completo esperado, incluidos los
    SHA-256 de las fuentes. El checker confirma que los gates del índice coinciden
 con el validador de enseñanza para cada lección.
-5. Para cambiar la proyección global, ejecutar `node scripts/generate-lesson-payloads.mjs`
-   y su comprobación `--check`; después `npm run check:lesson-payloads`,
+5. Para cambiar la proyección global, ejecutar `node scripts/generate-lesson-payloads.mjs`,
+   `node scripts/generate-teaching-runtime.mjs` y `npm run generate:level-shards`;
+   no editar JSON derivados. Después `npm run check:lesson-payloads` (incluye
+   payloads y paridad/frescura de shards),
    `npm run check:content-boundary`, `npm run check:course`,
    `npm run check:eligibility`, `npm run check:course-route`,
    `npm run check:reviews`, `npm run check:profiles` y los checks focales de

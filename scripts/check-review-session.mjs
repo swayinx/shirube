@@ -36,5 +36,15 @@ try {
   assert.equal(JSON.stringify(original),originalText);
   const legacy={...original};delete legacy.presentations;
   assert.equal(engine.decodeSession(legacy),legacy);assert.equal(Object.hasOwn(legacy,'reviewTaskIds'),false);
-  console.log('OK: cola parcial estable, orden/feedback/evidencia reales, pausa/recarga/decodificación, banco no completado por subconjunto, legado intacto.');
+  const largeAttempts=Array.from({length:20_000},(_,index)=>({
+    id:`review-session-large-${String(index).padStart(5,'0')}`,at:'2026-10-20T13:00:00.000Z',lessonId:review.id,
+    taskId:review.tasks[3].id,itemId:review.tasks[3].itemId,objectiveId:review.tasks[3].objectiveId,kind:review.tasks[3].kind,
+    mode:review.tasks[3].mode,answer:'respuesta sintética enviada',outcome:'submitted-for-review',assisted:false,correction:false,round:0,
+  }));
+  const largeSession={...original,attempts:largeAttempts};
+  assert.equal(largeSession.version,1,'La escala de historial conserva Session v1.');
+  assert.equal(engine.decodeSession(largeSession),largeSession);
+  assert.equal(engine.decodeSession(largeSession).attempts.length,20_000);
+  assert.equal(JSON.stringify(engine.decodeSession(largeSession)),JSON.stringify(largeSession),'La decodificación no reescribe ni trunca los 20.000 eventos.');
+  console.log('OK: cola parcial estable, orden/feedback/evidencia reales, pausa/recarga, legado intacto y Session v1 conserva 20.000 eventos sin reescritura.');
 } finally {await server.close();}

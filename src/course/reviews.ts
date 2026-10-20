@@ -1,8 +1,8 @@
 import reviewPolicy from './review-policy.json';
 import { eligibilityForTask, learningFacts, type CourseAccess, type MissingPrerequisite } from './eligibility';
-import { didacticUnits, items, lessons, objectives, type Objective, type Task } from './catalog-runtime';
+import { didacticUnits, items, learningPathLessonIds, lessonById, lessonIndexById, lessons, objectiveById, objectives, taskByLessonAndId, unitById, type Objective, type Task } from './catalog-runtime';
 import { buildUnitReviews } from './review-catalog';
-import { evaluateAttempt, independent, type Attempt, type Session } from './session';
+import { evaluatedAttempts, independent, type Attempt, type Session } from './session';
 
 export type ReviewTaskStatus = {
   taskId: string;
@@ -44,6 +44,7 @@ export type ReviewGroup = {
 
 export type ReviewOverview = {
   policyVersion: string;
+  dailyQueue: ReviewGroup[];
   due: ReviewGroup[];
   available: ReviewGroup[];
   blocked: ReviewGroup[];
@@ -61,7 +62,6 @@ const catalogReviewById = new Map(lessons.filter(lesson => lesson.reviewForUnitI
 const reviewLessons = buildUnitReviews(didacticUnits, baseLessons, objectives, items)
   .map(generated => catalogReviewById.get(generated.id) ?? generated);
 const courseLessons = [...baseLessons, ...reviewLessons];
-const objectiveById = new Map(objectives.map(objective => [objective.id, objective]));
 const groupTasks = new Map<string, Array<{ lessonId: string; unitId: string; task: Task }>>();
 let globalBank: { lessonId: string; tasks: Task[] } | undefined;
 for (const lesson of courseLessons) for (const task of lesson.tasks) {
@@ -83,9 +83,9 @@ function validateNow(now: string | Date): { at: string; ms: number } {
   return { at: date.toISOString(), ms };
 }
 
+const reviewLessonById = new Map(courseLessons.map(lesson => [lesson.id, lesson]));
 function allReviewLessons() {
-  const lessonById = new Map(courseLessons.map(lesson => [lesson.id, lesson]));
-  return [...groupTasks.entries()].flatMap(([unitId, entries]) => entries.map(entry => ({ ...entry, lesson: lessonById.get(entry.lessonId), unitId })));
+  return [...groupTasks.entries()].flatMap(([unitId, entries]) => entries.map(entry => ({ ...entry, lesson: reviewLessonById.get(entry.lessonId), unitId })));
 }
 
 /** Lista repasos por tarea sin modificar sesión, intentos, presentaciones ni fechas. */
@@ -94,7 +94,7 @@ export function reviewOverview(
   options: CourseAccess & { now: string | Date; unitId?: string },
 ): ReviewOverview {
   const now = validateNow(options.now);
-  if (options.unitId && !didacticUnits.some(unit => unit.id === options.unitId)) throw new RangeError(`Unknown course unit: ${options.unitId}`);
+  if (options.unitId && !unitById.has(options.unitId)) throw new RangeError(`Unknown course unit: ${options.unitId}`);
 
   const facts = learningFacts(session);
   const lastIndependentByObjective = new Map<string, string>();
@@ -117,22 +117,17 @@ export function reviewOverview(
   const globalTasksByObjective = new Map((globalBank?.tasks ?? []).map(task => [task.objectiveId, task]));
 
   const observedByObjective = new Map<string, ObservedAttempt[]>();
-  const originalTaskByIdentity = new Map<string, Task>();
-  for (const lesson of courseLessons) for (const task of lesson.tasks) {
-    originalTaskByIdentity.set(`${lesson.id}\u0000${task.id}`, task);
-  }
-  session.attempts.forEach((attempt, index) => {
+  evaluatedAttempts(session).forEach(({ attempt, index, outcome }) => {
     if (attempt.outcome === 'submitted-for-review') return;
-    const originalTask = originalTaskByIdentity.get(`${attempt.lessonId}\u0000${attempt.taskId}`);
+    const originalTask = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
     if (!originalTask || originalTask.itemId !== attempt.itemId) return;
     const objectiveId = attempt.objectiveId ?? originalTask.objectiveId;
     if (!objectiveById.has(objectiveId)) return;
-    const evaluated = evaluateAttempt(attempt);
     const observed: ObservedAttempt = {
       attempt,
       index,
-      outcome: evaluated.outcome,
-      independentSuccess: evaluated.outcome === 'correct' && independent(attempt),
+      outcome,
+      independentSuccess: outcome === 'correct' && independent(attempt),
     };
     const list = observedByObjective.get(objectiveId) ?? [];
     list.push(observed);
@@ -237,10 +232,37 @@ export function reviewOverview(
   };
   const mixedDue = mixedGroup(mixedBuckets.due);
   const mixedAvailable = mixedGroup(mixedBuckets.available);
+  const dueGroups = toGroups(buckets.due), availableGroups = toGroups(buckets.available);
+  const curriculumOrder = new Map<string, number>();
+  for (const [order, lessonId] of learningPathLessonIds.entries()) {
+    for (const objectiveId of lessonById.get(lessonId)?.introducedObjectiveIds ?? []) if (!curriculumOrder.has(objectiveId)) curriculumOrder.set(objectiveId, order);
+  }
+  const dailyLimit = Number((reviewPolicy as typeof reviewPolicy & { dailyQueueLimit?: number }).dailyQueueLimit);
+  if (!Number.isSafeInteger(dailyLimit) || dailyLimit < 1) throw new TypeError('Daily review queue limit is invalid.');
+  const dailyCandidates = [
+    ...dueGroups.flatMap(group => group.tasks.map(task => ({ group, task, priority: 0 }))),
+    ...availableGroups.flatMap(group => group.tasks.map(task => ({ group, task, priority: 1 }))),
+  ].sort((a, b) => a.priority - b.priority ||
+    (a.priority === 0 ? Date.parse(a.task.dueAt ?? '') - Date.parse(b.task.dueAt ?? '') : 0) ||
+    (curriculumOrder.get(a.task.objectiveId) ?? Number.MAX_SAFE_INTEGER) - (curriculumOrder.get(b.task.objectiveId) ?? Number.MAX_SAFE_INTEGER) ||
+    (lessonIndexById.get(a.group.lessonId) ?? Number.MAX_SAFE_INTEGER) - (lessonIndexById.get(b.group.lessonId) ?? Number.MAX_SAFE_INTEGER));
+  const dailyQueue: ReviewGroup[] = [];
+  for (const { group, task } of dailyCandidates.slice(0, dailyLimit)) {
+    let selected = dailyQueue.at(-1);
+    if (!selected || selected.lessonId !== group.lessonId || selected.unitId !== group.unitId) {
+      selected = { ...group, taskIds: [], objectiveIds: [], reasons: [], tasks: [] };
+      dailyQueue.push(selected);
+    }
+    selected.taskIds.push(task.taskId);
+    selected.objectiveIds.push(task.objectiveId);
+    selected.tasks.push(task);
+    if (!selected.reasons.includes(task.reason)) selected.reasons.push(task.reason);
+  }
   return {
     policyVersion: reviewPolicy.policyVersion,
-    due: toGroups(buckets.due),
-    available: toGroups(buckets.available),
+    dailyQueue,
+    due: dueGroups,
+    available: availableGroups,
     blocked: toGroups(buckets.blocked),
     ...(mixedDue ? { mixedDue } : {}),
     ...(mixedAvailable ? { mixedAvailable } : {}),

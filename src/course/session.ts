@@ -1,5 +1,5 @@
 import { validPendingLatin, type PendingLatinBuffer } from '../learning/input-conversion';
-import { catalogVersion, inputModeForResponse, itemFor, lessons, learningPathLessonIds, objectives, validateTaskContract, type Item, type Task } from './catalog-runtime';
+import { catalogVersion, inputModeForResponse, itemFor, lessonById, lessonIndexById, lessons, learningPathLessonIds, objectiveById, taskByLessonAndId, validateTaskContract, type Item, type Task } from './catalog-runtime';
 import { teachingIndexForLesson as teachingForLesson } from './teaching-index';
 import type { TeachingStep } from './teaching';
 import type { TeachingIndexStep } from './teaching-index';
@@ -11,12 +11,22 @@ type ReviewCursor = {reviewTaskIds?:string[]};
 export type Presentation = { id:string;at:string;lessonId:string;objectiveIds:string[];source:'lesson-introduction';teachingStepIds?:string[] };
 export type ActivityCheckpoint = TeachingCursor & ReviewCursor & {lessonId:string;phase:'intro'|'practice';taskIndex:number;answer:string;pendingLatin?:PendingLatinBuffer;helpUsed:boolean;correctionUsed:boolean;feedback:Attempt['outcome']|null;round:number};
 export type Session = TeachingCursor & ReviewCursor & {version:1;started:boolean;lessonIndex:number;phase:'intro'|'practice'|'complete';taskIndex:number;answer:string;pendingLatin?:PendingLatinBuffer;helpUsed:boolean;correctionUsed:boolean;feedback:Attempt['outcome']|null;completed:string[];attempts:Attempt[];round:number;presentations?:Presentation[];pausedActivities?:ActivityCheckpoint[]};
+export type EvaluatedSessionAttempt = { attempt:Attempt;index:number;outcome:Attempt['outcome'] };
+const evaluatedAttemptsCache = new WeakMap<object,EvaluatedSessionAttempt[]>();
+/** Session snapshots are append-only; cache pure outcome evaluation for the read models sharing one snapshot. */
+export function evaluatedAttempts(session:Pick<Session,'attempts'>):EvaluatedSessionAttempt[] {
+  const cached=evaluatedAttemptsCache.get(session);
+  if(cached)return cached;
+  const evaluated=session.attempts.map((attempt,index)=>({attempt,index,outcome:evaluateAttempt(attempt).outcome}));
+  evaluatedAttemptsCache.set(session,evaluated);
+  return evaluated;
+}
 export const freshSession = ():Session => ({version:1,started:false,lessonIndex:0,phase:'intro',taskIndex:0,answer:'',helpUsed:false,correctionUsed:false,feedback:null,completed:[],attempts:[],round:0,presentations:[]});
 function tasksForLesson(lesson:typeof lessons[number],taskIds:unknown) {
   if(taskIds===undefined)return lesson.tasks;
   if(!lesson.review||!Array.isArray(taskIds)||!taskIds.length||new Set(taskIds).size!==taskIds.length||
-      taskIds.some(id=>typeof id!=='string'||!lesson.tasks.some(task=>task.id===id)))throw new TypeError('Cola de repaso inválida.');
-  return taskIds.map(id=>lesson.tasks.find(task=>task.id===id)!);
+      taskIds.some(id=>typeof id!=='string'||!taskByLessonAndId.get(lesson.id)?.has(id)))throw new TypeError('Cola de repaso inválida.');
+  return taskIds.map(id=>taskByLessonAndId.get(lesson.id)!.get(id as string)!);
 }
 /** Proyecta únicamente la cola elegida; no cambia el banco ni los IDs de sus tareas. */
 export function activeLesson(s:Pick<Session,'lessonIndex'|'reviewTaskIds'>) {
@@ -30,13 +40,17 @@ export function activeLesson(s:Pick<Session,'lessonIndex'|'reviewTaskIds'>) {
 /** El último evento global puede pertenecer a otra actividad pausada. */
 export function activeAttempt(s:Session):Attempt|undefined {
   const lesson=activeLesson(s);
-  const attempt=s.attempts.filter(event=>event.lessonId===lesson.id&&event.round===s.round).at(-1);
+  let attempt:Attempt|undefined;
+  for(let i=s.attempts.length-1;i>=0;i--) {
+    const event=s.attempts[i];
+    if(event.lessonId===lesson.id&&event.round===s.round){attempt=event;break;}
+  }
   return attempt?.taskId===lesson.tasks[s.taskIndex].id?attempt:undefined;
 }
 /** Cambia de actividad sin borrar su borrador. Los intentos/eventos siguen siendo globales e inmutables. */
 export function openLesson(s:Session,lessonId:string,options:{taskIndex?:number;reviewTaskIds?:string[]}={}):Session {
-  const lessonIndex=lessons.findIndex(lesson=>lesson.id===lessonId);
-  if(lessonIndex<0)throw new RangeError('Actividad desconocida.');
+  const lessonIndex=lessonIndexById.get(lessonId);
+  if(lessonIndex===undefined)throw new RangeError('Actividad desconocida.');
   const taskIndex=options.taskIndex??0;
   const selectedTasks=tasksForLesson(lessons[lessonIndex],options.reviewTaskIds);
   if(!Number.isSafeInteger(taskIndex)||!selectedTasks[taskIndex])throw new RangeError('Pregunta desconocida.');
@@ -124,7 +138,7 @@ export function nextLesson(s:Session):Session {
   const activeId=lessons[s.lessonIndex]?.id;
   const pathIndex=activeId?learningPathLessonIds.indexOf(activeId):-1;
   const nextId=pathIndex>=0?learningPathLessonIds[pathIndex+1]:learningPathLessonIds.find(id=>!s.completed.includes(id));
-  const nextIndex=nextId?lessons.findIndex(lesson=>lesson.id===nextId):s.lessonIndex;
+  const nextIndex=nextId?lessonIndexById.get(nextId)??-1:s.lessonIndex;
   return {...s,lessonIndex:nextIndex>=0?nextIndex:s.lessonIndex,phase:'intro',taskIndex:0,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null,round:nextId?s.round:s.round+1,introStepId:undefined,viewedTeachingStepIds:undefined,reviewTaskIds:undefined};
 }
 export const independent = (attempt:Attempt) => attempt.mode!=='guided'&&!attempt.assisted&&!attempt.correction;
@@ -152,8 +166,7 @@ const record = (value: unknown): value is Record<string, unknown> => typeof valu
 const isTask = (lessonId: unknown, taskId: unknown, itemId: unknown, kind: unknown, mode: unknown) =>
   typeof lessonId === 'string' && typeof taskId === 'string' && typeof itemId === 'string' &&
   taskKinds.includes(kind as Task['kind']) && taskModes.includes(mode as Task['mode']) &&
-  lessons.some(lesson => lesson.id === lessonId && lesson.tasks.some(task =>
-    task.id === taskId && task.itemId === itemId && task.kind === kind && task.mode === mode));
+  (() => { const task=taskByLessonAndId.get(lessonId)?.get(taskId); return task?.itemId===itemId&&task.kind===kind&&task.mode===mode; })();
 
 /** Valida un valor externo sin normalizarlo ni reescribir eventos anteriores. Lanza TypeError si el contrato v1 no es válido. */
 export function decodeSession(value: unknown): Session {
@@ -166,7 +179,7 @@ export function decodeSession(value: unknown): Session {
       typeof s.helpUsed !== 'boolean' || typeof s.correctionUsed !== 'boolean' ||
       !(s.feedback === null || outcomes.includes(s.feedback as Attempt['outcome'])) ||
       !Number.isInteger(s.round) || (s.round as number) < 0 ||
-      !Array.isArray(s.completed) || !s.completed.every(id => typeof id === 'string' && lessons.some(l => l.id === id)) ||
+      !Array.isArray(s.completed) || !s.completed.every(id => typeof id === 'string' && lessonById.has(id)) ||
       new Set(s.completed).size !== s.completed.length || !Array.isArray(s.attempts)) {
     throw new TypeError('Invalid demo state');
   }
@@ -212,11 +225,11 @@ export function decodeSession(value: unknown): Session {
     for (const presentation of s.presentations) {
       if (!record(presentation) || typeof presentation.id !== 'string' || presentation.id.length === 0 || presentationIds.has(presentation.id) ||
           typeof presentation.at !== 'string' || !Number.isFinite(Date.parse(presentation.at)) ||
-          typeof presentation.lessonId !== 'string' || !lessons.some(candidate => candidate.id === presentation.lessonId && !candidate.review) ||
+          typeof presentation.lessonId !== 'string' || !lessonById.has(presentation.lessonId) || lessonById.get(presentation.lessonId)!.review ||
           presentation.source !== 'lesson-introduction' || !Array.isArray(presentation.objectiveIds) || presentation.objectiveIds.length === 0 ||
-          !presentation.objectiveIds.every(id => typeof id === 'string' && objectives.some(objective => objective.id === id)) ||
+          !presentation.objectiveIds.every(id => typeof id === 'string' && objectiveById.has(id)) ||
           new Set(presentation.objectiveIds).size !== presentation.objectiveIds.length) throw new TypeError('Invalid demo state');
-      const presentedLesson = lessons.find(candidate => candidate.id === presentation.lessonId)!;
+      const presentedLesson = lessonById.get(presentation.lessonId)!;
       if (!presentation.objectiveIds.every(id => presentedLesson.introducedObjectiveIds.includes(id))) throw new TypeError('Invalid demo state');
       if(presentation.teachingStepIds!==undefined) {
         const plan=teachingForLesson(presentedLesson.id);
@@ -244,8 +257,8 @@ export function decodeSession(value: unknown): Session {
     for(const checkpoint of s.pausedActivities) {
       if(!record(checkpoint)||typeof checkpoint.lessonId!=='string'||pausedIds.has(checkpoint.lessonId)||checkpoint.lessonId===lesson.id||
           !['intro','practice'].includes(checkpoint.phase as string))throw new TypeError('Invalid paused activity');
-      const lessonIndex=lessons.findIndex(candidate=>candidate.id===checkpoint.lessonId);
-      if(lessonIndex<0)throw new TypeError('Invalid paused activity');
+      const lessonIndex=lessonIndexById.get(checkpoint.lessonId);
+      if(lessonIndex===undefined)throw new TypeError('Invalid paused activity');
       decodeSession({...s,lessonIndex,phase:checkpoint.phase,taskIndex:checkpoint.taskIndex,answer:checkpoint.answer,pendingLatin:checkpoint.pendingLatin,
         helpUsed:checkpoint.helpUsed,correctionUsed:checkpoint.correctionUsed,feedback:checkpoint.feedback,round:checkpoint.round,introStepId:checkpoint.introStepId,viewedTeachingStepIds:checkpoint.viewedTeachingStepIds,reviewTaskIds:checkpoint.reviewTaskIds,pausedActivities:undefined});
       pausedIds.add(checkpoint.lessonId);

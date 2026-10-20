@@ -1,6 +1,6 @@
 import { teachingPublicationIssuesFromIndex as teachingPublicationIssues } from './teaching-index';
-import { didacticUnits, learningPathLessonIds, lessons, objectives, objectivePublicationIssues, reviewLessonIds, type Modality, type Task } from './catalog-runtime';
-import { activeLesson, evaluateAttempt, independent, type Session } from './session';
+import { didacticUnits, learningPathLessonIds, lessonById, lessons, objectiveById, objectivePublicationIssues, reviewLessonIds, taskByLessonAndId, type Modality, type Task } from './catalog-runtime';
+import { activeLesson, evaluatedAttempts, independent, type Session } from './session';
 import { listeningPracticeUsable } from './media';
 
 export type CourseAccess = { access: 'preview' | 'published' };
@@ -12,10 +12,13 @@ export type LessonEligibility = { eligible: boolean; missingPrerequisites: Missi
 export type NextLearningStep = { lessonId: string | null; reason: string; kind: 'resume' | 'learn' | 'review' | 'complete' | 'blocked' };
 
 const unique = <T,>(values: T[]) => [...new Set(values)];
-const objectiveById = new Map(objectives.map(objective => [objective.id, objective]));
+type CachedLearningFacts = { facts: LearningFacts; introduced: Set<string>; recalled: Set<string> };
+const factsCache = new WeakMap<Session, CachedLearningFacts>();
 
 /** Proyección observada: presentar no acredita recuperación; una respuesta apoyada no es independiente. */
 export function learningFacts(session: Session): LearningFacts {
+  const cached = factsCache.get(session);
+  if (cached) return cached.facts;
   const introduced: IntroductionFact[] = [];
   const presentations = session.presentations ?? [];
   for (const presentation of presentations) for (const objectiveId of presentation.objectiveIds) {
@@ -27,28 +30,36 @@ export function learningFacts(session: Session): LearningFacts {
   const legacyLessons = unique([...session.completed, ...(session.phase === 'practice' ? [lessons[session.lessonIndex].id] : []),
     ...(session.pausedActivities??[]).filter(checkpoint=>checkpoint.phase==='practice').map(checkpoint=>checkpoint.lessonId)]);
   for (const lessonId of legacyLessons) {
-    const lesson = lessons.find(candidate => candidate.id === lessonId);
+    const lesson = lessonById.get(lessonId);
     if (!lesson || lesson.review) continue;
     if (explicitLessons.has(lesson.id)) continue;
     for (const objectiveId of lesson.introducedObjectiveIds) introduced.push({ objectiveId, lessonId, source: 'legacy-sin-fecha' });
   }
 
   const independentRecall: IndependentRecallFact[] = [];
-  for (const attempt of session.attempts) {
-    const evaluated = evaluateAttempt(attempt);
-    if (evaluated.outcome !== 'correct' || !independent(attempt)) continue;
-    const task = lessons.find(lesson => lesson.id === attempt.lessonId)?.tasks.find(candidate => candidate.id === attempt.taskId && candidate.itemId === attempt.itemId && candidate.kind === attempt.kind && candidate.mode === attempt.mode);
+  for (const { attempt, outcome } of evaluatedAttempts(session)) {
+    if (outcome !== 'correct' || !independent(attempt)) continue;
+    const task = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
+    if (task && (task.itemId !== attempt.itemId || task.kind !== attempt.kind || task.mode !== attempt.mode)) continue;
     const objective = task && task.itemId === attempt.itemId && objectiveById.get(attempt.objectiveId ?? task.objectiveId);
     if (objective) independentRecall.push({ objectiveId: objective.id, modality: objective.modality, lessonId: attempt.lessonId, attemptId: attempt.id, at: attempt.at });
   }
-  return { introduced, independentRecall };
+  const facts = { introduced, independentRecall };
+  factsCache.set(session, {
+    facts,
+    introduced: new Set(introduced.map(fact => fact.objectiveId)),
+    recalled: new Set(independentRecall.map(fact => fact.objectiveId)),
+  });
+  return facts;
 }
 
 function eligibilityForObjectives(objectiveIds: string[], session: Session, options: CourseAccess, review = false, localIntroducedObjectiveIds: readonly string[] = []): LessonEligibility {
-  const facts = learningFacts(session);
-  const introduced = new Set(facts.introduced.map(fact => fact.objectiveId));
-  const availableIntroductions = new Set([...introduced, ...localIntroducedObjectiveIds]);
-  const recalled = new Set(facts.independentRecall.map(fact => fact.objectiveId));
+  learningFacts(session);
+  const indexedFacts = factsCache.get(session)!;
+  const introduced = indexedFacts.introduced;
+  const localIntroductions = new Set(localIntroducedObjectiveIds);
+  const hasIntroduction = (id: string) => introduced.has(id) || localIntroductions.has(id);
+  const recalled = indexedFacts.recalled;
   const missingPrerequisites: MissingPrerequisite[] = [];
   const eligibleObjectiveIds: string[] = [];
 
@@ -57,13 +68,13 @@ function eligibilityForObjectives(objectiveIds: string[], session: Session, opti
     if (!objective) throw new RangeError(`Unknown course objective: ${objectiveId}`);
     const missing: MissingPrerequisite[] = [];
     for (const edge of objective.prerequisites) {
-      const satisfied = edge.relation === 'introduced' ? availableIntroductions.has(edge.objectiveId) : recalled.has(edge.objectiveId);
+      const satisfied = edge.relation === 'introduced' ? hasIntroduction(edge.objectiveId) : recalled.has(edge.objectiveId);
       if (!satisfied) {
         missing.push({ objectiveId: edge.objectiveId, modality: edge.modality, reason: `${edge.reason} ${edge.relation === 'introduced' ? 'Falta presentar ese objetivo.' : 'Falta una recuperación independiente observada.'}` });
       }
     }
     missingPrerequisites.push(...missing);
-    const reviewPresented = !review || availableIntroductions.has(objectiveId);
+    const reviewPresented = !review || hasIntroduction(objectiveId);
     if (review && !reviewPresented) missingPrerequisites.push({ objectiveId, modality: objective.modality, reason: 'Este repaso requiere que todos sus objetivos hayan sido presentados en una lección; el repaso no los introduce.' });
     if (missing.length === 0 && reviewPresented) eligibleObjectiveIds.push(objectiveId);
   }
@@ -107,7 +118,7 @@ export function eligibilityForTask(task: Task, session: Session, options: Course
 
 /** Una lección se ofrece como un todo solo cuando cada tarea que renderiza satisface sus requisitos. */
 export function eligibilityForLesson(lessonId: string, session: Session, options: CourseAccess): LessonEligibility {
-  const lesson = lessons.find(candidate => candidate.id === lessonId);
+  const lesson = lessonById.get(lessonId);
   if (!lesson) throw new RangeError(`Unknown course lesson: ${lessonId}`);
   return assessLesson(lesson,session,options);
 }
@@ -171,7 +182,7 @@ export function nextLearningStep(session: Session, options: CourseAccess): NextL
   for (const lessonId of pendingIds) {
     const result = eligibilityForLesson(lessonId, session, options);
     if (result.eligible) {
-      const lesson = lessons.find(candidate => candidate.id === lessonId)!;
+      const lesson = lessonById.get(lessonId)!;
       const detail = result.reasons.length ? ` ${result.reasons.join(' ')}` : '';
       return { lessonId, reason: `${lesson.review ? 'Repaso de objetivos ya presentados.' : 'Siguiente contenido disponible según sus requisitos declarados.'}${detail}`, kind: lesson.review ? 'review' : 'learn' };
     }
@@ -188,11 +199,11 @@ export function validateLearningPath(): { valid: boolean; errors: string[] } {
   if (new Set(learningPathLessonIds).size !== learningPathLessonIds.length) errors.push('El orden editorial contiene IDs de lección duplicados.');
   for (const id of learningPathLessonIds) if (!lessonIds.has(id)) errors.push(`El orden editorial referencia una lección inexistente: ${id}.`);
   for (const lesson of lessons) if (!lesson.reviewForUnitId && !lesson.reviewBank && !learningPathLessonIds.includes(lesson.id as typeof learningPathLessonIds[number])) errors.push(`Falta una lección del catálogo en el orden editorial: ${lesson.id}.`);
-  for (const id of reviewLessonIds) if (!lessonIds.has(id) || !lessons.find(lesson => lesson.id === id)?.review) errors.push(`ID de repaso ausente o no marcado como review: ${id}.`);
+  for (const id of reviewLessonIds) if (!lessonIds.has(id) || !lessonById.get(id)?.review) errors.push(`ID de repaso ausente o no marcado como review: ${id}.`);
   for (const lesson of lessons) if (!!lesson.review !== reviewLessonIds.includes(lesson.id as typeof reviewLessonIds[number])) errors.push(`La clasificación de repaso no coincide para ${lesson.id}.`);
   for (const unit of didacticUnits) for (const id of unit.lessons) {
     if (!learningPathLessonIds.includes(id as typeof learningPathLessonIds[number])) errors.push(`La lección curricular ${id} de ${unit.id} falta del orden editorial.`);
-    if (lessons.find(lesson => lesson.id === id)?.review) errors.push(`Una ruta de repaso no puede convertirse en unidad: ${id}.`);
+    if (lessonById.get(id)?.review) errors.push(`Una ruta de repaso no puede convertirse en unidad: ${id}.`);
   }
   return { valid: errors.length === 0, errors };
 }

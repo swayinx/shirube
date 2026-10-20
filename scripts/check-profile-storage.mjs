@@ -145,6 +145,41 @@ try {
   assert.equal(onceAgain.profile.archivedAt, undefined, 'la importación idempotente reactiva su destino archivado');
   assert.deepEqual(onceAgain.state.session, archivedRestored.state.session);
   await assert.rejects(store.unarchiveProfile(first.activeProfileId, (await store.readProfileState(first.activeProfileId)).revision), /hasta 5 perfiles activos/);
+  assert.equal(store.profileLimits.maxSessionBytes, 32 * 1024 * 1024);
+  assert.equal(store.profileLimits.maxBackupBytes, 64 * 1024 * 1024);
+  const largeBase = await store.readProfileState(other.id);
+  const largePrefix = largeBase.session.attempts;
+  const largeAttempts = Array.from({ length: 20_000 }, (_, index) => ({
+    ...event,
+    id: `large-profile-attempt-${String(index).padStart(5, '0')}`,
+    at: '2026-10-20T12:00:00.000Z',
+  }));
+  const {
+    pendingLatin: _pendingLatin, introStepId: _introStepId, viewedTeachingStepIds: _viewedTeachingStepIds,
+    reviewTaskIds: _reviewTaskIds, ...largeBaseSession
+  } = largeBase.session;
+  const largeSession = {
+    ...largeBaseSession,
+    started: true, lessonIndex: 0, phase: 'intro', taskIndex: 0, answer: '',
+    feedback: null,
+    attempts: [...largePrefix, ...largeAttempts],
+  };
+  const largeBytes = new TextEncoder().encode(JSON.stringify(largeSession)).byteLength;
+  assert(largeBytes < store.profileLimits.maxSessionBytes, `20.000 intentos deben caber sin truncarse (${largeBytes} B).`);
+  const largeSaved = await store.saveProfileState({ ...largeBase, session: largeSession }, largeBase.revision);
+  const largeRestored = await store.readProfileState(other.id);
+  assert.equal(largeRestored.session.attempts.length, largePrefix.length + 20_000);
+  assert.deepEqual(largeRestored.session, largeSession, 'IndexedDB restaura intacto el estado completo de 20.000 intentos.');
+  assert.equal(largeSaved.revision, largeBase.revision + 1);
+  const largeBackup = await backups.exportProfileBackup(other.id);
+  assert(new TextEncoder().encode(largeBackup).byteLength < store.profileLimits.maxBackupBytes);
+  const backupSlot = (await store.bootstrap()).profiles.find(profile => profile.id !== other.id);
+  assert(backupSlot, 'Se conserva espacio para comprobar la restauración del backup grande.');
+  const backupSlotState = await store.readProfileState(backupSlot.id);
+  await store.archiveProfile(backupSlot.id, backupSlotState.revision);
+  const largeBackupRestored = await backups.restoreProfileBackup(largeBackup);
+  assert.equal(largeBackupRestored.state.session.attempts.length, largePrefix.length + 20_000);
+  assert.deepEqual(largeBackupRestored.state.session, largeSession, 'El backup transporta y restaura todos los eventos sin truncarlos.');
   await clearDb('shirube-profiles-v1'); await clearDb('shirube-local-p1');
   const databasesMethod = indexedDB.databases; indexedDB.databases = undefined;
   const invalidRaw = '{ "version": 999, no-valid-json';
@@ -198,5 +233,5 @@ try {
   assert.equal(recovery.sources.pilotDatabase.status, 'captured');
   assert.equal(recovery.sources.pilotDatabase.stores.state.entries.find(entry => entry.key === 'pilot').value.events[0].id, 'raced-pilot');
   assert.equal(productionDeleteCalls, 0, 'el código productivo no debe llamar deleteDatabase');
-  console.log('OK: migración exacta de sesión legacy sin presentations, backup roundtrip con/sin presentaciones y checkpoints/buffer/ayudas, append-only de intentos y presentaciones, piloto race preservado sin borrado productivo, aislamiento, conflicto, checksum, límite 5 y rescate raw.');
+  console.log('OK: migración exacta de sesión legacy sin presentations, backup roundtrip con/sin presentaciones y 20.000 intentos, checkpoints/buffer/ayudas, append-only, piloto race preservado sin borrado productivo, aislamiento, conflicto, checksum, límite 5 y rescate raw.');
 } finally { await server.close(); }

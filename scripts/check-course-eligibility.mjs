@@ -11,6 +11,7 @@ try {
     dimension: 'listening-comprehension', status: 'draft', prerequisites: [], review: { status: 'draft', note: 'Fixture de elegibilidad.' },
   };
   runtimeCatalog.objectives.push(listeningObjective);
+  runtimeCatalog.objectiveById.set(listeningObjective.id, listeningObjective);
   const eligibility = await server.ssrLoadModule('/src/course/eligibility.ts');
   const media = await server.ssrLoadModule('/src/course/media.ts');
   const report = catalog.validateCatalog();
@@ -73,6 +74,7 @@ try {
     assert.equal(eligibility.eligibilityForTask(listeningTask, empty, { access: 'published' }).eligible, true,
       'listening-model aprobado puede abrirse en published si también lo está su objetivo/contenido.');
   } finally {
+    runtimeCatalog.objectiveById.delete(listeningObjective.id);
     runtimeCatalog.itemFor('kana.a').review = originalItemReview;
     listeningObjective.status = originalObjectiveStatus;
     listeningObjective.review = originalObjectiveReview;

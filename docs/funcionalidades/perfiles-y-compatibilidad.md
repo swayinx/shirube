@@ -1,5 +1,14 @@
 # DAT-01 — Perfiles y compatibilidad de guardados
 
+**G1-C comprobada (2026-10-20):** Session v1 conserva sus intentos sin truncado;
+el contrato amplía el máximo a **32 MiB por sesión** y **64 MiB por backup**.
+`check:profiles` guarda y vuelve a leer 20.000 intentos en IndexedDB y exporta/
+restaura el backup con igualdad estructural. En el perfil persistente anterior a
+G1, estado serializado de 376 B y cero intentos, la recarga tras G1 conserva el
+SHA-256 `400da374e1b8abec359e3125b523f4b227e3083a79354395a933c81410282495`.
+El resultado y los límites pendientes constan en
+[`ejecucion-g1.md`](../plan-maestro/ejecucion-g1.md).
+
 - **Finalidad y estado:** Implementación local inicial. Perfiles aislados para la
   app del curso, con migración conservadora de la sesión de la UI. Sin autenticación
   remota ni sincronización.
@@ -11,8 +20,8 @@
   ya confirmado. También conserva el prefijo de presentaciones didácticas ya
   confirmadas; `presentations` ausente en sesiones legacy se compara como lista
   vacía sin añadir el campo ni sintetizar fechas. renameProfile(id, name) conserva su ID/estado.
-  Límite de cinco perfiles, nombres de 1–60 caracteres, sesión de hasta 2 MiB y
-  backup de hasta 16 MiB, definidos en el contrato JSON. Antes de superar el
+  Límite de cinco perfiles, nombres de 1–60 caracteres, sesión de hasta 32 MiB y
+  backup de hasta 64 MiB, definidos en el contrato JSON. Antes de superar el
   límite de sesión con el curso completo, el historial debe pasar a eventos
   indexados.
 - **Fuente responsable:** src/learning/profile-contract.json define base/store,
@@ -66,8 +75,11 @@
   checksum o restauración en profile-backup.ts. Cualquier versión incompatible
   requiere una migración explícita que conserve los datos de origen. No alterar la
   clave ni borrar los stores legacy durante esa migración.
-- **Comprobaciones:** npm run typecheck y npm run typecheck:ui — correctos.
-  scripts/check-profile-storage.mjs usa Vite SSR + fake-indexeddb aislado:
+- **Comprobaciones:** `npm run check:profiles` usa Vite SSR + fake-indexeddb
+  aislado; prueba guardar/leer 20.000 intentos, exportar/restaurar con igualdad
+  estructural, tamaño bajo ambos límites y no reescritura del prefijo confirmado.
+  npm run typecheck y npm run typecheck:ui — correctos.
+  scripts/check-profile-storage.mjs:
   node scripts/check-profile-storage.mjs. El resultado cubre migración válida
   exacta, clave legacy intacta, piloto archivado separado, perfiles aislados,
   conflicto compare-and-swap, backup/restore idempotente, checksum alterado sin
@@ -104,5 +116,6 @@ recarga e historial paginado; los filtros no cambian la sesión ni el guardado.
 La apariencia (tema/tamaño) es del dispositivo y se conserva entre perfiles; no
 es evidencia ni parte del backup de aprendizaje. [Resultado del informe](mi-aprendizaje.md)
 y [preferencias](temas-y-presentacion.md). La gestión de restauración al alcanzar
-cinco perfiles y el crecimiento del historial antes de 2 MiB siguen pendientes;
-este cambio no los da por resueltos ni modifica el esquema de perfiles.
+cinco perfiles y el paso a eventos indexados antes de superar 32 MiB de sesión
+siguen pendientes; este cambio no los da por resueltos ni modifica el esquema de
+perfiles.
