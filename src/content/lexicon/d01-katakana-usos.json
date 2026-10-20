@@ -3,8 +3,8 @@
   "domainId": "d01-katakana-usos",
   "level": "N5",
   "unitId": "ud.n5.d01.katakana-usos",
-  "unitTitle": "Katakana en uso real: ciudad, compras y objetos",
-  "unitDescription": "Piloto de préstamos cotidianos para transporte, servicios, compras y objetos. No representa todavía las nueve lecciones ni las 50 palabras previstas para D01.",
+  "unitTitle": "Katakana en uso real: ciudad, hogar, ocio y comunicación",
+  "unitDescription": "Nueve lecciones de préstamos cotidianos para leer rótulos, comida, objetos y medios. Incluye convenciones de préstamos y combinaciones estándar; las transcripciones con vocal pequeña extendida de F.13.1–.4 quedan fuera de este lote.",
   "coverTone": "vocabulary",
   "editorialIds": [
     "F.04.1",
@@ -15,9 +15,13 @@
     "F.04.6",
     "F.05.8",
     "F.05.9",
+    "F.06.8",
     "F.07.1",
     "F.07.2",
     "F.07.4",
+    "F.07.5",
+    "F.13.5",
+    "F.13.6",
     "N5.24.2",
     "N5.24.3",
     "N5.24.4",
@@ -45,6 +49,48 @@
       "title": "Objetos y rótulos de uso diario",
       "description": "Lee nombres de objetos, entretenimiento y comida preparada.",
       "intro": "Practica katakana con objetos y palabras que puedes encontrar en una casa, un aula o una carta."
+    },
+    {
+      "id": "batch.n5.d01.l04",
+      "editorialId": "N5.24.3",
+      "title": "Alojamiento y vida en casa",
+      "description": "Reconoce préstamos habituales para hablar de viviendas y elementos del hogar.",
+      "intro": "Lee rótulos de espacios y objetos que puedes encontrar en una vivienda."
+    },
+    {
+      "id": "batch.n5.d01.l05",
+      "editorialId": "N5.24.6",
+      "title": "Aficiones y ocio",
+      "description": "Lee palabras de actividades, música, deporte y compañía.",
+      "intro": "Relaciona préstamos cotidianos con actividades de tiempo libre."
+    },
+    {
+      "id": "batch.n5.d01.l06",
+      "editorialId": "N5.24.4",
+      "title": "Cafeterías y bebidas",
+      "description": "Reconoce bebidas habituales y el nombre de un lugar donde pedirlas.",
+      "intro": "Observa cómo aparecen las bebidas y las cafeterías en menús y rótulos."
+    },
+    {
+      "id": "batch.n5.d01.l07",
+      "editorialId": "N5.24.4",
+      "title": "Comida de distintos lugares",
+      "description": "Lee nombres de platos y alimentos presentes en menús cotidianos.",
+      "intro": "Identifica préstamos de comida en cartas, envases y conversaciones."
+    },
+    {
+      "id": "batch.n5.d01.l08",
+      "editorialId": "N5.24.3",
+      "title": "Utensilios y cocina",
+      "description": "Reconoce objetos para beber, comer y preparar alimentos.",
+      "intro": "Relaciona las palabras de katakana con utensilios y aparatos de cocina."
+    },
+    {
+      "id": "batch.n5.d01.l09",
+      "editorialId": "N5.24.2",
+      "title": "Tecnología y comunicación",
+      "description": "Lee préstamos habituales de dispositivos y comunicación digital.",
+      "intro": "Reconoce estos términos en pantallas, aplicaciones y avisos cotidianos."
     }
   ],
   "entries": [
@@ -1191,6 +1237,1840 @@
       "review": {
         "status": "draft",
         "note": "Entrada cotejada con el identificador de JMdict declarado; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.eakon",
+      "lessonId": "batch.n5.d01.l04",
+      "lemma": "エアコン",
+      "reading": "エアコン",
+      "romaji": "eakon",
+      "meaningEs": "aire acondicionado",
+      "acceptedMeaningsEs": [
+        "aire acondicionado"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.3",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.2",
+        "F.04.4"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.e",
+        "kana.katakana.a",
+        "kana.katakana.ko",
+        "kana.katakana.n"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "aparato que acondiciona el aire de una habitación.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.eakon.1",
+          "ja": "エアコンです。",
+          "reading": "エアコンです。",
+          "segments": [
+            "エアコン",
+            "です。"
+          ],
+          "es": "Es aire acondicionado.",
+          "audioRef": "audio.n5.d01.example.eakon"
+        }
+      ],
+      "audioRef": "audio.n5.d01.eakon",
+      "source": {
+        "lexicon": "JMdict:1027180",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.shawaa",
+      "lessonId": "batch.n5.d01.l04",
+      "lemma": "シャワー",
+      "reading": "シャワー",
+      "romaji": "shawaa",
+      "meaningEs": "ducha",
+      "acceptedMeaningsEs": [
+        "ducha"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.3",
+        "F.13.5",
+        "F.13.6",
+        "F.04.2",
+        "F.04.4",
+        "F.06.8"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.sha",
+        "kana.katakana.wa",
+        "word.f07.kohi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "instalación de baño por la que sale agua en forma de chorro.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.shawaa.1",
+          "ja": "シャワーです。",
+          "reading": "シャワーです。",
+          "segments": [
+            "シャワー",
+            "です。"
+          ],
+          "es": "Es ducha.",
+          "audioRef": "audio.n5.d01.example.shawaa"
+        }
+      ],
+      "audioRef": "audio.n5.d01.shawaa",
+      "source": {
+        "lexicon": "JMdict:1061820",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.beddo",
+      "lessonId": "batch.n5.d01.l04",
+      "lemma": "ベッド",
+      "reading": "ベッド",
+      "romaji": "beddo",
+      "meaningEs": "cama",
+      "acceptedMeaningsEs": [
+        "cama"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.3",
+        "F.13.5",
+        "F.13.6",
+        "F.04.3",
+        "F.04.4",
+        "F.07.1",
+        "F.07.2"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.be",
+        "kana.do",
+        "word.f07.kitte"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "mueble para dormir.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.beddo.1",
+          "ja": "ベッドです。",
+          "reading": "ベッドです。",
+          "segments": [
+            "ベッド",
+            "です。"
+          ],
+          "es": "Es cama.",
+          "audioRef": "audio.n5.d01.example.beddo"
+        }
+      ],
+      "audioRef": "audio.n5.d01.beddo",
+      "source": {
+        "lexicon": "JMdict:1119650",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.apaato",
+      "lessonId": "batch.n5.d01.l04",
+      "lemma": "アパート",
+      "reading": "アパート",
+      "romaji": "apaato",
+      "meaningEs": "apartamento",
+      "acceptedMeaningsEs": [
+        "apartamento"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.3",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.3",
+        "F.04.4",
+        "F.07.4"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.a",
+        "kana.pa",
+        "kana.katakana.to",
+        "word.f07.kohi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "vivienda en un edificio de apartamentos.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.apaato.1",
+          "ja": "アパートです。",
+          "reading": "アパートです。",
+          "segments": [
+            "アパート",
+            "です。"
+          ],
+          "es": "Es apartamento.",
+          "audioRef": "audio.n5.d01.example.apaato"
+        }
+      ],
+      "audioRef": "audio.n5.d01.apaato",
+      "source": {
+        "lexicon": "JMdict:1017760",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.kaaten",
+      "lessonId": "batch.n5.d01.l04",
+      "lemma": "カーテン",
+      "reading": "カーテン",
+      "romaji": "kaaten",
+      "meaningEs": "cortina",
+      "acceptedMeaningsEs": [
+        "cortina"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.3",
+        "F.13.5",
+        "F.13.6",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4",
+        "F.04.6",
+        "F.07.4",
+        "F.07.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.ka",
+        "kana.katakana.te",
+        "kana.katakana.n",
+        "word.f07.kohi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "pieza de tela que cubre una ventana.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.kaaten.1",
+          "ja": "カーテンです。",
+          "reading": "カーテンです。",
+          "segments": [
+            "カーテン",
+            "です。"
+          ],
+          "es": "Es cortina.",
+          "audioRef": "audio.n5.d01.example.kaaten"
+        }
+      ],
+      "audioRef": "audio.n5.d01.kaaten",
+      "source": {
+        "lexicon": "JMdict:1036290",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.karaoke",
+      "lessonId": "batch.n5.d01.l05",
+      "lemma": "カラオケ",
+      "reading": "カラオケ",
+      "romaji": "karaoke",
+      "meaningEs": "karaoke",
+      "acceptedMeaningsEs": [
+        "karaoke"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.6",
+        "F.13.5",
+        "F.13.6",
+        "F.04.2",
+        "F.04.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.ka",
+        "kana.katakana.ra",
+        "kana.katakana.o",
+        "kana.katakana.ke"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "actividad de cantar con música grabada y letra en pantalla.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.karaoke.1",
+          "ja": "カラオケです。",
+          "reading": "カラオケです。",
+          "segments": [
+            "カラオケ",
+            "です。"
+          ],
+          "es": "Es karaoke.",
+          "audioRef": "audio.n5.d01.example.karaoke"
+        }
+      ],
+      "audioRef": "audio.n5.d01.karaoke",
+      "source": {
+        "lexicon": "JMdict:1038660",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.manga",
+      "lessonId": "batch.n5.d01.l05",
+      "lemma": "マンガ",
+      "reading": "マンガ",
+      "romaji": "manga",
+      "meaningEs": "manga",
+      "acceptedMeaningsEs": [
+        "manga",
+        "cómic"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.6",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.3",
+        "F.04.4",
+        "F.04.6",
+        "F.05.8",
+        "F.07.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.ma",
+        "kana.katakana.n",
+        "kana.ga"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Palabra de origen japonés usada para cómics publicados en ese estilo.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.manga.1",
+          "ja": "マンガです。",
+          "reading": "マンガです。",
+          "segments": [
+            "マンガ",
+            "です。"
+          ],
+          "es": "Es manga.",
+          "audioRef": "audio.n5.d01.example.manga"
+        }
+      ],
+      "audioRef": "audio.n5.d01.manga",
+      "source": {
+        "lexicon": "JMdict:1526920",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.piano",
+      "lessonId": "batch.n5.d01.l05",
+      "lemma": "ピアノ",
+      "reading": "ピアノ",
+      "romaji": "piano",
+      "meaningEs": "piano",
+      "acceptedMeaningsEs": [
+        "piano"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.6",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.3",
+        "F.04.4",
+        "F.04.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.pi",
+        "kana.katakana.a",
+        "kana.katakana.no"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "instrumento musical de teclado.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.piano.1",
+          "ja": "ピアノです。",
+          "reading": "ピアノです。",
+          "segments": [
+            "ピアノ",
+            "です。"
+          ],
+          "es": "Es piano.",
+          "audioRef": "audio.n5.d01.example.piano"
+        }
+      ],
+      "audioRef": "audio.n5.d01.piano",
+      "source": {
+        "lexicon": "JMdict:1106400",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.petto",
+      "lessonId": "batch.n5.d01.l05",
+      "lemma": "ペット",
+      "reading": "ペット",
+      "romaji": "petto",
+      "meaningEs": "mascota",
+      "acceptedMeaningsEs": [
+        "mascota"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.6",
+        "F.13.5",
+        "F.13.6",
+        "F.04.4",
+        "F.04.5",
+        "F.07.1",
+        "F.07.2"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.pe",
+        "kana.katakana.to",
+        "word.f07.kitte"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "animal que vive con una persona como compañía.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.petto.1",
+          "ja": "ペットです。",
+          "reading": "ペットです。",
+          "segments": [
+            "ペット",
+            "です。"
+          ],
+          "es": "Es mascota.",
+          "audioRef": "audio.n5.d01.example.petto"
+        }
+      ],
+      "audioRef": "audio.n5.d01.petto",
+      "source": {
+        "lexicon": "JMdict:1120990",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.tenisu",
+      "lessonId": "batch.n5.d01.l05",
+      "lemma": "テニス",
+      "reading": "テニス",
+      "romaji": "tenisu",
+      "meaningEs": "tenis",
+      "acceptedMeaningsEs": [
+        "tenis"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.6",
+        "F.13.5",
+        "F.13.6",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.te",
+        "kana.katakana.ni",
+        "kana.katakana.su"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "deporte que se juega con raqueta y pelota.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.tenisu.1",
+          "ja": "テニスです。",
+          "reading": "テニスです。",
+          "segments": [
+            "テニス",
+            "です。"
+          ],
+          "es": "Es tenis.",
+          "audioRef": "audio.n5.d01.example.tenisu"
+        }
+      ],
+      "audioRef": "audio.n5.d01.tenisu",
+      "source": {
+        "lexicon": "JMdict:1080000",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.juusu",
+      "lessonId": "batch.n5.d01.l06",
+      "lemma": "ジュース",
+      "reading": "ジュース",
+      "romaji": "juusu",
+      "meaningEs": "zumo",
+      "acceptedMeaningsEs": [
+        "zumo",
+        "jugo"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.4",
+        "F.13.5",
+        "F.13.6",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4",
+        "F.05.8",
+        "F.06.8",
+        "F.07.4"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.ju",
+        "kana.katakana.su",
+        "word.f07.kohi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Bebida sin alcohol que se ofrece en envases o cartas.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.juusu.1",
+          "ja": "ジュースです。",
+          "reading": "ジュースです。",
+          "segments": [
+            "ジュース",
+            "です。"
+          ],
+          "es": "Es zumo.",
+          "audioRef": "audio.n5.d01.example.juusu"
+        }
+      ],
+      "audioRef": "audio.n5.d01.juusu",
+      "source": {
+        "lexicon": "JMdict:1065950",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.wain",
+      "lessonId": "batch.n5.d01.l06",
+      "lemma": "ワイン",
+      "reading": "ワイン",
+      "romaji": "wain",
+      "meaningEs": "vino",
+      "acceptedMeaningsEs": [
+        "vino"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.4",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.3",
+        "F.04.4",
+        "F.04.6",
+        "F.07.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.wa",
+        "kana.katakana.i",
+        "kana.katakana.n"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "bebida alcohólica hecha de uva.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.wain.1",
+          "ja": "ワインです。",
+          "reading": "ワインです。",
+          "segments": [
+            "ワイン",
+            "です。"
+          ],
+          "es": "Es vino.",
+          "audioRef": "audio.n5.d01.example.wain"
+        }
+      ],
+      "audioRef": "audio.n5.d01.wain",
+      "source": {
+        "lexicon": "JMdict:1148850",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.koohii-shoppu",
+      "lessonId": "batch.n5.d01.l06",
+      "lemma": "コーヒーショップ",
+      "reading": "コーヒーショップ",
+      "romaji": "koohii shoppu",
+      "meaningEs": "cafetería",
+      "acceptedMeaningsEs": [
+        "cafetería",
+        "café"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.4",
+        "F.13.5",
+        "F.13.6",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4",
+        "F.04.5",
+        "F.04.6",
+        "F.05.8",
+        "F.07.1",
+        "F.07.4",
+        "F.07.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.ko",
+        "kana.katakana.hi",
+        "kana.sho",
+        "kana.pu",
+        "word.f07.kohi",
+        "word.f07.kitte"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Establecimiento donde se sirven café y otras bebidas.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.koohii-shoppu.1",
+          "ja": "コーヒーショップです。",
+          "reading": "コーヒーショップです。",
+          "segments": [
+            "コーヒーショップ",
+            "です。"
+          ],
+          "es": "Es cafetería.",
+          "audioRef": "audio.n5.d01.example.koohii-shoppu"
+        }
+      ],
+      "audioRef": "audio.n5.d01.koohii-shoppu",
+      "source": {
+        "lexicon": "JMdict:1049190",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.koora",
+      "lessonId": "batch.n5.d01.l06",
+      "lemma": "コーラ",
+      "reading": "コーラ",
+      "romaji": "koora",
+      "meaningEs": "refresco de cola",
+      "acceptedMeaningsEs": [
+        "refresco de cola",
+        "cola"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.4",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.2",
+        "F.04.3",
+        "F.04.5",
+        "F.07.4"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.ko",
+        "kana.katakana.ra",
+        "word.f07.kohi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Refresco con sabor a cola.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.koora.1",
+          "ja": "コーラです。",
+          "reading": "コーラです。",
+          "segments": [
+            "コーラ",
+            "です。"
+          ],
+          "es": "Es refresco de cola.",
+          "audioRef": "audio.n5.d01.example.koora"
+        }
+      ],
+      "audioRef": "audio.n5.d01.koora",
+      "source": {
+        "lexicon": "JMdict:1049330",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.kokoa",
+      "lessonId": "batch.n5.d01.l06",
+      "lemma": "ココア",
+      "reading": "ココア",
+      "romaji": "kokoa",
+      "meaningEs": "cacao",
+      "acceptedMeaningsEs": [
+        "cacao",
+        "chocolate caliente"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.4",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.2",
+        "F.04.3",
+        "F.04.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.ko",
+        "kana.katakana.a"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Bebida de cacao, servida fría o caliente.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.kokoa.1",
+          "ja": "ココアです。",
+          "reading": "ココアです。",
+          "segments": [
+            "ココア",
+            "です。"
+          ],
+          "es": "Es cacao.",
+          "audioRef": "audio.n5.d01.example.kokoa"
+        }
+      ],
+      "audioRef": "audio.n5.d01.kokoa",
+      "source": {
+        "lexicon": "JMdict:1050010",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.karee",
+      "lessonId": "batch.n5.d01.l07",
+      "lemma": "カレー",
+      "reading": "カレー",
+      "romaji": "karee",
+      "meaningEs": "curry",
+      "acceptedMeaningsEs": [
+        "curry"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.4",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.2",
+        "F.04.3",
+        "F.04.5",
+        "F.07.4"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.ka",
+        "kana.katakana.re",
+        "word.f07.kohi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "plato de curry, a menudo servido con arroz.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.karee.1",
+          "ja": "カレーです。",
+          "reading": "カレーです。",
+          "segments": [
+            "カレー",
+            "です。"
+          ],
+          "es": "Es curry.",
+          "audioRef": "audio.n5.d01.example.karee"
+        }
+      ],
+      "audioRef": "audio.n5.d01.karee",
+      "source": {
+        "lexicon": "JMdict:1039140",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.banana",
+      "lessonId": "batch.n5.d01.l07",
+      "lemma": "バナナ",
+      "reading": "バナナ",
+      "romaji": "banana",
+      "meaningEs": "banana",
+      "acceptedMeaningsEs": [
+        "banana",
+        "plátano"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.4",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.ba",
+        "kana.katakana.na"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Fruta alargada que suele venderse por unidad.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.banana.1",
+          "ja": "バナナです。",
+          "reading": "バナナです。",
+          "segments": [
+            "バナナ",
+            "です。"
+          ],
+          "es": "Es banana.",
+          "audioRef": "audio.n5.d01.example.banana"
+        }
+      ],
+      "audioRef": "audio.n5.d01.banana",
+      "source": {
+        "lexicon": "JMdict:1099420",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.hanbaagaa",
+      "lessonId": "batch.n5.d01.l07",
+      "lemma": "ハンバーガー",
+      "reading": "ハンバーガー",
+      "romaji": "hanbaagaa",
+      "meaningEs": "hamburguesa",
+      "acceptedMeaningsEs": [
+        "hamburguesa"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.4",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4",
+        "F.04.6",
+        "F.05.8",
+        "F.05.9",
+        "F.07.4",
+        "F.07.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.ha",
+        "kana.katakana.n",
+        "kana.ba",
+        "kana.ga",
+        "word.f07.kohi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "sándwich de carne picada en un pan redondo.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.hanbaagaa.1",
+          "ja": "ハンバーガーです。",
+          "reading": "ハンバーガーです。",
+          "segments": [
+            "ハンバーガー",
+            "です。"
+          ],
+          "es": "Es hamburguesa.",
+          "audioRef": "audio.n5.d01.example.hanbaagaa"
+        }
+      ],
+      "audioRef": "audio.n5.d01.hanbaagaa",
+      "source": {
+        "lexicon": "JMdict:1096860",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.piza",
+      "lessonId": "batch.n5.d01.l07",
+      "lemma": "ピザ",
+      "reading": "ピザ",
+      "romaji": "piza",
+      "meaningEs": "pizza",
+      "acceptedMeaningsEs": [
+        "pizza"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.4",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4",
+        "F.05.8"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.pi",
+        "kana.za"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "comida horneada con masa y otros ingredientes.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.piza.1",
+          "ja": "ピザです。",
+          "reading": "ピザです。",
+          "segments": [
+            "ピザ",
+            "です。"
+          ],
+          "es": "Es pizza.",
+          "audioRef": "audio.n5.d01.example.piza"
+        }
+      ],
+      "audioRef": "audio.n5.d01.piza",
+      "source": {
+        "lexicon": "JMdict:1106620",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.raamen",
+      "lessonId": "batch.n5.d01.l07",
+      "lemma": "ラーメン",
+      "reading": "ラーメン",
+      "romaji": "raamen",
+      "meaningEs": "ramen",
+      "acceptedMeaningsEs": [
+        "ramen"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.4",
+        "F.13.5",
+        "F.13.6",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4",
+        "F.04.6",
+        "F.07.4",
+        "F.07.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.ra",
+        "kana.katakana.me",
+        "kana.katakana.n",
+        "word.f07.kohi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "plato de fideos servido en caldo.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.raamen.1",
+          "ja": "ラーメンです。",
+          "reading": "ラーメンです。",
+          "segments": [
+            "ラーメン",
+            "です。"
+          ],
+          "es": "Es ramen.",
+          "audioRef": "audio.n5.d01.example.raamen"
+        }
+      ],
+      "audioRef": "audio.n5.d01.raamen",
+      "source": {
+        "lexicon": "JMdict:1137720",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.kappu",
+      "lessonId": "batch.n5.d01.l08",
+      "lemma": "カップ",
+      "reading": "カップ",
+      "romaji": "kappu",
+      "meaningEs": "taza",
+      "acceptedMeaningsEs": [
+        "taza"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.3",
+        "F.13.5",
+        "F.13.6",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4",
+        "F.05.9",
+        "F.07.1",
+        "F.07.2"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.ka",
+        "kana.pu",
+        "word.f07.kitte"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Recipiente con asa que puede servir una bebida o una porción.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.kappu.1",
+          "ja": "カップです。",
+          "reading": "カップです。",
+          "segments": [
+            "カップ",
+            "です。"
+          ],
+          "es": "Es taza.",
+          "audioRef": "audio.n5.d01.example.kappu"
+        }
+      ],
+      "audioRef": "audio.n5.d01.kappu",
+      "source": {
+        "lexicon": "JMdict:1037670",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.koppu",
+      "lessonId": "batch.n5.d01.l08",
+      "lemma": "コップ",
+      "reading": "コップ",
+      "romaji": "koppu",
+      "meaningEs": "vaso",
+      "acceptedMeaningsEs": [
+        "vaso"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.3",
+        "F.13.5",
+        "F.13.6",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4",
+        "F.05.8",
+        "F.07.1",
+        "F.07.2"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.ko",
+        "kana.pu",
+        "word.f07.kitte"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "recipiente para beber, normalmente de vidrio.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.koppu.1",
+          "ja": "コップです。",
+          "reading": "コップです。",
+          "segments": [
+            "コップ",
+            "です。"
+          ],
+          "es": "Es vaso.",
+          "audioRef": "audio.n5.d01.example.koppu"
+        }
+      ],
+      "audioRef": "audio.n5.d01.koppu",
+      "source": {
+        "lexicon": "JMdict:1050390",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.naifu",
+      "lessonId": "batch.n5.d01.l08",
+      "lemma": "ナイフ",
+      "reading": "ナイフ",
+      "romaji": "naifu",
+      "meaningEs": "cuchillo",
+      "acceptedMeaningsEs": [
+        "cuchillo"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.3",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.2",
+        "F.04.4",
+        "F.04.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.na",
+        "kana.katakana.i",
+        "kana.katakana.fu"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "utensilio con hoja para cortar.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.naifu.1",
+          "ja": "ナイフです。",
+          "reading": "ナイフです。",
+          "segments": [
+            "ナイフ",
+            "です。"
+          ],
+          "es": "Es cuchillo.",
+          "audioRef": "audio.n5.d01.example.naifu"
+        }
+      ],
+      "audioRef": "audio.n5.d01.naifu",
+      "source": {
+        "lexicon": "JMdict:1089890",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.supuun",
+      "lessonId": "batch.n5.d01.l08",
+      "lemma": "スプーン",
+      "reading": "スプーン",
+      "romaji": "supuun",
+      "meaningEs": "cuchara",
+      "acceptedMeaningsEs": [
+        "cuchara"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.3",
+        "F.13.5",
+        "F.13.6",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4",
+        "F.04.5",
+        "F.07.4",
+        "F.07.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.su",
+        "kana.pu",
+        "kana.katakana.n",
+        "word.f07.kohi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "utensilio cóncavo para comer o servir.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.supuun.1",
+          "ja": "スプーンです。",
+          "reading": "スプーンです。",
+          "segments": [
+            "スプーン",
+            "です。"
+          ],
+          "es": "Es cuchara.",
+          "audioRef": "audio.n5.d01.example.supuun"
+        }
+      ],
+      "audioRef": "audio.n5.d01.supuun",
+      "source": {
+        "lexicon": "JMdict:1072590",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.oobun",
+      "lessonId": "batch.n5.d01.l08",
+      "lemma": "オーブン",
+      "reading": "オーブン",
+      "romaji": "oobun",
+      "meaningEs": "horno",
+      "acceptedMeaningsEs": [
+        "horno"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.3",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4",
+        "F.04.6",
+        "F.07.4",
+        "F.07.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.o",
+        "kana.bu",
+        "kana.katakana.n",
+        "word.f07.kohi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "aparato cerrado para cocinar con calor.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.oobun.1",
+          "ja": "オーブンです。",
+          "reading": "オーブンです。",
+          "segments": [
+            "オーブン",
+            "です。"
+          ],
+          "es": "Es horno.",
+          "audioRef": "audio.n5.d01.example.oobun"
+        }
+      ],
+      "audioRef": "audio.n5.d01.oobun",
+      "source": {
+        "lexicon": "JMdict:1032930",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.pasokon",
+      "lessonId": "batch.n5.d01.l09",
+      "lemma": "パソコン",
+      "reading": "パソコン",
+      "romaji": "pasokon",
+      "meaningEs": "ordenador personal",
+      "acceptedMeaningsEs": [
+        "ordenador personal",
+        "computadora personal",
+        "PC"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.2",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4",
+        "F.04.6",
+        "F.05.9",
+        "F.07.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.pa",
+        "kana.katakana.so",
+        "kana.katakana.ko",
+        "kana.katakana.n"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Dispositivo personal para trabajar, estudiar o navegar.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.pasokon.1",
+          "ja": "パソコンです。",
+          "reading": "パソコンです。",
+          "segments": [
+            "パソコン",
+            "です。"
+          ],
+          "es": "Es ordenador personal.",
+          "audioRef": "audio.n5.d01.example.pasokon"
+        }
+      ],
+      "audioRef": "audio.n5.d01.pasokon",
+      "source": {
+        "lexicon": "JMdict:1101570",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.sumaho",
+      "lessonId": "batch.n5.d01.l09",
+      "lemma": "スマホ",
+      "reading": "スマホ",
+      "romaji": "sumaho",
+      "meaningEs": "teléfono inteligente",
+      "acceptedMeaningsEs": [
+        "teléfono inteligente",
+        "smartphone"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.2",
+        "F.13.5",
+        "F.13.6",
+        "F.04.2",
+        "F.04.4",
+        "F.04.5",
+        "F.04.6",
+        "F.05.8",
+        "F.07.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.su",
+        "kana.katakana.ma",
+        "kana.katakana.ho"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Teléfono portátil con funciones de computadora.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.sumaho.1",
+          "ja": "スマホです。",
+          "reading": "スマホです。",
+          "segments": [
+            "スマホ",
+            "です。"
+          ],
+          "es": "Es teléfono inteligente.",
+          "audioRef": "audio.n5.d01.example.sumaho"
+        }
+      ],
+      "audioRef": "audio.n5.d01.sumaho",
+      "source": {
+        "lexicon": "JMdict:2641300",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.meeru",
+      "lessonId": "batch.n5.d01.l09",
+      "lemma": "メール",
+      "reading": "メール",
+      "romaji": "meeru",
+      "meaningEs": "correo electrónico",
+      "acceptedMeaningsEs": [
+        "correo electrónico",
+        "email",
+        "correo"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.2",
+        "F.13.5",
+        "F.13.6",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4",
+        "F.04.5",
+        "F.07.4",
+        "F.07.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.me",
+        "kana.katakana.ru",
+        "word.f07.kohi"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Mensaje enviado o recibido por correo digital.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.meeru.1",
+          "ja": "メールです。",
+          "reading": "メールです。",
+          "segments": [
+            "メール",
+            "です。"
+          ],
+          "es": "Es correo electrónico.",
+          "audioRef": "audio.n5.d01.example.meeru"
+        }
+      ],
+      "audioRef": "audio.n5.d01.meeru",
+      "source": {
+        "lexicon": "JMdict:1132620",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.intaanetto",
+      "lessonId": "batch.n5.d01.l09",
+      "lemma": "インターネット",
+      "reading": "インターネット",
+      "romaji": "intaanetto",
+      "meaningEs": "internet",
+      "acceptedMeaningsEs": [
+        "internet"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.2",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4",
+        "F.04.5",
+        "F.04.6",
+        "F.07.1",
+        "F.07.2",
+        "F.07.5"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.i",
+        "kana.katakana.n",
+        "kana.katakana.ta",
+        "kana.katakana.ne",
+        "kana.katakana.to",
+        "word.f07.kohi",
+        "word.f07.kitte"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "red mundial de comunicación digital.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.intaanetto.1",
+          "ja": "インターネットです。",
+          "reading": "インターネットです。",
+          "segments": [
+            "インターネット",
+            "です。"
+          ],
+          "es": "Es internet.",
+          "audioRef": "audio.n5.d01.example.intaanetto"
+        }
+      ],
+      "audioRef": "audio.n5.d01.intaanetto",
+      "source": {
+        "lexicon": "JMdict:1022880",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
+      }
+    },
+    {
+      "id": "word.n5.d01.apuri",
+      "lessonId": "batch.n5.d01.l09",
+      "lemma": "アプリ",
+      "reading": "アプリ",
+      "romaji": "apuri",
+      "meaningEs": "aplicación",
+      "acceptedMeaningsEs": [
+        "aplicación",
+        "app"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.24.2",
+        "F.13.5",
+        "F.13.6",
+        "F.04.1",
+        "F.04.2",
+        "F.04.3",
+        "F.04.4"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.katakana.a",
+        "kana.pu",
+        "kana.katakana.ri"
+      ],
+      "registerBand": "funcional-n5",
+      "contextNoteEs": "Programa instalado en un dispositivo.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d01.apuri.1",
+          "ja": "アプリです。",
+          "reading": "アプリです。",
+          "segments": [
+            "アプリ",
+            "です。"
+          ],
+          "es": "Es aplicación.",
+          "audioRef": "audio.n5.d01.example.apuri"
+        }
+      ],
+      "audioRef": "audio.n5.d01.apuri",
+      "source": {
+        "lexicon": "JMdict:1018190",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema cotejado con el identificador de JMdict; ejemplo original; revisión humana de japonés y alcance pendiente."
       }
     }
   ]

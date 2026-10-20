@@ -1,5 +1,7 @@
 # Shirube: estado, secuencia de entrega y cambio de chat
 
+2026-10-20 — D01 (M) cerrado en `validado`: 50 lemas, 4 patrones, 9 lecciones y 10 portadas propias de unidad/lecciones; validación, `check:covers`, `check:media`, `check:lesson-payloads`, `build:ui`, build completo y muestra de cinco lecciones en navegador pasan. `metrics.mjs`: 112 lemas (79 N5), 0 kanji (0/84), 104 patrones (87 N5), 114/58 lecciones curriculares/repaso, 824 tareas, 128/169 portadas (75,7 %), 0/112 lemas con audio disponible, 0 % revisión humana y 196.290/204.800 bytes gzip. Hoja D01 inspeccionada; audio sigue planeado y 41 portadas base siguen pendientes justificadas; sigue D02.
+
 2026-10-19 — VIS-01 base (M) cerrado: 87 cubiertas propias nuevas para Fundamentos, katakana, yōon, F.07/F.12 y lecciones nominales/de comunicación; métricas `metrics.mjs`: 82 lemas (49 N5), 0 kanji (0/84), 102 patrones (85 N5), 108 lecciones curriculares/58 repasos, 628 tareas, 122/163 portadas (74,8 %), 0 % audio y 0 % revisión humana. Checks focales y `npm run build` pasan; entrada inicial 190.702/204.800 bytes gzip. 41 cubiertas siguen `pending` por falta de referentes, contenido suficiente o composición distinta. Hoja `fundamentos-base.png` inspeccionada; siguiente D01.
 
 2026-10-19 — Fase 0 cerrada: siete commits temáticos, árbol limpio y 0 artefactos ignorados indexados; copias locales conservadas. `npm run build` pasó (179.646/204.800 bytes gzip; margen 25.154). F2-T2 (L) empieza según autorización del usuario; ver [estado vigente](estado-actual.md) y [tareas](plan-maestro/fase-2-tareas.md).

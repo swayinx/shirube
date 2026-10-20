@@ -842,6 +842,60 @@
         "チケット"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d01.sokuon.listening.pattern",
+      "itemId": "pat.n5.d01.sokuon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.sokuon.listening-comprehension",
+      "audioRef": "audio.n5.d01.pattern.sokuon",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el patrón y escribe qué expresa en español.",
+      "acceptedAnswers": [
+        "La pequeña ッ representa una mora de cierre antes de la consonante siguiente en préstamos como チケット y サンドイッチ."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d01.sokuon.listening.example.ex.pat.n5.d01.sokuon.1",
+      "itemId": "pat.n5.d01.sokuon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.sokuon.listening-comprehension",
+      "audioRef": "audio.n5.d01.pattern.sokuon.example.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es boleto o entrada."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d01.sokuon.listening.example.ex.pat.n5.d01.sokuon.2",
+      "itemId": "pat.n5.d01.sokuon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.sokuon.listening-comprehension",
+      "audioRef": "audio.n5.d01.pattern.sokuon.example.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es sándwich."
+      ],
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1326,6 +1380,26 @@
         "status": "draft",
         "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
       }
+    },
+    {
+      "id": "obj.pat.n5.d01.sokuon.listening-comprehension",
+      "itemId": "pat.n5.d01.sokuon",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d01.sokuon.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de カタカナ語の促音「ッ」 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1489,19 +1563,21 @@
           {
             "id": "ex.pat.n5.d01.sokuon.1",
             "itemId": "pat.n5.d01.sokuon",
-            "context": "チケット",
-            "note": "boleto o entrada",
+            "context": "チケットです。",
+            "note": "Es boleto o entrada.",
             "segments": [
-              "チケット"
+              "チケット",
+              "です。"
             ]
           },
           {
             "id": "ex.pat.n5.d01.sokuon.2",
             "itemId": "pat.n5.d01.sokuon",
-            "context": "サンドイッチ",
-            "note": "sándwich",
+            "context": "サンドイッチです。",
+            "note": "Es sándwich.",
             "segments": [
-              "サンドイッチ"
+              "サンドイッチ",
+              "です。"
             ]
           }
         ]

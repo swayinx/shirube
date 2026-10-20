@@ -1,0 +1,1154 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d01.l06",
+  "lessonContent": {
+    "intro": "Observa cómo aparecen las bebidas y las cafeterías en menús y rótulos.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d01.juusu",
+      "form": "ジュース",
+      "reading": "ジュース",
+      "meaning": "zumo",
+      "meanings": [
+        "zumo",
+        "jugo"
+      ],
+      "context": "Bebida sin alcohol que se ofrece en envases o cartas.",
+      "source": "JMdict:1065950 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.wain",
+      "form": "ワイン",
+      "reading": "ワイン",
+      "meaning": "vino",
+      "meanings": [
+        "vino"
+      ],
+      "context": "bebida alcohólica hecha de uva.",
+      "source": "JMdict:1148850 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.koohii-shoppu",
+      "form": "コーヒーショップ",
+      "reading": "コーヒーショップ",
+      "meaning": "cafetería",
+      "meanings": [
+        "cafetería",
+        "café"
+      ],
+      "context": "Establecimiento donde se sirven café y otras bebidas.",
+      "source": "JMdict:1049190 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.koora",
+      "form": "コーラ",
+      "reading": "コーラ",
+      "meaning": "refresco de cola",
+      "meanings": [
+        "refresco de cola",
+        "cola"
+      ],
+      "context": "Refresco con sabor a cola.",
+      "source": "JMdict:1049330 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.kokoa",
+      "form": "ココア",
+      "reading": "ココア",
+      "meaning": "cacao",
+      "meanings": [
+        "cacao",
+        "chocolate caliente"
+      ],
+      "context": "Bebida de cacao, servida fría o caliente.",
+      "source": "JMdict:1050010 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d01.juusu.meaning.guided",
+      "itemId": "word.n5.d01.juusu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.juusu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa ジュース y escribe su significado.",
+      "stimulus": "ジュース",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.juusu.meaning.isolated",
+      "itemId": "word.n5.d01.juusu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.juusu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ジュース.",
+      "stimulus": "ジュース",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.juusu.meaning.context",
+      "itemId": "word.n5.d01.juusu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.juusu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "ジュースです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.juusu.form.gloss",
+      "itemId": "word.n5.d01.juusu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.juusu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "zumo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.juusu.form.context",
+      "itemId": "word.n5.d01.juusu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.juusu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "ジュースです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.juusu.listening.word",
+      "itemId": "word.n5.d01.juusu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.juusu.listening-comprehension",
+      "audioRef": "audio.n5.d01.juusu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "zumo",
+        "jugo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.juusu.listening.example.ex.word.n5.d01.juusu.1",
+      "itemId": "word.n5.d01.juusu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.juusu.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.juusu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es zumo."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.wain.meaning.guided",
+      "itemId": "word.n5.d01.wain",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.wain.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa ワイン y escribe su significado.",
+      "stimulus": "ワイン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.wain.meaning.isolated",
+      "itemId": "word.n5.d01.wain",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.wain.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ワイン.",
+      "stimulus": "ワイン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.wain.meaning.context",
+      "itemId": "word.n5.d01.wain",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.wain.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "ワインです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.wain.form.gloss",
+      "itemId": "word.n5.d01.wain",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.wain.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "vino",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.wain.form.context",
+      "itemId": "word.n5.d01.wain",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.wain.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "ワインです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.wain.listening.word",
+      "itemId": "word.n5.d01.wain",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.wain.listening-comprehension",
+      "audioRef": "audio.n5.d01.wain",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "vino"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.wain.listening.example.ex.word.n5.d01.wain.1",
+      "itemId": "word.n5.d01.wain",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.wain.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.wain",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es vino."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koohii-shoppu.meaning.guided",
+      "itemId": "word.n5.d01.koohii-shoppu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.koohii-shoppu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa コーヒーショップ y escribe su significado.",
+      "stimulus": "コーヒーショップ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koohii-shoppu.meaning.isolated",
+      "itemId": "word.n5.d01.koohii-shoppu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koohii-shoppu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de コーヒーショップ.",
+      "stimulus": "コーヒーショップ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koohii-shoppu.meaning.context",
+      "itemId": "word.n5.d01.koohii-shoppu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koohii-shoppu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "コーヒーショップです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koohii-shoppu.form.gloss",
+      "itemId": "word.n5.d01.koohii-shoppu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koohii-shoppu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cafetería",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koohii-shoppu.form.context",
+      "itemId": "word.n5.d01.koohii-shoppu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koohii-shoppu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "コーヒーショップです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koohii-shoppu.listening.word",
+      "itemId": "word.n5.d01.koohii-shoppu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koohii-shoppu.listening-comprehension",
+      "audioRef": "audio.n5.d01.koohii-shoppu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cafetería",
+        "café"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koohii-shoppu.listening.example.ex.word.n5.d01.koohii-shoppu.1",
+      "itemId": "word.n5.d01.koohii-shoppu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koohii-shoppu.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.koohii-shoppu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es cafetería."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koora.meaning.guided",
+      "itemId": "word.n5.d01.koora",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.koora.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa コーラ y escribe su significado.",
+      "stimulus": "コーラ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koora.meaning.isolated",
+      "itemId": "word.n5.d01.koora",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koora.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de コーラ.",
+      "stimulus": "コーラ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koora.meaning.context",
+      "itemId": "word.n5.d01.koora",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koora.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "コーラです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koora.form.gloss",
+      "itemId": "word.n5.d01.koora",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koora.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "refresco de cola",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koora.form.context",
+      "itemId": "word.n5.d01.koora",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koora.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "コーラです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koora.listening.word",
+      "itemId": "word.n5.d01.koora",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koora.listening-comprehension",
+      "audioRef": "audio.n5.d01.koora",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "refresco de cola",
+        "cola"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koora.listening.example.ex.word.n5.d01.koora.1",
+      "itemId": "word.n5.d01.koora",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koora.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.koora",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es refresco de cola."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.kokoa.meaning.guided",
+      "itemId": "word.n5.d01.kokoa",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.kokoa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa ココア y escribe su significado.",
+      "stimulus": "ココア",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.kokoa.meaning.isolated",
+      "itemId": "word.n5.d01.kokoa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.kokoa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ココア.",
+      "stimulus": "ココア",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.kokoa.meaning.context",
+      "itemId": "word.n5.d01.kokoa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.kokoa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "ココアです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.kokoa.form.gloss",
+      "itemId": "word.n5.d01.kokoa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.kokoa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cacao",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.kokoa.form.context",
+      "itemId": "word.n5.d01.kokoa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.kokoa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "ココアです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.kokoa.listening.word",
+      "itemId": "word.n5.d01.kokoa",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.kokoa.listening-comprehension",
+      "audioRef": "audio.n5.d01.kokoa",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cacao",
+        "chocolate caliente"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.kokoa.listening.example.ex.word.n5.d01.kokoa.1",
+      "itemId": "word.n5.d01.kokoa",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.kokoa.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.kokoa",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es cacao."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d01.juusu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.juusu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ju.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ju antes de word.n5.d01.juusu."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.su antes de word.n5.d01.juusu."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.juusu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.juusu.written-form-production",
+      "itemId": "word.n5.d01.juusu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.juusu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ジュース antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.juusu.listening-comprehension",
+      "itemId": "word.n5.d01.juusu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.juusu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de ジュース antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.wain.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.wain",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.wa antes de word.n5.d01.wain."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.i antes de word.n5.d01.wain."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.n antes de word.n5.d01.wain."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.wain.written-form-production",
+      "itemId": "word.n5.d01.wain",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.wain.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ワイン antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.wain.listening-comprehension",
+      "itemId": "word.n5.d01.wain",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.wain.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de ワイン antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.koohii-shoppu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.koohii-shoppu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ko antes de word.n5.d01.koohii-shoppu."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.hi antes de word.n5.d01.koohii-shoppu."
+        },
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n5.d01.koohii-shoppu."
+        },
+        {
+          "objectiveId": "obj.kana.pu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pu antes de word.n5.d01.koohii-shoppu."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.koohii-shoppu."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n5.d01.koohii-shoppu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.koohii-shoppu.written-form-production",
+      "itemId": "word.n5.d01.koohii-shoppu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.koohii-shoppu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de コーヒーショップ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.koohii-shoppu.listening-comprehension",
+      "itemId": "word.n5.d01.koohii-shoppu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.koohii-shoppu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de コーヒーショップ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.koora.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.koora",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ko antes de word.n5.d01.koora."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ra antes de word.n5.d01.koora."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.koora."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.koora.written-form-production",
+      "itemId": "word.n5.d01.koora",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.koora.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de コーラ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.koora.listening-comprehension",
+      "itemId": "word.n5.d01.koora",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.koora.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de コーラ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.kokoa.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.kokoa",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ko antes de word.n5.d01.kokoa."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.a antes de word.n5.d01.kokoa."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.kokoa.written-form-production",
+      "itemId": "word.n5.d01.kokoa",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.kokoa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ココア antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.kokoa.listening-comprehension",
+      "itemId": "word.n5.d01.kokoa",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.kokoa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de ココア antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d01.l06",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1065950",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para ジュース; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ワイン; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para コーヒーショップ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para コーラ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ココア; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d01.l06.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Bebida sin alcohol que se ofrece en envases o cartas.",
+          "bebida alcohólica hecha de uva.",
+          "Establecimiento donde se sirven café y otras bebidas."
+        ],
+        "itemIds": [
+          "word.n5.d01.juusu",
+          "word.n5.d01.wain",
+          "word.n5.d01.koohii-shoppu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d01.juusu.lexical-meaning-retrieval",
+          "obj.word.n5.d01.juusu.written-form-production",
+          "obj.word.n5.d01.juusu.listening-comprehension",
+          "obj.word.n5.d01.wain.lexical-meaning-retrieval",
+          "obj.word.n5.d01.wain.written-form-production",
+          "obj.word.n5.d01.wain.listening-comprehension",
+          "obj.word.n5.d01.koohii-shoppu.lexical-meaning-retrieval",
+          "obj.word.n5.d01.koohii-shoppu.written-form-production",
+          "obj.word.n5.d01.koohii-shoppu.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d01.juusu.1",
+            "itemId": "word.n5.d01.juusu",
+            "context": "ジュースです。",
+            "note": "Es zumo.",
+            "segments": [
+              "ジュース",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.wain.1",
+            "itemId": "word.n5.d01.wain",
+            "context": "ワインです。",
+            "note": "Es vino.",
+            "segments": [
+              "ワイン",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.koohii-shoppu.1",
+            "itemId": "word.n5.d01.koohii-shoppu",
+            "context": "コーヒーショップです。",
+            "note": "Es cafetería.",
+            "segments": [
+              "コーヒーショップ",
+              "です。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d01.l06.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Refresco con sabor a cola.",
+          "Bebida de cacao, servida fría o caliente."
+        ],
+        "itemIds": [
+          "word.n5.d01.koora",
+          "word.n5.d01.kokoa"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d01.koora.lexical-meaning-retrieval",
+          "obj.word.n5.d01.koora.written-form-production",
+          "obj.word.n5.d01.koora.listening-comprehension",
+          "obj.word.n5.d01.kokoa.lexical-meaning-retrieval",
+          "obj.word.n5.d01.kokoa.written-form-production",
+          "obj.word.n5.d01.kokoa.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d01.koora.1",
+            "itemId": "word.n5.d01.koora",
+            "context": "コーラです。",
+            "note": "Es refresco de cola.",
+            "segments": [
+              "コーラ",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.kokoa.1",
+            "itemId": "word.n5.d01.kokoa",
+            "context": "ココアです。",
+            "note": "Es cacao.",
+            "segments": [
+              "ココア",
+              "です。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

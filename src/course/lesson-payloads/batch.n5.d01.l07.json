@@ -1,0 +1,1356 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d01.l07",
+  "lessonContent": {
+    "intro": "Identifica préstamos de comida en cartas, envases y conversaciones.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d01.karee",
+      "form": "カレー",
+      "reading": "カレー",
+      "meaning": "curry",
+      "meanings": [
+        "curry"
+      ],
+      "context": "plato de curry, a menudo servido con arroz.",
+      "source": "JMdict:1039140 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.banana",
+      "form": "バナナ",
+      "reading": "バナナ",
+      "meaning": "banana",
+      "meanings": [
+        "banana",
+        "plátano"
+      ],
+      "context": "Fruta alargada que suele venderse por unidad.",
+      "source": "JMdict:1099420 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.hanbaagaa",
+      "form": "ハンバーガー",
+      "reading": "ハンバーガー",
+      "meaning": "hamburguesa",
+      "meanings": [
+        "hamburguesa"
+      ],
+      "context": "sándwich de carne picada en un pan redondo.",
+      "source": "JMdict:1096860 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.piza",
+      "form": "ピザ",
+      "reading": "ピザ",
+      "meaning": "pizza",
+      "meanings": [
+        "pizza"
+      ],
+      "context": "comida horneada con masa y otros ingredientes.",
+      "source": "JMdict:1106620 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.raamen",
+      "form": "ラーメン",
+      "reading": "ラーメン",
+      "meaning": "ramen",
+      "meanings": [
+        "ramen"
+      ],
+      "context": "plato de fideos servido en caldo.",
+      "source": "JMdict:1137720 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "pat.n5.d01.katakana-yoon",
+      "form": "Yōon estándar en préstamos escritos en katakana",
+      "reading": "カタカナのようおん",
+      "meaning": "Las combinaciones de katakana con ャ, ュ o ョ pequeñas representan una mora, como シャ en シャワー y ジュ en ジュース.",
+      "context": "Una base de la fila イ seguida de ャ/ュ/ョ pequeñas se lee como una combinación; no equivale a escribir una ヤ/ユ/ヨ de tamaño normal.",
+      "source": "temario-01-fundamentos.md#F-06",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d01.karee.meaning.guided",
+      "itemId": "word.n5.d01.karee",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.karee.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa カレー y escribe su significado.",
+      "stimulus": "カレー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.karee.meaning.isolated",
+      "itemId": "word.n5.d01.karee",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.karee.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de カレー.",
+      "stimulus": "カレー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.karee.meaning.context",
+      "itemId": "word.n5.d01.karee",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.karee.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "カレーです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.karee.form.gloss",
+      "itemId": "word.n5.d01.karee",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.karee.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "curry",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.karee.form.context",
+      "itemId": "word.n5.d01.karee",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.karee.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "カレーです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.karee.listening.word",
+      "itemId": "word.n5.d01.karee",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.karee.listening-comprehension",
+      "audioRef": "audio.n5.d01.karee",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "curry"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.karee.listening.example.ex.word.n5.d01.karee.1",
+      "itemId": "word.n5.d01.karee",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.karee.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.karee",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es curry."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.banana.meaning.guided",
+      "itemId": "word.n5.d01.banana",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.banana.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa バナナ y escribe su significado.",
+      "stimulus": "バナナ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.banana.meaning.isolated",
+      "itemId": "word.n5.d01.banana",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.banana.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de バナナ.",
+      "stimulus": "バナナ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.banana.meaning.context",
+      "itemId": "word.n5.d01.banana",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.banana.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "バナナです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.banana.form.gloss",
+      "itemId": "word.n5.d01.banana",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.banana.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "banana",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.banana.form.context",
+      "itemId": "word.n5.d01.banana",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.banana.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "バナナです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.banana.listening.word",
+      "itemId": "word.n5.d01.banana",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.banana.listening-comprehension",
+      "audioRef": "audio.n5.d01.banana",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "banana",
+        "plátano"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.banana.listening.example.ex.word.n5.d01.banana.1",
+      "itemId": "word.n5.d01.banana",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.banana.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.banana",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es banana."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.hanbaagaa.meaning.guided",
+      "itemId": "word.n5.d01.hanbaagaa",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.hanbaagaa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa ハンバーガー y escribe su significado.",
+      "stimulus": "ハンバーガー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.hanbaagaa.meaning.isolated",
+      "itemId": "word.n5.d01.hanbaagaa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.hanbaagaa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ハンバーガー.",
+      "stimulus": "ハンバーガー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.hanbaagaa.meaning.context",
+      "itemId": "word.n5.d01.hanbaagaa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.hanbaagaa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "ハンバーガーです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.hanbaagaa.form.gloss",
+      "itemId": "word.n5.d01.hanbaagaa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.hanbaagaa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "hamburguesa",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.hanbaagaa.form.context",
+      "itemId": "word.n5.d01.hanbaagaa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.hanbaagaa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "ハンバーガーです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.hanbaagaa.listening.word",
+      "itemId": "word.n5.d01.hanbaagaa",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.hanbaagaa.listening-comprehension",
+      "audioRef": "audio.n5.d01.hanbaagaa",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "hamburguesa"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.hanbaagaa.listening.example.ex.word.n5.d01.hanbaagaa.1",
+      "itemId": "word.n5.d01.hanbaagaa",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.hanbaagaa.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.hanbaagaa",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es hamburguesa."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.piza.meaning.guided",
+      "itemId": "word.n5.d01.piza",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.piza.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa ピザ y escribe su significado.",
+      "stimulus": "ピザ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.piza.meaning.isolated",
+      "itemId": "word.n5.d01.piza",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.piza.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ピザ.",
+      "stimulus": "ピザ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.piza.meaning.context",
+      "itemId": "word.n5.d01.piza",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.piza.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "ピザです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.piza.form.gloss",
+      "itemId": "word.n5.d01.piza",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.piza.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "pizza",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.piza.form.context",
+      "itemId": "word.n5.d01.piza",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.piza.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "ピザです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.piza.listening.word",
+      "itemId": "word.n5.d01.piza",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.piza.listening-comprehension",
+      "audioRef": "audio.n5.d01.piza",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "pizza"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.piza.listening.example.ex.word.n5.d01.piza.1",
+      "itemId": "word.n5.d01.piza",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.piza.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.piza",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es pizza."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.raamen.meaning.guided",
+      "itemId": "word.n5.d01.raamen",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.raamen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa ラーメン y escribe su significado.",
+      "stimulus": "ラーメン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.raamen.meaning.isolated",
+      "itemId": "word.n5.d01.raamen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.raamen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ラーメン.",
+      "stimulus": "ラーメン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.raamen.meaning.context",
+      "itemId": "word.n5.d01.raamen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.raamen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "ラーメンです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.raamen.form.gloss",
+      "itemId": "word.n5.d01.raamen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.raamen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "ramen",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.raamen.form.context",
+      "itemId": "word.n5.d01.raamen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.raamen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "ラーメンです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.raamen.listening.word",
+      "itemId": "word.n5.d01.raamen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.raamen.listening-comprehension",
+      "audioRef": "audio.n5.d01.raamen",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "ramen"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.raamen.listening.example.ex.word.n5.d01.raamen.1",
+      "itemId": "word.n5.d01.raamen",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.raamen.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.raamen",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es ramen."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d01.katakana-yoon.guided",
+      "itemId": "pat.n5.d01.katakana-yoon",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n5.d01.katakana-yoon.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en katakana «ducha».",
+      "stimulus": "ducha",
+      "acceptedAnswers": [
+        "シャワー"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d01.katakana-yoon.independent.1",
+      "itemId": "pat.n5.d01.katakana-yoon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.katakana-yoon.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en katakana «zumo».",
+      "stimulus": "zumo",
+      "acceptedAnswers": [
+        "ジュース"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d01.katakana-yoon.independent.2",
+      "itemId": "pat.n5.d01.katakana-yoon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.katakana-yoon.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué kana pequeña aparece en シャワー para formar el sonido «sha»?",
+      "stimulus": "シャワー",
+      "acceptedAnswers": [
+        "ャ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d01.katakana-yoon.listening.pattern",
+      "itemId": "pat.n5.d01.katakana-yoon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.katakana-yoon.listening-comprehension",
+      "audioRef": "audio.n5.d01.pattern.katakana-yoon",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el patrón y escribe qué expresa en español.",
+      "acceptedAnswers": [
+        "Las combinaciones de katakana con ャ, ュ o ョ pequeñas representan una mora, como シャ en シャワー y ジュ en ジュース."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d01.katakana-yoon.listening.example.ex.pat.n5.d01.katakana-yoon.1",
+      "itemId": "pat.n5.d01.katakana-yoon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.katakana-yoon.listening-comprehension",
+      "audioRef": "audio.n5.d01.pattern.katakana-yoon.example.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es una ducha."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d01.katakana-yoon.listening.example.ex.pat.n5.d01.katakana-yoon.2",
+      "itemId": "pat.n5.d01.katakana-yoon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.katakana-yoon.listening-comprehension",
+      "audioRef": "audio.n5.d01.pattern.katakana-yoon.example.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es un zumo."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d01.karee.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.karee",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ka antes de word.n5.d01.karee."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.re antes de word.n5.d01.karee."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.karee."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.karee.written-form-production",
+      "itemId": "word.n5.d01.karee",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.karee.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de カレー antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.karee.listening-comprehension",
+      "itemId": "word.n5.d01.karee",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.karee.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de カレー antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.banana.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.banana",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n5.d01.banana."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.na antes de word.n5.d01.banana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.banana.written-form-production",
+      "itemId": "word.n5.d01.banana",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.banana.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de バナナ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.banana.listening-comprehension",
+      "itemId": "word.n5.d01.banana",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.banana.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de バナナ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.hanbaagaa.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.hanbaagaa",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ha antes de word.n5.d01.hanbaagaa."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.n antes de word.n5.d01.hanbaagaa."
+        },
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n5.d01.hanbaagaa."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d01.hanbaagaa."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.hanbaagaa."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.hanbaagaa.written-form-production",
+      "itemId": "word.n5.d01.hanbaagaa",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.hanbaagaa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ハンバーガー antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.hanbaagaa.listening-comprehension",
+      "itemId": "word.n5.d01.hanbaagaa",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.hanbaagaa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de ハンバーガー antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.piza.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.piza",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.pi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pi antes de word.n5.d01.piza."
+        },
+        {
+          "objectiveId": "obj.kana.za.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.za antes de word.n5.d01.piza."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.piza.written-form-production",
+      "itemId": "word.n5.d01.piza",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.piza.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ピザ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.piza.listening-comprehension",
+      "itemId": "word.n5.d01.piza",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.piza.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de ピザ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.raamen.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.raamen",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ra antes de word.n5.d01.raamen."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.me antes de word.n5.d01.raamen."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.n antes de word.n5.d01.raamen."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.raamen."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.raamen.written-form-production",
+      "itemId": "word.n5.d01.raamen",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.raamen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ラーメン antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.raamen.listening-comprehension",
+      "itemId": "word.n5.d01.raamen",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.raamen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de ラーメン antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d01.katakana-yoon.written-structure-retrieval",
+      "itemId": "pat.n5.d01.katakana-yoon",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.shawaa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d01.shawaa antes de pat.n5.d01.katakana-yoon."
+        },
+        {
+          "objectiveId": "obj.word.n5.d01.juusu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d01.juusu antes de pat.n5.d01.katakana-yoon."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d01.katakana-yoon.listening-comprehension",
+      "itemId": "pat.n5.d01.katakana-yoon",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d01.katakana-yoon.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de Yōon estándar en préstamos escritos en katakana antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d01.l07",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1039140",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para カレー; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para バナナ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ハンバーガー; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ピザ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ラーメン; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      },
+      {
+        "id": "source.content.8d3e27c3f867",
+        "title": "temario-01-fundamentos.md#F-06",
+        "url": "temario-01-fundamentos.md#F-06",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n5.d01.katakana-yoon; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d01.l07.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "plato de curry, a menudo servido con arroz.",
+          "Fruta alargada que suele venderse por unidad.",
+          "sándwich de carne picada en un pan redondo."
+        ],
+        "itemIds": [
+          "word.n5.d01.karee",
+          "word.n5.d01.banana",
+          "word.n5.d01.hanbaagaa"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d01.karee.lexical-meaning-retrieval",
+          "obj.word.n5.d01.karee.written-form-production",
+          "obj.word.n5.d01.karee.listening-comprehension",
+          "obj.word.n5.d01.banana.lexical-meaning-retrieval",
+          "obj.word.n5.d01.banana.written-form-production",
+          "obj.word.n5.d01.banana.listening-comprehension",
+          "obj.word.n5.d01.hanbaagaa.lexical-meaning-retrieval",
+          "obj.word.n5.d01.hanbaagaa.written-form-production",
+          "obj.word.n5.d01.hanbaagaa.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d01.karee.1",
+            "itemId": "word.n5.d01.karee",
+            "context": "カレーです。",
+            "note": "Es curry.",
+            "segments": [
+              "カレー",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.banana.1",
+            "itemId": "word.n5.d01.banana",
+            "context": "バナナです。",
+            "note": "Es banana.",
+            "segments": [
+              "バナナ",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.hanbaagaa.1",
+            "itemId": "word.n5.d01.hanbaagaa",
+            "context": "ハンバーガーです。",
+            "note": "Es hamburguesa.",
+            "segments": [
+              "ハンバーガー",
+              "です。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d01.l07.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "comida horneada con masa y otros ingredientes.",
+          "plato de fideos servido en caldo."
+        ],
+        "itemIds": [
+          "word.n5.d01.piza",
+          "word.n5.d01.raamen"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d01.piza.lexical-meaning-retrieval",
+          "obj.word.n5.d01.piza.written-form-production",
+          "obj.word.n5.d01.piza.listening-comprehension",
+          "obj.word.n5.d01.raamen.lexical-meaning-retrieval",
+          "obj.word.n5.d01.raamen.written-form-production",
+          "obj.word.n5.d01.raamen.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d01.piza.1",
+            "itemId": "word.n5.d01.piza",
+            "context": "ピザです。",
+            "note": "Es pizza.",
+            "segments": [
+              "ピザ",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.raamen.1",
+            "itemId": "word.n5.d01.raamen",
+            "context": "ラーメンです。",
+            "note": "Es ramen.",
+            "segments": [
+              "ラーメン",
+              "です。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d01.l07.grammar.pat.n5.d01.katakana-yoon",
+        "kind": "explanation",
+        "title": "Yōon estándar en préstamos escritos en katakana",
+        "paragraphs": [
+          "En シャワー, シャ combina シ con una ャ pequeña.",
+          "En ジュース, ジュ combina ジ con una ュ pequeña; la secuencia completa se lee por moras.",
+          "El tamaño pequeño de ャ/ュ/ョ forma parte de la escritura; no lo sustituyas por ヤ/ユ/ヨ grandes."
+        ],
+        "itemIds": [
+          "pat.n5.d01.katakana-yoon"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n5.d01.katakana-yoon.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n5.d01.katakana-yoon.1",
+            "itemId": "pat.n5.d01.katakana-yoon",
+            "context": "シャワーです。",
+            "note": "Es una ducha.",
+            "segments": [
+              "シャワー",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.pat.n5.d01.katakana-yoon.2",
+            "itemId": "pat.n5.d01.katakana-yoon",
+            "context": "ジュースです。",
+            "note": "Es un zumo.",
+            "segments": [
+              "ジュース",
+              "です。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

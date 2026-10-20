@@ -98,6 +98,11 @@ try {
   assert.equal(catalog.lessons[153].id, 'review.unit.ud.n5.time-agenda', 'prefijo previo append-only');
   assert.deepEqual(catalog.lessons.slice(154, 158).map(lesson => lesson.id), projectedLessons.map(lesson => lesson.id));
   assert.equal(catalog.lessons[158].id, 'review.unit.ud.n5.counters');
-  assert.deepEqual(catalog.lessons.slice(162, 166).map(lesson => lesson.id), ['batch.n5.d01.l01','batch.n5.d01.l02','batch.n5.d01.l03','review.unit.ud.n5.d01.katakana-usos'], 'el lote D01 se anexa tras el prefijo integrado');
+  assert.deepEqual(catalog.lessons.slice(162, 171).map(lesson => lesson.id), [
+    'batch.n5.d01.l01','batch.n5.d01.l02','batch.n5.d01.l03',
+    'batch.n5.d01.l04','batch.n5.d01.l05','batch.n5.d01.l06',
+    'batch.n5.d01.l07','batch.n5.d01.l08','batch.n5.d01.l09',
+  ], 'las nueve lecciones D01 se anexan tras el prefijo integrado');
+  assert.equal(catalog.lessons[171].id, 'review.unit.ud.n5.d01.katakana-usos', 'el repaso D01 sigue a sus nueve lecciones');
 } finally { await server.close(); }
 console.log('N5 counters integrado: OK (4 IDs; 15 tareas; 14 objetivos únicos; 5 negativos; catálogo, kana canónico, gates y payload lazy).');
