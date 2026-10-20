@@ -1,18 +1,30 @@
 # PERF-01 · Índice didáctico ligero y carga de contenido
 
-**Estado vigente, G1.1 comprobada (2026-10-20):** `level-shards` divide catálogo,
-enseñanza, medios y requisitos entre `F`–`N1`; los seis shards y el manifiesto se
-hidratan completos al importar `course-shards.ts`, antes de poder llamar
-`bootstrap()` o `decodeSession()`. La API de curso sigue síncrona y el ensamblado
-conserva las 288 posiciones de `lessons[]`/Session v1. `check:level-shards` mide
-221.407 B gzip total; el mayor, N5, 149.043 B de 153.600. Los mapas compartidos
-por ID y los índices por snapshot Session permiten ruta, Inicio y repaso en
-**146,2 ms combinados** en la medición de cierre con 10.000 ítems, 1.400
-lecciones y 20.000 intentos. El build deja la entrada estática en
-**69.144/204.800 B gzip**; G1.1 y sus checks
-quedan documentados en [la ejecución](../plan-maestro/ejecucion-g1.md). G1.2 no
-iniciada. La medida histórica de primera apertura (273.616 B gzip en G0) cubría
-otro grafo y no se suma al presupuesto estático.
+**Estado vigente, G1.2 cerrada (2026-10-20):** el índice de disposición cubre
+1.444 IDs F–N1 y 160 IDs T, y el verificador rechaza IDs duplicados, referencias
+rotas y ciclos. La ruta separa unidades por nivel, renderiza el nivel abierto y
+mantiene “Continuar” visible con su estado de disponibilidad. `npm run build` y
+`build:ui` pasan; la entrada estática mide **69.125/204.800 B gzip**.
+`node scripts/check-perf.mjs` midió **41,8 ms combinados** (ruta 11,7; Inicio
+3,2; repaso 26,9; 10.000 ítems, 1.400 lecciones y 20.000 intentos); el build
+integrado midió 39,8 ms. `check:level-shards` mide 221.630 B gzip iniciales, con
+N5 como shard mayor en 149.172 B. Session v1 conserva sus 288 posiciones y los
+datos históricos. La muestra del navegador recorrió F/N5/N4 por teclado; la
+escucha secuencial y la respuesta abierta se probaron en un montaje aislado de
+las tareas reales de D12, porque su ruta sigue bloqueada por prerrequisitos.
+Vite conserva los avisos de chunks >500 kB y del import dinámico ineficaz de
+`src/course/lesson-payloads/index.json`; no afectan al presupuesto de entrada.
+G1.2 y sus límites quedan en [su ejecución](../plan-maestro/ejecucion-g1-2.md).
+La medida histórica de primera apertura (273.616 B gzip en G0) cubría otro grafo
+y no se suma al presupuesto estático.
+
+**G1.1 histórico (2026-10-20):** `level-shards` divide catálogo, enseñanza,
+medios y requisitos entre `F`–`N1`; los seis shards se hidratan completos al
+importar `course-shards.ts`, antes de `bootstrap()` o `decodeSession()`. La API
+de curso sigue síncrona y el ensamblado conserva el orden Session v1. Los mapas
+por ID e índices por snapshot dieron 146,2 ms combinados en la medición de cierre.
+La ejecución original está documentada en
+[G1.1](../plan-maestro/ejecucion-g1.md).
 
 **Corte histórico (2026-10-19, F2-T9 y F2-T8 completadas):** el índice estaba en esquema 6.
 El build de cierre de Fase 2 mide **180.292/180.296 bytes gzip**; cumple el

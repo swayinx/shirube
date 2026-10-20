@@ -253,7 +253,7 @@ export function validateTaskContract(task: Task): void {
   if (task.payloadLoading === 'deferred') return;
   inputModeForResponse(task.responseSpec);
   if (task.kind === 'short-answer' && (!task.prompt?.trim() || !Array.isArray(task.acceptedAnswers) || !task.acceptedAnswers.length || task.acceptedAnswers.some(answer => typeof answer !== 'string' || !answer.trim()))) throw new TypeError(`Short answer requires a prompt and declared answers: ${task.id}`);
-  if (task.kind === 'open-response' && (!task.prompt?.trim() || !task.stimulus?.trim() || !task.rubricRef?.trim() || task.acceptedAnswers !== undefined || task.responseSpec.input !== 'keyboard' || task.responseSpec.language !== 'ja' || task.responseSpec.system !== 'free-text')) throw new TypeError(`Open response requires a prompt, stimulus, rubric reference, and Japanese keyboard free text: ${task.id}`);
+  if (task.kind === 'open-response' && (!task.prompt?.trim() || !task.stimulus?.trim() || !task.rubricRef?.trim() || !task.modelAnswer?.trim() || !Array.isArray(task.selfCheckCriteria) || !task.selfCheckCriteria.length || task.selfCheckCriteria.some(value => typeof value !== 'string' || !value.trim()) || task.acceptedAnswers !== undefined || task.responseSpec.input !== 'keyboard' || task.responseSpec.language !== 'ja' || task.responseSpec.system !== 'free-text')) throw new TypeError(`Open response requires a prompt, stimulus, rubric, model answer, self-check criteria, and Japanese keyboard free text: ${task.id}`);
   const objective = objectiveForTask(task);
   if (task.audioRef && objective.dimension !== 'listening-comprehension') throw new TypeError(`Audio references require a listening objective: ${task.id}`);
   const compatible = objective.itemId === task.itemId && (
@@ -265,7 +265,7 @@ export function validateTaskContract(task: Task): void {
           ? objective.dimension === 'lexical-meaning-retrieval' && objective.modality === 'reading' && task.responseSpec.language === 'es' && task.responseSpec.system === 'free-text'
           : task.kind === 'short-answer'
             ? objective.dimension === 'listening-comprehension' && objective.modality === 'listening'
-              ? task.responseSpec.language === 'es' && task.responseSpec.system === 'free-text' && task.responseSpec.input === 'keyboard' && !!task.audioRef?.trim() && !!task.prompt && Array.isArray(task.acceptedAnswers) && task.acceptedAnswers.length > 0
+              ? task.responseSpec.language === 'es' && task.responseSpec.system === 'free-text' && task.responseSpec.input === 'keyboard' && (!!task.audioRef?.trim() || !!task.textRef?.trim()) && !!task.prompt && Array.isArray(task.acceptedAnswers) && task.acceptedAnswers.length > 0
               : (objective.dimension === 'kana-structure-retrieval' && objective.modality === 'reading' || objective.dimension === 'written-structure-retrieval' && objective.modality === 'written-production') && shortAnswerResponseSupported(task.responseSpec, objective.dimension === 'written-structure-retrieval') && !!task.prompt && Array.isArray(task.acceptedAnswers) && task.acceptedAnswers.length > 0
             : task.kind === 'open-response' && (objective.dimension === 'inferential-comprehension' && objective.modality === 'reading' || objective.dimension === 'register-production' && objective.modality === 'written-production'));
   if (!compatible) throw new TypeError(`Task response/objective mismatch: ${task.id}`);
@@ -285,7 +285,7 @@ const approvedFor = (review: unknown, required: EditorialReviewScope[]) => isVal
 export function objectivePublicationIssues(objective: Objective): string[] {
   const item = itemById.get(objective.itemId);
   if (!item) return ['missing-content'];
-  const contentScope: EditorialReviewScope = objective.dimension === 'kana-decoding' ? 'reading'
+  const contentScope: EditorialReviewScope = objective.dimension === 'kana-decoding' || objective.dimension === 'inferential-comprehension' ? 'reading'
     : objective.dimension === 'written-form-production' ? 'form' : objective.dimension === 'kana-structure-retrieval' || objective.dimension === 'written-structure-retrieval' ? 'structure' : 'meaning';
   return [
     objective.status !== 'published' ? 'objective-unpublished' : '',

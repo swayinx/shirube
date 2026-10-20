@@ -21,7 +21,7 @@ export type EditorialReviewScope = 'objective'|'prerequisites'|'form'|'reading'|
 export type EditorialReview = { status: 'draft'; note: string } | { status: 'approved'; reviewer: string; reviewedAt: string; scope: EditorialReviewScope[]; note?: string };
 export type Objective = { id: string; itemId: string; unitId: string; modality: Modality; dimension: ObjectiveDimension; status: 'draft' | 'published'; prerequisites: ObjectivePrerequisite[]; supportEditorialIds?: string[]; review: EditorialReview };
 export type Item = { id: string; form: string; forms?: string[]; reading: string; readings?:string[]; meaning?: string; meanings?: string[]; context?: string; source?: string; componentIds?: string[]; review: EditorialReview; payloadLoading?: 'deferred' };
-export type Task = { id: string; itemId: string; kind: 'reading' | 'writing' | 'meaning' | 'short-answer' | 'open-response'; mode: 'guided' | 'independent' | 'review'; objectiveId: string; responseSpec: ResponseSpec; prompt?: string; stimulus?: string; acceptedAnswers?: string[]; rubricRef?: string; audioRef?: string; payloadLoading?: 'deferred' };
+export type Task = { id: string; itemId: string; kind: 'reading' | 'writing' | 'meaning' | 'short-answer' | 'open-response'; mode: 'guided' | 'independent' | 'review'; objectiveId: string; responseSpec: ResponseSpec; prompt?: string; stimulus?: string; acceptedAnswers?: string[]; rubricRef?: string; modelAnswer?: string; selfCheckCriteria?: string[]; textRef?: string; audioRef?: string; payloadLoading?: 'deferred' };
 export type Lesson = { id: string; reference: string; title: string; description: string; intro?: string; note: string; art?: string; coverMediaId?: string; coverStatus?:'selected-preview'|'pending-selection'; payloadLoading?: 'deferred'; introducedObjectiveIds: string[]; coverTone: 'foundation'|'vocabulary'|'review'|'pattern'|'application'|'mixed'; items: Item[]; tasks: Task[]; review?: boolean; reviewForUnitId?:string; reviewBank?:boolean };
 type ContentBatchArtifact = {
   schema: 1;
@@ -138,7 +138,7 @@ export function validateTaskContract(taskValue: Task): void {
   if (taskValue.payloadLoading === 'deferred') return;
   inputModeForResponse(taskValue.responseSpec);
   if (taskValue.kind === 'short-answer' && (!taskValue.prompt?.trim() || !Array.isArray(taskValue.acceptedAnswers) || !taskValue.acceptedAnswers.length || taskValue.acceptedAnswers.some(answer => typeof answer !== 'string' || !answer.trim()))) throw new TypeError(`Short answer requires a prompt and declared answers: ${taskValue.id}`);
-  if (taskValue.kind === 'open-response' && (!taskValue.prompt?.trim() || !taskValue.stimulus?.trim() || !taskValue.rubricRef?.trim() || taskValue.acceptedAnswers !== undefined || taskValue.responseSpec.input !== 'keyboard' || taskValue.responseSpec.language !== 'ja' || taskValue.responseSpec.system !== 'free-text')) throw new TypeError(`Open response requires a prompt, stimulus, rubric reference, and Japanese keyboard free text: ${taskValue.id}`);
+  if (taskValue.kind === 'open-response' && (!taskValue.prompt?.trim() || !taskValue.stimulus?.trim() || !taskValue.rubricRef?.trim() || !taskValue.modelAnswer?.trim() || !Array.isArray(taskValue.selfCheckCriteria) || !taskValue.selfCheckCriteria.length || taskValue.acceptedAnswers !== undefined || taskValue.responseSpec.input !== 'keyboard' || taskValue.responseSpec.language !== 'ja' || taskValue.responseSpec.system !== 'free-text')) throw new TypeError(`Open response requires a prompt, stimulus, rubric, model answer, self-check criteria, and Japanese keyboard free text: ${taskValue.id}`);
   const objective = objectiveForTask(taskValue);
   if (taskValue.audioRef && objective.dimension !== 'listening-comprehension') throw new TypeError(`Audio references require a listening objective: ${taskValue.id}`);
   const compatible = objective.itemId === taskValue.itemId && (
@@ -150,7 +150,7 @@ export function validateTaskContract(taskValue: Task): void {
           ? objective.dimension === 'lexical-meaning-retrieval' && objective.modality === 'reading' && taskValue.responseSpec.language === 'es' && taskValue.responseSpec.system === 'free-text'
           : taskValue.kind === 'short-answer'
             ? objective.dimension === 'listening-comprehension' && objective.modality === 'listening'
-              ? taskValue.responseSpec.language === 'es' && taskValue.responseSpec.system === 'free-text' && taskValue.responseSpec.input === 'keyboard' && !!taskValue.audioRef?.trim() && !!taskValue.prompt?.trim() && Array.isArray(taskValue.acceptedAnswers) && taskValue.acceptedAnswers.length > 0
+              ? taskValue.responseSpec.language === 'es' && taskValue.responseSpec.system === 'free-text' && taskValue.responseSpec.input === 'keyboard' && (!!taskValue.audioRef?.trim() || !!taskValue.textRef?.trim()) && !!taskValue.prompt?.trim() && Array.isArray(taskValue.acceptedAnswers) && taskValue.acceptedAnswers.length > 0
               : (objective.dimension === 'kana-structure-retrieval' && objective.modality === 'reading' || objective.dimension === 'written-structure-retrieval' && objective.modality === 'written-production') && shortAnswerResponseSupported(taskValue.responseSpec, objective.dimension === 'written-structure-retrieval') && !!taskValue.prompt && Array.isArray(taskValue.acceptedAnswers) && taskValue.acceptedAnswers.length > 0
             : taskValue.kind === 'open-response' && (objective.dimension === 'inferential-comprehension' && objective.modality === 'reading' || objective.dimension === 'register-production' && objective.modality === 'written-production'));
   if (!compatible) throw new TypeError(`Task response/objective mismatch: ${taskValue.id}`);
@@ -185,7 +185,7 @@ const approvedFor = (review: unknown, required: EditorialReviewScope[]) => isVal
 export function objectivePublicationIssues(objective: Objective): string[] {
   const item = items.find(candidate => candidate.id === objective.itemId);
   if (!item) return ['missing-content'];
-  const contentScope: EditorialReviewScope = objective.dimension === 'kana-decoding' ? 'reading'
+  const contentScope: EditorialReviewScope = objective.dimension === 'kana-decoding' || objective.dimension === 'inferential-comprehension' ? 'reading'
     : objective.dimension === 'written-form-production' ? 'form' : objective.dimension === 'kana-structure-retrieval' || objective.dimension === 'written-structure-retrieval' ? 'structure' : 'meaning';
   return [
     objective.status !== 'published' ? 'objective-unpublished' : '',

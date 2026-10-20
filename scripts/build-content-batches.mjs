@@ -89,7 +89,7 @@ function sourceHrefFor(editorialId, editorialIndex) {
   return `${chapter.source}#${chapter.id.replaceAll('.', '-')}`;
 }
 
-function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, coverPlan, schema, currentArtifact) {
+function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, coverPlan, schema, currentArtifact, textFiles = []) {
   const generatedItemIds = new Set(currentArtifact.items.map(item => item.id));
   const generatedObjectiveIds = new Set(currentArtifact.objectives.map(objective => objective.id));
   const generatedLessonIds = new Set(currentArtifact.lessons.map(lesson => lesson.id));
@@ -116,6 +116,21 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
 
   const lexicons = new Map(lexiconFiles.map(({ file, data }) => [data.domainId, { file, batch: data }]));
   const grammars = new Map(grammarFiles.map(({ file, data }) => [data.domainId, { file, batch: data }]));
+  const texts = new Map(textFiles.map(({ file, data }) => [data.domainId, { file, batch: data }]));
+  for (const [domainId, { file, batch: textBatch }] of texts) {
+    const grammar = grammars.get(domainId)?.batch;
+    if (!grammar || textBatch.level !== grammar.level) throw new Error(`${file}: falta lote gramatical del mismo nivel para ${domainId}.`);
+    for (const passage of textBatch.passages ?? []) {
+      const pattern = grammar.patterns.find(value => value.id === passage.itemId);
+      if (!pattern || pattern.lessonId !== passage.lessonId) throw new Error(`${file}:${passage.id}: lesson/item no coinciden con la fuente gramatical.`);
+    }
+  }
+  for (const { file, batch } of texts.values()) {
+    if (batch.schema !== 1 || !Array.isArray(batch.passages)) throw new Error(`${file}: tabla texts requiere schema 1 y passages.`);
+    for (const passage of batch.passages) {
+      if (!passage.id || !passage.lessonId || !passage.itemId || !['reading', 'listening'].includes(passage.kind) || !Array.isArray(passage.tasks) || passage.tasks.length < 2) throw new Error(`${file}: pasaje incompleto o con menos de dos tareas: ${passage.id ?? 'sin ID'}`);
+    }
+  }
   const prerequisiteLessonById = new Map([
     ...lexiconFiles.flatMap(({ data }) => data.entries.map(entry => [entry.id, entry.lessonId])),
     ...grammarFiles.flatMap(({ data }) => data.patterns.map(pattern => [pattern.id, pattern.lessonId])),
@@ -316,6 +331,16 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         objectiveRows.push(listeningObjective);
         unitObjectiveIds.push(listeningObjectiveId);
       }
+      const readingPassages = (texts.get(domainId)?.batch.passages ?? []).filter(passage => passage.kind === 'reading' && passage.itemId === pattern.id);
+      if (readingPassages.length) {
+        const inferentialId = `obj.${pattern.id}.inferential-comprehension`;
+        objectiveRows.push({
+          id: inferentialId, itemId: pattern.id, unitId: batch.unitId, modality: 'reading', dimension: 'inferential-comprehension',
+          status: 'draft', prerequisites: [{ objectiveId: id, modality: 'written-production', relation: 'introduced', reason: `Presentar ${pattern.pattern} antes de interpretar un pasaje asociado.` }],
+          review: { status: 'draft', note: 'Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana.' },
+        });
+        unitObjectiveIds.push(inferentialId);
+      }
     }
 
     const unitLessonIds = batch.lessons.map(lesson => lesson.id);
@@ -426,6 +451,25 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         acceptedAnswers: audioTask.acceptedAnswers,
         payloadLoading: 'deferred',
       });
+      for (const { batch: textBatch } of texts.values()) for (const passage of textBatch.passages.filter(value => value.lessonId === pattern.lessonId && value.itemId === pattern.id)) {
+        const textObjectiveId = passage.kind === 'reading' ? `obj.${pattern.id}.inferential-comprehension` : listeningObjectiveId;
+        if (!textObjectiveId) throw new Error(`${passage.id}: el texto auditivo requiere un objetivo listening-comprehension con dos referencias de audio.`);
+        const textFile = [...texts.values()].find(value => value.batch.passages.includes(passage))?.file ?? 'src/content/texts';
+        if (passage.kind === 'listening' && (!Array.isArray(passage.turns) || passage.turns.length < 2)) throw new Error(`${textFile}:${passage.id}: un diálogo requiere dos turnos con audio.`);
+        if (passage.kind === 'reading' && typeof passage.body !== 'string' || !passage.source || !passage.license) throw new Error(`${textFile}:${passage.id}: falta texto o procedencia/licencia.`);
+        const independentTasks = passage.tasks.filter(task => task.mode === 'independent');
+        if (independentTasks.length < 2) throw new Error(`${textFile}:${passage.id}: requiere dos tareas independent.`);
+        if (passage.kind === 'listening' && passage.tasks.some(task => task.kind !== 'short-answer')) throw new Error(`${textFile}:${passage.id}: la escucha requiere tareas short-answer.`);
+        if (passage.kind === 'reading' && passage.tasks.some(task => task.kind !== 'open-response')) throw new Error(`${textFile}:${passage.id}: la lectura inferencial requiere open-response.`);
+        if (passage.kind === 'reading') introducedByLesson.get(pattern.lessonId).push(textObjectiveId);
+        for (const textTask of passage.tasks) addTask({
+          lessonId: pattern.lessonId, id: textTask.id, itemId: pattern.id, kind: textTask.kind, mode: textTask.mode, objectiveId: textObjectiveId,
+          responseSpec: passage.kind === 'reading' ? { language: 'ja', system: 'free-text', input: 'keyboard' } : { language: 'es', system: 'free-text', input: 'keyboard' },
+          prompt: textTask.prompt, ...(passage.kind === 'reading' ? { stimulus: passage.body } : {}), acceptedAnswers: textTask.acceptedAnswers,
+          ...(textTask.rubricRef ? { rubricRef: textTask.rubricRef, modelAnswer: textTask.modelAnswer, selfCheckCriteria: textTask.selfCheckCriteria } : {}),
+          textRef: passage.id, payloadLoading: 'deferred',
+        });
+      }
     }
 
     const sourceItem = id => sourceItemMap.get(id) ?? catalogItems.get(id);
@@ -483,7 +527,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         title: pattern.pattern,
         paragraphs: [...pattern.explanationEs, pattern.contrastNoteEs],
         itemIds: [pattern.id],
-        introducedObjectiveIds: [objectiveForPattern.get(pattern.id)],
+        introducedObjectiveIds: [objectiveForPattern.get(pattern.id), ...objectiveRows.filter(objective => objective.itemId === pattern.id && objective.dimension === 'inferential-comprehension').map(objective => objective.id)],
         examples: examplesForTeaching(pattern.examples, pattern.id),
       });
       const sourceRefsByUrl = new Map();
@@ -666,16 +710,17 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
 
 const server = await createServer({ root, configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
 try {
-  const [schema, catalog, editorialIndex, coverPlan, lexiconFiles, grammarFiles] = await Promise.all([
+  const [schema, catalog, editorialIndex, coverPlan, lexiconFiles, grammarFiles, textFiles] = await Promise.all([
     server.ssrLoadModule('/src/content/schema.ts'),
     server.ssrLoadModule('/src/course/catalog.ts'),
     readJson('src/generated/curriculum-index.json'),
     readJson('src/course/cover-plan.json'),
     readBatchFiles('src/content/lexicon'),
     readBatchFiles('src/content/grammar'),
+    readBatchFiles('src/content/texts'),
   ]);
   const currentArtifact = await readJson('src/course/content-batches.generated.json');
-  const projection = buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, coverPlan, schema, currentArtifact);
+  const projection = buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, coverPlan, schema, currentArtifact, textFiles);
   const outputs = new Map([
     [artifactPath, pretty(projection.artifact)],
     [coverPlanPath, pretty(projection.coverPlan)],

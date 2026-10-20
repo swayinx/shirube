@@ -2,6 +2,7 @@ import { teachingPublicationIssuesFromIndex as teachingPublicationIssues } from 
 import { didacticUnits, learningPathLessonIds, lessonById, lessons, objectiveById, objectivePublicationIssues, reviewLessonIds, taskByLessonAndId, type Modality, type Task } from './catalog-runtime';
 import { activeLesson, evaluatedAttempts, independent, type Session } from './session';
 import { listeningPracticeUsable } from './media';
+import { textAudioRefsFor } from './texts';
 
 export type CourseAccess = { access: 'preview' | 'published' };
 export type MissingPrerequisite = { objectiveId: string; modality: Modality; reason: string };
@@ -10,6 +11,14 @@ export type IndependentRecallFact = { objectiveId: string; modality: Modality; l
 export type LearningFacts = { introduced: IntroductionFact[]; independentRecall: IndependentRecallFact[] };
 export type LessonEligibility = { eligible: boolean; missingPrerequisites: MissingPrerequisite[]; newObjectiveIds: string[]; reasons: string[] };
 export type NextLearningStep = { lessonId: string | null; reason: string; kind: 'resume' | 'learn' | 'review' | 'complete' | 'blocked' };
+
+const lessonEligibilityCache = new WeakMap<Session, Map<string, LessonEligibility>>();
+const copyEligibility = (value: LessonEligibility): LessonEligibility => ({
+  eligible: value.eligible,
+  missingPrerequisites: value.missingPrerequisites.map(entry => ({ ...entry })),
+  newObjectiveIds: [...value.newObjectiveIds],
+  reasons: [...value.reasons],
+});
 
 const unique = <T,>(values: T[]) => [...new Set(values)];
 type CachedLearningFacts = { facts: LearningFacts; introduced: Set<string>; recalled: Set<string> };
@@ -108,11 +117,14 @@ function eligibilityForObjectives(objectiveIds: string[], session: Session, opti
 export function eligibilityForTask(task: Task, session: Session, options: CourseAccess, localIntroducedObjectiveIds: readonly string[] = []): LessonEligibility {
   const result = eligibilityForObjectives([task.objectiveId], session, options, task.mode === 'review', localIntroducedObjectiveIds);
   if (objectiveById.get(task.objectiveId)?.dimension !== 'listening-comprehension') return result;
-  const media = listeningPracticeUsable(task.audioRef, options.access);
-  return media.usable ? result : {
+  const audioRefs = task.textRef ? textAudioRefsFor(task.textRef) : task.audioRef ? [task.audioRef] : [];
+  const media = audioRefs.map(audioRef => listeningPracticeUsable(audioRef, options.access));
+  const reasons = media.flatMap(value => value.reasons);
+  const usable = audioRefs.length > 0 && media.every(value => value.usable);
+  return usable ? result : {
     ...result,
     eligible: false,
-    reasons: unique([...result.reasons, `Escucha bloqueada: ${media.reasons.join('; ')}.`]),
+    reasons: unique([...result.reasons, `Escucha bloqueada: ${reasons.join('; ') || 'el pasaje no tiene audio declarado.'}`]),
   };
 }
 
@@ -120,7 +132,12 @@ export function eligibilityForTask(task: Task, session: Session, options: Course
 export function eligibilityForLesson(lessonId: string, session: Session, options: CourseAccess): LessonEligibility {
   const lesson = lessonById.get(lessonId);
   if (!lesson) throw new RangeError(`Unknown course lesson: ${lessonId}`);
-  return assessLesson(lesson,session,options);
+  let cache = lessonEligibilityCache.get(session);
+  if (!cache) { cache = new Map(); lessonEligibilityCache.set(session, cache); }
+  const key = `${options.access}:${lessonId}`;
+  let value = cache.get(key);
+  if (!value) { value = assessLesson(lesson, session, options); cache.set(key, value); }
+  return copyEligibility(value);
 }
 
 /** La sesión parcial solo renderiza sus tareas seleccionadas, validadas por el decodificador. */

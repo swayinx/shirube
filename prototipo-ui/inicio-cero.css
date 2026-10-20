@@ -19,6 +19,14 @@
 .beginner-status.active,.beginner-status.done{color:var(--tblr-link-color)}
 .real-units .unit-editorial-state{display:block;font-size:10px;color:var(--muted);margin-top:8px;line-height:1.5}
 .route-catalog{grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr)}
+.course-level{margin:0 0 14px;border:1px solid var(--border);border-radius:8px;background:var(--panel)}
+.course-level h2{margin:0}
+.course-level-toggle{display:flex;width:100%;align-items:center;gap:12px;padding:14px 16px;border:0;background:transparent;color:inherit;text-align:left;font:inherit;font-weight:700;cursor:pointer}
+.course-level-toggle span{margin-left:auto;color:var(--muted);font-size:.82rem;font-weight:500}
+.course-level-toggle[aria-expanded=true] svg{transform:rotate(180deg)}
+.course-level-toggle:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+.course-level>.unit-grid{padding:0 14px 14px}
+.course-continue{margin:0 0 18px}
 .route-detail-stack{display:grid;gap:22px;min-width:0}
 .route-detail{position:static}
 .route-detail h3{font-size:15px;line-height:1.6;margin:24px 0 12px}

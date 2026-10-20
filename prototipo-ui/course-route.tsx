@@ -17,6 +17,10 @@ const partLabel={implemented:'Contenido inicial implementado',partial:'Cobertura
 export default function CourseRouteView({session,route,selectedLessonId,onSelectLesson,onOpenLesson}:{session:Session;route:CourseRoute;selectedLessonId:string;onSelectLesson:(id:string)=>void;onOpenLesson:(id:string)=>void}) {
   const selectedUnit=route.units.find(entry=>entry.unit.lessons.includes(selectedLessonId));
   const selected=selectedUnit?.lessons.find(lesson=>lesson.id===selectedLessonId)??route.reviews.find(lesson=>lesson.id===selectedLessonId)??route.units[0].lessons[0];
+  const continued=route.units.flatMap(entry=>entry.lessons).find(lesson=>lesson.progress==='active'||lesson.progress==='paused')
+    ?? route.units.flatMap(entry=>entry.lessons).find(lesson=>lesson.access.eligible)
+    ?? selected;
+  const continueAvailable=continued.access.eligible||continued.progress==='active'||continued.progress==='paused';
   const detail=useRef<HTMLHeadingElement>(null);
   const [editorial,setEditorial]=useState<{topicId:string;requestId:number}|null>(null);
   const [showEditorial,setShowEditorial]=useState(false);
@@ -45,6 +49,7 @@ export default function CourseRouteView({session,route,selectedLessonId,onSelect
   return <>
     <Title label="TU CURSO" title="Tu recorrido."/>
     <p className="beginner-course-lead">{route.units.length} unidades en desarrollo. Explora sus contenidos y retoma cada actividad desde donde la dejaste.</p>
+    <button type="button" className="btn btn-primary course-continue" disabled={!continueAvailable} onClick={()=>onOpenLesson(continued.id)}>{continued.progress==='active'||continued.progress==='paused'?'Continuar actividad':'Continuar recorrido'}<ArrowRight size={16}/></button>
     <div className="catalog-layout route-catalog"><div>
       <UnitCards route={route} descriptions={descriptions?.units} selectedLessonId={selectedLessonId} onSelectLesson={select}/>
       <p className="demo-note"><CircleHelp size={16}/>Las unidades agrupan objetivos; recorrer sus tramos no acredita dominio ni completa todos los apartados del temario.</p>
