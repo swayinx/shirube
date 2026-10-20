@@ -1,0 +1,1457 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d12.l09",
+  "lessonContent": {
+    "intro": "Relaciona una guía local con descanso y una descripción sencilla.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d12.chimei",
+      "form": "地名",
+      "reading": "ちめい",
+      "meaning": "nombre de lugar",
+      "meanings": [
+        "nombre de lugar",
+        "topónimo"
+      ],
+      "forms": [
+        "ちめい"
+      ],
+      "context": "Nombre propio de una localidad o zona.",
+      "source": "JMdict:1421500 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.ken",
+      "form": "県",
+      "reading": "けん",
+      "meaning": "prefectura",
+      "meanings": [
+        "prefectura"
+      ],
+      "forms": [
+        "けん"
+      ],
+      "context": "División administrativa japonesa; no equivale exactamente a todas las provincias de otros países.",
+      "source": "JMdict:1258810 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.michiannai",
+      "form": "道案内",
+      "reading": "みちあんない",
+      "meaning": "indicaciones para llegar",
+      "meanings": [
+        "indicaciones para llegar",
+        "guía de ruta"
+      ],
+      "forms": [
+        "みちあんない"
+      ],
+      "context": "Explicación de una ruta entre lugares.",
+      "source": "JMdict:1641500 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.kyuujitsu",
+      "form": "休日",
+      "reading": "きゅうじつ",
+      "meaning": "día libre; día festivo",
+      "meanings": [
+        "día libre",
+        "día festivo"
+      ],
+      "forms": [
+        "きゅうじつ"
+      ],
+      "context": "Día no laborable; el calendario concreto depende del contexto.",
+      "source": "JMdict:1228040 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.joubu",
+      "form": "丈夫",
+      "reading": "じょうぶ",
+      "meaning": "resistente; sólido",
+      "meanings": [
+        "resistente",
+        "sólido",
+        "fuerte"
+      ],
+      "forms": [
+        "じょうぶ"
+      ],
+      "context": "Describe algo con buena resistencia física; aquí no significa “está bien” como 大丈夫.",
+      "source": "JMdict:1580480 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d12.chimei.meaning.guided",
+      "itemId": "word.n5.d12.chimei",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.chimei.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 地名 y escribe su significado.",
+      "stimulus": "地名",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.chimei.meaning.isolated",
+      "itemId": "word.n5.d12.chimei",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.chimei.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 地名.",
+      "stimulus": "地名",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.chimei.meaning.context",
+      "itemId": "word.n5.d12.chimei",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.chimei.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "地名を読みます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.chimei.form.gloss",
+      "itemId": "word.n5.d12.chimei",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.chimei.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "nombre de lugar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.chimei.form.context",
+      "itemId": "word.n5.d12.chimei",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.chimei.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "地名を読みます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.chimei.listening.word",
+      "itemId": "word.n5.d12.chimei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.chimei.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.chimei",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "nombre de lugar",
+        "topónimo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.chimei.listening.example.ex.word.n5.d12.chimei.1",
+      "itemId": "word.n5.d12.chimei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.chimei.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.chimei.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Leo el nombre del lugar."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ken.meaning.guided",
+      "itemId": "word.n5.d12.ken",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.ken.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 県 y escribe su significado.",
+      "stimulus": "県",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ken.meaning.isolated",
+      "itemId": "word.n5.d12.ken",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ken.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 県.",
+      "stimulus": "県",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ken.meaning.context",
+      "itemId": "word.n5.d12.ken",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ken.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "県の名前を書きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ken.form.gloss",
+      "itemId": "word.n5.d12.ken",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ken.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "prefectura",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ken.form.context",
+      "itemId": "word.n5.d12.ken",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ken.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "県の名前を書きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ken.listening.word",
+      "itemId": "word.n5.d12.ken",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ken.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.ken",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "prefectura"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ken.listening.example.ex.word.n5.d12.ken.1",
+      "itemId": "word.n5.d12.ken",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ken.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.ken.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Escribo el nombre de la prefectura."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.michiannai.meaning.guided",
+      "itemId": "word.n5.d12.michiannai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.michiannai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 道案内 y escribe su significado.",
+      "stimulus": "道案内",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.michiannai.meaning.isolated",
+      "itemId": "word.n5.d12.michiannai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.michiannai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 道案内.",
+      "stimulus": "道案内",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.michiannai.meaning.context",
+      "itemId": "word.n5.d12.michiannai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.michiannai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "道案内をお願いします。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.michiannai.form.gloss",
+      "itemId": "word.n5.d12.michiannai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.michiannai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "indicaciones para llegar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.michiannai.form.context",
+      "itemId": "word.n5.d12.michiannai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.michiannai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "道案内をお願いします。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.michiannai.listening.word",
+      "itemId": "word.n5.d12.michiannai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.michiannai.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.michiannai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "indicaciones para llegar",
+        "guía de ruta"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.michiannai.listening.example.ex.word.n5.d12.michiannai.1",
+      "itemId": "word.n5.d12.michiannai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.michiannai.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.michiannai.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "¿Podría darme indicaciones para llegar?"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kyuujitsu.meaning.guided",
+      "itemId": "word.n5.d12.kyuujitsu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.kyuujitsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 休日 y escribe su significado.",
+      "stimulus": "休日",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kyuujitsu.meaning.isolated",
+      "itemId": "word.n5.d12.kyuujitsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kyuujitsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 休日.",
+      "stimulus": "休日",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kyuujitsu.meaning.context",
+      "itemId": "word.n5.d12.kyuujitsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kyuujitsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "休日に家で休みます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kyuujitsu.form.gloss",
+      "itemId": "word.n5.d12.kyuujitsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kyuujitsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "día libre; día festivo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kyuujitsu.form.context",
+      "itemId": "word.n5.d12.kyuujitsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kyuujitsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "休日に家で休みます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kyuujitsu.reading.guided",
+      "itemId": "word.n5.d12.kyuujitsu",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.kyuujitsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "休日",
+      "acceptedAnswers": [
+        "きゅうじつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kyuujitsu.reading.isolated",
+      "itemId": "word.n5.d12.kyuujitsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kyuujitsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "休日",
+      "acceptedAnswers": [
+        "きゅうじつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kyuujitsu.reading.context",
+      "itemId": "word.n5.d12.kyuujitsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kyuujitsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "休日に家で休みます。",
+      "acceptedAnswers": [
+        "きゅうじつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kyuujitsu.listening.word",
+      "itemId": "word.n5.d12.kyuujitsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kyuujitsu.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.kyuujitsu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "día libre",
+        "día festivo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kyuujitsu.listening.example.ex.word.n5.d12.kyuujitsu.1",
+      "itemId": "word.n5.d12.kyuujitsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kyuujitsu.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.kyuujitsu.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Descanso en casa durante el día libre."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.joubu.meaning.guided",
+      "itemId": "word.n5.d12.joubu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.joubu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 丈夫 y escribe su significado.",
+      "stimulus": "丈夫",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.joubu.meaning.isolated",
+      "itemId": "word.n5.d12.joubu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.joubu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 丈夫.",
+      "stimulus": "丈夫",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.joubu.meaning.context",
+      "itemId": "word.n5.d12.joubu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.joubu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "丈夫なかばんです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.joubu.form.gloss",
+      "itemId": "word.n5.d12.joubu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.joubu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "resistente; sólido",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.joubu.form.context",
+      "itemId": "word.n5.d12.joubu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.joubu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "丈夫なかばんです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.joubu.reading.guided",
+      "itemId": "word.n5.d12.joubu",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.joubu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "丈夫",
+      "acceptedAnswers": [
+        "じょうぶ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.joubu.reading.isolated",
+      "itemId": "word.n5.d12.joubu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.joubu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "丈夫",
+      "acceptedAnswers": [
+        "じょうぶ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.joubu.reading.context",
+      "itemId": "word.n5.d12.joubu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.joubu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "丈夫なかばんです。",
+      "acceptedAnswers": [
+        "じょうぶ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.joubu.listening.word",
+      "itemId": "word.n5.d12.joubu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.joubu.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.joubu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "resistente",
+        "sólido",
+        "fuerte"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.joubu.listening.example.ex.word.n5.d12.joubu.1",
+      "itemId": "word.n5.d12.joubu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.joubu.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.joubu.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es un bolso resistente."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d12.chimei.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.chimei",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d12.chimei."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d12.chimei."
+        },
+        {
+          "objectiveId": "obj.kana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.me antes de word.n5.d12.chimei."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.chimei."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.chimei.written-form-production",
+      "itemId": "word.n5.d12.chimei",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.chimei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 地名 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.chimei.listening-comprehension",
+      "itemId": "word.n5.d12.chimei",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.chimei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 地名 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.ken.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.ken",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ke antes de word.n5.d12.ken."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d12.ken."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d12.ken."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.ken."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.namae.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.namae antes de word.n5.d12.ken."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.ken.written-form-production",
+      "itemId": "word.n5.d12.ken",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.ken.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 県 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.ken.listening-comprehension",
+      "itemId": "word.n5.d12.ken",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.ken.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 県 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.michiannai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.michiannai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d12.michiannai."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d12.michiannai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d12.michiannai."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d12.michiannai."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d12.michiannai."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d12.michiannai."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.michiannai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.michiannai.written-form-production",
+      "itemId": "word.n5.d12.michiannai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.michiannai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 道案内 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.michiannai.listening-comprehension",
+      "itemId": "word.n5.d12.michiannai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.michiannai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 道案内 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kyuujitsu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.kyuujitsu",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d12.kyuujitsu."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de word.n5.d12.kyuujitsu."
+        },
+        {
+          "objectiveId": "obj.kana.kyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.kyu antes de word.n5.d12.kyuujitsu."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d12.kyuujitsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d12.kyuujitsu."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d12.kyuujitsu."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.ie antes de word.n5.d12.kyuujitsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kyuujitsu.written-form-production",
+      "itemId": "word.n5.d12.kyuujitsu",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.kyuujitsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 休日 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kyuujitsu.kana-structure-retrieval",
+      "itemId": "word.n5.d12.kyuujitsu",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d12.kyuujitsu."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de word.n5.d12.kyuujitsu."
+        },
+        {
+          "objectiveId": "obj.kana.kyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.kyu antes de word.n5.d12.kyuujitsu."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d12.kyuujitsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d12.kyuujitsu."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d12.kyuujitsu."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.ie.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.ie antes de word.n5.d12.kyuujitsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kyuujitsu.listening-comprehension",
+      "itemId": "word.n5.d12.kyuujitsu",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.kyuujitsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 休日 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.joubu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.joubu",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.bu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bu antes de word.n5.d12.joubu."
+        },
+        {
+          "objectiveId": "obj.kana.jo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.jo antes de word.n5.d12.joubu."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d12.joubu."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d12.joubu."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.kaban.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.kaban antes de word.n5.d12.joubu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.joubu.written-form-production",
+      "itemId": "word.n5.d12.joubu",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.joubu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 丈夫 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.joubu.kana-structure-retrieval",
+      "itemId": "word.n5.d12.joubu",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.bu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bu antes de word.n5.d12.joubu."
+        },
+        {
+          "objectiveId": "obj.kana.jo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.jo antes de word.n5.d12.joubu."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d12.joubu."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d12.joubu."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.kaban.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.kaban antes de word.n5.d12.joubu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.joubu.listening-comprehension",
+      "itemId": "word.n5.d12.joubu",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.joubu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 丈夫 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d12.l09",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1421500",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 地名; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 県; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 道案内; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 休日; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 丈夫; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d12.l09.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Nombre propio de una localidad o zona.",
+          "División administrativa japonesa; no equivale exactamente a todas las provincias de otros países.",
+          "Explicación de una ruta entre lugares."
+        ],
+        "itemIds": [
+          "word.n5.d12.chimei",
+          "word.n5.d12.ken",
+          "word.n5.d12.michiannai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d12.chimei.lexical-meaning-retrieval",
+          "obj.word.n5.d12.chimei.written-form-production",
+          "obj.word.n5.d12.chimei.listening-comprehension",
+          "obj.word.n5.d12.ken.lexical-meaning-retrieval",
+          "obj.word.n5.d12.ken.written-form-production",
+          "obj.word.n5.d12.ken.listening-comprehension",
+          "obj.word.n5.d12.michiannai.lexical-meaning-retrieval",
+          "obj.word.n5.d12.michiannai.written-form-production",
+          "obj.word.n5.d12.michiannai.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d12.chimei.1",
+            "itemId": "word.n5.d12.chimei",
+            "context": "地名を読みます。",
+            "note": "Leo el nombre del lugar.",
+            "segments": [
+              "地名",
+              "を",
+              "読みます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.ken.1",
+            "itemId": "word.n5.d12.ken",
+            "context": "県の名前を書きます。",
+            "note": "Escribo el nombre de la prefectura.",
+            "segments": [
+              "県",
+              "の",
+              "名前",
+              "を",
+              "書きます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.michiannai.1",
+            "itemId": "word.n5.d12.michiannai",
+            "context": "道案内をお願いします。",
+            "note": "¿Podría darme indicaciones para llegar?",
+            "segments": [
+              "道案内",
+              "を",
+              "お願いします。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d12.l09.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Día no laborable; el calendario concreto depende del contexto.",
+          "Describe algo con buena resistencia física; aquí no significa “está bien” como 大丈夫."
+        ],
+        "itemIds": [
+          "word.n5.d12.kyuujitsu",
+          "word.n5.d12.joubu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d12.kyuujitsu.lexical-meaning-retrieval",
+          "obj.word.n5.d12.kyuujitsu.written-form-production",
+          "obj.word.n5.d12.kyuujitsu.kana-structure-retrieval",
+          "obj.word.n5.d12.kyuujitsu.listening-comprehension",
+          "obj.word.n5.d12.joubu.lexical-meaning-retrieval",
+          "obj.word.n5.d12.joubu.written-form-production",
+          "obj.word.n5.d12.joubu.kana-structure-retrieval",
+          "obj.word.n5.d12.joubu.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d12.kyuujitsu.1",
+            "itemId": "word.n5.d12.kyuujitsu",
+            "context": "休日に家で休みます。",
+            "note": "Descanso en casa durante el día libre.",
+            "segments": [
+              "休日",
+              "に",
+              "家",
+              "で",
+              "休みます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.joubu.1",
+            "itemId": "word.n5.d12.joubu",
+            "context": "丈夫なかばんです。",
+            "note": "Es un bolso resistente.",
+            "segments": [
+              "丈夫",
+              "な",
+              "かばん",
+              "です。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

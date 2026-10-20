@@ -1,0 +1,1644 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d12.l06",
+  "lessonContent": {
+    "intro": "Identifica una salida cardinal en señalética breve.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d12.ekimae",
+      "form": "駅前",
+      "reading": "えきまえ",
+      "meaning": "frente a la estación",
+      "meanings": [
+        "frente a la estación"
+      ],
+      "forms": [
+        "えきまえ"
+      ],
+      "context": "Zona situada delante de una estación.",
+      "source": "JMdict:1175170 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.higashiguchi",
+      "form": "東口",
+      "reading": "ひがしぐち",
+      "meaning": "salida este",
+      "meanings": [
+        "salida este"
+      ],
+      "forms": [
+        "ひがしぐち"
+      ],
+      "context": "Entrada o salida situada en el lado este de un edificio o estación.",
+      "source": "JMdict:1447790 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.nishiguchi",
+      "form": "西口",
+      "reading": "にしぐち",
+      "meaning": "salida oeste",
+      "meanings": [
+        "salida oeste"
+      ],
+      "forms": [
+        "にしぐち"
+      ],
+      "context": "Entrada o salida situada en el lado oeste de un edificio o estación.",
+      "source": "JMdict:1380950 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.minamiguchi",
+      "form": "南口",
+      "reading": "みなみぐち",
+      "meaning": "salida sur",
+      "meanings": [
+        "salida sur"
+      ],
+      "forms": [
+        "みなみぐち"
+      ],
+      "context": "Entrada o salida situada en el lado sur de un edificio o estación.",
+      "source": "JMdict:1460280 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.kitaguchi",
+      "form": "北口",
+      "reading": "きたぐち",
+      "meaning": "salida norte",
+      "meanings": [
+        "salida norte"
+      ],
+      "forms": [
+        "きたぐち"
+      ],
+      "context": "Entrada o salida situada en el lado norte de un edificio o estación.",
+      "source": "JMdict:1520970 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d12.ekimae.meaning.guided",
+      "itemId": "word.n5.d12.ekimae",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.ekimae.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 駅前 y escribe su significado.",
+      "stimulus": "駅前",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ekimae.meaning.isolated",
+      "itemId": "word.n5.d12.ekimae",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ekimae.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 駅前.",
+      "stimulus": "駅前",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ekimae.meaning.context",
+      "itemId": "word.n5.d12.ekimae",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ekimae.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "駅前で友達と会います。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ekimae.form.gloss",
+      "itemId": "word.n5.d12.ekimae",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ekimae.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "frente a la estación",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ekimae.form.context",
+      "itemId": "word.n5.d12.ekimae",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ekimae.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "駅前で友達と会います。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ekimae.listening.word",
+      "itemId": "word.n5.d12.ekimae",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ekimae.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.ekimae",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "frente a la estación"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ekimae.listening.example.ex.word.n5.d12.ekimae.1",
+      "itemId": "word.n5.d12.ekimae",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ekimae.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.ekimae.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Me encuentro con un amigo frente a la estación."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashiguchi.meaning.guided",
+      "itemId": "word.n5.d12.higashiguchi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.higashiguchi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 東口 y escribe su significado.",
+      "stimulus": "東口",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashiguchi.meaning.isolated",
+      "itemId": "word.n5.d12.higashiguchi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashiguchi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 東口.",
+      "stimulus": "東口",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashiguchi.meaning.context",
+      "itemId": "word.n5.d12.higashiguchi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashiguchi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "東口で会います。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashiguchi.form.gloss",
+      "itemId": "word.n5.d12.higashiguchi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashiguchi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "salida este",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashiguchi.form.context",
+      "itemId": "word.n5.d12.higashiguchi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashiguchi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "東口で会います。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashiguchi.reading.guided",
+      "itemId": "word.n5.d12.higashiguchi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.higashiguchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "東口",
+      "acceptedAnswers": [
+        "ひがしぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashiguchi.reading.isolated",
+      "itemId": "word.n5.d12.higashiguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashiguchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "東口",
+      "acceptedAnswers": [
+        "ひがしぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashiguchi.reading.context",
+      "itemId": "word.n5.d12.higashiguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashiguchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "東口で会います。",
+      "acceptedAnswers": [
+        "ひがしぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashiguchi.listening.word",
+      "itemId": "word.n5.d12.higashiguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashiguchi.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.higashiguchi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "salida este"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashiguchi.listening.example.ex.word.n5.d12.higashiguchi.1",
+      "itemId": "word.n5.d12.higashiguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashiguchi.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.higashiguchi.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Nos encontramos en la salida este."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishiguchi.meaning.guided",
+      "itemId": "word.n5.d12.nishiguchi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.nishiguchi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 西口 y escribe su significado.",
+      "stimulus": "西口",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishiguchi.meaning.isolated",
+      "itemId": "word.n5.d12.nishiguchi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishiguchi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 西口.",
+      "stimulus": "西口",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishiguchi.meaning.context",
+      "itemId": "word.n5.d12.nishiguchi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishiguchi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "西口から入ります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishiguchi.form.gloss",
+      "itemId": "word.n5.d12.nishiguchi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishiguchi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "salida oeste",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishiguchi.form.context",
+      "itemId": "word.n5.d12.nishiguchi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishiguchi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "西口から入ります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishiguchi.reading.guided",
+      "itemId": "word.n5.d12.nishiguchi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.nishiguchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "西口",
+      "acceptedAnswers": [
+        "にしぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishiguchi.reading.isolated",
+      "itemId": "word.n5.d12.nishiguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishiguchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "西口",
+      "acceptedAnswers": [
+        "にしぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishiguchi.reading.context",
+      "itemId": "word.n5.d12.nishiguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishiguchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "西口から入ります。",
+      "acceptedAnswers": [
+        "にしぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishiguchi.listening.word",
+      "itemId": "word.n5.d12.nishiguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishiguchi.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.nishiguchi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "salida oeste"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishiguchi.listening.example.ex.word.n5.d12.nishiguchi.1",
+      "itemId": "word.n5.d12.nishiguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishiguchi.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.nishiguchi.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Entro por la salida oeste."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minamiguchi.meaning.guided",
+      "itemId": "word.n5.d12.minamiguchi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.minamiguchi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 南口 y escribe su significado.",
+      "stimulus": "南口",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minamiguchi.meaning.isolated",
+      "itemId": "word.n5.d12.minamiguchi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minamiguchi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 南口.",
+      "stimulus": "南口",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minamiguchi.meaning.context",
+      "itemId": "word.n5.d12.minamiguchi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minamiguchi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "南口で友達を待ちます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minamiguchi.form.gloss",
+      "itemId": "word.n5.d12.minamiguchi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minamiguchi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "salida sur",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minamiguchi.form.context",
+      "itemId": "word.n5.d12.minamiguchi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minamiguchi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "南口で友達を待ちます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minamiguchi.reading.guided",
+      "itemId": "word.n5.d12.minamiguchi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.minamiguchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "南口",
+      "acceptedAnswers": [
+        "みなみぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minamiguchi.reading.isolated",
+      "itemId": "word.n5.d12.minamiguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minamiguchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "南口",
+      "acceptedAnswers": [
+        "みなみぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minamiguchi.reading.context",
+      "itemId": "word.n5.d12.minamiguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minamiguchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "南口で友達を待ちます。",
+      "acceptedAnswers": [
+        "みなみぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minamiguchi.listening.word",
+      "itemId": "word.n5.d12.minamiguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minamiguchi.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.minamiguchi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "salida sur"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minamiguchi.listening.example.ex.word.n5.d12.minamiguchi.1",
+      "itemId": "word.n5.d12.minamiguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minamiguchi.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.minamiguchi.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Espero a un amigo en la salida sur."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kitaguchi.meaning.guided",
+      "itemId": "word.n5.d12.kitaguchi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.kitaguchi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 北口 y escribe su significado.",
+      "stimulus": "北口",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kitaguchi.meaning.isolated",
+      "itemId": "word.n5.d12.kitaguchi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kitaguchi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 北口.",
+      "stimulus": "北口",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kitaguchi.meaning.context",
+      "itemId": "word.n5.d12.kitaguchi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kitaguchi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "北口へ行きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kitaguchi.form.gloss",
+      "itemId": "word.n5.d12.kitaguchi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kitaguchi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "salida norte",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kitaguchi.form.context",
+      "itemId": "word.n5.d12.kitaguchi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kitaguchi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "北口へ行きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kitaguchi.reading.guided",
+      "itemId": "word.n5.d12.kitaguchi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.kitaguchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "北口",
+      "acceptedAnswers": [
+        "きたぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kitaguchi.reading.isolated",
+      "itemId": "word.n5.d12.kitaguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kitaguchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "北口",
+      "acceptedAnswers": [
+        "きたぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kitaguchi.reading.context",
+      "itemId": "word.n5.d12.kitaguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kitaguchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "北口へ行きます。",
+      "acceptedAnswers": [
+        "きたぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kitaguchi.listening.word",
+      "itemId": "word.n5.d12.kitaguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kitaguchi.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.kitaguchi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "salida norte"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kitaguchi.listening.example.ex.word.n5.d12.kitaguchi.1",
+      "itemId": "word.n5.d12.kitaguchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kitaguchi.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.kitaguchi.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Voy a la salida norte."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d12.ekimae.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.ekimae",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d12.ekimae."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d12.ekimae."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d12.ekimae."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d12.ekimae."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d12.ekimae."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.tomodachi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.tomodachi antes de word.n5.d12.ekimae."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.ekimae.written-form-production",
+      "itemId": "word.n5.d12.ekimae",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.ekimae.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 駅前 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.ekimae.listening-comprehension",
+      "itemId": "word.n5.d12.ekimae",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.ekimae.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 駅前 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.higashiguchi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.higashiguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d12.higashiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d12.higashiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d12.higashiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.gu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gu antes de word.n5.d12.higashiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n5.d12.higashiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d12.higashiguchi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.higashiguchi.written-form-production",
+      "itemId": "word.n5.d12.higashiguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.higashiguchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 東口 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.higashiguchi.kana-structure-retrieval",
+      "itemId": "word.n5.d12.higashiguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d12.higashiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d12.higashiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d12.higashiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.gu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gu antes de word.n5.d12.higashiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n5.d12.higashiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d12.higashiguchi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.higashiguchi.listening-comprehension",
+      "itemId": "word.n5.d12.higashiguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.higashiguchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 東口 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.nishiguchi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.nishiguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d12.nishiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.gu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gu antes de word.n5.d12.nishiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d12.nishiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d12.nishiguchi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.nishiguchi.written-form-production",
+      "itemId": "word.n5.d12.nishiguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.nishiguchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 西口 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.nishiguchi.kana-structure-retrieval",
+      "itemId": "word.n5.d12.nishiguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d12.nishiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.gu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gu antes de word.n5.d12.nishiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d12.nishiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d12.nishiguchi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.nishiguchi.listening-comprehension",
+      "itemId": "word.n5.d12.nishiguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.nishiguchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 西口 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.minamiguchi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.minamiguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d12.minamiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d12.minamiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.gu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gu antes de word.n5.d12.minamiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d12.minamiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d12.minamiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.minamiguchi."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.tomodachi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.tomodachi antes de word.n5.d12.minamiguchi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.minamiguchi.written-form-production",
+      "itemId": "word.n5.d12.minamiguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.minamiguchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 南口 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.minamiguchi.kana-structure-retrieval",
+      "itemId": "word.n5.d12.minamiguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d12.minamiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d12.minamiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.gu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gu antes de word.n5.d12.minamiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d12.minamiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d12.minamiguchi."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.minamiguchi."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.tomodachi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.tomodachi antes de word.n5.d12.minamiguchi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.minamiguchi.listening-comprehension",
+      "itemId": "word.n5.d12.minamiguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.minamiguchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 南口 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kitaguchi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.kitaguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d12.kitaguchi."
+        },
+        {
+          "objectiveId": "obj.kana.gu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gu antes de word.n5.d12.kitaguchi."
+        },
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de word.n5.d12.kitaguchi."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d12.kitaguchi."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d12.kitaguchi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kitaguchi.written-form-production",
+      "itemId": "word.n5.d12.kitaguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.kitaguchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 北口 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kitaguchi.kana-structure-retrieval",
+      "itemId": "word.n5.d12.kitaguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d12.kitaguchi."
+        },
+        {
+          "objectiveId": "obj.kana.gu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gu antes de word.n5.d12.kitaguchi."
+        },
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de word.n5.d12.kitaguchi."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d12.kitaguchi."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d12.kitaguchi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kitaguchi.listening-comprehension",
+      "itemId": "word.n5.d12.kitaguchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.kitaguchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 北口 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d12.l06",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1175170",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 駅前; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 東口; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 西口; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 南口; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 北口; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d12.l06.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Zona situada delante de una estación.",
+          "Entrada o salida situada en el lado este de un edificio o estación.",
+          "Entrada o salida situada en el lado oeste de un edificio o estación."
+        ],
+        "itemIds": [
+          "word.n5.d12.ekimae",
+          "word.n5.d12.higashiguchi",
+          "word.n5.d12.nishiguchi"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d12.ekimae.lexical-meaning-retrieval",
+          "obj.word.n5.d12.ekimae.written-form-production",
+          "obj.word.n5.d12.ekimae.listening-comprehension",
+          "obj.word.n5.d12.higashiguchi.lexical-meaning-retrieval",
+          "obj.word.n5.d12.higashiguchi.written-form-production",
+          "obj.word.n5.d12.higashiguchi.kana-structure-retrieval",
+          "obj.word.n5.d12.higashiguchi.listening-comprehension",
+          "obj.word.n5.d12.nishiguchi.lexical-meaning-retrieval",
+          "obj.word.n5.d12.nishiguchi.written-form-production",
+          "obj.word.n5.d12.nishiguchi.kana-structure-retrieval",
+          "obj.word.n5.d12.nishiguchi.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d12.ekimae.1",
+            "itemId": "word.n5.d12.ekimae",
+            "context": "駅前で友達と会います。",
+            "note": "Me encuentro con un amigo frente a la estación.",
+            "segments": [
+              "駅前",
+              "で",
+              "友達",
+              "と",
+              "会います。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.higashiguchi.1",
+            "itemId": "word.n5.d12.higashiguchi",
+            "context": "東口で会います。",
+            "note": "Nos encontramos en la salida este.",
+            "segments": [
+              "東口",
+              "で",
+              "会います。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.nishiguchi.1",
+            "itemId": "word.n5.d12.nishiguchi",
+            "context": "西口から入ります。",
+            "note": "Entro por la salida oeste.",
+            "segments": [
+              "西口",
+              "から",
+              "入ります。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d12.l06.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Entrada o salida situada en el lado sur de un edificio o estación.",
+          "Entrada o salida situada en el lado norte de un edificio o estación."
+        ],
+        "itemIds": [
+          "word.n5.d12.minamiguchi",
+          "word.n5.d12.kitaguchi"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d12.minamiguchi.lexical-meaning-retrieval",
+          "obj.word.n5.d12.minamiguchi.written-form-production",
+          "obj.word.n5.d12.minamiguchi.kana-structure-retrieval",
+          "obj.word.n5.d12.minamiguchi.listening-comprehension",
+          "obj.word.n5.d12.kitaguchi.lexical-meaning-retrieval",
+          "obj.word.n5.d12.kitaguchi.written-form-production",
+          "obj.word.n5.d12.kitaguchi.kana-structure-retrieval",
+          "obj.word.n5.d12.kitaguchi.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d12.minamiguchi.1",
+            "itemId": "word.n5.d12.minamiguchi",
+            "context": "南口で友達を待ちます。",
+            "note": "Espero a un amigo en la salida sur.",
+            "segments": [
+              "南口",
+              "で",
+              "友達",
+              "を",
+              "待ちます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.kitaguchi.1",
+            "itemId": "word.n5.d12.kitaguchi",
+            "context": "北口へ行きます。",
+            "note": "Voy a la salida norte.",
+            "segments": [
+              "北口",
+              "へ",
+              "行きます。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

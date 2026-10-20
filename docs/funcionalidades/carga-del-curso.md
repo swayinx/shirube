@@ -19,6 +19,17 @@ históricos. `validate-content-batches`, `check:content-batches`,
 **204.773/204.800 bytes gzip**, margen de 27. No cambia Session v1. Vite mantiene
 los avisos no bloqueantes de chunks grandes e import dinámico ineficaz.
 
+**Auditoría de salida D12 (2026-10-20):** se eliminó la importación estática de
+`catalog-index.json` desde `media.ts`; el runtime de medios conserva ahora los
+`semantic.itemIds` directos y el generador sigue compactando atribución/licencia.
+`check:media`, `check:covers`, `check:lesson-payloads`, typecheck y `build:ui`
+pasan. El build raíz termina sus guardias y Vite, pero `check-budget` informa
+**301.301/204.800 bytes gzip** (+96.501). El manifiesto incluye `catalog-index`
+de 108.618 bytes gzip en el grafo estático porque `catalog-runtime` conserva sus
+consumidores síncronos. Este ajuste desacopla medios del índice, pero no resuelve
+el techo. Próximo paso: completar la carga por unidad D4 sin reescribir los
+contratos síncronos ni cambiar Session v1/IDs.
+
 **Estado histórico (2026-10-19, F2-T4 comprobada):** en esquema 4, `audioRef`
 se serializaba solo en las tareas auditivas y no agregaba ranuras `null` a las
 demás. `npm run build` completo pasó: **179.553/204.800 bytes gzip**, margen

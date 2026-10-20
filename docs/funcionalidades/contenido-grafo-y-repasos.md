@@ -113,7 +113,7 @@ unitario/global y portadas pendientes. `npm run build` terminó con código 0 y
 midió 179.644/204.800 bytes gzip. No hay tablas productivas; la proyección
 vigente contiene cero ítems/lecciones y no produce contenido.
 
-**Lotes productivos (corte 2026-10-20).** D01–D11 se generan desde sus tablas y
+**Lotes productivos (corte 2026-10-20).** D01–D12 se generan desde sus tablas y
 mantienen fuentes/IDs append-only; D04 añade 55 entradas léxicas, 6 patrones y
 10 lecciones; D05, 54 lemas canónicos, 3 patrones y 10 lecciones; D06, 50 lemas
 canónicos, un alias reutilizado, 4 patrones y 10 lecciones; D07, 45 lemas
@@ -127,6 +127,22 @@ lección enlazada. La QA de D04 en navegador muestreó cinco tarjetas y la de D0
 L01, L02, L03, L04 y L06, sin enviar respuestas. Las portadas siguen en vista
 previa, los medios de audio de los lotes quedan `planned` y no se declara
 contenido `revisado` ni `usado`.
+
+### Lote D12: comparación, elección y lectura integrada (2026-10-20)
+
+Las tablas
+[léxica](../../src/content/lexicon/d12-comparacion-lectura-integrada.json) y
+[gramatical](../../src/content/grammar/d12-comparacion-lectura-integrada.json)
+aportan 45 lemas canónicos, 6 patrones y 10 lecciones. El generador valida y
+proyecta los payloads diferidos, repasos y 11 portadas propias; los 7 candidatos
+de kanji de D12 quedan asociados a objetivos de lectura. `build:ui`, las guardias
+focales y el recorrido Chromium muestreado pasan; el recorrido no envió respuestas.
+Las tablas permanecen `validado`/`review: draft`. La auditoría de Fase 3 queda
+abierta: el total medido es 646/750 lemas; hay 10 ejemplos de varias oraciones
+en D08/D11/D12, sin contrato de pasajes ni evidencia de los 24 requeridos; el
+audio no está disponible y el build raíz excede el presupuesto. D03/D06
+ajustan asignaciones editoriales duplicadas detectadas por el build integrador;
+los checks focales de ambos dominios pasan después del ajuste.
 
 ### Lote D11: invitaciones, propuestas y causas (2026-10-20)
 

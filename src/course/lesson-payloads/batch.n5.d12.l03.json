@@ -1,0 +1,1526 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d12.l03",
+  "lessonContent": {
+    "intro": "Reconoce términos de lengua y geografía en frases simples.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d12.hidarite",
+      "form": "左手",
+      "reading": "ひだりて",
+      "meaning": "mano izquierda",
+      "meanings": [
+        "mano izquierda"
+      ],
+      "forms": [
+        "ひだりて"
+      ],
+      "context": "左手 nombra la mano izquierda; no significa necesariamente “a la izquierda”.",
+      "source": "JMdict:1290900 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.nihon",
+      "form": "日本",
+      "reading": "にほん",
+      "meaning": "Japón",
+      "meanings": [
+        "Japón"
+      ],
+      "forms": [
+        "にほん"
+      ],
+      "context": "Nombre propio del país Japón.",
+      "source": "JMdict:1582710 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.gaikokugo",
+      "form": "外国語",
+      "reading": "がいこくご",
+      "meaning": "idioma extranjero",
+      "meanings": [
+        "idioma extranjero"
+      ],
+      "forms": [
+        "がいこくご"
+      ],
+      "context": "Lengua que no es la propia del país o de la persona en contexto.",
+      "source": "JMdict:1203640 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.kokunai",
+      "form": "国内",
+      "reading": "こくない",
+      "meaning": "dentro del país",
+      "meanings": [
+        "dentro del país",
+        "nacional"
+      ],
+      "forms": [
+        "こくない"
+      ],
+      "context": "Ámbito que queda dentro de un país.",
+      "source": "JMdict:1286930 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.sekai",
+      "form": "世界",
+      "reading": "せかい",
+      "meaning": "mundo",
+      "meanings": [
+        "mundo"
+      ],
+      "forms": [
+        "せかい"
+      ],
+      "context": "El mundo como conjunto de países y personas.",
+      "source": "JMdict:1373860 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d12.hidarite.meaning.guided",
+      "itemId": "word.n5.d12.hidarite",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.hidarite.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 左手 y escribe su significado.",
+      "stimulus": "左手",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.hidarite.meaning.isolated",
+      "itemId": "word.n5.d12.hidarite",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.hidarite.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 左手.",
+      "stimulus": "左手",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.hidarite.meaning.context",
+      "itemId": "word.n5.d12.hidarite",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.hidarite.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "左手で書きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.hidarite.form.gloss",
+      "itemId": "word.n5.d12.hidarite",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.hidarite.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "mano izquierda",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.hidarite.form.context",
+      "itemId": "word.n5.d12.hidarite",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.hidarite.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "左手で書きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.hidarite.reading.guided",
+      "itemId": "word.n5.d12.hidarite",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.hidarite.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "左手",
+      "acceptedAnswers": [
+        "ひだりて"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.hidarite.reading.isolated",
+      "itemId": "word.n5.d12.hidarite",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.hidarite.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "左手",
+      "acceptedAnswers": [
+        "ひだりて"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.hidarite.reading.context",
+      "itemId": "word.n5.d12.hidarite",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.hidarite.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "左手で書きます。",
+      "acceptedAnswers": [
+        "ひだりて"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.hidarite.listening.word",
+      "itemId": "word.n5.d12.hidarite",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.hidarite.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.hidarite",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "mano izquierda"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.hidarite.listening.example.ex.word.n5.d12.hidarite.1",
+      "itemId": "word.n5.d12.hidarite",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.hidarite.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.hidarite.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Escribo con la mano izquierda."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nihon.meaning.guided",
+      "itemId": "word.n5.d12.nihon",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.nihon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 日本 y escribe su significado.",
+      "stimulus": "日本",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nihon.meaning.isolated",
+      "itemId": "word.n5.d12.nihon",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nihon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 日本.",
+      "stimulus": "日本",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nihon.meaning.context",
+      "itemId": "word.n5.d12.nihon",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nihon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "日本へ行きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nihon.form.gloss",
+      "itemId": "word.n5.d12.nihon",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nihon.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "Japón",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nihon.form.context",
+      "itemId": "word.n5.d12.nihon",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nihon.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "日本へ行きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nihon.listening.word",
+      "itemId": "word.n5.d12.nihon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nihon.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.nihon",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Japón"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nihon.listening.example.ex.word.n5.d12.nihon.1",
+      "itemId": "word.n5.d12.nihon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nihon.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.nihon.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Voy a Japón."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.gaikokugo.meaning.guided",
+      "itemId": "word.n5.d12.gaikokugo",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.gaikokugo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 外国語 y escribe su significado.",
+      "stimulus": "外国語",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.gaikokugo.meaning.isolated",
+      "itemId": "word.n5.d12.gaikokugo",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.gaikokugo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 外国語.",
+      "stimulus": "外国語",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.gaikokugo.meaning.context",
+      "itemId": "word.n5.d12.gaikokugo",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.gaikokugo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "外国語を少し話します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.gaikokugo.form.gloss",
+      "itemId": "word.n5.d12.gaikokugo",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.gaikokugo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "idioma extranjero",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.gaikokugo.form.context",
+      "itemId": "word.n5.d12.gaikokugo",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.gaikokugo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "外国語を少し話します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.gaikokugo.reading.guided",
+      "itemId": "word.n5.d12.gaikokugo",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.gaikokugo.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "外国語",
+      "acceptedAnswers": [
+        "がいこくご"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.gaikokugo.reading.isolated",
+      "itemId": "word.n5.d12.gaikokugo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.gaikokugo.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "外国語",
+      "acceptedAnswers": [
+        "がいこくご"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.gaikokugo.reading.context",
+      "itemId": "word.n5.d12.gaikokugo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.gaikokugo.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "外国語を少し話します。",
+      "acceptedAnswers": [
+        "がいこくご"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.gaikokugo.listening.word",
+      "itemId": "word.n5.d12.gaikokugo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.gaikokugo.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.gaikokugo",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "idioma extranjero"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.gaikokugo.listening.example.ex.word.n5.d12.gaikokugo.1",
+      "itemId": "word.n5.d12.gaikokugo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.gaikokugo.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.gaikokugo.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Hablo un poco un idioma extranjero."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kokunai.meaning.guided",
+      "itemId": "word.n5.d12.kokunai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.kokunai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 国内 y escribe su significado.",
+      "stimulus": "国内",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kokunai.meaning.isolated",
+      "itemId": "word.n5.d12.kokunai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kokunai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 国内.",
+      "stimulus": "国内",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kokunai.meaning.context",
+      "itemId": "word.n5.d12.kokunai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kokunai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "国内を旅行します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kokunai.form.gloss",
+      "itemId": "word.n5.d12.kokunai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kokunai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "dentro del país",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kokunai.form.context",
+      "itemId": "word.n5.d12.kokunai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kokunai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "国内を旅行します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kokunai.reading.guided",
+      "itemId": "word.n5.d12.kokunai",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.kokunai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "国内",
+      "acceptedAnswers": [
+        "こくない"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kokunai.reading.isolated",
+      "itemId": "word.n5.d12.kokunai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kokunai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "国内",
+      "acceptedAnswers": [
+        "こくない"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kokunai.reading.context",
+      "itemId": "word.n5.d12.kokunai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kokunai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "国内を旅行します。",
+      "acceptedAnswers": [
+        "こくない"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kokunai.listening.word",
+      "itemId": "word.n5.d12.kokunai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kokunai.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.kokunai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "dentro del país",
+        "nacional"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kokunai.listening.example.ex.word.n5.d12.kokunai.1",
+      "itemId": "word.n5.d12.kokunai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kokunai.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.kokunai.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Viajo dentro del país."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.sekai.meaning.guided",
+      "itemId": "word.n5.d12.sekai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.sekai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 世界 y escribe su significado.",
+      "stimulus": "世界",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.sekai.meaning.isolated",
+      "itemId": "word.n5.d12.sekai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.sekai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 世界.",
+      "stimulus": "世界",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.sekai.meaning.context",
+      "itemId": "word.n5.d12.sekai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.sekai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "世界を知りたいです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.sekai.form.gloss",
+      "itemId": "word.n5.d12.sekai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.sekai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "mundo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.sekai.form.context",
+      "itemId": "word.n5.d12.sekai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.sekai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "世界を知りたいです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.sekai.listening.word",
+      "itemId": "word.n5.d12.sekai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.sekai.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.sekai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "mundo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.sekai.listening.example.ex.word.n5.d12.sekai.1",
+      "itemId": "word.n5.d12.sekai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.sekai.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.sekai.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Quiero conocer el mundo."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d12.hidarite.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.hidarite",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.da antes de word.n5.d12.hidarite."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d12.hidarite."
+        },
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n5.d12.hidarite."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d12.hidarite."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n5.d12.hidarite."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.hidarite.written-form-production",
+      "itemId": "word.n5.d12.hidarite",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.hidarite.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 左手 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.hidarite.kana-structure-retrieval",
+      "itemId": "word.n5.d12.hidarite",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.da antes de word.n5.d12.hidarite."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d12.hidarite."
+        },
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n5.d12.hidarite."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d12.hidarite."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n5.d12.hidarite."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.hidarite.listening-comprehension",
+      "itemId": "word.n5.d12.hidarite",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.hidarite.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 左手 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.nihon.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.nihon",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de word.n5.d12.nihon."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de word.n5.d12.nihon."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d12.nihon."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d12.nihon."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.nihon.written-form-production",
+      "itemId": "word.n5.d12.nihon",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.nihon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 日本 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.nihon.listening-comprehension",
+      "itemId": "word.n5.d12.nihon",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.nihon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 日本 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.gaikokugo.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.gaikokugo",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d12.gaikokugo."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d12.gaikokugo."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d12.gaikokugo."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d12.gaikokugo."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d12.gaikokugo."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.gaikokugo."
+        },
+        {
+          "objectiveId": "obj.word.n5.d10.sukoshi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d10.sukoshi antes de word.n5.d12.gaikokugo."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.gaikokugo.written-form-production",
+      "itemId": "word.n5.d12.gaikokugo",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.gaikokugo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 外国語 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.gaikokugo.kana-structure-retrieval",
+      "itemId": "word.n5.d12.gaikokugo",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d12.gaikokugo."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d12.gaikokugo."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d12.gaikokugo."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d12.gaikokugo."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d12.gaikokugo."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.gaikokugo."
+        },
+        {
+          "objectiveId": "obj.word.n5.d10.sukoshi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d10.sukoshi antes de word.n5.d12.gaikokugo."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.gaikokugo.listening-comprehension",
+      "itemId": "word.n5.d12.gaikokugo",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.gaikokugo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 外国語 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kokunai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.kokunai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d12.kokunai."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d12.kokunai."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d12.kokunai."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d12.kokunai."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.kokunai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kokunai.written-form-production",
+      "itemId": "word.n5.d12.kokunai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.kokunai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 国内 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kokunai.kana-structure-retrieval",
+      "itemId": "word.n5.d12.kokunai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d12.kokunai."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d12.kokunai."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d12.kokunai."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d12.kokunai."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.kokunai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kokunai.listening-comprehension",
+      "itemId": "word.n5.d12.kokunai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.kokunai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 国内 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.sekai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.sekai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d12.sekai."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d12.sekai."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d12.sekai."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.sekai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.sekai.written-form-production",
+      "itemId": "word.n5.d12.sekai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.sekai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 世界 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.sekai.listening-comprehension",
+      "itemId": "word.n5.d12.sekai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.sekai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 世界 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d12.l03",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1290900",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 左手; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 日本; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 外国語; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 国内; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 世界; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d12.l03.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "左手 nombra la mano izquierda; no significa necesariamente “a la izquierda”.",
+          "Nombre propio del país Japón.",
+          "Lengua que no es la propia del país o de la persona en contexto."
+        ],
+        "itemIds": [
+          "word.n5.d12.hidarite",
+          "word.n5.d12.nihon",
+          "word.n5.d12.gaikokugo"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d12.hidarite.lexical-meaning-retrieval",
+          "obj.word.n5.d12.hidarite.written-form-production",
+          "obj.word.n5.d12.hidarite.kana-structure-retrieval",
+          "obj.word.n5.d12.hidarite.listening-comprehension",
+          "obj.word.n5.d12.nihon.lexical-meaning-retrieval",
+          "obj.word.n5.d12.nihon.written-form-production",
+          "obj.word.n5.d12.nihon.listening-comprehension",
+          "obj.word.n5.d12.gaikokugo.lexical-meaning-retrieval",
+          "obj.word.n5.d12.gaikokugo.written-form-production",
+          "obj.word.n5.d12.gaikokugo.kana-structure-retrieval",
+          "obj.word.n5.d12.gaikokugo.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d12.hidarite.1",
+            "itemId": "word.n5.d12.hidarite",
+            "context": "左手で書きます。",
+            "note": "Escribo con la mano izquierda.",
+            "segments": [
+              "左手",
+              "で",
+              "書きます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.nihon.1",
+            "itemId": "word.n5.d12.nihon",
+            "context": "日本へ行きます。",
+            "note": "Voy a Japón.",
+            "segments": [
+              "日本",
+              "へ",
+              "行きます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.gaikokugo.1",
+            "itemId": "word.n5.d12.gaikokugo",
+            "context": "外国語を少し話します。",
+            "note": "Hablo un poco un idioma extranjero.",
+            "segments": [
+              "外国語",
+              "を",
+              "少し",
+              "話します。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d12.l03.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Ámbito que queda dentro de un país.",
+          "El mundo como conjunto de países y personas."
+        ],
+        "itemIds": [
+          "word.n5.d12.kokunai",
+          "word.n5.d12.sekai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d12.kokunai.lexical-meaning-retrieval",
+          "obj.word.n5.d12.kokunai.written-form-production",
+          "obj.word.n5.d12.kokunai.kana-structure-retrieval",
+          "obj.word.n5.d12.kokunai.listening-comprehension",
+          "obj.word.n5.d12.sekai.lexical-meaning-retrieval",
+          "obj.word.n5.d12.sekai.written-form-production",
+          "obj.word.n5.d12.sekai.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d12.kokunai.1",
+            "itemId": "word.n5.d12.kokunai",
+            "context": "国内を旅行します。",
+            "note": "Viajo dentro del país.",
+            "segments": [
+              "国内",
+              "を",
+              "旅行します。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.sekai.1",
+            "itemId": "word.n5.d12.sekai",
+            "context": "世界を知りたいです。",
+            "note": "Quiero conocer el mundo.",
+            "segments": [
+              "世界",
+              "を",
+              "知りたいです。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

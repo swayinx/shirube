@@ -1,0 +1,995 @@
+{
+  "schema": 1,
+  "domainId": "d12-comparacion-lectura-integrada",
+  "level": "N5",
+  "unitId": "ud.n5.d12.comparison-reading",
+  "patterns": [
+    {
+      "id": "pat.n5.d12.yori",
+      "lessonId": "batch.n5.d12.l04",
+      "editorialIds": [
+        "N5.20.1"
+      ],
+      "pattern": "A より B のほうが + adjetivo",
+      "reading": "でんしゃよりばすのほうがやすいです",
+      "functionEs": "Comparar dos opciones y señalar cuál tiene más una característica.",
+      "structure": "A より B のほうが + adjetivo です。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "kana.ba",
+        "kana.de",
+        "kana.ga",
+        "kana.ho",
+        "kana.i",
+        "kana.n",
+        "kana.no",
+        "kana.ri",
+        "kana.sha",
+        "kana.su",
+        "kana.u",
+        "kana.ya",
+        "kana.yo",
+        "word.n5.d01.basu",
+        "word.n5.d04.hayai-speed",
+        "word.n5.d04.yasui",
+        "word.n5.d05.mizu",
+        "word.n5.d05.ocha",
+        "word.n5.d07.densha",
+        "word.n5.d10.suki",
+        "word.n5.d12.chigau",
+        "word.n5.d12.gaikokugo",
+        "word.n5.d12.hidari",
+        "word.n5.d12.hidarigawa",
+        "word.n5.d12.hidarite",
+        "word.n5.d12.higashi",
+        "word.n5.d12.ichiban",
+        "word.n5.d12.kita",
+        "word.n5.d12.kokunai",
+        "word.n5.d12.kuni",
+        "word.n5.d12.kuraberu",
+        "word.n5.d12.migi",
+        "word.n5.d12.migigawa",
+        "word.n5.d12.migite",
+        "word.n5.d12.minami",
+        "word.n5.d12.nihon",
+        "word.n5.d12.nishi",
+        "word.n5.d12.onaji",
+        "word.n5.d12.sekai",
+        "word.n5.d12.touhoku"
+      ],
+      "explanationEs": [
+        "より introduce el punto de comparación; のほうが marca la opción que destaca en la característica.",
+        "El adjetivo describe la comparación y concuerda con la idea expresada, no con una terminación especial."
+      ],
+      "contrastNoteEs": "AよりBのほうが安いです expresa que B es más barato que A; no invierte el orden.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d12.yori.1",
+          "ja": "電車よりバスのほうが安いです。",
+          "reading": "でんしゃよりばすのほうがやすいです。",
+          "segments": [
+            "電車",
+            "より",
+            "バス",
+            "の",
+            "ほう",
+            "が",
+            "安い",
+            "です。"
+          ],
+          "es": "El autobús es más barato que el tren.",
+          "audioRef": "audio.n5.d12.example.pattern.yori.1"
+        },
+        {
+          "id": "ex.pat.n5.d12.yori.2",
+          "ja": "水よりお茶のほうが好きです。",
+          "reading": "みずよりおちゃのほうがすきです。",
+          "segments": [
+            "水",
+            "より",
+            "お茶",
+            "の",
+            "ほう",
+            "が",
+            "好き",
+            "です。"
+          ],
+          "es": "Me gusta más el té que el agua.",
+          "audioRef": "audio.n5.d12.example.pattern.yori.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d12.yori.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Compara: el autobús es más barato que el tren.",
+          "stimulus": "電車よりバスのほうが安いです。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "でんしゃよりばすのほうがやすいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d12.yori.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que el té te gusta más que el agua.",
+          "stimulus": "水よりお茶のほうが好きです。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みずよりおちゃのほうがすきです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d12.yori.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que el tren es más rápido que el autobús.",
+          "stimulus": "バスより電車のほうが速いです。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ばすよりでんしゃのほうがはやいです"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d12.pattern.yori",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-20",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y tareas originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d12.hou-ga",
+      "lessonId": "batch.n5.d12.l04",
+      "editorialIds": [
+        "N5.20.1",
+        "N5.20.4"
+      ],
+      "pattern": "B のほうが A より + adjetivo",
+      "reading": "ばすのほうがでんしゃよりやすいです",
+      "functionEs": "Expresar la comparación poniendo primero la opción que destaca.",
+      "structure": "B のほうが A より + adjetivo です。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "kana.ba",
+        "kana.de",
+        "kana.ga",
+        "kana.ho",
+        "kana.i",
+        "kana.n",
+        "kana.no",
+        "kana.ri",
+        "kana.sha",
+        "kana.su",
+        "kana.u",
+        "kana.ya",
+        "kana.yo",
+        "word.n5.d01.basu",
+        "word.n5.d04.chikai",
+        "word.n5.d04.yasui",
+        "word.n5.d07.densha",
+        "word.n5.d12.chigau",
+        "word.n5.d12.gaikokugo",
+        "word.n5.d12.hidari",
+        "word.n5.d12.hidarigawa",
+        "word.n5.d12.hidarite",
+        "word.n5.d12.higashi",
+        "word.n5.d12.ichiban",
+        "word.n5.d12.kita",
+        "word.n5.d12.kokunai",
+        "word.n5.d12.kuni",
+        "word.n5.d12.kuraberu",
+        "word.n5.d12.migi",
+        "word.n5.d12.migigawa",
+        "word.n5.d12.migite",
+        "word.n5.d12.minami",
+        "word.n5.d12.nihon",
+        "word.n5.d12.nishi",
+        "word.n5.d12.onaji",
+        "word.n5.d12.sekai",
+        "word.n5.d12.touhoku"
+      ],
+      "explanationEs": [
+        "La opción que se destaca puede aparecer antes de のほうが.",
+        "より marca después la segunda opción comparada."
+      ],
+      "contrastNoteEs": "BのほうがAより安いです y AよりBのほうが安いです expresan la misma relación.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d12.hou-ga.1",
+          "ja": "バスのほうが電車より安いです。",
+          "reading": "ばすのほうがでんしゃよりやすいです。",
+          "segments": [
+            "バス",
+            "の",
+            "ほう",
+            "が",
+            "電車",
+            "より",
+            "安い",
+            "です。"
+          ],
+          "es": "El autobús es más barato que el tren.",
+          "audioRef": "audio.n5.d12.example.pattern.hou-ga.1"
+        },
+        {
+          "id": "ex.pat.n5.d12.hou-ga.2",
+          "ja": "右のほうが左より近いです。",
+          "reading": "みぎのほうがひだりよりちかいです。",
+          "segments": [
+            "右",
+            "の",
+            "ほう",
+            "が",
+            "左",
+            "より",
+            "近い",
+            "です。"
+          ],
+          "es": "La derecha queda más cerca que la izquierda.",
+          "audioRef": "audio.n5.d12.example.pattern.hou-ga.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d12.hou-ga.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pon primero la opción que resulta más barata: el autobús frente al tren.",
+          "stimulus": "バスのほうが電車より安いです。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ばすのほうがでんしゃよりやすいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d12.hou-ga.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que la derecha queda más cerca que la izquierda.",
+          "stimulus": "右のほうが左より近いです。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みぎのほうがひだりよりちかいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d12.hou-ga.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que la izquierda está más cerca que la derecha.",
+          "stimulus": "左のほうが右より近いです。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ひだりのほうがみぎよりちかいです"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d12.pattern.hou-ga",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-20",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y tareas originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d12.dochira",
+      "lessonId": "batch.n5.d12.l05",
+      "editorialIds": [
+        "N5.20.2"
+      ],
+      "pattern": "二つの中で、どちらが〜ですか",
+      "reading": "どちらがちかいですか",
+      "functionEs": "Preguntar cuál de dos opciones tiene una característica.",
+      "structure": "A と B と、どちらが + característica ですか。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "kana.chi",
+        "kana.de",
+        "kana.do",
+        "kana.ga",
+        "kana.i",
+        "kana.ka",
+        "kana.ra",
+        "kana.su",
+        "word.n5.d02.dochira",
+        "word.n5.d04.chikai",
+        "word.n5.d12.chigau",
+        "word.n5.d12.gaikokugo",
+        "word.n5.d12.hidari",
+        "word.n5.d12.hidarigawa",
+        "word.n5.d12.hidarite",
+        "word.n5.d12.higashi",
+        "word.n5.d12.ichiban",
+        "word.n5.d12.kita",
+        "word.n5.d12.kokunai",
+        "word.n5.d12.kuni",
+        "word.n5.d12.kuraberu",
+        "word.n5.d12.mannaka",
+        "word.n5.d12.migi",
+        "word.n5.d12.migigawa",
+        "word.n5.d12.migite",
+        "word.n5.d12.minami",
+        "word.n5.d12.motto",
+        "word.n5.d12.mukai",
+        "word.n5.d12.mukougawa",
+        "word.n5.d12.nihon",
+        "word.n5.d12.nishi",
+        "word.n5.d12.onaji",
+        "word.n5.d12.ryouhou",
+        "word.n5.d12.sekai",
+        "word.n5.d12.touhoku"
+      ],
+      "explanationEs": [
+        "どちら pregunta por una de dos alternativas; se puede mencionar ambas con と.",
+        "La respuesta puede usar la opción seguida de のほうが."
+      ],
+      "contrastNoteEs": "どちらが limita la elección a dos opciones en este patrón; 何が pregunta por una opción abierta.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d12.dochira.1",
+          "ja": "北と南では、どちらが近いですか。",
+          "reading": "きたとみなみではどちらがちかいですか。",
+          "segments": [
+            "北と南では",
+            "どちらが",
+            "近いですか。"
+          ],
+          "es": "¿Qué queda más cerca, el norte o el sur?",
+          "audioRef": "audio.n5.d12.example.pattern.dochira.1"
+        },
+        {
+          "id": "ex.pat.n5.d12.dochira.2",
+          "ja": "右と左では、どちらが近いですか。",
+          "reading": "みぎとひだりではどちらがちかいですか。",
+          "segments": [
+            "右と左",
+            "では",
+            "どちらが",
+            "近いですか。"
+          ],
+          "es": "¿Qué lado queda frente a la estación, el derecho o el izquierdo?",
+          "audioRef": "audio.n5.d12.example.pattern.dochira.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d12.dochira.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta qué dirección queda más cerca: norte o sur.",
+          "stimulus": "北と南では、どちらが近いですか。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "きたとみなみではどちらがちかいですか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d12.dochira.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta cuál lado queda frente a la estación: derecha o izquierda.",
+          "stimulus": "右と左では、どちらが近いですか。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みぎとひだりとどちらがえきまえですか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d12.dochira.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta qué lado queda más cerca: derecha o izquierda.",
+          "stimulus": "右と左では、どちらが近いですか。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みぎとひだりではどちらがちかいですか"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d12.pattern.dochira",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-20",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y tareas originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d12.ichiban",
+      "lessonId": "batch.n5.d12.l05",
+      "editorialIds": [
+        "N5.20.3"
+      ],
+      "pattern": "N の中で N が一番〜",
+      "reading": "このなかでどれがいちばんちかいですか",
+      "functionEs": "Señalar el grado máximo de una característica dentro de un conjunto.",
+      "structure": "Conjunto の中で + opción が + 一番 + adjetivo です。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "kana.ba",
+        "kana.chi",
+        "kana.de",
+        "kana.do",
+        "kana.ga",
+        "kana.i",
+        "kana.ka",
+        "kana.ko",
+        "kana.n",
+        "kana.na",
+        "kana.no",
+        "kana.re",
+        "kana.su",
+        "word.n5.d02.doko",
+        "word.n5.d02.kono",
+        "word.n5.d04.chikai",
+        "word.n5.d04.nigiyaka",
+        "word.n5.d04.yuumei",
+        "word.n5.d12.chigau",
+        "word.n5.d12.gaikokugo",
+        "word.n5.d12.hidari",
+        "word.n5.d12.hidarigawa",
+        "word.n5.d12.hidarite",
+        "word.n5.d12.higashi",
+        "word.n5.d12.ichiban",
+        "word.n5.d12.kita",
+        "word.n5.d12.kokunai",
+        "word.n5.d12.kuni",
+        "word.n5.d12.kuraberu",
+        "word.n5.d12.mannaka",
+        "word.n5.d12.migi",
+        "word.n5.d12.migigawa",
+        "word.n5.d12.migite",
+        "word.n5.d12.minami",
+        "word.n5.d12.motto",
+        "word.n5.d12.mukai",
+        "word.n5.d12.mukougawa",
+        "word.n5.d12.nihon",
+        "word.n5.d12.nishi",
+        "word.n5.d12.onaji",
+        "word.n5.d12.ryouhou",
+        "word.n5.d12.sekai",
+        "word.n5.d12.touhoku"
+      ],
+      "explanationEs": [
+        "の中で delimita el conjunto de opciones que se compara.",
+        "一番 precede al adjetivo que expresa el grado máximo."
+      ],
+      "contrastNoteEs": "一番 necesita un conjunto de referencia; sin este, no queda claro entre qué opciones se compara.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d12.ichiban.1",
+          "ja": "日本の中で、どこが一番にぎやかですか。",
+          "reading": "にほんのなかでどこがいちばんにぎやかですか。",
+          "segments": [
+            "日本の中で",
+            "どこが",
+            "一番にぎやかですか。"
+          ],
+          "es": "¿Qué lugar de Japón es el más animado?",
+          "audioRef": "audio.n5.d12.example.pattern.ichiban.1"
+        },
+        {
+          "id": "ex.pat.n5.d12.ichiban.2",
+          "ja": "三つの道の中で、この道が一番近いです。",
+          "reading": "みっつのみちのなかでこのみちがいちばんちかいです。",
+          "segments": [
+            "三つの道の中で",
+            "この道が",
+            "一番近いです。"
+          ],
+          "es": "De los tres caminos, este es el más cercano.",
+          "audioRef": "audio.n5.d12.example.pattern.ichiban.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d12.ichiban.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta cuál es el lugar más animado de Japón.",
+          "stimulus": "日本の中で、どこが一番にぎやかですか。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "にほんのなかでどこがいちばんにぎやかですか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d12.ichiban.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que este es el camino más cercano entre tres caminos.",
+          "stimulus": "三つの道の中で、この道が一番近いです。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みっつのみちのなかでこのみちがいちばんちかいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d12.ichiban.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta cuál es el lugar más conocido del mundo.",
+          "stimulus": "世界の中で、どこが一番有名ですか。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "せかいのなかでどこがいちばんゆうめいですか"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d12.pattern.ichiban",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-20",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y tareas originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d12.same-different",
+      "lessonId": "batch.n5.d12.l05",
+      "editorialIds": [
+        "N5.20.4",
+        "N5.20.5"
+      ],
+      "pattern": "A と B は同じです／違います",
+      "reading": "みちとどうろはおなじですか",
+      "functionEs": "Confirmar si dos referencias coinciden o expresar que son diferentes.",
+      "structure": "A と B は 同じです／違います。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "kana.chi",
+        "kana.de",
+        "kana.do",
+        "kana.ha",
+        "kana.ji",
+        "kana.ka",
+        "kana.mi",
+        "kana.na",
+        "kana.o",
+        "kana.ro",
+        "kana.su",
+        "kana.to",
+        "kana.u",
+        "word.n5.d08.ha",
+        "word.n5.d12.chigau",
+        "word.n5.d12.gaikokugo",
+        "word.n5.d12.hidari",
+        "word.n5.d12.hidarigawa",
+        "word.n5.d12.hidarite",
+        "word.n5.d12.higashi",
+        "word.n5.d12.ichiban",
+        "word.n5.d12.kita",
+        "word.n5.d12.kokunai",
+        "word.n5.d12.kuni",
+        "word.n5.d12.kuraberu",
+        "word.n5.d12.mannaka",
+        "word.n5.d12.migi",
+        "word.n5.d12.migigawa",
+        "word.n5.d12.migite",
+        "word.n5.d12.minami",
+        "word.n5.d12.motto",
+        "word.n5.d12.mukai",
+        "word.n5.d12.mukougawa",
+        "word.n5.d12.nihon",
+        "word.n5.d12.nishi",
+        "word.n5.d12.onaji",
+        "word.n5.d12.ryouhou",
+        "word.n5.d12.sekai",
+        "word.n5.d12.touhoku"
+      ],
+      "explanationEs": [
+        "同じ expresa coincidencia; 違います expresa diferencia.",
+        "Con esta estructura se comparan identidades o características de dos opciones."
+      ],
+      "contrastNoteEs": "同じ y 違う describen una relación; no sustituyen al adjetivo que indica en qué grado algo es grande, caro o cercano.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d12.same-different.1",
+          "ja": "右と左は同じですか。",
+          "reading": "みぎとひだりはおなじですか。",
+          "segments": [
+            "右",
+            "と",
+            "左",
+            "は",
+            "同じ",
+            "ですか。"
+          ],
+          "es": "¿La derecha y la izquierda son iguales?",
+          "audioRef": "audio.n5.d12.example.pattern.same-different.1"
+        },
+        {
+          "id": "ex.pat.n5.d12.same-different.2",
+          "ja": "北の道と南の道は違います。",
+          "reading": "きたのみちとみなみのみちはちがいます。",
+          "segments": [
+            "北の道と南の道",
+            "は違います。"
+          ],
+          "es": "El camino del norte y el del sur son distintos.",
+          "audioRef": "audio.n5.d12.example.pattern.same-different.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d12.same-different.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta si la derecha y la izquierda son iguales.",
+          "stimulus": "右と左は同じですか。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みぎとひだりはおなじですか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d12.same-different.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que el camino del norte y el del sur son distintos.",
+          "stimulus": "北の道と南の道は違います。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "きたのみちとみなみのみちはちがいます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d12.same-different.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que dos direcciones son iguales.",
+          "stimulus": "二つの方向は同じです。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ふたつのほうこうはおなじです"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d12.pattern.same-different",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-20",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y tareas originales provisionales; pendiente de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n5.d12.integrated-reading-listening",
+      "lessonId": "batch.n5.d12.l10",
+      "editorialIds": [
+        "N5.26.2",
+        "N5.26.6",
+        "N5.27.7"
+      ],
+      "pattern": "Leer indicaciones y comparar un dato explícito",
+      "reading": "えきまえのあんないじょでちずをもらいます",
+      "functionEs": "Ubicar datos explícitos de lugar y dirección en textos breves y responder a intercambios sobre dos opciones.",
+      "structure": "Leer el lugar de referencia + identificar dirección/salida + comparar dos opciones con より／どちら.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "kana.a",
+        "kana.chi",
+        "kana.de",
+        "kana.e",
+        "kana.i",
+        "kana.jo",
+        "kana.ki",
+        "kana.ma",
+        "kana.mo",
+        "kana.n",
+        "kana.na",
+        "kana.no",
+        "kana.ra",
+        "kana.su",
+        "kana.wo",
+        "kana.zu",
+        "word.ie",
+        "word.n5.d02.basho",
+        "word.n5.d02.dochira",
+        "word.n5.d02.ie",
+        "word.n5.d02.kono",
+        "word.n5.d03.kazoku",
+        "word.n5.d04.chikai",
+        "word.n5.d04.ii",
+        "word.n5.d07.chizu",
+        "word.n5.d12.annai",
+        "word.n5.d12.annaijo",
+        "word.n5.d12.chigau",
+        "word.n5.d12.chikamichi",
+        "word.n5.d12.chimei",
+        "word.n5.d12.douro",
+        "word.n5.d12.ekiin",
+        "word.n5.d12.ekimae",
+        "word.n5.d12.gaikokugo",
+        "word.n5.d12.hidari",
+        "word.n5.d12.hidarigawa",
+        "word.n5.d12.hidarite",
+        "word.n5.d12.higashi",
+        "word.n5.d12.higashiguchi",
+        "word.n5.d12.ichiban",
+        "word.n5.d12.ikisaki",
+        "word.n5.d12.joubu",
+        "word.n5.d12.juusho",
+        "word.n5.d12.ken",
+        "word.n5.d12.kita",
+        "word.n5.d12.kitaguchi",
+        "word.n5.d12.kokunai",
+        "word.n5.d12.kouban",
+        "word.n5.d12.kuni",
+        "word.n5.d12.kuraberu",
+        "word.n5.d12.kyuujitsu",
+        "word.n5.d12.mannaka",
+        "word.n5.d12.michiannai",
+        "word.n5.d12.migi",
+        "word.n5.d12.migigawa",
+        "word.n5.d12.migite",
+        "word.n5.d12.minami",
+        "word.n5.d12.minamiguchi",
+        "word.n5.d12.motto",
+        "word.n5.d12.mukai",
+        "word.n5.d12.mukougawa",
+        "word.n5.d12.nihon",
+        "word.n5.d12.nishi",
+        "word.n5.d12.nishiguchi",
+        "word.n5.d12.norikae",
+        "word.n5.d12.onaji",
+        "word.n5.d12.ryouhou",
+        "word.n5.d12.sekai",
+        "word.n5.d12.temae",
+        "word.n5.d12.touhoku"
+      ],
+      "explanationEs": [
+        "Primero localiza nombres propios de lugares y puntos cardinales.",
+        "Después identifica la salida, el lado o la referencia cercana indicada.",
+        "En una pregunta comparativa, contrasta las dos opciones y conserva la dirección de より y のほうが."
+      ],
+      "contrastNoteEs": "La respuesta se limita a la información que aparece en el texto o intercambio; no infiere una ruta que no se menciona.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d12.integrated-reading-listening.1",
+          "ja": "駅前の案内所で地図をもらいます。東口から入って、右へ行きます。交番は駅の右側です。",
+          "reading": "えきまえのあんないじょでちずをもらいます。ひがしぐちからはいって、みぎへいきます。こうばんはえきのみぎがわです。",
+          "segments": [
+            "駅前の案内所で",
+            "地図をもらいます。",
+            "東口から入って、",
+            "右へ行きます。",
+            "交番は駅の右側です。"
+          ],
+          "es": "En el punto de información frente a la estación recibo un mapa. Entro por la salida este y voy a la derecha. El puesto policial está a la derecha de la estación.",
+          "audioRef": "audio.n5.d12.example.pattern.integrated-reading-listening.1"
+        },
+        {
+          "id": "ex.pat.n5.d12.integrated-reading-listening.2",
+          "ja": "休日に家族と日本の町を歩きます。東と西では、店の場所が違います。地名を見て、道案内を読みます。",
+          "reading": "きゅうじつにかぞくとにほんのまちをあるきます。ひがしとにしではみせのばしょがちがいます。ちめいをみてみちあんないをよみます。",
+          "segments": [
+            "休日に家族と日本の町を歩きます。",
+            "東と西では店の場所が違います。",
+            "地名を見て、道案内を読みます。"
+          ],
+          "es": "Durante el día libre camino por una ciudad japonesa con mi familia. En el este y el oeste, la ubicación de las tiendas es distinta. Miro el nombre del lugar y leo las indicaciones.",
+          "audioRef": "audio.n5.d12.example.pattern.integrated-reading-listening.2"
+        },
+        {
+          "id": "ex.pat.n5.d12.integrated-reading-listening.3",
+          "ja": "A：北口と南口は、どちらが近いですか。B：南口のほうが近いです。",
+          "reading": "えーきたぐちとみなみぐちはどちらがちかいですか。びーみなみぐちのほうがちかいです。",
+          "segments": [
+            "北口と南口は、どちらが近いですか。",
+            "南口のほうが近いです。"
+          ],
+          "es": "A: ¿Qué queda más cerca, la salida norte o la sur? B: La salida sur queda más cerca.",
+          "audioRef": "audio.n5.d12.example.pattern.integrated-reading-listening.3"
+        },
+        {
+          "id": "ex.pat.n5.d12.integrated-reading-listening.4",
+          "ja": "A：右と左は同じですか。B：いいえ、違います。",
+          "reading": "えーみぎとひだりはおなじですか。びーいいえちがいます。",
+          "segments": [
+            "右と左は同じですか。",
+            "いいえ、違います。"
+          ],
+          "es": "A: ¿La derecha y la izquierda son iguales? B: No, son distintas.",
+          "audioRef": "audio.n5.d12.example.pattern.integrated-reading-listening.4"
+        },
+        {
+          "id": "ex.pat.n5.d12.integrated-reading-listening.5",
+          "ja": "A：この二つの道では、どちらが駅前に近いですか。B：北の道のほうが近いです。",
+          "reading": "えーこのふたつのみちではどちらがえきまえにちかいですか。びーきたのみちのほうがちかいです。",
+          "segments": [
+            "この二つの道では、どちらが駅前に近いですか。",
+            "北の道のほうが近いです。"
+          ],
+          "es": "A: ¿Cuál de estos dos caminos queda más cerca de la estación? B: El camino del norte queda más cerca.",
+          "audioRef": "audio.n5.d12.example.pattern.integrated-reading-listening.5"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d12.integrated-reading-listening.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Responde en japonés: ¿qué salida queda más cerca, la norte o la sur?",
+          "stimulus": "南口のほうが近いです。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みなみぐちのほうがちかいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d12.integrated-reading-listening.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe una respuesta breve: ¿la derecha y la izquierda son iguales?",
+          "stimulus": "いいえ、違います。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いいえちがいます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d12.integrated-reading-listening.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Según la lectura, ¿por qué salida se entra al punto de información?",
+          "stimulus": "東口から入ります。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ひがしぐちからはいります"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d12.pattern.integrated-reading-listening",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y tareas originales provisionales; pendiente de revisión lingüística humana."
+      }
+    }
+  ]
+}
