@@ -2,7 +2,7 @@
 
 **Fecha:** 2026-10-20. **Clase:** L. **Alcance:** salida G0; detenerse aquí y no abrir G1.
 
-## Resultado comprobado
+## Salidas técnicas comprobadas
 
 - La revisión Argon del plan final se aplicó primero en el commit propio
   `b04fdfa`. El hallazgo opcional `ARGON-FINAL-OPT-10` (244 SVG con
@@ -57,5 +57,9 @@
 - `node scripts/metrics.mjs` — 614/646 (95,0 %); revisión humana 0/816.
 - `npm run simulate:learner` — 217 lecciones, 5.691 tareas, cero bloqueos.
 
-**Estado final:** **«F+N5 usable en preview, sin revisión nativa»**. G0 satisfecha;
-detenerse aquí. No iniciar G1 ni declarar los audios `revisados` o `usados`.
+**Estado de contenido:** **«F+N5 usable en preview, sin revisión nativa»**.
+Las salidas de build, audio y simulador están comprobadas. Falta validar el render
+y la navegación en un navegador real antes de declarar G0 cerrada: el preview
+respondió HTTP 200, pero CUA informó que no hay navegador disponible (`apps` y
+`browsers` vacíos; `iab` y `chrome` no disponibles). No iniciar G1 ni declarar
+los audios `revisados` o `usados`.
