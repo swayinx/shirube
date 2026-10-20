@@ -1,6 +1,6 @@
 # Shirube: estado vigente
 
-**Paso actual (2026-10-19): Fase 2 — F2-T5 (L), en curso.** Fase 0 quedó cerrada con commits temáticos; se retiraron del índice solo artefactos ignorados y se conservaron sus copias locales. D1–D7 están aprobadas; F2-T1–T4 están completadas. El usuario autorizó seguir el orden planificado hasta cerrar la Fase 2. Rigen el [plan maestro](plan-maestro/README.md) y las [reglas de ejecución](plan-maestro/reglas-de-ejecucion.md).
+**Paso actual (2026-10-19): Fase 2 — F2-T6 (S), en curso.** Fase 0 quedó cerrada con commits temáticos; se retiraron del índice solo artefactos ignorados y se conservaron sus copias locales. D1–D7 están aprobadas; F2-T1–T5 están completadas. El usuario autorizó seguir el orden planificado hasta cerrar la Fase 2. Rigen el [plan maestro](plan-maestro/README.md) y las [reglas de ejecución](plan-maestro/reglas-de-ejecucion.md).
 
 **Meta vigente:** «N5 usable de principio a fin». El último corte documentado antes de esta fase registra 162 lecciones, 54 unidades, 357 ítems, 500 objetivos y 1.683 tareas (`npm run check:course`); son cifras de ese corte, no una medición nueva de uso o revisión. Audio publicable, revisión humana del contenido y uso real: pendientes. [Contexto y límites del corte](historial/estado-2026-10-19.md) · [historial de continuidad](continuidad-y-orden.md).
 
@@ -10,6 +10,8 @@
 
 **Build de cierre de F2-T4 (2026-10-19):** `npm run build` pasó con **179.553 / 204.800 bytes gzip**. Checks focales y typecheck pasan; QA con fixture confirma reproducción completa antes de responder y transcripción solo tras enviar. No añadió contenido ni medios productivos; conteos siguen en 357 ítems, 1.683 tareas, 500 objetivos, 162 lecciones, 54 unidades y 87 partes. Vite avisa de chunk grande e import dinámico ineficaz. [Evidencia](plan-maestro/ejecucion-f2-t4.md).
 
+**Build de cierre de F2-T5 (2026-10-19):** `npm run build` pasó con **180.296 / 204.800 bytes gzip**. `generate:audio --check`, `check:media`, `build:ui` y QA de créditos en Inicio/Ajustes pasan. El servicio VOICEVOX local no respondió; quedan 11 medios `planned`, 0 referencias en tablas productivas y `ARGON-OPT-10` pendiente. No se declara audio sintetizado ni pronunciación revisada. [Evidencia](plan-maestro/ejecucion-f2-t5.md).
+
 ## Pendientes con ID
 
 | ID | Estado y siguiente acción | Fuente / evidencia |
@@ -17,16 +19,17 @@
 | F0-GIT | Completada: siete commits temáticos desde F2-T1; artefactos ignorados fuera del índice, copias locales preservadas y árbol limpio al cierre. | `git log`, `git status`, `git ls-files -ci --exclude-standard`; [Fase 0](plan-maestro/README.md#fase-0--higiene-primero-corta). |
 | F0-BASE | Completada: `npm run build`, código 0, 179.646/204.800 bytes gzip. | `package.json`, `scripts/check-budget.mjs`; build 2026-10-19. |
 | D1–D7 | Aprobadas para guiar Fase 2/3; ajustes de especificación solicitados por Argon registrados en sus documentos. | [Decisiones](plan-maestro/decisiones.md) · [revisión Argon](plan-maestro/revision-argon.md). |
-| ARGON-OPT-10 | Pendiente para F2-T5/T7: el audio debe poder quedar `planned` si VOICEVOX local no está disponible y pasar a `available` solo con archivo y SHA-256 comprobados. | [Hallazgo opcional 10](plan-maestro/revision-argon.md#seguimiento-de-hallazgos). |
+| ARGON-OPT-10 | Pendiente: el generador conserva `planned` cuando VOICEVOX local no responde; comprobado el 2026-10-19 en T5. No se generó audio real porque no hay referencias de producción y el servicio local no está disponible. | [Hallazgo opcional 10](plan-maestro/revision-argon.md#seguimiento-de-hallazgos) · [evidencia T5](plan-maestro/ejecucion-f2-t5.md). |
 | MAT-01 | Autoría/cobertura curricular completa pendiente; conservar IDs y modalidades. | [Plan de construcción](construccion-del-curso-completo.md), `docs/material/`. |
 | MAT-02 | Revisión humana del japonés/audio y permisos de publicación pendientes. | `docs/material/revision-linguistica.md`, `docs/material/licencias-y-carencias.md`. |
 | VIS-01 | Portadas vinculadas a contenido real, revisión y recursos pendientes; no asignar relleno. | `src/course/cover-plan.json`, [PORTADA-02](funcionalidades/portadas-relacionadas.md). |
 | DAT-01 | Cinco perfiles locales y backup integrados en el corte anterior; faltan acceso remoto y casos de restauración. | [Contrato y límites](funcionalidades/perfiles-y-compatibilidad.md). |
-| PERF-01 | F2-T4 comprobada: esquema 4, `audioRef` opcional en tuplas auditivas; build completo 179.553/204.800 bytes gzip. | `scripts/check-budget.mjs`, [ficha](funcionalidades/carga-del-curso.md). |
+| PERF-01 | F2-T5 comprobada: esquema 4, `audioRef` opcional en tuplas auditivas; build completo 180.296/204.800 bytes gzip. | `scripts/check-budget.mjs`, [ficha](funcionalidades/carga-del-curso.md), [evidencia T5](plan-maestro/ejecucion-f2-t5.md). |
 | F2-T2 | Completada (L): contrato `schema: 1`, validador de estructura/referencias/ciclos con fixtures y `build:ui` reducido a las guardias aplicables más la UI elegida. No había tablas productivas. | `npm run validate-content-batches`, `npm run build:ui`, `npm run build`; [ficha](funcionalidades/contenido-grafo-y-repasos.md#implementación-del-validador-de-lotes-f2-t2). |
 | F2-T3 | Completada (L): generador tabla → artefacto directo para catálogo/payloads, enseñanza y repasos; portada propia pendiente por unidad/lección. Resuelve unidades yōon y exige soporte explícito de estructura para símbolos como っ/ー. Sin tablas productivas. | [Plan/evidencia](plan-maestro/ejecucion-f2-t3.md) · [ficha](funcionalidades/contenido-grafo-y-repasos.md#implementación-del-generador-de-lotes-f2-t3). |
 | F2-T4 | Completada (L): escucha `preview` gated, audio completo requerido, transcripción oculta durante pregunta; modelo/publicación requieren pronunciación aprobada. Sin recursos de producción. | [Evidencia y límites](plan-maestro/ejecucion-f2-t4.md). |
-| F2-T5 | En curso (L): generador VOICEVOX con archivo, hash, licencia y atribución; comprobar disponibilidad local y conservar recursos `planned` si el servicio no responde (ARGON-OPT-10). | [Tarea y aceptación](plan-maestro/fase-2-tareas.md#7-lista-de-tareas-de-la-fase-2-en-orden-de-ejecución). |
+| F2-T5 | Completada (L): generador VOICEVOX/Ogg/Opus con SHA-256, términos por voz, créditos en Inicio/Ajustes y estado `planned` cuando el motor no responde. Sin audio sintetizado de producción ni tablas con `audioRef`. | [Evidencia](plan-maestro/ejecucion-f2-t5.md). |
+| F2-T6 | En curso (S): script de métricas reproducibles definido en §6 del plan maestro. | [Tarea y aceptación](plan-maestro/fase-2-tareas.md#7-lista-de-tareas-de-la-fase-2-en-orden-de-ejecución). |
 | QA-01 | IME físico, Safari/Firefox, lector de pantalla y dispositivos reales pendientes. | [Historial y límites](historial/estado-2026-10-19.md#pendientes-vigentes). |
 | OPS-01 | Manifiesto y frescura automática de verificaciones: propuesta, sin implementación. | [Protocolo](plan-recursos-y-trabajo/README.md). |
 

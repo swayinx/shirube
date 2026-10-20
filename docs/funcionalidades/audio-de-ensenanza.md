@@ -1,9 +1,9 @@
 # AUDIO-01 — Audio de enseñanza y comprensión auditiva
 
-- **Finalidad y estado:** habilitar clips fuente como ejemplo auditivo voluntario y audios con un contrato separado para tareas de comprensión. La primera entrega contiene cinco grabaciones exactas de las vocales japonesas あ・い・う・え・お, solo para enseñanza. Los once audios restantes continúan `planned`; no se afirma cobertura del lote completo ni hay tareas de escucha productivas.
+- **Finalidad y estado:** habilitar clips fuente como ejemplo auditivo voluntario y audios con un contrato separado para tareas de comprensión. La primera entrega contiene cinco grabaciones exactas de las vocales japonesas あ・い・う・え・お, solo para enseñanza. F2-T4 añadió soporte runtime para escucha, pero todavía no hay tareas curriculares con `audioRef`. F2-T5 implementó el generador; sin tablas productivas los once audios planificados siguen `planned`.
 - **Contrato:** `teachingAudioForItem(itemId): CourseMedia[]` devuelve los medios declarados por `itemIds` y con `uses` que incluye `teaching-audio`; conserva los recursos `planned` para distinguir una propuesta pendiente de un ID no asociado. `mediaFor(id)` lanza `RangeError` si no existe. La UI consulta `mediaUsable(id, { purpose: 'teaching-audio', access: 'preview' })` antes de ofrecer reproducción. El archivo local, la licencia, la procedencia y `reviews.asset` con estado `checked` son necesarios para esta vista previa. No se exige que `reviews.pronunciation` esté aprobada para reproducir una grabación fuente como ejemplo; la revisión lingüística permanece pendiente y no puede presentarse como certificación.
 - **Separación de propósitos:** `listening-practice-unverified` admite síntesis solo en `preview`, con archivo/hash, licencia/procedencia, atribución completa y revisiones identificadas de `asset` y `didactic`; muestra «Audio generado (sin revisión nativa)». `listening-model` exige pronunciación y didáctica aprobadas y asset comprobado en `preview`; publicar exige las tres aprobaciones. Tener un clip reproducible para enseñanza no abre una pregunta de escucha; `not-required` nunca equivale a `approved`.
-- **Fuente responsable:** `src/course/media-catalog.json` mantiene ID, ítem, archivo, transcript, uso, fuente/obra, creador, voz declarada, fecha, URL y licencia. `src/course/media.ts` centraliza los tipos, selección de propósito y compuertas compartidas por `eligibility.ts` y la UI. `Task.audioRef` se conserva en payload y catálogo compacto. Los WAV se empaquetan desde `prototipo-ui/assets/audio/`; el checker CLI verifica hash con Node, sin traer `node:crypto` al bundle.
+- **Fuente responsable:** `src/course/media-catalog.json` mantiene ID, ítem, archivo, transcript, uso, fuente/obra, creador, voz declarada, fecha, URL y licencia. `src/course/audio-voice-catalog.json` es la fuente de voces, créditos y términos aplicables. `scripts/generate-audio.mjs` crea sus recursos desde las tablas; `src/course/media.ts` centraliza tipos/compuertas y `Task.audioRef` se conserva en payload/catálogo compacto. Los WAV fuente están en `prototipo-ui/assets/audio/`; el generador usa `/usr/bin/ffmpeg` y ambos checkers verifican SHA-256 fuera del bundle.
 
 ## Lote presente y atribución
 
@@ -40,16 +40,42 @@ Una tarea `short-answer` declara `audioRef`, usa `responseSpec` de teclado/texto
 
 `listeningPracticeUsable(audioRef, access)` es la compuerta común de UI y elegibilidad. Si el audio no está presente, tiene uso/revisiones incompatibles o no pertenece al ítem, la tarea queda bloqueada. El reproductor usa controles HTML nativos con `preload="none"`, sin autoplay y con atribución visible. La respuesta se habilita cuando termina el clip; no se expone `transcript`, `stimulus` ni la forma del ítem durante la pregunta. Tras enviar la respuesta, la devolución muestra la transcripción. Las tareas auditivas siguen exentas de repaso hasta una plantilla compatible.
 
+## Generación VOICEVOX (F2-T5)
+
+`npm run generate:audio` descubre `audioRef` en `src/content/lexicon/*.json` y
+`src/content/grammar/*.json`. Usa `reading` en kana, rechaza transcripciones
+distintas para un mismo ID y asigna una de las dos voces mediante SHA-256 del
+`audioRef` (estable entre ejecuciones). El endpoint por defecto es
+`http://127.0.0.1:50021`; se puede cambiar con `VOICEVOX_URL`. La síntesis sigue
+`/audio_query` → `/synthesis`; `/speakers` proporciona identidad/estilo y
+`/version` la versión del motor. `/usr/bin/ffmpeg` produce Ogg/Opus mono a 24 kHz,
+32 kbps en `prototipo-ui/assets/audio/n5/<domainId>/<audioRef>.ogg`.
+
+El generador registra archivo, MIME, hash, `AudioProduction`, voz, términos de la
+biblioteca, fuente y fecha real de generación. No reemplaza medios ya disponibles
+y conserva `reviews.asset`, `reviews.didactic` y `reviews.pronunciation` en
+`pending`; `available` solo significa que existen archivo y metadatos. Las
+compuertas compartidas siguen bloqueando reproducción hasta que se identifiquen
+las revisiones requeridas. Si VOICEVOX no responde, registra recursos `planned`,
+sin archivo/hash/MIME ni producción afirmada. No descarga ni levanta un modelo
+automáticamente. `npm run generate:audio -- --check` valida referencias,
+lecturas, asociaciones, archivos/hashes y concordancia de metadatos con el
+catálogo de voz. `npm run check:media` valida además el contrato del curso.
+
+Los créditos `VOICEVOX:四国めたん` y `VOICEVOX:青山龍星` están visibles en Inicio y
+Ajustes, enlazados a los términos de cada biblioteca; el enlace adicional abre
+los términos generales del software.
+
 ## Cómo modificar y comprobar
 
-1. Añadir un ID estable al manifiesto; vincularlo a `itemIds` exactos y declarar `uses`. En tablas de contenido, enlazar el ID mediante `audioRef`; para cada objetivo auditivo, declarar dos referencias distintas. No mantener una lista de mapeo separada en la vista.
-2. Para material futuro, conservar `planned` hasta disponer de archivo real y datos verificables. Para cambiar a `available`, incorporar el archivo local y declarar MIME, SHA-256 real, ficha de origen, identidad de obra, hablante/autor, fecha y URL/licencia comprobadas. Dejar por separado las revisiones de archivo, pronunciación y adecuación didáctica.
+1. Enlazar un ID estable con `audioRef` en la tabla; cada objetivo auditivo requiere dos referencias distintas. Ejecutar `npm run generate:audio` antes de `npm run generate:content-batches` y después regenerar payloads. Si no hay VOICEVOX, el generador registra `planned` para que la referencia no quede huérfana.
+2. Mantener `planned` hasta que existan archivo y datos verificables. La generación cambia a `available` al producir archivo/hash, sin tocar las revisiones pendientes. Para grabaciones externas, declarar MIME, SHA-256 real, ficha de origen, identidad de obra, hablante/autor, fecha y URL/licencia comprobadas. Nunca completar revisiones desde el generador.
 3. No generar, editar, mezclar o recodificar una grabación sin registrar el proceso y revisar su licencia. Si la fuente no tiene transcripción exacta, no asociar por homofonía.
-4. Ejecutar `node scripts/check-course-media.mjs`, `npm run check:eligibility` y `npm run typecheck:ui`; comprobar que el payload conserva el `audioRef` exacto y que la UI oculta/revela la transcripción. El checker verifica archivo, hash, extensión/MIME, procedencia, atribución, estado/revisiones, referencias `itemIds`/tarea y fixtures negativos sin mutar el catálogo real.
+4. Ejecutar `npm run generate:audio -- --check`, `node scripts/check-course-media.mjs`, `npm run check:eligibility` y `npm run typecheck:ui`; comprobar el `audioRef` exacto en payload y UI. El checker verifica archivo, hash, extensión/MIME, procedencia, atribución, estado/revisiones y referencias `itemIds`/tarea.
 
 ## Evidencia y límites
 
-Verificación local el 2026-10-15: los WAV descargados desde las fichas de Commons tienen tamaños de 65,836; 60,204; 69,676; 71,212 y 67,116 bytes, en orden a/i/u/e/o. Los hash locales son los guardados en el manifiesto; el checker vuelve a calcularlos. La API de Commons declara cada transcript japonés exacto; no se escucharon ni revisaron lingüísticamente los clips. No hay aprobación humana, evaluación de pronunciación, juicio de acento, garantía de naturalidad o dictamen legal externo. El manifiesto mantiene `pronunciation` y `didactic` pendientes, así que el material no es publicable ni elegible para evaluación de escucha. El motor TTS local no estaba disponible; por ello esta tanda usa grabaciones atribuidas reales, sin instalar dependencias o modelos.
+Verificación local el 2026-10-15: los WAV descargados desde las fichas de Commons tienen tamaños de 65,836; 60,204; 69,676; 71,212 y 67,116 bytes, en orden a/i/u/e/o. Los hash locales son los guardados en el manifiesto; el checker vuelve a calcularlos. La API de Commons declara cada transcript japonés exacto; no se escucharon ni revisaron lingüísticamente los clips. No hay aprobación humana, evaluación de pronunciación, juicio de acento, garantía de naturalidad o dictamen legal externo. El manifiesto mantiene `pronunciation` y `didactic` pendientes, así que el material no es publicable ni elegible para evaluación de escucha.
 
 **Evidencia F2-T4 (2026-10-19):** `check:content-batches`, `check:course`,
 `check:media`, `check:reviews`, `check:eligibility`, `check:lesson-payloads`,
@@ -58,4 +84,14 @@ gzip. QA de navegador con fixture temporal y `audio.modelo.kana.a` verificó
 reproducción completa por teclado, respuesta con teclado/mouse y transcripción
 oculta hasta enviar; el fixture fue retirado y no cambia la revisión del clip
 real. No hay pronunciación aprobada ni publicación. La generación de TTS queda
-para F2-T5; ver [plan y límites](../plan-maestro/ejecucion-f2-t4.md).
+implementada en F2-T5; ver [plan y evidencia](../plan-maestro/ejecucion-f2-t5.md).
+
+**Evidencia F2-T5 (2026-10-19):** VOICEVOX no respondió en el endpoint local;
+las tablas tienen cero filas con `audioRef`, por lo que no se generó audio
+curricular. La rama offline registró una referencia temporal como `planned` y
+pasó `--check`/`check:media`; fixture y fila fueron retirados. Una segunda
+prueba temporal con API de fixture comprobó consulta, WAV→Ogg/Opus,
+SHA-256, metadatos/licencia y revisiones pendientes; `--check` y `check:media`
+pasaron. No fue VOICEVOX real ni una evaluación de pronunciación. En navegador,
+los créditos y enlaces aparecieron en Inicio y Ajustes. El servicio ausente deja
+[ARGON-OPT-10](../estado-actual.md#pendientes-con-id) pendiente.
