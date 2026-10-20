@@ -1,8 +1,10 @@
 # Plan maestro de Shirube
 
-**Fecha:** 2026-10-20. **Estado:** vigente; Fases 0–2 cerradas y Fase 3 en curso.
-VIS-01 base y D01–D12 están validados; la auditoría de salida de Fase 3 no satisface §6.2. **Autoridad:**
-manda sobre el orden de trabajo. Los temarios mandan sobre el contenido. Las reglas de ejecución están en
+**Fecha:** 2026-10-20. **Estado:** higiene y canalización cerradas; el curso completo F–N1 sigue el plan operativo G0–G8.
+VIS-01 base y D01–D12 están validados; la auditoría de salida de Fase 3 no satisface §6.2. Este documento
+manda sobre higiene, estados y reglas de ejecución. Desde D9, el orden y alcance curricular vigentes los fija
+el [plan final F–N1](plan-final-curso-completo.md), que sustituye la prioridad anterior «N5 primero» y la
+secuencia cerrada Fase 3 → Fase 4. Los temarios mandan sobre el contenido; las reglas están en
 [reglas-de-ejecucion.md](reglas-de-ejecucion.md).
 
 ## 0. Diagnóstico que motiva el plan (medido 2026-10-19)
@@ -200,8 +202,8 @@ dato y medio publicado.
 | `usado` | Intentos reales con fecha en un perfil real | La persona usuaria |
 
 Un lote está **hecho para producción** en `validado`; **hecho para publicar** en
-`revisado`. No se avanza el curso por ver «usado» en todo, pero sí hay que tener al
-menos un dominio en `usado` antes de abrir el nivel siguiente.
+`revisado`. Por D9, no hace falta tener un dominio en `usado` para abrir el nivel
+siguiente del plan F–N1; el uso real se registra aparte y nunca se simula.
 
 ## 6. Métricas (medidas por script, con fecha)
 
