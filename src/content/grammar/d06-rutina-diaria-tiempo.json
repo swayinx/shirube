@@ -1,0 +1,467 @@
+{
+  "schema": 1,
+  "domainId": "d06-rutina-diaria-tiempo",
+  "level": "N5",
+  "unitId": "ud.n5.d06.daily-routine-time",
+  "patterns": [
+    {
+      "id": "pat.n5.d06.duration-minutes",
+      "lessonId": "batch.n5.d06.l10",
+      "editorialIds": [
+        "N5.06.1",
+        "N5.06.4",
+        "N5.23.4"
+      ],
+      "pattern": "N分（間）＋predicado",
+      "reading": "なんぷんかん などで じかんのながさをあらわします",
+      "functionEs": "Expresar una duración medida en minutos.",
+      "structure": "Un número + 分 expresa una cantidad de minutos. 分間 destaca el periodo transcurrido; ambos pueden funcionar como duración sin に. La lectura del contador cambia según el número (por ejemplo, さんじゅっぷん y じゅうごふん).",
+      "level": "N5",
+      "prerequisiteIds": [
+        "pattern.n5time.duration-hours",
+        "word.n5.d06.benkyou",
+        "word.n5.d06.yasumu",
+        "word.n5.d06.hanbun"
+      ],
+      "explanationEs": [
+        "La duración responde cuánto tiempo dura una actividad y no lleva に en estos ejemplos.",
+        "分 tiene lecturas que cambian con el número; memoriza cada expresión junto con el contador."
+      ],
+      "contrastNoteEs": "No confundas la hora del reloj (七時) con la duración (三十分); 時間 ya presentó el mismo uso de duración en horas.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d06.duration-minutes.1",
+          "ja": "三十分、本を読みます。",
+          "reading": "さんじゅっぷんほんをよみます",
+          "segments": [
+            "三十分",
+            "本を読みます。"
+          ],
+          "es": "Leo durante treinta minutos.",
+          "audioRef": "audio.n5.d06.example.pattern.duration-minutes.1"
+        },
+        {
+          "id": "ex.pat.n5.d06.duration-minutes.2",
+          "ja": "十五分、勉強します。",
+          "reading": "じゅうごふんべんきょうします",
+          "segments": [
+            "十五分",
+            "勉強します。"
+          ],
+          "es": "Estudio durante quince minutos.",
+          "audioRef": "audio.n5.d06.example.pattern.duration-minutes.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d06.duration-minutes.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que lees durante treinta minutos.",
+          "stimulus": "Leo durante treinta minutos.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "さんじゅっぷんほんをよみます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d06.duration-minutes.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que estudias durante quince minutos.",
+          "stimulus": "Estudio durante quince minutos.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "じゅうごふんべんきょうします"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d06.duration-minutes.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe “tres minutos” como duración.",
+          "stimulus": "tres minutos",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "さんぷん"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d06.pattern.duration-minutes",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-06",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; lectura de contadores y alcance pendientes de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n5.d06.approximate-time-goro",
+      "lessonId": "batch.n5.d06.l10",
+      "editorialIds": [
+        "N5.06.5",
+        "N5.23.4"
+      ],
+      "pattern": "N時ごろ（に）＋actividad",
+      "reading": "なんじごろに ねます",
+      "functionEs": "Indicar una hora aproximada para una actividad.",
+      "structure": "Añade ごろ a una hora del reloj para indicar “alrededor de”. に puede marcar esa hora aproximada antes de una acción.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "pattern.n5time.point-ni",
+        "word.n5.d06.neru",
+        "word.n5.d06.gogo"
+      ],
+      "explanationEs": [
+        "ごろ expresa aproximación, no un minuto exacto.",
+        "Con una hora concreta puede aparecer に: 七時ごろに寝ます."
+      ],
+      "contrastNoteEs": "に señala un momento aproximado en la primera frase; no se añade a una duración como 三十分.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d06.approximate-time-goro.1",
+          "ja": "七時ごろに寝ます。",
+          "reading": "しちじごろにねます",
+          "segments": [
+            "七時ごろに",
+            "寝ます。"
+          ],
+          "es": "Me acuesto alrededor de las siete.",
+          "audioRef": "audio.n5.d06.example.pattern.approximate-time-goro.1"
+        },
+        {
+          "id": "ex.pat.n5.d06.approximate-time-goro.2",
+          "ja": "午後八時ごろ、本を読みます。",
+          "reading": "ごごはちじごろほんをよみます",
+          "segments": [
+            "午後八時ごろ",
+            "本を読みます。"
+          ],
+          "es": "Leo alrededor de las ocho de la noche.",
+          "audioRef": "audio.n5.d06.example.pattern.approximate-time-goro.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d06.approximate-time-goro.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que te acuestas alrededor de las siete.",
+          "stimulus": "Me acuesto alrededor de las siete.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しちじごろにねます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d06.approximate-time-goro.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que lees alrededor de las ocho de la noche.",
+          "stimulus": "Leo alrededor de las ocho de la noche.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ごごはちじごろほんをよみます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d06.approximate-time-goro.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe “alrededor de las siete”, sin añadir una actividad.",
+          "stimulus": "alrededor de las siete",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しちじごろ"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d06.pattern.approximate-time-goro",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-06",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; contraste entre hora puntual y aproximación pendiente de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n5.d06.positive-frequency",
+      "lessonId": "batch.n5.d06.l09",
+      "editorialIds": [
+        "N5.07.5",
+        "N5.07.6",
+        "N5.23.4"
+      ],
+      "pattern": "よく／時々＋Vます",
+      "reading": "よく ときどき うごきます",
+      "functionEs": "Expresar una frecuencia habitual o intermitente con un predicado cortés no pasado.",
+      "structure": "よく indica frecuencia relativamente habitual; 時々 presenta una acción que sucede algunas veces. El predicado cortés no pasado se interpreta como hábito según el contexto.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d06.yoku",
+        "word.n5.d06.tokidoki",
+        "word.n5.d06.yomu",
+        "word.n5.d06.kiku",
+        "word.n5.d02.hon",
+        "word.n5.d01.rajio"
+      ],
+      "explanationEs": [
+        "よく puede significar “a menudo” y no se debe confundir con el adverbio よくない de D04.",
+        "時々 indica ocasiones no regulares; ambos aparecen aquí con acciones habituales."
+      ],
+      "contrastNoteEs": "Estas formas describen frecuencia. La lectura temporal la aporta el contexto, no un cambio de conjugación.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d06.positive-frequency.1",
+          "ja": "よく本を読みます。",
+          "reading": "よくほんをよみます",
+          "segments": [
+            "よく",
+            "本を読みます。"
+          ],
+          "es": "Leo libros a menudo.",
+          "audioRef": "audio.n5.d06.example.pattern.positive-frequency.1"
+        },
+        {
+          "id": "ex.pat.n5.d06.positive-frequency.2",
+          "ja": "時々ラジオを聞きます。",
+          "reading": "ときどきらじおをききます",
+          "segments": [
+            "時々",
+            "ラジオを聞きます。"
+          ],
+          "es": "A veces escucho la radio.",
+          "audioRef": "audio.n5.d06.example.pattern.positive-frequency.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d06.positive-frequency.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que lees libros a menudo.",
+          "stimulus": "Leo libros a menudo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "よくほんをよみます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d06.positive-frequency.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que a veces escuchas la radio.",
+          "stimulus": "A veces escucho la radio.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ときどきらじおをききます"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d06.positive-frequency.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe “a menudo” delante de 本を読みます.",
+          "stimulus": "a menudo + leo libros",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "よくほんをよみます"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d06.pattern.positive-frequency",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-07",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; alcance de frecuencia pendiente de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n5.d06.negative-frequency",
+      "lessonId": "batch.n5.d06.l09",
+      "editorialIds": [
+        "N5.07.2",
+        "N5.07.5",
+        "N5.07.6",
+        "N5.23.4"
+      ],
+      "pattern": "あまり／全然＋Vません",
+      "reading": "あまり ぜんぜん しません",
+      "functionEs": "Negar una acción poco frecuente o que no ocurre en absoluto.",
+      "structure": "あまり y 全然 se presentan antes del predicado en forma negativa ～ません. あまり expresa baja frecuencia o grado limitado; 全然 expresa ausencia total dentro del contexto.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d06.amari",
+        "word.n5.d06.zenzen",
+        "word.n5.d06.miru",
+        "word.n5.d06.hataraku",
+        "word.n5.d06.nichiyoubi",
+        "word.n5.d01.terebi"
+      ],
+      "explanationEs": [
+        "あまり se combina con una negación en este patrón: あまり見ません.",
+        "全然 refuerza la negación y expresa “en absoluto” en el sentido trabajado aquí."
+      ],
+      "contrastNoteEs": "No uses el sentido afirmativo enfático de 全然 en este dominio; queda fuera de alcance.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d06.negative-frequency.1",
+          "ja": "余りテレビを見ません。",
+          "reading": "あまりてれびをみません",
+          "segments": [
+            "余り",
+            "テレビを見ません。"
+          ],
+          "es": "No veo mucha televisión.",
+          "audioRef": "audio.n5.d06.example.pattern.negative-frequency.1"
+        },
+        {
+          "id": "ex.pat.n5.d06.negative-frequency.2",
+          "ja": "日曜日は全然働きません。",
+          "reading": "にちようびはぜんぜんはたらきません",
+          "segments": [
+            "日曜日",
+            "は全然働きません。"
+          ],
+          "es": "Los domingos no trabajo en absoluto.",
+          "audioRef": "audio.n5.d06.example.pattern.negative-frequency.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d06.negative-frequency.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que no ves mucha televisión.",
+          "stimulus": "No veo mucha televisión.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "あまりてれびをみません"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d06.negative-frequency.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que los domingos no trabajas en absoluto.",
+          "stimulus": "Los domingos no trabajo en absoluto.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "にちようびはぜんぜんはたらきません"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d06.negative-frequency.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que no escuchas la radio muy a menudo.",
+          "stimulus": "No escucho la radio muy a menudo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "あまりらじおをききません"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d06.pattern.negative-frequency",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-07",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; polaridad y frecuencia requieren revisión humana."
+      }
+    }
+  ]
+}
