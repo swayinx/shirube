@@ -2,8 +2,9 @@
 
 Investigación y propuesta documental, 2026-10-15. Esa entrega no implementó
 esquema, validador, contenido, audio ni algoritmo de repaso. F2-T2 incorporó
-después el contrato versionado de entrada y su validador; la generación de
-contenido, el audio y cambios al algoritmo de repaso continúan pendientes. Se consultaron
+después el contrato versionado de entrada y su validador; F2-T3 añadió la
+generación directa al catálogo. Las tablas productivas, el audio y cambios al
+algoritmo de repaso continúan pendientes. Se consultaron
 las especificaciones de Shirube indicadas abajo y documentación/repositorios
 primarios actuales de Anki, FSRS, Kolibri y H5P, más reportes de usuarios. Las
 referencias externas sirven como patrones y límites; Shirube no adoptará sus
@@ -17,7 +18,9 @@ La función `validateContentBatchSet` comprueba campos requeridos, dominio y
 unidad emparejados, IDs únicos, lecciones, referencias editoriales, prerrequisitos,
 orden local, ciclos, kana canónico ya enseñado, fuente/licencia explícitas y
 metadatos de revisión. También comprueba que `reusesCanonicalItemId` apunte a un
-ítem canónico con la misma forma y lectura.
+ítem canónico con la misma forma y lectura. Cada fuente registra `accessedAt`
+como fecha real ISO; el pipeline lo usa al crear referencias de enseñanza, nunca
+asigna la fecha de generación por defecto.
 
 **Entradas y salidas.** `scripts/validate-content-batches.mjs` lee archivos JSON
 directos de `src/content/lexicon/` y `src/content/grammar/`, además del catálogo
@@ -36,22 +39,71 @@ compilación Vite de la UI elegida. `npm run build` conserva la batería histór
 completa. Para cambiar el formato, actualizar tipos, guardias, fixtures y §1 de
 `fase-2-tareas.md` en el mismo cambio.
 
-**Compatibilidad y límites.** La implementación no toca `catalog.ts`, IDs
+**Compatibilidad y límites.** En el cierre de F2-T2 no se tocó `catalog.ts`, IDs
 históricos, Session v1 ni payloads; las tablas de producción siguen vacías. La
 ordenación entre dominios usa el orden lexicográfico de los nombres de archivo;
 los prerrequisitos dentro del mismo dominio usan orden de lección/patrón. La
 comprobación de segmentos detecta formas exactas conocidas, no tokeniza japonés
 libre. Un estado `revisado` requiere campos nominales y fecha, pero el validador
 no autentica a la persona ni demuestra calidad lingüística, permiso legal o uso
-real; un `usado` necesita evidencia de perfiles fuera de esta tabla. El generador
-F2-T3 debe respetar la reutilización canónica sin crear objetivos nuevos.
+real; un `usado` necesita evidencia de perfiles fuera de esta tabla. F2-T3
+respeta la reutilización canónica sin crear objetivos nuevos.
 
 **Evidencia (2026-10-19).** `node scripts/validate-content-batches.mjs` pasó las
 fixtures positiva y negativa y encontró 0 lotes productivos. `npm run build:ui`
 y `npm run build` terminaron con código 0; el build completo midió 179.646 /
 204.800 bytes gzip. Quedan los avisos conocidos de chunks mayores a 500 kB e
-import dinámico ineficaz del índice de payloads. Siguiente: implementar F2-T3,
-que generará artefactos directamente desde las tablas.
+import dinámico ineficaz del índice de payloads. El generador T3 y su evidencia
+se registran a continuación.
+
+## Implementación del generador de lotes (F2-T3)
+
+**Contrato y flujo.** `scripts/build-content-batches.mjs` lee las tablas
+`schema: 1` en orden estable, valida el conjunto y genera
+`src/course/content-batches.generated.json`. El artefacto contiene ítems,
+objetivos y aristas tipadas, lecciones/tareas con carga diferida, unidades y
+partes editoriales, teaching plans y los IDs de recorrido. Los ítems canónicos
+referenciados con `reusesCanonicalItemId` se reutilizan sin duplicar ítem ni
+objetivos. Las fuentes transfieren al plan `accessedAt` declarado por la tabla;
+el generador no asigna la fecha actual.
+
+**Tareas, repasos y portadas.** Cada lección léxica con entradas requiere 5–7
+palabras y dos pasos de enseñanza. Cada palabra nueva obtiene una tarea guiada
+de significado, dos recuperaciones independientes de significado y dos de forma
+escrita; la fila de kanji de reconocimiento añade recuperación por respuesta
+breve en hiragana. Los patrones proyectan sus ejercicios declarados. El catálogo
+construye sus repasos unitarios y global desde esos objetivos y tareas. El
+generador añade a `src/course/cover-plan.json` una fila `{ id, targetId,
+status: "pending", note }` por cada unidad y lección curricular nueva; al
+regenerar, retira primero las filas que había emitido para el artefacto
+anterior. No asigna imágenes ni declara cobertura editorial completa.
+
+**Consumidores y modificación.** `src/course/catalog.ts` importa el artefacto
+directamente y anexa sus datos al catálogo; `src/course/teaching.ts` incorpora
+sus planes. `scripts/generate-lesson-payloads.mjs` recibe esas lecciones por el
+catálogo y produce sus payloads mediante el paso existente de `build`/`dev`.
+Para modificar el contrato, actualizar `src/content/schema.ts`, el generador,
+sus fixtures, esta ficha y §1–2 de `fase-2-tareas.md`. `npm run generate:content-batches`
+regenera artefacto y portadas; `npm run check:content-batches` ejecuta el fixture
+de integración, comprueba catálogo,
+planes, bancos de repaso y portadas, restaura los archivos temporales y revisa
+que las salidas productivas estén actualizadas. El build completo corre la
+generación antes de producir payloads. `build:ui` mantiene el alcance fijado en
+F2-T2.
+
+**Efecto y límites.** La salida inicial permanece vacía hasta F2-T7; el
+artefacto vacío no añade lecciones, objetivos, repasos ni portadas al catálogo.
+Los consumidores anexan cualquier salida después del prefijo histórico. La
+fixture sintética demuestra integración técnica, no calidad lingüística,
+licencias, revisión humana, disponibilidad de medios ni uso real. Estados
+`generado`/`validado` de una tabla no se elevan por la transformación.
+
+**Evidencia (2026-10-19).** `npm run check:content-batches` pasó una fixture de
+cinco entradas (incluido kanji de reconocimiento), un patrón y doce objetivos,
+con resolución yōon, soporte sokuon/marca larga, planes, tareas, repasos
+unitario/global y portadas pendientes. `npm run build` terminó con código 0 y
+midió 179.644/204.800 bytes gzip. No hay tablas productivas; la proyección
+vigente contiene cero ítems/lecciones y no produce contenido.
 
 ## Diseño recomendado para Shirube
 

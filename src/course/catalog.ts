@@ -10,6 +10,7 @@ import n5Content from './n5-content.runtime.json';
 import f12Metadata from './f12-catalog-metadata.json';
 import n4Metadata from './n4-catalog-metadata.json';
 import n5SmallMetadata from './n5-small-catalog-metadata.json';
+import contentBatchMetadata from './content-batches.generated.json';
 import { shortAnswerResponseSupported } from './response-contract';
 import editorialIndex from '../generated/curriculum-index.json';
 export type Modality = 'reading' | 'listening' | 'keyboard' | 'handwriting' | 'written-production' | 'speaking';
@@ -22,6 +23,8 @@ export type Objective = { id: string; itemId: string; unitId: string; modality: 
 export type Item = { id: string; form: string; forms?: string[]; reading: string; readings?:string[]; meaning?: string; meanings?: string[]; context?: string; source?: string; componentIds?: string[]; review: EditorialReview; payloadLoading?: 'deferred' };
 export type Task = { id: string; itemId: string; kind: 'reading' | 'writing' | 'meaning' | 'short-answer' | 'open-response'; mode: 'guided' | 'independent' | 'review'; objectiveId: string; responseSpec: ResponseSpec; prompt?: string; stimulus?: string; acceptedAnswers?: string[]; rubricRef?: string; payloadLoading?: 'deferred' };
 export type Lesson = { id: string; reference: string; title: string; description: string; intro?: string; note: string; art?: string; coverMediaId?: string; coverStatus?:'selected-preview'|'pending-selection'; payloadLoading?: 'deferred'; introducedObjectiveIds: string[]; coverTone: 'foundation'|'vocabulary'|'review'|'pattern'|'application'|'mixed'; items: Item[]; tasks: Task[]; review?: boolean; reviewForUnitId?:string; reviewBank?:boolean };
+type ContentBatchArtifact = { schema: 1; items: Item[]; objectives: Objective[]; lessons: Lesson[]; units: DidacticUnit[]; teachingPlans: unknown[]; learningPathLessonIds: string[] };
+const contentBatch = contentBatchMetadata as unknown as ContentBatchArtifact;
 const kanaSource = 'temario-01-fundamentos.md#F-03';
 const draftReview = { status: 'draft' as const, note: 'Revisión lingüística y de fuente pendiente.' };
 export const vowels: Item[] = [ ['あ','a'],['い','i'],['う','u'],['え','e'],['お','o'] ].map(([form, reading]) => ({ id:`kana.${reading}`,form,reading,source:kanaSource,review:draftReview }));
@@ -61,7 +64,7 @@ const n5SmallItems: Item[] = n5SmallIndex.items.map(item => ({ id: item.id, form
 const n5SmallObjectives: Objective[] = n5SmallIndex.objectives;
 const n5SmallLessons: Lesson[] = n5SmallIndex.lessons.map(lesson => ({ ...lesson, coverStatus: 'pending-selection', items: lesson.itemIds.map(id => n5SmallItems.find(item => item.id === id)!), tasks: lesson.tasks.map(task => ({ ...task, payloadLoading: 'deferred' })) }));
 const n5SmallUnits: DidacticUnit[] = n5SmallIndex.units.map(unit => ({ ...unit, cover: { status: 'pending-selection', unique: true, note: 'Portada propia pendiente de selección; derechos y revisión humana pendientes, sin relleno.' } }));
-const baseItems: Item[] = [...previousItems,...yoonBatch.items,...n5NominalBatch.items,...f07Batch.items,...n5CommunicationBatch.items,...f12Batch.items,...n4Batch.items,...n5SmallItems];
+const baseItems: Item[] = [...previousItems,...yoonBatch.items,...n5NominalBatch.items,...f07Batch.items,...n5CommunicationBatch.items,...f12Batch.items,...n4Batch.items,...n5SmallItems,...contentBatch.items];
 let itemRegistry: Item[] = baseItems;
 export function itemFor(id: string): Item {
   const item = itemRegistry.find(candidate => candidate.id === id);
@@ -96,7 +99,7 @@ const lexicalObjectives: Objective[] = [...vowelWords, ...kWords].flatMap(item =
     { id: meaningObjective(item.id), itemId: item.id, unitId, modality: 'reading' as const, dimension: 'lexical-meaning-retrieval' as const, status: 'draft' as const, prerequisites: componentPrerequisites, review: draftObjectiveReview },
   ];
 });
-const baseObjectives: Objective[] = [...kanaObjectives, ...lexicalObjectives, ...batchObjectives, ...kanaExtensionObjectives, ...yoonBatch.objectives, ...n5NominalBatch.objectives, ...f07Batch.objectives, ...n5CommunicationBatch.objectives, ...f12Batch.objectives,...n4Batch.objectives,...n5SmallObjectives];
+const baseObjectives: Objective[] = [...kanaObjectives, ...lexicalObjectives, ...batchObjectives, ...kanaExtensionObjectives, ...yoonBatch.objectives, ...n5NominalBatch.objectives, ...f07Batch.objectives, ...n5CommunicationBatch.objectives, ...f12Batch.objectives,...n4Batch.objectives,...n5SmallObjectives,...contentBatch.objectives];
 const n5UsagePackage = n5Content.units[0] as DidacticUnit;
 export const items: Item[] = [...baseItems, ...n5Content.items] as Item[];
 itemRegistry = items;
@@ -251,6 +254,7 @@ didacticUnits.push({ id:koUnit,title:'Hiragana: こ',description:'Lee y recupera
 ]});
 didacticUnits.push(...n4Batch.units);
 didacticUnits.push(...n5SmallUnits);
+didacticUnits.push(...contentBatch.units);
 
 for (const [lessonId, unitId, editorialId] of [
   ['batch.n5.communication.identity','ud.n5.nominal.identity','N5.01.1'],
@@ -268,7 +272,7 @@ for (const [lessonId, unitId, editorialId] of [
 const originalCurricularLessons = [...lessons];
 const extensionCurricularLessons = kanaExtensionLessons;
 const n5RuntimeLessons = n5Content.lessons as unknown as Lesson[];
-lessons.push(...extensionCurricularLessons, ...yoonBatch.lessons, ...n5NominalBatch.lessons, ...f07Batch.lessons, ...n5CommunicationBatch.lessons, ...n5RuntimeLessons, ...f12Batch.lessons, ...n4Batch.lessons);
+lessons.push(...extensionCurricularLessons, ...yoonBatch.lessons, ...n5NominalBatch.lessons, ...f07Batch.lessons, ...n5CommunicationBatch.lessons, ...n5RuntimeLessons, ...f12Batch.lessons, ...n4Batch.lessons, ...contentBatch.lessons);
 const generatedReviewLessons = buildUnitReviews(
   didacticUnits,
   lessons,
@@ -318,10 +322,12 @@ const journeyUnits = n5SmallUnits.filter(unit => unit.id === 'ud.n5.journeys-act
 const journeyLessons = n5SmallLessons.filter(lesson => journeyLessonIds.has(lesson.id));
 lessons.push(...journeyLessons);
 lessons.push(...buildUnitReviews(journeyUnits, journeyLessons, objectives, items).filter(lesson => lesson.id === 'review.unit.ud.n5.journeys-action-place'));
+const contentBatchUnitIds = new Set(contentBatch.units.map(unit => unit.id));
+lessons.push(...contentBatch.lessons, ...generatedReviewLessons.filter(lesson => contentBatchUnitIds.has(lesson.reviewForUnitId ?? '')));
 export const reviewLessonIds: readonly string[] = lessons.filter(lesson=>lesson.review).map(lesson=>lesson.id);
 
 /** Orden curricular editorial para nextLearningStep; incluye repasos de sesión, fuera de las unidades didácticas. */
-export const learningPathLessonIds: readonly string[] = [...n5NominalBatch.learningPathLessonIds, 'demo.vowels', 'demo.vowel-words', 'demo.review-vowels', 'demo.k-row', 'demo.k-words', 'demo.review-mixed', ...batchLearningPathLessonIds, ...kanaExtensionLearningPathLessonIds, ...yoonBatch.learningPathLessonIds, ...n5CommunicationBatch.learningPathLessonIds, ...f07Batch.learningPathLessonIds, 'curriculum.hiragana.ko-recovery', 'curriculum.hiragana.k-recovery', ...n5Content.learningPathLessonIds, ...f12Batch.learningPathLessonIds, ...n4Batch.learningPathLessonIds, ...n5SmallIndex.learningPathLessonIds];
+export const learningPathLessonIds: readonly string[] = [...n5NominalBatch.learningPathLessonIds, 'demo.vowels', 'demo.vowel-words', 'demo.review-vowels', 'demo.k-row', 'demo.k-words', 'demo.review-mixed', ...batchLearningPathLessonIds, ...kanaExtensionLearningPathLessonIds, ...yoonBatch.learningPathLessonIds, ...n5CommunicationBatch.learningPathLessonIds, ...f07Batch.learningPathLessonIds, 'curriculum.hiragana.ko-recovery', 'curriculum.hiragana.k-recovery', ...n5Content.learningPathLessonIds, ...f12Batch.learningPathLessonIds, ...n4Batch.learningPathLessonIds, ...n5SmallIndex.learningPathLessonIds, ...contentBatch.learningPathLessonIds];
 
 export type CatalogValidationCheck = { id: string; passed: boolean; detail: string };
 export type PrerequisiteValidation = { objectiveId: string; prerequisiteId: string; modality: Modality; relation: ObjectivePrerequisite['relation']; passed: boolean; detail: string };

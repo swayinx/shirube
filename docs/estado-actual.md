@@ -1,12 +1,14 @@
 # Shirube: estado vigente
 
-**Paso actual (2026-10-19): Fase 2 — F2-T3 (L), pendiente de inicio.** Fase 0 quedó cerrada con commits temáticos; se retiraron del índice solo artefactos ignorados y se conservaron sus copias locales. D1–D7 están aprobadas; F2-T1 y F2-T2 están completadas. El usuario autorizó seguir el orden planificado hasta cerrar la Fase 2. Rigen el [plan maestro](plan-maestro/README.md) y las [reglas de ejecución](plan-maestro/reglas-de-ejecucion.md).
+**Paso actual (2026-10-19): Fase 2 — F2-T4 (L), en curso.** Fase 0 quedó cerrada con commits temáticos; se retiraron del índice solo artefactos ignorados y se conservaron sus copias locales. D1–D7 están aprobadas; F2-T1, F2-T2 y F2-T3 están completadas. El usuario autorizó seguir el orden planificado hasta cerrar la Fase 2. Rigen el [plan maestro](plan-maestro/README.md) y las [reglas de ejecución](plan-maestro/reglas-de-ejecucion.md).
 
 **Meta vigente:** «N5 usable de principio a fin». El último corte documentado antes de esta fase registra 162 lecciones, 54 unidades, 357 ítems, 500 objetivos y 1.683 tareas (`npm run check:course`); son cifras de ese corte, no una medición nueva de uso o revisión. Audio publicable, revisión humana del contenido y uso real: pendientes. [Contexto y límites del corte](historial/estado-2026-10-19.md) · [historial de continuidad](continuidad-y-orden.md).
 
 **Build de cierre de Fase 0 (2026-10-19, America/Lima):** `npm run build` terminó con código 0; CSS y JavaScript iniciales: **179.646 bytes gzip / 204.800**, margen 25.154; no incluye ilustraciones ni medios. Vite avisa de chunks >500 kB y de un import dinámico ineficaz. La medición previa a F2-T1 fue 199.920 bytes. El build no acredita revisión lingüística ni uso real.
 
 **Build de cierre de F2-T2 (2026-10-19):** validador con fixtures, `npm run build:ui` y batería `npm run build` terminaron con código 0; la entrada inicial sigue en **179.646 / 204.800 bytes gzip**. No se escribieron tablas de producción ni se modificaron IDs, sesiones o payloads históricos.
+
+**Build de cierre de F2-T3 (2026-10-19):** `npm run check:content-batches` y `npm run build` terminaron con código 0; **179.644 / 204.800 bytes gzip**. Fixture cubrió cinco entradas, yōon, sokuon, marca larga, kanji de reconocimiento y proyección de repasos/portadas. Artefacto productivo vacío; payloads históricos siguen en 162 IDs. La build conserva avisos conocidos de chunk grande e import dinámico ineficaz.
 
 ## Pendientes con ID
 
@@ -22,7 +24,8 @@
 | DAT-01 | Cinco perfiles locales y backup integrados en el corte anterior; faltan acceso remoto y casos de restauración. | [Contrato y límites](funcionalidades/perfiles-y-compatibilidad.md). |
 | PERF-01 | F2-T1 comprobada: build completo 179.646/204.800 bytes gzip, 354 bytes bajo el criterio de 180.000; 162 IDs y bancos de repaso preservados. Checks focales y `typecheck` pasan. Navegación visual pendiente por timeout de preview y ausencia de navegador CUA. | `scripts/check-budget.mjs`, [ficha](funcionalidades/carga-del-curso.md). |
 | F2-T2 | Completada (L): contrato `schema: 1`, validador de estructura/referencias/ciclos con fixtures y `build:ui` reducido a las guardias aplicables más la UI elegida. No había tablas productivas. | `npm run validate-content-batches`, `npm run build:ui`, `npm run build`; [ficha](funcionalidades/contenido-grafo-y-repasos.md#implementación-del-validador-de-lotes-f2-t2). |
-| F2-T3 | Siguiente (L): generador tabla → artefacto directo para catálogo/payloads y entradas de portadas pendientes por destino; no crear adaptador `.ts` por lote. | [Tarea y aceptación](plan-maestro/fase-2-tareas.md#7-lista-de-tareas-de-la-fase-2-en-orden-de-ejecución). |
+| F2-T3 | Completada (L): generador tabla → artefacto directo para catálogo/payloads, enseñanza y repasos; portada propia pendiente por unidad/lección. Resuelve unidades yōon y exige soporte explícito de estructura para símbolos como っ/ー. Sin tablas productivas. | [Plan/evidencia](plan-maestro/ejecucion-f2-t3.md) · [ficha](funcionalidades/contenido-grafo-y-repasos.md#implementación-del-generador-de-lotes-f2-t3). |
+| F2-T4 | En curso (L): soporte de escucha `preview` con medio no verificado, contrato de pronunciación y transcripción oculta durante la pregunta; `listening-model`/publicación dependen de pronunciación aprobada. | [Tarea y aceptación](plan-maestro/fase-2-tareas.md#7-lista-de-tareas-de-la-fase-2-en-orden-de-ejecución). |
 | QA-01 | IME físico, Safari/Firefox, lector de pantalla y dispositivos reales pendientes. | [Historial y límites](historial/estado-2026-10-19.md#pendientes-vigentes). |
 | OPS-01 | Manifiesto y frescura automática de verificaciones: propuesta, sin implementación. | [Protocolo](plan-recursos-y-trabajo/README.md). |
 
