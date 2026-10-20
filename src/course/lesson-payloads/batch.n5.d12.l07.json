@@ -1,0 +1,1217 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d12.l07",
+  "lessonContent": {
+    "intro": "Relaciona destino, transbordo y camino en un contexto cotidiano.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d12.ikisaki",
+      "form": "行き先",
+      "reading": "いきさき",
+      "meaning": "destino",
+      "meanings": [
+        "destino"
+      ],
+      "forms": [
+        "いきさき"
+      ],
+      "context": "Lugar al que se dirige una persona o un medio de transporte.",
+      "source": "JMdict:1281720 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.norikae",
+      "form": "乗り換え",
+      "reading": "のりかえ",
+      "meaning": "transbordo; cambio de transporte",
+      "meanings": [
+        "transbordo",
+        "cambio de transporte"
+      ],
+      "forms": [
+        "のりかえ"
+      ],
+      "context": "Cambio de un vehículo o línea de transporte a otro.",
+      "source": "JMdict:1600460 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.douro",
+      "form": "道路",
+      "reading": "どうろ",
+      "meaning": "carretera; vía",
+      "meanings": [
+        "carretera",
+        "vía"
+      ],
+      "forms": [
+        "どうろ"
+      ],
+      "context": "Vía por la que circulan personas o vehículos.",
+      "source": "JMdict:1454290 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.ekiin",
+      "form": "駅員",
+      "reading": "えきいん",
+      "meaning": "personal de estación",
+      "meanings": [
+        "personal de estación",
+        "empleado de estación"
+      ],
+      "forms": [
+        "えきいん"
+      ],
+      "context": "Persona que trabaja en una estación; para pedir ayuda, se usa に.",
+      "source": "JMdict:1175150 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.annai",
+      "form": "案内",
+      "reading": "あんない",
+      "meaning": "orientación; información",
+      "meanings": [
+        "orientación",
+        "información"
+      ],
+      "forms": [
+        "あんない"
+      ],
+      "context": "Información que ayuda a encontrar un lugar o realizar un trámite.",
+      "source": "JMdict:1154860 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d12.ikisaki.meaning.guided",
+      "itemId": "word.n5.d12.ikisaki",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.ikisaki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 行き先 y escribe su significado.",
+      "stimulus": "行き先",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ikisaki.meaning.isolated",
+      "itemId": "word.n5.d12.ikisaki",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ikisaki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 行き先.",
+      "stimulus": "行き先",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ikisaki.meaning.context",
+      "itemId": "word.n5.d12.ikisaki",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ikisaki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "行き先を決めます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ikisaki.form.gloss",
+      "itemId": "word.n5.d12.ikisaki",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ikisaki.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "destino",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ikisaki.form.context",
+      "itemId": "word.n5.d12.ikisaki",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ikisaki.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "行き先を決めます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ikisaki.listening.word",
+      "itemId": "word.n5.d12.ikisaki",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ikisaki.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.ikisaki",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "destino"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ikisaki.listening.example.ex.word.n5.d12.ikisaki.1",
+      "itemId": "word.n5.d12.ikisaki",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ikisaki.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.ikisaki.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Decido el destino."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.norikae.meaning.guided",
+      "itemId": "word.n5.d12.norikae",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.norikae.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 乗り換え y escribe su significado.",
+      "stimulus": "乗り換え",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.norikae.meaning.isolated",
+      "itemId": "word.n5.d12.norikae",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.norikae.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 乗り換え.",
+      "stimulus": "乗り換え",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.norikae.meaning.context",
+      "itemId": "word.n5.d12.norikae",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.norikae.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "駅で乗り換えます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.norikae.form.gloss",
+      "itemId": "word.n5.d12.norikae",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.norikae.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "transbordo; cambio de transporte",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.norikae.form.context",
+      "itemId": "word.n5.d12.norikae",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.norikae.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "駅で乗り換えます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.norikae.listening.word",
+      "itemId": "word.n5.d12.norikae",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.norikae.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.norikae",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "transbordo",
+        "cambio de transporte"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.norikae.listening.example.ex.word.n5.d12.norikae.1",
+      "itemId": "word.n5.d12.norikae",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.norikae.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.norikae.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Hago transbordo en la estación."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.douro.meaning.guided",
+      "itemId": "word.n5.d12.douro",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.douro.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 道路 y escribe su significado.",
+      "stimulus": "道路",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.douro.meaning.isolated",
+      "itemId": "word.n5.d12.douro",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.douro.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 道路.",
+      "stimulus": "道路",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.douro.meaning.context",
+      "itemId": "word.n5.d12.douro",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.douro.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "道路をまっすぐ行きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.douro.form.gloss",
+      "itemId": "word.n5.d12.douro",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.douro.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "carretera; vía",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.douro.form.context",
+      "itemId": "word.n5.d12.douro",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.douro.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "道路をまっすぐ行きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.douro.listening.word",
+      "itemId": "word.n5.d12.douro",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.douro.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.douro",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "carretera",
+        "vía"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.douro.listening.example.ex.word.n5.d12.douro.1",
+      "itemId": "word.n5.d12.douro",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.douro.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.douro.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Sigo recto por la vía."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ekiin.meaning.guided",
+      "itemId": "word.n5.d12.ekiin",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.ekiin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 駅員 y escribe su significado.",
+      "stimulus": "駅員",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ekiin.meaning.isolated",
+      "itemId": "word.n5.d12.ekiin",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ekiin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 駅員.",
+      "stimulus": "駅員",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ekiin.meaning.context",
+      "itemId": "word.n5.d12.ekiin",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ekiin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "駅員に聞きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ekiin.form.gloss",
+      "itemId": "word.n5.d12.ekiin",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ekiin.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "personal de estación",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ekiin.form.context",
+      "itemId": "word.n5.d12.ekiin",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ekiin.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "駅員に聞きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ekiin.listening.word",
+      "itemId": "word.n5.d12.ekiin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ekiin.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.ekiin",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "personal de estación",
+        "empleado de estación"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.ekiin.listening.example.ex.word.n5.d12.ekiin.1",
+      "itemId": "word.n5.d12.ekiin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.ekiin.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.ekiin.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Pregunto al personal de la estación."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.annai.meaning.guided",
+      "itemId": "word.n5.d12.annai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.annai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 案内 y escribe su significado.",
+      "stimulus": "案内",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.annai.meaning.isolated",
+      "itemId": "word.n5.d12.annai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.annai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 案内.",
+      "stimulus": "案内",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.annai.meaning.context",
+      "itemId": "word.n5.d12.annai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.annai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "案内を聞きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.annai.form.gloss",
+      "itemId": "word.n5.d12.annai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.annai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "orientación; información",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.annai.form.context",
+      "itemId": "word.n5.d12.annai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.annai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "案内を聞きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.annai.listening.word",
+      "itemId": "word.n5.d12.annai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.annai.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.annai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "orientación",
+        "información"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.annai.listening.example.ex.word.n5.d12.annai.1",
+      "itemId": "word.n5.d12.annai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.annai.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.annai.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Escucho las indicaciones."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d12.ikisaki.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.ikisaki",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d12.ikisaki."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d12.ikisaki."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d12.ikisaki."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.ikisaki."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.ikisaki.written-form-production",
+      "itemId": "word.n5.d12.ikisaki",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.ikisaki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 行き先 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.ikisaki.listening-comprehension",
+      "itemId": "word.n5.d12.ikisaki",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.ikisaki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 行き先 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.norikae.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.norikae",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n5.d12.norikae."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d12.norikae."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d12.norikae."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d12.norikae."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d12.norikae."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.eki antes de word.n5.d12.norikae."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.norikae.written-form-production",
+      "itemId": "word.n5.d12.norikae",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.norikae.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 乗り換え antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.norikae.listening-comprehension",
+      "itemId": "word.n5.d12.norikae",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.norikae.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 乗り換え antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.douro.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.douro",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d12.douro."
+        },
+        {
+          "objectiveId": "obj.kana.ro.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ro antes de word.n5.d12.douro."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d12.douro."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.douro."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.douro.written-form-production",
+      "itemId": "word.n5.d12.douro",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.douro.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 道路 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.douro.listening-comprehension",
+      "itemId": "word.n5.d12.douro",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.douro.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 道路 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.ekiin.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.ekiin",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d12.ekiin."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d12.ekiin."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d12.ekiin."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d12.ekiin."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d12.ekiin."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.ekiin.written-form-production",
+      "itemId": "word.n5.d12.ekiin",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.ekiin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 駅員 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.ekiin.listening-comprehension",
+      "itemId": "word.n5.d12.ekiin",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.ekiin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 駅員 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.annai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.annai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d12.annai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d12.annai."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d12.annai."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d12.annai."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.annai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.annai.written-form-production",
+      "itemId": "word.n5.d12.annai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.annai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 案内 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.annai.listening-comprehension",
+      "itemId": "word.n5.d12.annai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.annai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 案内 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d12.l07",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1281720",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 行き先; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 乗り換え; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 道路; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 駅員; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 案内; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d12.l07.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Lugar al que se dirige una persona o un medio de transporte.",
+          "Cambio de un vehículo o línea de transporte a otro.",
+          "Vía por la que circulan personas o vehículos."
+        ],
+        "itemIds": [
+          "word.n5.d12.ikisaki",
+          "word.n5.d12.norikae",
+          "word.n5.d12.douro"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d12.ikisaki.lexical-meaning-retrieval",
+          "obj.word.n5.d12.ikisaki.written-form-production",
+          "obj.word.n5.d12.ikisaki.listening-comprehension",
+          "obj.word.n5.d12.norikae.lexical-meaning-retrieval",
+          "obj.word.n5.d12.norikae.written-form-production",
+          "obj.word.n5.d12.norikae.listening-comprehension",
+          "obj.word.n5.d12.douro.lexical-meaning-retrieval",
+          "obj.word.n5.d12.douro.written-form-production",
+          "obj.word.n5.d12.douro.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d12.ikisaki.1",
+            "itemId": "word.n5.d12.ikisaki",
+            "context": "行き先を決めます。",
+            "note": "Decido el destino.",
+            "segments": [
+              "行き先",
+              "を",
+              "決めます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.norikae.1",
+            "itemId": "word.n5.d12.norikae",
+            "context": "駅で乗り換えます。",
+            "note": "Hago transbordo en la estación.",
+            "segments": [
+              "駅",
+              "で",
+              "乗り換えます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.douro.1",
+            "itemId": "word.n5.d12.douro",
+            "context": "道路をまっすぐ行きます。",
+            "note": "Sigo recto por la vía.",
+            "segments": [
+              "道路",
+              "を",
+              "まっすぐ",
+              "行きます。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d12.l07.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Persona que trabaja en una estación; para pedir ayuda, se usa に.",
+          "Información que ayuda a encontrar un lugar o realizar un trámite."
+        ],
+        "itemIds": [
+          "word.n5.d12.ekiin",
+          "word.n5.d12.annai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d12.ekiin.lexical-meaning-retrieval",
+          "obj.word.n5.d12.ekiin.written-form-production",
+          "obj.word.n5.d12.ekiin.listening-comprehension",
+          "obj.word.n5.d12.annai.lexical-meaning-retrieval",
+          "obj.word.n5.d12.annai.written-form-production",
+          "obj.word.n5.d12.annai.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d12.ekiin.1",
+            "itemId": "word.n5.d12.ekiin",
+            "context": "駅員に聞きます。",
+            "note": "Pregunto al personal de la estación.",
+            "segments": [
+              "駅員",
+              "に",
+              "聞きます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.annai.1",
+            "itemId": "word.n5.d12.annai",
+            "context": "案内を聞きます。",
+            "note": "Escucho las indicaciones.",
+            "segments": [
+              "案内",
+              "を",
+              "聞きます。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

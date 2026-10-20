@@ -549,9 +549,9 @@ export function validateContentBatchSet(
       const canonicalEntry = lexEntries.get(entry.reusesCanonicalItemId)?.entry;
       const canonical = canonicalCatalogItem ?? (canonicalEntry ? {
         form: canonicalEntry.lemma,
-        forms: [],
+        forms: [] as string[],
         reading: canonicalEntry.reading,
-        readings: [],
+        readings: [] as string[],
       } : undefined);
       if (!canonical) issue(issues, file, `entries.${entry.id}.reusesCanonicalItemId`, 'debe apuntar a un ítem canónico existente');
       else if (!(canonical.form === entry.lemma || canonical.forms?.includes(entry.lemma)) || !(canonical.reading === entry.reading || canonical.readings?.includes(entry.reading))) {

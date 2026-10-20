@@ -1,0 +1,1589 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d12.l01",
+  "lessonContent": {
+    "intro": "Relaciona norte, sur, este y oeste con destinos cotidianos.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d12.kita",
+      "form": "北",
+      "reading": "きた",
+      "meaning": "norte",
+      "meanings": [
+        "norte"
+      ],
+      "forms": [
+        "きた"
+      ],
+      "context": "Dirección cardinal; se usa como punto de referencia.",
+      "source": "JMdict:1520670 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.minami",
+      "form": "南",
+      "reading": "みなみ",
+      "meaning": "sur",
+      "meanings": [
+        "sur"
+      ],
+      "forms": [
+        "みなみ"
+      ],
+      "context": "Dirección cardinal usada como referencia de orientación.",
+      "source": "JMdict:1459870 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.higashi",
+      "form": "東",
+      "reading": "ひがし",
+      "meaning": "este",
+      "meanings": [
+        "este"
+      ],
+      "forms": [
+        "ひがし"
+      ],
+      "context": "Dirección cardinal usada para indicar un destino.",
+      "source": "JMdict:1447440 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.nishi",
+      "form": "西",
+      "reading": "にし",
+      "meaning": "oeste",
+      "meanings": [
+        "oeste"
+      ],
+      "forms": [
+        "にし"
+      ],
+      "context": "Dirección cardinal usada para indicar un destino.",
+      "source": "JMdict:1380840 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.kuni",
+      "form": "国",
+      "reading": "くに",
+      "meaning": "país",
+      "meanings": [
+        "país"
+      ],
+      "forms": [
+        "くに"
+      ],
+      "context": "Se refiere a un país como territorio o entidad.",
+      "source": "JMdict:1592250 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d12.kita.meaning.guided",
+      "itemId": "word.n5.d12.kita",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.kita.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 北 y escribe su significado.",
+      "stimulus": "北",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kita.meaning.isolated",
+      "itemId": "word.n5.d12.kita",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kita.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 北.",
+      "stimulus": "北",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kita.meaning.context",
+      "itemId": "word.n5.d12.kita",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kita.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "北へ行きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kita.form.gloss",
+      "itemId": "word.n5.d12.kita",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kita.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "norte",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kita.form.context",
+      "itemId": "word.n5.d12.kita",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kita.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "北へ行きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kita.reading.guided",
+      "itemId": "word.n5.d12.kita",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.kita.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "北",
+      "acceptedAnswers": [
+        "きた"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kita.reading.isolated",
+      "itemId": "word.n5.d12.kita",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kita.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "北",
+      "acceptedAnswers": [
+        "きた"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kita.reading.context",
+      "itemId": "word.n5.d12.kita",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kita.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "北へ行きます。",
+      "acceptedAnswers": [
+        "きた"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kita.listening.word",
+      "itemId": "word.n5.d12.kita",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kita.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.kita",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "norte"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kita.listening.example.ex.word.n5.d12.kita.1",
+      "itemId": "word.n5.d12.kita",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kita.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.kita.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Voy hacia el norte."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minami.meaning.guided",
+      "itemId": "word.n5.d12.minami",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.minami.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 南 y escribe su significado.",
+      "stimulus": "南",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minami.meaning.isolated",
+      "itemId": "word.n5.d12.minami",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minami.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 南.",
+      "stimulus": "南",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minami.meaning.context",
+      "itemId": "word.n5.d12.minami",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minami.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "南を見ます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minami.form.gloss",
+      "itemId": "word.n5.d12.minami",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minami.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "sur",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minami.form.context",
+      "itemId": "word.n5.d12.minami",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minami.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "南を見ます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minami.reading.guided",
+      "itemId": "word.n5.d12.minami",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.minami.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "南",
+      "acceptedAnswers": [
+        "みなみ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minami.reading.isolated",
+      "itemId": "word.n5.d12.minami",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minami.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "南",
+      "acceptedAnswers": [
+        "みなみ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minami.reading.context",
+      "itemId": "word.n5.d12.minami",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minami.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "南を見ます。",
+      "acceptedAnswers": [
+        "みなみ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minami.listening.word",
+      "itemId": "word.n5.d12.minami",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minami.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.minami",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "sur"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.minami.listening.example.ex.word.n5.d12.minami.1",
+      "itemId": "word.n5.d12.minami",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.minami.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.minami.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Miro hacia el sur."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashi.meaning.guided",
+      "itemId": "word.n5.d12.higashi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.higashi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 東 y escribe su significado.",
+      "stimulus": "東",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashi.meaning.isolated",
+      "itemId": "word.n5.d12.higashi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 東.",
+      "stimulus": "東",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashi.meaning.context",
+      "itemId": "word.n5.d12.higashi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "東へ歩きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashi.form.gloss",
+      "itemId": "word.n5.d12.higashi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "este",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashi.form.context",
+      "itemId": "word.n5.d12.higashi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "東へ歩きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashi.reading.guided",
+      "itemId": "word.n5.d12.higashi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.higashi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "東",
+      "acceptedAnswers": [
+        "ひがし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashi.reading.isolated",
+      "itemId": "word.n5.d12.higashi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "東",
+      "acceptedAnswers": [
+        "ひがし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashi.reading.context",
+      "itemId": "word.n5.d12.higashi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "東へ歩きます。",
+      "acceptedAnswers": [
+        "ひがし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashi.listening.word",
+      "itemId": "word.n5.d12.higashi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashi.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.higashi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "este"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.higashi.listening.example.ex.word.n5.d12.higashi.1",
+      "itemId": "word.n5.d12.higashi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.higashi.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.higashi.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Camino hacia el este."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishi.meaning.guided",
+      "itemId": "word.n5.d12.nishi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.nishi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 西 y escribe su significado.",
+      "stimulus": "西",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishi.meaning.isolated",
+      "itemId": "word.n5.d12.nishi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 西.",
+      "stimulus": "西",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishi.meaning.context",
+      "itemId": "word.n5.d12.nishi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "西へ行きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishi.form.gloss",
+      "itemId": "word.n5.d12.nishi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "oeste",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishi.form.context",
+      "itemId": "word.n5.d12.nishi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "西へ行きます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishi.reading.guided",
+      "itemId": "word.n5.d12.nishi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.nishi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "西",
+      "acceptedAnswers": [
+        "にし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishi.reading.isolated",
+      "itemId": "word.n5.d12.nishi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "西",
+      "acceptedAnswers": [
+        "にし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishi.reading.context",
+      "itemId": "word.n5.d12.nishi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "西へ行きます。",
+      "acceptedAnswers": [
+        "にし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishi.listening.word",
+      "itemId": "word.n5.d12.nishi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishi.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.nishi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "oeste"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.nishi.listening.example.ex.word.n5.d12.nishi.1",
+      "itemId": "word.n5.d12.nishi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.nishi.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.nishi.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Voy hacia el oeste."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kuni.meaning.guided",
+      "itemId": "word.n5.d12.kuni",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.kuni.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 国 y escribe su significado.",
+      "stimulus": "国",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kuni.meaning.isolated",
+      "itemId": "word.n5.d12.kuni",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kuni.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 国.",
+      "stimulus": "国",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kuni.meaning.context",
+      "itemId": "word.n5.d12.kuni",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kuni.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "国について話します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kuni.form.gloss",
+      "itemId": "word.n5.d12.kuni",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kuni.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "país",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kuni.form.context",
+      "itemId": "word.n5.d12.kuni",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kuni.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "国について話します。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kuni.reading.guided",
+      "itemId": "word.n5.d12.kuni",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.kuni.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "国",
+      "acceptedAnswers": [
+        "くに"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kuni.reading.isolated",
+      "itemId": "word.n5.d12.kuni",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kuni.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "国",
+      "acceptedAnswers": [
+        "くに"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kuni.reading.context",
+      "itemId": "word.n5.d12.kuni",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kuni.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "国について話します。",
+      "acceptedAnswers": [
+        "くに"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kuni.listening.word",
+      "itemId": "word.n5.d12.kuni",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kuni.listening-comprehension",
+      "audioRef": "audio.n5.d12.word.kuni",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "país"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.kuni.listening.example.ex.word.n5.d12.kuni.1",
+      "itemId": "word.n5.d12.kuni",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.kuni.listening-comprehension",
+      "audioRef": "audio.n5.d12.example.kuni.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Hablo sobre un país."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d12.kita.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.kita",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de word.n5.d12.kita."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d12.kita."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d12.kita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kita.written-form-production",
+      "itemId": "word.n5.d12.kita",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.kita.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 北 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kita.kana-structure-retrieval",
+      "itemId": "word.n5.d12.kita",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de word.n5.d12.kita."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d12.kita."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d12.kita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kita.listening-comprehension",
+      "itemId": "word.n5.d12.kita",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.kita.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 北 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.minami.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.minami",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d12.minami."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d12.minami."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.minami."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.minami.written-form-production",
+      "itemId": "word.n5.d12.minami",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.minami.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 南 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.minami.kana-structure-retrieval",
+      "itemId": "word.n5.d12.minami",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d12.minami."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d12.minami."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d12.minami."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.minami.listening-comprehension",
+      "itemId": "word.n5.d12.minami",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.minami.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 南 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.higashi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.higashi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d12.higashi."
+        },
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de word.n5.d12.higashi."
+        },
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n5.d12.higashi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d12.higashi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.higashi.written-form-production",
+      "itemId": "word.n5.d12.higashi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.higashi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 東 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.higashi.kana-structure-retrieval",
+      "itemId": "word.n5.d12.higashi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d12.higashi."
+        },
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de word.n5.d12.higashi."
+        },
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n5.d12.higashi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d12.higashi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.higashi.listening-comprehension",
+      "itemId": "word.n5.d12.higashi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.higashi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 東 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.nishi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.nishi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de word.n5.d12.nishi."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d12.nishi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d12.nishi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.nishi.written-form-production",
+      "itemId": "word.n5.d12.nishi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.nishi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 西 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.nishi.kana-structure-retrieval",
+      "itemId": "word.n5.d12.nishi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de word.n5.d12.nishi."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d12.nishi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d12.nishi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.nishi.listening-comprehension",
+      "itemId": "word.n5.d12.nishi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.nishi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 西 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kuni.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.kuni",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d12.kuni."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d12.kuni."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kuni.written-form-production",
+      "itemId": "word.n5.d12.kuni",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.kuni.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 国 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kuni.kana-structure-retrieval",
+      "itemId": "word.n5.d12.kuni",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d12.kuni."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d12.kuni."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.kuni.listening-comprehension",
+      "itemId": "word.n5.d12.kuni",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.kuni.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 国 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d12.l01",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1520670",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 北; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 南; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 東; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 西; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 国; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d12.l01.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Dirección cardinal; se usa como punto de referencia.",
+          "Dirección cardinal usada como referencia de orientación.",
+          "Dirección cardinal usada para indicar un destino."
+        ],
+        "itemIds": [
+          "word.n5.d12.kita",
+          "word.n5.d12.minami",
+          "word.n5.d12.higashi"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d12.kita.lexical-meaning-retrieval",
+          "obj.word.n5.d12.kita.written-form-production",
+          "obj.word.n5.d12.kita.kana-structure-retrieval",
+          "obj.word.n5.d12.kita.listening-comprehension",
+          "obj.word.n5.d12.minami.lexical-meaning-retrieval",
+          "obj.word.n5.d12.minami.written-form-production",
+          "obj.word.n5.d12.minami.kana-structure-retrieval",
+          "obj.word.n5.d12.minami.listening-comprehension",
+          "obj.word.n5.d12.higashi.lexical-meaning-retrieval",
+          "obj.word.n5.d12.higashi.written-form-production",
+          "obj.word.n5.d12.higashi.kana-structure-retrieval",
+          "obj.word.n5.d12.higashi.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d12.kita.1",
+            "itemId": "word.n5.d12.kita",
+            "context": "北へ行きます。",
+            "note": "Voy hacia el norte.",
+            "segments": [
+              "北",
+              "へ",
+              "行きます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.minami.1",
+            "itemId": "word.n5.d12.minami",
+            "context": "南を見ます。",
+            "note": "Miro hacia el sur.",
+            "segments": [
+              "南",
+              "を",
+              "見ます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.higashi.1",
+            "itemId": "word.n5.d12.higashi",
+            "context": "東へ歩きます。",
+            "note": "Camino hacia el este.",
+            "segments": [
+              "東",
+              "へ",
+              "歩きます。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d12.l01.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Dirección cardinal usada para indicar un destino.",
+          "Se refiere a un país como territorio o entidad."
+        ],
+        "itemIds": [
+          "word.n5.d12.nishi",
+          "word.n5.d12.kuni"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d12.nishi.lexical-meaning-retrieval",
+          "obj.word.n5.d12.nishi.written-form-production",
+          "obj.word.n5.d12.nishi.kana-structure-retrieval",
+          "obj.word.n5.d12.nishi.listening-comprehension",
+          "obj.word.n5.d12.kuni.lexical-meaning-retrieval",
+          "obj.word.n5.d12.kuni.written-form-production",
+          "obj.word.n5.d12.kuni.kana-structure-retrieval",
+          "obj.word.n5.d12.kuni.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d12.nishi.1",
+            "itemId": "word.n5.d12.nishi",
+            "context": "西へ行きます。",
+            "note": "Voy hacia el oeste.",
+            "segments": [
+              "西",
+              "へ",
+              "行きます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.kuni.1",
+            "itemId": "word.n5.d12.kuni",
+            "context": "国について話します。",
+            "note": "Hablo sobre un país.",
+            "segments": [
+              "国",
+              "について",
+              "話します。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

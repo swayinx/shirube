@@ -1,7 +1,7 @@
 # Plan maestro de Shirube
 
 **Fecha:** 2026-10-20. **Estado:** vigente; Fases 0–2 cerradas y Fase 3 en curso.
-VIS-01 base y D01–D11 están cerrados; D11 validado (45 lemas canónicos, 6 patrones, 9 lecciones, 10 portadas propias); sigue D12. **Autoridad:**
+VIS-01 base y D01–D12 están validados; la auditoría de salida de Fase 3 no satisface §6.2. **Autoridad:**
 manda sobre el orden de trabajo. Los temarios mandan sobre el contenido. Las reglas de ejecución están en
 [reglas-de-ejecucion.md](reglas-de-ejecucion.md).
 
@@ -97,7 +97,8 @@ Prompts listos en [prompts-planificacion.md](prompts-planificacion.md).
   de entrada queda **≤ 180.296 bytes gzip** (sin crecimiento neto frente al corte
   previo al piloto `F2-T6` y ≥ 19,6 KiB por debajo de la línea base histórica de
   `199.920 bytes gzip`, manteniendo el techo absoluto de `204.800 bytes gzip` en
-  toda la Fase 3).
+  toda la Fase 3). La fase solo se cierra cuando también se acredita §6.2; validar
+  lotes y generar portadas no sustituye los umbrales editoriales, de audio y lectura.
 - **Compatibilidad:** Session v1, IDs previos y orden histórico se conservan
   (append-only).
 
@@ -116,10 +117,22 @@ patrones, 9 lecciones y 10 portadas propias; D08 añade 45 lemas canónicos, un
 alias reutilizado de D06, 7 patrones, 8 lecciones y 9 portadas propias; D09
 añade 50 lemas canónicos, dos aliases reutilizados de D05/D06, 11 patrones, 11
 lecciones y 12 portadas propias; D10 y D11 añaden cada uno 45 lemas canónicos,
-6 patrones, 9 lecciones y 10 portadas propias. D01–D11 están en `validado`, con
+6 patrones, 9 lecciones y 10 portadas propias. D01–D12 están en `validado`, con
 revisión humana `draft`; seis apartados editoriales de D03 sin lección enlazada
-siguen `planned`. El audio sigue `planned` porque VOICEVOX no respondió. Sigue
-D12, último dominio de Fase 3.
+siguen `planned`. D12 añade 45 lemas canónicos, 6 patrones, 10 lecciones y 11
+portadas propias. D01–D12 están en `validado`; revisión humana en `draft`.
+
+**Auditoría de salida, 2026-10-20:** `metrics.mjs` registra 646/750 lemas,
+84/84 kanji, 153 patrones N5, 219 lecciones y 244/285 cubiertas asignadas.
+Hay 1.388 tareas independientes con referencias de escucha, pero no recursos
+de audio usables; se localizaron 10 ejemplos de varias oraciones en D08/D11/D12,
+sin contrato de pasajes ni evidencia del mínimo 24. Los 27 capítulos N5 aparecen
+en `didacticUnits`, pero 0/27 tienen todos sus subtemas `implemented` y nueve de
+156 subtemas no tienen enlace. `npm run build:ui` pasa; `npm run build` completa sus
+guardias y Vite, pero termina en `check-budget` con 301.301/204.800 bytes gzip
+(+96.501). **Fase 3 sigue abierta.** Siguiente: resolver la carga por unidad D4
+sin cambiar Session v1 ni los IDs; luego cerrar las brechas de contenido,
+lectura/audio y cobertura editorial con evidencia.
 
 Dominios de ≈ 10–15 lecciones: katakana, kanji N5 por campos, vocabulario por
 situación (familia, comida, lugares, tiempo, compras, transporte…), gramática N5,

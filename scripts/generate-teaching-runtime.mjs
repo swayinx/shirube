@@ -13,8 +13,6 @@ const sourceEntries = await Promise.all(sourcePaths.map(async path => ({ path, t
 const sources = sourceEntries.map(entry => JSON.parse(entry.text));
 const mediaSourceText = await readFile(mediaSourcePath, 'utf8');
 const mediaSource = JSON.parse(mediaSourceText);
-const compactCatalogIndex = JSON.parse(await readFile(resolve(root, 'src/course/lesson-payloads/catalog-index.json'), 'utf8'));
-const itemIndexById = new Map(compactCatalogIndex.items.map((row, index) => [row[0], index]));
 const sourceHash = digest(sourceEntries.map(entry => digest(entry.text)).join('\n'));
 const teachingSourceHash = digest(await readFile(teachingPath));
 const mediaSourceHash = digest(mediaSourceText);
@@ -131,18 +129,11 @@ for (const media of mediaSource.resources.filter(media => media.kind === 'audio'
     sourceUrlIndices.set(media.source.url, runtimeMedia.coverSourceUrls.length);
     runtimeMedia.coverSourceUrls.push(media.source.url);
   }
-  const semanticItemIndices = media.semantic.itemIds.map(itemId => {
-    const index = itemIndexById.get(itemId);
-    if (index === undefined) throw new Error(`Unknown semantic cover item ${itemId} for ${media.id}`);
-    return index;
-  });
   const { itemIds: _itemIds, derivedFrom: _derivedFrom, source: _source, license: _license, file: _file, coverFor: _coverFor,
     id: _id, kind: _kind, status: _status, mimeType: _mimeType, decorative: _decorative, uses: _uses, reviews: _reviews, semantic, ...cover } = media;
-  const { itemIds: _semanticItemIds, ...semanticDetails } = semantic;
   runtimeMedia.resources.push({
     ...cover,
-    semantic: semanticDetails,
-    semanticItemIndices,
+    semantic,
     coverAttributionIndex: attributionIndices.get(attributionKey),
     coverLicenseIndex: licenseIndices.get(licenseKey),
     coverSourceUrlIndex: sourceUrlIndices.get(media.source.url),
