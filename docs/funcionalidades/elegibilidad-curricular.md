@@ -1,0 +1,93 @@
+# ELEGIBILIDAD-01 · Requisitos curriculares y presentación observada
+
+**Estado:** primera política de elegibilidad implementada para el catálogo demo; todas las entradas curriculares siguen draft. No es programador de memoria ni evidencia de dominio. Actualizado el 15/10/2026.
+
+## Contrato
+
+`eligibilityForLesson(lessonId, session, { access })` devuelve:
+
+```ts
+{
+  eligible: boolean,
+  missingPrerequisites: { objectiveId: string; modality: Modality; reason: string }[],
+  newObjectiveIds: string[],
+  reasons: string[]
+}
+```
+
+`missingPrerequisites.objectiveId` identifica el objetivo base que falta. Una lección solo es elegible si **todas** las tareas que su vista actual renderiza pasan sus requisitos y el acceso permite su estado editorial. Esto evita mostrar una secuencia agrupada como disponible si dentro contiene preguntas cuyas bases aún faltan.
+
+`eligibilityForTask(task, session, { access })` aplica el mismo contrato a una sola tarea. Permite que una futura cola parcial ofrezca una aplicación concreta cuando sus componentes están disponibles. La vista actual aún no filtra tareas por ese resultado; por eso no se anuncia selección parcial como conducta integrada.
+
+Los dos modos de acceso tienen límites distintos:
+
+- `preview` permite desarrollar contenido draft, conserva sus prerequisitos y explica que el contenido sigue sin revisión editorial.
+- `published` exige que cada objetivo esté publicado y tenga una revisión `approved` válida del objetivo y sus requisitos, más una revisión `approved` del contenido de su ítem y fuente pertinente. Una bandera `status: 'published'` por sí sola no abre acceso. Actualmente los 28 objetivos y los 16 ítems siguen draft; no hay revisiones aprobadas ni lecciones publicables.
+
+Una revisión aprobada declara `reviewer`, `reviewedAt` ISO UTC parseable y `scope`. Para publicar un objetivo, su alcance debe incluir `objective` y `prerequisites`; el ítem asociado debe cubrir `reading`, `form` o `meaning` según la dimensión y siempre `source`. Draft solo conserva una nota de pendiente. El validador rechaza registros inválidos y cualquier objetivo publicado sin ambos registros aprobados. Esta compuerta evita que un cambio de bandera simule revisión humana; no crea ni atribuye revisiones.
+
+`nextLearningStep(session, { access })` es una sugerencia sin mutar sesión ni guardar fechas. Devuelve `{ lessonId, reason, kind }`, con `kind` en `resume | learn | review | complete | blocked`:
+
+- La fase `practice` conserva la pregunta activa. En `preview` puede reanudar incluso una sesión legacy incompleta, con aviso de que no acredita sus bases. En `published`, si la actividad no pasa requisitos y revisión, devuelve `blocked` con el mismo `lessonId`; no modifica la sesión. Los motivos de Home son legibles y no exponen IDs curriculares internos.
+- Una sesión iniciada en fase `intro` retoma la introducción seleccionada en `preview`, incluso si esa lección se había completado antes. En `published`, una introducción no elegible también queda bloqueada.
+- Desde una sesión vacía busca el primer candidato elegible en `learningPathLessonIds`, orden editorial explícito del catálogo. La aplicación de palabras va antes del repaso de vocales; los repasos siguen siendo rutas de sesión, no unidades didácticas.
+- Al completar una actividad examina los candidatos pendientes por su propio grafo, sin usar `lessonIndex` para desbloquear. Una aplicación de vocales puede habilitarse sin marcar `demo.vowels` como completada; las palabras K necesitan solo los componentes declarados para `かお・こえ・いけ` (`か`, `こ`, `け`, `お`, `え`, `い`), no `き` ni `く` ni el cierre editorial de toda la fila.
+- `complete` significa que se recorrió la secuencia editorial configurada. No significa dominio, recuerdo suficiente ni certificación.
+
+`learningFacts(session)` separa dos proyecciones observadas:
+
+```ts
+{
+  introduced: { objectiveId; lessonId; source: 'lesson-introduction'|'legacy-sin-fecha'; at?; presentationId? }[],
+  independentRecall: { objectiveId; modality; lessonId; attemptId; at }[]
+}
+```
+
+Una presentación registra solo que se inició la práctica de una lección curricular después de su introducción. El catálogo declara `Lesson.introducedObjectiveIds`: son los objetivos que la explicación/Forms realmente muestra, aunque no todos tengan una tarea evaluada en esa lección. Por eso la introducción léxica presenta también lectura y forma de palabras como `word.ai`, mientras sus tareas actuales evalúan producción escrita y significado. Las lecciones de repaso declaran una lista vacía. Esta declaración no acredita un acierto ni recuperación. Una recuperación independiente procede de un intento observado `correct`, no asistido, no guiado, no corregido y que no haya sido reclasificado como `redirected`; incluye su intento y fecha originales. Lectura y recuperación de significado permanecen como objetivos distintos; una lectura no acredita escucha, teclado, trazo ni habla.
+
+## Reglas y fuente de requisitos
+
+`Objective.prerequisites` es un conjunto explícito de aristas. Cada arista declara objetivo, modalidad, criterio `introduced | independent-recall` y motivo; no se deduce del título, índice, capítulo o tarea cercana. Las aristas presentes en el primer lote usan `independent-recall` para las bases kana de la fila K y las palabras. Una sola recuperación independiente observada sirve como **compuerta provisional** para dejar practicar una aplicación; no estima suficiencia, retención, probabilidad ni dominio. Es una decisión de acceso revisable, no un umbral psicométrico.
+
+Los objetivos de vocales carecen de prerrequisitos y el objetivo nuevo nunca se exige a sí mismo. La fila K depende de su vocal correspondiente. Los objetivos de palabra dependen de cada kana que componen su forma, para escritura y significado también; el significado conserva su dimensión léxica propia. Los motivos describen las bases en términos de cada objetivo. No hay prerequisito de escucha porque la muestra no evalúa audio. El [método adaptativo, sección 2](../metodo-adaptativo-frecuencia-kanji-y-despliegue.md#2-selección-de-la-siguiente-actividad) exige separar requisitos por modalidad, mantener selector curricular aparte del programador de memoria y evitar pesos o umbrales sin validar.
+
+El orden sugerido está declarado en `src/course/catalog.ts` como `learningPathLessonIds`. No es calendario, frecuencia, ni una ruta de dominio. No se usan vencimientos, horas ni intervalos; `src/learning/engine.ts` y sus repasos no participan.
+
+## Presentaciones y compatibilidad
+
+`Session.version` permanece en `1`. `presentations` es opcional para que una sesión guardada antes de este cambio conserve exactamente su forma. `freshSession()` crea `presentations: []`. `beginLessonPractice(session)` actúa solo desde `intro`: cambia a `practice`, marca `started` y añade un evento con ID/fecha reales, `lessonId`, los IDs de `introducedObjectiveIds` y `source: 'lesson-introduction'`. El validador comprueba referencias, pertenencia de ítem y unidad, duplicados y que los repasos no declaren introducciones; el decodificador solo acepta objetivos declarados por esa lección. No agrega evento desde listado, elegibilidad, recomendación ni repaso. Los repasos no crean presentaciones introductorias.
+
+`decodeSession()` admite sesiones antiguas sin `presentations` y no les inserta el campo, reescribe intentos ni fabrica fechas. Cuando el campo existe, valida tipo, ID único, fecha parseable, fuente, lección curricular y referencias declaradas por esa introducción. `learningFacts()` puede derivar introducción legacy sin fecha de lecciones en `completed` o de la lección activa en fase `practice`; usa la declaración del catálogo y etiqueta la procedencia como `legacy-sin-fecha`. Cuando hay evento explícito para una lección, no lo mezcla con una proyección legacy parcial. Esa señal solo cuenta como presentación, nunca como recuperación independiente. El recorrido de muestra presenta todas las dimensiones que pregunta `demo.review-mixed`, incluida la lectura de `word.ai`, sin afirmar que cada dimensión haya sido recuperada. No se cambia `catalogVersion`: IDs, respuestas, tareas y compatibilidad de sesión siguen iguales, y el almacén de perfiles exige igualdad exacta de esa versión.
+
+## Archivos, edición y consumidores
+
+- `src/course/catalog.ts`: edita objetivos y aristas, estados draft/publicados, revisiones editoriales, `Lesson.introducedObjectiveIds` y orden editorial. No marcar como publicado hasta contar con registros aprobados y alcances apropiados; no inventar revisor ni fecha. Para cambiar lo presentado, editar explícitamente esta lista a partir de lo que muestra la explicación; no inferirla de las tareas completadas. Cada arista requiere motivo; ejecutar la validación al cambiar referencias o modalidad. `Lesson.coverMediaId` apunta por ID a `cover.reference.<art>` mientras `art` se conserva como alias legacy; no se declara fuente, licencia ni revisión. La portada real de la unidad permanece pendiente.
+- `src/course/session.ts`: dueño de `Presentation`, `beginLessonPractice`, la sesión inicial y el decodificador. No escribir a localStorage/IDB desde aquí. Cambiar la forma de un evento requiere revisar compatibilidad antes de hacer requerido el campo o incrementar versión.
+- `src/course/eligibility.ts`: dueño de hechos derivados, elegibilidad por tarea/lección, siguiente sugerencia y validador de orden. No implementar intervalos de memoria o dominio en este archivo.
+- `src/course/validate-catalog.mjs`: informa validación del grafo y orden editorial. `scripts/check-course-eligibility.mjs`: comprobación reproducible acotada de los contratos.
+- `docs/funcionalidades/contratos-curso.md` sigue siendo la fuente de catálogo y objetivos; esta ficha registra únicamente elegibilidad y presentación. Actualizar el índice funcional al integrar.
+
+## Comprobación y límites
+
+- `node_modules/.bin/tsc --ignoreConfig --noEmit --target ES2022 --lib ES2022,DOM --module ESNext --moduleResolution bundler --strict --skipLibCheck --esModuleInterop --types vite/client,node src/course/catalog.ts src/course/session.ts src/course/eligibility.ts prototipo-ui/beginner-course.ts prototipo-ui/beginner-input.ts` — typecheck enfocado.
+- `node src/course/validate-catalog.mjs` — verificación de IDs/referencias, criterios/modalidades, ciclos, aristas y camino editorial.
+- `node scripts/check-course-eligibility.mjs` — sesiones frescas/legacy, presentación real y duplicada, cobertura de introducción para cada tarea del repaso final (`word.ai` lectura incluida), bandera publicada con revisión draft bloqueada, reanudación publicada bloqueada sin mutación y motivos sin IDs, ayudas, redirección de significado, prerequisitos y aplicación antes de completar una lección/fila.
+- No se añadió un motor de memoria, un modelo de dominio, umbral estadístico, selección parcial de tareas para la UI, ni ninguna revisión editorial. El consumidor actual presenta todas las tareas de una lección agrupada; por eso la elegibilidad a nivel de lección sigue siendo atómica, aunque la API por tarea ya permita desarrollar una cola parcial después.
+- Antes de publicar, una persona debe revisar contenido y requisitos. Para activar cola parcial, la vista tendrá que filtrar por `eligibilityForTask` y explicar qué objetivos quedan pendientes; no basta con mostrar una lección que pase parcialmente.
+
+
+## F.06 y recuperación conceptual (2026-10-17)
+
+El catálogo incorpora 48 objetivos del lote y 261 en total, con requisitos por modalidad y publicación bloqueada mientras siga draft. Cada consigna conceptual tiene objetivo propio; ser competente con el teclado no se infiere de usarlo. Las modalidades inaplicables están declaradas; lectura y producción léxica solo figuran presentes donde existen tareas. La familia breve conserva idioma/sistema explícitos también en repaso.
+[Contrato, fuente editable y evidencia](../plan-curso-final/lote-yoon-hiragana.md).
+
+
+## Entrada temprana N5 (2026-10-17)
+
+El orden de `learningPathLessonIds` ofrece léxico nominal N5 con sus 17 requisitos
+kana observados, aunque `completed` esté vacío; no mueve índices de `lessons`.
+La recuperación independiente de roles abre fórmulas y mantiene la reanudación
+prioritaria. Los datos/requisitos se editan en `n5-nominal-batch.json`; la política
+común sigue en `eligibility.ts`. `check:n5-nominal` y Chromium comprobaron acceso
+Inicio→enseñanza→práctica. [Contrato, fuentes y límites](../plan-curso-final/lote-n5-nominal.md).
+No acredita dominio, escucha ni revisión humana; producción libre pendiente.
