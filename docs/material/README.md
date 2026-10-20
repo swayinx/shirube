@@ -17,7 +17,16 @@ separados; el índice abarca también campos transversales T.
    paquete con explicación, guía, prueba, variantes, transferencia y repaso.
 6. [Kanji](kanji/INVENTARIO.md): 2383 candidatos deduplicados, conteos por banda,
    lecturas/palabras vinculadas, fuentes fijadas y discrepancias; [atribución](kanji/README.md).
-7. [Fuentes](fuentes.json), [licencias/carencias](licencias-y-carencias.md),
+7. [Plan cuantitativo F–N1](plan-cobertura-f-n1.md): referencias no oficiales de
+   palabras/kanji, Can-do por nivel, reglas de cobertura por modalidad y estado real
+   de lecturas, audio, producción e imágenes.
+8. [Candidatos léxicos de alta frecuencia](../plan-curso-final/nucleo-frecuencia-lexica.md):
+   primera selección cotejada en BCCWJ1 escrito y CEJC conversación, ubicada por
+   familias curriculares; candidata, con revisión y derechos pendientes.
+   Su [guía de implementación](../plan-curso-final/guia-implementacion-nucleo-frecuencia.md)
+   establece el preflight, flujo por paquetes, guardias, métricas y uso opcional
+   de revisión Argon; no se envió ningún prompt a ese modelo.
+9. [Fuentes](fuentes.json), [licencias/carencias](licencias-y-carencias.md),
    [auditoría ejecutada](auditoria.json) y [estado/aceptación](estado.md).
 
 Comprobar offline desde la raíz del proyecto:

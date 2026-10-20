@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Referencias visuales de UI — Shirube</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; color: #24231f; background: #f6f4ef; }
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    header { padding: clamp(1.5rem, 5vw, 4rem); background: #e8e4d9; }
+    header, main { max-width: 1440px; margin-inline: auto; }
+    h1 { font-size: clamp(2rem, 5vw, 4rem); line-height: 1.02; max-width: 14ch; margin: 0 0 1rem; letter-spacing: -.04em; }
+    header p { max-width: 70ch; margin: 0; line-height: 1.6; }
+    main { padding: clamp(1rem, 4vw, 3rem); }
+    section { margin-block: 0 3.5rem; }
+    h2 { font-size: clamp(1.35rem, 3vw, 2rem); margin: 0 0 .45rem; letter-spacing: -.025em; }
+    .intro { margin: 0 0 1.2rem; color: #57554e; line-height: 1.55; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 1.1rem; }
+    figure { margin: 0; background: white; border: 1px solid #dedbd2; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+    .preview { display: grid; place-items: center; min-height: 230px; background: #dedbd2; overflow: hidden; }
+    .preview img { display: block; width: 100%; max-height: 440px; object-fit: contain; background: #eee; }
+    .preview img.failed { display: none; }
+    .fallback { display: none; padding: 2rem; text-align: center; color: #555; line-height: 1.5; }
+    .fallback.visible { display: block; }
+    figcaption { padding: 1rem 1.1rem 1.1rem; line-height: 1.5; }
+    figcaption strong { display: block; margin-bottom: .25rem; }
+    .actions { display: flex; gap: 1rem; flex-wrap: wrap; margin-top: .8rem; font-size: .94rem; }
+    a { color: #185c51; }
+    .tag { display: inline-block; padding: .18rem .5rem; margin-top: .6rem; border-radius: 999px; background: #ece9e1; font-size: .78rem; color: #555; }
+    .rejected { border-top: 2px solid #b8b2a5; padding-top: 2rem; }
+    .note { border-left: 4px solid #185c51; padding: .8rem 1rem; background: #fff; line-height: 1.55; }
+    @media (max-width: 520px) { .preview { min-height: 180px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Referencias visuales de UI</h1>
+    <p>Galería de las capturas y referencias que compartí en esta conversación, ordenadas por el apartado que ilustran. Las imágenes se muestran desde sus sitios originales; cada tarjeta también tiene un enlace directo para abrir la imagen.</p>
+  </header>
+  <main>
+    <p class="note"><strong>Sobre las imágenes:</strong> esta carpeta reúne vistas previas y enlaces, no copias descargadas. Si una página bloquea la vista previa, usa «Abrir imagen original» en esa tarjeta.</p>
+
+    <section>
+      <h2>Inicio y “continuar estudiando”</h2>
+      <p class="intro">Referencias de panel de estudio y recorrido personal, en escritorio y móvil.</p>
+      <div class="grid">
+        <figure><div class="preview"><img loading="lazy" src="https://cdn.prod.website-files.com/621e260bffb37f01a64b0c19/6554510fb3f022dc72d1b62a_nativshark_todays_studies_desktop.png" alt="NativShark: panel de estudio en escritorio" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>NativShark — escritorio</strong>Panel con lo pendiente y acceso a la sesión actual.<span class="tag">Inicio / estudio</span><div class="actions"><a href="https://cdn.prod.website-files.com/621e260bffb37f01a64b0c19/6554510fb3f022dc72d1b62a_nativshark_todays_studies_desktop.png" target="_blank" rel="noreferrer">Abrir imagen original</a></div></figcaption></figure>
+        <figure><div class="preview"><img loading="lazy" src="https://cdn.prod.website-files.com/621e260bffb37f01a64b0c19/65542c4a836ea941c3642027_NativShark_my_journey_mobile_example-p-1080.jpeg" alt="NativShark: recorrido de estudio en móvil" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>NativShark — móvil</strong>Vista del recorrido y avance personal en pantalla estrecha.<span class="tag">Móvil</span><div class="actions"><a href="https://cdn.prod.website-files.com/621e260bffb37f01a64b0c19/65542c4a836ea941c3642027_NativShark_my_journey_mobile_example-p-1080.jpeg" target="_blank" rel="noreferrer">Abrir imagen original</a></div></figcaption></figure>
+        <figure><div class="preview"><img loading="lazy" src="https://support.mangolanguages.com/hc/article_attachments/1260800996430/Usage1.png" alt="Mango Languages: continuar curso" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>Mango Languages</strong>Continuar el curso y abrir contenido desde el panel.<span class="tag">Inicio / curso</span><div class="actions"><a href="https://support.mangolanguages.com/hc/article_attachments/1260800996430/Usage1.png" target="_blank" rel="noreferrer">Abrir imagen original</a></div></figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Diseño adaptable: PC, tableta y móvil</h2>
+      <p class="intro">La misma sección reorganizada para varios tamaños de pantalla.</p>
+      <div class="grid">
+        <figure><div class="preview"><img loading="lazy" src="https://www.pocketprep.com/wp-content/uploads/2022/01/3.0-CaseStudy_post-image-full-13.jpg" alt="Pocket Prep: comparación entre móvil, tableta y escritorio" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>Pocket Prep — varios tamaños</strong>Comparación de una interfaz de estudio adaptada a tres formatos.<span class="tag">Responsive</span><div class="actions"><a href="https://www.pocketprep.com/wp-content/uploads/2022/01/3.0-CaseStudy_post-image-full-13.jpg" target="_blank" rel="noreferrer">Abrir imagen original</a></div></figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Lectura en tableta</h2>
+      <p class="intro">Distribución amplia para leer y consultar herramientas sin desperdiciar la pantalla.</p>
+      <div class="grid">
+        <figure><div class="preview"><img loading="lazy" src="https://storage.ghost.io/c/8c/e4/8ce43dd8-e2b5-4b8d-9574-910942360f60/content/images/size/w1600/2025/12/two-column-reading.jpg" alt="Readwise Reader: lectura en dos columnas" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>Readwise Reader — dos columnas</strong>Lectura extendida en tableta apaisada.<span class="tag">Lectura / tableta</span><div class="actions"><a href="https://storage.ghost.io/c/8c/e4/8ce43dd8-e2b5-4b8d-9574-910942360f60/content/images/size/w1600/2025/12/two-column-reading.jpg" target="_blank" rel="noreferrer">Abrir imagen original</a></div></figcaption></figure>
+        <figure><div class="preview"><img loading="lazy" src="https://storage.ghost.io/c/8c/e4/8ce43dd8-e2b5-4b8d-9574-910942360f60/content/images/size/w1600/2025/12/sticky-sidebars.jpg" alt="Readwise Reader: panel lateral persistente" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>Readwise Reader — panel lateral</strong>Herramientas disponibles junto al contenido durante la lectura.<span class="tag">Lectura / navegación</span><div class="actions"><a href="https://storage.ghost.io/c/8c/e4/8ce43dd8-e2b5-4b8d-9574-910942360f60/content/images/size/w1600/2025/12/sticky-sidebars.jpg" target="_blank" rel="noreferrer">Abrir imagen original</a></div></figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Responder escribiendo</h2>
+      <p class="intro">Ejemplos de ejercicios en los que el estudiante produce la respuesta, en lugar de elegirla.</p>
+      <div class="grid">
+        <figure><div class="preview"><img loading="lazy" src="https://www.alllanguageresources.com/wp-content/uploads/2020/02/image5-419w317h.png" alt="Lingvist: ejercicio de idioma" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>Lingvist</strong>Referencia de ejercicio breve de idioma.<span class="tag">Práctica</span><div class="actions"><a href="https://www.alllanguageresources.com/wp-content/uploads/2020/02/image5-419w317h.png" target="_blank" rel="noreferrer">Abrir imagen original</a></div></figcaption></figure>
+        <figure><div class="preview"><img loading="lazy" src="https://renimage.renshuu.org/img/upload/4df357aa0df02f8bfb1366d7f2b36f2627612cebee93999f.png" alt="Renshuu: práctica de japonés" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>Renshuu</strong>Práctica de japonés con una presentación directa del ejercicio.<span class="tag">Japonés / práctica</span><div class="actions"><a href="https://renimage.renshuu.org/img/upload/4df357aa0df02f8bfb1366d7f2b36f2627612cebee93999f.png" target="_blank" rel="noreferrer">Abrir imagen original</a></div></figcaption></figure>
+        <figure><div class="preview"><img loading="lazy" src="https://community.bunpro.jp/uploads/default/original/3X/0/2/028deadcc5b02fae49d4d2d43161f6206f1a2409.png" alt="Bunpro: ejercicio de gramática japonesa" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>Bunpro</strong>Ejercicio de gramática con respuesta y explicación.<span class="tag">Japonés / gramática</span><div class="actions"><a href="https://community.bunpro.jp/uploads/default/original/3X/0/2/028deadcc5b02fae49d4d2d43161f6206f1a2409.png" target="_blank" rel="noreferrer">Abrir imagen original</a></div></figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Lectura y audio en japonés</h2>
+      <p class="intro">Referencia de texto contextual con apoyos de lectura y comprensión.</p>
+      <div class="grid">
+        <figure><div class="preview"><img loading="lazy" src="https://files.tofugu.com/articles/reviews/2017-11-14-satori-reader/check-in-counter-dialogue.jpg" alt="Satori Reader: diálogo japonés" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>Satori Reader</strong>Lectura de diálogo con contexto para estudiar japonés.<span class="tag">Lectura / escucha</span><div class="actions"><a href="https://files.tofugu.com/articles/reviews/2017-11-14-satori-reader/check-in-counter-dialogue.jpg" target="_blank" rel="noreferrer">Abrir imagen original</a></div></figcaption></figure>
+        <figure><div class="preview"><img loading="lazy" src="https://www.tofugu.com/wp-content/uploads/2017/11/20171114-satori-reader-9.jpg" alt="Satori Reader: lectura en pantalla móvil" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>Satori Reader — captura móvil</strong>Otra vista de lectura y controles del lector.<span class="tag">Lectura / móvil</span><div class="actions"><a href="https://www.tofugu.com/wp-content/uploads/2017/11/20171114-satori-reader-9.jpg" target="_blank" rel="noreferrer">Abrir imagen original</a></div></figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2>Referencias de temas que aparecieron al inicio del chat</h2>
+      <p class="intro">La galería anterior había omitido estas imágenes antiguas del hilo. Son las referencias históricas que más se acercaban a explorar cursos o unidades.</p>
+      <div class="grid">
+        <figure><div class="preview"><img loading="lazy" src="https://media.screensdesign.com/avs-pr/040e80d6db10437c98e05bc5e1e0e7f5.webp" alt="Babbel: ruta de curso compartida antes en el chat" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>Babbel — ruta/unidad</strong>Esta captura sí estuvo en las referencias anteriores del chat. Muestra un curso y su posición, pero no recuerdo una cuadrícula de ilustraciones vectoriales en ella.<span class="tag">Historial inicial</span><div class="actions"><a href="https://media.screensdesign.com/avs-pr/040e80d6db10437c98e05bc5e1e0e7f5.webp" target="_blank" rel="noreferrer">Abrir captura mencionada</a><a href="https://screensdesign.com/apps/babbel-language-learning/" target="_blank" rel="noreferrer">Ver galería citada</a></div></figcaption></figure>
+        <figure><div class="preview"><img loading="lazy" src="https://data.marumori.io/images/adventure/vrjyUMha7OwR-i23sK52nz313-MXeeOUc6YEpG.png" alt="MaruMori: mapa de avance del curso" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>MaruMori — mapa ilustrado</strong>También apareció antes: una ruta ilustrada del curso, con un botón para abrir el tema actual. La captura parece un mapa, no una cuadrícula de cuadrados grandes.<span class="tag">Historial inicial</span><div class="actions"><a href="https://data.marumori.io/images/adventure/vrjyUMha7OwR-i23sK52nz313-MXeeOUc6YEpG.png" target="_blank" rel="noreferrer">Abrir captura mencionada</a></div></figcaption></figure>
+        <figure><div class="preview"><img loading="lazy" src="https://storage.ghost.io/c/7a/33/7a33d0f4-927d-4fe8-a6bf-96131b5e76d4/content/images/2022/05/NEWV2Blog-Tree-Homescreen--2-.png" alt="Duolingo: recorrido por unidades" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>Duolingo — recorrido de unidades</strong>Referencia mencionada al principio para la ruta del curso; su avance sigue un camino vertical de lecciones.<span class="tag">Historial inicial</span><div class="actions"><a href="https://storage.ghost.io/c/7a/33/7a33d0f4-927d-4fe8-a6bf-96131b5e76d4/content/images/2022/05/NEWV2Blog-Tree-Homescreen--2-.png" target="_blank" rel="noreferrer">Abrir captura mencionada</a></div></figcaption></figure>
+        <figure><div class="preview"><div class="fallback visible">La página del proyecto reúne las pantallas de escritorio, tableta y móvil.</div></div><figcaption><strong>PolyGot — concepto responsive</strong>Uno de los primeros proyectos visuales que te compartí: incluye pantallas de curso, vocabulario y frases para varios tamaños.<span class="tag">Historial inicial</span><div class="actions"><a href="https://www.terencetrinh.com/work-1/project-one-g5ecz-5ns6t" target="_blank" rel="noreferrer">Ver proyecto y capturas</a></div></figcaption></figure>
+        <figure><div class="preview"><div class="fallback visible">La galería del caso muestra pantallas de lectura, escritura y conversación.</div></div><figcaption><strong>Cieden — plataforma de aprendizaje</strong>También apareció entre las referencias visuales iniciales, con una galería grande de pantallas web y móvil.<span class="tag">Historial inicial</span><div class="actions"><a href="https://cieden.com/language-learning-platform" target="_blank" rel="noreferrer">Ver proyecto y capturas</a></div></figcaption></figure>
+        <figure><div class="preview"><div class="fallback visible">La página del concepto incluye pantallas de aprendizaje de japonés.</div></div><figcaption><strong>PERA PERA — concepto japonés</strong>Uno de los conceptos de app japonesa que compartí al inicio.<span class="tag">Historial inicial</span><div class="actions"><a href="https://www.behance.net/gallery/132056293/PERA-PERA-Japanese-learning-app" target="_blank" rel="noreferrer">Ver proyecto y pantallas</a></div></figcaption></figure>
+      </div>
+    </section>
+
+    <section class="rejected">
+      <h2>Conjeturas que descartamos</h2>
+      <p class="intro">Las mostré al intentar identificar la referencia que recordabas; confirmaste que no eran la imagen buscada.</p>
+      <div class="grid">
+        <figure><div class="preview"><img loading="lazy" src="https://imgix-blog.setapp.com/babbel-foreign-languge-app.webp?auto=format&ixlib=php-3.3.1&q=75" alt="Babbel: referencia mostrada como conjetura" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>Babbel</strong>Conjetura descartada.<span class="tag">No es la referencia buscada</span><div class="actions"><a href="https://imgix-blog.setapp.com/babbel-foreign-languge-app.webp?auto=format&ixlib=php-3.3.1&q=75" target="_blank" rel="noreferrer">Abrir imagen original</a></div></figcaption></figure>
+        <figure><div class="preview"><img loading="lazy" src="https://guide2fluency.com/wp-content/uploads/2023/11/www.rosettastone.com_learning-path_unitHighRes-Screenshot-2-1-1-1024x576.jpg" alt="Rosetta Stone: referencia mostrada como conjetura" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>Rosetta Stone</strong>Conjetura descartada.<span class="tag">No es la referencia buscada</span><div class="actions"><a href="https://guide2fluency.com/wp-content/uploads/2023/11/www.rosettastone.com_learning-path_unitHighRes-Screenshot-2-1-1-1024x576.jpg" target="_blank" rel="noreferrer">Abrir imagen original</a></div></figcaption></figure>
+        <figure><div class="preview"><img loading="lazy" src="https://mir-s3-cdn-cf.behance.net/project_modules/2800_opt_1/daac93156291845.63643487d97f3.png" alt="EF Hello: referencia mostrada como conjetura" onerror="this.classList.add('failed');this.nextElementSibling.classList.add('visible')"><div class="fallback">Vista previa no disponible.<br>Abre el original con el enlace de abajo.</div></div><figcaption><strong>EF Hello</strong>Conjetura descartada.<span class="tag">No es la referencia buscada</span><div class="actions"><a href="https://mir-s3-cdn-cf.behance.net/project_modules/2800_opt_1/daac93156291845.63643487d97f3.png" target="_blank" rel="noreferrer">Abrir imagen original</a></div></figcaption></figure>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
