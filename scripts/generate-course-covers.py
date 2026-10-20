@@ -74,7 +74,12 @@ def insert_glyph_item(parent, item_id, x, y, size, serial):
     ids = glyph_assets(item_id)
     if not ids: return []
     form = items[item_id].get('form', '')
-    is_yoon = len(ids) == 2 and len(form) == 2 and form[-1] in SMALL_KANA
+    glyph_forms = [assets[asset_id].get('form', '') for asset_id in ids]
+    is_yoon = (
+        len(ids) == 2
+        and glyph_forms[1] in SMALL_KANA
+        and glyph_forms[0] + glyph_forms[1] in form
+    )
     comments = []
     if is_yoon:
         comments += insert_asset(parent, ids[0], x, y, size, serial)

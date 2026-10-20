@@ -23,7 +23,16 @@ export type Objective = { id: string; itemId: string; unitId: string; modality: 
 export type Item = { id: string; form: string; forms?: string[]; reading: string; readings?:string[]; meaning?: string; meanings?: string[]; context?: string; source?: string; componentIds?: string[]; review: EditorialReview; payloadLoading?: 'deferred' };
 export type Task = { id: string; itemId: string; kind: 'reading' | 'writing' | 'meaning' | 'short-answer' | 'open-response'; mode: 'guided' | 'independent' | 'review'; objectiveId: string; responseSpec: ResponseSpec; prompt?: string; stimulus?: string; acceptedAnswers?: string[]; rubricRef?: string; audioRef?: string; payloadLoading?: 'deferred' };
 export type Lesson = { id: string; reference: string; title: string; description: string; intro?: string; note: string; art?: string; coverMediaId?: string; coverStatus?:'selected-preview'|'pending-selection'; payloadLoading?: 'deferred'; introducedObjectiveIds: string[]; coverTone: 'foundation'|'vocabulary'|'review'|'pattern'|'application'|'mixed'; items: Item[]; tasks: Task[]; review?: boolean; reviewForUnitId?:string; reviewBank?:boolean };
-type ContentBatchArtifact = { schema: 1; items: Item[]; objectives: Objective[]; lessons: Lesson[]; units: DidacticUnit[]; teachingPlans: unknown[]; learningPathLessonIds: string[] };
+type ContentBatchArtifact = {
+  schema: 1;
+  items: Item[];
+  objectives: Objective[];
+  lessons: Lesson[];
+  units: DidacticUnit[];
+  teachingPlans: unknown[];
+  learningPathLessonIds: string[];
+  coverAssignments?: Array<{ targetId: string; mediaId: string; note: string }>;
+};
 const contentBatch = contentBatchMetadata as unknown as ContentBatchArtifact;
 const kanaSource = 'temario-01-fundamentos.md#F-03';
 const draftReview = { status: 'draft' as const, note: 'Revisión lingüística y de fuente pendiente.' };
@@ -327,6 +336,18 @@ lessons.push(...journeyLessons);
 lessons.push(...buildUnitReviews(journeyUnits, journeyLessons, objectives, items).filter(lesson => lesson.id === 'review.unit.ud.n5.journeys-action-place'));
 const contentBatchUnitIds = new Set(contentBatch.units.map(unit => unit.id));
 lessons.push(...contentBatch.lessons, ...generatedReviewLessons.filter(lesson => contentBatchUnitIds.has(lesson.reviewForUnitId ?? '')));
+const coverAssignmentByTarget = new Map((contentBatch.coverAssignments ?? []).map(cover => [cover.targetId, cover]));
+for (const unit of didacticUnits) {
+  const cover = coverAssignmentByTarget.get(unit.id);
+  if (cover) unit.cover = { status: 'selected-preview', unique: true, mediaId: cover.mediaId, note: cover.note };
+}
+for (const lesson of lessons) {
+  const cover = coverAssignmentByTarget.get(lesson.id);
+  if (cover) {
+    lesson.coverStatus = 'selected-preview';
+    lesson.coverMediaId = cover.mediaId;
+  }
+}
 export const reviewLessonIds: readonly string[] = lessons.filter(lesson=>lesson.review).map(lesson=>lesson.id);
 
 /** Orden curricular editorial para nextLearningStep; incluye repasos de sesión, fuera de las unidades didácticas. */

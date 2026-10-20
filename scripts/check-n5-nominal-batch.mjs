@@ -18,7 +18,11 @@ try {
   assert.ok(editorialIndex.every(chapter => chapter.subtopicCount === chapter.subtopics.length));
   assert.deepEqual(editorialIndex.find(chapter => chapter.id === 'N5.01').subtopics, ['N5.01.1','N5.01.2','N5.01.3','N5.01.4','N5.01.5']);
   assert.ok(batch.units.every(unit => unit.parts.every(part => part.sourceHref === 'temario-02-n5-n4.md#N5-01' && part.status === 'partial')));
-  assert.ok(batch.units.every(unit => catalog.didacticUnits.find(candidate => candidate.id === unit.id)?.cover.status === 'pending-selection'));
+  for (const unit of batch.units) {
+    const projected = catalog.didacticUnits.find(candidate => candidate.id === unit.id);
+    assert.equal(projected.cover.status, 'selected-preview');
+    assert.equal(projected.cover.mediaId, `cover.reference.thematic.${unit.id}`);
+  }
   assert.deepEqual(batch.sourceRefs.map(ref => ref.url), [
     'https://www.irodori.jpf.go.jp/assets/data/starter/pdf/X_L03_au.pdf',
     'https://marugoto.jpf.go.jp/assets/docs/download/starter_a/MarugotoStarterActivitiesVocabularyIndex2_EN.pdf',
@@ -120,5 +124,5 @@ try {
   const routeResult = route.courseRoute(sessionApi.freshSession(), { access:'preview' });
   assert.ok(routeResult.units.some(entry => entry.unit.id === 'ud.n5.nominal.identity'));
   assert.ok(routeResult.units.filter(entry => entry.unit.id.startsWith('ud.n5.')).every(entry => entry.editorialStatus === 'draft'));
-  process.stdout.write(`${JSON.stringify({ valid:true, counts:{items:batch.items.length,objectives:batch.objectives.length,tasks:batch.lessons.flatMap(lesson=>lesson.tasks).length,lessons:batch.lessons.length,units:batch.units.length,parts:batch.units.flatMap(unit=>unit.parts).length,teachingPlans:batch.teachingPlans.length}, n5KanaPrerequisites:n5PrerequisiteIds.length, legacyLessonPrefix:90, nextWhenReady:next.lessonId, scope:'partial; publication blocked; covers pending; no audio/speaking/handwriting claims' },null,2)}\n`);
+  process.stdout.write(`${JSON.stringify({ valid:true, counts:{items:batch.items.length,objectives:batch.objectives.length,tasks:batch.lessons.flatMap(lesson=>lesson.tasks).length,lessons:batch.lessons.length,units:batch.units.length,parts:batch.units.flatMap(unit=>unit.parts).length,teachingPlans:batch.teachingPlans.length}, n5KanaPrerequisites:n5PrerequisiteIds.length, legacyLessonPrefix:90, nextWhenReady:next.lessonId, scope:'partial; publication blocked; 2/2 unit covers and 4/4 lesson covers assigned in preview; no audio/speaking/handwriting claims' },null,2)}\n`);
 } finally { await server.close(); }

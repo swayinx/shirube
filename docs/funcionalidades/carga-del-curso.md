@@ -1,10 +1,11 @@
 # PERF-01 · Índice didáctico ligero y carga de contenido
 
-**Estado (2026-10-19, F2-T9 completada; F2-T8 pendiente de cierre):** el índice
-está en esquema 6. El build con D01 mide **180.292/180.296 bytes gzip**; cumple
-el objetivo de no crecimiento frente a F2-T6 por 4 bytes y deja margen de 24.508
-al techo de 204.800. El runtime reconstruye el contrato y enlaza las cuatro
-portadas D01 al recorrido. `build:ui`, validadores focales y build completo pasan.
+**Estado (2026-10-19, F2-T9 y F2-T8 completadas):** el índice está en esquema 6.
+El build de cierre de Fase 2 mide **180.292/180.296 bytes gzip**; cumple el
+objetivo de no crecer frente a F2-T6 y deja margen de 24.508 al techo de 204.800.
+El runtime reconstruye el contrato y enlaza las cuatro portadas D01 al recorrido.
+Métricas y cierre quedaron registrados; Fase 3 sigue activa. `build:ui`, validadores
+focales y build completo pasan.
 Vite mantiene avisos no bloqueantes de chunks >500 kB e import dinámico ineficaz.
 
 **Estado histórico (2026-10-19, F2-T4 comprobada):** en esquema 4, `audioRef`

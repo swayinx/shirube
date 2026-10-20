@@ -56,7 +56,16 @@ try {
   }
   assert.ok(source.lessons.some(lesson => lesson.tasks.some(task => task.acceptedAnswers.includes('き・っ・ぷ'))));
   assert.ok(source.lessons.every(lesson => !lesson.coverMediaId));
-  assert.ok(catalog.didacticUnits.filter(unit => unit.id.startsWith('ud.fund.mora-f07-')).every(unit => unit.cover.status === 'pending-selection' && !unit.cover.mediaId));
+  for (const index of [2, 3, 5, 6, 7]) {
+    const unit = catalog.didacticUnits.find(entry => entry.id === `ud.fund.mora-f07-${index}`);
+    assert.equal(unit.cover.status, 'selected-preview');
+    assert.equal(unit.cover.mediaId, `cover.reference.thematic.ud.fund.mora-f07-${index}`);
+  }
+  for (const index of [1, 4]) {
+    const unit = catalog.didacticUnits.find(entry => entry.id === `ud.fund.mora-f07-${index}`);
+    assert.equal(unit.cover.status, 'pending-selection');
+    assert.equal(unit.cover.mediaId, undefined);
+  }
   const f07Task = tasks.find(task => task.acceptedAnswers.includes('しゃ・し・ん'));
   assert.equal(session.matchesDeclaredAnswer(f07Task, 'しゃ し ん'), true, 'La variante con espacios declarada se acepta.');
   assert.equal(session.matchesDeclaredAnswer(f07Task, 'しゃ・し・ん'), true, 'La variante con separador de mora se acepta.');
@@ -66,5 +75,5 @@ try {
   const reviewTask = review.tasks.find(task => task.objectiveId === sourceTask.objectiveId);
   assert.deepEqual(reviewTask.acceptedAnswers, sourceTask.acceptedAnswers);
   assert.deepEqual(reviewTask.responseSpec, sourceTask.responseSpec);
-  process.stdout.write(JSON.stringify({ parts: 7, items: source.items.length, objectives: source.objectives.length, independentTasks: tasks.length, examples: source.lessons.flatMap(lesson => lesson.items).length, covers: 'pending', reviewAnswers: 'preserved', separators: 'declared variants accepted' }, null, 2) + '\n');
+  process.stdout.write(JSON.stringify({ parts: 7, items: source.items.length, objectives: source.objectives.length, independentTasks: tasks.length, examples: source.lessons.flatMap(lesson => lesson.items).length, covers: '5/7 unit previews and 5/7 lesson scenes assigned', reviewAnswers: 'preserved', separators: 'declared variants accepted' }, null, 2) + '\n');
 } finally { await server.close(); }

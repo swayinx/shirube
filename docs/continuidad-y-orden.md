@@ -1,5 +1,7 @@
 # Shirube: estado, secuencia de entrega y cambio de chat
 
+2026-10-19 — VIS-01 base (M) cerrado: 87 cubiertas propias nuevas para Fundamentos, katakana, yōon, F.07/F.12 y lecciones nominales/de comunicación; métricas `metrics.mjs`: 82 lemas (49 N5), 0 kanji (0/84), 102 patrones (85 N5), 108 lecciones curriculares/58 repasos, 628 tareas, 122/163 portadas (74,8 %), 0 % audio y 0 % revisión humana. Checks focales y `npm run build` pasan; entrada inicial 190.702/204.800 bytes gzip. 41 cubiertas siguen `pending` por falta de referentes, contenido suficiente o composición distinta. Hoja `fundamentos-base.png` inspeccionada; siguiente D01.
+
 2026-10-19 — Fase 0 cerrada: siete commits temáticos, árbol limpio y 0 artefactos ignorados indexados; copias locales conservadas. `npm run build` pasó (179.646/204.800 bytes gzip; margen 25.154). F2-T2 (L) empieza según autorización del usuario; ver [estado vigente](estado-actual.md) y [tareas](plan-maestro/fase-2-tareas.md).
 
 2026-10-19 — F2-T2 (L) cerrada: `schema: 1`, validador de lotes con fixtures positivas/negativas y `build:ui` reducido; validador, `build:ui` y build completo pasan (179.646/204.800 bytes gzip). Sin tablas productivas ni migración; siguiente F2-T3. [Ficha y límites](funcionalidades/contenido-grafo-y-repasos.md#implementación-del-validador-de-lotes-f2-t2) · [estado](estado-actual.md).
