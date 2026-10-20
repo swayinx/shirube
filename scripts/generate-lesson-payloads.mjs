@@ -243,8 +243,7 @@ try {
       const localObjectiveIds = new Map(taughtObjectiveIds.map((objectiveId, index) => [objectiveId, index]));
       const taskOnlyObjectiveIndices = [];
       const lessonExtra = { ...extra, ...(coverStatus ? { coverStatus } : {}) };
-      const row = [id, reference, title, compactCoverMediaId(id, coverMediaId, coverStatus), null, coverTone,
-        (() => {
+      const taskRuns = (() => {
           const runs = [];
           for (const { id: taskId, itemId, objectiveId, kindIndex, modeIndex, responseSpecIndex, audioRef } of tasks) {
           if (!lessonItemIds.includes(itemId)) throw new Error(`${id}/${taskId}: item is absent from the lesson item list.`);
@@ -276,8 +275,20 @@ try {
           else runs.push([localObjectiveIndex, [compactTask]]);
           }
           return runs;
-        })(),
-        lessonItemIds.map(itemId => itemIds.get(itemId)), payloadLoading, review, unitId === undefined ? null : unitIds.get(unitId), status, artAlias,
+        })();
+      const taskObjectiveIds = [...taughtObjectiveIds, ...taskOnlyObjectiveIndices.map(index => objectives[index].id)];
+      const taskItemIds = [...new Set(taskRuns.map(([localObjectiveIndex]) => {
+        const objectiveId = taskObjectiveIds[localObjectiveIndex];
+        const itemId = objectiveById.get(objectiveId)?.itemId;
+        if (!itemId) throw new Error(`${id}: task objective ${objectiveId} has no item.`);
+        return itemId;
+      }))];
+      const compactItemIndices = JSON.stringify(taskItemIds) === JSON.stringify(lessonItemIds)
+        ? null
+        : lessonItemIds.map(itemId => itemIds.get(itemId));
+      const row = [id, reference, title, compactCoverMediaId(id, coverMediaId, coverStatus), null, coverTone,
+        taskRuns,
+        compactItemIndices, payloadLoading, review, unitId === undefined ? null : unitIds.get(unitId), status, artAlias,
         emptyObject(lessonExtra) ? null : lessonExtra, taskOnlyObjectiveIndices];
       if (emptyObject(lessonExtra) && taskOnlyObjectiveIndices.length === 0) row.length = 13;
       else if (emptyObject(lessonExtra)) row[13] = null;
