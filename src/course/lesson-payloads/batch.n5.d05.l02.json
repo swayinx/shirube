@@ -1,0 +1,1275 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d05.l02",
+  "lessonContent": {
+    "intro": "Distingue un plato preparado de los acompañamientos que se sirven con arroz.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d05.obento",
+      "form": "お弁当",
+      "reading": "おべんとう",
+      "meaning": "comida preparada en caja; bentō",
+      "meanings": [
+        "bentō",
+        "comida en caja",
+        "almuerzo en caja"
+      ],
+      "forms": [
+        "おべんとう"
+      ],
+      "context": "Comida preparada y servida en una caja individual.",
+      "source": "JMdict:1513065 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.onigiri",
+      "form": "おにぎり",
+      "reading": "おにぎり",
+      "meaning": "bola de arroz; onigiri",
+      "meanings": [
+        "onigiri",
+        "bola de arroz",
+        "arroz moldeado"
+      ],
+      "context": "Bola de arroz que puede llevar un relleno; el término se escribe comúnmente con kana.",
+      "source": "JMdict:1001620 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.miso-shiru",
+      "form": "みそ汁",
+      "reading": "みそしる",
+      "meaning": "sopa de miso",
+      "meanings": [
+        "sopa de miso"
+      ],
+      "forms": [
+        "みそしる"
+      ],
+      "context": "Sopa hecha con miso; se usa aquí la grafía mixta con kana.",
+      "source": "JMdict:1527050 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.teishoku",
+      "form": "定食",
+      "reading": "ていしょく",
+      "meaning": "comida fija con varios platos",
+      "meanings": [
+        "menú fijo",
+        "comida fija",
+        "comida completa"
+      ],
+      "forms": [
+        "ていしょく"
+      ],
+      "context": "Comida servida como conjunto establecido; no es solo una lista de platos.",
+      "source": "JMdict:1435650 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.udon",
+      "form": "うどん",
+      "reading": "うどん",
+      "meaning": "udon; fideos gruesos de trigo",
+      "meanings": [
+        "udon",
+        "fideos gruesos japoneses"
+      ],
+      "context": "Fideos gruesos japoneses; se enseña la forma habitual en kana, no el kanji poco frecuente 饂飩.",
+      "source": "JMdict:1574470 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d05.obento.meaning.guided",
+      "itemId": "word.n5.d05.obento",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.obento.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa お弁当 y escribe su significado.",
+      "stimulus": "お弁当",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.obento.meaning.isolated",
+      "itemId": "word.n5.d05.obento",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.obento.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de お弁当.",
+      "stimulus": "お弁当",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.obento.meaning.context",
+      "itemId": "word.n5.d05.obento",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.obento.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "お弁当",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.obento.form.gloss",
+      "itemId": "word.n5.d05.obento",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.obento.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "comida preparada en caja; bentō",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.obento.form.context",
+      "itemId": "word.n5.d05.obento",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.obento.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "お弁当",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.obento.listening.word",
+      "itemId": "word.n5.d05.obento",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.obento.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.obento",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "bentō",
+        "comida en caja",
+        "almuerzo en caja"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.obento.listening.example.ex.word.n5.d05.obento.1",
+      "itemId": "word.n5.d05.obento",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.obento.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.obento",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "comida preparada en caja; bentō"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.onigiri.meaning.guided",
+      "itemId": "word.n5.d05.onigiri",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.onigiri.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa おにぎり y escribe su significado.",
+      "stimulus": "おにぎり",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.onigiri.meaning.isolated",
+      "itemId": "word.n5.d05.onigiri",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.onigiri.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de おにぎり.",
+      "stimulus": "おにぎり",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.onigiri.meaning.context",
+      "itemId": "word.n5.d05.onigiri",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.onigiri.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "おにぎり",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.onigiri.form.gloss",
+      "itemId": "word.n5.d05.onigiri",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.onigiri.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "bola de arroz; onigiri",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.onigiri.form.context",
+      "itemId": "word.n5.d05.onigiri",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.onigiri.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "おにぎり",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.onigiri.listening.word",
+      "itemId": "word.n5.d05.onigiri",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.onigiri.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.onigiri",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "onigiri",
+        "bola de arroz",
+        "arroz moldeado"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.onigiri.listening.example.ex.word.n5.d05.onigiri.1",
+      "itemId": "word.n5.d05.onigiri",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.onigiri.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.onigiri",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "bola de arroz; onigiri"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.miso-shiru.meaning.guided",
+      "itemId": "word.n5.d05.miso-shiru",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.miso-shiru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa みそ汁 y escribe su significado.",
+      "stimulus": "みそ汁",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.miso-shiru.meaning.isolated",
+      "itemId": "word.n5.d05.miso-shiru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.miso-shiru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de みそ汁.",
+      "stimulus": "みそ汁",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.miso-shiru.meaning.context",
+      "itemId": "word.n5.d05.miso-shiru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.miso-shiru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "みそ汁",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.miso-shiru.form.gloss",
+      "itemId": "word.n5.d05.miso-shiru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.miso-shiru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "sopa de miso",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.miso-shiru.form.context",
+      "itemId": "word.n5.d05.miso-shiru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.miso-shiru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "みそ汁",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.miso-shiru.listening.word",
+      "itemId": "word.n5.d05.miso-shiru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.miso-shiru.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.miso-shiru",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "sopa de miso"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.miso-shiru.listening.example.ex.word.n5.d05.miso-shiru.1",
+      "itemId": "word.n5.d05.miso-shiru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.miso-shiru.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.miso-shiru",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "sopa de miso"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.teishoku.meaning.guided",
+      "itemId": "word.n5.d05.teishoku",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.teishoku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 定食 y escribe su significado.",
+      "stimulus": "定食",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.teishoku.meaning.isolated",
+      "itemId": "word.n5.d05.teishoku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.teishoku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 定食.",
+      "stimulus": "定食",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.teishoku.meaning.context",
+      "itemId": "word.n5.d05.teishoku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.teishoku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "定食",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.teishoku.form.gloss",
+      "itemId": "word.n5.d05.teishoku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.teishoku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "comida fija con varios platos",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.teishoku.form.context",
+      "itemId": "word.n5.d05.teishoku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.teishoku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "定食",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.teishoku.reading.guided",
+      "itemId": "word.n5.d05.teishoku",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.teishoku.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "定食",
+      "acceptedAnswers": [
+        "ていしょく"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.teishoku.reading.isolated",
+      "itemId": "word.n5.d05.teishoku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.teishoku.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "定食",
+      "acceptedAnswers": [
+        "ていしょく"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.teishoku.reading.context",
+      "itemId": "word.n5.d05.teishoku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.teishoku.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "定食",
+      "acceptedAnswers": [
+        "ていしょく"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.teishoku.listening.word",
+      "itemId": "word.n5.d05.teishoku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.teishoku.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.teishoku",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "menú fijo",
+        "comida fija",
+        "comida completa"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.teishoku.listening.example.ex.word.n5.d05.teishoku.1",
+      "itemId": "word.n5.d05.teishoku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.teishoku.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.teishoku",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "comida fija con varios platos"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.udon.meaning.guided",
+      "itemId": "word.n5.d05.udon",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.udon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa うどん y escribe su significado.",
+      "stimulus": "うどん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.udon.meaning.isolated",
+      "itemId": "word.n5.d05.udon",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.udon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de うどん.",
+      "stimulus": "うどん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.udon.meaning.context",
+      "itemId": "word.n5.d05.udon",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.udon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "うどん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.udon.form.gloss",
+      "itemId": "word.n5.d05.udon",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.udon.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "udon; fideos gruesos de trigo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.udon.form.context",
+      "itemId": "word.n5.d05.udon",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.udon.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "うどん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.udon.listening.word",
+      "itemId": "word.n5.d05.udon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.udon.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.udon",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "udon",
+        "fideos gruesos japoneses"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.udon.listening.example.ex.word.n5.d05.udon.1",
+      "itemId": "word.n5.d05.udon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.udon.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.udon",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "udon; fideos gruesos de trigo"
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d05.obento.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.obento",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d05.obento."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.be antes de word.n5.d05.obento."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.obento."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d05.obento."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d05.obento."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.obento.written-form-production",
+      "itemId": "word.n5.d05.obento",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.obento.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de お弁当 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.obento.listening-comprehension",
+      "itemId": "word.n5.d05.obento",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.obento.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de お弁当 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.onigiri.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.onigiri",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d05.onigiri."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d05.onigiri."
+        },
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gi antes de word.n5.d05.onigiri."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d05.onigiri."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.onigiri.written-form-production",
+      "itemId": "word.n5.d05.onigiri",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.onigiri.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de おにぎり antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.onigiri.listening-comprehension",
+      "itemId": "word.n5.d05.onigiri",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.onigiri.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de おにぎり antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.miso-shiru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.miso-shiru",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d05.miso-shiru."
+        },
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.so antes de word.n5.d05.miso-shiru."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d05.miso-shiru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d05.miso-shiru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.miso-shiru.written-form-production",
+      "itemId": "word.n5.d05.miso-shiru",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.miso-shiru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de みそ汁 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.miso-shiru.listening-comprehension",
+      "itemId": "word.n5.d05.miso-shiru",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.miso-shiru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de みそ汁 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.teishoku.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.teishoku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n5.d05.teishoku."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d05.teishoku."
+        },
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n5.d05.teishoku."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d05.teishoku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.teishoku.written-form-production",
+      "itemId": "word.n5.d05.teishoku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.teishoku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 定食 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.teishoku.kana-structure-retrieval",
+      "itemId": "word.n5.d05.teishoku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n5.d05.teishoku."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d05.teishoku."
+        },
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n5.d05.teishoku."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d05.teishoku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.teishoku.listening-comprehension",
+      "itemId": "word.n5.d05.teishoku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.teishoku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 定食 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.udon.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.udon",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d05.udon."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d05.udon."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.udon."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.udon.written-form-production",
+      "itemId": "word.n5.d05.udon",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.udon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de うどん antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.udon.listening-comprehension",
+      "itemId": "word.n5.d05.udon",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.udon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de うどん antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d05.l02",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1513065",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para お弁当; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para おにぎり; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para みそ汁; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 定食; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para うどん; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d05.l02.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Comida preparada y servida en una caja individual.",
+          "Bola de arroz que puede llevar un relleno; el término se escribe comúnmente con kana.",
+          "Sopa hecha con miso; se usa aquí la grafía mixta con kana."
+        ],
+        "itemIds": [
+          "word.n5.d05.obento",
+          "word.n5.d05.onigiri",
+          "word.n5.d05.miso-shiru"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.obento.lexical-meaning-retrieval",
+          "obj.word.n5.d05.obento.written-form-production",
+          "obj.word.n5.d05.obento.listening-comprehension",
+          "obj.word.n5.d05.onigiri.lexical-meaning-retrieval",
+          "obj.word.n5.d05.onigiri.written-form-production",
+          "obj.word.n5.d05.onigiri.listening-comprehension",
+          "obj.word.n5.d05.miso-shiru.lexical-meaning-retrieval",
+          "obj.word.n5.d05.miso-shiru.written-form-production",
+          "obj.word.n5.d05.miso-shiru.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d05.obento.1",
+            "itemId": "word.n5.d05.obento",
+            "context": "お弁当",
+            "note": "comida preparada en caja; bentō",
+            "segments": [
+              "お弁当"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.onigiri.1",
+            "itemId": "word.n5.d05.onigiri",
+            "context": "おにぎり",
+            "note": "bola de arroz; onigiri",
+            "segments": [
+              "おにぎり"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.miso-shiru.1",
+            "itemId": "word.n5.d05.miso-shiru",
+            "context": "みそ汁",
+            "note": "sopa de miso",
+            "segments": [
+              "みそ汁"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d05.l02.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Comida servida como conjunto establecido; no es solo una lista de platos.",
+          "Fideos gruesos japoneses; se enseña la forma habitual en kana, no el kanji poco frecuente 饂飩."
+        ],
+        "itemIds": [
+          "word.n5.d05.teishoku",
+          "word.n5.d05.udon"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.teishoku.lexical-meaning-retrieval",
+          "obj.word.n5.d05.teishoku.written-form-production",
+          "obj.word.n5.d05.teishoku.kana-structure-retrieval",
+          "obj.word.n5.d05.teishoku.listening-comprehension",
+          "obj.word.n5.d05.udon.lexical-meaning-retrieval",
+          "obj.word.n5.d05.udon.written-form-production",
+          "obj.word.n5.d05.udon.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d05.teishoku.1",
+            "itemId": "word.n5.d05.teishoku",
+            "context": "定食",
+            "note": "comida fija con varios platos",
+            "segments": [
+              "定食"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.udon.1",
+            "itemId": "word.n5.d05.udon",
+            "context": "うどん",
+            "note": "udon; fideos gruesos de trigo",
+            "segments": [
+              "うどん"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

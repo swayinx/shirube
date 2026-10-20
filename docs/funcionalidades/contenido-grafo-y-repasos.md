@@ -3,7 +3,7 @@
 Investigación y propuesta documental, 2026-10-15. Esa entrega no implementó
 esquema, validador, contenido, audio ni algoritmo de repaso. F2-T2 incorporó
 después el contrato versionado de entrada y su validador; F2-T3 añadió la
-generación directa al catálogo. D01–D04 ya incorporan tablas productivas en
+generación directa al catálogo. D01–D05 ya incorporan tablas productivas en
 estado `validado`; su revisión humana sigue en `draft`. Audio publicable y
 cambios al algoritmo de repaso continúan pendientes. Se consultaron
 las especificaciones de Shirube indicadas abajo y documentación/repositorios
@@ -19,7 +19,9 @@ La función `validateContentBatchSet` comprueba campos requeridos, dominio y
 unidad emparejados, IDs únicos, lecciones, referencias editoriales, prerrequisitos,
 orden local, ciclos, kana canónico ya enseñado, fuente/licencia explícitas y
 metadatos de revisión. También comprueba que `reusesCanonicalItemId` apunte a un
-ítem canónico con la misma forma y lectura. Cada fuente registra `accessedAt`
+ítem canónico con la misma forma y lectura. Para aliases entre lotes, resuelve
+tanto el catálogo como entradas canónicas de tablas previas; compara lecturas
+kana, no romaji. Cada fuente registra `accessedAt`
 como fecha real ISO; el pipeline lo usa al crear referencias de enseñanza, nunca
 asigna la fecha de generación por defecto.
 
@@ -111,9 +113,10 @@ unitario/global y portadas pendientes. `npm run build` terminó con código 0 y
 midió 179.644/204.800 bytes gzip. No hay tablas productivas; la proyección
 vigente contiene cero ítems/lecciones y no produce contenido.
 
-**Lotes productivos (corte 2026-10-20).** D01–D04 se generan desde sus tablas y
+**Lotes productivos (corte 2026-10-20).** D01–D05 se generan desde sus tablas y
 mantienen fuentes/IDs append-only; D04 añade 55 entradas léxicas, 6 patrones y
-10 lecciones, con revisión `draft`. `validate-content-batches`,
+10 lecciones; D05 añade 54 lemas canónicos, 3 patrones y 10 lecciones. La
+revisión humana permanece `draft`. `validate-content-batches`,
 `check:content-batches`, `check:lesson-payloads`, `check:covers`, `check:media` y
 `build:ui` pasan. La guardia de recorrido compara cada parte editorial generada
 con el estado proyectado desde la tabla; admite `planned` cuando aún no hay
@@ -156,6 +159,46 @@ lotes quedan `planned` y no se declara contenido `revisado` ni `usado`.
   `planned`. No hay revisión lingüística/didáctica humana ni permiso de
   publicación declarado. El siguiente lote es D05, comida y compras, siguiendo
   el [orden maestro](../plan-maestro/fase-2-tareas.md#5-orden-de-dominios-de-la-fase-3-y-justificacion-por-frecuencia-y-utilidad).
+
+### Lote D05: comida, compras y transacciones (2026-10-20)
+
+- **Finalidad y contenido:** construir vocabulario reutilizable para comidas,
+  platos, frutas/verduras, proteínas, condimentos, bebidas, precios en yenes,
+  pedidos, pago, compra y disponibilidad. Las tablas
+  [léxica](../../src/content/lexicon/d05-comida-compras-transaccion.json) y
+  [gramatical](../../src/content/grammar/d05-comida-compras-transaccion.json)
+  reúnen 54 lemas canónicos nuevos, 3 patrones y 10 lecciones. Cuatro formas
+  contextuales de 高い, 安い, おいしい y 甘い enlazan sus IDs canónicos de D04;
+  no crean ítems ni objetivos duplicados. Las tablas están `validado` y la
+  revisión humana de sus 57 registros nuevos sigue `draft`.
+- **Reglas, fuentes y recursos:** las entradas léxicas identifican JMdict y
+  licencia CC BY-SA 4.0; el kanji nuevo de precio/agua y otros referentes conserva
+  el alcance `recognition` o `exposure` declarado por palabra. Los ejemplos y
+  patrones originales atribuyen autoría a Shirube. Cada portada visualiza
+  referentes realmente enseñados; unidad y diez lecciones tienen IDs propios,
+  fuentes y relaciones registradas en `src/course/cover-plan.json` y
+  `prototipo-ui/assets/sources/provenance.json`.
+- **Generación y efecto en datos anteriores:** alias resueltos a canonicales D04
+  antes de proyectar lote, planes de enseñanza, repasos y payloads. El validador
+  de `src/content/schema.ts` ahora coteja la lectura kana y admite entradas
+  canónicas de tablas previas; una fixture positiva protege esa reutilización.
+  Los generadores `generate:content-batches`,
+  `generate:lesson-payloads` y `generate:teaching-runtime` anexan D05 sin
+  cambiar IDs ni intentos históricos.
+- **Comprobaciones y evidencia:** el 2026-10-20 pasaron
+  `validate-content-batches`, `check:content-batches`, `check:lesson-payloads`,
+  `check:course-route`, `check:covers`, `check:media`, `build:ui` y
+  `git diff --check`. Chromium recorrió L01, L02, L05, L07 y L10; mostró estados
+  de vista previa y requisitos, sin enviar respuestas. La hoja
+  [D05](../../output/cover-sheets/d05-comida-compras-transaccion.png) se
+  inspeccionó técnicamente: contiene once composiciones distintas (unidad +
+  diez lecciones), relevantes para su contenido.
+- **Métricas y límites:** `metrics.mjs` mide 321 lemas únicos (288 N5), 203
+  kanji (53/84 candidatos N5), 124 patrones (107 N5), 153/62 lecciones
+  curriculares/repaso, 2.310 tareas independientes y 171/212 portadas; audio
+  disponible 0/321 y revisión humana 0/445. El build raíz se difiere hasta D12;
+  no hay audio publicable ni revisión humana lingüística/didáctica. El siguiente
+  dominio es D06, siguiendo el [orden maestro](../plan-maestro/README.md).
 
 ## Diseño recomendado para Shirube
 

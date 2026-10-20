@@ -1,0 +1,399 @@
+{
+  "schema": 1,
+  "domainId": "d05-comida-compras-transaccion",
+  "level": "N5",
+  "unitId": "ud.n5.d05.food-shopping-transaction",
+  "patterns": [
+    {
+      "id": "pat.n5.d05.polite-order",
+      "lessonId": "batch.n5.d05.l06",
+      "editorialIds": [
+        "N5.22.2",
+        "N5.24.4",
+        "N5.05.4"
+      ],
+      "pattern": "N を ください／お願いします",
+      "reading": "めいしをください おねがいします",
+      "functionEs": "Pedir un artículo o hacer un pedido breve con cortesía.",
+      "structure": "Artículo N + を + ください. Para pedir una comida o solicitar algo con cortesía también se usa N をお願いします. ください enfatiza pedir el objeto; お願いします es una fórmula cortés de pedido.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d05.ocha",
+        "word.n5.d05.onigiri",
+        "word.n5.d05.menuu",
+        "kana.wo"
+      ],
+      "explanationEs": [
+        "ください se coloca después del artículo y を marca lo solicitado.",
+        "お願いします también sirve para un pedido de comida; el contexto identifica lo que se solicita."
+      ],
+      "contrastNoteEs": "No equivale a preguntar el precio: esa pregunta usa いくらですか, ya enseñada en el bloque de números y precios.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d05.polite-order.1",
+          "ja": "お茶をお願いします。",
+          "reading": "おちゃをおねがいします",
+          "segments": [
+            "お茶",
+            "を",
+            "お願いします。"
+          ],
+          "es": "Un té, por favor.",
+          "audioRef": "audio.n5.d05.example.pattern.polite-order.1"
+        },
+        {
+          "id": "ex.pat.n5.d05.polite-order.2",
+          "ja": "おにぎりをください。",
+          "reading": "おにぎりをください",
+          "segments": [
+            "おにぎり",
+            "を",
+            "ください。"
+          ],
+          "es": "Un onigiri, por favor.",
+          "audioRef": "audio.n5.d05.example.pattern.polite-order.2"
+        },
+        {
+          "id": "ex.pat.n5.d05.polite-order.3",
+          "ja": "メニューをください。",
+          "reading": "めにゅーをください",
+          "segments": [
+            "メニュー",
+            "を",
+            "ください。"
+          ],
+          "es": "La carta, por favor.",
+          "audioRef": "audio.n5.d05.example.pattern.polite-order.3"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d05.polite-order.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pide té con cortesía.",
+          "stimulus": "Pide té con cortesía.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "おちゃをおねがいします"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d05.polite-order.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pide un onigiri.",
+          "stimulus": "Pide un onigiri.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "おにぎりをください"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d05.polite-order.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pide la carta.",
+          "stimulus": "Pide la carta.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "メニューをください"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d05.pattern.polite-order",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-22",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; pendiente de revisión humana de lengua y alcance."
+      }
+    },
+    {
+      "id": "pat.n5.d05.availability-question",
+      "lessonId": "batch.n5.d05.l09",
+      "editorialIds": [
+        "N5.22.5",
+        "N5.24.4"
+      ],
+      "pattern": "N は ありますか",
+      "reading": "めいしはありますか",
+      "functionEs": "Preguntar si un artículo está disponible.",
+      "structure": "Artículo o producto N + は + ありますか. La pregunta se refiere a si la tienda o el local lo tiene disponible.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d05.ocha",
+        "word.n5.d05.miso-shiru",
+        "word.n5.d05.onigiri",
+        "word.n5.d02.mise",
+        "pat.n5.d02.aru-iru",
+        "kana.ha"
+      ],
+      "explanationEs": [
+        "La partícula は presenta el artículo sobre el que se pregunta.",
+        "La construcción de existencia de D02 se usa aquí como pregunta práctica de disponibilidad."
+      ],
+      "contrastNoteEs": "ありますか pregunta si hay o tienen algo; どこですか pregunta dónde está. Para la ubicación se reutiliza el patrón de lugar de D02.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d05.availability-question.1",
+          "ja": "お茶はありますか。",
+          "reading": "おちゃはありますか",
+          "segments": [
+            "お茶",
+            "は",
+            "ありますか。"
+          ],
+          "es": "¿Hay té?",
+          "audioRef": "audio.n5.d05.example.pattern.availability-question.1"
+        },
+        {
+          "id": "ex.pat.n5.d05.availability-question.2",
+          "ja": "みそ汁はありますか。",
+          "reading": "みそしるはありますか",
+          "segments": [
+            "みそ汁",
+            "は",
+            "ありますか。"
+          ],
+          "es": "¿Hay sopa de miso?",
+          "audioRef": "audio.n5.d05.example.pattern.availability-question.2"
+        },
+        {
+          "id": "ex.pat.n5.d05.availability-question.3",
+          "ja": "おにぎりはありますか。",
+          "reading": "おにぎりはありますか",
+          "segments": [
+            "おにぎり",
+            "は",
+            "ありますか。"
+          ],
+          "es": "¿Tienen onigiri?",
+          "audioRef": "audio.n5.d05.example.pattern.availability-question.3"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d05.availability-question.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta si hay té.",
+          "stimulus": "Pregunta si hay té.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "おちゃはありますか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d05.availability-question.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta si hay sopa de miso.",
+          "stimulus": "Pregunta si hay sopa de miso.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みそしるはありますか"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d05.availability-question.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta si tienen onigiri.",
+          "stimulus": "Pregunta si tienen onigiri.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "おにぎりはありますか"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d05.pattern.availability-question",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-22",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; pendiente de revisión humana de lengua y alcance."
+      }
+    },
+    {
+      "id": "pat.n5.d05.counted-order-confirmation",
+      "lessonId": "batch.n5.d05.l10",
+      "editorialIds": [
+        "N5.22.2",
+        "N5.22.6",
+        "N5.05.4",
+        "N5.24.4"
+      ],
+      "pattern": "N を ひとつ／ふたつ ください／お願いします; N を数量ですね",
+      "reading": "めいしをひとつください めいしをふたつおねがいします",
+      "functionEs": "Pedir artículos en cantidades sencillas y confirmar la cifra repitiéndola.",
+      "structure": "Artículo N + を + contador ～つ + ください／お願いします. Para confirmar un pedido, quien atiende puede repetir el artículo y la cantidad y cerrar con ですね.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d05.onigiri",
+        "word.n5.d05.ringo",
+        "pat.n5.d05.polite-order",
+        "pattern.n5counter.units.irregular.1",
+        "pattern.n5counter.units.irregular.2",
+        "kana.wo"
+      ],
+      "explanationEs": [
+        "ひとつ y ふたつ son formas irregulares de ～つ que se usan para contar objetos.",
+        "La repetición de artículo y cifra seguida de ですね confirma lo que se oyó."
+      ],
+      "contrastNoteEs": "El contador depende de lo que se cuenta; ～つ se practica aquí para unidades sencillas. La repetición ですね confirma la cifra, no corrige una respuesta del estudiante.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d05.counted-order-confirmation.1",
+          "ja": "おにぎりをひとつください。",
+          "reading": "おにぎりをひとつください",
+          "segments": [
+            "おにぎり",
+            "を",
+            "ひとつ",
+            "ください。"
+          ],
+          "es": "Un onigiri, por favor.",
+          "audioRef": "audio.n5.d05.example.pattern.counted-order-confirmation.1"
+        },
+        {
+          "id": "ex.pat.n5.d05.counted-order-confirmation.2",
+          "ja": "りんごをふたつお願いします。",
+          "reading": "りんごをふたつおねがいします",
+          "segments": [
+            "りんご",
+            "を",
+            "ふたつ",
+            "お願いします。"
+          ],
+          "es": "Dos manzanas, por favor.",
+          "audioRef": "audio.n5.d05.example.pattern.counted-order-confirmation.2"
+        },
+        {
+          "id": "ex.pat.n5.d05.counted-order-confirmation.3",
+          "ja": "おにぎりをふたつですね。",
+          "reading": "おにぎりをふたつですね",
+          "segments": [
+            "おにぎり",
+            "を",
+            "ふたつ",
+            "ですね。"
+          ],
+          "es": "Son dos onigiri, ¿verdad?",
+          "audioRef": "audio.n5.d05.example.pattern.counted-order-confirmation.3"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d05.counted-order-confirmation.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pide un onigiri.",
+          "stimulus": "Pide un onigiri con el contador ～つ.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "おにぎりをひとつください"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d05.counted-order-confirmation.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pide dos manzanas con cortesía.",
+          "stimulus": "Pide dos manzanas con cortesía.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "りんごをふたつおねがいします"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d05.counted-order-confirmation.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Confirma que el pedido es de dos onigiri.",
+          "stimulus": "Confirma: dos onigiri.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "おにぎりをふたつですね"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d05.pattern.counted-order-confirmation",
+      "source": {
+        "reference": "temario-02-n5-n4.md#N5-22",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejemplos originales provisionales; pendiente de revisión humana de lengua y alcance."
+      }
+    }
+  ]
+}

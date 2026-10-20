@@ -545,9 +545,16 @@ export function validateContentBatchSet(
       if (supportIds.length && !supportIds.some(id => prerequisites.has(id))) issue(issues, file, `entries.${entry.id}.examples.${example.id}`, `el segmento de apoyo ${segment} requiere uno de estos prerrequisitos: ${supportIds.join(', ')}`);
     }
     if (entry.reusesCanonicalItemId) {
-      const canonical = catalogItems.get(entry.reusesCanonicalItemId);
+      const canonicalCatalogItem = catalogItems.get(entry.reusesCanonicalItemId);
+      const canonicalEntry = lexEntries.get(entry.reusesCanonicalItemId)?.entry;
+      const canonical = canonicalCatalogItem ?? (canonicalEntry ? {
+        form: canonicalEntry.lemma,
+        forms: [],
+        reading: canonicalEntry.reading,
+        readings: [],
+      } : undefined);
       if (!canonical) issue(issues, file, `entries.${entry.id}.reusesCanonicalItemId`, 'debe apuntar a un ítem canónico existente');
-      else if (!(canonical.form === entry.lemma || canonical.forms?.includes(entry.lemma)) || !(canonical.reading === entry.romaji || canonical.readings?.includes(entry.romaji))) {
+      else if (!(canonical.form === entry.lemma || canonical.forms?.includes(entry.lemma)) || !(canonical.reading === entry.reading || canonical.readings?.includes(entry.reading))) {
         issue(issues, file, `entries.${entry.id}.reusesCanonicalItemId`, 'la forma y lectura deben coincidir exactamente con el ítem canónico; el generador no debe crear objetivos nuevos para esta entrada');
       }
     }

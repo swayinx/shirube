@@ -1,0 +1,1506 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d05.l04",
+  "lessonContent": {
+    "intro": "Compara el nombre general 肉 con los compuestos que indican el animal.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d05.niku",
+      "form": "肉",
+      "reading": "にく",
+      "meaning": "carne",
+      "meanings": [
+        "carne"
+      ],
+      "forms": [
+        "にく"
+      ],
+      "context": "Nombre general de carne; se especifica el animal en 牛肉, 豚肉 y 鶏肉.",
+      "source": "JMdict:1463520 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.gyuuniku",
+      "form": "牛肉",
+      "reading": "ぎゅうにく",
+      "meaning": "carne de res",
+      "meanings": [
+        "carne de res",
+        "carne vacuna",
+        "carne de vacuno"
+      ],
+      "forms": [
+        "ぎゅうにく"
+      ],
+      "context": "Carne de vacuno; palabra de menú y tienda.",
+      "source": "JMdict:1231580 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.toriniku",
+      "form": "鶏肉",
+      "reading": "とりにく",
+      "meaning": "carne de pollo",
+      "meanings": [
+        "carne de pollo",
+        "pollo"
+      ],
+      "forms": [
+        "とりにく"
+      ],
+      "context": "Carne de pollo; 鶏 se lee とり en esta palabra.",
+      "source": "JMdict:1253020 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.sakana",
+      "form": "魚",
+      "reading": "さかな",
+      "meaning": "pescado",
+      "meanings": [
+        "pescado",
+        "pez"
+      ],
+      "forms": [
+        "さかな"
+      ],
+      "context": "Pez o pescado según contexto; aquí se usa como alimento.",
+      "source": "JMdict:1578010 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.tamago",
+      "form": "卵",
+      "reading": "たまご",
+      "meaning": "huevo",
+      "meanings": [
+        "huevo"
+      ],
+      "forms": [
+        "たまご"
+      ],
+      "context": "Huevo como alimento; no se enseña aquí la lectura alternativa 玉子.",
+      "source": "JMdict:1549140 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d05.niku.meaning.guided",
+      "itemId": "word.n5.d05.niku",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.niku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 肉 y escribe su significado.",
+      "stimulus": "肉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.niku.meaning.isolated",
+      "itemId": "word.n5.d05.niku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.niku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 肉.",
+      "stimulus": "肉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.niku.meaning.context",
+      "itemId": "word.n5.d05.niku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.niku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "肉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.niku.form.gloss",
+      "itemId": "word.n5.d05.niku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.niku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "carne",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.niku.form.context",
+      "itemId": "word.n5.d05.niku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.niku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "肉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.niku.reading.guided",
+      "itemId": "word.n5.d05.niku",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.niku.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "肉",
+      "acceptedAnswers": [
+        "にく"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.niku.reading.isolated",
+      "itemId": "word.n5.d05.niku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.niku.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "肉",
+      "acceptedAnswers": [
+        "にく"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.niku.reading.context",
+      "itemId": "word.n5.d05.niku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.niku.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "肉",
+      "acceptedAnswers": [
+        "にく"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.niku.listening.word",
+      "itemId": "word.n5.d05.niku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.niku.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.niku",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "carne"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.niku.listening.example.ex.word.n5.d05.niku.1",
+      "itemId": "word.n5.d05.niku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.niku.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.niku",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "carne"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gyuuniku.meaning.guided",
+      "itemId": "word.n5.d05.gyuuniku",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.gyuuniku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 牛肉 y escribe su significado.",
+      "stimulus": "牛肉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gyuuniku.meaning.isolated",
+      "itemId": "word.n5.d05.gyuuniku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gyuuniku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 牛肉.",
+      "stimulus": "牛肉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gyuuniku.meaning.context",
+      "itemId": "word.n5.d05.gyuuniku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gyuuniku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "牛肉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gyuuniku.form.gloss",
+      "itemId": "word.n5.d05.gyuuniku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gyuuniku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "carne de res",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gyuuniku.form.context",
+      "itemId": "word.n5.d05.gyuuniku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gyuuniku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "牛肉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gyuuniku.reading.guided",
+      "itemId": "word.n5.d05.gyuuniku",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.gyuuniku.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "牛肉",
+      "acceptedAnswers": [
+        "ぎゅうにく"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gyuuniku.reading.isolated",
+      "itemId": "word.n5.d05.gyuuniku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gyuuniku.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "牛肉",
+      "acceptedAnswers": [
+        "ぎゅうにく"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gyuuniku.reading.context",
+      "itemId": "word.n5.d05.gyuuniku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gyuuniku.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "牛肉",
+      "acceptedAnswers": [
+        "ぎゅうにく"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gyuuniku.listening.word",
+      "itemId": "word.n5.d05.gyuuniku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gyuuniku.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.gyuuniku",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "carne de res",
+        "carne vacuna",
+        "carne de vacuno"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.gyuuniku.listening.example.ex.word.n5.d05.gyuuniku.1",
+      "itemId": "word.n5.d05.gyuuniku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.gyuuniku.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.gyuuniku",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "carne de res"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.toriniku.meaning.guided",
+      "itemId": "word.n5.d05.toriniku",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.toriniku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 鶏肉 y escribe su significado.",
+      "stimulus": "鶏肉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.toriniku.meaning.isolated",
+      "itemId": "word.n5.d05.toriniku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.toriniku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 鶏肉.",
+      "stimulus": "鶏肉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.toriniku.meaning.context",
+      "itemId": "word.n5.d05.toriniku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.toriniku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "鶏肉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.toriniku.form.gloss",
+      "itemId": "word.n5.d05.toriniku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.toriniku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "carne de pollo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.toriniku.form.context",
+      "itemId": "word.n5.d05.toriniku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.toriniku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "鶏肉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.toriniku.listening.word",
+      "itemId": "word.n5.d05.toriniku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.toriniku.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.toriniku",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "carne de pollo",
+        "pollo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.toriniku.listening.example.ex.word.n5.d05.toriniku.1",
+      "itemId": "word.n5.d05.toriniku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.toriniku.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.toriniku",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "carne de pollo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.sakana.meaning.guided",
+      "itemId": "word.n5.d05.sakana",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.sakana.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 魚 y escribe su significado.",
+      "stimulus": "魚",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.sakana.meaning.isolated",
+      "itemId": "word.n5.d05.sakana",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.sakana.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 魚.",
+      "stimulus": "魚",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.sakana.meaning.context",
+      "itemId": "word.n5.d05.sakana",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.sakana.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "魚",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.sakana.form.gloss",
+      "itemId": "word.n5.d05.sakana",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.sakana.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "pescado",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.sakana.form.context",
+      "itemId": "word.n5.d05.sakana",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.sakana.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "魚",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.sakana.reading.guided",
+      "itemId": "word.n5.d05.sakana",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.sakana.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "魚",
+      "acceptedAnswers": [
+        "さかな"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.sakana.reading.isolated",
+      "itemId": "word.n5.d05.sakana",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.sakana.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "魚",
+      "acceptedAnswers": [
+        "さかな"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.sakana.reading.context",
+      "itemId": "word.n5.d05.sakana",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.sakana.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "魚",
+      "acceptedAnswers": [
+        "さかな"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.sakana.listening.word",
+      "itemId": "word.n5.d05.sakana",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.sakana.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.sakana",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "pescado",
+        "pez"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.sakana.listening.example.ex.word.n5.d05.sakana.1",
+      "itemId": "word.n5.d05.sakana",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.sakana.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.sakana",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "pescado"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.tamago.meaning.guided",
+      "itemId": "word.n5.d05.tamago",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.tamago.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 卵 y escribe su significado.",
+      "stimulus": "卵",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.tamago.meaning.isolated",
+      "itemId": "word.n5.d05.tamago",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.tamago.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 卵.",
+      "stimulus": "卵",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.tamago.meaning.context",
+      "itemId": "word.n5.d05.tamago",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.tamago.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "卵",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.tamago.form.gloss",
+      "itemId": "word.n5.d05.tamago",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.tamago.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "huevo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.tamago.form.context",
+      "itemId": "word.n5.d05.tamago",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.tamago.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "卵",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.tamago.reading.guided",
+      "itemId": "word.n5.d05.tamago",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.tamago.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "卵",
+      "acceptedAnswers": [
+        "たまご"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.tamago.reading.isolated",
+      "itemId": "word.n5.d05.tamago",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.tamago.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "卵",
+      "acceptedAnswers": [
+        "たまご"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.tamago.reading.context",
+      "itemId": "word.n5.d05.tamago",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.tamago.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "卵",
+      "acceptedAnswers": [
+        "たまご"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.tamago.listening.word",
+      "itemId": "word.n5.d05.tamago",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.tamago.listening-comprehension",
+      "audioRef": "audio.n5.d05.word.tamago",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "huevo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.tamago.listening.example.ex.word.n5.d05.tamago.1",
+      "itemId": "word.n5.d05.tamago",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.tamago.listening-comprehension",
+      "audioRef": "audio.n5.d05.example.word.tamago",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "huevo"
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d05.niku.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.niku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d05.niku."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d05.niku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.niku.written-form-production",
+      "itemId": "word.n5.d05.niku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.niku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 肉 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.niku.kana-structure-retrieval",
+      "itemId": "word.n5.d05.niku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d05.niku."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d05.niku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.niku.listening-comprehension",
+      "itemId": "word.n5.d05.niku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.niku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 肉 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.gyuuniku.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.gyuuniku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.gyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gyu antes de word.n5.d05.gyuuniku."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d05.gyuuniku."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d05.gyuuniku."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d05.gyuuniku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.gyuuniku.written-form-production",
+      "itemId": "word.n5.d05.gyuuniku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.gyuuniku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 牛肉 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.gyuuniku.kana-structure-retrieval",
+      "itemId": "word.n5.d05.gyuuniku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.gyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gyu antes de word.n5.d05.gyuuniku."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d05.gyuuniku."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d05.gyuuniku."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d05.gyuuniku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.gyuuniku.listening-comprehension",
+      "itemId": "word.n5.d05.gyuuniku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.gyuuniku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 牛肉 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.toriniku.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.toriniku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d05.toriniku."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d05.toriniku."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d05.toriniku."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d05.toriniku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.toriniku.written-form-production",
+      "itemId": "word.n5.d05.toriniku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.toriniku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 鶏肉 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.toriniku.listening-comprehension",
+      "itemId": "word.n5.d05.toriniku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.toriniku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 鶏肉 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.sakana.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.sakana",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d05.sakana."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d05.sakana."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d05.sakana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.sakana.written-form-production",
+      "itemId": "word.n5.d05.sakana",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.sakana.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 魚 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.sakana.kana-structure-retrieval",
+      "itemId": "word.n5.d05.sakana",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d05.sakana."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d05.sakana."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d05.sakana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.sakana.listening-comprehension",
+      "itemId": "word.n5.d05.sakana",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.sakana.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 魚 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.tamago.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.tamago",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d05.tamago."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d05.tamago."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d05.tamago."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.tamago.written-form-production",
+      "itemId": "word.n5.d05.tamago",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.tamago.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 卵 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.tamago.kana-structure-retrieval",
+      "itemId": "word.n5.d05.tamago",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d05.tamago."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d05.tamago."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d05.tamago."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.tamago.listening-comprehension",
+      "itemId": "word.n5.d05.tamago",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.tamago.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 卵 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d05.l04",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1463520",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para 肉; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 牛肉; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 鶏肉; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 魚; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 卵; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d05.l04.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Nombre general de carne; se especifica el animal en 牛肉, 豚肉 y 鶏肉.",
+          "Carne de vacuno; palabra de menú y tienda.",
+          "Carne de pollo; 鶏 se lee とり en esta palabra."
+        ],
+        "itemIds": [
+          "word.n5.d05.niku",
+          "word.n5.d05.gyuuniku",
+          "word.n5.d05.toriniku"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.niku.lexical-meaning-retrieval",
+          "obj.word.n5.d05.niku.written-form-production",
+          "obj.word.n5.d05.niku.kana-structure-retrieval",
+          "obj.word.n5.d05.niku.listening-comprehension",
+          "obj.word.n5.d05.gyuuniku.lexical-meaning-retrieval",
+          "obj.word.n5.d05.gyuuniku.written-form-production",
+          "obj.word.n5.d05.gyuuniku.kana-structure-retrieval",
+          "obj.word.n5.d05.gyuuniku.listening-comprehension",
+          "obj.word.n5.d05.toriniku.lexical-meaning-retrieval",
+          "obj.word.n5.d05.toriniku.written-form-production",
+          "obj.word.n5.d05.toriniku.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d05.niku.1",
+            "itemId": "word.n5.d05.niku",
+            "context": "肉",
+            "note": "carne",
+            "segments": [
+              "肉"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.gyuuniku.1",
+            "itemId": "word.n5.d05.gyuuniku",
+            "context": "牛肉",
+            "note": "carne de res",
+            "segments": [
+              "牛肉"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.toriniku.1",
+            "itemId": "word.n5.d05.toriniku",
+            "context": "鶏肉",
+            "note": "carne de pollo",
+            "segments": [
+              "鶏肉"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d05.l04.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Pez o pescado según contexto; aquí se usa como alimento.",
+          "Huevo como alimento; no se enseña aquí la lectura alternativa 玉子."
+        ],
+        "itemIds": [
+          "word.n5.d05.sakana",
+          "word.n5.d05.tamago"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.sakana.lexical-meaning-retrieval",
+          "obj.word.n5.d05.sakana.written-form-production",
+          "obj.word.n5.d05.sakana.kana-structure-retrieval",
+          "obj.word.n5.d05.sakana.listening-comprehension",
+          "obj.word.n5.d05.tamago.lexical-meaning-retrieval",
+          "obj.word.n5.d05.tamago.written-form-production",
+          "obj.word.n5.d05.tamago.kana-structure-retrieval",
+          "obj.word.n5.d05.tamago.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d05.sakana.1",
+            "itemId": "word.n5.d05.sakana",
+            "context": "魚",
+            "note": "pescado",
+            "segments": [
+              "魚"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.tamago.1",
+            "itemId": "word.n5.d05.tamago",
+            "context": "卵",
+            "note": "huevo",
+            "segments": [
+              "卵"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
