@@ -7,6 +7,7 @@ import type { Session } from '../src/course/session';
 import { courseArt, courseArtAlt } from './course-art';
 import {mediaUsable} from '../src/course/media';
 import { Card, Title } from './layout';
+import VoicevoxCredits from './voicevox-credits';
 
 type Overview = ReturnType<typeof courseOverview>;
 
@@ -68,5 +69,6 @@ export default function Home({ session, overview, primary, cards, onShowLesson }
     </Card>}
     <div className="section-heading"><div><h2>Tu recorrido</h2><p>{counts.courseUnits} unidades en desarrollo · {counts.courseLessons} tramos de estudio · {counts.courseReviews} rutas de repaso.</p></div><a className="text-link" href="#curso">Ver el recorrido<ArrowRight size={15}/></a></div>
     {cards}
+    <VoicevoxCredits/>
   </>;
 }
