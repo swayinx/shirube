@@ -171,7 +171,7 @@ try {
     return unitObjectives.length && !included ? [index] : [];
   });
   const compactCatalog = {
-    schema: 3,
+    schema: 4,
     modalities,
     dimensions,
     prerequisiteRelations,
@@ -191,7 +191,7 @@ try {
       const localObjectiveIds = new Map(introducedObjectiveIds.map((objectiveId, index) => [objectiveId, index]));
       const taskOnlyObjectiveIndices = [];
       return [id, reference, title, coverMediaId, introducedObjectiveIds.map(objectiveId => objectiveIds.get(objectiveId)), coverTone,
-        tasks.map(({ id: taskId, itemId, objectiveId, kindIndex, modeIndex, responseSpecIndex }) => {
+        tasks.map(({ id: taskId, itemId, objectiveId, kindIndex, modeIndex, responseSpecIndex, audioRef }) => {
           const localItemIndex = localItemIds.get(itemId);
           let localObjectiveIndex = localObjectiveIds.get(objectiveId);
           if (localItemIndex === undefined) throw new Error(`${id}/${taskId}: item is absent from the lesson item list.`);
@@ -200,7 +200,8 @@ try {
             if (overflowIndex < 0) { overflowIndex = taskOnlyObjectiveIndices.length; taskOnlyObjectiveIndices.push(objectiveIds.get(objectiveId)); }
             localObjectiveIndex = introducedObjectiveIds.length + overflowIndex;
           }
-          return [taskId, localItemIndex, localObjectiveIndex, kindIndex, modeIndex, responseSpecIndex];
+          const compactTask = [taskId, localItemIndex, localObjectiveIndex, kindIndex, modeIndex, responseSpecIndex];
+          return audioRef ? [...compactTask, audioRef] : compactTask;
         }),
         lessonItemIds.map(itemId => itemIds.get(itemId)), payloadLoading, review, unitId === undefined ? null : unitIds.get(unitId), status, artAlias, extra, taskOnlyObjectiveIndices];
     }),

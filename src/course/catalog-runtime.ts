@@ -5,7 +5,7 @@ import type { DidacticUnit, EditorialReview, EditorialReviewScope, Item, Lesson,
 export type * from './catalog';
 
 type CatalogIndex = {
-  schema: 3;
+  schema: 4;
   modalities: Objective['modality'][];
   dimensions: Objective['dimension'][];
   prerequisiteRelations: Objective['prerequisites'][number]['relation'][];
@@ -21,7 +21,7 @@ type CatalogIndex = {
   taskModes: Task['mode'][];
 };
 const catalog = index as CatalogIndex;
-if (catalog.schema !== 3) throw new TypeError('Unsupported generated catalog index.');
+if (catalog.schema !== 4) throw new TypeError('Unsupported generated catalog index.');
 export type DidacticUnitSummary = Omit<DidacticUnit, 'requirements'|'parts'|'cover'|'review'> & {
   parts: Array<Omit<DidacticUnit['parts'][number], 'scope'>>;
   cover: Omit<DidacticUnit['cover'], 'note'>;
@@ -57,9 +57,9 @@ const lessonSlots = catalog.lessons.map(row => {
   return ({
     ...(extra as object), id, reference, title, description: '', ...optional('coverMediaId', coverMediaId),
     introducedObjectiveIds: (introducedIndices as number[]).map(index => objectiveIds[index]), coverTone,
-    tasks: (tasks as unknown[][]).map(([taskId, itemIndex, objectiveIndex, kindIndex, modeIndex, responseSpecIndex]) => ({
+    tasks: (tasks as unknown[][]).map(([taskId, itemIndex, objectiveIndex, kindIndex, modeIndex, responseSpecIndex, audioRef]) => ({
       id: taskId, itemId: lessonItemIds[itemIndex as number], objectiveId: taskObjectiveIds[objectiveIndex as number],
-      kindIndex, modeIndex, responseSpecIndex, payloadLoading: 'deferred' as const,
+      kindIndex, modeIndex, responseSpecIndex, ...optional('audioRef', audioRef), payloadLoading: 'deferred' as const,
     })),
     itemIds: lessonItemIds, ...optional('payloadLoading', payloadLoading), ...optional('review', review),
     ...optional('unitId', unitIndex == null ? undefined : unitIds[unitIndex as number]), ...optional('status', status), ...optional('artAlias', artAlias),
@@ -170,6 +170,7 @@ export function validateTaskContract(task: Task): void {
   if (task.kind === 'short-answer' && (!task.prompt?.trim() || !Array.isArray(task.acceptedAnswers) || !task.acceptedAnswers.length || task.acceptedAnswers.some(answer => typeof answer !== 'string' || !answer.trim()))) throw new TypeError(`Short answer requires a prompt and declared answers: ${task.id}`);
   if (task.kind === 'open-response' && (!task.prompt?.trim() || !task.stimulus?.trim() || !task.rubricRef?.trim() || task.acceptedAnswers !== undefined || task.responseSpec.input !== 'keyboard' || task.responseSpec.language !== 'ja' || task.responseSpec.system !== 'free-text')) throw new TypeError(`Open response requires a prompt, stimulus, rubric reference, and Japanese keyboard free text: ${task.id}`);
   const objective = objectiveForTask(task);
+  if (task.audioRef && objective.dimension !== 'listening-comprehension') throw new TypeError(`Audio references require a listening objective: ${task.id}`);
   const compatible = objective.itemId === task.itemId && (
     task.kind === 'reading'
       ? objective.dimension === 'kana-decoding' && objective.modality === 'reading' && task.responseSpec.language === 'ja' && task.responseSpec.system === 'romaji'
@@ -178,7 +179,9 @@ export function validateTaskContract(task: Task): void {
         : task.kind === 'meaning'
           ? objective.dimension === 'lexical-meaning-retrieval' && objective.modality === 'reading' && task.responseSpec.language === 'es' && task.responseSpec.system === 'free-text'
           : task.kind === 'short-answer'
-            ? (objective.dimension === 'kana-structure-retrieval' && objective.modality === 'reading' || objective.dimension === 'written-structure-retrieval' && objective.modality === 'written-production') && shortAnswerResponseSupported(task.responseSpec, objective.dimension === 'written-structure-retrieval') && !!task.prompt && Array.isArray(task.acceptedAnswers) && task.acceptedAnswers.length > 0
+            ? objective.dimension === 'listening-comprehension' && objective.modality === 'listening'
+              ? task.responseSpec.language === 'es' && task.responseSpec.system === 'free-text' && task.responseSpec.input === 'keyboard' && !!task.audioRef?.trim() && !!task.prompt && Array.isArray(task.acceptedAnswers) && task.acceptedAnswers.length > 0
+              : (objective.dimension === 'kana-structure-retrieval' && objective.modality === 'reading' || objective.dimension === 'written-structure-retrieval' && objective.modality === 'written-production') && shortAnswerResponseSupported(task.responseSpec, objective.dimension === 'written-structure-retrieval') && !!task.prompt && Array.isArray(task.acceptedAnswers) && task.acceptedAnswers.length > 0
             : task.kind === 'open-response' && (objective.dimension === 'inferential-comprehension' && objective.modality === 'reading' || objective.dimension === 'register-production' && objective.modality === 'written-production'));
   if (!compatible) throw new TypeError(`Task response/objective mismatch: ${task.id}`);
 }

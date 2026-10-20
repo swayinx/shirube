@@ -1,3 +1,4 @@
+import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve, basename } from 'node:path';
@@ -16,6 +17,14 @@ const runtimeCatalog = await server.ssrLoadModule('/src/course/catalog-runtime.t
 const sourceCatalog = await server.ssrLoadModule('/src/course/catalog.ts');
 const payloadContract = await server.ssrLoadModule('/src/course/lesson-payload-contract.ts');
 await server.close();
+const audioPayload = { schema: 1, lessonId: 'lesson.fixture.audio', lessonContent: { note: '' }, items: [], objectives: [], tasks: [
+  { id: 'task.fixture.audio', itemId: 'word.fixture.audio', objectiveId: 'obj.fixture.audio', kind: 'short-answer', mode: 'independent',
+    responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, audioRef: 'audio.fixture.exact', prompt: 'Escucha y responde.', acceptedAnswers: ['respuesta'] },
+] };
+const requestedAudioTask = { ...audioPayload.tasks[0], payloadLoading: 'deferred' };
+assert.equal(payloadContract.taskFromLessonPayload(audioPayload, requestedAudioTask).audioRef, 'audio.fixture.exact');
+assert.throws(() => payloadContract.taskFromLessonPayload(audioPayload, { ...requestedAudioTask, audioRef: 'audio.fixture.other' }),
+  TypeError, 'el payload debe conservar exactamente la referencia de audio de la pregunta elegida');
 let absentPayloadRejected = false;
 try { payloadContract.requireLessonPayload(undefined, 'lesson.missing'); } catch (error) { absentPayloadRejected = error instanceof RangeError; }
 if (!absentPayloadRejected) fail('Undefined lesson payload must become a visible-consumer error, not a loading state.');
@@ -24,7 +33,7 @@ if (index.schema !== 1 || !Array.isArray(index.catalogLessonIds) || !Array.isArr
 if (JSON.stringify(index.catalogLessonIds) !== JSON.stringify(catalogIndex.lessonIds)) fail('Catalog projection does not preserve complete catalog lesson order.');
 if (new Set(index.lessonIds).size !== index.lessonIds.length) fail('Duplicate lesson IDs in payload index.');
 if (index.lessonIds.some(id => !index.catalogLessonIds.includes(id))) fail('Deferred payload ID is absent from complete catalog index.');
-if (runtimeIndex.schema !== 3 || JSON.stringify(runtimeCatalog.lessons.map(lesson => lesson.id)) !== JSON.stringify(index.catalogLessonIds)) fail('Compact runtime lesson index does not preserve source catalog identity/order.');
+if (runtimeIndex.schema !== 4 || JSON.stringify(runtimeCatalog.lessons.map(lesson => lesson.id)) !== JSON.stringify(index.catalogLessonIds)) fail('Compact runtime lesson index does not preserve source catalog identity/order.');
 const historicalLessonCount = 162;
 const canonicalHistoricalIds = sourceCatalog.lessons.slice(0, historicalLessonCount).map(lesson => lesson.id);
 const compactHistoricalIds = runtimeCatalog.lessons.slice(0, historicalLessonCount).map(lesson => lesson.id);
@@ -35,7 +44,7 @@ if (!isDeepStrictEqual(compactReviewSlots.map(row => row[0]), canonicalReviewIds
 const sourceReviews = new Map(sourceCatalog.lessons.filter(lesson => lesson.reviewForUnitId || lesson.reviewBank).map(lesson => [lesson.id, lesson]));
 for (const lesson of runtimeCatalog.lessons.filter(lesson => lesson.reviewForUnitId || lesson.reviewBank)) {
   const source = sourceReviews.get(lesson.id);
-  const identity = tasks => tasks.map(({ id, itemId, objectiveId, kind, mode, responseSpec }) => ({ id, itemId, objectiveId, kind, mode, responseSpec }));
+  const identity = tasks => tasks.map(({ id, itemId, objectiveId, kind, mode, responseSpec, audioRef }) => ({ id, itemId, objectiveId, kind, mode, responseSpec, audioRef }));
   if (!compactReviewSlots.some(row => row[0] === lesson.id) || !source || !isDeepStrictEqual(identity(lesson.tasks), identity(source.tasks)) || lesson.tasks.some(task => task.payloadLoading !== 'deferred')) fail(`${lesson.id}: reconstructed review tasks differ from the source bank or are not deferred.`);
 }
 if (compactReviewSlots.some(row => row.length !== 3)) fail('A compact review slot contains serialized fields beyond its minimal tuple.');
@@ -75,7 +84,7 @@ for (const lessonId of index.lessonIds) {
   if (!indexedLesson?.payloadLoading || indexedLesson.tasks.some(task => task.payloadLoading !== 'deferred')) fail(`${lessonId}: runtime projection must defer every activity task.`);
   for (const task of indexedLesson.tasks) {
     const full = payload.tasks.find(candidate => candidate.id === task.id);
-    if (!full || ['itemId', 'objectiveId', 'kind', 'mode'].some(field => JSON.stringify(task[field]) !== JSON.stringify(full[field])) || JSON.stringify(task.responseSpec) !== JSON.stringify(full.responseSpec)) fail(`${lessonId}/${task.id}: task identity/response contract differs between index and payload.`);
+    if (!full || ['itemId', 'objectiveId', 'kind', 'mode', 'audioRef'].some(field => JSON.stringify(task[field]) !== JSON.stringify(full[field])) || JSON.stringify(task.responseSpec) !== JSON.stringify(full.responseSpec)) fail(`${lessonId}/${task.id}: task identity/response contract differs between index and payload.`);
   }
   for (const indexedItem of indexedLesson.items) {
     const itemId = indexedItem.id;

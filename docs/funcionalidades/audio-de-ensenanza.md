@@ -1,9 +1,9 @@
-# AUDIO-01 — Audio opcional de enseñanza
+# AUDIO-01 — Audio de enseñanza y comprensión auditiva
 
-- **Finalidad y estado:** habilitar clips fuente como ejemplo auditivo voluntario junto a un ítem, sin convertir su presencia en una tarea de evaluación. La primera entrega contiene cinco grabaciones exactas de las vocales japonesas あ・い・う・え・お. Los once audios restantes continúan `planned`; no se afirma cobertura del lote completo.
+- **Finalidad y estado:** habilitar clips fuente como ejemplo auditivo voluntario y audios con un contrato separado para tareas de comprensión. La primera entrega contiene cinco grabaciones exactas de las vocales japonesas あ・い・う・え・お, solo para enseñanza. Los once audios restantes continúan `planned`; no se afirma cobertura del lote completo ni hay tareas de escucha productivas.
 - **Contrato:** `teachingAudioForItem(itemId): CourseMedia[]` devuelve los medios declarados por `itemIds` y con `uses` que incluye `teaching-audio`; conserva los recursos `planned` para distinguir una propuesta pendiente de un ID no asociado. `mediaFor(id)` lanza `RangeError` si no existe. La UI consulta `mediaUsable(id, { purpose: 'teaching-audio', access: 'preview' })` antes de ofrecer reproducción. El archivo local, la licencia, la procedencia y `reviews.asset` con estado `checked` son necesarios para esta vista previa. No se exige que `reviews.pronunciation` esté aprobada para reproducir una grabación fuente como ejemplo; la revisión lingüística permanece pendiente y no puede presentarse como certificación.
-- **Separación de propósitos:** la misma grabación solo entra a `listening-model` si pasa sus propias revisiones aprobadas de pronunciación y adecuación didáctica. Tener un clip reproducible para enseñanza no abre una pregunta de escucha. Publicar exige archivo/hash, licencia/procedencia y revisiones `asset`, `pronunciation` y `didactic` aprobadas; `not-required` nunca equivale a `approved`.
-- **Fuente responsable:** `src/course/media-catalog.json` mantiene ID, ítem, archivo, transcript, uso, fuente/obra, creador, voz declarada, fecha, URL y licencia. `src/course/media.ts` contiene los tipos y resolutores. Los WAV se empaquetan desde `prototipo-ui/assets/audio/`; el checker CLI verifica hash con Node, sin traer `node:crypto` al bundle.
+- **Separación de propósitos:** `listening-practice-unverified` admite síntesis solo en `preview`, con archivo/hash, licencia/procedencia, atribución completa y revisiones identificadas de `asset` y `didactic`; muestra «Audio generado (sin revisión nativa)». `listening-model` exige pronunciación y didáctica aprobadas y asset comprobado en `preview`; publicar exige las tres aprobaciones. Tener un clip reproducible para enseñanza no abre una pregunta de escucha; `not-required` nunca equivale a `approved`.
+- **Fuente responsable:** `src/course/media-catalog.json` mantiene ID, ítem, archivo, transcript, uso, fuente/obra, creador, voz declarada, fecha, URL y licencia. `src/course/media.ts` centraliza los tipos, selección de propósito y compuertas compartidas por `eligibility.ts` y la UI. `Task.audioRef` se conserva en payload y catálogo compacto. Los WAV se empaquetan desde `prototipo-ui/assets/audio/`; el checker CLI verifica hash con Node, sin traer `node:crypto` al bundle.
 
 ## Lote presente y atribución
 
@@ -34,13 +34,28 @@ const example = candidates.find(candidate =>
 
 La API incluye candidatos planeados en `candidates`; si no hay candidato, una lista vacía significa que el manifiesto no declara medio para ese ítem. Un candidato `planned` sí declara la intención, pero no tiene archivo y `mediaUsable` lo rechaza. Un candidato disponible con revisión lingüística pendiente sirve como ejemplo optativo, no como patrón de pronunciación aprobado ni como evaluación.
 
+## Tarea de comprensión auditiva (F2-T4)
+
+Una tarea `short-answer` declara `audioRef`, usa `responseSpec` de teclado/texto libre en español y apunta a un objetivo `modality: 'listening'`, `dimension: 'listening-comprehension'`. El generador requiere dos `audioRef` distintos por objetivo para producir dos oportunidades independientes y no duplica la misma grabación. El checker verifica que cada medio sea audio, declare `listening-practice-unverified` o `listening-model` y tenga asociación al `itemId` de la tarea.
+
+`listeningPracticeUsable(audioRef, access)` es la compuerta común de UI y elegibilidad. Si el audio no está presente, tiene uso/revisiones incompatibles o no pertenece al ítem, la tarea queda bloqueada. El reproductor usa controles HTML nativos con `preload="none"`, sin autoplay y con atribución visible. La respuesta se habilita cuando termina el clip; no se expone `transcript`, `stimulus` ni la forma del ítem durante la pregunta. Tras enviar la respuesta, la devolución muestra la transcripción. Las tareas auditivas siguen exentas de repaso hasta una plantilla compatible.
+
 ## Cómo modificar y comprobar
 
-1. Añadir un ID estable al manifiesto; vincularlo a `itemIds` exactos y declarar `uses`. No mantener una lista de mapeo separada en la vista.
+1. Añadir un ID estable al manifiesto; vincularlo a `itemIds` exactos y declarar `uses`. En tablas de contenido, enlazar el ID mediante `audioRef`; para cada objetivo auditivo, declarar dos referencias distintas. No mantener una lista de mapeo separada en la vista.
 2. Para material futuro, conservar `planned` hasta disponer de archivo real y datos verificables. Para cambiar a `available`, incorporar el archivo local y declarar MIME, SHA-256 real, ficha de origen, identidad de obra, hablante/autor, fecha y URL/licencia comprobadas. Dejar por separado las revisiones de archivo, pronunciación y adecuación didáctica.
 3. No generar, editar, mezclar o recodificar una grabación sin registrar el proceso y revisar su licencia. Si la fuente no tiene transcripción exacta, no asociar por homofonía.
-4. Ejecutar `node scripts/check-course-media.mjs` y `npm run typecheck:ui`; el checker verifica archivo, hash, extensión/MIME, procedencia, atribución de audios disponibles, estados, referencias `itemIds`, disponibilidad/revisiones en runtime y fixtures negativos sin mutar el catálogo real.
+4. Ejecutar `node scripts/check-course-media.mjs`, `npm run check:eligibility` y `npm run typecheck:ui`; comprobar que el payload conserva el `audioRef` exacto y que la UI oculta/revela la transcripción. El checker verifica archivo, hash, extensión/MIME, procedencia, atribución, estado/revisiones, referencias `itemIds`/tarea y fixtures negativos sin mutar el catálogo real.
 
 ## Evidencia y límites
 
 Verificación local el 2026-10-15: los WAV descargados desde las fichas de Commons tienen tamaños de 65,836; 60,204; 69,676; 71,212 y 67,116 bytes, en orden a/i/u/e/o. Los hash locales son los guardados en el manifiesto; el checker vuelve a calcularlos. La API de Commons declara cada transcript japonés exacto; no se escucharon ni revisaron lingüísticamente los clips. No hay aprobación humana, evaluación de pronunciación, juicio de acento, garantía de naturalidad o dictamen legal externo. El manifiesto mantiene `pronunciation` y `didactic` pendientes, así que el material no es publicable ni elegible para evaluación de escucha. El motor TTS local no estaba disponible; por ello esta tanda usa grabaciones atribuidas reales, sin instalar dependencias o modelos.
+
+**Evidencia F2-T4 (2026-10-19):** `check:content-batches`, `check:course`,
+`check:media`, `check:reviews`, `check:eligibility`, `check:lesson-payloads`,
+`typecheck:ui` y `npm run build` pasaron. El build midió 179.553/204.800 bytes
+gzip. QA de navegador con fixture temporal y `audio.modelo.kana.a` verificó
+reproducción completa por teclado, respuesta con teclado/mouse y transcripción
+oculta hasta enviar; el fixture fue retirado y no cambia la revisión del clip
+real. No hay pronunciación aprobada ni publicación. La generación de TTS queda
+para F2-T5; ver [plan y límites](../plan-maestro/ejecucion-f2-t4.md).

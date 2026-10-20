@@ -38,7 +38,12 @@ export async function validateCourseMedia(catalog, baseDir = root) {
     if (media?.kind === 'audio') {
       if (!Array.isArray(media.itemIds) || !media.itemIds.length || media.itemIds.some(id => typeof id !== 'string' || !id.trim()) || new Set(media.itemIds).size !== media.itemIds.length) fail('audio requiere itemIds únicos y no vacíos');
       if (!Array.isArray(media.uses) || !media.uses.includes('teaching-audio')) fail('audio requiere declarar teaching-audio en uses');
-      if (media.uses?.some(use => !['teaching-audio', 'listening-model'].includes(use))) fail('uses de audio contiene un propósito desconocido');
+      if (media.uses?.some(use => !['teaching-audio', 'listening-practice-unverified', 'listening-model'].includes(use))) fail('uses de audio contiene un propósito desconocido');
+      if (media.status === 'available' && media.uses?.includes('listening-practice-unverified')) {
+        if (media.production?.method !== 'synthesized') fail('listening-practice-unverified requiere audio sintetizado con producción declarada');
+        if (!['checked', 'approved'].includes(media.reviews?.asset?.status) || !['checked', 'approved'].includes(media.reviews?.didactic?.status)) fail('listening-practice-unverified requiere revisiones identificadas de asset y didactic');
+        if (media.reviews?.pronunciation?.status === 'approved' && !media.uses?.includes('listening-model')) fail('audio con pronunciación aprobada debe declarar listening-model');
+      }
     }
     for (const [key, review] of Object.entries(media?.reviews ?? {})) {
       if (!validReviewStates.has(review?.status)) fail(`estado de revisión ${key} inválido`);
@@ -103,6 +108,7 @@ export function validateCourseReferences(course, mediaCatalog, { partialItems = 
   if (!Array.isArray(course?.lessons)) return ['el módulo externo no exporta lessons[]'];
   const mediaIds = new Set(mediaCatalog?.resources?.map(media => media.id) ?? []);
   const itemIds = new Set(course?.items?.map(item => item.id) ?? []);
+  const objectiveById = new Map(course?.objectives?.map(objective => [objective.id, objective]) ?? []);
   if (!partialItems) for (const media of mediaCatalog?.resources ?? []) {
     for (const itemId of media.itemIds ?? []) if (!itemIds.has(itemId)) errors.push(`media:${media.id}->itemId:${itemId}`);
   }
@@ -111,6 +117,18 @@ export function validateCourseReferences(course, mediaCatalog, { partialItems = 
     for (const task of lesson.tasks ?? []) {
       const refs = [...(Array.isArray(task.mediaIds) ? task.mediaIds : []), ...(typeof task.mediaId === 'string' ? [task.mediaId] : [])];
       for (const mediaId of refs) if (!mediaIds.has(mediaId)) errors.push(`task:${task.id}->mediaId:${mediaId}`);
+      const objective = objectiveById.get(task.objectiveId);
+      if (objective?.dimension === 'listening-comprehension' && typeof task.audioRef !== 'string') errors.push(`task:${task.id}->audioRef: required for listening objective`);
+      if (task.audioRef) {
+        const media = mediaCatalog.resources.find(candidate => candidate.id === task.audioRef);
+        if (!media) errors.push(`task:${task.id}->audioRef:${task.audioRef}`);
+        else {
+          if (media.kind !== 'audio') errors.push(`task:${task.id}->audioRef:${task.audioRef}: must reference audio`);
+          if (!media.uses?.some(use => ['listening-practice-unverified', 'listening-model'].includes(use))) errors.push(`task:${task.id}->audioRef:${task.audioRef}: listening purpose is not declared`);
+          if (!media.itemIds?.includes(task.itemId)) errors.push(`task:${task.id}->audioRef:${task.audioRef}: resource is not associated with item ${task.itemId}`);
+          if (objective?.dimension !== 'listening-comprehension') errors.push(`task:${task.id}->audioRef:${task.audioRef}: task objective must be listening-comprehension`);
+        }
+      }
     }
   }
   return errors;
@@ -205,6 +223,14 @@ export function runItemReferenceSmoke(course, mediaCatalog) {
   audio.itemIds[0] = 'item.unknown';
   assert.ok(validateCourseReferences(course, testMedia).some(error => error.includes('item.unknown')),
     'unresolved media item references must fail');
+  const listeningMedia = structuredClone(mediaCatalog);
+  const listeningAudio = listeningMedia.resources.find(resource => resource.kind === 'audio');
+  listeningAudio.uses = [...new Set([...(listeningAudio.uses ?? []), 'listening-practice-unverified'])];
+  const listeningObjective = { id: 'obj.fixture.listen', itemId: listeningAudio.itemIds[0], dimension: 'listening-comprehension' };
+  const listeningCourse = { items: course.items, objectives: [listeningObjective], lessons: [{ id: 'lesson.fixture.listen', tasks: [{ id: 'task.fixture.listen', itemId: listeningObjective.itemId, objectiveId: listeningObjective.id, audioRef: listeningAudio.id }] }] };
+  assert.deepEqual(validateCourseReferences(listeningCourse, listeningMedia), [], 'listening tasks must resolve a declared audio purpose');
+  listeningCourse.lessons[0].tasks[0].audioRef = 'audio.fixture.missing';
+  assert.ok(validateCourseReferences(listeningCourse, listeningMedia).some(error => error.includes('audio.fixture.missing')), 'unknown listening audio must fail');
 }
 
 export function runUnitCoverSmokeFixtures(course, mediaCatalog) {
@@ -365,6 +391,33 @@ export async function runRuntimeSmoke(media, sourceCatalog) {
     assert.equal(media.mediaUsable(audioFixture.id, { purpose: 'teaching-audio', access: 'preview' }).usable, false,
       'el preview necesita verificación técnica del archivo/metadatos');
     audioFixture.reviews.asset.status = assetStatus;
+    audioFixture.uses = [...new Set([...audioFixture.uses, 'listening-practice-unverified'])];
+    audioFixture.production = { method: 'synthesized', engine: 'fixture-engine', engineVersion: '1', voiceId: 'fixture-voice', voiceVersion: '1' };
+    audioFixture.reviews.didactic = { status: 'checked', reviewer: 'Fixture', reviewedAt: '2026-10-19', scope: 'Comprobación de objetivo de escucha.' };
+    assert.equal(media.mediaUsable(audioFixture.id, { purpose: 'listening-practice-unverified', access: 'preview' }).usable, true,
+      'el audio sintetizado con asset/didactic comprobados se permite en preview mientras pronunciation está pendiente');
+    assert.equal(media.mediaUsable(audioFixture.id, { purpose: 'listening-practice-unverified', access: 'published' }).usable, false,
+      'la escucha sin pronunciación aprobada se bloquea fuera de preview');
+    assert.equal(media.listeningPracticeUsable(audioFixture.id, 'preview').usable, true,
+      'la compuerta compartida permite la práctica TTS no verificada solo en preview');
+    assert.equal(media.listeningPracticeUsable(audioFixture.id, 'published').usable, false,
+      'la compuerta compartida bloquea la práctica TTS no verificada en published');
+    audioFixture.reviews.didactic = { status: 'pending', note: 'sin revisión didáctica' };
+    assert.equal(media.mediaUsable(audioFixture.id, { purpose: 'listening-practice-unverified', access: 'preview' }).usable, false,
+      'la práctica no se permite sin revisión didáctica identificada');
+    audioFixture.uses = ['teaching-audio', 'listening-model'];
+    audioFixture.reviews.asset = { status: 'approved', reviewer: 'Fixture', reviewedAt: '2026-10-19', scope: 'Hash, archivo y metadatos.' };
+    audioFixture.reviews.didactic = { status: 'approved', reviewer: 'Fixture', reviewedAt: '2026-10-19', scope: 'Adecuación didáctica.' };
+    audioFixture.reviews.pronunciation = { status: 'pending', note: 'pronunciación todavía no revisada' };
+    assert.equal(media.mediaUsable(audioFixture.id, { purpose: 'listening-model', access: 'preview' }).usable, false,
+      'listening-model espera aprobación de pronunciación');
+    assert.equal(media.listeningPracticeUsable(audioFixture.id, 'preview').usable, false,
+      'la compuerta de tarea respeta la aprobación pendiente de listening-model');
+    audioFixture.reviews.pronunciation = { status: 'approved', reviewer: 'Fixture', reviewedAt: '2026-10-19', scope: 'Pronunciación de la transcripción.' };
+    assert.equal(media.listeningPracticeUsable(audioFixture.id, 'preview').usable, true,
+      'un modelo con pronunciación aprobada queda disponible para escucha');
+    assert.equal(media.listeningPracticeUsable(audioFixture.id, 'published').usable, true,
+      'un modelo con asset, pronunciación y didáctica aprobados puede publicarse');
   } finally {
     Object.keys(audioFixture).forEach(key => delete audioFixture[key]);
     Object.assign(audioFixture, originalAudio);

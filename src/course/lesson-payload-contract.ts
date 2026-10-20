@@ -53,7 +53,8 @@ export function loadLessonPayload(lessonId: string): Promise<LessonPayload | und
 /** Recupera contenido por identidad curricular, manteniendo el ID de tarea de la cola activa. */
 export function taskFromLessonPayload(payload: LessonPayload, requested: Task): Task {
   const task = payload.tasks.find(candidate => candidate.itemId === requested.itemId
-    && candidate.objectiveId === requested.objectiveId && candidate.kind === requested.kind);
+    && candidate.objectiveId === requested.objectiveId && candidate.kind === requested.kind
+    && candidate.audioRef === requested.audioRef);
   if (!task) throw new TypeError(`Lesson payload task identity failure: ${requested.id}`);
   return { ...requested, prompt: task.prompt, stimulus: task.stimulus, acceptedAnswers: task.acceptedAnswers };
 }

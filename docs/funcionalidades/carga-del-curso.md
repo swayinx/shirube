@@ -1,6 +1,13 @@
 # PERF-01 · Índice didáctico ligero y carga de contenido
 
-**Estado (2026-10-19, F2-T1 comprobada):** el índice pasa a esquema 3 y mide
+**Estado (2026-10-19, F2-T4 comprobada):** el índice está en esquema 4: `audioRef`
+se serializa solo en las tareas auditivas y no agrega ranuras `null` a las demás.
+`npm run build` completo pasó: **179.553/204.800 bytes gzip**, margen 25.247;
+conserva los avisos Vite de chunk >500 kB e import dinámico ineficaz. Las
+guardias focales, `typecheck:ui` y QA de navegador de audio pasaron; evidencia y
+límites en [`ejecucion-f2-t4.md`](../plan-maestro/ejecucion-f2-t4.md).
+
+**Estado histórico (2026-10-19, F2-T1 comprobada):** el índice pasó a esquema 3 y midió
 **179.646 bytes gzip / 204.800** en `npm run build` (354 bytes bajo el objetivo
 específico de 180.000; 20.274 menos que la línea base). Se conservan los 162 IDs
 históricos, tareas de repaso, gates, Session v1 y procedencia/licencia runtime.
@@ -85,8 +92,10 @@ IDs de ítem y tarea, `kind`, `mode` y `responseSpec`, prerrequisitos/gates y la
 estructura necesaria para ruta y repaso. La Session sigue siendo v1; la ruta
 histórica 110 y los bancos de repaso no se reindexan ni migran.
 
-El esquema 3 compacta IDs de ítem, objetivo, lección y unidad como índices a sus
-tablas; las tareas usan referencias locales a las listas de su lección y las
+El esquema 3 compactó IDs de ítem, objetivo, lección y unidad como índices a sus
+tablas; el esquema 4 conserva esa proyección y añade `audioRef` solo para tareas
+que la declaran. Las tareas sin audio mantienen tuplas de seis posiciones. Todas
+usan referencias locales a las listas de su lección y las
 unidades derivan sus objetivos desde `unitId`. Los repasos se reconstruyen en el
 orden canónico, con exclusiones por unidad. La guardia compara proyección,
 objetivos, tareas, respuestas y payloads con la fuente. Requisitos, notas y

@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import { createServer } from 'vite';
+
+const reviewPolicy = JSON.parse(await readFile(new URL('../src/course/review-policy.json', import.meta.url), 'utf8'));
 
 const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
 try {
@@ -13,7 +16,8 @@ try {
   const generatedTasks = generated.flatMap(lesson => lesson.tasks);
   assert.equal(catalog.objectives.length, catalog.didacticUnits.reduce((count, unit) => count + unit.objectiveIds.length, 0), 'Cada objetivo pertenece exactamente a una unidad del catálogo.');
   assert.equal(generated.length, catalog.didacticUnits.length + 1, 'Se genera un banco por unidad y uno transversal.');
-  assert.equal(generatedTasks.length, catalog.objectives.length * 2, 'Cada objetivo actual recibe una tarea por unidad y otra para el banco transversal.');
+  const reviewableObjectives = catalog.objectives.filter(objective => !reviewPolicy.unsupportedReviewExemptions.includes(objective.dimension));
+  assert.equal(generatedTasks.length, reviewableObjectives.length * 2, 'Cada objetivo compatible recibe una tarea por unidad y otra para el banco transversal.');
   assert.equal(new Set(generated.map(lesson => lesson.id)).size, generated.length);
   assert.equal(new Set(generatedTasks.map(task => task.id)).size, generatedTasks.length);
   assert.deepEqual(new Set(generated.slice(0, -1).flatMap(lesson => lesson.tasks.map(task => task.objectiveId))), new Set(catalog.objectives.map(objective => objective.id)));
@@ -28,6 +32,10 @@ try {
   assert.equal(generated.at(-1).id, 'review.all-introduced');
   assert.equal(generated.at(-1).reviewBank, true);
   assert.equal(generated.at(-1).reviewForUnitId, undefined);
+
+  const listeningObjective = { ...catalog.objectives[0], id: 'obj.fixture.listening', modality: 'listening', dimension: 'listening-comprehension' };
+  const withListening = reviewCatalog.buildUnitReviews(catalog.didacticUnits, catalog.lessons, [...catalog.objectives, listeningObjective], catalog.items);
+  assert.ok(withListening.every(lesson => !lesson.tasks.some(task => task.objectiveId === listeningObjective.id)), 'La escucha queda fuera de los bancos hasta tener plantilla compatible.');
 
   const flatten = bucket => bucket.flatMap(group => group.tasks);
   const findStatus = (overview, bucket, objectiveId) => flatten(overview[bucket]).find(task => task.objectiveId === objectiveId);

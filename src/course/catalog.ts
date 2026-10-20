@@ -15,13 +15,13 @@ import { shortAnswerResponseSupported } from './response-contract';
 import editorialIndex from '../generated/curriculum-index.json';
 export type Modality = 'reading' | 'listening' | 'keyboard' | 'handwriting' | 'written-production' | 'speaking';
 export type ResponseSpec = { language: string; system: string; input: 'keyboard' | 'handwriting' | 'speech' };
-export type ObjectiveDimension = 'kana-decoding' | 'lexical-meaning-retrieval' | 'written-form-production' | 'kana-structure-retrieval' | 'written-structure-retrieval' | 'inferential-comprehension' | 'register-production';
+export type ObjectiveDimension = 'kana-decoding' | 'lexical-meaning-retrieval' | 'written-form-production' | 'kana-structure-retrieval' | 'written-structure-retrieval' | 'listening-comprehension' | 'inferential-comprehension' | 'register-production';
 export type ObjectivePrerequisite = { objectiveId: string; modality: Modality; relation: 'introduced' | 'independent-recall'; reason: string };
 export type EditorialReviewScope = 'objective'|'prerequisites'|'form'|'reading'|'meaning'|'structure'|'source';
 export type EditorialReview = { status: 'draft'; note: string } | { status: 'approved'; reviewer: string; reviewedAt: string; scope: EditorialReviewScope[]; note?: string };
 export type Objective = { id: string; itemId: string; unitId: string; modality: Modality; dimension: ObjectiveDimension; status: 'draft' | 'published'; prerequisites: ObjectivePrerequisite[]; supportEditorialIds?: string[]; review: EditorialReview };
 export type Item = { id: string; form: string; forms?: string[]; reading: string; readings?:string[]; meaning?: string; meanings?: string[]; context?: string; source?: string; componentIds?: string[]; review: EditorialReview; payloadLoading?: 'deferred' };
-export type Task = { id: string; itemId: string; kind: 'reading' | 'writing' | 'meaning' | 'short-answer' | 'open-response'; mode: 'guided' | 'independent' | 'review'; objectiveId: string; responseSpec: ResponseSpec; prompt?: string; stimulus?: string; acceptedAnswers?: string[]; rubricRef?: string; payloadLoading?: 'deferred' };
+export type Task = { id: string; itemId: string; kind: 'reading' | 'writing' | 'meaning' | 'short-answer' | 'open-response'; mode: 'guided' | 'independent' | 'review'; objectiveId: string; responseSpec: ResponseSpec; prompt?: string; stimulus?: string; acceptedAnswers?: string[]; rubricRef?: string; audioRef?: string; payloadLoading?: 'deferred' };
 export type Lesson = { id: string; reference: string; title: string; description: string; intro?: string; note: string; art?: string; coverMediaId?: string; coverStatus?:'selected-preview'|'pending-selection'; payloadLoading?: 'deferred'; introducedObjectiveIds: string[]; coverTone: 'foundation'|'vocabulary'|'review'|'pattern'|'application'|'mixed'; items: Item[]; tasks: Task[]; review?: boolean; reviewForUnitId?:string; reviewBank?:boolean };
 type ContentBatchArtifact = { schema: 1; items: Item[]; objectives: Objective[]; lessons: Lesson[]; units: DidacticUnit[]; teachingPlans: unknown[]; learningPathLessonIds: string[] };
 const contentBatch = contentBatchMetadata as unknown as ContentBatchArtifact;
@@ -131,6 +131,7 @@ export function validateTaskContract(taskValue: Task): void {
   if (taskValue.kind === 'short-answer' && (!taskValue.prompt?.trim() || !Array.isArray(taskValue.acceptedAnswers) || !taskValue.acceptedAnswers.length || taskValue.acceptedAnswers.some(answer => typeof answer !== 'string' || !answer.trim()))) throw new TypeError(`Short answer requires a prompt and declared answers: ${taskValue.id}`);
   if (taskValue.kind === 'open-response' && (!taskValue.prompt?.trim() || !taskValue.stimulus?.trim() || !taskValue.rubricRef?.trim() || taskValue.acceptedAnswers !== undefined || taskValue.responseSpec.input !== 'keyboard' || taskValue.responseSpec.language !== 'ja' || taskValue.responseSpec.system !== 'free-text')) throw new TypeError(`Open response requires a prompt, stimulus, rubric reference, and Japanese keyboard free text: ${taskValue.id}`);
   const objective = objectiveForTask(taskValue);
+  if (taskValue.audioRef && objective.dimension !== 'listening-comprehension') throw new TypeError(`Audio references require a listening objective: ${taskValue.id}`);
   const compatible = objective.itemId === taskValue.itemId && (
     taskValue.kind === 'reading'
       ? objective.dimension === 'kana-decoding' && objective.modality === 'reading' && taskValue.responseSpec.language === 'ja' && taskValue.responseSpec.system === 'romaji'
@@ -139,7 +140,9 @@ export function validateTaskContract(taskValue: Task): void {
         : taskValue.kind === 'meaning'
           ? objective.dimension === 'lexical-meaning-retrieval' && objective.modality === 'reading' && taskValue.responseSpec.language === 'es' && taskValue.responseSpec.system === 'free-text'
           : taskValue.kind === 'short-answer'
-            ? (objective.dimension === 'kana-structure-retrieval' && objective.modality === 'reading' || objective.dimension === 'written-structure-retrieval' && objective.modality === 'written-production') && shortAnswerResponseSupported(taskValue.responseSpec, objective.dimension === 'written-structure-retrieval') && !!taskValue.prompt && Array.isArray(taskValue.acceptedAnswers) && taskValue.acceptedAnswers.length > 0
+            ? objective.dimension === 'listening-comprehension' && objective.modality === 'listening'
+              ? taskValue.responseSpec.language === 'es' && taskValue.responseSpec.system === 'free-text' && taskValue.responseSpec.input === 'keyboard' && !!taskValue.audioRef?.trim() && !!taskValue.prompt?.trim() && Array.isArray(taskValue.acceptedAnswers) && taskValue.acceptedAnswers.length > 0
+              : (objective.dimension === 'kana-structure-retrieval' && objective.modality === 'reading' || objective.dimension === 'written-structure-retrieval' && objective.modality === 'written-production') && shortAnswerResponseSupported(taskValue.responseSpec, objective.dimension === 'written-structure-retrieval') && !!taskValue.prompt && Array.isArray(taskValue.acceptedAnswers) && taskValue.acceptedAnswers.length > 0
             : taskValue.kind === 'open-response' && (objective.dimension === 'inferential-comprehension' && objective.modality === 'reading' || objective.dimension === 'register-production' && objective.modality === 'written-production'));
   if (!compatible) throw new TypeError(`Task response/objective mismatch: ${taskValue.id}`);
 }
