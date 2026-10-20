@@ -1,0 +1,108 @@
+# DAT-01 — Perfiles y compatibilidad de guardados
+
+- **Finalidad y estado:** Implementación local inicial. Perfiles aislados para la
+  app del curso, con migración conservadora de la sesión de la UI. Sin autenticación
+  remota ni sincronización.
+- **Contrato:** bootstrap() crea el primer perfil una sola vez, devuelve perfiles,
+  perfil activo, estado y avisos; createProfile(name) no cambia la selección;
+  selectProfile(id) cambia la selección activa; readProfileState(id) solo lee;
+  saveProfileState(next, expectedRevision) valida y confirma en una transacción
+  con revisión compare-and-swap y solo permite añadir intentos después del prefijo
+  ya confirmado. También conserva el prefijo de presentaciones didácticas ya
+  confirmadas; `presentations` ausente en sesiones legacy se compara como lista
+  vacía sin añadir el campo ni sintetizar fechas. renameProfile(id, name) conserva su ID/estado.
+  Límite de cinco perfiles, nombres de 1–60 caracteres, sesión de hasta 2 MiB y
+  backup de hasta 16 MiB, definidos en el contrato JSON. Antes de superar el
+  límite de sesión con el curso completo, el historial debe pasar a eventos
+  indexados.
+- **Fuente responsable:** src/learning/profile-contract.json define base/store,
+  formatos, límites, clave legacy y versión. src/learning/profile-store.ts
+  posee perfil activo, revisión y captura de fuentes. IDs UUID y nunca nombres
+  como claves de aislamiento. Cada perfil guarda un ProfileState v1 con
+  catalogVersion y Session validada por src/course/session.ts.
+- **Funciones y consumidores:** src/learning/profile-backup.ts codifica,
+  exporta/restaura. encodeProfileBackup(profile, state, options) respalda un
+  snapshot en memoria aun si el guardado falló; conserva su revisión real y marca
+  si el contenido es borrador o commit confirmado, con la revisión persistida.
+  El marcador de commit se contrasta con IndexedDB antes de exportar.
+  exportProfileBackup(id) lee estado guardado. restoreProfileBackup(text) valida
+  todo antes de escribir y restaura como perfil nuevo; nunca reemplaza en silencio
+  un perfil existente. El checksum SHA-256 hace idempotente volver a importar el
+  mismo archivo. La UI decide cuándo vaciar su cola antes de cambiar de perfil.
+- **Rescate bruto:** exportRawRecovery() crea un archivo separado, marcado como
+  no validado y no importable. Captura la clave legacy y los stores/pares
+  clave-valor de la base nueva y del piloto, con una transacción readonly coherente
+  por base y estado/errores por fuente. No modifica ni borra datos. En la pantalla
+  de fallo, descargar el paquete y conservarlo aparte; no restaurarlo como si
+  fuera un backup normal. Si un origen falla, el reporte indica cuál y por qué;
+  la recuperación futura requiere inspección y migración supervisada.
+- **Migración y persistencia:** Primera inicialización captura el texto exacto de
+  localStorage[shirube.ui.beginner.v1], lo valida con decodeSession() y
+  conserva la clave original. Intentos, IDs, respuestas y fechas se copian sin
+  reescritura. Si falla la validación, inicia una sesión vacía, guarda el texto
+  intacto como fuente pendiente y nunca sobrescribe el valor legacy. Cada fuente
+  archivada deja estado explícito: importada, inválida pendiente, pendiente de
+  correspondencia, ausente o no disponible con causa. La lectura ocurre solo al
+  crear el perfil inicial; recargas con perfiles existentes no vuelven a leer ni
+  anuncian una captura que no hicieron. El registro
+  IndexedDB shirube-local-p1/state/pilot se detecta y se anexa como fuente
+  pendiente de correspondencia; no se mezcla con la sesión ni sus intentos.
+  Ambas fuentes se incluyen en el backup cuando la base nueva está disponible.
+- **Sondeo no destructivo de IndexedDB:** el lector abre sin especificar versión y
+  cancela `onupgradeneeded`; registra `oldVersion === 0` como ausencia observada
+  al inicio de ese sondeo. El producto no llama `deleteDatabase` en ningún flujo.
+  Si otra pestaña crea la base después de la observación, el archivo no declara
+  ausencia global: la fuente queda descrita como ausente en ese instante y el
+  siguiente rescate puede capturarla. Si el sondeo de una base existente se
+  bloquea o falla, se informa error y no se intenta limpiarla. IndexedDB define
+  `oldVersion` como la versión previa y revertir una transacción de upgrade
+  abortada; eso protege el intento inicial del lector, pero no es una garantía
+  de secuenciación entre observaciones independientes ni justifica borrar una
+  base que aparezca luego ([especificación IndexedDB 3.0, eventos y upgrade](https://www.w3.org/TR/IndexedDB/)). Un motor que conserve un placeholder de
+  versión 0 tras el sondeo se trata como fuente conservada, no como permiso para
+  eliminarla.
+- **Cómo modificar:** Cambiar formatos/límites en profile-contract.json, luego
+  sus validadores y el esquema IndexedDB en profile-store.ts; cambiar envelope,
+  checksum o restauración en profile-backup.ts. Cualquier versión incompatible
+  requiere una migración explícita que conserve los datos de origen. No alterar la
+  clave ni borrar los stores legacy durante esa migración.
+- **Comprobaciones:** npm run typecheck y npm run typecheck:ui — correctos.
+  scripts/check-profile-storage.mjs usa Vite SSR + fake-indexeddb aislado:
+  node scripts/check-profile-storage.mjs. El resultado cubre migración válida
+  exacta, clave legacy intacta, piloto archivado separado, perfiles aislados,
+  conflicto compare-and-swap, backup/restore idempotente, checksum alterado sin
+  escrituras, etiqueta de borrador corroborada frente al commit en IndexedDB,
+  límite de cinco y legacy inválido intacto; la segunda escritura que
+  amplía intentos pasa, mientras truncar/modificar eventos confirmados se rechaza
+  y deja el estado guardado igual. También se quitó
+  indexedDB.databases y se comprobó que investigar no deja una base piloto vacía.
+  Un fixture intercepta la creación del piloto desde otra conexión tras el abort
+  del sondeo: el archivo registra únicamente la observación puntual, el piloto
+  recién creado mantiene sus datos y el contador confirma cero llamadas
+  productivas a `deleteDatabase` (las limpiezas del smoke afectan solo sus bases
+  fake-indexeddb en Node). El smoke usa `beginLessonPractice()` para crear dos
+  presentaciones válidas, confirma que se pueden anexar y preservar, y rechaza
+  truncado o reescritura. Los backups mantienen presentaciones y también
+  conservan la ausencia del campo al importar/guardar una sesión legacy.
+  El rescate raw incluye literalmente un estado corrupto, lo marca no-importable
+  y no deja una base ausente. La integración posterior comprobó un conflicto entre dos pestañas en Chromium,
+  migración válida/inválida, cinco perfiles, copias y rescate bruto: véase
+  [evidencia integrada](integracion-app-real.md). Bloqueo físico de IndexedDB,
+  otros motores y cuotas/evicción siguen pendientes.
+- **Límites y siguiente acción:** Almacenamiento limitado al navegador/dispositivo;
+  no proporciona identidad, recuperación remota ni sincronización. El piloto se
+  respalda como JSON serializado si existe, sin importar su esquema ni probar su
+  correspondencia con la app nueva. UI integrada y recorridos citados comprobados. Próximo: historial indexado
+  para crecimiento, gestión explícita de reemplazo al límite de cinco y
+  correspondencia semántica del piloto; mantener copias antes de migrar.
+
+
+## Consumidor Mi aprendizaje y apariencia (2026-10-15)
+
+El informe unificado se comprobó con dos perfiles aislados, cambio de persona,
+recarga e historial paginado; los filtros no cambian la sesión ni el guardado.
+La apariencia (tema/tamaño) es del dispositivo y se conserva entre perfiles; no
+es evidencia ni parte del backup de aprendizaje. [Resultado del informe](mi-aprendizaje.md)
+y [preferencias](temas-y-presentacion.md). La gestión de restauración al alcanzar
+cinco perfiles y el crecimiento del historial antes de 2 MiB siguen pendientes;
+este cambio no los da por resueltos ni modifica el esquema de perfiles.

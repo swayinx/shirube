@@ -1,0 +1,193 @@
+# REPASO-02: cola de recuperación por objetivo
+
+**Estado:** bancos, proyección y sesión/UI integrados; política provisional, sin programación espaciada.\
+**Actualizado:** 2026-10-15.
+
+## Contrato
+
+Los dos repasos existentes de la muestra permanecen intactos. `buildUnitReviews`
+genera un banco sintético por unidad y un banco transversal de mezcla, con una
+tarea de teclado escrita por objetivo que tenga una dimensión y modalidad
+soportadas. Los bancos son contenedores: no introducen objetivos, no tienen
+cubierta ni pasos de enseñanza y no se añaden a `learningPathLessonIds`.
+`Lesson.reviewForUnitId` enlaza cada banco unitario a su unidad; `Lesson.reviewBank`
+distingue el banco transversal. La clasificación no se deduce del título ni del ID.
+
+Cada tarea conserva el objetivo y una dimensión distinta:
+
+| Dimensión | Consigna | Contrato de respuesta |
+|---|---|---|
+| `kana-decoding` | lectura escrita | japonés en romaji, teclado |
+| `written-form-production` | producción de forma | japonés en hiragana, teclado; si hay tarea curricular del mismo objetivo, se conserva su `responseSpec` |
+| `lexical-meaning-retrieval` | significado | español libre, teclado |
+| `kana-structure-retrieval` | regla, tamaño o moras | respuesta breve por teclado; variantes exactas de la tarea curricular |
+
+`buildUnitReviews(units, lessons, objectives, items): Lesson[]` se define en
+[`src/course/review-catalog.ts`](../../src/course/review-catalog.ts). La tarea toma
+primero la respuesta declarada por una tarea curricular del mismo objetivo y tipo;
+los contratos de respuesta explícitos en `review-policy.json` son respaldo para
+las dimensiones listadas. Modalidad no compatible, contenido ausente o entrada
+que no sea teclado deja el objetivo fuera del conjunto soportado. Una unidad con
+objetivos pero sin ninguna tarea representable produce error en vez de un banco
+vacío silencioso.
+
+`reviewOverview(session, { now, access, unitId? })` en
+[`src/course/reviews.ts`](../../src/course/reviews.ts) devuelve las listas unitarias
+`due`, `available` y `blocked`, y cuando hay tareas elegibles añade `mixedDue` y
+`mixedAvailable`: cada una es un grupo filtrable del banco transversal con sus
+propios `taskIds` (`review.all.<objectiveId>`). El filtro `unitId` también limita
+esas listas mixtas a tareas de la unidad elegida. Devuelve:
+
+- `due`: tarea presentada y elegible con una respuesta `wrong` u `omitted` sin una
+  recuperación independiente posterior del mismo objetivo.
+- `available`: tarea presentada y elegible, sin fallo pendiente; puede practicarse
+  voluntariamente y no recibe fecha de vencimiento.
+- `blocked`: objetivo aún no presentado, prerrequisito insatisfecho o compuerta
+  editorial cerrada. `missingPrerequisites` conserva el diagnóstico por tarea.
+
+La clasificación es disjunta por objetivo: un objetivo no puede estar a la vez
+pendiente y voluntario, aunque se muestre mediante su banco unitario y el mixto.
+La proyección no muta la sesión ni los intentos. El filtrado usa
+`eligibilityForTask`, no exige que toda una unidad esté lista. `redirected`,
+incluidas respuestas antiguas `wrong` que la evaluación
+compartida reclasifica por consigna, no genera vencimiento ni recuperación
+independiente; permanece disponible voluntariamente cuando pasa requisitos.
+Aciertos con pista, guiados o corregidos tampoco resuelven el fallo. Solo un
+acierto independiente posterior resuelve la prioridad inmediata.
+
+El orden de `session.attempts` (append-only) decide qué evento ocurrió después.
+Los timestamps nunca determinan resolución ni producen una fecha calculada. La
+cola expone `dueAt` del fallo real, `lastAttemptAt` y `lastIndependentRecallAt`
+como hechos observados; `lastExposureAt` procede de una presentación real. Los
+snapshots `lastAttempt` y `pendingFailure` conservan resultado evaluado, ayuda,
+corrección e independencia sin incluir respuestas. Si el reloj consultado precede
+a `dueAt`, se marca `clockAnomaly` y se conserva el evento.
+Sesiones legacy sin fechas pueden habilitar objetivos mediante hechos
+`legacy-sin-fecha`, pero no producen `lastExposureAt` inventado.
+
+## Datos, evidencia y criterio
+
+La política versionada está en
+[`src/course/review-policy.json`](../../src/course/review-policy.json). Una
+respuesta incorrecta u omisión queda priorizada inmediatamente: es una regla de
+producto explícita, sencilla y reversible, no una estimación de memoria. No se
+asigna intervalo posterior, confianza, probabilidad de retención, dominio ni
+puntuación por velocidad. La API recibe `now` solo para diagnosticar relojes
+inconsistentes; no agenda fechas.
+
+La recuperación activa puede mejorar retención frente a volver a estudiar, pero
+la investigación no calibra esta cola para japonés ni establece su intervalo:
+Roediger y Karpicke compararon pruebas de recuperación con reestudio de prosa
+([artículo de 2006](https://pubmed.ncbi.nlm.nih.gov/16507066/)). FSRS, por su parte,
+usa estabilidad, dificultad, probabilidad de recuerdo y parámetros ajustados; esta
+implementación no afirma ser FSRS ni reproducir su estimación
+([descripción del algoritmo](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm/bc401d9ed5093c66358738f4b8834f8d24ab211b)).
+Una discusión de usuarios sobre el momento de volver a ver tarjetas marcadas
+“Again” ilustra que la política de repetición y los pasos de aprendizaje pueden
+confundir cuando no están visibles ([foro de Anki](https://forums.ankiweb.net/t/again-reviews-not-showing-up/47139)); es un reporte anecdótico, no evidencia de rendimiento general.
+
+## Cómo ampliar
+
+1. Añadir o cambiar una dimensión en `review-policy.json` solo después de declarar
+   su modalidad, tipo de consigna y sistema de respuesta; no inferirlo desde una
+   etiqueta o regex.
+2. Conservar la respuesta de una tarea curricular del mismo objetivo cuando
+   exista. El respaldo del JSON debe seguir siendo explícito y compatible con la
+   modalidad real; un medio nuevo requiere su propia evidencia/renderer antes de
+   entrar en esta cola escrita.
+3. Mantener los bancos fuera del orden curricular y sin introducciones. La
+   presentación ocurre en la lección que enseña; completar un banco no presenta
+   ni acredita otros objetivos.
+4. Si se cambia la resolución por intentos, preservar el orden append-only y las
+   condiciones `independent()`/`evaluateAttempt()` del núcleo; nunca reescribir el
+   historial guardado ni usar fechas como sustituto del orden.
+
+## Comprobación inicial y límites (2026-10-15)
+
+`node scripts/check-course-reviews.mjs` carga el catálogo completo y verifica los
+94 objetivos, 11 bancos unitarios, un banco transversal y sus 188 tareas;
+comprueba lista vacía al empezar, parcialidad
+por prerrequisito, fallos/omisiones, apoyo, respuesta redirigida, resolución con
+reloj regresivo, legado sin fecha y ausencia de mutaciones. Es una comprobación
+focalizada, no una suite ni validación de calidad lingüística.
+
+## Sesión, interfaz y respaldo
+
+`Session.reviewTaskIds?` y `ActivityCheckpoint.reviewTaskIds?` guardan una copia
+ordenada de la selección; es opcional para conservar sesiones legacy.
+`openLesson(...,{reviewTaskIds})` solo admite subconjuntos únicos y no vacíos de
+un repaso. `activeLesson()` proyecta sus tareas e ítems; `activeAttempt()`, respuesta,
+avance y decodificación usan ese cursor, sin renumerar tareas del banco.
+Cerrar un subconjunto no marca como completo el banco entero. Reanudar una cola
+activa/pausada conserva su orden, borrador, ayuda, corrección y resultado aun si
+la proyección disponible cambió. Elegibilidad publicada se evalúa sobre la cola
+activa; el banco completo conserva su compuerta cuando se abre entero.
+
+`prototipo-ui/review-hub.tsx` ofrece mezcla o filtro nativo de unidad, pendientes
+observados, práctica voluntaria y reanudación. `inicio-cero.tsx` valida cada tarea
+antes de abrirla y usa el renderer de práctica existente; Enter, conversión por
+consigna y guardas IME son compartidos. No crea presentaciones ni muestra portadas
+en recuperación. El cierre vuelve a Repasos. `selection-policy.maxPreviewItems`
+limita ejemplos del resumen de Inicio; no recorta la cola de preguntas.
+
+Para modificar: editar `review-policy.json` y el builder si cambia el contrato;
+`reviews.ts` si cambia prioridad; `session.ts` si cambia persistencia/cursor;
+`review-hub.tsx`/CSS si cambia presentación. No editar bancos derivados a mano ni
+mantener una segunda lista de objetivos en la UI. `npm run check:reviews`,
+`check:review-session` y `check:profiles` comprueban clasificación, cola,
+pausas/reintentos/legado y respaldo SHA-256 del subconjunto.
+
+El intervalo espaciado y la estimación calibrada de memoria quedan pendientes.
+La regla de un fallo para priorizar es provisional y no prueba que la persona
+haya olvidado o dominado algo. Contenido y publicación mantienen sus revisiones
+editoriales; `preview` no las aprueba.
+
+## Evidencia de integración (2026-10-15)
+
+[Chromium en producción](../../output/playwright/repasos-objetivos/repasos.json):
+
+- Perfil nuevo: abrir Repasos no añade intentos ni presentaciones.
+- Fixture parcial de dos objetivos: cola de dos; fallo y reintento corregido
+  conservan un pendiente; acierto independiente posterior lo resuelve. Cuatro
+  intentos, presentación intacta, sin completar el banco por ese subconjunto.
+  Recarga y reanudación conservan cola/resultado exactamente.
+- Fixture curricular de 143 intentos/20 presentaciones: 94 preguntas mixtas
+  contestadas por teclado; 16 producciones convierten romaji a hiragana.
+  Resultado: 237 intentos/20 presentaciones, once filtros de unidad con sus
+  cantidades exactas, recarga idéntica y exportación/restauración real por UI
+  conservando cola/evidencia. Todo se ejecutó en contextos aislados; no son
+  registros de una persona aprendiendo.
+- Resumen vacío/94, introducción parcial, pregunta y resultado de fallo caben
+  sin desplazamiento en 1366×900, 1024×768, 768×1024, 390×844 y 320×740.
+  Las 94 preguntas y sus aciertos caben a 320×740; sin portadas en recuperación
+  ni errores de página. No se afirma compatibilidad visual en cualquier altura,
+  teclado virtual, zoom, IME físico, Firefox/Safari o dispositivos reales.
+
+La comprobación detectó desbordes de 3 y 13 px al incluir el aviso de migración
+junto a consignas largas; se redujo espaciado móvil sin esconder controles o
+mensajes. También se corrigió el fixture: la cola mixta sigue los `taskIds`
+proyectados por unidad, no el orden bruto del banco. Ese fallo del guion no era
+un cambio de criterio de aceptación de respuestas.
+
+
+## Extensión conceptual F.06 (2026-10-17)
+
+El builder conserva `prompt`, `stimulus` y `acceptedAnswers` de la tarea curricular
+para `short-answer`. Cada pregunta conceptual tiene un objetivo propio; el repaso
+unitario y transversal no intercambia el recuento de moras con tamaño o lectura.
+Las tareas siguen filtrándose por presentación/requisitos y revisión, y ayuda o
+corrección no resuelve un fallo pendiente. No se añaden intervalos ni pruebas
+implícitas de escucha, trazo o habla. [Contrato/fuentes y evidencia del lote](../plan-curso-final/lote-yoon-hiragana.md).
+
+
+## Consignas de escritura nominal (2026-10-17)
+
+`buildReviewCatalog` conserva `prompt` y `stimulus` declarados de toda familia,
+incluida escritura; antes solo se proyectaban para respuesta breve. La consigna
+de tema explícito/polaridad se conserva tanto en banco unitario como mixto.
+Variantes escritas usan `Item.forms` y evaluación/feedback comunes. La fuente
+editable es la tarea curricular del JSON dueño, no una copia de pregunta en UI.
+35 bancos unitarios+uno mixto, 540 tareas derivadas;13 legacy aparte.
+Check nominal/repasos/builds y cuatro respuestas de repaso Chromium comprobaron
+la corrección. [Evidencia/límites](../plan-curso-final/lote-n5-nominal.md).
+No cambia datos persistidos ni programa memoria espaciada.

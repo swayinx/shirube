@@ -1,0 +1,200 @@
+# Añadir contenido, grafo de requisitos y repasos sin rehacer el motor
+
+Investigación y propuesta documental, 2026-10-15. No se implementó esquema,
+validador, contenido, audio ni algoritmo de repaso en esta entrega. Se consultaron
+las especificaciones de Shirube indicadas abajo y documentación/repositorios
+primarios actuales de Anki, FSRS, Kolibri y H5P, más reportes de usuarios. Las
+referencias externas sirven como patrones y límites; Shirube no adoptará sus
+modelos completos.
+
+## Diseño recomendado para Shirube
+
+Separar cuatro capas relacionadas por IDs, sin deducir una de otra:
+
+1. **Índice editorial.** Capítulos y subapartados existentes conservan sus IDs y
+   enlaces. `scripts/curriculum.mjs` genera su índice, no lecciones ni requisitos.
+   `scripts/material-cobertura.mjs` deriva familias y objetivos tentativos del
+   título de cada subapartado; su salida declara esos perfiles como propuestas.
+   No editar a mano `docs/material/cobertura.json` ni usar esa clasificación por
+   título para desbloquear temas.
+2. **Contenido didáctico.** Autoría por familia en
+   `docs/material/casos.json`, `muestras.json`, `dialogos.json` y `fuentes.json`,
+   según [especificación de material](../material/especificacion.md). Luego de
+   validar una familia con casos completos, crear más instancias de datos; no
+   componentes de pantalla ni motor por cada capítulo. El prototipo previo está
+   en `src/learning/content.ts`, con registros en `src/learning/media.json`; es
+   una implementación local y borrador, no catálogo curricular de producción.
+3. **Recursos.** Todo audio, imagen, diagrama u otro archivo recibe `mediaId`
+   estable, hash, procedencia y versión concreta, autor, licencia y alcance de
+   redistribución, atribución, idioma, objetivos que sirve, revisión técnica y
+   lingüística separadas, y alternativa accesible. Referenciarlo desde una
+   actividad mediante ID, no por título/archivo heurístico. Si el archivo cambia
+   sustancialmente, nueva revisión/hash y vigencia explícita. Sin permiso conocido
+   queda enlazado o interno; “se puede ver en web” no concede permiso para copiarlo.
+   Audio generado se mantiene en borrador hasta escucha/revisión competente.
+   Imagen solo cuando aporte referente o contraste necesario; evitar etiquetas,
+   texto alternativo o nombre de archivo que revele la respuesta evaluada.
+4. **Objetivos, requisitos y memoria.** Objetivos observables tienen modalidad y
+   evidencia propia. Los requisitos obligatorios son aristas del grafo dirigidas
+   hacia objetivos previos y se evalúan por modalidad. Apoyos, usos en un contexto,
+   objetivos relacionados y transferencia son relaciones informativas, nunca
+   compuertas obligatorias salvo decisión editorial respaldada para esa actividad.
+   La identidad de memoria es una tarea de recuperación objetivo-modalidad, no el
+   capítulo, palabra, tema o cada frase donde aparece. La selección curricular y
+   su grafo no sustituyen el programador de memoria; el vencimiento de un repaso
+   tampoco acredita requisitos curriculares.
+
+### Forma de modelar el grafo
+
+- Registrar aristas tipadas `requires` (obligatoria), `supports` (apoyo opcional),
+  `uses-context` (aplicación) y `transfers-to` (uso nuevo). Solo `requires` entra
+  en elegibilidad. Cada arista identifica la modalidad del requisito, actividad
+  que la justifica, fuente/revisión y estado (`propuesta`, `revisada`, `activa`).
+- Un nodo de requisito no puede depender del mismo objetivo evaluado como
+  conocimiento previo. La explicación puede enseñar esa novedad y el ejercicio
+  guiado puede usar un apoyo; su respuesta no se cuenta como recuperación
+  independiente.
+- Mantener como máximo seis familias de modalidad ya definidas por Shirube
+  (lectura, escucha, teclado, escritura manual, producción escrita y habla), no
+  fusionar lectura con escucha o teclado con trazo. La misma actividad puede
+  declarar requisitos diferentes en cada modalidad.
+- Modelar los nodos como capacidad y modalidad. Validar la unión de todas las
+  aristas obligatorias, incluidas las que conectan modalidades diferentes; las
+  vistas por modalidad no deben ocultar un ciclo cruzado. Verificar IDs únicos, aristas sin duplicados,
+  extremos existentes, ausencia de ciclos obligatorios y evidencia que justifica
+  cada arista activa. Reportar aparte requisitos pendientes, nunca “repararlos”
+  conectando por similitud de títulos. Las aristas opcionales pueden formar ciclos
+  explicativos si el schema los permite, pero tampoco influyen en selección.
+- No transformar el grafo editorial completo en un orden lineal. Un vocabulario
+  accesible con kana conocidos, por ejemplo, puede conectarse como aplicación
+  temprana sin obligar a completar un capítulo; el significado del léxico sigue
+  siendo contenido nuevo que debe enseñarse antes de evaluarlo.
+
+### Medios, modalidad y evaluación
+
+Un apartado no recibe imagen o audio solo por tenerlo en el índice. Asociar imagen
+cuando la referencia visual o situación ayuda al objetivo; asociar audio cuando se
+practica escucha, contraste fonológico o habla. El idioma, transcript/transcripción,
+alternativa accesible, licencia y revisión deben concordar con la actividad. En la
+prueba se oculta el medio alternativo que revela la respuesta; si se muestra como
+apoyo, registrar la ayuda y no contar la respuesta como independiente. No inferir
+dominio de habla por audio reproducido, ni pronunciación revisada por voz sintética.
+
+Automatizar lo determinista: estabilidad/unicidad de IDs, revisiones requeridas,
+referencias válidas, licencia/procedencia presente, hash de archivo, tipo MIME,
+alternativa/transcripción requerida, objetivos/modalidades declarados, variantes
+duplicadas, requisitos huérfanos, ciclos obligatorios, uso de objetivo nuevo como
+prerrequisito, resultados sin fecha/evento real, e incompatibilidad entre versiones.
+La automatización detecta faltantes; no certifica naturalidad, corrección de
+significado, accesibilidad real, permiso legal ni que la arista sea pedagógicamente
+necesaria. Eso requiere dictamen humano registrado.
+
+### Identidad, revisiones y efecto en progreso
+
+- Mantener `id` al corregir metadato o mejorar texto sin cambiar el objetivo;
+  aumentar `revision` y guardar quién/cuándo/qué alcance revisó.
+- Si se divide, fusiona o cambia sustancialmente un objetivo, asignar ID nuevo y
+  declarar relación de sucesión/reemplazo. No reciclar IDs ni trasladar
+  automáticamente historial al objetivo sucesor.
+- Cada intento conserva el `activityId`, versión del contenido/evaluador,
+  `eventId`, fecha real, modalidad, ayuda/corrección y evidencia original necesaria.
+  No cambiar el intento pasado al actualizar respuesta esperada, grafo o audio.
+- Versionar por separado el schema de contenido, la política de requisitos y el
+  scheduler. Al cambiar aristas, regenerar elegibilidad con política versionada;
+  al cambiar requisitos de memoria, no reescribir eventos ni dominio. Un evento
+  ambiguo, asistencia, pausa o fallo técnico no debe producir una nota de memoria
+  inventada.
+- Guardar por qué se ofreció la actividad, las versiones de reglas/contenido y los
+  requisitos satisfechos. Mantener IDs/eventos de la demo actual; no migrar su
+  secuencia al motor completo antes de definir la traducción de evidencias.
+
+## Dónde trabajar en este repositorio
+
+| Cambio | Fuente editable / responsable | Evitar |
+|---|---|---|
+| Añadir familias y criterios | `docs/material/especificacion.md`; casos representativos en `docs/material/casos.json` y `muestras.json`; ejemplos conversacionales en `dialogos.json` | Añadir requisitos curriculares a partir de títulos o editar la salida de cobertura generada. |
+| Procedencia/licencias de fuentes | `docs/material/fuentes.json`, `docs/material/licencias-y-carencias.md`, revisión en `revision-linguistica.md` | Tratar un enlace como permiso de redistribución o audio TTS como pronunciación aprobada. |
+| Requisitos de producción por tema | Primero autoría validada en archivos fuente del material; mantener `requisitosEspecificosPorRevisar` hasta que exista evidencia para una arista concreta | Rehacer `scripts/material-cobertura.mjs` para adivinar dependencias. |
+| Validación reproducible | Ampliar `scripts/material-audit.py`, reutilizando su función `dag()` y controles de duplicados/ciclos/huérfanos, para el catálogo de producción separado por modalidad; la auditoría actual solo valida `muestras.json.capacidadesMuestra` | Otro generador paralelo o correr auditorías que sobrescriban evidencia sin registrar alcance/fecha. |
+| Generación editorial/cobertura | `scripts/curriculum.mjs` y `scripts/material-cobertura.mjs` solo si cambia la derivación del índice; conservar IDs y regenerar por comando existente | Escribir manualmente `src/generated/` o reclasificar los 1604 subapartados como lecciones. |
+| Contrato del motor | Cuando la muestra/familia esté aprobada, contrato compartido y motor bajo `src/learning/study-contract.ts`, `content.ts`, `engine.ts`; medios en `media.json`, guardado/revisión en `store.ts` y respaldo en `backup.ts` | Cambiar la demo aislada creyendo que ello actualiza el motor; reconstruir selector o scheduler por bloque. |
+| Secuencia de repasos | Especificación/versiones en docs de memoria; estado/política del motor solo en el hito correspondiente, con migración y evidencia | Convertir `shirube-pilot-intervals-v1` en FSRS por similitud, ni confundir repaso de sesión con vencimiento futuro. |
+
+La siguiente ampliación puede preparar una fuente canónica de aristas de
+producción con IDs a objetivos, modalidad y `requires` tipado solo después de que
+la primera familia complete autoría/revisión; por ahora la muestra y el validador
+actual sirven para probar la regla. Si se crea ese registro, hacer que auditoría lo
+lea junto a los catálogos existentes. No añadir todavía un segundo generador de
+contenido.
+
+## Evidencia consultada
+
+### Documentación y repositorios primarios
+
+- Shirube: [construcción por hitos](../construccion-del-curso-completo.md),
+  [especificación de material](../material/especificacion.md),
+  [método de elegibilidad/frecuencia y límites de implementación](../metodo-adaptativo-frecuencia-kanji-y-despliegue.md),
+  [contratos y límites de la app local](../ux/contratos-y-auditoria.md). Las tres
+  primeras son propuestas fechadas 2026-10-11; el contrato detalla qué no está
+  implementado aún.
+- [Manual de Anki: notas, plantillas y tarjetas](https://docs.ankiweb.net/getting-started.html#key-concepts)
+  y [media](https://docs.ankiweb.net/media.html), consultados 2026-10-15. Una nota
+  alimenta una o más tarjetas; revisión y medio se guardan a nivel propio, y su
+  herramienta detecta archivos ausentes/no usados. Es patrón para separar datos de
+  tarjeta y medios, no prueba que una tarjeta mida competencias complejas.
+- [Manual de Anki: FSRS](https://docs.ankiweb.net/deck-options.html#fsrs),
+  consultado 2026-10-15. Deseada retención y parámetros dependen del historial; el
+  manual advierte límites al reconstruir historia ausente. Cambiar algoritmo o
+  parámetros no justifica reinterpretar intentos antiguos.
+- [FSRS4Anki y especificación de algoritmo](https://github.com/open-spaced-repetition/fsrs4anki/wiki/The-Algorithm)
+  y [go-fsrs API](https://github.com/open-spaced-repetition/go-fsrs), consultados
+  2026-10-15. El scheduler usa estado y valoración de revisión; API diferencia
+  estado, nota/evento y función de reschedule/replay. La matemática de intervalos
+  no modela el grafo curricular de Shirube.
+- [FSRS Optimizer: esquema de review logs](https://github.com/open-spaced-repetition/fsrs-optimizer),
+  consultado 2026-10-15. Requiere logs con IDs, fechas, calificación y estado para
+  ajustar parámetros; los datos pobres no se reemplazan con títulos del temario.
+- [Kolibri / ricecooker y jerarquía de contenido](https://github.com/learningequality/kolibri),
+  [repositorio y guía de ricecooker](https://github.com/learningequality/ricecooker),
+  consultados 2026-10-15. Es referencia de canalización/editoría e importación,
+  no componente a instalar en Shirube.
+- [H5P, paquete y manifiesto `h5p.json`](https://github.com/h5p/h5p-php-library/blob/master/doc/spec_en.html),
+  consultado 2026-10-15. El paquete identifica nombre, idioma, autor, licencia,
+  dependencias/versiones y contenido/medios; no sustituye una procedencia/licencia
+  por archivo lingüístico ni nuestros objetivos.
+- [H5P: recomendaciones por tipo de contenido](https://help.h5p.com/hc/en-us/articles/7505649072797-Content-types-recommendations)
+  y [estado de accesibilidad por tipo](https://help.h5p.com/hc/en-us/articles/7505444789405-Accessibility-statement-for-H5P-com),
+  consultados 2026-10-15. Evaluación reportada por tipo, con versiones/cobertura
+  concretas y limitaciones; no asumir que una plantilla común hace accesibles todos
+  los tipos.
+
+### Issues, foros y experiencias de usuarios (no son normas)
+
+- [Kolibri GitHub: limpieza de metadatos de contenido](https://github.com/learningequality/kolibri-library/issues/30),
+  issue abierto en 2026. Su plan distingue corrección puntual en Studio frente a
+  scripts reejecutables según origen del dato. Es un caso de mantenimiento concreto,
+  no estimación de esfuerzo de Shirube.
+- [Anki Reddit: sibling cards y auto-dispersal entre dispositivos](https://www.reddit.com/r/medicalschoolanki/comments/1tj18al/auto_disperse_siblings_not_working_fsrs_helper_add_on/),
+  mayo de 2026. Usuarios discuten que una opción del add-on puede ejecutarse solo
+  donde el add-on tiene acceso; muestra la diferencia entre scheduler principal y
+  postproceso del plugin, no prueba frecuencia del problema.
+- [Anki Reddit: media ausente en mazos compartidos](https://www.reddit.com/r/medicalschoolanki/comments/1rhl6di/missing_media_from_decks/),
+  marzo de 2026, y [archivos de audio no usados](https://www.reddit.com/r/Anki/comments/1r1ay7t/unused_files_90033/),
+  febrero de 2026. Reportes de usuarios sobre sincronización, referencias faltantes
+  y residuos; justifican herramienta de verificación de media, no controles de
+  licencia ni conclusiones estadísticas.
+- [H5P GitHub: problemas abiertos de reflow/teclado/foco](https://github.com/h5p/h5p-php-library/issues),
+  issues abiertos consultados 2026-10-15 (entre ellos #294 por ancho 320px y #292
+  por foco visible). El rastreador muestra asuntos concretos del repositorio, no
+  una auditoría global de H5P ni del prototipo Shirube.
+
+## Límites y próximo paso
+
+El inventario cubre 258 capítulos/1604 subapartados editoriales, no 1604 lecciones.
+El DAG en `material-audit.py` prueba solo la muestra presente; el motor global,
+dependencias finas, gestión de versiones y scheduler FSRS no están implementados.
+La próxima acción concreta es cerrar una familia representativa con objetivos y
+modalidades explícitos; después añadir sus requisitos revisados a una fuente
+canónica y ampliar el auditor existente para detectar referencias inválidas,
+ciclos y huérfanos por modalidad. Registrar resultados como evidencia de esa
+familia, sin promover el resto del catálogo.
