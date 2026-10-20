@@ -114,12 +114,23 @@ try {
     coverLicenses: [],
     coverSourceUrls: [],
     coverRelations: [],
-    _generated: { sourceSha256: mediaSourceHash },
   };
 const attributionIndices = new Map(), licenseIndices = new Map(), sourceUrlIndices = new Map(), relationIndices = new Map();
 for (const media of mediaSource.resources.filter(media => media.kind === 'audio' && media.status === 'available' || media.coverFor?.length || referencedMedia.has(media.id))) {
   if (media.kind !== 'image' || !media.semantic?.planId) {
-    runtimeMedia.resources.push(media.kind === 'image' ? (() => {
+    runtimeMedia.resources.push(media.kind === 'audio' ? (() => {
+      const { sha256: _sha256, intendedUse: _intendedUse, source, reviews, ...audio } = media;
+      const { proposal: _proposal, ...attribution } = source;
+      return {
+        ...audio,
+        source: attribution,
+        reviews: Object.fromEntries(Object.entries(reviews).map(([key, review]) => {
+          if (!review) return [key, review];
+          const { note: _note, ...statusAndEvidence } = review;
+          return [key, statusAndEvidence];
+        })),
+      };
+    })() : media.kind === 'image' ? (() => {
       const { itemIds: _itemIds, derivedFrom: _derivedFrom, ...cover } = media;
       return { ...cover, reviews: Object.fromEntries(Object.entries(media.reviews).map(([key, review]) => [key, review ? { status: review.status } : undefined]).filter(([, review]) => review)) };
     })() : media);
