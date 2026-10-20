@@ -34,38 +34,49 @@ Con el modelo actual cada dominio añade ≈ 2–4 KiB gzip al índice **inicial
 
 Cada etapa = **un chat nuevo de Luna** con su prompt de [prompts-goal-luna.md](prompts-goal-luna.md). No se abre la siguiente sin cumplir la salida. Entre etapas, una revisión Argon de solo lectura (§7).
 
-### G0 — Desbloqueo inmediato de F + N5 (M)
+### G0 — Desbloqueo inmediato de F + N5 (L)
 
-1. `F3-T2` adaptado: bajar la entrada a ≤ 204.800 B gzip con las compactaciones medidas (ítems diferidos sin `form/reading`, quinteto de tareas por descriptor, `media-runtime` sin `sha256`/notas, `teaching-index` con índices). Si G1 lo resuelve mejor, se hace solo lo mínimo para que `npm run build` vuelva a verde.
-2. Levantar VOICEVOX con Docker (`voicevox/voicevox_engine:cpu-latest`, puerto 50021) y generar audio de F + N5 (palabras, ejemplos, estímulos de escucha) con `npm run generate:audio`, reanudable.
-3. Verificar con un **aprendiz simulado** (`scripts/simulate-learner.mjs`, nuevo, fixture sintético) que en `preview` se puede recorrer F → N5 en orden sin bloqueo: «D01 bloqueada por prerequisitos/draft» debe desaparecer o explicarse con un requisito real alcanzable.
+Antes de implementar, escribir `docs/plan-maestro/ejecucion-g0.md` (≤ 1 página). Mantener los cambios de datos en sus tablas dueñas, los IDs append-only y los estados editoriales honestos.
 
-**Salida G0:** `npm run build` verde; audio F+N5 ≥ 95 % `available` (el resto con motivo); el simulador completa todas las lecciones F+N5 sin bloqueos; el usuario empieza a estudiar (Fase 4 en paralelo, `docs/plan-maestro/bitacora-uso.md`).
+1. Aplicar el mínimo de `F3-T2` que deje `npm run build` bajo **204.800 B gzip**. Conservar `form`/`reading` en el índice síncrono mientras Inicio/evidencia los consuman; compactar tareas y aristas repetidas, hashes/notas del runtime de medios y el índice de enseñanza según necesidad. Usar esquema 8 y actualizar sus validadores/medidor. No se exige margen bajo el techo.
+2. Poblar `audioRef` de forma determinista en las tablas dueñas para palabras, ejemplos y estímulos de escucha F+N5; regenerar los derivados y generar audio reanudable con VOICEVOX. Marcar asset/didáctica como `checked` solo cuando pasen sus comprobaciones técnicas declaradas; mantener `pronunciation: pending`, créditos por voz y binarios fuera de git (D5/D12).
+3. Crear `scripts/simulate-learner.mjs` con fixture sintético explícito. Verificar una ruta topológica F → N5 en `preview`, respuestas correctas y ninguna lección bloqueada; no reordenar `lessons[]` ni su prefijo histórico de 162 IDs. Cada prerrequisito `independent-recall` debe tener una tarea independiente anterior en la ruta, y las tareas de escucha deben tener audio utilizable en preview.
 
-### G1 — Capacidades de escala (L, una sola vez)
+**Salida G0:** `npm run build` verde y ≤ 204.800 B gzip; `deepStrictEqual` confirma los 162 IDs históricos; métricas acreditan audio `available` ≥ 95 % de los 646 lemas F+N5 (≥ 614; el resto con motivo); el simulador completa F → N5 sin bloqueos. El estado vigente dice «F+N5 usable en preview, sin revisión nativa». Detenerse en G0; fixture sintético no acredita `usado` ni `revisado`.
+
+**Pendiente opcional Argon #10:** evaluar diferir las portadas SVG actuales con clipart en `course-art.ts`; reservado para G8 y no bloquea G0.
+
+### G1.1 — Motor de escala y perfil (L)
 
 | ID | Capacidad | Criterio de aceptación |
 |---|---|---|
-| G1-A | **Datos del curso por nivel** ([D10](decisiones.md#d10--carga-por-nivel-para-el-curso-completo)): `catalog-index` y `teaching-index` partidos en shards `F`, `N5`…`N1` cargados antes de montar la app; APIs síncronas intactas tras `await bootCourse()`. | Entrada JS/CSS ≤ 204.800 B gzip; cada shard ≤ 150 KiB gzip; datos de arranque totales con N1 completo simulado ≤ 1,2 MiB gzip; perfiles antiguos decodifican igual. |
-| G1-B | **Índices en memoria** (`Map` por ID) en `catalog-runtime`, `route`, `overview`, `eligibility`, `reviews`, `evidence`. | `scripts/check-perf.mjs`: catálogo sintético de 10.000 ítems/1.400 lecciones + 20.000 intentos → `courseRoute`+`courseOverview`+`reviewOverview` ≤ 150 ms en Node. |
-| G1-C | **Perfil grande**: sesión con 20.000 intentos se guarda/restaura (IndexedDB) y el backup funciona. | `check:profiles` ampliado con ese caso; sin pérdida al recargar. |
-| G1-D | **Tabla `texts`** (`src/content/texts/<nivel>-<dominio>.json`): pasajes de lectura y diálogos de escucha (hablantes, líneas, preguntas, respuestas aceptadas) → lecciones de integración. | Validador + generador la aceptan; transcripción oculta durante la pregunta de escucha; `metrics.mjs` cuenta pasajes y tareas de escucha por nivel. |
-| G1-E | **Producción escrita usable sin revisor**: `open-response` muestra tras enviar una respuesta modelo y una rúbrica de autocomprobación; queda como `submitted-for-review` (no cuenta como recuperación independiente). Sin cambio de Session v1. | Prueba focal + muestra en navegador. |
-| G1-F | **Cola diaria de repaso** en `review-policy.json`: tope de tareas por sesión y orden por fallos pendientes → expuestos sin recuperación → recuperación independiente más antigua. Sin intervalos inventados. | `check:reviews` y `check:review-session` con 20.000 intentos sintéticos. |
-| G1-G | **Ruta por niveles** en la UI: Recorrido agrupado F/N5/…/N1, niveles plegables, render solo del nivel abierto, «continuar» siempre visible. Teclado y foco correctos. | `build:ui` + muestra en navegador. |
-| G1-H | **Audio a escala** ([D12](decisiones.md#d12--audio-a-escala-y-almacenamiento)): lotes reanudables, dos voces para diálogos, archivos fuera de git y manifiesto con hash dentro. | Regenerar 20 clips da el mismo SHA-256; `check:media` distingue «archivo local ausente» de «hash erróneo». |
-| G1-I | **Pool léxico N4–N1** ([D11](decisiones.md#d11--fuente-léxica-y-gramatical-para-n4-n1)): `scripts/build-lexicon-pool.mjs` desde OpenJLPT + JMdict NG locales → candidatos por banda con lema, lectura, ID JMdict y etiquetas de prioridad (sin sentidos copiados). | Conteos por banda impresos por script; ningún dato CEJC/BCCWJ. |
-| G1-J | **Validador global**: nivel declarado, prerrequisitos entre niveles, kana/kanji enseñados antes, lemas duplicados entre niveles, lecturas contra JMdict, ningún claim JLPT oficial, límites por lección. | Fixtures negativas para cada regla. |
+| G1-A | **Datos del curso por nivel** ([D10](decisiones.md#d10--carga-por-nivel-para-el-curso-completo)): partir catálogo, enseñanza, medios y requisitos de unidad en shards `F`…`N1`, resueltos antes de `bootstrap()`/`decodeSession()`; APIs síncronas intactas. | Entrada ≤ 204.800 B gzip; cada shard ≤ 150 KiB gzip; arranque F–N1 ≤ 1,2 MiB gzip. Hidratar los datos requeridos antes de validar perfiles y preservar el orden posicional completo de `lessons[]` para Session v1. |
+| G1-B | **Índices en memoria** (`Map` por ID) en `catalog-runtime`, `route`, `overview`, `eligibility`, `reviews`, `evidence` y `session.ts`. | Mapas `lessonById`, `lessonIndexById`, `taskByLessonAndId` y `objectiveById`; catálogo sintético de 10.000 ítems/1.400 lecciones + 20.000 intentos → ruta, Inicio y repaso ≤ 150 ms. |
+| G1-C | **Perfil grande**: sesión con 20.000 intentos se guarda/restaura (IndexedDB) y el backup funciona. | `check:profiles` ampliado; preservar prefijos append-only con comparación amortizada; límites suficientes para 32 MiB por sesión y 64 MiB por backup sin truncar exportaciones. |
+| G1-F | **Cola diaria de repaso**: añadir `dailyQueue` en `reviewOverview`, con tope configurable en `review-policy.json` (25 por defecto), sin truncar `due`, `available`, `mixedDue` ni `mixedAvailable`; desempate curricular para exposiciones `legacy-sin-fecha`. | `check:reviews` y `check:review-session` con 20.000 intentos sintéticos; no inventar fechas ni intervalos. |
 
-**Salida G1:** todas las filas pasan; `npm run build` verde; ficha de funcionalidad actualizada para cada capacidad (son clase L).
+**Salida G1.1:** estos cuatro criterios pasan; perfil anterior a G1 restaura intacto; se actualizan las fichas de carga del curso y perfiles.
+
+### G1.2 — Contratos de contenido, medios y UI (L; G1-I es M)
+
+| ID | Capacidad | Criterio de aceptación |
+|---|---|---|
+| G1-J | **Validador global y métricas por nivel**: reglas multi-nivel, prerrequisitos y orden de enseñanza; métricas F/N5/N4/N3/N2/N1/Total y `src/content/curriculum-disposition.json`. | Fixtures negativas; imprimir lecciones, unidades, lemas, kanji en palabras, diferidos (`kanji-deferrals.json`), patrones, textos, audio, `open-response` y cobertura de 1.444 IDs F–N1 + 160 IDs T. |
+| G1-D | **Tabla `texts`**: pasajes de lectura y diálogos (`src/content/texts/<nivel>-<dominio>.json`). Cada turno tiene `audioRef` y `voiceId` escalar; reproducir turnos en secuencia con licencia/crédito 1:1. | Lectura usa `inferential-comprehension`; escucha, `listening-comprehension` y ≥ 2 tareas independientes por pasaje. Transcripción oculta durante la pregunta; métricas por nivel. |
+| G1-E | **Producción escrita usable sin revisor**: `open-response` muestra tras enviar respuesta modelo y rúbrica. El payload incluye `rubricRef`, `modelAnswer` y `selfCheckCriteria`; `acceptedAnswers` sigue indefinido y Session v1 guarda `submitted-for-review`, no recuperación independiente. | Check focal y muestra en navegador; no cambiar Session v1. |
+| G1-H | **Audio a escala** ([D12](decisiones.md#d12--audio-a-escala-y-almacenamiento)): lotes reanudables, dos voces para diálogos, archivos en `public/course-audio/<level>/<domainId>/` ignorados por git y manifiesto con hash versionado. | `ffmpeg` bitexact; regenerar 20 clips da SHA-256 estable; `check:media` distingue archivo ausente de hash erróneo. |
+| G1-I (M) | **Pool léxico N4–N1** ([D11](decisiones.md#d11--fuente-léxica-y-gramatical-para-n4-n1)): OpenJLPT + JMdict NG locales, sin copiar sentidos. Priorizar `ichi1`/`news1`/`nf01..nf48`; excluir `name`/`arch`/`obs`; resolver `段`/`腹`/`矢` con `階段`/`空腹`/`矢印`. | Conteos por banda impresos; ningún dato CEJC/BCCWJ. |
+| G1-G | **Ruta por niveles** en la UI: Recorrido F/N5/…/N1, niveles plegables, render solo del nivel abierto y «continuar» visible; teclado y foco correctos. | `build:ui` y muestra en navegador. |
+
+**Salida G1.2:** criterios verdes y fichas existentes actualizadas (`carga-del-curso.md`, `perfiles-y-compatibilidad.md`, `contenido-grafo-y-repasos.md`, `audio-de-ensenanza.md`).
 
 ### G2 — Cierre de F + N5 (M)
 
 `F3-T3` (≥ 750 lemas, 24 pasajes migrados a `texts`, 156/156 subtemas enlazados, partes `implemented`) + escucha N5 ≥ 36 tareas + audio 100 % + simulador verde + muestra de 5 lecciones en navegador. **Salida:** criterios §6.2 de [fase-2-tareas.md](fase-2-tareas.md) excepto portadas (pasan a G8).
 
-### G3–G6 — N4, N3, N2, N1 (M por lote, repetitivo)
+### G3–G6 — N4, N3, N2, N1 (M por tramo de 3–4 dominios)
 
-Por nivel, en este orden: (1) **alcance de una página** `docs/plan-maestro/alcance-<nivel>.md` (capítulos del temario → dominios, conteos objetivo desde el pool); (2) dominios en orden de prerrequisitos y utilidad; (3) cada dominio: tablas `lexicon` + `grammar` + `texts` → generar → validar → audio → simulador → commit → una línea en continuidad; (4) cierre del nivel: muestra de ≈ 5 lecciones en navegador, `metrics.mjs`, auditoría Argon de muestra (Sesión C).
+Por nivel, el primer chat crea `docs/plan-maestro/alcance-<nivel>.md` (una página: capítulos → dominios, prerrequisitos y conteos del pool). Después, cada chat cierra un tramo de 3–4 dominios con tablas → generación → `validate-content-batches.mjs --domain {DOMINIO}` → simulador de ese nivel con snapshot sintético de niveles previos ya completados → commit y una línea en continuidad. La simulación completa F → {NIVEL}, `build:ui`, `npm run build` y la muestra de ≈ 5 lecciones se reservan para el cierre del nivel. Auditoría Argon de muestra corresponde al prompt `R-CONTENIDO`.
 
 | Nivel | Lemas nuevos (acumulado) | Kanji nuevos en palabras | Capítulos | Patrones | Lotes × lemas | Lecciones aprox. | Pasajes | Escucha |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
@@ -73,9 +84,9 @@ Por nivel, en este orden: (1) **alcance de una página** `docs/plan-maestro/alca
 | N4 | +750 (1.500) | 169 | 40 | 90–110 | 12 × 62 | 130 | 30 | 60 |
 | N3 | +2.250 (3.750) | 387 | 45 | 110–130 | 18 × 125 | 300 | 45 | 90 |
 | N2 | +2.250 (6.000) | 398 | 54 | 130–150 | 18 × 125 | 300 | 54 | 108 |
-| N1 | +4.000 (10.000) | hasta 1.345* | 52 | 130–150 | 25 × 160 | 450 | 75 | 150 |
+| N1 | +4.000 (10.000) | ≥ 962 de 1.345* | 52 | 130–150 | 25 × 160 | 450 | 75 | 150 |
 
-\* Kanji N1 sin palabra útil en el pool se registran como diferidos con motivo; no se fuerzan.
+\* Kanji N1 sin palabra útil en el pool se registran en `src/content/kanji-deferrals.json` con motivo; no se fuerzan.
 Las cifras son **presupuestos editoriales internos** ([plan de cobertura](../material/plan-cobertura-f-n1.md)), no requisitos JLPT. Desvío permitido ±10 % documentado por script.
 
 Tamaño de lección ([D13](decisiones.md#d13--tamaño-de-lección-y-lote-por-nivel)): N4 5–7 lemas; N3–N1 8–10 lemas; gramática 1–2 patrones; integración 2 pasajes + 3 audios. N3+ añade 1 tarea `open-response` por dominio como mínimo; N2–N1 al menos 2.
@@ -102,7 +113,7 @@ Recorrido simulado F → N1 completo; repaso global y cola diaria con todo el ca
 Todos medidos por `node scripts/metrics.mjs`, `npm run build` y el simulador:
 
 - Lemas únicos ≥ 9.000 (meta 10.000) con desvío documentado; kanji en palabras ≥ 2.000 del inventario de 2.383 y el resto diferido con motivo.
-- Patrones ≥ 500; 100 % de IDs editoriales F–N1 (1.444) y T (160) con disposición.
+- Patrones nuevos en tablas ≥ 520 (≥ 630 totales contando la base F+N5); 100 % de IDs editoriales F–N1 (1.444) y T (160) con disposición.
 - Pasajes de lectura ≥ 228; tareas de escucha ≥ 444; `open-response` ≥ 1 por dominio N3 y ≥ 2 por dominio N2–N1.
 - Audio `available` ≥ 98 % de lemas, ejemplos y textos (el resto con motivo).
 - Simulador completa F → N1 sin bloqueos; `check-perf` ≤ 150 ms; perfil de 20.000 intentos estable.
@@ -127,13 +138,14 @@ Todos medidos por `node scripts/metrics.mjs`, `npm run build` y el simulador:
 |---:|---|---|---|---|
 | 1 | T3code, chat nuevo | Argon (solo lectura) | `R-PLAN` | Entrega `revision-argon-plan-final.md` |
 | 2 | T3code, chat nuevo | Luna xhigh, modo goal | `G0` (incluye aplicar «bloquea/corrige» de R-PLAN) | Salida G0 |
-| 3 | T3code, chat nuevo | Luna xhigh, modo goal | `G1` | Salida G1 |
-| 4 | T3code, chat nuevo | Argon | `R-GATE` (G1) | Hallazgos; Luna los aplica al inicio de G2 |
-| 5 | T3code, chat nuevo | Luna xhigh, modo goal | `G2` | Salida G2 → **empiezas a usar N5 a diario** |
-| 6–9 | T3code, un chat por nivel | Luna xhigh, modo goal | `G-NIVEL` con N4, N3, N2, N1 | Salida del nivel |
+| 3 | T3code, chat nuevo | Luna xhigh, modo goal | `G1.1` | Salida G1.1 |
+| 4 | T3code, chat nuevo | Luna xhigh, modo goal | `G1.2` | Salida G1.2 |
+| 5 | T3code, chat nuevo | Argon | `R-GATE` (G1) | Hallazgos; Luna los aplica al inicio de G2 |
+| 6 | T3code, chat nuevo | Luna xhigh, modo goal | `G2` | Salida G2 → **empiezas a usar N5 a diario** |
+| 7–10 | T3code, chats por tramo de nivel | Luna xhigh, modo goal | `G-NIVEL` con N4, N3, N2, N1 | 3–4 dominios por chat; salida del nivel al completar todos los tramos |
 | tras cada nivel | T3code, chat nuevo | Argon | `R-CONTENIDO` | Tabla de correcciones aplicada en el siguiente chat |
-| 10 | T3code, chat nuevo | Luna xhigh, modo goal | `G7` | Salida global §5 salvo portadas |
-| 11 | T3code, chat nuevo | Luna xhigh, modo goal | `G8` | Portadas 100 % |
+| después de G6 | T3code, chat nuevo | Luna xhigh, modo goal | `G7` | Salida global §5 salvo portadas |
+| después de G7 | T3code, chat nuevo | Luna xhigh, modo goal | `G8` | Portadas 100 % |
 | si algo falla dos veces | Antigravity o T3code | Opus | `RESCATE` | Plan corto de desbloqueo |
 
 Reglas de operación: no reutilices un chat largo para otra etapa (abre uno nuevo; el estado vive en `docs/estado-actual.md`). Si un chat de nivel se queda sin contexto, abre otro con el mismo prompt: retoma desde `estado-actual.md` y el último commit. Puedes estudiar en la app mientras Luna produce; solo evita tener la app abierta durante un cambio de esquema de G1.

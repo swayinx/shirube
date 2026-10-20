@@ -17,17 +17,23 @@ Pega cada prompt como **primer mensaje de un chat nuevo**. Si T3code ofrece modo
 ## `G0` — Luna, desbloqueo inmediato de F + N5
 
 > [Bloque común]
-> Objetivo: etapa G0 del plan final. Si existe `docs/plan-maestro/revision-argon-plan-final.md`, aplica primero sus hallazgos «bloquea» y «corrige» en los documentos de plan (commit propio) y registra los «opcional» como pendientes.
-> 1. Devuelve `npm run build` a verde: entrada ≤ 204.800 B gzip con las compactaciones mínimas de `F3-T2` (`docs/plan-maestro/fase-2-tareas.md` §8). Conserva los 162 IDs históricos (`deepStrictEqual`).
-> 2. Levanta VOICEVOX con Docker (`docker run -d --name voicevox -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-latest`), comprueba `/version` y genera el audio de F + N5 con `npm run generate:audio` de forma reanudable. Respeta D5 y D12 (créditos por voz, `pronunciation: pending`).
-> 3. Crea `scripts/simulate-learner.mjs` (fixture sintético etiquetado como tal): recorre la ruta en `preview` respondiendo correctamente y falla si alguna lección queda bloqueada. Corrige la causa de cualquier bloqueo (p. ej. D01) en datos o requisitos, sin excepciones por palabra ni por unidad.
-> Salida: build verde; audio F+N5 ≥ 95 % `available`; simulador F→N5 sin bloqueos; estado vigente dice «F+N5 usable en preview, sin revisión nativa». Detente aquí.
+> Objetivo G0 del plan final. Si existe `revision-argon-plan-final.md`, aplica primero todos los hallazgos «bloquea» y «corrige» en documentos de plan, en un commit propio; registra los opcionales como pendientes. G0 es clase L: escribe `docs/plan-maestro/ejecucion-g0.md` (≤ 1 página) antes de implementar.
+> 1. Ejecuta el mínimo de F3-T2 §8 que deje `npm run build` en ≤ 204.800 B gzip con esquema 8. Conserva `form`/`reading` síncronos si Inicio/evidencia los consumen y comprueba los 162 IDs históricos con `deepStrictEqual`.
+> 2. Levanta VOICEVOX con Docker (`docker run -d --name voicevox -p 127.0.0.1:50021:50021 voicevox/voicevox_engine:cpu-latest`), comprueba `/version`, añade `audioRef` deterministas a las tablas dueñas y genera F+N5 con `npm run generate:audio` de forma reanudable. Comprueba integridad/correspondencia antes de marcar `asset`/`didactic` como `checked`; respeta créditos por voz y `pronunciation: pending` (D5/D12).
+> 3. Crea `scripts/simulate-learner.mjs` con fixture sintético identificado. Recorre en `preview` el orden topológico F→N5, responde correctamente, verifica prerrequisitos independientes previos y falla ante toda lección bloqueada. Corrige datos/requisitos comunes, sin excepciones por palabra o unidad y sin reordenar el arreglo histórico `lessons[]`.
+> Salida: build ≤ 204.800 B gzip; 162 IDs intactos; audio disponible ≥ 95 % de los 646 lemas F+N5 (resto con motivo); simulador sin bloqueos; estado vigente dice «F+N5 usable en preview, sin revisión nativa». Detente aquí; el fixture no cuenta como `usado` ni `revisado`.
 
-## `G1` — Luna, capacidades de escala
+## `G1.1` — Luna, motor de escala y perfil
 
 > [Bloque común]
-> Objetivo: etapa G1 del plan final, filas G1-A a G1-J con sus criterios exactos. Todas son clase L: escribe antes un plan de ≤ 1 página en `docs/plan-maestro/ejecucion-g1.md`; actualiza la ficha de funcionalidad de cada capacidad en `docs/funcionalidades/`. No reescribas el motor ni la UI: extiende los contratos existentes (`catalog-runtime`, `lesson-payload-contract`, `review-policy.json`, `media.ts`, `beginner-practice.tsx`, vista de recorrido). Orden recomendado: A → B → C → J → D → H → I → E → F → G. Tras A y C, prueba que un perfil exportado antes de G1 se restaura idéntico.
-> Salida: todos los criterios G1 verdes, `npm run build` verde, `scripts/check-perf.mjs` ≤ 150 ms, muestra en navegador de recorrido por niveles, una lección de escucha y una `open-response`. Detente aquí.
+> Ejecuta G1.1 del plan final (G1-A, G1-B, G1-C, G1-F), clase L. Antes, registra en `docs/plan-maestro/ejecucion-g1.md` un plan de ≤ 1 página para G1.1/G1.2. Mantén las funciones síncronas y Session v1; carga shards completos antes de decodificar perfiles. Actualiza las fichas existentes de carga del curso y perfiles.
+> Salida: criterios G1.1 verdes y perfil previo restaurado idéntico. Detente antes de G1.2.
+
+## `G1.2` — Luna, contratos de contenido, medios y UI
+
+> [Bloque común]
+> Continúa con G1.2 del plan final (G1-J, G1-D, G1-E, G1-H, G1-I, G1-G; G1-I es M). Actualiza las fichas existentes `carga-del-curso.md`, `perfiles-y-compatibilidad.md`, `contenido-grafo-y-repasos.md` y `audio-de-ensenanza.md`; no crees una ficha por fila. Extiende contratos compartidos y conserva `acceptedAnswers`/Session v1.
+> Salida: todos los criterios G1.2 verdes, `npm run build`, `scripts/check-perf.mjs` ≤ 150 ms, muestra de navegación por niveles, escucha y `open-response`. Detente aquí.
 
 ## `G2` — Luna, cierre de F + N5
 
@@ -40,13 +46,13 @@ Pega cada prompt como **primer mensaje de un chat nuevo**. Si T3code ofrece modo
 > [Bloque común]
 > Objetivo: etapa del nivel **{NIVEL}** del plan final (§3, tabla de dimensionamiento). Aplica primero los hallazgos «bloquea/corrige» de la última auditoría Argon y las entradas bloqueantes de `docs/plan-maestro/bitacora-uso.md`.
 > 1. Escribe `docs/plan-maestro/alcance-{nivel}.md` (≤ 1 página): capítulos de `temario-02-n5-n4.md` / `temario-03-n3.md` / `temario-04-n2-n1.md` → dominios en orden de prerrequisitos y utilidad, con lemas, kanji, patrones, pasajes y escucha objetivo por dominio, calculados desde `scripts/build-lexicon-pool.mjs`. Incluye los IDs `T` y campos de `temario-05-campos-tematicos.md` que correspondan.
-> 2. Por cada dominio, en orden: tablas `src/content/lexicon`, `grammar` y `texts` → `build-content-batches` → `validate-content-batches` → audio → simulador → commit → una línea en continuidad. Tamaños según D13. No escribas código por lote; si falta una capacidad, para y regístrala como bloqueo.
-> 3. Cierre del nivel: todos los IDs editoriales del nivel con disposición; métricas del nivel dentro de ±10 % del presupuesto o desvío explicado; simulador desde F hasta el final del nivel sin bloqueos; muestra de ≈ 5 lecciones en navegador; `npm run build` verde.
-> Si el contexto del chat se agota, deja el estado en `docs/estado-actual.md` y un commit; el siguiente chat con este mismo prompt continúa desde ahí. Detente al cerrar el nivel.
+> 2. Trabaja un tramo de 3–4 dominios por chat. En cada dominio: tablas `src/content/lexicon`, `grammar` y `texts` → generar → `validate-content-batches.mjs --domain {DOMINIO}` → `simulate-learner.mjs --level {NIVEL}` con snapshot sintético de niveles previos ya completados → commit y una línea en continuidad. Tamaños según D13. No escribas código por lote; si falta una capacidad, regístrala como bloqueo.
+> 3. Cierre del nivel: todos los IDs editoriales del nivel con disposición; métricas dentro de ±10 % del presupuesto o desvío explicado; simulador completo F→{NIVEL} sin bloqueos; muestra de ≈ 5 lecciones en navegador; `build:ui` y `npm run build` verdes.
+> Si el contexto se agota, cierra el commit y actualiza el estado. Retoma el siguiente tramo en otro chat; detente al terminar cada tramo y al cerrar el nivel.
 
 ## `R-GATE` — Argon, revisión de capacidades tras G1 (solo lectura)
 
-> Revisa el diff `git diff <commit-inicio-G1>..HEAD` y `docs/plan-maestro/ejecucion-g1.md` contra los criterios G1-A a G1-J del plan final y los invariantes de `AGENTS.md`. Prioriza: riesgo de pérdida o corrupción de perfiles, cambios silenciosos en Session v1 o IDs, métricas de peso/rendimiento no reproducibles, evaluadores que acepten respuestas no enseñadas y accesibilidad de teclado/foco. Entrega `docs/plan-maestro/revision-argon-g1.md`: gravedad, evidencia (ruta:línea), cambio exacto. No edites código.
+> Revisa el diff `git diff <commit-inicio-G1.1>..HEAD` y `docs/plan-maestro/ejecucion-g1.md` contra G1.1/G1.2 y los invariantes de `AGENTS.md`. Prioriza: integridad de perfiles, orden/IDs, métricas reproducibles, currículo no enseñado y accesibilidad. Entrega `docs/plan-maestro/revision-argon-g1.md`: gravedad, evidencia y cambio exacto. No edites código.
 
 ## `R-CONTENIDO` — Argon, auditoría de muestra de un nivel (solo lectura)
 

@@ -10,11 +10,13 @@ elegibilidad, frecuencia, JLPT o migración, consulta
 `docs/metodo-adaptativo-frecuencia-kanji-y-despliegue.md`. No reconstruir el motor
 por bloque.
 
-## Plan maestro y ritmo de trabajo (rige el orden de trabajo, 2026-10-19)
+## Plan maestro y ritmo de trabajo (actualizado 2026-10-20)
 
-- El orden de trabajo lo fija `docs/plan-maestro/README.md` (fases 0–10; meta
-  actual: «N5 usable de principio a fin»). Antes de actuar, identifica la fase en
-  curso y no abras la siguiente sin cumplir su salida.
+- El orden vigente del curso completo lo fija
+  `docs/plan-maestro/plan-final-curso-completo.md` (F–N1, etapas G0–G8); prevalece
+  sobre la meta anterior de cerrar N5 antes de abrir N4. Antes de actuar, identifica
+  la etapa en curso y no abras la siguiente sin cumplir su salida. El plan maestro
+  y sus reglas siguen rigiendo higiene, estados y ritmo de ejecución.
 - Clasifica cada tarea como S/M/L y aplica la verificación y documentación
   proporcionales de `docs/plan-maestro/reglas-de-ejecucion.md`. Una tarea S no
   lleva ficha, matriz, reporte ni build completo.
