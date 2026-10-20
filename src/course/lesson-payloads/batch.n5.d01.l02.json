@@ -1,0 +1,1717 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d01.l02",
+  "lessonContent": {
+    "intro": "Relaciona cada palabra con productos y lugares de compra cotidianos.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d01.konbini",
+      "form": "コンビニ",
+      "reading": "コンビニ",
+      "meaning": "tienda de conveniencia",
+      "meanings": [
+        "tienda de conveniencia",
+        "minimercado"
+      ],
+      "context": "Rótulo de una tienda de conveniencia en el mapa de un barrio.",
+      "source": "JMdict:1053280 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.pan",
+      "form": "パン",
+      "reading": "パン",
+      "meaning": "pan",
+      "meanings": [
+        "pan"
+      ],
+      "context": "Nombre del pan en una etiqueta de tienda o menú.",
+      "source": "JMdict:1103090 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.resutoran",
+      "form": "レストラン",
+      "reading": "レストラン",
+      "meaning": "restaurante",
+      "meanings": [
+        "restaurante"
+      ],
+      "context": "Rótulo de un restaurante en una guía del barrio.",
+      "source": "JMdict:1145310 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.suupaa",
+      "form": "スーパー",
+      "reading": "スーパー",
+      "meaning": "supermercado",
+      "meanings": [
+        "supermercado"
+      ],
+      "context": "Rótulo del supermercado en una ruta de compras.",
+      "source": "JMdict:1066710 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.miruku",
+      "form": "ミルク",
+      "reading": "ミルク",
+      "meaning": "leche",
+      "meanings": [
+        "leche"
+      ],
+      "context": "Etiqueta de leche en una tienda de alimentos.",
+      "source": "JMdict:1131990 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.chiizu",
+      "form": "チーズ",
+      "reading": "チーズ",
+      "meaning": "queso",
+      "meanings": [
+        "queso"
+      ],
+      "context": "Etiqueta de queso en una tienda de alimentos.",
+      "source": "JMdict:1077330 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.aisu",
+      "form": "アイス",
+      "reading": "アイス",
+      "meaning": "helado",
+      "meanings": [
+        "helado",
+        "polo de hielo"
+      ],
+      "context": "Nombre de un postre frío en un menú.",
+      "source": "JMdict:1013970 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "pat.n5.d01.long-vowel",
+      "form": "カタカナ語の長音符「ー」",
+      "reading": "かたかなごのちょうおんぷ",
+      "meaning": "El signo ー prolonga la vocal de la mora anterior en palabras escritas en katakana, como スーパー.",
+      "context": "La vocal larga de la palabra se representa con ー después de la mora que se prolonga; la forma completa se aprende con cada palabra.",
+      "source": "temario-01-fundamentos.md#F-07",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d01.konbini.meaning.guided",
+      "itemId": "word.n5.d01.konbini",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.konbini.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa コンビニ y escribe su significado.",
+      "stimulus": "コンビニ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.konbini.meaning.isolated",
+      "itemId": "word.n5.d01.konbini",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.konbini.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de コンビニ.",
+      "stimulus": "コンビニ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.konbini.meaning.context",
+      "itemId": "word.n5.d01.konbini",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.konbini.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "コンビニ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.konbini.form.gloss",
+      "itemId": "word.n5.d01.konbini",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.konbini.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "tienda de conveniencia",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.konbini.form.context",
+      "itemId": "word.n5.d01.konbini",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.konbini.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "コンビニ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.konbini.listening.word",
+      "itemId": "word.n5.d01.konbini",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.konbini.listening-comprehension",
+      "audioRef": "audio.n5.d01.konbini",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "tienda de conveniencia",
+        "minimercado"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.konbini.listening.example.ex.word.n5.d01.konbini.1",
+      "itemId": "word.n5.d01.konbini",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.konbini.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.konbini",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "tienda de conveniencia"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.pan.meaning.guided",
+      "itemId": "word.n5.d01.pan",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.pan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa パン y escribe su significado.",
+      "stimulus": "パン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.pan.meaning.isolated",
+      "itemId": "word.n5.d01.pan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.pan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de パン.",
+      "stimulus": "パン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.pan.meaning.context",
+      "itemId": "word.n5.d01.pan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.pan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "パン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.pan.form.gloss",
+      "itemId": "word.n5.d01.pan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.pan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "pan",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.pan.form.context",
+      "itemId": "word.n5.d01.pan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.pan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "パン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.pan.listening.word",
+      "itemId": "word.n5.d01.pan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.pan.listening-comprehension",
+      "audioRef": "audio.n5.d01.pan",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "pan"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.pan.listening.example.ex.word.n5.d01.pan.1",
+      "itemId": "word.n5.d01.pan",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.pan.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.pan",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "pan"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.resutoran.meaning.guided",
+      "itemId": "word.n5.d01.resutoran",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.resutoran.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa レストラン y escribe su significado.",
+      "stimulus": "レストラン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.resutoran.meaning.isolated",
+      "itemId": "word.n5.d01.resutoran",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.resutoran.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de レストラン.",
+      "stimulus": "レストラン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.resutoran.meaning.context",
+      "itemId": "word.n5.d01.resutoran",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.resutoran.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "レストラン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.resutoran.form.gloss",
+      "itemId": "word.n5.d01.resutoran",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.resutoran.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "restaurante",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.resutoran.form.context",
+      "itemId": "word.n5.d01.resutoran",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.resutoran.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "レストラン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.resutoran.listening.word",
+      "itemId": "word.n5.d01.resutoran",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.resutoran.listening-comprehension",
+      "audioRef": "audio.n5.d01.resutoran",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "restaurante"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.resutoran.listening.example.ex.word.n5.d01.resutoran.1",
+      "itemId": "word.n5.d01.resutoran",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.resutoran.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.resutoran-3",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "restaurante"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.suupaa.meaning.guided",
+      "itemId": "word.n5.d01.suupaa",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.suupaa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa スーパー y escribe su significado.",
+      "stimulus": "スーパー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.suupaa.meaning.isolated",
+      "itemId": "word.n5.d01.suupaa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.suupaa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de スーパー.",
+      "stimulus": "スーパー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.suupaa.meaning.context",
+      "itemId": "word.n5.d01.suupaa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.suupaa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "スーパー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.suupaa.form.gloss",
+      "itemId": "word.n5.d01.suupaa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.suupaa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "supermercado",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.suupaa.form.context",
+      "itemId": "word.n5.d01.suupaa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.suupaa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "スーパー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.suupaa.listening.word",
+      "itemId": "word.n5.d01.suupaa",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.suupaa.listening-comprehension",
+      "audioRef": "audio.n5.d01.suupaa",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "supermercado"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.suupaa.listening.example.ex.word.n5.d01.suupaa.1",
+      "itemId": "word.n5.d01.suupaa",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.suupaa.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.suupaa-1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "supermercado"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.miruku.meaning.guided",
+      "itemId": "word.n5.d01.miruku",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.miruku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa ミルク y escribe su significado.",
+      "stimulus": "ミルク",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.miruku.meaning.isolated",
+      "itemId": "word.n5.d01.miruku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.miruku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ミルク.",
+      "stimulus": "ミルク",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.miruku.meaning.context",
+      "itemId": "word.n5.d01.miruku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.miruku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "ミルク",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.miruku.form.gloss",
+      "itemId": "word.n5.d01.miruku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.miruku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "leche",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.miruku.form.context",
+      "itemId": "word.n5.d01.miruku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.miruku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "ミルク",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.miruku.listening.word",
+      "itemId": "word.n5.d01.miruku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.miruku.listening-comprehension",
+      "audioRef": "audio.n5.d01.miruku",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "leche"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.miruku.listening.example.ex.word.n5.d01.miruku.1",
+      "itemId": "word.n5.d01.miruku",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.miruku.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.miruku",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "leche"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.chiizu.meaning.guided",
+      "itemId": "word.n5.d01.chiizu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.chiizu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa チーズ y escribe su significado.",
+      "stimulus": "チーズ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.chiizu.meaning.isolated",
+      "itemId": "word.n5.d01.chiizu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.chiizu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de チーズ.",
+      "stimulus": "チーズ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.chiizu.meaning.context",
+      "itemId": "word.n5.d01.chiizu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.chiizu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "チーズ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.chiizu.form.gloss",
+      "itemId": "word.n5.d01.chiizu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.chiizu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "queso",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.chiizu.form.context",
+      "itemId": "word.n5.d01.chiizu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.chiizu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "チーズ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.chiizu.listening.word",
+      "itemId": "word.n5.d01.chiizu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.chiizu.listening-comprehension",
+      "audioRef": "audio.n5.d01.chiizu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "queso"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.chiizu.listening.example.ex.word.n5.d01.chiizu.1",
+      "itemId": "word.n5.d01.chiizu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.chiizu.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.chiizu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "queso"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.aisu.meaning.guided",
+      "itemId": "word.n5.d01.aisu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.aisu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa アイス y escribe su significado.",
+      "stimulus": "アイス",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.aisu.meaning.isolated",
+      "itemId": "word.n5.d01.aisu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.aisu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de アイス.",
+      "stimulus": "アイス",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.aisu.meaning.context",
+      "itemId": "word.n5.d01.aisu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.aisu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "アイス",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.aisu.form.gloss",
+      "itemId": "word.n5.d01.aisu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.aisu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "helado",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.aisu.form.context",
+      "itemId": "word.n5.d01.aisu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.aisu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "アイス",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.aisu.listening.word",
+      "itemId": "word.n5.d01.aisu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.aisu.listening-comprehension",
+      "audioRef": "audio.n5.d01.aisu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "helado",
+        "polo de hielo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.aisu.listening.example.ex.word.n5.d01.aisu.1",
+      "itemId": "word.n5.d01.aisu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.aisu.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.aisu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "helado"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d01.long-vowel.guided",
+      "itemId": "pat.n5.d01.long-vowel",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n5.d01.long-vowel.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en katakana la palabra «supermercado».",
+      "stimulus": "supermercado",
+      "acceptedAnswers": [
+        "スーパー"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d01.long-vowel.independent.1",
+      "itemId": "pat.n5.d01.long-vowel",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.long-vowel.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en katakana la palabra «taxi».",
+      "stimulus": "taxi",
+      "acceptedAnswers": [
+        "タクシー"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n5.d01.long-vowel.independent.2",
+      "itemId": "pat.n5.d01.long-vowel",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.long-vowel.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en katakana la palabra «tienda por departamentos».",
+      "stimulus": "tienda por departamentos",
+      "acceptedAnswers": [
+        "デパート"
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d01.konbini.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.konbini",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bi antes de word.n5.d01.konbini."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ko antes de word.n5.d01.konbini."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.n antes de word.n5.d01.konbini."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ni antes de word.n5.d01.konbini."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.konbini.written-form-production",
+      "itemId": "word.n5.d01.konbini",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.konbini.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de コンビニ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.konbini.listening-comprehension",
+      "itemId": "word.n5.d01.konbini",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.konbini.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de コンビニ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.pan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.pan",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.n antes de word.n5.d01.pan."
+        },
+        {
+          "objectiveId": "obj.kana.pa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pa antes de word.n5.d01.pan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.pan.written-form-production",
+      "itemId": "word.n5.d01.pan",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.pan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de パン antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.pan.listening-comprehension",
+      "itemId": "word.n5.d01.pan",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.pan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de パン antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.resutoran.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.resutoran",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.n antes de word.n5.d01.resutoran."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ra antes de word.n5.d01.resutoran."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.re antes de word.n5.d01.resutoran."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.su antes de word.n5.d01.resutoran."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.to antes de word.n5.d01.resutoran."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.resutoran.written-form-production",
+      "itemId": "word.n5.d01.resutoran",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.resutoran.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de レストラン antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.resutoran.listening-comprehension",
+      "itemId": "word.n5.d01.resutoran",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.resutoran.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de レストラン antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.suupaa.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.suupaa",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.su antes de word.n5.d01.suupaa."
+        },
+        {
+          "objectiveId": "obj.kana.pa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pa antes de word.n5.d01.suupaa."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.suupaa."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.suupaa.written-form-production",
+      "itemId": "word.n5.d01.suupaa",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.suupaa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de スーパー antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.suupaa.listening-comprehension",
+      "itemId": "word.n5.d01.suupaa",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.suupaa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de スーパー antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.miruku.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.miruku",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ku antes de word.n5.d01.miruku."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.mi antes de word.n5.d01.miruku."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ru antes de word.n5.d01.miruku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.miruku.written-form-production",
+      "itemId": "word.n5.d01.miruku",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.miruku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ミルク antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.miruku.listening-comprehension",
+      "itemId": "word.n5.d01.miruku",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.miruku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de ミルク antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.chiizu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.chiizu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.chi antes de word.n5.d01.chiizu."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zu antes de word.n5.d01.chiizu."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.chiizu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.chiizu.written-form-production",
+      "itemId": "word.n5.d01.chiizu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.chiizu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de チーズ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.chiizu.listening-comprehension",
+      "itemId": "word.n5.d01.chiizu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.chiizu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de チーズ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.aisu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.aisu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.a antes de word.n5.d01.aisu."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.i antes de word.n5.d01.aisu."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.su antes de word.n5.d01.aisu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.aisu.written-form-production",
+      "itemId": "word.n5.d01.aisu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.aisu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de アイス antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.aisu.listening-comprehension",
+      "itemId": "word.n5.d01.aisu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.aisu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de アイス antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d01.long-vowel.written-structure-retrieval",
+      "itemId": "pat.n5.d01.long-vowel",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.takushii.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d01.takushii antes de pat.n5.d01.long-vowel."
+        },
+        {
+          "objectiveId": "obj.word.n5.d01.depaato.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d01.depaato antes de pat.n5.d01.long-vowel."
+        },
+        {
+          "objectiveId": "obj.word.n5.d01.suupaa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d01.suupaa antes de pat.n5.d01.long-vowel."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d01.l02",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.4748ca416a27",
+        "title": "JMdict:1053280",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-19",
+        "claims": [
+          "Fuente declarada para コンビニ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para パン; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para レストラン; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para スーパー; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ミルク; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para チーズ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para アイス; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      },
+      {
+        "id": "source.content.d85cc7444ace",
+        "title": "temario-01-fundamentos.md#F-07",
+        "url": "temario-01-fundamentos.md#F-07",
+        "accessedAt": "2026-10-19",
+        "claims": [
+          "Referencia declarada para pat.n5.d01.long-vowel; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d01.l02.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Rótulo de una tienda de conveniencia en el mapa de un barrio.",
+          "Nombre del pan en una etiqueta de tienda o menú.",
+          "Rótulo de un restaurante en una guía del barrio.",
+          "Rótulo del supermercado en una ruta de compras."
+        ],
+        "itemIds": [
+          "word.n5.d01.konbini",
+          "word.n5.d01.pan",
+          "word.n5.d01.resutoran",
+          "word.n5.d01.suupaa"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d01.konbini.lexical-meaning-retrieval",
+          "obj.word.n5.d01.konbini.written-form-production",
+          "obj.word.n5.d01.konbini.listening-comprehension",
+          "obj.word.n5.d01.pan.lexical-meaning-retrieval",
+          "obj.word.n5.d01.pan.written-form-production",
+          "obj.word.n5.d01.pan.listening-comprehension",
+          "obj.word.n5.d01.resutoran.lexical-meaning-retrieval",
+          "obj.word.n5.d01.resutoran.written-form-production",
+          "obj.word.n5.d01.resutoran.listening-comprehension",
+          "obj.word.n5.d01.suupaa.lexical-meaning-retrieval",
+          "obj.word.n5.d01.suupaa.written-form-production",
+          "obj.word.n5.d01.suupaa.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d01.konbini.1",
+            "itemId": "word.n5.d01.konbini",
+            "context": "コンビニ",
+            "note": "tienda de conveniencia",
+            "segments": [
+              "コンビニ"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.pan.1",
+            "itemId": "word.n5.d01.pan",
+            "context": "パン",
+            "note": "pan",
+            "segments": [
+              "パン"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.resutoran.1",
+            "itemId": "word.n5.d01.resutoran",
+            "context": "レストラン",
+            "note": "restaurante",
+            "segments": [
+              "レストラン"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.suupaa.1",
+            "itemId": "word.n5.d01.suupaa",
+            "context": "スーパー",
+            "note": "supermercado",
+            "segments": [
+              "スーパー"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d01.l02.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Etiqueta de leche en una tienda de alimentos.",
+          "Etiqueta de queso en una tienda de alimentos.",
+          "Nombre de un postre frío en un menú."
+        ],
+        "itemIds": [
+          "word.n5.d01.miruku",
+          "word.n5.d01.chiizu",
+          "word.n5.d01.aisu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d01.miruku.lexical-meaning-retrieval",
+          "obj.word.n5.d01.miruku.written-form-production",
+          "obj.word.n5.d01.miruku.listening-comprehension",
+          "obj.word.n5.d01.chiizu.lexical-meaning-retrieval",
+          "obj.word.n5.d01.chiizu.written-form-production",
+          "obj.word.n5.d01.chiizu.listening-comprehension",
+          "obj.word.n5.d01.aisu.lexical-meaning-retrieval",
+          "obj.word.n5.d01.aisu.written-form-production",
+          "obj.word.n5.d01.aisu.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d01.miruku.1",
+            "itemId": "word.n5.d01.miruku",
+            "context": "ミルク",
+            "note": "leche",
+            "segments": [
+              "ミルク"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.chiizu.1",
+            "itemId": "word.n5.d01.chiizu",
+            "context": "チーズ",
+            "note": "queso",
+            "segments": [
+              "チーズ"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.aisu.1",
+            "itemId": "word.n5.d01.aisu",
+            "context": "アイス",
+            "note": "helado",
+            "segments": [
+              "アイス"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d01.l02.grammar.pat.n5.d01.long-vowel",
+        "kind": "explanation",
+        "title": "カタカナ語の長音符「ー」",
+        "paragraphs": [
+          "En muchas palabras escritas en katakana, ー indica que la vocal anterior se mantiene una mora más.",
+          "La ubicación del signo pertenece a la escritura de cada palabra: por ejemplo, タクシー y スーパー.",
+          "No se omite ー al escribir la palabra; la longitud forma parte de su lectura."
+        ],
+        "itemIds": [
+          "pat.n5.d01.long-vowel"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n5.d01.long-vowel.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n5.d01.long-vowel.1",
+            "itemId": "pat.n5.d01.long-vowel",
+            "context": "タクシー",
+            "note": "taxi",
+            "segments": [
+              "タクシー"
+            ]
+          },
+          {
+            "id": "ex.pat.n5.d01.long-vowel.2",
+            "itemId": "pat.n5.d01.long-vowel",
+            "context": "スーパー",
+            "note": "supermercado",
+            "segments": [
+              "スーパー"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

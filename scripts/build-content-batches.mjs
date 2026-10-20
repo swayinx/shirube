@@ -597,12 +597,14 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
       assert.equal(unitReview?.tasks.length, generated.objectives.length - 1, 'la escucha queda exenta de los bancos hasta que exista una plantilla de repaso compatible.');
       const globalReview = catalog.lessons.find(lesson => lesson.id === 'review.all-introduced');
       assert(generated.objectives.filter(objective => objective.dimension !== 'listening-comprehension').every(objective => globalReview.tasks.some(task => task.objectiveId === objective.id)));
-      for (const id of ['audio.fixture.coffee', 'audio.fixture.coffee.example']) mediaCatalog.resources.push({ id, kind: 'audio', status: 'planned', source: { proposal: 'fixture' }, license: null,
+      const fixtureItemIds = new Set(catalog.items.map(item => item.id));
+      const fixtureMediaCatalog = { ...mediaCatalog, resources: mediaCatalog.resources.filter(media => media.kind !== 'audio' || (media.itemIds ?? []).every(id => fixtureItemIds.has(id))) };
+      for (const id of ['audio.fixture.coffee', 'audio.fixture.coffee.example']) fixtureMediaCatalog.resources.push({ id, kind: 'audio', status: 'planned', source: { proposal: 'fixture' }, license: null,
         itemIds: ['word.fixture.5'], uses: ['listening-practice-unverified'], reviews: { asset: { status: 'pending' }, didactic: { status: 'pending' }, pronunciation: { status: 'pending' } } });
-      assert.deepEqual(mediaChecker.validateCourseReferences(catalog, mediaCatalog), []);
+      assert.deepEqual(mediaChecker.validateCourseReferences(catalog, fixtureMediaCatalog), []);
       const regeneratedReviews = reviewCatalog.buildUnitReviews(catalog.didacticUnits, catalog.lessons, catalog.objectives, catalog.items);
       assert.equal(regeneratedReviews.length, catalog.didacticUnits.length + 1);
-      const errors = coverChecker.validateSemanticCovers(catalog, projection.coverPlan, mediaCatalog.resources);
+      const errors = coverChecker.validateSemanticCovers(catalog, projection.coverPlan, fixtureMediaCatalog.resources);
       assert.deepEqual(errors, [], errors.join('\n'));
       process.stdout.write('Generador fixture: catálogo, enseñanza, repasos y destinos de portada integrados.\n');
     } finally {

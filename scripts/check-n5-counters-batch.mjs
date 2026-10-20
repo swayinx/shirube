@@ -94,10 +94,10 @@ try {
       assert.ok(modeled, `${lesson.id}/${task.id}: respuesta fuente presente en enseñanza proyectada`);
     }
   }
-  assert.equal(catalog.lessons.length, 162, '159 lecciones previas conservadas + 2 prácticas de trayecto + 1 repaso');
+  assert.deepEqual(catalog.lessons.slice(159, 162).map(lesson => lesson.id), ['lesson.n5journey.route','lesson.n5journey.route-actions','review.unit.ud.n5.journeys-action-place'], 'trayectos y su repaso conservan posiciones antes del lote siguiente');
   assert.equal(catalog.lessons[153].id, 'review.unit.ud.n5.time-agenda', 'prefijo previo append-only');
   assert.deepEqual(catalog.lessons.slice(154, 158).map(lesson => lesson.id), projectedLessons.map(lesson => lesson.id));
   assert.equal(catalog.lessons[158].id, 'review.unit.ud.n5.counters');
-  assert.deepEqual(catalog.lessons.slice(159).map(lesson => lesson.id), ['lesson.n5journey.route','lesson.n5journey.route-actions','review.unit.ud.n5.journeys-action-place']);
+  assert.deepEqual(catalog.lessons.slice(162, 166).map(lesson => lesson.id), ['batch.n5.d01.l01','batch.n5.d01.l02','batch.n5.d01.l03','review.unit.ud.n5.d01.katakana-usos'], 'el lote D01 se anexa tras el prefijo integrado');
 } finally { await server.close(); }
 console.log('N5 counters integrado: OK (4 IDs; 15 tareas; 14 objetivos únicos; 5 negativos; catálogo, kana canónico, gates y payload lazy).');

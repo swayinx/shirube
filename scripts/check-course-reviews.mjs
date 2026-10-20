@@ -20,8 +20,8 @@ try {
   assert.equal(generatedTasks.length, reviewableObjectives.length * 2, 'Cada objetivo compatible recibe una tarea por unidad y otra para el banco transversal.');
   assert.equal(new Set(generated.map(lesson => lesson.id)).size, generated.length);
   assert.equal(new Set(generatedTasks.map(task => task.id)).size, generatedTasks.length);
-  assert.deepEqual(new Set(generated.slice(0, -1).flatMap(lesson => lesson.tasks.map(task => task.objectiveId))), new Set(catalog.objectives.map(objective => objective.id)));
-  assert.deepEqual(new Set(generated.at(-1).tasks.map(task => task.objectiveId)), new Set(catalog.objectives.map(objective => objective.id)));
+  assert.deepEqual(new Set(generated.slice(0, -1).flatMap(lesson => lesson.tasks.map(task => task.objectiveId))), new Set(reviewableObjectives.map(objective => objective.id)));
+  assert.deepEqual(new Set(generated.at(-1).tasks.map(task => task.objectiveId)), new Set(reviewableObjectives.map(objective => objective.id)));
   assert.ok(generated.every(lesson => lesson.review && lesson.introducedObjectiveIds.length === 0 && !lesson.coverMediaId && !lesson.coverStatus));
   assert.ok(generatedTasks.every(task => task.mode === 'review' && task.responseSpec.input === 'keyboard'));
   assert.ok(generated.every(lesson => lesson.tasks.every(task => lesson.items.some(item => item.id === task.itemId))));
@@ -49,7 +49,7 @@ try {
   const freshOverview = reviews.reviewOverview(empty, { now: '2026-10-15T12:00:00.000Z', access: 'preview' });
   assert.equal(flatten(freshOverview.due).length, 0);
   assert.equal(flatten(freshOverview.available).length, 0, 'Una sesión vacía no presenta objetivos.');
-  assert.equal(flatten(freshOverview.blocked).length, catalog.objectives.length, 'Los objetivos no presentados aparecen bloqueados.');
+  assert.equal(flatten(freshOverview.blocked).length, reviewableObjectives.length, 'Los objetivos con tarea de repaso compatible no presentados aparecen bloqueados.');
   assert.equal(freshOverview.mixedDue, undefined);
   assert.equal(freshOverview.mixedAvailable, undefined);
   assert.equal(JSON.stringify(empty), originalEmpty, 'Consultar repasos no muta la sesión.');

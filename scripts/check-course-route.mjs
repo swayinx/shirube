@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'vite';
 
+const contentBatchArtifact = JSON.parse(await readFile(new URL('../src/course/content-batches.generated.json', import.meta.url), 'utf8'));
 const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
 try {
   const catalog = await server.ssrLoadModule('/src/course/catalog.ts');
@@ -22,7 +23,7 @@ try {
   const fresh = courseRoute(empty, access);
   const descriptions = await loadCourseDescriptions();
   const routeView = await readFile(new URL('../prototipo-ui/course-route.tsx', import.meta.url), 'utf8');
-  assert.equal(fresh.units.length, 54);
+  assert.equal(fresh.units.length, catalog.didacticUnits.length);
   assert.deepEqual(fresh.reviews.map(review => review.id), [...catalog.reviewLessonIds]);
   assert.ok(fresh.units.every(unit => unit.lessons.every(lesson => !catalog.reviewLessonIds.includes(lesson.id))));
   const n502Unit = fresh.units.find(unit => unit.unit.id === 'ud.n5.nominal.polarity');
@@ -43,7 +44,7 @@ try {
   assert.equal(fresh.units[0].editorialStatus, 'draft');
   assert.ok(fresh.units.every(unit => unit.evidenceByObjective.every(evidence => !evidence.introduced.length && !evidence.independentRecall.length && !evidence.attempts.length)));
   assert.ok(fresh.units.every(unit => unit.lessons.every(lesson => lesson.evidenceByObjective.every(evidence => !evidence.introduced.length && !evidence.independentRecall.length && !evidence.attempts.length))));
-  assert.deepEqual(fresh.units.slice(3).map(unit => unit.unit.id), [...batch.batchUnits, ...extension.kanaExtensionUnits, ...yoon.yoonEditorialSource.units, ...n5.n5NominalSource.units, ...f07.f07EditorialSource.units, ...n5Communication.n5CommunicationSource.units].map(unit => unit.id).concat('ud.n5.verb-bridge', ...f12.f12EditorialSource.units.map(unit => unit.id), 'ud.fund.hiragana.k-recovery', 'ud.fund.hiragana.k-ko-recovery', 'ud.n4.short-forms.verbs', ...n5Small.buildN5SmallBatches().units.map(unit => unit.id)), 'Las dos unidades N5 pequeñas se anexan después del prefijo existente, incluido N4.');
+  assert.deepEqual(fresh.units.slice(3).map(unit => unit.unit.id), [...batch.batchUnits, ...extension.kanaExtensionUnits, ...yoon.yoonEditorialSource.units, ...n5.n5NominalSource.units, ...f07.f07EditorialSource.units, ...n5Communication.n5CommunicationSource.units].map(unit => unit.id).concat('ud.n5.verb-bridge', ...f12.f12EditorialSource.units.map(unit => unit.id), 'ud.fund.hiragana.k-recovery', 'ud.fund.hiragana.k-ko-recovery', 'ud.n4.short-forms.verbs', ...n5Small.buildN5SmallBatches().units.map(unit => unit.id), ...contentBatchArtifact.units.map(unit => unit.id)), 'Las unidades del lote generado se anexan después del prefijo existente, incluido N4.');
   const n5VerbUnit = fresh.units.find(unit => unit.unit.id === 'ud.n5.verb-bridge');
   assert.deepEqual(n5VerbUnit?.unit.editorialIds, ['N5.07.1','N5.07.2','N5.07.3','N5.07.4','N5.08.1','N5.08.2','N5.08.3','N5.08.4','N5.08.5']);
   assert.equal(n5VerbUnit?.unit.lessons.length, 9);

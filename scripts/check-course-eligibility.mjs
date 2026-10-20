@@ -187,7 +187,10 @@ try {
   assert.equal(eligibility.learningFacts({ ...empty, attempts: [redirected] }).independentRecall.length, 0, 'El significado redirigido no acredita lectura.');
   assert.notEqual(catalog.objectives.find(objective => objective.id === 'obj.word.ai.kana-decoding').id,
     catalog.objectives.find(objective => objective.id === 'obj.word.ai.lexical-meaning-retrieval').id);
-  assert.equal(catalog.objectives.some(objective => objective.modality === 'listening'), false, 'No se infiere escucha desde lectura.');
+  const aiReadingObjective = catalog.objectives.find(objective => objective.id === 'obj.word.ai.kana-decoding');
+  assert.equal(aiReadingObjective?.modality, 'reading', 'La lectura de あい sigue siendo lectura.');
+  assert.equal(catalog.objectives.some(objective => objective.itemId === aiReadingObjective?.itemId && objective.modality === 'listening'), false,
+    'No se crea escucha para あい por inferirla desde su objetivo de lectura.');
 
   const reportLine = {
     catalog: report.counts,

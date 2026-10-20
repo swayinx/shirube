@@ -4,24 +4,34 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'vite';
 
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
-const [payloadIndex, index, numbers, time, journeys] = await Promise.all([
+const [payloadIndex, index, numbers, time, journeys, contentBatches] = await Promise.all([
   read('src/course/lesson-payloads/index.json'),
   read('src/course/n5-small-catalog-metadata.json'), read('src/course/n5-numbers-prices-batch.json'), read('src/course/n5-time-agenda-batch.json'), read('src/course/n5-journeys-action-place-batch.json'),
+  read('src/course/content-batches.generated.json'),
 ]);
 const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
 const runtimeCatalog = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
 await server.close();
 const sources = [numbers, time, journeys];
 const expectedLessons = sources.flatMap(source => source.lessons);
+const d01LessonIds = contentBatches.lessons.map(lesson => lesson.id);
+const d01UnitId = contentBatches.units[0]?.id;
 const catalogPosition = new Map(runtimeCatalog.lessons.map((lesson, position) => [lesson.id, position]));
-assert.equal(runtimeCatalog.lessons.length, 162, 'preserva 159 lecciones previas y agrega dos prácticas y un repaso');
+assert.ok(runtimeCatalog.lessons.length >= 162 + d01LessonIds.length + 1, 'conserva el prefijo integrado y agrega el piloto D01');
 assert.equal(catalogPosition.get('lesson.n4sf.past'), 142, 'el ID N4 final debe conservar su posición');
 assert.ok(expectedLessons.every(lesson => catalogPosition.get(lesson.id) >= 144), 'N5.05/N5.06 deben añadirse después del prefijo N4');
 assert.deepEqual(sources.map(source => catalogPosition.get(`review.unit.${source.units[0].id}`)), [152,153,161], 'los IDs históricos conservan su orden; el repaso del paquete nuevo se anexa al final');
-assert.deepEqual(index.learningPathLessonIds.slice(-14,-6), sources.slice(0,2).flatMap(source => source.lessons.map(lesson => lesson.id)), 'el prefijo previo N5.05/N5.06 conserva su orden');
-assert.deepEqual(index.learningPathLessonIds.slice(-6,-2), ['lesson.n5counter.n5-05-2','lesson.n5counter.n5-05-3','lesson.n5counter.n5-05-4','lesson.n5counter.n5-05-5'], 'los contadores previos conservan su posición antes del paquete nuevo');
-assert.deepEqual(index.learningPathLessonIds.slice(-2), journeys.lessons.map(lesson => lesson.id), 'trayectos se anexan al recorrido después del prefijo previo');
-assert.deepEqual(index.learningPathLessonIds.slice(-6,-2), ['lesson.n5counter.n5-05-2','lesson.n5counter.n5-05-3','lesson.n5counter.n5-05-4','lesson.n5counter.n5-05-5'], 'contadores previos permanecen antes del paquete nuevo');
+assert.deepEqual(d01LessonIds.map(id => catalogPosition.get(id)), d01LessonIds.map((_, index) => 162 + index), 'el piloto D01 se anexa después del prefijo de Session v1');
+assert.equal(catalogPosition.get(`review.unit.${d01UnitId}`), 162 + d01LessonIds.length, 'el repaso D01 sigue a sus lecciones');
+const routeIds = index.learningPathLessonIds;
+const assertRouteSequence = (ids, message) => {
+  const start = routeIds.indexOf(ids[0]);
+  assert.ok(start >= 0, `${message}: inicio ausente`);
+  assert.deepEqual(routeIds.slice(start, start + ids.length), ids, message);
+};
+for (const source of sources) assertRouteSequence(source.lessons.map(lesson => lesson.id), `${source.units[0].id}: orden del recorrido`);
+assertRouteSequence(['lesson.n5counter.n5-05-2','lesson.n5counter.n5-05-3','lesson.n5counter.n5-05-4','lesson.n5counter.n5-05-5'], 'contadores conservan su posición antes del paquete nuevo');
+assert.deepEqual(routeIds.slice(-2), journeys.lessons.map(lesson => lesson.id), 'el recorrido general previo conserva su sufijo; el piloto queda fuera de esa lista editorial');
 
 const manifestTasks = [];
 const sha256 = async path => createHash('sha256').update(await readFile(path)).digest('hex');

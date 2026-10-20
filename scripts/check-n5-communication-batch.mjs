@@ -14,6 +14,7 @@ try {
   const route = await server.ssrLoadModule('/src/course/route.ts');
   const source = batch.n5CommunicationSource;
   const authored = JSON.parse(await readFile('src/course/n5-communication-batch.json', 'utf8'));
+  const contentBatches = JSON.parse(await readFile('src/course/content-batches.generated.json', 'utf8'));
   const lessons = source.lessons;
   const tasks = lessons.flatMap(lesson => lesson.tasks);
   const hashIds = ids => createHash('sha256').update(JSON.stringify(ids)).digest('hex');
@@ -21,7 +22,7 @@ try {
   const f12ObjectiveIds = new Set(catalog.objectives.filter(objective => objective.id.startsWith('obj.pattern.f12.')).map(objective => objective.id));
   const n5UsageObjectiveIds = new Set(catalog.didacticUnits.find(unit => unit.id === 'ud.n5.verb-bridge')?.objectiveIds ?? []);
   const n4ObjectiveIds = new Set(catalog.objectives.filter(objective => objective.id.startsWith('obj.pattern.n4sf.')).map(objective => objective.id));
-  const appendedReviewObjectiveIds = new Set([...communicationObjectiveIds, ...f12ObjectiveIds, ...n5UsageObjectiveIds, ...n4ObjectiveIds]);
+  const appendedReviewObjectiveIds = new Set([...communicationObjectiveIds, ...f12ObjectiveIds, ...n5UsageObjectiveIds, ...n4ObjectiveIds, ...contentBatches.objectives.map(objective => objective.id)]);
   const legacyLessonTaskIds = catalog.lessons.slice(0,110).map(lesson => {
     const oldTaskIds = lesson.tasks.filter(task => !(task.mode === 'review' && appendedReviewObjectiveIds.has(task.objectiveId))).map(task => task.id);
     const addedReviewTaskIds = lesson.tasks.filter(task => task.mode === 'review' && appendedReviewObjectiveIds.has(task.objectiveId)).map(task => task.id);
