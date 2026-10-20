@@ -1,0 +1,1146 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d01.l08",
+  "lessonContent": {
+    "intro": "Relaciona las palabras de katakana con utensilios y aparatos de cocina.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d01.kappu",
+      "form": "カップ",
+      "reading": "カップ",
+      "meaning": "taza",
+      "meanings": [
+        "taza"
+      ],
+      "context": "Recipiente con asa que puede servir una bebida o una porción.",
+      "source": "JMdict:1037670 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.koppu",
+      "form": "コップ",
+      "reading": "コップ",
+      "meaning": "vaso",
+      "meanings": [
+        "vaso"
+      ],
+      "context": "recipiente para beber, normalmente de vidrio.",
+      "source": "JMdict:1050390 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.naifu",
+      "form": "ナイフ",
+      "reading": "ナイフ",
+      "meaning": "cuchillo",
+      "meanings": [
+        "cuchillo"
+      ],
+      "context": "utensilio con hoja para cortar.",
+      "source": "JMdict:1089890 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.supuun",
+      "form": "スプーン",
+      "reading": "スプーン",
+      "meaning": "cuchara",
+      "meanings": [
+        "cuchara"
+      ],
+      "context": "utensilio cóncavo para comer o servir.",
+      "source": "JMdict:1072590 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.oobun",
+      "form": "オーブン",
+      "reading": "オーブン",
+      "meaning": "horno",
+      "meanings": [
+        "horno"
+      ],
+      "context": "aparato cerrado para cocinar con calor.",
+      "source": "JMdict:1032930 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d01.kappu.meaning.guided",
+      "itemId": "word.n5.d01.kappu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.kappu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa カップ y escribe su significado.",
+      "stimulus": "カップ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.kappu.meaning.isolated",
+      "itemId": "word.n5.d01.kappu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.kappu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de カップ.",
+      "stimulus": "カップ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.kappu.meaning.context",
+      "itemId": "word.n5.d01.kappu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.kappu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "カップです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.kappu.form.gloss",
+      "itemId": "word.n5.d01.kappu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.kappu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "taza",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.kappu.form.context",
+      "itemId": "word.n5.d01.kappu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.kappu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "カップです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.kappu.listening.word",
+      "itemId": "word.n5.d01.kappu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.kappu.listening-comprehension",
+      "audioRef": "audio.n5.d01.kappu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "taza"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.kappu.listening.example.ex.word.n5.d01.kappu.1",
+      "itemId": "word.n5.d01.kappu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.kappu.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.kappu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es taza."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koppu.meaning.guided",
+      "itemId": "word.n5.d01.koppu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.koppu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa コップ y escribe su significado.",
+      "stimulus": "コップ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koppu.meaning.isolated",
+      "itemId": "word.n5.d01.koppu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koppu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de コップ.",
+      "stimulus": "コップ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koppu.meaning.context",
+      "itemId": "word.n5.d01.koppu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koppu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "コップです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koppu.form.gloss",
+      "itemId": "word.n5.d01.koppu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koppu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "vaso",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koppu.form.context",
+      "itemId": "word.n5.d01.koppu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koppu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "コップです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koppu.listening.word",
+      "itemId": "word.n5.d01.koppu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koppu.listening-comprehension",
+      "audioRef": "audio.n5.d01.koppu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "vaso"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.koppu.listening.example.ex.word.n5.d01.koppu.1",
+      "itemId": "word.n5.d01.koppu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.koppu.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.koppu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es vaso."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.naifu.meaning.guided",
+      "itemId": "word.n5.d01.naifu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.naifu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa ナイフ y escribe su significado.",
+      "stimulus": "ナイフ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.naifu.meaning.isolated",
+      "itemId": "word.n5.d01.naifu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.naifu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ナイフ.",
+      "stimulus": "ナイフ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.naifu.meaning.context",
+      "itemId": "word.n5.d01.naifu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.naifu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "ナイフです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.naifu.form.gloss",
+      "itemId": "word.n5.d01.naifu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.naifu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cuchillo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.naifu.form.context",
+      "itemId": "word.n5.d01.naifu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.naifu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "ナイフです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.naifu.listening.word",
+      "itemId": "word.n5.d01.naifu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.naifu.listening-comprehension",
+      "audioRef": "audio.n5.d01.naifu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cuchillo"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.naifu.listening.example.ex.word.n5.d01.naifu.1",
+      "itemId": "word.n5.d01.naifu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.naifu.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.naifu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es cuchillo."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.supuun.meaning.guided",
+      "itemId": "word.n5.d01.supuun",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.supuun.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa スプーン y escribe su significado.",
+      "stimulus": "スプーン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.supuun.meaning.isolated",
+      "itemId": "word.n5.d01.supuun",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.supuun.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de スプーン.",
+      "stimulus": "スプーン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.supuun.meaning.context",
+      "itemId": "word.n5.d01.supuun",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.supuun.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "スプーンです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.supuun.form.gloss",
+      "itemId": "word.n5.d01.supuun",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.supuun.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cuchara",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.supuun.form.context",
+      "itemId": "word.n5.d01.supuun",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.supuun.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "スプーンです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.supuun.listening.word",
+      "itemId": "word.n5.d01.supuun",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.supuun.listening-comprehension",
+      "audioRef": "audio.n5.d01.supuun",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cuchara"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.supuun.listening.example.ex.word.n5.d01.supuun.1",
+      "itemId": "word.n5.d01.supuun",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.supuun.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.supuun",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es cuchara."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.oobun.meaning.guided",
+      "itemId": "word.n5.d01.oobun",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.oobun.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa オーブン y escribe su significado.",
+      "stimulus": "オーブン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.oobun.meaning.isolated",
+      "itemId": "word.n5.d01.oobun",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.oobun.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de オーブン.",
+      "stimulus": "オーブン",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.oobun.meaning.context",
+      "itemId": "word.n5.d01.oobun",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.oobun.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "オーブンです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.oobun.form.gloss",
+      "itemId": "word.n5.d01.oobun",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.oobun.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "horno",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.oobun.form.context",
+      "itemId": "word.n5.d01.oobun",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.oobun.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "オーブンです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.oobun.listening.word",
+      "itemId": "word.n5.d01.oobun",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.oobun.listening-comprehension",
+      "audioRef": "audio.n5.d01.oobun",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "horno"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.oobun.listening.example.ex.word.n5.d01.oobun.1",
+      "itemId": "word.n5.d01.oobun",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.oobun.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.oobun",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es horno."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d01.kappu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.kappu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ka antes de word.n5.d01.kappu."
+        },
+        {
+          "objectiveId": "obj.kana.pu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pu antes de word.n5.d01.kappu."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n5.d01.kappu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.kappu.written-form-production",
+      "itemId": "word.n5.d01.kappu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.kappu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de カップ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.kappu.listening-comprehension",
+      "itemId": "word.n5.d01.kappu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.kappu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de カップ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.koppu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.koppu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ko antes de word.n5.d01.koppu."
+        },
+        {
+          "objectiveId": "obj.kana.pu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pu antes de word.n5.d01.koppu."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n5.d01.koppu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.koppu.written-form-production",
+      "itemId": "word.n5.d01.koppu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.koppu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de コップ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.koppu.listening-comprehension",
+      "itemId": "word.n5.d01.koppu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.koppu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de コップ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.naifu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.naifu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.na antes de word.n5.d01.naifu."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.i antes de word.n5.d01.naifu."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.fu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.fu antes de word.n5.d01.naifu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.naifu.written-form-production",
+      "itemId": "word.n5.d01.naifu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.naifu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ナイフ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.naifu.listening-comprehension",
+      "itemId": "word.n5.d01.naifu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.naifu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de ナイフ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.supuun.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.supuun",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.su antes de word.n5.d01.supuun."
+        },
+        {
+          "objectiveId": "obj.kana.pu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pu antes de word.n5.d01.supuun."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.n antes de word.n5.d01.supuun."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.supuun."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.supuun.written-form-production",
+      "itemId": "word.n5.d01.supuun",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.supuun.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de スプーン antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.supuun.listening-comprehension",
+      "itemId": "word.n5.d01.supuun",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.supuun.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de スプーン antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.oobun.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.oobun",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.o antes de word.n5.d01.oobun."
+        },
+        {
+          "objectiveId": "obj.kana.bu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bu antes de word.n5.d01.oobun."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.n antes de word.n5.d01.oobun."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.oobun."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.oobun.written-form-production",
+      "itemId": "word.n5.d01.oobun",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.oobun.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de オーブン antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.oobun.listening-comprehension",
+      "itemId": "word.n5.d01.oobun",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.oobun.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de オーブン antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d01.l08",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1037670",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para カップ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para コップ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ナイフ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para スプーン; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para オーブン; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d01.l08.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Recipiente con asa que puede servir una bebida o una porción.",
+          "recipiente para beber, normalmente de vidrio.",
+          "utensilio con hoja para cortar."
+        ],
+        "itemIds": [
+          "word.n5.d01.kappu",
+          "word.n5.d01.koppu",
+          "word.n5.d01.naifu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d01.kappu.lexical-meaning-retrieval",
+          "obj.word.n5.d01.kappu.written-form-production",
+          "obj.word.n5.d01.kappu.listening-comprehension",
+          "obj.word.n5.d01.koppu.lexical-meaning-retrieval",
+          "obj.word.n5.d01.koppu.written-form-production",
+          "obj.word.n5.d01.koppu.listening-comprehension",
+          "obj.word.n5.d01.naifu.lexical-meaning-retrieval",
+          "obj.word.n5.d01.naifu.written-form-production",
+          "obj.word.n5.d01.naifu.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d01.kappu.1",
+            "itemId": "word.n5.d01.kappu",
+            "context": "カップです。",
+            "note": "Es taza.",
+            "segments": [
+              "カップ",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.koppu.1",
+            "itemId": "word.n5.d01.koppu",
+            "context": "コップです。",
+            "note": "Es vaso.",
+            "segments": [
+              "コップ",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.naifu.1",
+            "itemId": "word.n5.d01.naifu",
+            "context": "ナイフです。",
+            "note": "Es cuchillo.",
+            "segments": [
+              "ナイフ",
+              "です。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d01.l08.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "utensilio cóncavo para comer o servir.",
+          "aparato cerrado para cocinar con calor."
+        ],
+        "itemIds": [
+          "word.n5.d01.supuun",
+          "word.n5.d01.oobun"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d01.supuun.lexical-meaning-retrieval",
+          "obj.word.n5.d01.supuun.written-form-production",
+          "obj.word.n5.d01.supuun.listening-comprehension",
+          "obj.word.n5.d01.oobun.lexical-meaning-retrieval",
+          "obj.word.n5.d01.oobun.written-form-production",
+          "obj.word.n5.d01.oobun.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d01.supuun.1",
+            "itemId": "word.n5.d01.supuun",
+            "context": "スプーンです。",
+            "note": "Es cuchara.",
+            "segments": [
+              "スプーン",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.oobun.1",
+            "itemId": "word.n5.d01.oobun",
+            "context": "オーブンです。",
+            "note": "Es horno.",
+            "segments": [
+              "オーブン",
+              "です。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

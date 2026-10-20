@@ -967,6 +967,60 @@
         "デパート"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d01.long-vowel.listening.pattern",
+      "itemId": "pat.n5.d01.long-vowel",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.long-vowel.listening-comprehension",
+      "audioRef": "audio.n5.d01.pattern.long-vowel",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el patrón y escribe qué expresa en español.",
+      "acceptedAnswers": [
+        "El signo ー prolonga la vocal de la mora anterior en palabras escritas en katakana, como スーパー."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d01.long-vowel.listening.example.ex.pat.n5.d01.long-vowel.1",
+      "itemId": "pat.n5.d01.long-vowel",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.long-vowel.listening-comprehension",
+      "audioRef": "audio.n5.d01.pattern.long-vowel.example.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es taxi."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n5.d01.long-vowel.listening.example.ex.pat.n5.d01.long-vowel.2",
+      "itemId": "pat.n5.d01.long-vowel",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.long-vowel.listening-comprehension",
+      "audioRef": "audio.n5.d01.pattern.long-vowel.example.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es supermercado."
+      ],
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1517,6 +1571,26 @@
         "status": "draft",
         "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
       }
+    },
+    {
+      "id": "obj.pat.n5.d01.long-vowel.listening-comprehension",
+      "itemId": "pat.n5.d01.long-vowel",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d01.long-vowel.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de カタカナ語の長音符「ー」 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1695,19 +1769,21 @@
           {
             "id": "ex.pat.n5.d01.long-vowel.1",
             "itemId": "pat.n5.d01.long-vowel",
-            "context": "タクシー",
-            "note": "taxi",
+            "context": "タクシーです。",
+            "note": "Es taxi.",
             "segments": [
-              "タクシー"
+              "タクシー",
+              "です。"
             ]
           },
           {
             "id": "ex.pat.n5.d01.long-vowel.2",
             "itemId": "pat.n5.d01.long-vowel",
-            "context": "スーパー",
-            "note": "supermercado",
+            "context": "スーパーです。",
+            "note": "Es supermercado.",
             "segments": [
-              "スーパー"
+              "スーパー",
+              "です。"
             ]
           }
         ]

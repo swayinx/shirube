@@ -28,21 +28,25 @@
       "examples": [
         {
           "id": "ex.pat.n5.d01.long-vowel.1",
-          "ja": "タクシー",
-          "reading": "タクシー",
+          "ja": "タクシーです。",
+          "reading": "タクシーです。",
           "segments": [
-            "タクシー"
+            "タクシー",
+            "です。"
           ],
-          "es": "taxi"
+          "es": "Es taxi.",
+          "audioRef": "audio.n5.d01.pattern.long-vowel.example.1"
         },
         {
           "id": "ex.pat.n5.d01.long-vowel.2",
-          "ja": "スーパー",
-          "reading": "スーパー",
+          "ja": "スーパーです。",
+          "reading": "スーパーです。",
           "segments": [
-            "スーパー"
+            "スーパー",
+            "です。"
           ],
-          "es": "supermercado"
+          "es": "Es supermercado.",
+          "audioRef": "audio.n5.d01.pattern.long-vowel.example.2"
         }
       ],
       "drills": [
@@ -108,7 +112,8 @@
       "review": {
         "status": "draft",
         "note": "Patrón original alineado con F.07.4; pendiente de revisión humana."
-      }
+      },
+      "audioRef": "audio.n5.d01.pattern.long-vowel"
     },
     {
       "id": "pat.n5.d01.sokuon",
@@ -134,21 +139,25 @@
       "examples": [
         {
           "id": "ex.pat.n5.d01.sokuon.1",
-          "ja": "チケット",
-          "reading": "チケット",
+          "ja": "チケットです。",
+          "reading": "チケットです。",
           "segments": [
-            "チケット"
+            "チケット",
+            "です。"
           ],
-          "es": "boleto o entrada"
+          "es": "Es boleto o entrada.",
+          "audioRef": "audio.n5.d01.pattern.sokuon.example.1"
         },
         {
           "id": "ex.pat.n5.d01.sokuon.2",
-          "ja": "サンドイッチ",
-          "reading": "サンドイッチ",
+          "ja": "サンドイッチです。",
+          "reading": "サンドイッチです。",
           "segments": [
-            "サンドイッチ"
+            "サンドイッチ",
+            "です。"
           ],
-          "es": "sándwich"
+          "es": "Es sándwich.",
+          "audioRef": "audio.n5.d01.pattern.sokuon.example.2"
         }
       ],
       "drills": [
@@ -214,6 +223,227 @@
       "review": {
         "status": "draft",
         "note": "Patrón original alineado con F.07.1–F.07.2; pendiente de revisión humana."
+      },
+      "audioRef": "audio.n5.d01.pattern.sokuon"
+    },
+    {
+      "id": "pat.n5.d01.nasal-n",
+      "lessonId": "batch.n5.d01.l04",
+      "editorialIds": [
+        "F.07.5"
+      ],
+      "pattern": "カタカナ語の撥音「ン」",
+      "reading": "かたかなごのはつおん",
+      "functionEs": "La mora nasal se escribe con ン dentro o al final de préstamos como コンビニ y レストラン.",
+      "structure": "En las palabras de katakana, ン ocupa una mora nasal; se conserva en la escritura aunque su realización fonética varíe según el sonido siguiente.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d01.konbini",
+        "word.n5.d01.resutoran"
+      ],
+      "explanationEs": [
+        "La letra ン se lee como una mora nasal dentro de palabras como コンビニ y レストラン.",
+        "La pronunciación puede variar por el contexto; la escritura mantiene ン."
+      ],
+      "contrastNoteEs": "No confundas ン con ソ: las formas se parecen, pero se leen y se escriben de manera distinta.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d01.nasal-n.1",
+          "ja": "コンビニです。",
+          "reading": "コンビニです。",
+          "segments": [
+            "コンビニ",
+            "です。"
+          ],
+          "es": "Es una tienda de conveniencia.",
+          "audioRef": "audio.n5.d01.pattern.nasal-n.example.1"
+        },
+        {
+          "id": "ex.pat.n5.d01.nasal-n.2",
+          "ja": "レストランです。",
+          "reading": "レストランです。",
+          "segments": [
+            "レストラン",
+            "です。"
+          ],
+          "es": "Es un restaurante.",
+          "audioRef": "audio.n5.d01.pattern.nasal-n.example.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d01.nasal-n.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en katakana «tienda de conveniencia».",
+          "stimulus": "tienda de conveniencia",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "コンビニ"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d01.nasal-n.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en katakana «restaurante».",
+          "stimulus": "restaurante",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "レストラン"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d01.nasal-n.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe la mora nasal de «computadora» en katakana.",
+          "stimulus": "パソコン",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ン"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d01.pattern.nasal-n",
+      "source": {
+        "reference": "temario-01-fundamentos.md#F-07",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y ejercicios originales alineados con F.07.5; revisión humana pendiente."
+      }
+    },
+    {
+      "id": "pat.n5.d01.katakana-yoon",
+      "lessonId": "batch.n5.d01.l07",
+      "editorialIds": [
+        "F.06.8"
+      ],
+      "pattern": "Yōon estándar en préstamos escritos en katakana",
+      "reading": "カタカナのようおん",
+      "functionEs": "Las combinaciones de katakana con ャ, ュ o ョ pequeñas representan una mora, como シャ en シャワー y ジュ en ジュース.",
+      "structure": "Una base de la fila イ seguida de ャ/ュ/ョ pequeñas se lee como una combinación; no equivale a escribir una ヤ/ユ/ヨ de tamaño normal.",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d01.shawaa",
+        "word.n5.d01.juusu"
+      ],
+      "explanationEs": [
+        "En シャワー, シャ combina シ con una ャ pequeña.",
+        "En ジュース, ジュ combina ジ con una ュ pequeña; la secuencia completa se lee por moras."
+      ],
+      "contrastNoteEs": "El tamaño pequeño de ャ/ュ/ョ forma parte de la escritura; no lo sustituyas por ヤ/ユ/ヨ grandes.",
+      "examples": [
+        {
+          "id": "ex.pat.n5.d01.katakana-yoon.1",
+          "ja": "シャワーです。",
+          "reading": "シャワーです。",
+          "segments": [
+            "シャワー",
+            "です。"
+          ],
+          "es": "Es una ducha.",
+          "audioRef": "audio.n5.d01.pattern.katakana-yoon.example.1"
+        },
+        {
+          "id": "ex.pat.n5.d01.katakana-yoon.2",
+          "ja": "ジュースです。",
+          "reading": "ジュースです。",
+          "segments": [
+            "ジュース",
+            "です。"
+          ],
+          "es": "Es un zumo.",
+          "audioRef": "audio.n5.d01.pattern.katakana-yoon.example.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n5.d01.katakana-yoon.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en katakana «ducha».",
+          "stimulus": "ducha",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "シャワー"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d01.katakana-yoon.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en katakana «zumo».",
+          "stimulus": "zumo",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ジュース"
+          ]
+        },
+        {
+          "id": "drill.pat.n5.d01.katakana-yoon.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué kana pequeña aparece en シャワー para formar el sonido «sha»?",
+          "stimulus": "シャワー",
+          "responseSpec": {
+            "language": "ja",
+            "system": "katakana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ャ"
+          ]
+        }
+      ],
+      "audioRef": "audio.n5.d01.pattern.katakana-yoon",
+      "source": {
+        "reference": "temario-01-fundamentos.md#F-06",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y ejercicios originales alineados con F.06.8; revisión humana pendiente."
       }
     }
   ]

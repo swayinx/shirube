@@ -98,7 +98,13 @@ try {
     'cover.reference.thematic.batch.n5.d01.l01',
     'cover.reference.thematic.batch.n5.d01.l02',
     'cover.reference.thematic.batch.n5.d01.l03',
-  ], 'El panorama y las tres escenas D01 llegan al recorrido del curso por ID propio.');
+    'cover.reference.thematic.batch.n5.d01.l04',
+    'cover.reference.thematic.batch.n5.d01.l05',
+    'cover.reference.thematic.batch.n5.d01.l06',
+    'cover.reference.thematic.batch.n5.d01.l07',
+    'cover.reference.thematic.batch.n5.d01.l08',
+    'cover.reference.thematic.batch.n5.d01.l09',
+  ], 'El panorama y las nueve escenas D01 llegan al recorrido del curso por ID propio.');
   for (const unit of fresh.units) {
     assert.deepEqual(unit.unit.editorialIds, [...new Set(unit.unit.parts.map(part => part.editorialId))]);
     assert.ok(unit.unit.parts.every(part => {

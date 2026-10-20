@@ -1,0 +1,1142 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d01.l05",
+  "lessonContent": {
+    "intro": "Relaciona préstamos cotidianos con actividades de tiempo libre.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d01.karaoke",
+      "form": "カラオケ",
+      "reading": "カラオケ",
+      "meaning": "karaoke",
+      "meanings": [
+        "karaoke"
+      ],
+      "context": "actividad de cantar con música grabada y letra en pantalla.",
+      "source": "JMdict:1038660 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.manga",
+      "form": "マンガ",
+      "reading": "マンガ",
+      "meaning": "manga",
+      "meanings": [
+        "manga",
+        "cómic"
+      ],
+      "context": "Palabra de origen japonés usada para cómics publicados en ese estilo.",
+      "source": "JMdict:1526920 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.piano",
+      "form": "ピアノ",
+      "reading": "ピアノ",
+      "meaning": "piano",
+      "meanings": [
+        "piano"
+      ],
+      "context": "instrumento musical de teclado.",
+      "source": "JMdict:1106400 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.petto",
+      "form": "ペット",
+      "reading": "ペット",
+      "meaning": "mascota",
+      "meanings": [
+        "mascota"
+      ],
+      "context": "animal que vive con una persona como compañía.",
+      "source": "JMdict:1120990 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.tenisu",
+      "form": "テニス",
+      "reading": "テニス",
+      "meaning": "tenis",
+      "meanings": [
+        "tenis"
+      ],
+      "context": "deporte que se juega con raqueta y pelota.",
+      "source": "JMdict:1080000 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d01.karaoke.meaning.guided",
+      "itemId": "word.n5.d01.karaoke",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.karaoke.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa カラオケ y escribe su significado.",
+      "stimulus": "カラオケ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.karaoke.meaning.isolated",
+      "itemId": "word.n5.d01.karaoke",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.karaoke.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de カラオケ.",
+      "stimulus": "カラオケ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.karaoke.meaning.context",
+      "itemId": "word.n5.d01.karaoke",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.karaoke.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "カラオケです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.karaoke.form.gloss",
+      "itemId": "word.n5.d01.karaoke",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.karaoke.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "karaoke",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.karaoke.form.context",
+      "itemId": "word.n5.d01.karaoke",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.karaoke.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "カラオケです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.karaoke.listening.word",
+      "itemId": "word.n5.d01.karaoke",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.karaoke.listening-comprehension",
+      "audioRef": "audio.n5.d01.karaoke",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "karaoke"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.karaoke.listening.example.ex.word.n5.d01.karaoke.1",
+      "itemId": "word.n5.d01.karaoke",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.karaoke.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.karaoke",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es karaoke."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.manga.meaning.guided",
+      "itemId": "word.n5.d01.manga",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.manga.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa マンガ y escribe su significado.",
+      "stimulus": "マンガ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.manga.meaning.isolated",
+      "itemId": "word.n5.d01.manga",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.manga.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de マンガ.",
+      "stimulus": "マンガ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.manga.meaning.context",
+      "itemId": "word.n5.d01.manga",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.manga.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "マンガです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.manga.form.gloss",
+      "itemId": "word.n5.d01.manga",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.manga.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "manga",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.manga.form.context",
+      "itemId": "word.n5.d01.manga",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.manga.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "マンガです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.manga.listening.word",
+      "itemId": "word.n5.d01.manga",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.manga.listening-comprehension",
+      "audioRef": "audio.n5.d01.manga",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "manga",
+        "cómic"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.manga.listening.example.ex.word.n5.d01.manga.1",
+      "itemId": "word.n5.d01.manga",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.manga.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.manga",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es manga."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.piano.meaning.guided",
+      "itemId": "word.n5.d01.piano",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.piano.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa ピアノ y escribe su significado.",
+      "stimulus": "ピアノ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.piano.meaning.isolated",
+      "itemId": "word.n5.d01.piano",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.piano.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ピアノ.",
+      "stimulus": "ピアノ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.piano.meaning.context",
+      "itemId": "word.n5.d01.piano",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.piano.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "ピアノです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.piano.form.gloss",
+      "itemId": "word.n5.d01.piano",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.piano.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "piano",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.piano.form.context",
+      "itemId": "word.n5.d01.piano",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.piano.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "ピアノです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.piano.listening.word",
+      "itemId": "word.n5.d01.piano",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.piano.listening-comprehension",
+      "audioRef": "audio.n5.d01.piano",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "piano"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.piano.listening.example.ex.word.n5.d01.piano.1",
+      "itemId": "word.n5.d01.piano",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.piano.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.piano",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es piano."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.petto.meaning.guided",
+      "itemId": "word.n5.d01.petto",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.petto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa ペット y escribe su significado.",
+      "stimulus": "ペット",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.petto.meaning.isolated",
+      "itemId": "word.n5.d01.petto",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.petto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ペット.",
+      "stimulus": "ペット",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.petto.meaning.context",
+      "itemId": "word.n5.d01.petto",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.petto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "ペットです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.petto.form.gloss",
+      "itemId": "word.n5.d01.petto",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.petto.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "mascota",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.petto.form.context",
+      "itemId": "word.n5.d01.petto",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.petto.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "ペットです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.petto.listening.word",
+      "itemId": "word.n5.d01.petto",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.petto.listening-comprehension",
+      "audioRef": "audio.n5.d01.petto",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "mascota"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.petto.listening.example.ex.word.n5.d01.petto.1",
+      "itemId": "word.n5.d01.petto",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.petto.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.petto",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es mascota."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.tenisu.meaning.guided",
+      "itemId": "word.n5.d01.tenisu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.tenisu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa テニス y escribe su significado.",
+      "stimulus": "テニス",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.tenisu.meaning.isolated",
+      "itemId": "word.n5.d01.tenisu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.tenisu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de テニス.",
+      "stimulus": "テニス",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.tenisu.meaning.context",
+      "itemId": "word.n5.d01.tenisu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.tenisu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "テニスです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.tenisu.form.gloss",
+      "itemId": "word.n5.d01.tenisu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.tenisu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "tenis",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.tenisu.form.context",
+      "itemId": "word.n5.d01.tenisu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.tenisu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "テニスです。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.tenisu.listening.word",
+      "itemId": "word.n5.d01.tenisu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.tenisu.listening-comprehension",
+      "audioRef": "audio.n5.d01.tenisu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "tenis"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.tenisu.listening.example.ex.word.n5.d01.tenisu.1",
+      "itemId": "word.n5.d01.tenisu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.tenisu.listening-comprehension",
+      "audioRef": "audio.n5.d01.example.tenisu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Es tenis."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d01.karaoke.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.karaoke",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ka antes de word.n5.d01.karaoke."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ra antes de word.n5.d01.karaoke."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.o antes de word.n5.d01.karaoke."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ke antes de word.n5.d01.karaoke."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.karaoke.written-form-production",
+      "itemId": "word.n5.d01.karaoke",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.karaoke.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de カラオケ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.karaoke.listening-comprehension",
+      "itemId": "word.n5.d01.karaoke",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.karaoke.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de カラオケ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.manga.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.manga",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ma antes de word.n5.d01.manga."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.n antes de word.n5.d01.manga."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d01.manga."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.manga.written-form-production",
+      "itemId": "word.n5.d01.manga",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.manga.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de マンガ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.manga.listening-comprehension",
+      "itemId": "word.n5.d01.manga",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.manga.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de マンガ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.piano.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.piano",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.pi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pi antes de word.n5.d01.piano."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.a antes de word.n5.d01.piano."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.no antes de word.n5.d01.piano."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.piano.written-form-production",
+      "itemId": "word.n5.d01.piano",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.piano.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ピアノ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.piano.listening-comprehension",
+      "itemId": "word.n5.d01.piano",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.piano.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de ピアノ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.petto.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.petto",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.pe.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pe antes de word.n5.d01.petto."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.to antes de word.n5.d01.petto."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n5.d01.petto."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.petto.written-form-production",
+      "itemId": "word.n5.d01.petto",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.petto.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ペット antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.petto.listening-comprehension",
+      "itemId": "word.n5.d01.petto",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.petto.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de ペット antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.tenisu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.tenisu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.te antes de word.n5.d01.tenisu."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ni antes de word.n5.d01.tenisu."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.su antes de word.n5.d01.tenisu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.tenisu.written-form-production",
+      "itemId": "word.n5.d01.tenisu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.tenisu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de テニス antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.tenisu.listening-comprehension",
+      "itemId": "word.n5.d01.tenisu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.tenisu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de テニス antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d01.l05",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1038660",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para カラオケ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para マンガ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ピアノ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ペット; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para テニス; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d01.l05.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "actividad de cantar con música grabada y letra en pantalla.",
+          "Palabra de origen japonés usada para cómics publicados en ese estilo.",
+          "instrumento musical de teclado."
+        ],
+        "itemIds": [
+          "word.n5.d01.karaoke",
+          "word.n5.d01.manga",
+          "word.n5.d01.piano"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d01.karaoke.lexical-meaning-retrieval",
+          "obj.word.n5.d01.karaoke.written-form-production",
+          "obj.word.n5.d01.karaoke.listening-comprehension",
+          "obj.word.n5.d01.manga.lexical-meaning-retrieval",
+          "obj.word.n5.d01.manga.written-form-production",
+          "obj.word.n5.d01.manga.listening-comprehension",
+          "obj.word.n5.d01.piano.lexical-meaning-retrieval",
+          "obj.word.n5.d01.piano.written-form-production",
+          "obj.word.n5.d01.piano.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d01.karaoke.1",
+            "itemId": "word.n5.d01.karaoke",
+            "context": "カラオケです。",
+            "note": "Es karaoke.",
+            "segments": [
+              "カラオケ",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.manga.1",
+            "itemId": "word.n5.d01.manga",
+            "context": "マンガです。",
+            "note": "Es manga.",
+            "segments": [
+              "マンガ",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.piano.1",
+            "itemId": "word.n5.d01.piano",
+            "context": "ピアノです。",
+            "note": "Es piano.",
+            "segments": [
+              "ピアノ",
+              "です。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d01.l05.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "animal que vive con una persona como compañía.",
+          "deporte que se juega con raqueta y pelota."
+        ],
+        "itemIds": [
+          "word.n5.d01.petto",
+          "word.n5.d01.tenisu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d01.petto.lexical-meaning-retrieval",
+          "obj.word.n5.d01.petto.written-form-production",
+          "obj.word.n5.d01.petto.listening-comprehension",
+          "obj.word.n5.d01.tenisu.lexical-meaning-retrieval",
+          "obj.word.n5.d01.tenisu.written-form-production",
+          "obj.word.n5.d01.tenisu.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d01.petto.1",
+            "itemId": "word.n5.d01.petto",
+            "context": "ペットです。",
+            "note": "Es mascota.",
+            "segments": [
+              "ペット",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.tenisu.1",
+            "itemId": "word.n5.d01.tenisu",
+            "context": "テニスです。",
+            "note": "Es tenis.",
+            "segments": [
+              "テニス",
+              "です。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
