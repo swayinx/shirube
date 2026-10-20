@@ -21,7 +21,7 @@ try {
   const objective = catalog.objectives.find(objective => objective.id === task.objectiveId);
   const oldTask = { ...task }, oldObjective = { dimension: objective.dimension, modality: objective.modality };
   try {
-    Object.assign(task, { kind: 'open-response', prompt: 'Describe la inferencia y cita evidencia.', stimulus: 'Intercambio sintético.', rubricRef: 'rubric.synthetic.v1', acceptedAnswers: undefined, responseSpec: { language: 'ja', system: 'free-text', input: 'keyboard' } });
+    Object.assign(task, { kind: 'open-response', prompt: 'Describe la inferencia y cita evidencia.', stimulus: 'Intercambio sintético.', rubricRef: 'rubric.synthetic.v1', modelAnswer: 'Una respuesta modelo.', selfCheckCriteria: ['Identifica una inferencia posible.'], acceptedAnswers: undefined, responseSpec: { language: 'ja', system: 'free-text', input: 'keyboard' } });
     Object.assign(objective, { dimension: 'inferential-comprehension', modality: 'reading' });
     assert.doesNotThrow(() => catalog.validateTaskContract(task));
     assert.equal(catalog.inputModeForResponse(task.responseSpec), 'latin', 'El modo latin deja intacta la composición IME en el conversor actual.');
@@ -29,6 +29,7 @@ try {
     assert.equal(labels.dimensionLabels[objective.dimension], 'Comprensión inferencial');
     assert.throws(() => catalog.validateTaskContract({ ...task, acceptedAnswers: ['una respuesta'] }), /Open response/);
     assert.throws(() => catalog.validateTaskContract({ ...task, rubricRef: undefined }), /Open response/);
+    assert.throws(() => catalog.validateTaskContract({ ...task, acceptedAnswers: ['respuesta'] }), /Open response/);
     assert.throws(() => catalog.validateTaskContract({ ...task, stimulus: undefined }), /Open response/, 'La respuesta abierta requiere un estímulo o escena textual.');
     assert.throws(() => catalog.validateTaskContract({ ...task, stimulus: '   ' }), /Open response/, 'El estímulo no puede estar vacío.');
 

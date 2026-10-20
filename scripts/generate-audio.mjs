@@ -21,17 +21,18 @@ async function jsonFiles(dir) {
   catch (error) { if (error.code === 'ENOENT') return []; throw error; }
 }
 
-function addReference(groups, { audioRef, transcript, itemId, level, domainId, location }) {
+function addReference(groups, { audioRef, transcript, itemId, level, domainId, location, voiceId }) {
   if (!audioRef) return;
   if (!/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(audioRef)) throw new Error(`${location}: audioRef inválido: ${audioRef}`);
   if (typeof transcript !== 'string' || !kanaOnly.test(transcript)) throw new Error(`${location}: reading debe contener solo kana y puntuación japonesa: ${JSON.stringify(transcript)}`);
   if (!/^[A-Z][A-Z0-9]*$/.test(level)) throw new Error(`${location}: level inválido: ${level}`);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(domainId)) throw new Error(`${location}: domainId no es seguro como directorio: ${domainId}`);
-  const current = groups.get(audioRef) ?? { audioRef, transcript, levels: new Set(), itemIds: new Set(), domainIds: new Set(), locations: [] };
+  const current = groups.get(audioRef) ?? { audioRef, transcript, levels: new Set(), itemIds: new Set(), domainIds: new Set(), voiceIds: new Set(), locations: [] };
   if (current.transcript !== transcript) throw new Error(`${audioRef}: se declaró con transcripciones distintas (${current.transcript} / ${transcript})`);
   current.levels.add(level);
   current.itemIds.add(itemId);
   current.domainIds.add(domainId);
+  if (voiceId) current.voiceIds.add(String(voiceId));
   current.locations.push(location);
   groups.set(audioRef, current);
 }
@@ -56,6 +57,12 @@ async function discoverReferences() {
       for (const [exampleIndex, example] of (pattern.examples ?? []).entries()) {
         addReference(groups, { audioRef: example.audioRef, transcript: example.reading, itemId: pattern.id, level: batch.level, domainId: batch.domainId, location: `${base}#/patterns/${patternIndex}/examples/${exampleIndex}/audioRef` });
       }
+    }
+  }
+  for (const file of await jsonFiles(path.join(contentRoot, 'texts'))) {
+    const batch = await readJson(file);
+    for (const passage of batch.passages ?? []) for (const [turnIndex, turn] of (passage.turns ?? []).entries()) {
+      addReference(groups, { audioRef: turn.audioRef, transcript: turn.audioText ?? turn.transcript, itemId: passage.itemId, level: batch.level, domainId: batch.domainId, voiceId: turn.voiceId, location: `src/content/texts/${path.basename(file)}#/passages/${passage.id}/turns/${turnIndex}` });
     }
   }
   const audioReferenceFiles = await jsonFiles(path.join(contentRoot, 'audio-references'));
@@ -104,6 +111,7 @@ async function discoverReferences() {
       return [...reference.levels][0];
     })(),
     domainIds: [...reference.domainIds].sort(),
+    voiceIds: [...reference.voiceIds].sort(),
     locations: [...new Set(reference.locations)].sort(),
   })).sort((left, right) => left.audioRef.localeCompare(right.audioRef));
 }
@@ -188,6 +196,12 @@ async function saveCatalog(catalog) {
 }
 
 function selectedVoice(reference, voices) {
+  if (reference.voiceIds?.length > 1) throw new Error(`${reference.audioRef}: una referencia compartida declara varias voces.`);
+  if (reference.voiceIds?.length === 1) {
+    const selected = voices.find(voice => voice.id === reference.voiceIds[0]);
+    if (!selected) throw new Error(`${reference.audioRef}: voiceId no existe en el catálogo de voces.`);
+    return selected;
+  }
   const index = createHash('sha256').update(reference.audioRef).digest()[0] % voices.length;
   return voices[index];
 }

@@ -86204,6 +86204,26 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.pat.n5.d12.integrated-reading-listening.inferential-comprehension",
+      "itemId": "pat.n5.d12.integrated-reading-listening",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d12.integrated-reading-listening.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Leer indicaciones y comparar un dato explícito antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
     }
   ],
   "lessons": [
@@ -183677,7 +183697,8 @@
       "coverMediaId": "cover.reference.thematic.batch.n5.d12.l10",
       "payloadLoading": "deferred",
       "introducedObjectiveIds": [
-        "obj.pat.n5.d12.integrated-reading-listening.written-structure-retrieval"
+        "obj.pat.n5.d12.integrated-reading-listening.written-structure-retrieval",
+        "obj.pat.n5.d12.integrated-reading-listening.inferential-comprehension"
       ],
       "coverTone": "application",
       "items": [
@@ -183856,6 +183877,92 @@
           "acceptedAnswers": [
             "A: ¿Cuál de estos dos caminos queda más cerca de la estación? B: El camino del norte queda más cerca."
           ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "text.task.n5.d12.station-route.inference",
+          "itemId": "pat.n5.d12.integrated-reading-listening",
+          "kind": "open-response",
+          "mode": "independent",
+          "objectiveId": "obj.pat.n5.d12.integrated-reading-listening.inferential-comprehension",
+          "responseSpec": {
+            "language": "ja",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Desde la entrada indicada, ¿qué recorrido lleva al puesto policial? Responde en japonés y apóyate en el texto.",
+          "stimulus": "駅前の案内所で地図をもらいます。東口から入って、右へ行きます。交番は駅の右側です。",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "東口から入って右へ行きます。交番は駅の右側です。",
+          "selfCheckCriteria": [
+            "Indica la entrada este y el giro a la derecha.",
+            "Relaciona el puesto policial con el lado derecho de la estación.",
+            "No añade un punto de partida o una ruta que el texto no menciona."
+          ],
+          "textRef": "text.n5.d12.station-route",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "text.task.n5.d12.station-route.evidence",
+          "itemId": "pat.n5.d12.integrated-reading-listening",
+          "kind": "open-response",
+          "mode": "independent",
+          "objectiveId": "obj.pat.n5.d12.integrated-reading-listening.inferential-comprehension",
+          "responseSpec": {
+            "language": "ja",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "¿Qué información del texto permite ubicar el puesto policial? Responde en japonés con una evidencia.",
+          "stimulus": "駅前の案内所で地図をもらいます。東口から入って、右へ行きます。交番は駅の右側です。",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "交番は駅の右側です。東口から入って右へ行きます。",
+          "selfCheckCriteria": [
+            "Identifica la relación espacial entre la estación y el puesto policial.",
+            "Incluye una frase del texto como evidencia pertinente.",
+            "La respuesta distingue el dato explícito de la ruta que se infiere."
+          ],
+          "textRef": "text.n5.d12.station-route",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "text.task.n5.d12.directions-dialogue.south-exit",
+          "itemId": "pat.n5.d12.integrated-reading-listening",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pat.n5.d12.integrated-reading-listening.listening-comprehension",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escucha el pasaje y escribe qué salida queda más cerca.",
+          "acceptedAnswers": [
+            "La salida sur",
+            "La salida del sur",
+            "南口"
+          ],
+          "textRef": "text.n5.d12.directions-dialogue",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "text.task.n5.d12.directions-dialogue.different-sides",
+          "itemId": "pat.n5.d12.integrated-reading-listening",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.pat.n5.d12.integrated-reading-listening.listening-comprehension",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escucha el pasaje y responde si la derecha y la izquierda son iguales.",
+          "acceptedAnswers": [
+            "No, son distintas",
+            "No son iguales",
+            "いいえ、違います"
+          ],
+          "textRef": "text.n5.d12.directions-dialogue",
           "payloadLoading": "deferred"
         }
       ]
@@ -188861,7 +188968,8 @@
         "obj.pat.n5.d12.same-different.written-structure-retrieval",
         "obj.pat.n5.d12.same-different.listening-comprehension",
         "obj.pat.n5.d12.integrated-reading-listening.written-structure-retrieval",
-        "obj.pat.n5.d12.integrated-reading-listening.listening-comprehension"
+        "obj.pat.n5.d12.integrated-reading-listening.listening-comprehension",
+        "obj.pat.n5.d12.integrated-reading-listening.inferential-comprehension"
       ],
       "payloadLoading": "deferred",
       "requirements": [
@@ -207532,7 +207640,8 @@
             "pat.n5.d12.integrated-reading-listening"
           ],
           "introducedObjectiveIds": [
-            "obj.pat.n5.d12.integrated-reading-listening.written-structure-retrieval"
+            "obj.pat.n5.d12.integrated-reading-listening.written-structure-retrieval",
+            "obj.pat.n5.d12.integrated-reading-listening.inferential-comprehension"
           ],
           "examples": [
             {

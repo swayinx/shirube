@@ -148,7 +148,7 @@ try {
     ...(coverStatus ? { coverStatus } : {}),
     itemIds: lessonItems.map(item => item.id),
     payloadLoading: 1,
-    tasks: lesson.tasks.map(({ prompt, stimulus, acceptedAnswers, responseSpec, kind, mode, ...task }) => ({
+    tasks: lesson.tasks.map(({ prompt, stimulus, acceptedAnswers, modelAnswer, selfCheckCriteria, rubricRef, responseSpec, kind, mode, ...task }) => ({
       ...task, kindIndex: taskKindIndex(kind), modeIndex: taskModeIndex(mode), responseSpecIndex: responseSpecIndex(responseSpec), payloadLoading: 'deferred',
     })),
   }));

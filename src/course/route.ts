@@ -24,6 +24,7 @@ export type RouteLesson = {
 };
 export type UnitRoute = {
   unit: DidacticUnitSummary;
+  level: string;
   editorialStatus: DidacticUnitSummary['status'];
   access: { mode: CourseAccess['access']; state: 'available'|'blocked'; eligibleLessonIds: string[]; blockedLessons: Array<{ lessonId: string; reasons: string[]; missingPrerequisites: LessonEligibility['missingPrerequisites'] }> };
   progress: { state: 'not-started'|'in-progress'|'completed'; completedLessonIds: string[]; activeLessonId?: string; pausedLessonIds: string[] };
@@ -47,7 +48,10 @@ type RouteContext = {
   recalledByObjective: Map<string, ObjectiveEvidence['independentRecall']>;
 };
 
+const routeContextCache = new WeakMap<Session, RouteContext>();
 function routeContext(session: Session): RouteContext {
+  const cached = routeContextCache.get(session);
+  if (cached) return cached;
   const facts = learningFacts(session);
   const introducedByObjective = new Map<string, ObjectiveEvidence['introduced']>();
   const recalledByObjective = new Map<string, ObjectiveEvidence['independentRecall']>();
@@ -65,13 +69,15 @@ function routeContext(session: Session): RouteContext {
     if (!task || task.itemId !== attempt.itemId || task.kind !== attempt.kind || task.mode !== attempt.mode) continue;
     add(attemptsByObjective, task.objectiveId, evaluated);
   }
-  return {
+  const context = {
     completed: new Set(session.completed),
     paused: new Set((session.pausedActivities ?? []).map(checkpoint => checkpoint.lessonId)),
     attemptsByObjective,
     introducedByObjective,
     recalledByObjective,
   };
+  routeContextCache.set(session, context);
+  return context;
 }
 
 function progressForLesson(lessonId: string, session: Session, context: RouteContext): RouteProgress {
@@ -80,12 +86,17 @@ function progressForLesson(lessonId: string, session: Session, context: RouteCon
   return context.completed.has(lessonId) ? 'completed' : 'not-started';
 }
 
+const editorialStatusCache = new Map<string, 'draft'|'published'>();
 function lessonEditorialStatus(lessonId: string): 'draft'|'published' {
+  const cached = editorialStatusCache.get(lessonId);
+  if (cached) return cached;
   const ids = objectiveIdsForLesson(lessonId);
-  return teachingPublicationIssues(lessonId).length===0 && ids.length > 0 && ids.every(id => {
+  const status = teachingPublicationIssues(lessonId).length===0 && ids.length > 0 && ids.every(id => {
     const objective = objectiveById.get(id);
     return !!objective && objectivePublicationIssues(objective).length === 0;
   }) ? 'published' : 'draft';
+  editorialStatusCache.set(lessonId, status);
+  return status;
 }
 
 function evidenceFor(objectiveIds: string[], context: RouteContext): ObjectiveEvidence[] {
@@ -132,6 +143,7 @@ function projectUnit(unit: DidacticUnitSummary, session: Session, options: Cours
   const eligibleLessonIds = projectedLessons.filter(lesson => lesson.access.eligible).map(lesson => lesson.id);
   return {
     unit,
+    level: unit.parts.map(part => part.editorialId.match(/^(F|N[1-5])\./u)?.[1]).find(Boolean) ?? 'F',
     editorialStatus: unit.status,
     access: {
       mode: options.access,

@@ -117,7 +117,7 @@ export function validateCourseReferences(course, mediaCatalog, { partialItems = 
       const refs = [...(Array.isArray(task.mediaIds) ? task.mediaIds : []), ...(typeof task.mediaId === 'string' ? [task.mediaId] : [])];
       for (const mediaId of refs) if (!mediaIds.has(mediaId)) errors.push(`task:${task.id}->mediaId:${mediaId}`);
       const objective = objectiveById.get(task.objectiveId);
-      if (objective?.dimension === 'listening-comprehension' && typeof task.audioRef !== 'string') errors.push(`task:${task.id}->audioRef: required for listening objective`);
+      if (objective?.dimension === 'listening-comprehension' && typeof task.audioRef !== 'string' && typeof task.textRef !== 'string') errors.push(`task:${task.id}->audioRef or textRef: required for listening objective`);
       if (task.audioRef) {
         const media = mediaCatalog.resources.find(candidate => candidate.id === task.audioRef);
         if (!media) errors.push(`task:${task.id}->audioRef:${task.audioRef}`);

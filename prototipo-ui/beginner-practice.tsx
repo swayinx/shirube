@@ -7,6 +7,7 @@ import { lessons as courseLessons, objectiveForTask } from '../src/course/catalo
 import { loadLessonPayload, requireLessonPayload, taskFromLessonPayload, type LessonPayload } from '../src/course/lesson-payload-contract';
 import { listeningAudioFor } from './listening-practice-audio';
 import ListeningPracticeAudio from './listening-practice-audio';
+import { textForRef } from '../src/course/texts';
 import './beginner-practice.css';
 
 type Props = {
@@ -38,8 +39,12 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,s
   const payloadTask=payload?.tasks.find(candidate=>candidate.itemId===taskInput.itemId&&candidate.objectiveId===taskInput.objectiveId&&candidate.kind===taskInput.kind),task=payload&&payloadTask&&deferred?taskFromLessonPayload(payload,taskInput):taskInput;
   const payloadItem=payload?.items.find(candidate=>candidate.id===taskInput.itemId),item=payloadItem??itemFor(task.itemId),writing=task.kind==='writing',meaning=task.kind==='meaning',shortAnswer=task.kind==='short-answer',openResponse=task.kind==='open-response',mode=inputModeForTask(task);
   const listening=objectiveForTask(task).dimension==='listening-comprehension';
+  const textPassage=textForRef(task.textRef);
+  const sequenceTracks=textPassage?.kind==='listening'?textPassage.turns?.map(turn=>listeningAudioFor(turn.audioRef,access)):undefined;
+  const completeSequence=sequenceTracks?.length&&sequenceTracks.every((entry):entry is NonNullable<typeof entry>=>!!entry)?sequenceTracks:undefined;
   const listeningAudio=listeningAudioFor(task.audioRef,access);
-  const listeningReady=!!listeningAudio&&!audioFailed&&audioHeard;
+  const playback=completeSequence?.[0]??listeningAudio;
+  const listeningReady=!!playback&&!audioFailed&&audioHeard;
   const structuredAnswer=shortAnswer&&objectiveForTask(task).dimension==='written-structure-retrieval';
   const result=session.feedback?feedbackFor(session,item,task):null;
   const introducedKanaIds=new Set([...(session.presentations??[]).flatMap(event=>event.objectiveIds),...lesson.introducedObjectiveIds]);
@@ -104,6 +109,14 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,s
       {session.feedback==='submitted-for-review'?<div className="open-response-status" role="status" aria-live="polite">
         <h2>Respuesta enviada</h2><p>Tu respuesta quedó pendiente de revisión humana. Aún no tiene evaluación.</p>
         <p className="open-response-submission"><span>Tu respuesta:</span><span lang="ja">{session.answer}</span></p>
+        <section aria-labelledby="open-response-model-title">
+          <h3 id="open-response-model-title">Respuesta modelo</h3><p lang="ja" className="open-response-model">{task.modelAnswer}</p>
+        </section>
+        <section aria-labelledby="open-response-self-check-title">
+          <h3 id="open-response-self-check-title">Criterios de la rúbrica · {task.rubricRef}</h3>
+          <ul>{task.selfCheckCriteria?.map((criterion,index)=><li key={`${index}-${criterion}`}>{criterion}</li>)}</ul>
+          <p>La autoevaluación no cambia el resultado ni registra un acierto.</p>
+        </section>
         <button ref={continueButton} type="button" className="btn btn-primary" onClick={onAdvance}>Continuar <ArrowRight size={16}/></button>
       </div>:<><div className="practice-prompt open-response-prompt" id="open-response-prompt">
         <p>{task.stimulus}</p><h2 lang="ja">{task.prompt}</h2>
@@ -131,8 +144,8 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,s
       {!result?<>
         <div className="practice-prompt" id="practice-prompt">
           <p>{task.prompt??(writing?`Escribe la palabra en ${mode==='katakana'?'katakana':'hiragana'}.`:meaning?'Escribe su significado en español.':'Escribe la lectura con letras latinas; por ejemplo, あ → a.')}</p>
-          {listening ? listeningAudio
-            ? <ListeningPracticeAudio media={listeningAudio.media} url={listeningAudio.url} onError={()=>setAudioFailed(true)} onEnded={()=>setAudioHeard(true)}/>
+          {listening ? playback
+            ? <ListeningPracticeAudio media={playback.media} url={playback.url} sequence={completeSequence} onError={()=>setAudioFailed(true)} onEnded={()=>setAudioHeard(true)}/>
             : <p className="listening-audio-status" role="status">Audio no disponible o pendiente de revisión. Esta pregunta todavía no se puede responder.</p>
             : <h2 lang={writing||shortAnswer?'es':meaning?'ja':'ja'} className={writing||meaning||shortAnswer?'meaning-stimulus':'kana-stimulus'}>{shortAnswer?japaneseAwareText(task.stimulus??item.form):task.stimulus??(writing?item.meaning:item.form)}</h2>}
           {writing&&!task.stimulus&&<span>{item.context}</span>}
@@ -168,7 +181,7 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,s
         <h2>{result.title}</h2>
         <p className="practice-expected"><span lang="ja">{item.form}</span><span>{meaning?'Significado':writing?'Forma esperada':shortAnswer?'Respuesta esperada':'Lectura esperada'}: <strong lang={shortAnswer?responseLanguageTag(task.responseSpec):writing?'ja':meaning?'es':'ja-Latn'}>{result.expected}</strong></span></p>
         <p className="practice-your-answer">Tu respuesta: <span lang={shortAnswer?responseLanguageTag(task.responseSpec):writing?'ja':meaning||result.kind==='redirected'?'es':'ja-Latn'}>{session.answer||'No lo recuerdo'}</span></p>
-        {listening&&listeningAudio?.media.transcript&&<div className="listening-transcript"><h3>Transcripción</h3><p lang="ja">{listeningAudio.media.transcript}</p></div>}
+        {listening&&(completeSequence?.length||listeningAudio?.media.transcript)&&<div className="listening-transcript"><h3>Transcripción</h3>{completeSequence?completeSequence.map((track,index)=><p key={`${index}-${track.media.id}`} lang="ja">{track.media.transcript}</p>):<p lang="ja">{listeningAudio?.media.transcript}</p>}</div>}
         <p>{result.explanation}</p><small>{result.evidenceText}</small>
         <div className="practice-actions">
           {result.outcome!=='correct'&&<button type="button" className="btn btn-outline-secondary" onClick={retry}>{result.kind==='redirected'?'Practicar la lectura':'Reintentar'}</button>}

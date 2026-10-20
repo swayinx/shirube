@@ -21,7 +21,8 @@
       "lexical-meaning-retrieval",
       "kana-structure-retrieval",
       "written-structure-retrieval",
-      "listening-comprehension"
+      "listening-comprehension",
+      "inferential-comprehension"
     ],
     "prerequisiteRelations": [
       "independent-recall",
@@ -449,6 +450,7 @@
       "Presentar word.n5.d12.mukai antes de pat.n5.d12.same-different.",
       "Presentar word.n5.d12.mukougawa antes de pat.n5.d12.same-different.",
       "Presentar word.n5.d12.ryouhou antes de pat.n5.d12.same-different.",
+      "Presentar Leer indicaciones y comparar un dato explícito antes de interpretar un pasaje asociado.",
       "La forma のみます contiene の; se requiere su recuperación independiente.",
       "La forma のみます contiene み; se requiere su recuperación independiente.",
       "La forma のみます contiene ま; se requiere su recuperación independiente.",
@@ -2787,8 +2789,8 @@
         420
       ],
       [
-        0,
-        0,
+        1,
+        1,
         421
       ],
       [
@@ -3810,6 +3812,11 @@
         0,
         0,
         625
+      ],
+      [
+        0,
+        0,
+        626
       ]
     ],
     "taskTemplates": [
@@ -3897,6 +3904,11 @@
         3,
         0,
         1
+      ],
+      [
+        4,
+        1,
+        4
       ]
     ],
     "globalReviewExcludedObjectiveIndices": [
@@ -4588,7 +4600,8 @@
       2460,
       2462,
       2464,
-      2466
+      2466,
+      2467
     ],
     "itemIds": [
       "kana.a",
@@ -8071,6 +8084,7 @@
       "obj.pat.n5.d12.same-different.listening-comprehension",
       "obj.pat.n5.d12.integrated-reading-listening.written-structure-retrieval",
       "obj.pat.n5.d12.integrated-reading-listening.listening-comprehension",
+      "obj.pat.n5.d12.integrated-reading-listening.inferential-comprehension",
       "obj.n5.verb.affirmative.nomu",
       "obj.n5.verb.affirmative.taberu",
       "obj.n5.verb.affirmative.iku",
@@ -8766,7 +8780,8 @@
       "reading",
       "writing",
       "meaning",
-      "short-answer"
+      "short-answer",
+      "open-response"
     ],
     "taskModes": [
       "guided",
@@ -9594,7 +9609,7 @@
   },
   "counts": {
     "items": 1011,
-    "objectives": 2549,
+    "objectives": 2550,
     "lessons": 288,
     "didacticUnits": 66,
     "teachingPlans": 219,

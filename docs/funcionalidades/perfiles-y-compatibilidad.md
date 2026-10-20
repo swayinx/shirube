@@ -9,6 +9,17 @@ SHA-256 `400da374e1b8abec359e3125b523f4b227e3083a79354395a933c81410282495`.
 El resultado y los límites pendientes constan en
 [`ejecucion-g1.md`](../plan-maestro/ejecucion-g1.md).
 
+**Compatibilidad G1.2 (2026-10-20):** las tablas de texto añaden `textRef` y
+metadatos de autoevaluación a `Task`; no se incrementan `Session.version`,
+`ProfileState` ni se migra el guardado anterior. `acceptedAnswers` mantiene su
+uso y sus valores en las tareas evaluables. Las tareas `open-response` nuevas lo
+omiten y registran `submitted-for-review`, excluido de recuperación independiente.
+La cola de repaso global puede resolver su ID sintético `review.all.*` contra la
+tarea local del payload solo si coinciden ítem, objetivo, tipo y referencias;
+el ID solicitado que se guarda en Session v1 permanece igual. La ruta por nivel
+es presentación de catálogo y no añade preferencias al perfil. `check:reviews`,
+`check:review-session` y `check:profiles` pasan sin reescribir sesiones previas.
+
 - **Finalidad y estado:** Implementación local inicial. Perfiles aislados para la
   app del curso, con migración conservadora de la sesión de la UI. Sin autenticación
   remota ni sincronización.
