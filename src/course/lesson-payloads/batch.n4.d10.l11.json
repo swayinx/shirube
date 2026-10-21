@@ -28,15 +28,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d10.inference-listening.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué indicio lleva a la conclusión?",
-      "stimulus": "外で音がしました。だれか来たらしいです。",
+      "prompt": "Forma dos oraciones: se oyó un sonido afuera y parece que alguien llegó; usa らしい.",
+      "stimulus": "外で音がしました。 / 誰か来たらしいです。",
       "acceptedAnswers": [
-        "Se oyó un sonido afuera.",
-        "El sonido afuera."
+        "そとでおとがしましただれかきたらしいです"
       ],
       "payloadLoading": "deferred"
     },
@@ -47,15 +46,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d10.inference-listening.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué pasó probablemente durante la noche?",
-      "stimulus": "道がぬれています。夜に雨が降ったようです。",
+      "prompt": "Infiere con ようです que parece haber llovido durante la noche.",
+      "stimulus": "道がぬれている / 夜に雨が降った → ようです",
       "acceptedAnswers": [
-        "Probablemente llovió.",
-        "Parece que llovió por la noche."
+        "みちがぬれていますよるにあめがふったようです"
       ],
       "payloadLoading": "deferred"
     },
@@ -66,15 +64,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d10.inference-listening.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿La persona afirma conocer el oficio o lo infiere por su aspecto?",
-      "stimulus": "あの人は先生みたいです。",
+      "prompt": "Compara a esa persona con un docente usando みたいです.",
+      "stimulus": "あの人 / 先生 / みたいです",
       "acceptedAnswers": [
-        "Lo infiere; parece docente.",
-        "Lo infiere por lo que observa."
+        "あのひとはせんせいみたいです"
       ],
       "payloadLoading": "deferred"
     },
