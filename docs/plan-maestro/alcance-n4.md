@@ -1,22 +1,20 @@
 # Alcance N4 — G3
 
-**Pool:** `node scripts/build-lexicon-pool.mjs --check` (2026-10-20): 5.187 candidatos N4; no son requisitos JLPT. Orden N4.01→.40 por prerrequisito/utilidad. **D13:** 12×62 = 744 lemas (−0,8 % de 750), 90–110 patrones, 30 pasajes, 60 tareas auditivas independientes y ~130 lecciones; 5–7 lemas/lección. R/L = lecturas/diálogos; tareas con `audioRef` se cuentan aparte.
+Orden de prerrequisitos y utilidad (N4.01→.40; [temario](../../temario-02-n5-n4.md)). `node scripts/build-lexicon-pool.mjs --check`: 5.187 candidatos N4; L confirma 62/62 lemas del dominio dentro del pool. K = ideogramas distintos en sus formas; se solapan entre dominios y no acreditan dominio. R/L = pasajes de lectura/escucha; la meta de escucha cuenta tareas independientes. Campos T según [temario-05](../../temario-05-campos-tematicos.md); IDs abreviados comparten prefijo `T`.
 
-**Campos T** ([temario-05](../../temario-05-campos-tematicos.md)): T.01 identidad; .02 relaciones; .03 medidas; .04 vivienda; .05 alimentación; .06 consumo; .07 viajes; .08 salud; .09 seguridad; .10 educación; .11 trabajo; .12 servicios; .13 ocio; .14 patrimonio; .15 ambiente; .16 tecnología; .17 actualidad; .18 emociones; .19 variación social; .20 léxico.
+| Dominio · capítulos | Pool; K; lemas muestra | Patrones centrales | Pasajes R/L; tareas auditivas | T · campos |
+|---|---|---|---|---|
+| D01 · .01–.03 | L62; K70 安危規; 安全・危険 | P10: llana; Vて (secuencia/pedido/permiso/prohibición); deber | 3R+2L; 9 | .04.3 averías; .09.1–.2 peligro/señales; .11.2 instrucciones; .15.4 residuos; .19.2 convivencia |
+| D02 · .04–.06 | L62; K71 経験旅; 経験・旅 | P10: experiencia/lista; deseo; plan/decisión/volición | 3R+2L; 9 | .01.4 trayectoria; .02.2 visitas; .07.6 destinos; .10.2–.3 estudio/cursos; .18.3 decisiones |
+| D03 · .07–.09 | L62; K82 技術世; 技術・世話 | P10: potencial; favores; んです; causa/petición | 3R+2L; 9 | .02.3 favores; .10.2 dificultades; .11.2 solicitudes; .18.6 causalidad; .19.5 registro; .20.5 colocaciones |
+| D04 · .10–.12 | L62; K80 例特一; 特に・一方 | P8: conexiones/contraste; relativas; comparación | 3R+1L; 4 | .03.2 tiempo; .06.2 comparación; .14.2 exposiciones; .20.1 significado/.4 polisemia/.8 lecturas kanji |
+| D05 · .13–.16 | L62; K91 意外一; 考え方・台風 | P8: condicionales; consejo; apariencia/conjetura/cita | 3R+1L; 4 | .08.1 síntomas; .09.1 peligro; .15.1 clima; .17.1 fuente/cronología; .18.1 emoción/.6 causalidad |
+| D06 · .17–.20 | L62; K69 通知中; 通知・中止 | P8: pasiva/causativa; orden/prohibición; aviso | 3R+1L; 4 | .09.2 señales; .11.2 instrucciones/permiso; .13.3 reglas; .19.2 costumbres |
+| D07 · .21–.24 | L62; K83 申受付; 受付・住所 | P7: honorífico/humilde; favores; atención | 1R; 3 | .08.2 consulta/farmacia; .11.5 clientes/cortesía; .12.1–.3 mostrador/envíos/documentos; .19.1 tratamientos |
+| D08 · .25–.26 | L62; K73 着駅前; 着く・途中 | P7: secuencia/tiempo; simultaneidad; preparar/cerrar | 1R; 3 | .04.3 averías; .07.1–.3 transporte/ruta/alojamiento; .09.6 barrio; .10.2 objetivos; .12.2 servicios |
+| D09 · .27–.30 | L62; K61 変新十; 変・十分 | P7: cambio; grado/facilidad; transitividad; nominales/preguntas/indefinidos | 1R; 3 | .04.2 rutinas; .16.1–.3 dispositivo/acceso/configuración; .18.1/.3 emoción/decisión; .20.1/.4/.5/.8 significado/polisemia/colocación/kanji |
+| D10 · .31–.34 | L62; K79 皆音光; 用意・理由 | P7: evidencia/conjetura; posibilidad; tiempo; propósito/conectores | 1R; 4 | .03.2/.4 tiempo/intervalos; .15.5 conservación; .17.1/.8 fuente/hecho/opinión; .18.6 causalidad |
+| D11 · .35–.38 | L62; K82 趣味柔; 趣味・柔道 | P7: deseo; inicio/continuidad; estado/trayectoria/hábito | 1R; 4 | .01.5 personalidad/cambios; .02.3 preferencias/planes; .13.1 aficiones; .18.1/.3 deseo/motivación |
+| D12 · .39–.40 | L62; K88 嬢宅存; お嬢さん・承知 | P7: petición deferente; permiso; registro e integración | 1R; 4 | .11.5 clientes/cortesía; .12.1–.3 ventanilla/documentos/citas; .19.1/.5 tratamientos/estatus/registro; .20.7 frecuencia/registro |
 
-| Dominio / capítulos [temario-02](../../temario-02-n5-n4.md) | Lemas del pool [kanji en forma] | Patrones | Pasajes; tareas de escucha; T |
-|---|---|---|---|
-| D01 .01.3–.6/.02–.03 normas | 安全・規則・家事・水道・故障 [+5: 計・研・究・堂・力] | て; deber/permiso/prohibición | 3R/2L; 9; .04/.09/.10/.11/.15/.19 |
-| D02 .04–.06 experiencia | 経験・旅・計画・入学・試験 [+4: 験・体・以・足] | たこと/たり; deseo/volición | 3R/2L; 9; .01/.02/.07/.10/.13/.14/.18 |
-| D03 .07–.09 capacidad/favores | 技術・学力・原因・関係・世話 [+2: 知・主] | potencial, dar/recibir, んです, causa | 3R/2L; 9; .02/.08/.10/.11/.12/.18/.19/.20 |
-| D04 .10–.12 conexión/relato | 特に・東京・正しい・小鳥 [+5: 特・洋・京・正・鳥] | enlaces, けど, relativas, より | 3R/1L; 4; .03/.06/.14/.20 |
-| D05 .13–.16 condición | 工事・死者・寝坊・痩せる・私立・走者・凄い [+7: 工・死・坊・痩・私・走・凄] | たら/なら, consejo, conjetura/cita | 3R/1L; 4; .08/.09/.11/.15/.17/.18 |
-| D06 .17–.20 voces | 通知・中止・開始・通行止め [+0 nuevo] | pasiva/causativa; orden/prohibición | 3R/1L; 4; .09/.11/.12/.13/.19 |
-| D07 .21–.24 servicios | 受付・利用・住所・届ける [住・用・届] | honorífico/humilde; dar/recibir | 1R/0L; 3; .04/.07/.08/.10/.11/.12/.19 |
-| D08 .25–.26 integración | 62 lemas del pool: 着く・途中・景色・天気予報・海岸・写真・毎週・乗り物・回る; 73 kanji distintos (29 nuevos vs. D01–D07) | 7: てから, 前/後, ながら, てしまう, ておく, lectura y escucha integradas | 1R/0L; 3 tareas auditivas independientes; .04/.05/.06/.07/.08/.09/.10/.11/.12 |
-| D09 .27–.30 cambio/nominalización/preguntas/indefinidos | 62 lemas; p. ej. 変・新しい・十分・起きる・足りる・勉強・気持ち・決める・喜ぶ・怖い・動作・残念. 61 kanji en formas, 26 nuevos vs. D01–D08 | 7: く/になる; く/にする; すぎる/やすい/にくい; てみる/おく/しまう + pares trans/intrans y ている; の/こと; か/かどうか; indefinidos+polaridad | 1R/0L; 3 tareas auditivas independientes; .04/.06/.16/.18/.20 |
-| D10 .31–.34 propósito | 用意・調べる・理由・直す [用・意・調・理] | そうだ, ために, tiempo relativo, concesión | 1R/0L; 4; .03/.07/.15/.17/.18 |
-| D11 .35–.38 hábito | 続ける・最近・楽しみ・気分 [続・近・楽・気] | deseo atribuido, continuidad, cambio | 1R/0L; 4; .01/.02/.10/.13/.18 |
-| D12 .39–.40 deferencia | 申し上げる・承知・知らせる・必要 [申・上・承・知・必・要] | petición deferente, permiso, integración | 1R/0L; 4; .11/.12/.19/.20 |
-
-**Corte D01–D09 (2026-10-20):** `build-lexicon-pool.mjs --check` confirma 5.187 candidatos; D09 coincide en 62/62 lemas. N4: 558/744 lemas, 79 patrones, 21 lecturas/9 escuchas (30/30 pasajes), 48/60 tareas auditivas y 101/130 lecciones. Proyección D10–D12: 186 lemas, ~91 patrones, 33 pasajes (+10 %), 60 tareas y 134 lecciones (+3,1 %), dentro de ±10 %. Las formas del curso contienen 169/169 caracteres candidatos N4; esto no acredita dominio. Hay 176/244 IDs N4 `partial-in-demo` y 68 `planned`, todos con disposición. Los 3 clips D09 siguen `planned` por VOICEVOX offline; `bitacora-uso.md` no existe.
+**Cierre medido (`metrics.mjs`, 2026-10-21):** 744 lemas (−0,8 % de 750), 100 patrones, 134 lecciones + 13 repasos (+3,1 % vs. ≈130), 24R+9E=33 pasajes (+10 %, límite D13) y 60/60 tareas auditivas. Los nueve pasajes de escucha añaden contexto a la meta de tareas. Los 244 IDs N4 tienen disposición: 242 `partial-in-demo`; N4.03.6 y N4.07.6 `planned`. Simulación F→N4 completa sin bloqueos. Los 75 refs N4 siguen `planned` por VOICEVOX offline; no hay audio reproducible ni revisión humana acreditada.
