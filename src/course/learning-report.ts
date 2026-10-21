@@ -1,7 +1,7 @@
 import {didacticUnits,lessons,objectives,type Modality,type ObjectiveDimension} from './catalog-runtime';
 import {evidenceForObjectives} from './evidence';
 import {learningFacts} from './eligibility';
-import {evaluateAttempt,independent,type Session} from './session';
+import {evaluateAttempt,evidenceRevisionMatches,evidenceRevisionOf,independent,type Session} from './session';
 import {modalityLabels} from './labels';
 
 export type LearningFilter={unitId?:string;partId?:string;modality?:Modality;objectiveId?:string};
@@ -36,12 +36,13 @@ export function learningReport(session:Session,filter:LearningFilter={}){
     const objectiveId=attempt.objectiveId??entry?.task.objectiveId;
     const objective=objectiveId?objectiveById.get(objectiveId):undefined;
     if(!entry||entry.task.itemId!==attempt.itemId||!objective||!selected.has(objective.id))return[];
-    const key=`${attempt.lessonId}\u0000${attempt.taskId}\u0000${attempt.round}`;
+    const evidenceCurrent=evidenceRevisionMatches(attempt,entry.task);
+    const key=`${attempt.lessonId}\u0000${attempt.taskId}\u0000${evidenceRevisionOf(attempt)}\u0000${attempt.round}`;
     const firstForTaskRound=!first.has(key);first.add(key);
     const evaluated=evaluateAttempt(attempt);
     const support:AttemptSupport=attempt.correction?'corrected':attempt.mode==='guided'?'guided':attempt.assisted?'helped':'none';
-    return[{attempt,evaluated,index,objective,lesson:entry.lesson,unit:didacticUnits.find(unit=>unit.id===objective.unitId)!,support,firstForTaskRound,
-      includedInRate:firstForTaskRound&&independent(evaluated)&&evaluated.outcome!=='redirected'&&evaluated.outcome!=='submitted-for-review'&&evaluated.diagnosis!=='target-mismatch'}];
+    return[{attempt,evaluated,index,objective,lesson:entry.lesson,unit:didacticUnits.find(unit=>unit.id===objective.unitId)!,support,firstForTaskRound,evidenceCurrent,
+      includedInRate:evidenceCurrent&&firstForTaskRound&&independent(evaluated)&&evaluated.outcome!=='redirected'&&evaluated.outcome!=='submitted-for-review'&&evaluated.diagnosis!=='target-mismatch'}];
   });
   const rows=evidenceForObjectives([...selected],session);
   const facts=learningFacts(session);

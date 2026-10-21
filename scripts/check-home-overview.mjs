@@ -44,6 +44,17 @@ try {
   assert.equal(ready.candidates.every(({availability})=>availability.eligible),true);
   assert.equal(ready.candidates.some(({lesson})=>lesson.review),false,'Un repaso no se sugiere antes de presentar sus palabras.');
 
+  const revisedSource=runtimeCatalog.lessons.flatMap(lesson=>lesson.tasks.map(task=>({lesson,task})))
+    .find(({lesson,task})=>!lesson.review&&task.evidenceRevision===2&&task.mode==='independent'&&task.kind==='short-answer');
+  assert.ok(revisedSource,'Inicio tiene disponible una tarea versionada para el fixture.');
+  const versionedAttempt={id:'overview-obsolete-revision',at:'2026-10-15T12:00:00.000Z',lessonId:revisedSource.lesson.id,
+    taskId:revisedSource.task.id,itemId:revisedSource.task.itemId,objectiveId:revisedSource.task.objectiveId,kind:revisedSource.task.kind,
+    mode:revisedSource.task.mode,answer:'respuesta',outcome:'correct',assisted:false,correction:false,round:0};
+  const obsoleteOverview=courseOverview({...empty,attempts:[versionedAttempt]});
+  assert.equal(obsoleteOverview.counts.independentCorrectAttempts,0,'Inicio no atribuye al estímulo actual un acierto de la revisión anterior.');
+  const currentOverview=courseOverview({...empty,attempts:[{...versionedAttempt,id:'overview-current-revision',evidenceRevision:2}]});
+  assert.equal(currentOverview.counts.independentCorrectAttempts,1,'Inicio conserva el conteo del acierto con revisión vigente.');
+
   const failed=engine.recordAnswer({...presented,taskIndex:independentTasks[0].index,answer:'respuesta incorrecta'});
   const nextAfterFailure=courseOverview({...failed,feedback:null,phase:'complete',completed:[catalog.lessons[0].id]});
   assert.equal(nextAfterFailure.next.kind,'learn','Un fallo conserva evidencia pendiente sin bloquear otros contenidos elegibles.');
@@ -63,5 +74,5 @@ try {
     runtimeCatalog.lessons[0].title='Título de catálogo modificado en fixture';
     assert.equal(courseOverview(empty).target.title,runtimeCatalog.lessons[0].title);
   } finally {runtimeCatalog.lessons[0].title=title;}
-  console.log('OK: Inicio deriva catálogo/evidencia, conserva sesión/legado, separa apoyo de recuperación, explica bloqueos y respeta publicación.');
+  console.log('OK: Inicio deriva catálogo/evidencia, conserva sesión/legado, filtra aciertos de revisiones antiguas, separa apoyo de recuperación, explica bloqueos y respeta publicación.');
 } finally {await server.close();}

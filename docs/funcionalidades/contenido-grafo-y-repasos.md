@@ -1016,9 +1016,11 @@ como recuperación independiente actual.
 tupla compacta de tarea; el índice pasa a esquema 9. `src/course/catalog-runtime.ts`
 lo restaura en el catálogo eager. `taskFromLessonPayload` compara la revisión
 normalizada del payload y del runtime y falla explícitamente ante una
-discordancia. `recordAnswer` persiste la revisión recibida. `evidence.ts` conserva
-la comparación de historial y `eligibility.ts` aplica la misma regla antes de
-emitir hechos de recuperación para prerrequisitos.
+discordancia. `recordAnswer` persiste la revisión recibida. La comparación
+compartida `evidenceRevisionMatches` en `session.ts` rige `evidence.ts`,
+`eligibility.ts`, `reviews.ts`, `learning-report.ts` y `overview.ts`: ningún
+consumidor atribuye una respuesta de revisión anterior como recuperación de la
+tarea actual.
 
 **Cómo modificar y efecto en datos anteriores.** Cambiar la tabla o proyección
 responsable, no los payloads generados a mano; ejecutar
@@ -1030,9 +1032,14 @@ revisión 2. No se reescriben perfiles ni se inventa evidencia.
 **Comprobaciones y límites.** `check:lesson-payloads` contrasta fuente, runtime,
 payload e hidratación para las **1.095 tareas versionadas**; incluye rechazo de
 revisiones discordantes. `check:unit-evidence` separa un intento antiguo sin
-revisión de uno nuevo y verifica lo que `recordAnswer` guarda.
-`check:eligibility` confirma que solo la revisión actual habilita el hecho de
-recuperación. También pasan `check:content-batches`, `check:n4-catalog-metadata`,
-`typecheck` y `npm run build`; el build mide **69.126/204.800 bytes gzip** de
-entrada. La reauditoría Sol 6.1 sobre el nuevo SHA queda pendiente; G3 sigue
-abierto y N3 no inicia.
+revisión de uno nuevo y verifica lo que `recordAnswer` guarda. `check:eligibility`
+confirma que solo la revisión actual habilita el hecho de recuperación;
+`check:reviews` que el historial antiguo no resuelve un fallo vigente;
+`check:learning-report` que la primera respuesta se calcula por revisión;
+`check:home` que Inicio excluye el acierto obsoleto. También pasan `typecheck`,
+`build:ui` y `npm run build`; la entrada mide **69.123/204.800 bytes gzip**. Los
+fixtures son sintéticos y no leen ni alteran perfiles. Chromium headless navegó
+a `/#historial` y encontró «MI APRENDIZAJE», «Tu evidencia» y «Registro de
+respuestas». El snapshot de T3 Preview agotó dos veces 15 s; se completó el
+recorrido con Chromium local. G3 sigue abierto hasta la nueva auditoría Sol 6.1;
+la [continuidad](../continuidad-y-orden.md) registra el alcance.
