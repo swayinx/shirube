@@ -499,14 +499,17 @@ D08-D12 sin respuestas; `npm run build:ui` y `npm run build` pasan. Se ajustó
 `check-course-teaching.mjs` para reconocer los dos IDs legacy N4 por su prefijo
 estable y no confundirlos con lecciones generadas D01.
 
-**Bloqueo `SIM-SNAPSHOT-01`.** El requisito por dominio pide simular N4 con un
-snapshot sintético de niveles previos completados. El script actual solo ofrece
-`--level N4`: comienza en `freshSession()` y recorre desde F, por lo que no puede
-probar esa variante. La corrida completa F→N4 sí pasa, pero no sustituye esta
-evidencia específica. La implementación de soporte debe ser una tarea de
-capacidad separada, sin cambios de código por lote; repetir entonces las
-simulaciones por dominio. No iniciar G4 hasta resolver el bloqueo. Otros límites:
-75 refs N4 de audio `planned`, revisión humana y 185 portadas para G8. [Alcance](../plan-maestro/alcance-n4.md) · [estado](../estado-actual.md).
+**`SIM-SNAPSHOT-01` resuelto como capacidad compartida.** En `--level N4`, el
+simulador conserva la ruta F→N4; antes de N4 exige que F/N5 estén completados,
+clona el estado sintético, lo valida con `decodeSession` y comprueba que conserva
+lecciones y objetivos presentados. Continúa N4 desde ese snapshot Session v1.
+La salida informa niveles y lecciones incluidos. La corrida actual: 351 lecciones,
+9.949 respuestas cerradas correctas, 96 abiertas sin calificación, 66 omisiones
+de audio con motivo y 0 bloqueos sin motivo; el snapshot previo contiene 217
+lecciones F/N5. La fixture es efímera, no un perfil ni uso real; Session v1 y
+datos previos no cambian. `ejecucion-sim-snapshot.md` registra contrato y
+comprobaciones. Límites: 75 refs N4 de audio `planned`, revisión humana y 185
+portadas para G8. [Alcance](../plan-maestro/alcance-n4.md) · [estado](../estado-actual.md).
 
 ## Diseño recomendado para Shirube
 
