@@ -187,7 +187,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "暖房について話します。",
+      "stimulus": "寒い日は、暖房をつけて部屋を暖めます。",
       "payloadLoading": "deferred"
     },
     {
@@ -217,7 +217,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "暖房について話します。",
+      "stimulus": "寒い日は、暖房をつけて部屋を暖めます。",
       "payloadLoading": "deferred"
     },
     {
@@ -262,7 +262,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "冷房について話します。",
+      "stimulus": "暑い日は、冷房をつけて部屋を冷やします。",
       "payloadLoading": "deferred"
     },
     {
@@ -292,7 +292,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "冷房について話します。",
+      "stimulus": "暑い日は、冷房をつけて部屋を冷やします。",
       "payloadLoading": "deferred"
     },
     {
@@ -412,7 +412,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "コンセントについて話します。",
+      "stimulus": "コンセントからプラグを抜いてください。",
       "payloadLoading": "deferred"
     },
     {
@@ -442,7 +442,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "コンセントについて話します。",
+      "stimulus": "コンセントからプラグを抜いてください。",
       "payloadLoading": "deferred"
     },
     {
@@ -487,7 +487,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "スイッチについて話します。",
+      "stimulus": "部屋を出る前に、スイッチを切りました。",
       "payloadLoading": "deferred"
     },
     {
@@ -517,7 +517,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "スイッチについて話します。",
+      "stimulus": "部屋を出る前に、スイッチを切りました。",
       "payloadLoading": "deferred"
     },
     {
@@ -562,7 +562,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "片付けるについて話します。",
+      "stimulus": "使った道具を、元の場所に片付けました。",
       "payloadLoading": "deferred"
     },
     {
@@ -592,7 +592,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "片付けるについて話します。",
+      "stimulus": "使った道具を、元の場所に片付けました。",
       "payloadLoading": "deferred"
     },
     {
@@ -637,7 +637,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "捨てるについて話します。",
+      "stimulus": "古い新聞を、紙のごみ箱に捨てました。",
       "payloadLoading": "deferred"
     },
     {
@@ -667,7 +667,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "捨てるについて話します。",
+      "stimulus": "古い新聞を、紙のごみ箱に捨てました。",
       "payloadLoading": "deferred"
     },
     {
@@ -1522,21 +1522,23 @@
           {
             "id": "ex.word.n4.d01.danbou.1",
             "itemId": "word.n4.d01.danbou",
-            "context": "暖房について話します。",
-            "note": "Hablamos sobre «calefacción».",
+            "context": "寒い日は、暖房をつけて部屋を暖めます。",
+            "note": "En los días fríos enciendo la calefacción para calentar la habitación.",
             "segments": [
+              "寒い日は、",
               "暖房",
-              "について話します。"
+              "をつけて部屋を暖めます。"
             ]
           },
           {
             "id": "ex.word.n4.d01.reibou.1",
             "itemId": "word.n4.d01.reibou",
-            "context": "冷房について話します。",
-            "note": "Hablamos sobre «aire acondicionado».",
+            "context": "暑い日は、冷房をつけて部屋を冷やします。",
+            "note": "En los días calurosos enciendo el aire acondicionado para enfriar la habitación.",
             "segments": [
+              "暑い日は、",
               "冷房",
-              "について話します。"
+              "をつけて部屋を冷やします。"
             ]
           },
           {
@@ -1553,11 +1555,11 @@
           {
             "id": "ex.word.n4.d01.konsento.1",
             "itemId": "word.n4.d01.konsento",
-            "context": "コンセントについて話します。",
-            "note": "Hablamos sobre «enchufe».",
+            "context": "コンセントからプラグを抜いてください。",
+            "note": "Desenchufa el conector de la toma de corriente, por favor.",
             "segments": [
               "コンセント",
-              "について話します。"
+              "からプラグを抜いてください。"
             ]
           }
         ]
@@ -1588,31 +1590,34 @@
           {
             "id": "ex.word.n4.d01.suitchi.1",
             "itemId": "word.n4.d01.suitchi",
-            "context": "スイッチについて話します。",
-            "note": "Hablamos sobre «interruptor».",
+            "context": "部屋を出る前に、スイッチを切りました。",
+            "note": "Apagué el interruptor antes de salir de la habitación.",
             "segments": [
+              "部屋を出る前に、",
               "スイッチ",
-              "について話します。"
+              "を切りました。"
             ]
           },
           {
             "id": "ex.word.n4.d01.katazukeru.1",
             "itemId": "word.n4.d01.katazukeru",
-            "context": "片付けるについて話します。",
-            "note": "Hablamos sobre «ordenar».",
+            "context": "使った道具を、元の場所に片付けました。",
+            "note": "Guardé las herramientas en su sitio después de usarlas.",
             "segments": [
-              "片付ける",
-              "について話します。"
+              "使った道具を、元の場所に",
+              "片付け",
+              "ました。"
             ]
           },
           {
             "id": "ex.word.n4.d01.suteru.1",
             "itemId": "word.n4.d01.suteru",
-            "context": "捨てるについて話します。",
-            "note": "Hablamos sobre «desechar».",
+            "context": "古い新聞を、紙のごみ箱に捨てました。",
+            "note": "Tiré el periódico viejo al contenedor de papel.",
             "segments": [
-              "捨てる",
-              "について話します。"
+              "古い新聞を、紙のごみ箱に",
+              "捨て",
+              "ました。"
             ]
           }
         ]

@@ -198,7 +198,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "自室について話します。",
+      "stimulus": "自室で、静かに本を読みます。",
       "payloadLoading": "deferred"
     },
     {
@@ -228,7 +228,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "自室について話します。",
+      "stimulus": "自室で、静かに本を読みます。",
       "payloadLoading": "deferred"
     },
     {
@@ -273,7 +273,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "空間について話します。",
+      "stimulus": "この空間は広いので、子どもが遊べます。",
       "payloadLoading": "deferred"
     },
     {
@@ -303,7 +303,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "空間について話します。",
+      "stimulus": "この空間は広いので、子どもが遊べます。",
       "payloadLoading": "deferred"
     },
     {
@@ -348,7 +348,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "会議室について話します。",
+      "stimulus": "会議室は二階にあります。",
       "payloadLoading": "deferred"
     },
     {
@@ -378,7 +378,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "会議室について話します。",
+      "stimulus": "会議室は二階にあります。",
       "payloadLoading": "deferred"
     },
     {
@@ -552,7 +552,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "食堂について話します。",
+      "stimulus": "昼休みに、食堂で昼ご飯を食べます。",
       "payloadLoading": "deferred"
     },
     {
@@ -582,7 +582,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "食堂について話します。",
+      "stimulus": "昼休みに、食堂で昼ご飯を食べます。",
       "payloadLoading": "deferred"
     },
     {
@@ -633,7 +633,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "食堂について話します。",
+      "stimulus": "昼休みに、食堂で昼ご飯を食べます。",
       "acceptedAnswers": [
         "しょくどう"
       ],
@@ -681,7 +681,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "「屋外」という言葉を練習します。",
+      "stimulus": "天気がいいので、屋外で昼ご飯を食べます。",
       "payloadLoading": "deferred"
     },
     {
@@ -711,7 +711,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "「屋外」という言葉を練習します。",
+      "stimulus": "天気がいいので、屋外で昼ご飯を食べます。",
       "payloadLoading": "deferred"
     },
     {
@@ -756,7 +756,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "「野外」という言葉を練習します。",
+      "stimulus": "夏休みに、野外でキャンプをしました。",
       "payloadLoading": "deferred"
     },
     {
@@ -786,7 +786,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "「野外」という言葉を練習します。",
+      "stimulus": "夏休みに、野外でキャンプをしました。",
       "payloadLoading": "deferred"
     },
     {
@@ -931,6 +931,12 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.n antes de word.n4.d01.kuukan."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.kono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.kono antes de word.n4.d01.kuukan."
         }
       ],
       "review": {
@@ -1433,31 +1439,32 @@
           {
             "id": "ex.word.n4.d01.jishitsu.1",
             "itemId": "word.n4.d01.jishitsu",
-            "context": "自室について話します。",
-            "note": "Hablamos sobre «habitación propia».",
+            "context": "自室で、静かに本を読みます。",
+            "note": "Leo en silencio en mi propia habitación.",
             "segments": [
               "自室",
-              "について話します。"
+              "で、静かに本を読みます。"
             ]
           },
           {
             "id": "ex.word.n4.d01.kuukan.1",
             "itemId": "word.n4.d01.kuukan",
-            "context": "空間について話します。",
-            "note": "Hablamos sobre «espacio».",
+            "context": "この空間は広いので、子どもが遊べます。",
+            "note": "Este espacio es amplio, así que los niños pueden jugar.",
             "segments": [
+              "この",
               "空間",
-              "について話します。"
+              "は広いので、子どもが遊べます。"
             ]
           },
           {
             "id": "ex.word.n4.d01.kaigishitsu.1",
             "itemId": "word.n4.d01.kaigishitsu",
-            "context": "会議室について話します。",
-            "note": "Hablamos sobre «sala de reuniones».",
+            "context": "会議室は二階にあります。",
+            "note": "La sala de reuniones está en el segundo piso.",
             "segments": [
               "会議室",
-              "について話します。"
+              "は二階にあります。"
             ]
           },
           {
@@ -1499,31 +1506,34 @@
           {
             "id": "ex.word.n4.d01.shokudou.1",
             "itemId": "word.n4.d01.shokudou",
-            "context": "食堂について話します。",
-            "note": "Hablamos sobre «comedor».",
+            "context": "昼休みに、食堂で昼ご飯を食べます。",
+            "note": "Almuerzo en el comedor durante el descanso del mediodía.",
             "segments": [
+              "昼休みに、",
               "食堂",
-              "について話します。"
+              "で昼ご飯を食べます。"
             ]
           },
           {
             "id": "ex.word.n4.d01.okugai.1",
             "itemId": "word.n4.d01.okugai",
-            "context": "「屋外」という言葉を練習します。",
-            "note": "Practico la expresión «exterior».",
+            "context": "天気がいいので、屋外で昼ご飯を食べます。",
+            "note": "Como hace buen tiempo, almorzaré al aire libre.",
             "segments": [
+              "天気がいいので、",
               "屋外",
-              "「」という言葉を練習します。"
+              "で昼ご飯を食べます。"
             ]
           },
           {
             "id": "ex.word.n4.d01.yagai.1",
             "itemId": "word.n4.d01.yagai",
-            "context": "「野外」という言葉を練習します。",
-            "note": "Practico la expresión «campo abierto».",
+            "context": "夏休みに、野外でキャンプをしました。",
+            "note": "En las vacaciones de verano acampé al aire libre.",
             "segments": [
+              "夏休みに、",
               "野外",
-              "「」という言葉を練習します。"
+              "でキャンプをしました。"
             ]
           }
         ]

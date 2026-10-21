@@ -196,7 +196,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "家電について話します。",
+      "stimulus": "家電を買う前に、値段を調べます。",
       "payloadLoading": "deferred"
     },
     {
@@ -226,7 +226,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "家電について話します。",
+      "stimulus": "家電を買う前に、値段を調べます。",
       "payloadLoading": "deferred"
     },
     {
@@ -271,7 +271,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "家計について話します。",
+      "stimulus": "毎月、家計を見て、使うお金を決めます。",
       "payloadLoading": "deferred"
     },
     {
@@ -301,7 +301,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "家計について話します。",
+      "stimulus": "毎月、家計を見て、使うお金を決めます。",
       "payloadLoading": "deferred"
     },
     {
@@ -352,7 +352,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "家計について話します。",
+      "stimulus": "毎月、家計を見て、使うお金を決めます。",
       "acceptedAnswers": [
         "かけい"
       ],
@@ -400,7 +400,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "家屋について話します。",
+      "stimulus": "この家屋は、百年以上前に建てられました。",
       "payloadLoading": "deferred"
     },
     {
@@ -430,7 +430,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "家屋について話します。",
+      "stimulus": "この家屋は、百年以上前に建てられました。",
       "payloadLoading": "deferred"
     },
     {
@@ -475,7 +475,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "家人について話します。",
+      "stimulus": "家人が帰る前に、夕食を用意しました。",
       "payloadLoading": "deferred"
     },
     {
@@ -505,7 +505,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "家人について話します。",
+      "stimulus": "家人が帰る前に、夕食を用意しました。",
       "payloadLoading": "deferred"
     },
     {
@@ -550,7 +550,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "「留守」という言葉を練習します。",
+      "stimulus": "家族が留守の間、犬の世話をしました。",
       "payloadLoading": "deferred"
     },
     {
@@ -580,7 +580,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "「留守」という言葉を練習します。",
+      "stimulus": "家族が留守の間、犬の世話をしました。",
       "payloadLoading": "deferred"
     },
     {
@@ -625,7 +625,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "一家について話します。",
+      "stimulus": "一家は同じ町に住んでいます。",
       "payloadLoading": "deferred"
     },
     {
@@ -655,7 +655,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "一家について話します。",
+      "stimulus": "一家は同じ町に住んでいます。",
       "payloadLoading": "deferred"
     },
     {
@@ -700,7 +700,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "一室について話します。",
+      "stimulus": "ホテルの一室を予約しました。",
       "payloadLoading": "deferred"
     },
     {
@@ -730,7 +730,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "一室について話します。",
+      "stimulus": "ホテルの一室を予約しました。",
       "payloadLoading": "deferred"
     },
     {
@@ -950,6 +950,12 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ku antes de word.n4.d01.kaoku."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.kono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.kono antes de word.n4.d01.kaoku."
         }
       ],
       "review": {
@@ -1462,41 +1468,43 @@
           {
             "id": "ex.word.n4.d01.kaden.1",
             "itemId": "word.n4.d01.kaden",
-            "context": "家電について話します。",
-            "note": "Hablamos sobre «electrodomésticos».",
+            "context": "家電を買う前に、値段を調べます。",
+            "note": "Antes de comprar electrodomésticos, averiguo el precio.",
             "segments": [
               "家電",
-              "について話します。"
+              "を買う前に、値段を調べます。"
             ]
           },
           {
             "id": "ex.word.n4.d01.kakei.1",
             "itemId": "word.n4.d01.kakei",
-            "context": "家計について話します。",
-            "note": "Hablamos sobre «presupuesto del hogar».",
+            "context": "毎月、家計を見て、使うお金を決めます。",
+            "note": "Cada mes reviso el presupuesto familiar y decido cuánto gastar.",
             "segments": [
+              "毎月、",
               "家計",
-              "について話します。"
+              "を見て、使うお金を決めます。"
             ]
           },
           {
             "id": "ex.word.n4.d01.kaoku.1",
             "itemId": "word.n4.d01.kaoku",
-            "context": "家屋について話します。",
-            "note": "Hablamos sobre «vivienda».",
+            "context": "この家屋は、百年以上前に建てられました。",
+            "note": "Esta vivienda fue construida hace más de cien años.",
             "segments": [
+              "この",
               "家屋",
-              "について話します。"
+              "は、百年以上前に建てられました。"
             ]
           },
           {
             "id": "ex.word.n4.d01.kajin.1",
             "itemId": "word.n4.d01.kajin",
-            "context": "家人について話します。",
-            "note": "Hablamos sobre «miembro del hogar».",
+            "context": "家人が帰る前に、夕食を用意しました。",
+            "note": "Preparé la cena antes de que volviera mi familia.",
             "segments": [
               "家人",
-              "について話します。"
+              "が帰る前に、夕食を用意しました。"
             ]
           }
         ]
@@ -1527,31 +1535,33 @@
           {
             "id": "ex.word.n4.d01.rusu.1",
             "itemId": "word.n4.d01.rusu",
-            "context": "「留守」という言葉を練習します。",
-            "note": "Practico la expresión «ausencia de casa».",
+            "context": "家族が留守の間、犬の世話をしました。",
+            "note": "Cuidé al perro mientras mi familia estaba fuera.",
             "segments": [
+              "家族が",
               "留守",
-              "「」という言葉を練習します。"
+              "の間、犬の世話をしました。"
             ]
           },
           {
             "id": "ex.word.n4.d01.ikka.1",
             "itemId": "word.n4.d01.ikka",
-            "context": "一家について話します。",
-            "note": "Hablamos sobre «familia».",
+            "context": "一家は同じ町に住んでいます。",
+            "note": "Toda la familia vive en el mismo pueblo.",
             "segments": [
               "一家",
-              "について話します。"
+              "は同じ町に住んでいます。"
             ]
           },
           {
             "id": "ex.word.n4.d01.isshitsu.1",
             "itemId": "word.n4.d01.isshitsu",
-            "context": "一室について話します。",
-            "note": "Hablamos sobre «una habitación».",
+            "context": "ホテルの一室を予約しました。",
+            "note": "Reservé una habitación del hotel.",
             "segments": [
+              "ホテルの",
               "一室",
-              "について話します。"
+              "を予約しました。"
             ]
           }
         ]

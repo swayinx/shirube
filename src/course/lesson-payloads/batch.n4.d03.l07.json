@@ -196,7 +196,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "物語るについて話します。",
+      "stimulus": "その表情が、うれしい気持ちを物語っています。",
       "payloadLoading": "deferred"
     },
     {
@@ -226,7 +226,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "物語るについて話します。",
+      "stimulus": "その表情が、うれしい気持ちを物語っています。",
       "payloadLoading": "deferred"
     },
     {
@@ -346,7 +346,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "訳について話します。",
+      "stimulus": "時間に遅れたのには、訳があります。",
       "payloadLoading": "deferred"
     },
     {
@@ -376,7 +376,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "訳について話します。",
+      "stimulus": "時間に遅れたのには、訳があります。",
       "payloadLoading": "deferred"
     },
     {
@@ -421,7 +421,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "道理について話します。",
+      "stimulus": "彼の説明は、道理に合っています。",
       "payloadLoading": "deferred"
     },
     {
@@ -451,7 +451,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "道理について話します。",
+      "stimulus": "彼の説明は、道理に合っています。",
       "payloadLoading": "deferred"
     },
     {
@@ -496,7 +496,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "「不注意」という言葉を練習します。",
+      "stimulus": "私の不注意で、コップを割ってしまいました。",
       "payloadLoading": "deferred"
     },
     {
@@ -526,7 +526,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "「不注意」という言葉を練習します。",
+      "stimulus": "私の不注意で、コップを割ってしまいました。",
       "payloadLoading": "deferred"
     },
     {
@@ -646,7 +646,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "「不親切」という言葉を練習します。",
+      "stimulus": "その店員は不親切で、質問に答えてくれませんでした。",
       "payloadLoading": "deferred"
     },
     {
@@ -676,7 +676,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "「不親切」という言葉を練習します。",
+      "stimulus": "その店員は不親切で、質問に答えてくれませんでした。",
       "payloadLoading": "deferred"
     },
     {
@@ -1575,11 +1575,12 @@
           {
             "id": "ex.word.n4.d03.monogataru.1",
             "itemId": "word.n4.d03.monogataru",
-            "context": "物語るについて話します。",
-            "note": "Hablamos sobre «relatar».",
+            "context": "その表情が、うれしい気持ちを物語っています。",
+            "note": "Su expresión cuenta lo feliz que se siente.",
             "segments": [
-              "物語る",
-              "について話します。"
+              "その表情が、うれしい気持ちを",
+              "物語って",
+              "います。"
             ]
           },
           {
@@ -1595,21 +1596,23 @@
           {
             "id": "ex.word.n4.d03.wake.1",
             "itemId": "word.n4.d03.wake",
-            "context": "訳について話します。",
-            "note": "Hablamos sobre «motivo».",
+            "context": "時間に遅れたのには、訳があります。",
+            "note": "Hay una razón por la que llegué tarde.",
             "segments": [
+              "時間に遅れたのには、",
               "訳",
-              "について話します。"
+              "があります。"
             ]
           },
           {
             "id": "ex.word.n4.d03.douri.1",
             "itemId": "word.n4.d03.douri",
-            "context": "道理について話します。",
-            "note": "Hablamos sobre «lógica».",
+            "context": "彼の説明は、道理に合っています。",
+            "note": "Su explicación es lógica.",
             "segments": [
+              "彼の説明は、",
               "道理",
-              "について話します。"
+              "に合っています。"
             ]
           }
         ]
@@ -1640,11 +1643,12 @@
           {
             "id": "ex.word.n4.d03.fuchuui.1",
             "itemId": "word.n4.d03.fuchuui",
-            "context": "「不注意」という言葉を練習します。",
-            "note": "Practico la expresión «descuido».",
+            "context": "私の不注意で、コップを割ってしまいました。",
+            "note": "Por mi descuido, rompí un vaso.",
             "segments": [
+              "私の",
               "不注意",
-              "「」という言葉を練習します。"
+              "で、コップを割ってしまいました。"
             ]
           },
           {
@@ -1660,11 +1664,12 @@
           {
             "id": "ex.word.n4.d03.fushinsetsu.1",
             "itemId": "word.n4.d03.fushinsetsu",
-            "context": "「不親切」という言葉を練習します。",
-            "note": "Practico la expresión «falta de amabilidad».",
+            "context": "その店員は不親切で、質問に答えてくれませんでした。",
+            "note": "Ese empleado fue poco amable y no respondió mi pregunta.",
             "segments": [
+              "その店員は",
               "不親切",
-              "「」という言葉を練習します。"
+              "で、質問に答えてくれませんでした。"
             ]
           }
         ]

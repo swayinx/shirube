@@ -196,7 +196,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "技術について話します。",
+      "stimulus": "この技術を使うと、時間を短くできます。",
       "payloadLoading": "deferred"
     },
     {
@@ -226,7 +226,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "技術について話します。",
+      "stimulus": "この技術を使うと、時間を短くできます。",
       "payloadLoading": "deferred"
     },
     {
@@ -271,7 +271,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "世話について話します。",
+      "stimulus": "旅行中、友だちに犬の世話を頼みました。",
       "payloadLoading": "deferred"
     },
     {
@@ -301,7 +301,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "世話について話します。",
+      "stimulus": "旅行中、友だちに犬の世話を頼みました。",
       "payloadLoading": "deferred"
     },
     {
@@ -346,7 +346,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "原因について話します。",
+      "stimulus": "電車が遅れた原因を、駅員に聞きました。",
       "payloadLoading": "deferred"
     },
     {
@@ -376,7 +376,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "原因について話します。",
+      "stimulus": "電車が遅れた原因を、駅員に聞きました。",
       "payloadLoading": "deferred"
     },
     {
@@ -421,7 +421,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "関係について話します。",
+      "stimulus": "この話は、私の仕事と関係があります。",
       "payloadLoading": "deferred"
     },
     {
@@ -451,7 +451,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "関係について話します。",
+      "stimulus": "この話は、私の仕事と関係があります。",
       "payloadLoading": "deferred"
     },
     {
@@ -496,7 +496,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "気分について話します。",
+      "stimulus": "少し休んだら、気分がよくなりました。",
       "payloadLoading": "deferred"
     },
     {
@@ -526,7 +526,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "気分について話します。",
+      "stimulus": "少し休んだら、気分がよくなりました。",
       "payloadLoading": "deferred"
     },
     {
@@ -571,7 +571,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "紹介について話します。",
+      "stimulus": "友だちが、新しい先生を紹介してくれました。",
       "payloadLoading": "deferred"
     },
     {
@@ -601,7 +601,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "紹介について話します。",
+      "stimulus": "友だちが、新しい先生を紹介してくれました。",
       "payloadLoading": "deferred"
     },
     {
@@ -646,7 +646,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "伝えるについて話します。",
+      "stimulus": "予定が変わったことを、先生に伝えました。",
       "payloadLoading": "deferred"
     },
     {
@@ -676,7 +676,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "伝えるについて話します。",
+      "stimulus": "予定が変わったことを、先生に伝えました。",
       "payloadLoading": "deferred"
     },
     {
@@ -760,6 +760,12 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.tsu antes de word.n4.d03.gijutsu."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.kono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.kono antes de word.n4.d03.gijutsu."
         }
       ],
       "review": {
@@ -1273,41 +1279,45 @@
           {
             "id": "ex.word.n4.d03.gijutsu.1",
             "itemId": "word.n4.d03.gijutsu",
-            "context": "技術について話します。",
-            "note": "Hablamos sobre «técnica».",
+            "context": "この技術を使うと、時間を短くできます。",
+            "note": "Con esta técnica se puede reducir el tiempo.",
             "segments": [
+              "この",
               "技術",
-              "について話します。"
+              "を使うと、時間を短くできます。"
             ]
           },
           {
             "id": "ex.word.n4.d03.sewa.1",
             "itemId": "word.n4.d03.sewa",
-            "context": "世話について話します。",
-            "note": "Hablamos sobre «cuidado».",
+            "context": "旅行中、友だちに犬の世話を頼みました。",
+            "note": "Durante el viaje, le pedí a una amistad que cuidara al perro.",
             "segments": [
+              "旅行中、友だちに犬の",
               "世話",
-              "について話します。"
+              "を頼みました。"
             ]
           },
           {
             "id": "ex.word.n4.d03.gen-in.1",
             "itemId": "word.n4.d03.gen-in",
-            "context": "原因について話します。",
-            "note": "Hablamos sobre «causa».",
+            "context": "電車が遅れた原因を、駅員に聞きました。",
+            "note": "Le pregunté al personal de la estación por la causa del retraso del tren.",
             "segments": [
+              "電車が遅れた",
               "原因",
-              "について話します。"
+              "を、駅員に聞きました。"
             ]
           },
           {
             "id": "ex.word.n4.d03.kankei.1",
             "itemId": "word.n4.d03.kankei",
-            "context": "関係について話します。",
-            "note": "Hablamos sobre «relación».",
+            "context": "この話は、私の仕事と関係があります。",
+            "note": "Este asunto está relacionado con mi trabajo.",
             "segments": [
+              "この話は、私の仕事と",
               "関係",
-              "について話します。"
+              "があります。"
             ]
           }
         ]
@@ -1338,31 +1348,34 @@
           {
             "id": "ex.word.n4.d03.kibun.1",
             "itemId": "word.n4.d03.kibun",
-            "context": "気分について話します。",
-            "note": "Hablamos sobre «estado de ánimo».",
+            "context": "少し休んだら、気分がよくなりました。",
+            "note": "Después de descansar un poco, me sentí mejor.",
             "segments": [
+              "少し休んだら、",
               "気分",
-              "について話します。"
+              "がよくなりました。"
             ]
           },
           {
             "id": "ex.word.n4.d03.shoukai.1",
             "itemId": "word.n4.d03.shoukai",
-            "context": "紹介について話します。",
-            "note": "Hablamos sobre «presentación».",
+            "context": "友だちが、新しい先生を紹介してくれました。",
+            "note": "Una amistad me presentó a una profesora nueva.",
             "segments": [
+              "友だちが、新しい先生を",
               "紹介",
-              "について話します。"
+              "してくれました。"
             ]
           },
           {
             "id": "ex.word.n4.d03.tsutaeru.1",
             "itemId": "word.n4.d03.tsutaeru",
-            "context": "伝えるについて話します。",
-            "note": "Hablamos sobre «transmitir».",
+            "context": "予定が変わったことを、先生に伝えました。",
+            "note": "Le comuniqué a la profesora que el plan había cambiado.",
             "segments": [
-              "伝える",
-              "について話します。"
+              "予定が変わったことを、先生に",
+              "伝え",
+              "ました。"
             ]
           }
         ]
