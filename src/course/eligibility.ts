@@ -49,7 +49,8 @@ export function learningFacts(session: Session): LearningFacts {
   for (const { attempt, outcome } of evaluatedAttempts(session)) {
     if (outcome !== 'correct' || !independent(attempt)) continue;
     const task = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
-    if (task && (task.itemId !== attempt.itemId || task.kind !== attempt.kind || task.mode !== attempt.mode)) continue;
+    if (task && (task.itemId !== attempt.itemId || task.kind !== attempt.kind || task.mode !== attempt.mode
+      || (attempt.evidenceRevision ?? 1) !== (task.evidenceRevision ?? 1))) continue;
     const objective = task && task.itemId === attempt.itemId && objectiveById.get(attempt.objectiveId ?? task.objectiveId);
     if (objective) independentRecall.push({ objectiveId: objective.id, modality: objective.modality, lessonId: attempt.lessonId, attemptId: attempt.id, at: attempt.at });
   }

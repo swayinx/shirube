@@ -26,6 +26,21 @@ try {
 
   const empty = sessionApi.freshSession();
   assert.equal(eligibility.learningFacts(empty).introduced.length, 0, 'La sesión nueva no fabrica presentaciones.');
+  const versionedTask = runtimeCatalog.lessons.flatMap(lesson => lesson.tasks.map(task => ({ lesson, task })))
+    .find(value => value.task.evidenceRevision === 2);
+  assert.ok(versionedTask, 'el catálogo compacto conserva una revisión de evidencia actualizada.');
+  const versionedAttempt = (id, evidenceRevision) => ({
+    id, at: '2026-01-01T00:00:00.000Z', lessonId: versionedTask.lesson.id, taskId: versionedTask.task.id,
+    itemId: versionedTask.task.itemId, objectiveId: versionedTask.task.objectiveId, kind: versionedTask.task.kind,
+    mode: versionedTask.task.mode, answer: 'fixture', outcome: 'correct', assisted: false, correction: false, round: 1,
+    ...(evidenceRevision === undefined ? {} : { evidenceRevision }),
+  });
+  const legacyRevisionFacts = eligibility.learningFacts({ ...sessionApi.freshSession(), attempts: [versionedAttempt('legacy-revision', undefined)] });
+  const currentRevisionFacts = eligibility.learningFacts({ ...sessionApi.freshSession(), attempts: [versionedAttempt('current-revision', 2)] });
+  assert.equal(legacyRevisionFacts.independentRecall.some(fact => fact.attemptId === 'legacy-revision'), false,
+    'un intento histórico sin revisión no habilita prerrequisitos de una tarea revisada.');
+  assert.equal(currentRevisionFacts.independentRecall.some(fact => fact.attemptId === 'current-revision'), true,
+    'un intento con la revisión vigente sí habilita su hecho de recuperación independiente.');
   const vowels = eligibility.eligibilityForLesson('demo.vowels', empty, { access: 'preview' });
   assert.equal(vowels.eligible, true);
   assert.equal(vowels.newObjectiveIds.length, 5);
@@ -201,7 +216,7 @@ try {
     cycles: report.prerequisiteCycles.length,
     references: report.missingReferences.length,
     learningPath: pathReport.valid,
-    checks: ['fresh-access', 'draft-publication-gate', 'audio-publication-gates', 'approved-review-publication-gate', 'active-published-block', 'human-readable-resume', 'review-introduction-gate', 'presentation-roundtrip', 'duplicate-presentation-rejected', 'legacy-no-date', 'declared-introductions', 'final-review-intro-coverage', 'assistance-excluded', 'partial-word-applications', 'redirected-meaning-excluded'],
+    checks: ['fresh-access', 'draft-publication-gate', 'audio-publication-gates', 'approved-review-publication-gate', 'active-published-block', 'human-readable-resume', 'review-introduction-gate', 'presentation-roundtrip', 'duplicate-presentation-rejected', 'legacy-no-date', 'declared-introductions', 'final-review-intro-coverage', 'assistance-excluded', 'evidence-revision', 'partial-word-applications', 'redirected-meaning-excluded'],
   };
   process.stdout.write(`${JSON.stringify(reportLine, null, 2)}\n`);
 } finally {

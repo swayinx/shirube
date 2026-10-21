@@ -49,6 +49,26 @@ try {
   assert.equal(versionedObjective.helped, 1, 'el intento previo se conserva como práctica con apoyo al cambiar la evidencia.');
   assert.equal(versionedObjective.total, 1, 'solo la revisión vigente entra en el denominador independiente.');
   assert.equal(versionedObjective.correct, 1);
+  const legacyVersionedAttempt = attempt(versionedContextTask);
+  delete legacyVersionedAttempt.evidenceRevision;
+  const legacyVersionedRows = evidenceForObjectives([versionedContextTask.task.objectiveId], sessionWith(legacyVersionedAttempt));
+  const legacyVersionedObjective = legacyVersionedRows.flatMap(row => row.objectives).find(row => row.objectiveId === versionedContextTask.task.objectiveId);
+  assert.deepEqual([legacyVersionedObjective.correct, legacyVersionedObjective.total, legacyVersionedObjective.helped], [0, 0, 1],
+    'un intento histórico sin revisión se conserva como apoyado, nunca como recuperación independiente vigente.');
+  const currentVersionedRows = evidenceForObjectives([versionedContextTask.task.objectiveId], sessionWith(
+    attempt(versionedContextTask, { evidenceRevision: 2 }),
+  ));
+  const currentVersionedObjective = currentVersionedRows.flatMap(row => row.objectives).find(row => row.objectiveId === versionedContextTask.task.objectiveId);
+  assert.deepEqual([currentVersionedObjective.correct, currentVersionedObjective.total, currentVersionedObjective.helped], [1, 1, 0],
+    'un intento de la revisión actual sí acredita recuperación independiente.');
+  const writableRevisionTask = runtime.lessons.flatMap(lesson => lesson.tasks.map((task, taskIndex) => ({ lesson, task, taskIndex })))
+    .find(value => value.task.evidenceRevision === 2 && value.task.kind === 'writing');
+  assert.ok(writableRevisionTask, 'la tarea revisada de producción escrita existe en el runtime.');
+  const recordedRevision = engine.recordAnswer({ ...engine.freshSession(), phase: 'practice',
+    lessonIndex: runtime.lessonIndexById.get(writableRevisionTask.lesson.id), taskIndex: writableRevisionTask.taskIndex,
+    answer: runtime.itemFor(writableRevisionTask.task.itemId).form });
+  assert.equal(recordedRevision.attempts.at(-1)?.evidenceRevision, 2,
+    'recordAnswer persiste en el intento la revisión conservada por runtime.');
 
   const helped = evidenceForUnit(unit.id, sessionWith(attempt(readVowelGuided)));
   const helpedRow = helped.rows.find(row => row.dimension === 'kana-decoding');
@@ -128,7 +148,7 @@ try {
   evidenceForLesson(readVowel.lesson, frozenSession);
   assert.equal(JSON.stringify(frozenSession), before, 'Las proyecciones no mutan la sesión.');
 
-  console.log('OK: unidad/objetivos/lección, banco parcial, identidad explícita, deduplicación, orden append-only, filtros y no mutación.');
+  console.log('OK: evidencia vigente/histórica, intento versionado, unidad/objetivos/lección, banco parcial, deduplicación, orden append-only, filtros y no mutación.');
 } finally {
   await server.close();
 }

@@ -73,7 +73,7 @@ async function main() {
     readJson('src/content/curriculum-disposition.json'),
     readJson('src/content/kanji-deferrals.json'),
   ]);
-  if (catalog.schema !== 8 || !Array.isArray(catalog.items) || !Array.isArray(catalog.objectives) || !Array.isArray(catalog.didacticUnits)) {
+  if (catalog.schema !== 9 || !Array.isArray(catalog.items) || !Array.isArray(catalog.objectives) || !Array.isArray(catalog.didacticUnits)) {
     throw new Error('El índice compacto del curso cambió de contrato; actualiza scripts/metrics.mjs.');
   }
 

@@ -6,7 +6,7 @@ import type { DidacticUnit, EditorialReview, EditorialReviewScope, Item, Lesson,
 export type * from './catalog';
 
 type CatalogIndex = {
-  schema: 8;
+  schema: 9;
   modalities: Objective['modality'][];
   dimensions: Objective['dimension'][];
   prerequisiteRelations: Objective['prerequisites'][number]['relation'][];
@@ -24,7 +24,7 @@ type CatalogIndex = {
   taskModes: Task['mode'][];
 };
 const catalog = catalogIndex as unknown as CatalogIndex;
-  if (catalog.schema !== 8) throw new TypeError('Unsupported generated catalog index.');
+  if (catalog.schema !== 9) throw new TypeError('Unsupported generated catalog index.');
 export type DidacticUnitSummary = Omit<DidacticUnit, 'requirements'|'parts'|'cover'|'review'> & {
   parts: Array<Omit<DidacticUnit['parts'][number], 'scope'>>;
   cover: Omit<DidacticUnit['cover'], 'note'>;
@@ -130,7 +130,7 @@ const lessonSlots = catalog.lessons.map((row, lessonIndex) => {
   return ({
     ...(extra as object), id, reference, title, description: '', ...optional('coverMediaId', resolvedCoverMediaId),
     introducedObjectiveIds: (introducedIndices as number[]).map(index => objectiveIds[index]), coverTone,
-    tasks: (taskRuns as unknown[][]).flatMap(([objectiveIndexValue, runTasks]) => (runTasks as unknown[][]).map(([taskId, taskTemplateIndex, audioRef]) => {
+    tasks: (taskRuns as unknown[][]).flatMap(([objectiveIndexValue, runTasks]) => (runTasks as unknown[][]).map(([taskId, taskTemplateIndex, audioRef, evidenceRevision]) => {
       const template = catalog.taskTemplates[taskTemplateIndex as number];
       if (!template || template.length !== 3) throw new RangeError(`Unknown task template in generated catalog: ${String(id)}`);
       const [kindIndex, modeIndex, responseSpecIndex] = template;
@@ -139,9 +139,13 @@ const lessonSlots = catalog.lessons.map((row, lessonIndex) => {
       const itemId = objective?.itemId;
       if (!objectiveId || !itemId || !lessonItemIds.includes(itemId)) throw new RangeError(`Cannot resolve task objective in generated catalog: ${String(id)}/${String(itemId)}`);
       const resolvedTaskId = taskIdFor(taskId, itemId, kindIndex, modeIndex);
+      if (evidenceRevision !== undefined && (!Number.isSafeInteger(evidenceRevision) || (evidenceRevision as number) < 1)) {
+        throw new TypeError(`Invalid compact evidence revision in generated catalog: ${resolvedTaskId}`);
+      }
       return {
         id: resolvedTaskId, itemId, objectiveId,
         kindIndex, modeIndex, responseSpecIndex, ...optional('audioRef', audioRef), payloadLoading: 'deferred' as const,
+        ...optional('evidenceRevision', evidenceRevision),
         ...optional('textRef', textRefForTask(resolvedTaskId)),
       };
     })),
