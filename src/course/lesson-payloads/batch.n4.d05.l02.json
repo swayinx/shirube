@@ -50,7 +50,10 @@
       "reading": "かいちょう",
       "meaning": "presidente; director de una asociación",
       "meanings": [
-        "presidente; director de una asociación"
+        "presidente",
+        "presidenta",
+        "presidente de una asociación",
+        "director de una asociación"
       ],
       "forms": [
         "かいちょう"
@@ -346,7 +349,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "かいちょうは、よていをせつめいしました。",
+      "stimulus": "会長は、予定を説明しました。",
       "payloadLoading": "deferred"
     },
     {
@@ -376,7 +379,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "かいちょうは、よていをせつめいしました。",
+      "stimulus": "会長は、予定を説明しました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d05.kaichou.reading.guided",
+      "itemId": "word.n4.d05.kaichou",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d05.kaichou.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "会長",
+      "acceptedAnswers": [
+        "かいちょう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d05.kaichou.reading.isolated",
+      "itemId": "word.n4.d05.kaichou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d05.kaichou.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "会長",
+      "acceptedAnswers": [
+        "かいちょう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d05.kaichou.reading.context",
+      "itemId": "word.n4.d05.kaichou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d05.kaichou.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "会長は、予定を説明しました。",
+      "acceptedAnswers": [
+        "かいちょう"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -691,9 +748,10 @@
         "input": "keyboard"
       },
       "prompt": "Aconseja descansar a una persona con fiebre.",
-      "stimulus": "ねつがある / やすむ / たほうがいい",
+      "stimulus": "ねつがあるなら／ときは / やすむ / たほうがいい",
       "acceptedAnswers": [
-        "ねつがあるならやすんだほうがいいです"
+        "ねつがあるならやすんだほうがいいです",
+        "ねつがあるときはやすんだほうがいいです"
       ],
       "payloadLoading": "deferred"
     },
@@ -709,8 +767,9 @@
         "input": "keyboard"
       },
       "prompt": "Desaconseja hacer ejercicio cuando hay fiebre.",
-      "stimulus": "ねつがある / うんどうする / ないほうがいい",
+      "stimulus": "ねつがあるなら／ときは / うんどうする / ないほうがいい",
       "acceptedAnswers": [
+        "ねつがあるならうんどうしないほうがいいです",
         "ねつがあるときはうんどうしないほうがいいです"
       ],
       "payloadLoading": "deferred"
@@ -901,6 +960,44 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d05.kaichou.kana-structure-retrieval",
+      "itemId": "word.n4.d05.kaichou",
+      "unitId": "ud.n4.d05.condicion-consejo",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d05.kaichou."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d05.kaichou."
+        },
+        {
+          "objectiveId": "obj.kana.cho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.cho antes de word.n4.d05.kaichou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d05.kaichou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1206,6 +1303,7 @@
           "obj.word.n4.d05.kaiken.written-form-production",
           "obj.word.n4.d05.kaichou.lexical-meaning-retrieval",
           "obj.word.n4.d05.kaichou.written-form-production",
+          "obj.word.n4.d05.kaichou.kana-structure-retrieval",
           "obj.word.n4.d05.kaigai.lexical-meaning-retrieval",
           "obj.word.n4.d05.kaigai.written-form-production"
         ],
@@ -1231,10 +1329,11 @@
           {
             "id": "ex.word.n4.d05.kaichou.1",
             "itemId": "word.n4.d05.kaichou",
-            "context": "かいちょうは、よていをせつめいしました。",
+            "context": "会長は、予定を説明しました。",
             "note": "El presidente explicó el plan.",
             "segments": [
-              "かいちょうは、よていをせつめいしました。"
+              "会長",
+              "は、予定を説明しました。"
             ]
           },
           {
@@ -1319,21 +1418,21 @@
           {
             "id": "ex.pat.n4.d05.advice.1",
             "itemId": "pat.n4.d05.advice",
-            "context": "ねつがあるなら、きょうはやすんだほうがいいです。",
+            "context": "熱があるなら、今日は休んだほうがいいです。",
             "note": "Si tiene fiebre, hoy es mejor descansar.",
             "segments": [
-              "ねつがあるなら、",
-              "きょうはやすんだほうがいいです。"
+              "熱があるなら、",
+              "今日は休んだほうがいいです。"
             ]
           },
           {
             "id": "ex.pat.n4.d05.advice.2",
             "itemId": "pat.n4.d05.advice",
-            "context": "ねむれないなら、しずかにしてみたらどうですか。",
+            "context": "眠れないなら、静かにしてみたらどうですか。",
             "note": "Si no puede dormir, ¿qué le parece probar a quedarse en silencio?",
             "segments": [
-              "ねむれないなら、",
-              "しずかにしてみたらどうですか。"
+              "眠れないなら、",
+              "静かにしてみたらどうですか。"
             ]
           }
         ]

@@ -140,21 +140,21 @@
       "examples": [
         {
           "id": "ex.pat.n4.d05.advice.1",
-          "ja": "ねつがあるなら、きょうはやすんだほうがいいです。",
+      "ja": "熱があるなら、今日は休んだほうがいいです。",
           "reading": "ねつがあるならきょうはやすんだほうがいいです",
           "segments": [
-            "ねつがあるなら、",
-            "きょうはやすんだほうがいいです。"
+        "熱があるなら、",
+        "今日は休んだほうがいいです。"
           ],
           "es": "Si tiene fiebre, hoy es mejor descansar."
         },
         {
           "id": "ex.pat.n4.d05.advice.2",
-          "ja": "ねむれないなら、しずかにしてみたらどうですか。",
+      "ja": "眠れないなら、静かにしてみたらどうですか。",
           "reading": "ねむれないならしずかにしてみたらどうですか",
           "segments": [
-            "ねむれないなら、",
-            "しずかにしてみたらどうですか。"
+        "眠れないなら、",
+        "静かにしてみたらどうですか。"
           ],
           "es": "Si no puede dormir, ¿qué le parece probar a quedarse en silencio?"
         }
@@ -167,14 +167,15 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Aconseja descansar a una persona con fiebre.",
-          "stimulus": "ねつがある / やすむ / たほうがいい",
+      "stimulus": "ねつがあるなら／ときは / やすむ / たほうがいい",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "ねつがあるならやすんだほうがいいです"
+        "ねつがあるならやすんだほうがいいです",
+        "ねつがあるときはやすんだほうがいいです"
           ]
         },
         {
@@ -184,14 +185,15 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Desaconseja hacer ejercicio cuando hay fiebre.",
-          "stimulus": "ねつがある / うんどうする / ないほうがいい",
+      "stimulus": "ねつがあるなら／ときは / うんどうする / ないほうがいい",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "ねつがあるときはうんどうしないほうがいいです"
+        "ねつがあるならうんどうしないほうがいいです",
+        "ねつがあるときはうんどうしないほうがいいです"
           ]
         },
         {
@@ -383,15 +385,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Describe cómo parece la sopa a la vista.",
-          "stimulus": "このすーぷ / おいしい",
+      "prompt": "Describe cómo parece el plato a la vista.",
+      "stimulus": "このりょうり / おいしい",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "このすーぷはおいしそうです"
+        "このりょうりはおいしそうです"
           ]
         },
         {

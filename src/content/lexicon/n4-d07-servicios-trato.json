@@ -325,7 +325,10 @@
       "romaji": "renraku",
       "meaningEs": "contacto; aviso",
       "acceptedMeaningsEs": [
-        "contacto; aviso"
+        "contacto",
+        "aviso",
+        "comunicación",
+        "contactar"
       ],
       "pos": "&n;",
       "level": "N4",
@@ -333,7 +336,19 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "連",
+          "role": "recognition",
+          "readingInWord": "れん"
+        },
+        {
+          "char": "絡",
+          "role": "recognition",
+          "readingInWord": "らく"
+        }
+      ],
+      "reusesCanonicalItemId": "word.n5.d11.g2.06.renraku",
       "prerequisiteItemIds": [
         "kana.re",
         "kana.n",
@@ -345,16 +360,18 @@
       "examples": [
         {
           "id": "ex.word.n4.d07.05.1",
-          "ja": "受付で連絡について聞きました。",
-          "reading": "うけつけでれんらくについてききました。",
+          "ja": "住所が変わったら、受付に連絡してください。",
+          "reading": "じゅうしょがかわったらうけつけにれんらくしてください",
           "segments": [
-            "受付で連絡について聞きました。"
+            "住所が変わったら、",
+            "受付に",
+            "連絡してください。"
           ],
-          "es": "Pregunté en recepción sobre contacto; aviso."
+          "es": "Si cambia de domicilio, comuníquese con recepción."
         }
       ],
       "source": {
-        "lexicon": "Candidato N4 JMdict NG/OpenJLPT #1559900; etiquetas ichi1,news1,nf02; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos.",
+        "lexicon": "Reuso canónico de word.n5.d11.g2.06.renraku; mantiene la procedencia JMdict N4 #1559900 sin duplicar el lema.",
         "url": "https://www.edrdg.org/edrdg/licence.html",
         "accessedAt": "2026-10-20",
         "examplesAuthor": "Shirube"
@@ -997,7 +1014,9 @@
       "romaji": "shi",
       "meaningEs": "municipio; ciudad",
       "acceptedMeaningsEs": [
-        "municipio; ciudad"
+        "ciudad",
+        "municipio",
+        "municipalidad"
       ],
       "pos": "&n;",
       "level": "N4",
@@ -1006,7 +1025,13 @@
         "N4.23.7",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "市",
+          "role": "recognition",
+          "readingInWord": "し"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.shi"
       ],
@@ -1015,12 +1040,13 @@
       "examples": [
         {
           "id": "ex.word.n4.d07.18.1",
-          "ja": "受付で市について聞きました。",
-          "reading": "うけつけでしについてききました。",
+          "ja": "市の図書館は、この道の先にあります。",
+          "reading": "しのとしょかんはこのみちのさきにあります",
           "segments": [
-            "受付で市について聞きました。"
+            "市の",
+            "図書館は、この道の先にあります。"
           ],
-          "es": "Pregunté en recepción sobre municipio; ciudad."
+          "es": "La biblioteca municipal está al final de esta calle."
         }
       ],
       "source": {
@@ -1400,12 +1426,14 @@
     {
       "id": "word.n4.d07.26",
       "lessonId": "batch.n4.d07.l04",
-      "lemma": "医者",
-      "reading": "いしゃ",
-      "romaji": "isha",
-      "meaningEs": "médico",
+      "lemma": "病室",
+      "reading": "びょうしつ",
+      "romaji": "byoushitsu",
+      "meaningEs": "habitación de hospital",
       "acceptedMeaningsEs": [
-        "médico"
+        "habitación de hospital",
+        "sala de hospital",
+        "habitación hospitalaria"
       ],
       "pos": "&n;",
       "level": "N4",
@@ -1413,26 +1441,40 @@
         "N4.23.6",
         "N4.24.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "病",
+          "role": "recognition",
+          "readingInWord": "びょう"
+        },
+        {
+          "char": "室",
+          "role": "recognition",
+          "readingInWord": "しつ"
+        }
+      ],
       "prerequisiteItemIds": [
-        "kana.i",
-        "kana.sha"
+        "kana.byo",
+        "kana.u",
+        "kana.shi",
+        "kana.tsu"
       ],
       "registerBand": "consenso-registros",
-      "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: médico.",
+      "contextNoteEs": "Vocabulario frecuente de salud y servicios para nombrar una habitación de hospital.",
       "examples": [
         {
           "id": "ex.word.n4.d07.26.1",
-          "ja": "受付で医者について聞きました。",
-          "reading": "うけつけでいしゃについてききました。",
+          "ja": "病室では静かにしてください。",
+          "reading": "びょうしつではしずかにしてください",
           "segments": [
-            "受付で医者について聞きました。"
+            "病室では",
+            "静かにしてください。"
           ],
-          "es": "Pregunté en recepción sobre médico."
+          "es": "Por favor, mantenga silencio en la habitación del hospital."
         }
       ],
       "source": {
-        "lexicon": "Candidato N4 JMdict NG/OpenJLPT #1159980; etiquetas ichi1,news1,nf06; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos.",
+        "lexicon": "Candidato N4 JMdict NG/OpenJLPT #1490310; etiquetas ichi1,news1,nf13; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos.",
         "url": "https://www.edrdg.org/edrdg/licence.html",
         "accessedAt": "2026-10-20",
         "examplesAuthor": "Shirube"
@@ -1455,7 +1497,8 @@
       "romaji": "yoyaku",
       "meaningEs": "reserva; cita",
       "acceptedMeaningsEs": [
-        "reserva; cita"
+        "reserva",
+        "cita"
       ],
       "pos": "&n;,&vs;",
       "level": "N4",
@@ -1463,7 +1506,19 @@
         "N4.23.6",
         "N4.24.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "予",
+          "role": "recognition",
+          "readingInWord": "よ"
+        },
+        {
+          "char": "約",
+          "role": "recognition",
+          "readingInWord": "やく"
+        }
+      ],
+      "reusesCanonicalItemId": "word.n5.d11.yoyaku",
       "prerequisiteItemIds": [
         "kana.yo",
         "kana.ya",
@@ -1483,7 +1538,7 @@
         }
       ],
       "source": {
-        "lexicon": "Candidato N4 JMdict NG/OpenJLPT #1543750; etiquetas ichi1,news1,nf06; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos.",
+        "lexicon": "Reuso canónico de word.n5.d11.yoyaku; mantiene la procedencia JMdict N4 #1543750 sin duplicar el lema.",
         "url": "https://www.edrdg.org/edrdg/licence.html",
         "accessedAt": "2026-10-20",
         "examplesAuthor": "Shirube"

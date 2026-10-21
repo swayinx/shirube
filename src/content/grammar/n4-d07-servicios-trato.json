@@ -483,16 +483,16 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿De quién habla la primera oración?",
-          "stimulus": "先生はもうお帰りになりました。",
+      "prompt": "Expresa con お～になる que el profesor ya regresó.",
+      "stimulus": "先生はもう帰りました → お～になる",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Del profesor.",
-            "La persona mencionada con respeto."
+        "せんせいはもうおかえりになりました",
+        "おかえりになりました"
           ]
         },
         {
@@ -501,16 +501,16 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Quién se comunicará más tarde, según la segunda oración?",
-          "stimulus": "後ほどこちらからご連絡します。",
+      "prompt": "Expresa con ご～する que nos comunicaremos con usted más tarde.",
+      "stimulus": "後ほどこちらから連絡します → ご～する",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Quien habla o su organización.",
-            "La persona que ofrece el servicio."
+        "のちほどこちらからごれんらくします",
+        "ごれんらくします"
           ]
         },
         {
@@ -519,16 +519,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Explica en español qué registro expresa ご連絡します en esta situación.",
+      "prompt": "Escribe en kana la expresión humilde ご連絡します.",
           "stimulus": "後ほどこちらからご連絡します。",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Una forma humilde de hablar de la acción propia.",
-            "Deferencia de quien ofrece el servicio."
+        "ごれんらくします"
           ]
         }
       ],
@@ -595,16 +594,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué documentos entregó la persona?",
+      "prompt": "Escribe en japonés los términos que significan “documentos necesarios”.",
           "stimulus": "必要な書類を出しました。",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Los documentos necesarios.",
-            "La documentación requerida."
+        "ひつようなしょるい"
           ]
         },
         {
@@ -613,16 +611,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué explicó el empleado?",
+      "prompt": "Escribe en japonés la palabra que significa “trámite”.",
           "stimulus": "係の方が手続きを説明してくださいました。",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "El trámite.",
-            "El procedimiento."
+        "てつづき"
           ]
         },
         {
@@ -631,16 +628,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Explica qué dato se confirmó antes de entregar los documentos.",
+      "prompt": "Escribe en japonés la palabra que significa “dirección o domicilio”.",
           "stimulus": "受付で住所を確認し、必要な書類を出しました。",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "La dirección.",
-            "El domicilio."
+        "じゅうしょ"
           ]
         }
       ],

@@ -99,15 +99,16 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d08.62",
+      "id": "word.n5.d12.motto",
       "form": "もっと",
       "reading": "もっと",
       "meaning": "más; aún más",
       "meanings": [
-        "más; aún más"
+        "más",
+        "aún más"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: más; aún más.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1012620; etiquetas ichi1; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Aumenta el grado, la cantidad o el alcance respecto a una referencia.",
+      "source": "JMdict:1012620 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -490,81 +491,6 @@
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
       "stimulus": "駅から海岸までずっと歩きました。",
       "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.62.meaning.guided",
-      "itemId": "word.n4.d08.62",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.62.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa もっと y escribe su significado.",
-      "stimulus": "もっと",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.62.meaning.isolated",
-      "itemId": "word.n4.d08.62",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.62.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de もっと.",
-      "stimulus": "もっと",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.62.meaning.context",
-      "itemId": "word.n4.d08.62",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.62.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "もっと早く駅に来てください。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.62.form.gloss",
-      "itemId": "word.n4.d08.62",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.62.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "más; aún más",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.62.form.context",
-      "itemId": "word.n4.d08.62",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.62.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "もっと早く駅に来てください。",
-      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -833,58 +759,6 @@
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
       }
-    },
-    {
-      "id": "obj.word.n4.d08.62.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.62",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.mo.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.mo antes de word.n4.d08.62."
-        },
-        {
-          "objectiveId": "obj.kana.to.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.to antes de word.n4.d08.62."
-        },
-        {
-          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.f07.kitte antes de word.n4.d08.62."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.62.written-form-production",
-      "itemId": "word.n4.d08.62",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.62.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de もっと antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
     }
   ],
   "teachingPlan": {
@@ -974,15 +848,13 @@
         "itemIds": [
           "word.n4.d08.60",
           "word.n4.d08.61",
-          "word.n4.d08.62"
+          "word.n5.d12.motto"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d08.60.lexical-meaning-retrieval",
           "obj.word.n4.d08.60.written-form-production",
           "obj.word.n4.d08.61.lexical-meaning-retrieval",
-          "obj.word.n4.d08.61.written-form-production",
-          "obj.word.n4.d08.62.lexical-meaning-retrieval",
-          "obj.word.n4.d08.62.written-form-production"
+          "obj.word.n4.d08.61.written-form-production"
         ],
         "examples": [
           {
@@ -1005,7 +877,7 @@
           },
           {
             "id": "ex.word.n4.d08.62.1",
-            "itemId": "word.n4.d08.62",
+            "itemId": "word.n5.d12.motto",
             "context": "もっと早く駅に来てください。",
             "note": "Por favor, venga más temprano a la estación.",
             "segments": [

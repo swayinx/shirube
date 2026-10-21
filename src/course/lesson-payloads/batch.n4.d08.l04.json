@@ -31,7 +31,10 @@
       "reading": "ようひん",
       "meaning": "artículos; suministros",
       "meanings": [
-        "artículos; suministros"
+        "artículos",
+        "suministros",
+        "utensilios",
+        "implementos"
       ],
       "forms": [
         "ようひん"
@@ -271,7 +274,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "駅員に用品について聞きました。",
+      "stimulus": "旅行に必要な用品をかばんに入れました。",
       "payloadLoading": "deferred"
     },
     {
@@ -301,7 +304,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "駅員に用品について聞きました。",
+      "stimulus": "旅行に必要な用品をかばんに入れました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.23.reading.guided",
+      "itemId": "word.n4.d08.23",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d08.23.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "用品",
+      "acceptedAnswers": [
+        "ようひん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.23.reading.isolated",
+      "itemId": "word.n4.d08.23",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.23.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "用品",
+      "acceptedAnswers": [
+        "ようひん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.23.reading.context",
+      "itemId": "word.n4.d08.23",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.23.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "旅行に必要な用品をかばんに入れました。",
+      "acceptedAnswers": [
+        "ようひん"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -686,15 +743,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d08.before-after.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué hace antes de salir?",
-      "stimulus": "出発する前に、天気予報を見ます。",
+      "prompt": "Forma la oración con Vる前に usando los bloques.",
+      "stimulus": "出発する / 前に / 天気予報を見る",
       "acceptedAnswers": [
-        "Mira el pronóstico del tiempo.",
-        "Consulta el pronóstico."
+        "しゅっぱつするまえにてんきよほうをみます"
       ],
       "payloadLoading": "deferred"
     },
@@ -705,15 +761,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d08.before-after.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Cuándo descansó la persona?",
-      "stimulus": "空港に着いた後で、駅前で休みました。",
+      "prompt": "Forma la oración con Vた後で. Cambia 着く a la forma た.",
+      "stimulus": "空港に着く / 後で / 駅前で休みました",
       "acceptedAnswers": [
-        "Después de llegar al aeropuerto.",
-        "Descansó después de llegar al aeropuerto."
+        "くうこうについたあとでえきまえでやすみました"
       ],
       "payloadLoading": "deferred"
     },
@@ -724,15 +779,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d08.before-after.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué acción se sitúa antes del viaje?",
-      "stimulus": "旅行の前に、天気予報を確認しました。",
+      "prompt": "Forma la oración con Nの前に usando los bloques.",
+      "stimulus": "旅行 / の / 前に / 天気予報を確認しました",
       "acceptedAnswers": [
-        "Consultar el pronóstico.",
-        "Revisó el pronóstico del tiempo."
+        "りょこうのまえにてんきよほうをかくにんしました"
       ],
       "payloadLoading": "deferred"
     }
@@ -846,6 +900,44 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.23.kana-structure-retrieval",
+      "itemId": "word.n4.d08.23",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n4.d08.23."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d08.23."
+        },
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n4.d08.23."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d08.23."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1207,6 +1299,7 @@
           "obj.word.n4.d08.22.written-form-production",
           "obj.word.n4.d08.23.lexical-meaning-retrieval",
           "obj.word.n4.d08.23.written-form-production",
+          "obj.word.n4.d08.23.kana-structure-retrieval",
           "obj.word.n4.d08.24.lexical-meaning-retrieval",
           "obj.word.n4.d08.24.written-form-production",
           "obj.word.n4.d08.25.lexical-meaning-retrieval",
@@ -1225,10 +1318,12 @@
           {
             "id": "ex.word.n4.d08.23.1",
             "itemId": "word.n4.d08.23",
-            "context": "駅員に用品について聞きました。",
-            "note": "Pregunté al personal de la estación sobre artículos; suministros.",
+            "context": "旅行に必要な用品をかばんに入れました。",
+            "note": "Metí en el bolso los artículos necesarios para el viaje.",
             "segments": [
-              "駅員に用品について聞きました。"
+              "旅行に必要な",
+              "用品",
+              "をかばんに入れました。"
             ]
           },
           {

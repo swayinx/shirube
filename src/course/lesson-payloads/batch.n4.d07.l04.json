@@ -84,17 +84,19 @@
     },
     {
       "id": "word.n4.d07.26",
-      "form": "医者",
-      "reading": "いしゃ",
-      "meaning": "médico",
+      "form": "病室",
+      "reading": "びょうしつ",
+      "meaning": "habitación de hospital",
       "meanings": [
-        "médico"
+        "habitación de hospital",
+        "sala de hospital",
+        "habitación hospitalaria"
       ],
       "forms": [
-        "いしゃ"
+        "びょうしつ"
       ],
-      "context": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: médico.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1159980; etiquetas ichi1,news1,nf06; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Vocabulario frecuente de salud y servicios para nombrar una habitación de hospital.",
+      "source": "Candidato N4 JMdict NG/OpenJLPT #1490310; etiquetas ichi1,news1,nf13; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -102,18 +104,18 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d07.27",
+      "id": "word.n5.d11.yoyaku",
       "form": "予約",
       "reading": "よやく",
-      "meaning": "reserva; cita",
+      "meaning": "reserva; reservación",
       "meanings": [
-        "reserva; cita"
+        "reserva; reservación"
       ],
       "forms": [
         "よやく"
       ],
-      "context": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: reserva; cita.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1543750; etiquetas ichi1,news1,nf06; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT.",
+      "source": "JMdict:1543750 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -452,8 +454,8 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "Observa 医者 y escribe su significado.",
-      "stimulus": "医者",
+      "prompt": "Observa 病室 y escribe su significado.",
+      "stimulus": "病室",
       "payloadLoading": "deferred"
     },
     {
@@ -467,8 +469,8 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "Escribe el significado de 医者.",
-      "stimulus": "医者",
+      "prompt": "Escribe el significado de 病室.",
+      "stimulus": "病室",
       "payloadLoading": "deferred"
     },
     {
@@ -483,7 +485,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "受付で医者について聞きました。",
+      "stimulus": "病室では静かにしてください。",
       "payloadLoading": "deferred"
     },
     {
@@ -498,7 +500,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "médico",
+      "stimulus": "habitación de hospital",
       "payloadLoading": "deferred"
     },
     {
@@ -513,82 +515,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "受付で医者について聞きました。",
+      "stimulus": "病室では静かにしてください。",
       "payloadLoading": "deferred"
     },
     {
-      "id": "content.word.n4.d07.27.meaning.guided",
-      "itemId": "word.n4.d07.27",
-      "kind": "meaning",
+      "id": "content.word.n4.d07.26.reading.guided",
+      "itemId": "word.n4.d07.26",
+      "kind": "short-answer",
       "mode": "guided",
-      "objectiveId": "obj.word.n4.d07.27.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 予約 y escribe su significado.",
-      "stimulus": "予約",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.27.meaning.isolated",
-      "itemId": "word.n4.d07.27",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.27.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 予約.",
-      "stimulus": "予約",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.27.meaning.context",
-      "itemId": "word.n4.d07.27",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.27.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "受付で予約について聞きました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.27.form.gloss",
-      "itemId": "word.n4.d07.27",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.27.written-form-production",
+      "objectiveId": "obj.word.n4.d07.26.kana-structure-retrieval",
       "responseSpec": {
         "language": "ja",
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "reserva; cita",
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "病室",
+      "acceptedAnswers": [
+        "びょうしつ"
+      ],
       "payloadLoading": "deferred"
     },
     {
-      "id": "content.word.n4.d07.27.form.context",
-      "itemId": "word.n4.d07.27",
-      "kind": "writing",
+      "id": "content.word.n4.d07.26.reading.isolated",
+      "itemId": "word.n4.d07.26",
+      "kind": "short-answer",
       "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.27.written-form-production",
+      "objectiveId": "obj.word.n4.d07.26.kana-structure-retrieval",
       "responseSpec": {
         "language": "ja",
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "受付で予約について聞きました。",
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "病室",
+      "acceptedAnswers": [
+        "びょうしつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.26.reading.context",
+      "itemId": "word.n4.d07.26",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.26.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "病室では静かにしてください。",
+      "acceptedAnswers": [
+        "びょうしつ"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -879,16 +860,28 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.kana.i.kana-decoding",
+          "objectiveId": "obj.kana.byo.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de word.n4.d07.26."
+          "reason": "Recuperar kana.byo antes de word.n4.d07.26."
         },
         {
-          "objectiveId": "obj.kana.sha.kana-decoding",
+          "objectiveId": "obj.kana.u.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.sha antes de word.n4.d07.26."
+          "reason": "Recuperar kana.u antes de word.n4.d07.26."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d07.26."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n4.d07.26."
         }
       ],
       "review": {
@@ -908,7 +901,7 @@
           "objectiveId": "obj.word.n4.d07.26.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "introduced",
-          "reason": "Presentar el significado de 医者 antes de pedir su forma."
+          "reason": "Presentar el significado de 病室 antes de pedir su forma."
         }
       ],
       "review": {
@@ -917,55 +910,41 @@
       }
     },
     {
-      "id": "obj.word.n4.d07.27.lexical-meaning-retrieval",
-      "itemId": "word.n4.d07.27",
+      "id": "obj.word.n4.d07.26.kana-structure-retrieval",
+      "itemId": "word.n4.d07.26",
       "unitId": "ud.n4.d07.servicios-trato",
       "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
+      "dimension": "kana-structure-retrieval",
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.kana.yo.kana-decoding",
+          "objectiveId": "obj.kana.byo.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.yo antes de word.n4.d07.27."
+          "reason": "Recuperar kana.byo antes de word.n4.d07.26."
         },
         {
-          "objectiveId": "obj.kana.ya.kana-decoding",
+          "objectiveId": "obj.kana.u.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.ya antes de word.n4.d07.27."
+          "reason": "Recuperar kana.u antes de word.n4.d07.26."
         },
         {
-          "objectiveId": "obj.kana.ku.kana-decoding",
+          "objectiveId": "obj.kana.shi.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.ku antes de word.n4.d07.27."
+          "reason": "Recuperar kana.shi antes de word.n4.d07.26."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n4.d07.26."
         }
       ],
       "review": {
         "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d07.27.written-form-production",
-      "itemId": "word.n4.d07.27",
-      "unitId": "ud.n4.d07.servicios-trato",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d07.27.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 予約 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1038,7 +1017,7 @@
           "Fuente declarada para 客; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 会社; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 病気; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 医者; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 病室; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 予約; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 受ける; la tabla mantiene pendiente la aprobación lingüística."
         ]
@@ -1115,20 +1094,19 @@
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
-          "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: médico.",
+          "Vocabulario frecuente de salud y servicios para nombrar una habitación de hospital.",
           "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: reserva; cita.",
           "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: recibir; someterse a."
         ],
         "itemIds": [
           "word.n4.d07.26",
-          "word.n4.d07.27",
+          "word.n5.d11.yoyaku",
           "word.n4.d07.28"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d07.26.lexical-meaning-retrieval",
           "obj.word.n4.d07.26.written-form-production",
-          "obj.word.n4.d07.27.lexical-meaning-retrieval",
-          "obj.word.n4.d07.27.written-form-production",
+          "obj.word.n4.d07.26.kana-structure-retrieval",
           "obj.word.n4.d07.28.lexical-meaning-retrieval",
           "obj.word.n4.d07.28.written-form-production"
         ],
@@ -1136,15 +1114,16 @@
           {
             "id": "ex.word.n4.d07.26.1",
             "itemId": "word.n4.d07.26",
-            "context": "受付で医者について聞きました。",
-            "note": "Pregunté en recepción sobre médico.",
+            "context": "病室では静かにしてください。",
+            "note": "Por favor, mantenga silencio en la habitación del hospital.",
             "segments": [
-              "受付で医者について聞きました。"
+              "病室では",
+              "静かにしてください。"
             ]
           },
           {
             "id": "ex.word.n4.d07.27.1",
-            "itemId": "word.n4.d07.27",
+            "itemId": "word.n5.d11.yoyaku",
             "context": "受付で予約について聞きました。",
             "note": "Pregunté en recepción sobre reserva; cita.",
             "segments": [

@@ -161,16 +161,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué hace antes de salir?",
-          "stimulus": "出発する前に、天気予報を見ます。",
+      "prompt": "Forma la oración con Vる前に usando los bloques.",
+      "stimulus": "出発する / 前に / 天気予報を見る",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Mira el pronóstico del tiempo.",
-            "Consulta el pronóstico."
+        "しゅっぱつするまえにてんきよほうをみます"
           ]
         },
         {
@@ -179,16 +178,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Cuándo descansó la persona?",
-          "stimulus": "空港に着いた後で、駅前で休みました。",
+      "prompt": "Forma la oración con Vた後で. Cambia 着く a la forma た.",
+      "stimulus": "空港に着く / 後で / 駅前で休みました",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Después de llegar al aeropuerto.",
-            "Descansó después de llegar al aeropuerto."
+        "くうこうについたあとでえきまえでやすみました"
           ]
         },
         {
@@ -197,16 +195,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué acción se sitúa antes del viaje?",
-          "stimulus": "旅行の前に、天気予報を確認しました。",
+      "prompt": "Forma la oración con Nの前に usando los bloques.",
+      "stimulus": "旅行 / の / 前に / 天気予報を確認しました",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Consultar el pronóstico.",
-            "Revisó el pronóstico del tiempo."
+        "りょこうのまえにてんきよほうをかくにんしました"
           ]
         }
       ],
@@ -269,16 +266,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué acción acompaña a mirar el paisaje?",
-          "stimulus": "歩きながら景色を見ました。",
+      "prompt": "Forma una oración con ～ながら: caminar y mirar el paisaje.",
+      "stimulus": "歩く + ながら / 景色を見る（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Caminar.",
-            "La persona caminaba."
+        "あるきながらけしきをみました"
           ]
         },
         {
@@ -287,16 +283,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué hacía la persona al mismo tiempo que miraba el mapa?",
-          "stimulus": "駅員に聞きながら、地図を見ました。",
+      "prompt": "Forma una oración con ～ながら: preguntar al empleado y mirar el mapa.",
+      "stimulus": "駅員に聞く + ながら / 地図を見る（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Preguntaba al empleado de la estación.",
-            "Le preguntaba al empleado de la estación."
+        "えきいんにききながらちずをみました"
           ]
         },
         {
@@ -305,16 +300,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Cuáles son las dos acciones de la oración?",
-          "stimulus": "歩きながら景色を見ました。",
+      "prompt": "Forma una oración con ～ながら: escuchar música mientras caminas.",
+      "stimulus": "音楽を聞く + ながら / 歩く（ます形）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Caminar y mirar el paisaje.",
-            "Mirar el paisaje mientras camina."
+        "おんがくをききながらあるきます"
           ]
         }
       ],

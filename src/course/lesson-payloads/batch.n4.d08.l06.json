@@ -101,7 +101,9 @@
       "reading": "のりもの",
       "meaning": "medio de transporte",
       "meanings": [
-        "medio de transporte"
+        "medio de transporte",
+        "vehículo",
+        "transporte"
       ],
       "forms": [
         "のりもの"
@@ -565,7 +567,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "駅員に乗り物について聞きました。",
+      "stimulus": "この公園には、子どもが楽しめる乗り物があります。",
       "payloadLoading": "deferred"
     },
     {
@@ -595,7 +597,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "駅員に乗り物について聞きました。",
+      "stimulus": "この公園には、子どもが楽しめる乗り物があります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.41.reading.guided",
+      "itemId": "word.n4.d08.41",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d08.41.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "乗り物",
+      "acceptedAnswers": [
+        "のりもの"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.41.reading.isolated",
+      "itemId": "word.n4.d08.41",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.41.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "乗り物",
+      "acceptedAnswers": [
+        "のりもの"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.41.reading.context",
+      "itemId": "word.n4.d08.41",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.41.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "この公園には、子どもが楽しめる乗り物があります。",
+      "acceptedAnswers": [
+        "のりもの"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -1063,6 +1119,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d08.41.kana-structure-retrieval",
+      "itemId": "word.n4.d08.41",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n4.d08.41."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n4.d08.41."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n4.d08.41."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d08.42.lexical-meaning-retrieval",
       "itemId": "word.n4.d08.42",
       "unitId": "ud.n4.d08-integracion-entorno",
@@ -1258,6 +1346,7 @@
           "obj.word.n4.d08.40.written-form-production",
           "obj.word.n4.d08.41.lexical-meaning-retrieval",
           "obj.word.n4.d08.41.written-form-production",
+          "obj.word.n4.d08.41.kana-structure-retrieval",
           "obj.word.n4.d08.42.lexical-meaning-retrieval",
           "obj.word.n4.d08.42.written-form-production"
         ],
@@ -1274,10 +1363,12 @@
           {
             "id": "ex.word.n4.d08.41.1",
             "itemId": "word.n4.d08.41",
-            "context": "駅員に乗り物について聞きました。",
-            "note": "Pregunté al personal de la estación sobre medio de transporte.",
+            "context": "この公園には、子どもが楽しめる乗り物があります。",
+            "note": "En este parque hay atracciones que los niños pueden disfrutar.",
             "segments": [
-              "駅員に乗り物について聞きました。"
+              "この公園には、子どもが楽しめる",
+              "乗り物",
+              "があります。"
             ]
           },
           {

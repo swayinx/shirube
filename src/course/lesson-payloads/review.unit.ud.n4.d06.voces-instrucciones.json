@@ -31,7 +31,10 @@
       "reading": "ちゅうし",
       "meaning": "suspensión; cancelación",
       "meanings": [
-        "suspensión; cancelación"
+        "suspensión",
+        "cancelación",
+        "cancelar",
+        "suspender"
       ],
       "forms": [
         "ちゅうし"
@@ -715,7 +718,9 @@
       "reading": "うんきゅう",
       "meaning": "suspensión del servicio de transporte",
       "meanings": [
-        "suspensión del servicio de transporte"
+        "suspensión del servicio",
+        "suspensión del servicio de transporte",
+        "servicio suspendido"
       ],
       "forms": [
         "うんきゅう"
@@ -1345,6 +1350,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "suspensión; cancelación",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.obj.word.n4.d06.chuushi.kana-structure-retrieval",
+      "itemId": "word.n4.d06.chuushi",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d06.chuushi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "中止",
+      "acceptedAnswers": [
+        "ちゅうし"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -2398,6 +2421,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d06.shoten.kana-structure-retrieval",
+      "itemId": "word.n4.d06.shoten",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d06.shoten.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "書店",
+      "acceptedAnswers": [
+        "しょてん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d06.unkyuu.lexical-meaning-retrieval",
       "itemId": "word.n4.d06.unkyuu",
       "kind": "meaning",
@@ -2425,6 +2466,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "suspensión del servicio de transporte",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.obj.word.n4.d06.unkyuu.kana-structure-retrieval",
+      "itemId": "word.n4.d06.unkyuu",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d06.unkyuu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "運休",
+      "acceptedAnswers": [
+        "うんきゅう"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -3395,6 +3454,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d06.chuushi.kana-structure-retrieval",
+      "itemId": "word.n4.d06.chuushi",
+      "unitId": "ud.n4.d06.voces-instrucciones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.chu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chu antes de word.n4.d06.chuushi."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d06.chuushi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d06.chuushi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -5350,6 +5441,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d06.shoten.kana-structure-retrieval",
+      "itemId": "word.n4.d06.shoten",
+      "unitId": "ud.n4.d06.voces-instrucciones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n4.d06.shoten."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n4.d06.shoten."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d06.shoten."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d06.unkyuu.lexical-meaning-retrieval",
       "itemId": "word.n4.d06.unkyuu",
       "unitId": "ud.n4.d06.voces-instrucciones",
@@ -5399,6 +5522,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d06.unkyuu.kana-structure-retrieval",
+      "itemId": "word.n4.d06.unkyuu",
+      "unitId": "ud.n4.d06.voces-instrucciones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d06.unkyuu."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d06.unkyuu."
+        },
+        {
+          "objectiveId": "obj.kana.kyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.kyu antes de word.n4.d06.unkyuu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {

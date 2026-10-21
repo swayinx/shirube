@@ -683,15 +683,15 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d07.honorific-constructions.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿De quién habla la primera oración?",
-      "stimulus": "先生はもうお帰りになりました。",
+      "prompt": "Expresa con お～になる que el profesor ya regresó.",
+      "stimulus": "先生はもう帰りました → お～になる",
       "acceptedAnswers": [
-        "Del profesor.",
-        "La persona mencionada con respeto."
+        "せんせいはもうおかえりになりました",
+        "おかえりになりました"
       ],
       "payloadLoading": "deferred"
     },
@@ -702,15 +702,15 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d07.honorific-constructions.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Quién se comunicará más tarde, según la segunda oración?",
-      "stimulus": "後ほどこちらからご連絡します。",
+      "prompt": "Expresa con ご～する que nos comunicaremos con usted más tarde.",
+      "stimulus": "後ほどこちらから連絡します → ご～する",
       "acceptedAnswers": [
-        "Quien habla o su organización.",
-        "La persona que ofrece el servicio."
+        "のちほどこちらからごれんらくします",
+        "ごれんらくします"
       ],
       "payloadLoading": "deferred"
     },
@@ -721,15 +721,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d07.honorific-constructions.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Explica en español qué registro expresa ご連絡します en esta situación.",
+      "prompt": "Escribe en kana la expresión humilde ご連絡します.",
       "stimulus": "後ほどこちらからご連絡します。",
       "acceptedAnswers": [
-        "Una forma humilde de hablar de la acción propia.",
-        "Deferencia de quien ofrece el servicio."
+        "ごれんらくします"
       ],
       "payloadLoading": "deferred"
     }

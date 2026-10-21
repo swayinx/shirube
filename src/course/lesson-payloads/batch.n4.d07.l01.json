@@ -83,18 +83,18 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d07.05",
+      "id": "word.n5.d11.g2.06.renraku",
       "form": "連絡",
       "reading": "れんらく",
-      "meaning": "contacto; aviso",
+      "meaning": "comunicación; contactar",
       "meanings": [
-        "contacto; aviso"
+        "comunicación; contactar"
       ],
       "forms": [
         "れんらく"
       ],
-      "context": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: contacto; aviso.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1559900; etiquetas ichi1,news1,nf02; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Término cotidiano del tema invitaciones, propuestas y razones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1559900 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -439,81 +439,6 @@
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
       "stimulus": "受付で案内について聞きました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.05.meaning.guided",
-      "itemId": "word.n4.d07.05",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d07.05.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 連絡 y escribe su significado.",
-      "stimulus": "連絡",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.05.meaning.isolated",
-      "itemId": "word.n4.d07.05",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.05.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 連絡.",
-      "stimulus": "連絡",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.05.meaning.context",
-      "itemId": "word.n4.d07.05",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.05.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "受付で連絡について聞きました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.05.form.gloss",
-      "itemId": "word.n4.d07.05",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.05.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "contacto; aviso",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.05.form.context",
-      "itemId": "word.n4.d07.05",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.05.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "受付で連絡について聞きました。",
       "payloadLoading": "deferred"
     },
     {
@@ -883,64 +808,6 @@
       }
     },
     {
-      "id": "obj.word.n4.d07.05.lexical-meaning-retrieval",
-      "itemId": "word.n4.d07.05",
-      "unitId": "ud.n4.d07.servicios-trato",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.re.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.re antes de word.n4.d07.05."
-        },
-        {
-          "objectiveId": "obj.kana.n.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.n antes de word.n4.d07.05."
-        },
-        {
-          "objectiveId": "obj.kana.ra.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ra antes de word.n4.d07.05."
-        },
-        {
-          "objectiveId": "obj.kana.ku.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ku antes de word.n4.d07.05."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d07.05.written-form-production",
-      "itemId": "word.n4.d07.05",
-      "unitId": "ud.n4.d07.servicios-trato",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d07.05.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 連絡 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
       "id": "obj.word.n4.d07.06.lexical-meaning-retrieval",
       "itemId": "word.n4.d07.06",
       "unitId": "ud.n4.d07.servicios-trato",
@@ -1156,13 +1023,11 @@
           "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: necesario/a."
         ],
         "itemIds": [
-          "word.n4.d07.05",
+          "word.n5.d11.g2.06.renraku",
           "word.n4.d07.06",
           "word.n4.d07.07"
         ],
         "introducedObjectiveIds": [
-          "obj.word.n4.d07.05.lexical-meaning-retrieval",
-          "obj.word.n4.d07.05.written-form-production",
           "obj.word.n4.d07.06.lexical-meaning-retrieval",
           "obj.word.n4.d07.06.written-form-production",
           "obj.word.n4.d07.07.lexical-meaning-retrieval",
@@ -1171,11 +1036,13 @@
         "examples": [
           {
             "id": "ex.word.n4.d07.05.1",
-            "itemId": "word.n4.d07.05",
-            "context": "受付で連絡について聞きました。",
-            "note": "Pregunté en recepción sobre contacto; aviso.",
+            "itemId": "word.n5.d11.g2.06.renraku",
+            "context": "住所が変わったら、受付に連絡してください。",
+            "note": "Si cambia de domicilio, comuníquese con recepción.",
             "segments": [
-              "受付で連絡について聞きました。"
+              "住所が変わったら、",
+              "受付に",
+              "連絡してください。"
             ]
           },
           {
