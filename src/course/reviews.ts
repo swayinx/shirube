@@ -2,7 +2,7 @@ import reviewPolicy from './review-policy.json';
 import { eligibilityForTask, learningFacts, type CourseAccess, type MissingPrerequisite } from './eligibility';
 import { didacticUnits, items, learningPathLessonIds, lessonById, lessonIndexById, lessons, objectiveById, objectives, taskByLessonAndId, unitById, type Objective, type Task } from './catalog-runtime';
 import { buildUnitReviews } from './review-catalog';
-import { evaluatedAttempts, independent, type Attempt, type Session } from './session';
+import { evaluatedAttempts, evidenceRevisionMatches, independent, type Attempt, type Session } from './session';
 
 export type ReviewTaskStatus = {
   taskId: string;
@@ -120,7 +120,7 @@ export function reviewOverview(
   evaluatedAttempts(session).forEach(({ attempt, index, outcome }) => {
     if (attempt.outcome === 'submitted-for-review') return;
     const originalTask = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
-    if (!originalTask || originalTask.itemId !== attempt.itemId) return;
+    if (!originalTask || originalTask.itemId !== attempt.itemId || !evidenceRevisionMatches(attempt, originalTask)) return;
     const objectiveId = attempt.objectiveId ?? originalTask.objectiveId;
     if (!objectiveById.has(objectiveId)) return;
     const observed: ObservedAttempt = {

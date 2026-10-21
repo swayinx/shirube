@@ -142,6 +142,26 @@ La regla de un fallo para priorizar es provisional y no prueba que la persona
 haya olvidado o dominado algo. Contenido y publicación mantienen sus revisiones
 editoriales; `preview` no las aprueba.
 
+## Atribución de intentos ante cambios de estímulo (2026-10-21)
+
+Repasos resuelve el intento original por `lessonId/taskId` y lo usa solo si su
+`evidenceRevision` coincide con la tarea vigente. Los eventos históricos siguen
+en Session v1, pero una respuesta correcta a un estímulo anterior no resuelve
+un fallo del actual ni aparece como último intento independiente en la cola.
+Una revisión ausente sigue representando la revisión 1.
+
+La comparación compartida `evidenceRevisionMatches` vive en `session.ts`. El
+reporte de Mi aprendizaje deduplica primeras respuestas por tarea, revisión y
+ronda; solo la revisión vigente puede entrar al porcentaje. El detalle conserva
+los intentos antiguos y los marca «Estímulo anterior; fuera del porcentaje».
+Inicio aplica la misma comparación al contador de aciertos independientes.
+
+`check:reviews` cubre un fallo de revisión 2 seguido de un acierto legacy sin
+revisión, que permanece pendiente, y confirma que un acierto revisión 2 sí lo
+resuelve. `check:learning-report` distingue ambas revisiones en una ronda y el
+reintento vigente; `check:home` comprueba el contador. No se reescriben
+respuestas, fechas, IDs ni perfiles existentes.
+
 ## Evidencia de integración (2026-10-15)
 
 [Chromium en producción](../../output/playwright/repasos-objetivos/repasos.json):

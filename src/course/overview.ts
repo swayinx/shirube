@@ -2,7 +2,7 @@ import { didacticUnits, itemFor, lessonById, lessons, objectiveById, taskByLesso
 import {modalityLabels} from './labels';
 export {modalityLabels} from './labels';
 import { eligibilityForActiveLesson, eligibilityForLesson, learningFacts, nextLearningStep, type CourseAccess, type MissingPrerequisite } from './eligibility';
-import { activeLesson, evaluatedAttempts, independent, type Session } from './session';
+import { activeLesson, evaluatedAttempts, evidenceRevisionMatches, independent, type Session } from './session';
 import policy from './selection-policy.json';
 
 if (policy.access !== 'preview' && policy.access !== 'published') throw new TypeError('Acceso curricular no reconocido.');
@@ -40,11 +40,11 @@ export function courseOverview(session: Session, options: CourseAccess = courseA
   const completed = new Set(session.completed);
   let independentCorrectAttempts = 0, reviewAttempts = 0;
   for (const { attempt, outcome } of evaluatedAttempts(session)) {
+    const task = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
     if (outcome !== 'redirected') {
-      const task = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
       if (task) practiced.add(task.objectiveId);
     }
-    if (outcome === 'correct' && independent(attempt)) independentCorrectAttempts++;
+    if (outcome === 'correct' && task && evidenceRevisionMatches(attempt, task) && independent(attempt)) independentCorrectAttempts++;
     if (attempt.mode === 'review') reviewAttempts++;
   }
   const candidates = lessons.filter(lesson => !completed.has(lesson.id) && lesson.id !== next.lessonId)

@@ -7,6 +7,7 @@ const reviewPolicy = JSON.parse(await readFile(new URL('../src/course/review-pol
 const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
 try {
   const catalog = await server.ssrLoadModule('/src/course/catalog.ts');
+  const runtime = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
   const sessionApi = await server.ssrLoadModule('/src/course/session.ts');
   const eligibility = await server.ssrLoadModule('/src/course/eligibility.ts');
   const reviewCatalog = await server.ssrLoadModule('/src/course/review-catalog.ts');
@@ -156,6 +157,32 @@ try {
   const failAfterCorrectWithOldClock = reviews.reviewOverview({ ...failed, attempts: [independentCorrect, { ...wrong, id: 'review-check-later-failure', at: '2026-10-15T09:00:00.000Z' }] }, { now: '2026-10-15T12:00:00.000Z', access: 'preview' });
   assert.ok(findStatus(failAfterCorrectWithOldClock, 'due', simpleObjective.id), 'Un fallo anexado después sigue pendiente aunque su timestamp sea anterior.');
 
+  const revisedSource = runtime.lessons.flatMap(lesson => lesson.tasks.map(task => ({ lesson, task })))
+    .find(({ lesson, task }) => !lesson.review && task.evidenceRevision === 2 && task.mode === 'independent' && task.kind === 'short-answer'
+      && runtime.objectiveById.get(task.objectiveId)?.prerequisites.length === 0);
+  assert.ok(revisedSource, 'Hay una tarea original de respuesta breve con revisión de evidencia 2.');
+  const revisedObjective = runtime.objectiveById.get(revisedSource.task.objectiveId);
+  const revisedIntro = { ...intro, lessonId: revisedSource.lesson.id, objectiveIds: [revisedObjective.id] };
+  const revisedAttempt = (id, outcome, at, evidenceRevision) => ({
+    id, at, lessonId: revisedSource.lesson.id, taskId: revisedSource.task.id, itemId: revisedSource.task.itemId,
+    objectiveId: revisedObjective.id, kind: revisedSource.task.kind, mode: revisedSource.task.mode,
+    answer: outcome === 'correct' ? 'respuesta correcta' : 'respuesta incorrecta', outcome,
+    assisted: false, correction: false, round: 0, ...(evidenceRevision === undefined ? {} : { evidenceRevision }),
+  });
+  const revisedFailure = revisedAttempt('review-check-revision-failure', 'wrong', '2026-10-15T11:01:00.000Z', 2);
+  const obsoleteSuccess = revisedAttempt('review-check-obsolete-success', 'correct', '2026-10-15T11:02:00.000Z');
+  const obsoleteCannotResolve = reviews.reviewOverview({ ...empty, presentations: [revisedIntro], attempts: [revisedFailure, obsoleteSuccess] },
+    { now: '2026-10-15T12:00:00.000Z', access: 'preview' });
+  const stillDueAfterObsolete = findStatus(obsoleteCannotResolve, 'due', revisedObjective.id);
+  assert.ok(stillDueAfterObsolete, 'Un acierto de la revisión anterior no resuelve un fallo del estímulo actual.');
+  assert.equal(stillDueAfterObsolete.lastAttempt?.at, revisedFailure.at, 'Repasos omite intentos de revisiones antiguas al proyectar el último intento.');
+  assert.equal(stillDueAfterObsolete.lastIndependentRecallAt, undefined, 'No se inventa una fecha de recuperación vigente.');
+  const currentSuccess = revisedAttempt('review-check-current-success', 'correct', '2026-10-15T11:03:00.000Z', 2);
+  const resolvedByCurrent = reviews.reviewOverview({ ...empty, presentations: [revisedIntro], attempts: [revisedFailure, currentSuccess] },
+    { now: '2026-10-15T12:00:00.000Z', access: 'preview' });
+  assert.equal(findStatus(resolvedByCurrent, 'due', revisedObjective.id), undefined, 'Un acierto independiente de la revisión vigente sí resuelve el fallo.');
+  assert.ok(findStatus(resolvedByCurrent, 'available', revisedObjective.id));
+
   const omitted = { ...wrong, id: 'review-check-omitted', at: '2026-10-15T11:03:00.000Z', answer: '', outcome: 'omitted' };
   const omittedOverview = reviews.reviewOverview({ ...failed, attempts: [omitted] }, { now: '2026-10-15T12:00:00.000Z', access: 'preview' });
   assert.ok(findStatus(omittedOverview, 'due', simpleObjective.id), 'Una omisión voluntaria real también queda priorizada.');
@@ -209,7 +236,7 @@ try {
   const report = {
     valid: true,
     counts: { objectives: catalog.objectives.length, unitReviewLessons: generated.length - 1, globalReviewLessons: 1, reviewTasks: generatedTasks.length },
-    checks: ['review-per-unit', 'global-mixed-bank', 'all-objectives-covered-once-per-bank', 'original-reviews-preserved', 'not-in-learning-path', 'empty-session-blocked', 'append-order-failure-resolution', 'assisted-does-not-resolve', 'omission-priority', 'partial-prerequisites', 'published-draft-gate', 'redirect-remains-voluntary', 'mixed-queue-unit-filter', 'daily-queue-25-cap-with-20000-events', 'due-and-available-queues-untruncated', 'legacy-no-fabricated-date', 'read-only-projection', 'f12-presentation-gate', 'f12-payload-task-objective-item-identity', 'f12-payload-identity-failure'],
+    checks: ['review-per-unit', 'global-mixed-bank', 'all-objectives-covered-once-per-bank', 'original-reviews-preserved', 'not-in-learning-path', 'empty-session-blocked', 'append-order-failure-resolution', 'assisted-does-not-resolve', 'evidence-revision', 'omission-priority', 'partial-prerequisites', 'published-draft-gate', 'redirect-remains-voluntary', 'mixed-queue-unit-filter', 'daily-queue-25-cap-with-20000-events', 'due-and-available-queues-untruncated', 'legacy-no-fabricated-date', 'read-only-projection', 'f12-presentation-gate', 'f12-payload-task-objective-item-identity', 'f12-payload-identity-failure'],
   };
   process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
 } finally {

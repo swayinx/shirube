@@ -31,6 +31,13 @@ try{
  assert.equal(report.coverage.coveredObjectives,3);assert.equal(report.coverage.correctObjectives,2);
  for(const unit of c.didacticUnits){const filtered=learningReport(session,{unitId:unit.id});assert.deepEqual(filtered.rows,evidenceForUnit(unit.id,session).rows);for(const record of filtered.records)assert.ok(unit.objectiveIds.includes(record.objective.id)||unit.supportObjectiveIds?.includes(record.objective.id));for(const part of unit.parts){const selected=learningReport(session,{unitId:unit.id,partId:part.id});assert.ok(selected.objectives.every(o=>unit.objectiveIds.includes(o.id)||unit.supportObjectiveIds?.includes(o.id)));if(!part.lessonIds.length)assert.equal(selected.coverage.totalObjectives,0);}}
  const selected=learningReport(session,{objectiveId:readA.task.objectiveId});assert.equal(selected.coverage.totalObjectives,1);assert.equal(selected.records.length,4);assert.equal(selected.rows[0].percent,50);
+ const revisedEntry=runtime.lessons.flatMap(lesson=>lesson.tasks.map(task=>({lesson,task}))).find(({lesson,task})=>!lesson.review&&task.evidenceRevision===2&&task.mode==='independent'&&task.kind==='short-answer');assert.ok(revisedEntry);
+ const revisedEvent=(id,evidenceRevision)=>({id,at:'2026-10-15T13:00:00.000Z',lessonId:revisedEntry.lesson.id,taskId:revisedEntry.task.id,itemId:revisedEntry.task.itemId,objectiveId:revisedEntry.task.objectiveId,kind:revisedEntry.task.kind,mode:revisedEntry.task.mode,answer:'respuesta',outcome:'correct',assisted:false,correction:false,round:9,...(evidenceRevision===undefined?{}:{evidenceRevision})});
+ const obsolete=revisedEvent('learning-report-obsolete-revision');const current=revisedEvent('learning-report-current-revision',2);const currentRetry={...current,id:'learning-report-current-retry'};
+ const revisionReport=learningReport({...empty,attempts:[obsolete,current,currentRetry]},{objectiveId:revisedEntry.task.objectiveId});
+ assert.deepEqual(revisionReport.records.map(record=>[record.evidenceCurrent,record.firstForTaskRound,record.includedInRate]),[[false,true,false],[true,true,true],[true,false,false]]);
+ const revisionEvidence=revisionReport.rows.flatMap(row=>row.objectives).find(row=>row.objectiveId===revisedEntry.task.objectiveId);
+ assert.deepEqual([revisionEvidence.correct,revisionEvidence.total,revisionEvidence.helped],[1,1,1],'La respuesta antigua se conserva fuera del porcentaje y la vigente ocupa su propio primer intento.');
  const listeningReport=learningReport(session,{modality:'listening'});assert.equal(listeningReport.records.length,0);assert.ok(listeningReport.coverage.totalObjectives>0);assert.deepEqual(listeningReport.notEvaluated,[]);assert.ok(listeningReport.rows.every(row=>row.percent===null&&row.coveredObjectives===0));
  assert.equal(learningScope({unitId:c.didacticUnits[0].id}).scopeObjectives.length,c.didacticUnits[0].objectiveIds.length);
  for(const filter of [{unitId:'unknown'},{partId:'unknown'},{modality:'unknown'},{objectiveId:'unknown'},{unitId:c.didacticUnits[0].id,objectiveId:'obj.word.ai.kana-decoding'}])assert.throws(()=>learningReport(session,filter),RangeError);
@@ -41,5 +48,5 @@ try{
  assert.equal(courseLocation(mixedSession).unit.id,'ud.fund.hiragana.s');assert.equal(courseLocation(mixedSession).review,true);
  const legacy={...empty,started:true,completed:['demo.vowels']};delete legacy.presentations;const legacyReport=learningReport(legacy,{unitId:c.didacticUnits[0].id});assert.equal(legacyReport.presentations.length,0);assert.equal(legacyReport.coverage.introducedObjectives,5);assert.ok(legacyReport.rows.every(row=>row.percent===null));
  assert.equal(JSON.stringify(session),original,'El informe no cambia registros ni evaluación original.');
- console.log('OK: informe compartido, 8 estados/registros, reloj regresivo, filtros de unidades/subtemas/habilidades/objetivos, apoyos/corrección/redirección, exposición legacy sin fecha e inmutabilidad.');
+ console.log('OK: informe compartido, 8 registros base y fixture de revisiones, reloj regresivo, filtros de unidades/subtemas/habilidades/objetivos, apoyos/corrección/redirección, exposición legacy sin fecha e inmutabilidad.');
 }finally{await server.close();}

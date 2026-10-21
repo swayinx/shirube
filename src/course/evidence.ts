@@ -1,5 +1,5 @@
 import { itemFor, objectiveById, taskByLessonAndId, unitById, type Lesson, type Modality, type ModalityRequirement, type ObjectiveDimension } from './catalog-runtime';
-import { evaluateAttempt, independent, type Attempt, type Session } from './session';
+import { evaluateAttempt, evidenceRevisionMatches, evidenceRevisionOf, independent, type Attempt, type Session } from './session';
 
 export type ObjectiveEvidence = {
   objectiveId: string;
@@ -52,7 +52,7 @@ function evidenceForObjectiveSet(objectiveIds: readonly string[], session: Pick<
     const task = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
     const objectiveId = attempt.objectiveId ?? task?.objectiveId;
     if (!task || task.itemId !== attempt.itemId || !objectiveById.has(objectiveId!) || !objectiveSet.has(objectiveId!) || !Number.isSafeInteger(attempt.round) || attempt.round < 0 || !Number.isFinite(Date.parse(attempt.at))) continue;
-    const revision = attempt.evidenceRevision ?? 1;
+    const revision = evidenceRevisionOf(attempt);
     const key = `${attempt.lessonId}\u0000${attempt.taskId}\u0000${revision}\u0000${attempt.round}`;
     if (!first.has(key)) first.set(key, attempt);
   }
@@ -62,7 +62,7 @@ function evidenceForObjectiveSet(objectiveIds: readonly string[], session: Pick<
     const task = taskByLessonAndId.get(attempt.lessonId)!.get(attempt.taskId)!;
     const objectiveId = attempt.objectiveId ?? task.objectiveId;
     const stats = statsByObjective.get(objectiveId)!;
-    if ((attempt.evidenceRevision ?? 1) !== (task.evidenceRevision ?? 1)) {
+    if (!evidenceRevisionMatches(attempt, task)) {
       // Se conserva el intento histórico, pero no se atribuye como recuperación
       // independiente bajo una revisión de estímulo distinta.
       stats.helped++;

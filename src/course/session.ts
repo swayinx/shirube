@@ -6,6 +6,9 @@ import type { TeachingIndexStep } from './teaching-index';
 export { catalogVersion };
 export type { PendingLatinBuffer };
 export type Attempt = {id:string;at:string;lessonId:string;taskId:string;itemId:string;objectiveId?:string;kind:Task['kind'];mode:Task['mode'];answer:string;outcome:'correct'|'wrong'|'omitted'|'redirected'|'submitted-for-review';assisted:boolean;correction:boolean;round:number;diagnosis?:'near-form'|'target-mismatch';recognizedKind?:Task['kind'];evaluationVersion?:string;evidenceRevision?:number};
+export const evidenceRevisionOf = (source: { evidenceRevision?: number }) => source.evidenceRevision ?? 1;
+export const evidenceRevisionMatches = (attempt: Pick<Attempt, 'evidenceRevision'>, task: Pick<Task, 'evidenceRevision'>) =>
+  evidenceRevisionOf(attempt) === evidenceRevisionOf(task);
 type TeachingCursor = {introStepId?:string;viewedTeachingStepIds?:string[]};
 type ReviewCursor = {reviewTaskIds?:string[]};
 export type Presentation = { id:string;at:string;lessonId:string;objectiveIds:string[];source:'lesson-introduction';teachingStepIds?:string[] };
