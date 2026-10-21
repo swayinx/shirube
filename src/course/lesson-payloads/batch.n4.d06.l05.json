@@ -571,7 +571,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "そのしょてんについて、みんなではなしました。",
+      "stimulus": "駅前の書店で日本語の辞書を買いました。",
       "payloadLoading": "deferred"
     },
     {
@@ -601,7 +601,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "そのしょてんについて、みんなではなしました。",
+      "stimulus": "駅前の書店で日本語の辞書を買いました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d06.shoten.reading.guided",
+      "itemId": "word.n4.d06.shoten",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d06.shoten.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "書店",
+      "acceptedAnswers": [
+        "しょてん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d06.shoten.reading.isolated",
+      "itemId": "word.n4.d06.shoten",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d06.shoten.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "書店",
+      "acceptedAnswers": [
+        "しょてん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d06.shoten.reading.context",
+      "itemId": "word.n4.d06.shoten",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d06.shoten.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "駅前の書店で日本語の辞書を買いました。",
+      "acceptedAnswers": [
+        "しょてん"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -1060,6 +1114,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d06.shoten.kana-structure-retrieval",
+      "itemId": "word.n4.d06.shoten",
+      "unitId": "ud.n4.d06.voces-instrucciones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n4.d06.shoten."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n4.d06.shoten."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d06.shoten."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d06.raiten.lexical-meaning-retrieval",
       "itemId": "word.n4.d06.raiten",
       "unitId": "ud.n4.d06.voces-instrucciones",
@@ -1255,6 +1341,7 @@
           "obj.word.n4.d06.baiten.written-form-production",
           "obj.word.n4.d06.shoten.lexical-meaning-retrieval",
           "obj.word.n4.d06.shoten.written-form-production",
+          "obj.word.n4.d06.shoten.kana-structure-retrieval",
           "obj.word.n4.d06.raiten.lexical-meaning-retrieval",
           "obj.word.n4.d06.raiten.written-form-production"
         ],
@@ -1271,10 +1358,12 @@
           {
             "id": "ex.word.n4.d06.shoten.1",
             "itemId": "word.n4.d06.shoten",
-            "context": "そのしょてんについて、みんなではなしました。",
-            "note": "Hablamos entre todos sobre librería.",
+            "context": "駅前の書店で日本語の辞書を買いました。",
+            "note": "Compré un diccionario de japonés en la librería frente a la estación.",
             "segments": [
-              "そのしょてんについて、みんなではなしました。"
+              "駅前の",
+              "書店",
+              "で日本語の辞書を買いました。"
             ]
           },
           {

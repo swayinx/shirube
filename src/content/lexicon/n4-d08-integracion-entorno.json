@@ -1246,7 +1246,10 @@
       "romaji": "youhin",
       "meaningEs": "artículos; suministros",
       "acceptedMeaningsEs": [
-        "artículos; suministros"
+        "artículos",
+        "suministros",
+        "utensilios",
+        "implementos"
       ],
       "pos": "&n;",
       "level": "N4",
@@ -1255,7 +1258,18 @@
         "N4.25.5",
         "N4.26.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "用",
+          "role": "recognition",
+          "readingInWord": "よう"
+        },
+        {
+          "char": "品",
+          "role": "recognition",
+          "readingInWord": "ひん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.yo",
         "kana.u",
@@ -1267,12 +1281,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d08.23.1",
-          "ja": "駅員に用品について聞きました。",
-          "reading": "えきいんにようひんについてききました。",
+          "ja": "旅行に必要な用品をかばんに入れました。",
+          "reading": "りょこうにひつようなようひんをかばんにいれました",
           "segments": [
-            "駅員に用品について聞きました。"
+            "旅行に必要な",
+            "用品",
+            "をかばんに入れました。"
           ],
-          "es": "Pregunté al personal de la estación sobre artículos; suministros."
+          "es": "Metí en el bolso los artículos necesarios para el viaje."
         }
       ],
       "source": {
@@ -2178,10 +2194,12 @@
       "lessonId": "batch.n4.d08.l06",
       "lemma": "乗り物",
       "reading": "のりもの",
-      "romaji": "n'orimon'o",
+      "romaji": "norimono",
       "meaningEs": "medio de transporte",
       "acceptedMeaningsEs": [
-        "medio de transporte"
+        "medio de transporte",
+        "vehículo",
+        "transporte"
       ],
       "pos": "&n;",
       "level": "N4",
@@ -2190,7 +2208,18 @@
         "N4.25.5",
         "N4.26.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "乗",
+          "role": "recognition",
+          "readingInWord": "の"
+        },
+        {
+          "char": "物",
+          "role": "recognition",
+          "readingInWord": "もの"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.no",
         "kana.ri",
@@ -2201,12 +2230,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d08.41.1",
-          "ja": "駅員に乗り物について聞きました。",
-          "reading": "えきいんにのりものについてききました。",
+          "ja": "この公園には、子どもが楽しめる乗り物があります。",
+          "reading": "このこうえんにはこどもがたのしめるのりものがあります",
           "segments": [
-            "駅員に乗り物について聞きました。"
+            "この公園には、子どもが楽しめる",
+            "乗り物",
+            "があります。"
           ],
-          "es": "Pregunté al personal de la estación sobre medio de transporte."
+          "es": "En este parque hay atracciones que los niños pueden disfrutar."
         }
       ],
       "source": {
@@ -3272,7 +3303,9 @@
       "romaji": "motto",
       "meaningEs": "más; aún más",
       "acceptedMeaningsEs": [
-        "más; aún más"
+        "más",
+        "aún más",
+        "todavía más"
       ],
       "pos": "&adv;",
       "level": "N4",
@@ -3282,6 +3315,7 @@
         "N4.26.3"
       ],
       "kanji": [],
+      "reusesCanonicalItemId": "word.n5.d12.motto",
       "prerequisiteItemIds": [
         "kana.mo",
         "kana.to",
@@ -3301,7 +3335,7 @@
         }
       ],
       "source": {
-        "lexicon": "Candidato N4 JMdict NG/OpenJLPT #1012620; etiquetas ichi1; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos.",
+        "lexicon": "Reuso canónico de word.n5.d12.motto; selección léxica original en N5, sin duplicar el lema.",
         "url": "https://www.edrdg.org/edrdg/licence.html",
         "accessedAt": "2026-10-20",
         "examplesAuthor": "Shirube"

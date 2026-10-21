@@ -427,7 +427,10 @@
       "reading": "ようひん",
       "meaning": "artículos; suministros",
       "meanings": [
-        "artículos; suministros"
+        "artículos",
+        "suministros",
+        "utensilios",
+        "implementos"
       ],
       "forms": [
         "ようひん"
@@ -760,7 +763,9 @@
       "reading": "のりもの",
       "meaning": "medio de transporte",
       "meanings": [
-        "medio de transporte"
+        "medio de transporte",
+        "vehículo",
+        "transporte"
       ],
       "forms": [
         "のりもの"
@@ -1144,22 +1149,6 @@
       ],
       "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: todo el tiempo; continuamente.",
       "source": "Candidato N4 JMdict NG/OpenJLPT #1006380; etiquetas ichi1,spec1; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
-      "review": {
-        "status": "draft",
-        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
-      },
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "word.n4.d08.62",
-      "form": "もっと",
-      "reading": "もっと",
-      "meaning": "más; aún más",
-      "meanings": [
-        "más; aún más"
-      ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: más; aún más.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1012620; etiquetas ichi1; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -1950,6 +1939,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d08.23.kana-structure-retrieval",
+      "itemId": "word.n4.d08.23",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d08.23.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "用品",
+      "acceptedAnswers": [
+        "ようひん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d08.24.lexical-meaning-retrieval",
       "itemId": "word.n4.d08.24",
       "kind": "meaning",
@@ -2487,6 +2494,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "medio de transporte",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.obj.word.n4.d08.41.kana-structure-retrieval",
+      "itemId": "word.n4.d08.41",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d08.41.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "乗り物",
+      "acceptedAnswers": [
+        "のりもの"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -3090,36 +3115,6 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "review.obj.word.n4.d08.62.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.62",
-      "kind": "meaning",
-      "mode": "review",
-      "objectiveId": "obj.word.n4.d08.62.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa もっと y escribe su significado.",
-      "stimulus": "もっと",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "review.obj.word.n4.d08.62.written-form-production",
-      "itemId": "word.n4.d08.62",
-      "kind": "writing",
-      "mode": "review",
-      "objectiveId": "obj.word.n4.d08.62.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "más; aún más",
-      "payloadLoading": "deferred"
-    },
-    {
       "id": "review.obj.pat.n4.d08.te-kara-route.written-structure-retrieval",
       "itemId": "pat.n4.d08.te-kara-route",
       "kind": "short-answer",
@@ -3145,15 +3140,14 @@
       "mode": "review",
       "objectiveId": "obj.pat.n4.d08.before-after.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué hace antes de salir?",
-      "stimulus": "出発する前に、天気予報を見ます。",
+      "prompt": "Forma la oración con Vる前に usando los bloques.",
+      "stimulus": "出発する / 前に / 天気予報を見る",
       "acceptedAnswers": [
-        "Mira el pronóstico del tiempo.",
-        "Consulta el pronóstico."
+        "しゅっぱつするまえにてんきよほうをみます"
       ],
       "payloadLoading": "deferred"
     },
@@ -3164,15 +3158,14 @@
       "mode": "review",
       "objectiveId": "obj.pat.n4.d08.nagara.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué acción acompaña a mirar el paisaje?",
-      "stimulus": "歩きながら景色を見ました。",
+      "prompt": "Forma una oración con ～ながら: caminar y mirar el paisaje.",
+      "stimulus": "歩く + ながら / 景色を見る（過去）",
       "acceptedAnswers": [
-        "Caminar.",
-        "La persona caminaba."
+        "あるきながらけしきをみました"
       ],
       "payloadLoading": "deferred"
     },
@@ -4462,6 +4455,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d08.23.kana-structure-retrieval",
+      "itemId": "word.n4.d08.23",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n4.d08.23."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d08.23."
+        },
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n4.d08.23."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d08.23."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d08.24.lexical-meaning-retrieval",
       "itemId": "word.n4.d08.24",
       "unitId": "ud.n4.d08-integracion-entorno",
@@ -5425,6 +5456,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.41.kana-structure-retrieval",
+      "itemId": "word.n4.d08.41",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n4.d08.41."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n4.d08.41."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n4.d08.41."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -6496,58 +6559,6 @@
           "modality": "reading",
           "relation": "introduced",
           "reason": "Presentar el significado de ずっと antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.62.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.62",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.mo.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.mo antes de word.n4.d08.62."
-        },
-        {
-          "objectiveId": "obj.kana.to.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.to antes de word.n4.d08.62."
-        },
-        {
-          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.f07.kitte antes de word.n4.d08.62."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.62.written-form-production",
-      "itemId": "word.n4.d08.62",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.62.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de もっと antes de pedir su forma."
         }
       ],
       "review": {

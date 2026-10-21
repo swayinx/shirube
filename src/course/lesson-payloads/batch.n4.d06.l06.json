@@ -711,7 +711,8 @@
       "prompt": "Da una orden directa para girar a la derecha.",
       "stimulus": "右へ曲がる / imperativo",
       "acceptedAnswers": [
-        "みぎへまがれ"
+        "みぎへまがれ",
+        "みぎにまがれ"
       ],
       "payloadLoading": "deferred"
     },
@@ -726,10 +727,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Transforma la orden en una petición cortés.",
-      "stimulus": "ここで待つ / てください",
+      "prompt": "Da una instrucción a una persona subordinada usando ～なさい.",
+      "stimulus": "しずかにする / なさい",
       "acceptedAnswers": [
-        "ここでまってください"
+        "しずかにしなさい"
       ],
       "payloadLoading": "deferred"
     }
@@ -1317,11 +1318,11 @@
           {
             "id": "ex.pat.n4.d06.imperative-prohibition.2",
             "itemId": "pat.n4.d06.imperative-prohibition",
-            "context": "ここでまってください。",
-            "note": "Por favor, espere aquí.",
+            "context": "次の質問に答えなさい。",
+            "note": "Responde la siguiente pregunta.",
             "segments": [
-              "ここで",
-              "まってください。"
+              "次の質問に",
+              "答えなさい。"
             ]
           }
         ]

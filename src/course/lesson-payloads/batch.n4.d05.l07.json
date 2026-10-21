@@ -271,7 +271,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "ひとによって、ねむくなるくすりがちがいます。",
+      "stimulus": "体質によって、合う薬が違います。",
       "payloadLoading": "deferred"
     },
     {
@@ -301,7 +301,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "ひとによって、ねむくなるくすりがちがいます。",
+      "stimulus": "体質によって、合う薬が違います。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d05.taishitsu.reading.guided",
+      "itemId": "word.n4.d05.taishitsu",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d05.taishitsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "体質",
+      "acceptedAnswers": [
+        "たいしつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d05.taishitsu.reading.isolated",
+      "itemId": "word.n4.d05.taishitsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d05.taishitsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "体質",
+      "acceptedAnswers": [
+        "たいしつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d05.taishitsu.reading.context",
+      "itemId": "word.n4.d05.taishitsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d05.taishitsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "体質によって、合う薬が違います。",
+      "acceptedAnswers": [
+        "たいしつ"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -852,6 +906,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d05.taishitsu.kana-structure-retrieval",
+      "itemId": "word.n4.d05.taishitsu",
+      "unitId": "ud.n4.d05.condicion-consejo",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d05.taishitsu."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d05.taishitsu."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d05.taishitsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n4.d05.taishitsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d05.nyuuin.lexical-meaning-retrieval",
       "itemId": "word.n4.d05.nyuuin",
       "unitId": "ud.n4.d05.condicion-consejo",
@@ -1198,6 +1290,7 @@
           "obj.word.n4.d05.taifuu.written-form-production",
           "obj.word.n4.d05.taishitsu.lexical-meaning-retrieval",
           "obj.word.n4.d05.taishitsu.written-form-production",
+          "obj.word.n4.d05.taishitsu.kana-structure-retrieval",
           "obj.word.n4.d05.nyuuin.lexical-meaning-retrieval",
           "obj.word.n4.d05.nyuuin.written-form-production",
           "obj.word.n4.d05.fusei.lexical-meaning-retrieval",
@@ -1216,10 +1309,11 @@
           {
             "id": "ex.word.n4.d05.taishitsu.1",
             "itemId": "word.n4.d05.taishitsu",
-            "context": "ひとによって、ねむくなるくすりがちがいます。",
-            "note": "El medicamento que da sueño varía según la constitución de cada persona.",
+            "context": "体質によって、合う薬が違います。",
+            "note": "Según la constitución física, varía el medicamento adecuado.",
             "segments": [
-              "ひとによって、ねむくなるくすりがちがいます。"
+              "体質",
+              "によって、合う薬が違います。"
             ]
           },
           {

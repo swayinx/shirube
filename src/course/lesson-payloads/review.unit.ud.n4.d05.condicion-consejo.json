@@ -126,7 +126,10 @@
       "reading": "おもいきる",
       "meaning": "decidirse; tomar una decisión audaz",
       "meanings": [
-        "decidirse; tomar una decisión audaz"
+        "decidirse",
+        "atreverse",
+        "tomar una decisión audaz",
+        "resolverse"
       ],
       "forms": [
         "おもいきる"
@@ -183,7 +186,10 @@
       "reading": "かいちょう",
       "meaning": "presidente; director de una asociación",
       "meanings": [
-        "presidente; director de una asociación"
+        "presidente",
+        "presidenta",
+        "presidente de una asociación",
+        "director de una asociación"
       ],
       "forms": [
         "かいちょう"
@@ -1501,6 +1507,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d05.omoikiru.kana-structure-retrieval",
+      "itemId": "word.n4.d05.omoikiru",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d05.omoikiru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "思い切る",
+      "acceptedAnswers": [
+        "おもいきる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d05.kaiin.lexical-meaning-retrieval",
       "itemId": "word.n4.d05.kaiin",
       "kind": "meaning",
@@ -1588,6 +1612,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "presidente; director de una asociación",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.obj.word.n4.d05.kaichou.kana-structure-retrieval",
+      "itemId": "word.n4.d05.kaichou",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d05.kaichou.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "会長",
+      "acceptedAnswers": [
+        "かいちょう"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -2611,6 +2653,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d05.taishitsu.kana-structure-retrieval",
+      "itemId": "word.n4.d05.taishitsu",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d05.taishitsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "体質",
+      "acceptedAnswers": [
+        "たいしつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d05.nyuuin.lexical-meaning-retrieval",
       "itemId": "word.n4.d05.nyuuin",
       "kind": "meaning",
@@ -3180,9 +3240,10 @@
         "input": "keyboard"
       },
       "prompt": "Aconseja descansar a una persona con fiebre.",
-      "stimulus": "ねつがある / やすむ / たほうがいい",
+      "stimulus": "ねつがあるなら／ときは / やすむ / たほうがいい",
       "acceptedAnswers": [
-        "ねつがあるならやすんだほうがいいです"
+        "ねつがあるならやすんだほうがいいです",
+        "ねつがあるときはやすんだほうがいいです"
       ],
       "payloadLoading": "deferred"
     },
@@ -3215,10 +3276,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Describe cómo parece la sopa a la vista.",
-      "stimulus": "このすーぷ / おいしい",
+      "prompt": "Describe cómo parece el plato a la vista.",
+      "stimulus": "このりょうり / おいしい",
       "acceptedAnswers": [
-        "このすーぷはおいしそうです"
+        "このりょうりはおいしそうです"
       ],
       "payloadLoading": "deferred"
     },
@@ -3685,6 +3746,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d05.omoikiru.kana-structure-retrieval",
+      "itemId": "word.n4.d05.omoikiru",
+      "unitId": "ud.n4.d05.condicion-consejo",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n4.d05.omoikiru."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n4.d05.omoikiru."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d05.omoikiru."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n4.d05.omoikiru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d05.omoikiru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d05.kaiin.lexical-meaning-retrieval",
       "itemId": "word.n4.d05.kaiin",
       "unitId": "ud.n4.d05.condicion-consejo",
@@ -3850,6 +3955,44 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d05.kaichou.kana-structure-retrieval",
+      "itemId": "word.n4.d05.kaichou",
+      "unitId": "ud.n4.d05.condicion-consejo",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d05.kaichou."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d05.kaichou."
+        },
+        {
+          "objectiveId": "obj.kana.cho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.cho antes de word.n4.d05.kaichou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d05.kaichou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -5696,6 +5839,44 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d05.taishitsu.kana-structure-retrieval",
+      "itemId": "word.n4.d05.taishitsu",
+      "unitId": "ud.n4.d05.condicion-consejo",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d05.taishitsu."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d05.taishitsu."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d05.taishitsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n4.d05.taishitsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {

@@ -170,7 +170,10 @@
       "romaji": "chuushi",
       "meaningEs": "suspensión; cancelación",
       "acceptedMeaningsEs": [
-        "suspensión; cancelación"
+        "suspensión",
+        "cancelación",
+        "cancelar",
+        "suspender"
       ],
       "pos": "&n;,&vs;",
       "level": "N4",
@@ -178,7 +181,18 @@
         "N4.17.5",
         "N4.20.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "中",
+          "role": "recognition",
+          "readingInWord": "ちゅう"
+        },
+        {
+          "char": "止",
+          "role": "recognition",
+          "readingInWord": "し"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.chu",
         "kana.u",
@@ -189,12 +203,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d06.chuushi.1",
-          "ja": "そのちゅうしについて、みんなではなしました。",
-          "reading": "そのちゅうしについてみんなではなしました",
+          "ja": "強い雨のため、今日の試合は中止になりました。",
+          "reading": "つよいあめのためきょうのしあいはちゅうしになりました",
           "segments": [
-            "そのちゅうしについて、みんなではなしました。"
+            "強い雨のため、今日の試合は",
+            "中止",
+            "になりました。"
           ],
-          "es": "Hablamos entre todos sobre suspensión; cancelación."
+          "es": "Debido a la fuerte lluvia, el partido de hoy fue cancelado."
         }
       ],
       "source": {
@@ -1985,7 +2001,18 @@
         "N4.18.3",
         "N4.20.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "書",
+          "role": "recognition",
+          "readingInWord": "しょ"
+        },
+        {
+          "char": "店",
+          "role": "recognition",
+          "readingInWord": "てん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.sho",
         "kana.te",
@@ -1996,12 +2023,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d06.shoten.1",
-          "ja": "そのしょてんについて、みんなではなしました。",
-          "reading": "そのしょてんについてみんなではなしました",
+          "ja": "駅前の書店で日本語の辞書を買いました。",
+          "reading": "えきまえのしょてんでにほんごのじしょをかいました",
           "segments": [
-            "そのしょてんについて、みんなではなしました。"
+            "駅前の",
+            "書店",
+            "で日本語の辞書を買いました。"
           ],
-          "es": "Hablamos entre todos sobre librería."
+          "es": "Compré un diccionario de japonés en la librería frente a la estación."
         }
       ],
       "source": {
@@ -2028,7 +2057,9 @@
       "romaji": "unkyuu",
       "meaningEs": "suspensión del servicio de transporte",
       "acceptedMeaningsEs": [
-        "suspensión del servicio de transporte"
+        "suspensión del servicio",
+        "suspensión del servicio de transporte",
+        "servicio suspendido"
       ],
       "pos": "&n;,&vs;",
       "level": "N4",
@@ -2036,7 +2067,18 @@
         "N4.17.5",
         "N4.20.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "運",
+          "role": "recognition",
+          "readingInWord": "うん"
+        },
+        {
+          "char": "休",
+          "role": "recognition",
+          "readingInWord": "きゅう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.u",
         "kana.n",
@@ -2047,12 +2089,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d06.unkyuu.1",
-          "ja": "そのうんきゅうについて、みんなではなしました。",
-          "reading": "そのうんきゅうについてみんなではなしました",
+          "ja": "台風のため、朝から電車が運休しています。",
+          "reading": "たいふうのためあさからでんしゃがうんきゅうしています",
           "segments": [
-            "そのうんきゅうについて、みんなではなしました。"
+            "台風のため、朝から電車が",
+            "運休",
+            "しています。"
           ],
-          "es": "Hablamos entre todos sobre suspensión del servicio de transporte."
+          "es": "Por el tifón, el servicio de trenes está suspendido desde la mañana."
         }
       ],
       "source": {

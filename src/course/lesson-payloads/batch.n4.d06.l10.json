@@ -71,7 +71,8 @@
       "prompt": "Distingue quién recibe la acción en la oración pasiva.",
       "stimulus": "わたしは部長に呼ばれました",
       "acceptedAnswers": [
-        "わたし"
+        "わたし",
+        "わたしは"
       ],
       "payloadLoading": "deferred"
     },
@@ -179,9 +180,9 @@
         "input": "keyboard"
       },
       "prompt": "¿Qué instrucción dio el presidente a los empleados?",
-      "stimulus": "しゃちょうは、しゃいんに「おまつりのあとで、かいじょうをかたづけなさい」といいました。かかりいんは、おきゃくさんに「しようりょうをはらってください」とつたえました。おまつりのあと、しゃいんは、おきゃくさんをえきまでおくりました。",
+      "stimulus": "社長は、社員に「お祭りのあとで、会場を片づけなさい」と言いました。係員は、お客さんに「使用料を払ってください」と伝えました。お祭りのあと、社員は、お客さんを駅まで送りました。",
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "おまつりのあとで、かいじょうをかたづけなさいと言いました。",
+      "modelAnswer": "お祭りのあとで、会場を片づけなさいと言いました。",
       "selfCheckCriteria": [
         "Indica que deben ordenar el recinto después del festival.",
         "Atribuye la orden al presidente.",
@@ -202,9 +203,9 @@
         "input": "keyboard"
       },
       "prompt": "¿Qué hizo el personal con los visitantes después del evento?",
-      "stimulus": "しゃちょうは、しゃいんに「おまつりのあとで、かいじょうをかたづけなさい」といいました。かかりいんは、おきゃくさんに「しようりょうをはらってください」とつたえました。おまつりのあと、しゃいんは、おきゃくさんをえきまでおくりました。",
+      "stimulus": "社長は、社員に「お祭りのあとで、会場を片づけなさい」と言いました。係員は、お客さんに「使用料を払ってください」と伝えました。お祭りのあと、社員は、お客さんを駅まで送りました。",
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "おきゃくさんをえきまでおくりました。",
+      "modelAnswer": "お客さんを駅まで送りました。",
       "selfCheckCriteria": [
         "Menciona que acompañaron a los visitantes a la estación.",
         "Distingue acompañar de despedir en el lugar.",
@@ -310,7 +311,7 @@
             "note": "El profesor hizo que el estudiante leyera el libro.",
             "segments": [
               "せんせいは、",
-              "がくせいにほんをよませました。"
+              "学生に本を読ませました。"
             ]
           },
           {

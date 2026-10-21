@@ -683,15 +683,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d08.nagara.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué acción acompaña a mirar el paisaje?",
-      "stimulus": "歩きながら景色を見ました。",
+      "prompt": "Forma una oración con ～ながら: caminar y mirar el paisaje.",
+      "stimulus": "歩く + ながら / 景色を見る（過去）",
       "acceptedAnswers": [
-        "Caminar.",
-        "La persona caminaba."
+        "あるきながらけしきをみました"
       ],
       "payloadLoading": "deferred"
     },
@@ -702,15 +701,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d08.nagara.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué hacía la persona al mismo tiempo que miraba el mapa?",
-      "stimulus": "駅員に聞きながら、地図を見ました。",
+      "prompt": "Forma una oración con ～ながら: preguntar al empleado y mirar el mapa.",
+      "stimulus": "駅員に聞く + ながら / 地図を見る（過去）",
       "acceptedAnswers": [
-        "Preguntaba al empleado de la estación.",
-        "Le preguntaba al empleado de la estación."
+        "えきいんにききながらちずをみました"
       ],
       "payloadLoading": "deferred"
     },
@@ -721,15 +719,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d08.nagara.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Cuáles son las dos acciones de la oración?",
-      "stimulus": "歩きながら景色を見ました。",
+      "prompt": "Forma una oración con ～ながら: escuchar música mientras caminas.",
+      "stimulus": "音楽を聞く + ながら / 歩く（ます形）",
       "acceptedAnswers": [
-        "Caminar y mirar el paisaje.",
-        "Mirar el paisaje mientras camina."
+        "おんがくをききながらあるきます"
       ],
       "payloadLoading": "deferred"
     }

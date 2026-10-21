@@ -426,7 +426,10 @@
       "romaji": "omoikiru",
       "meaningEs": "decidirse; tomar una decisión audaz",
       "acceptedMeaningsEs": [
-        "decidirse; tomar una decisión audaz"
+        "decidirse",
+        "atreverse",
+        "tomar una decisión audaz",
+        "resolverse"
       ],
       "pos": "&v5r;",
       "level": "N4",
@@ -434,7 +437,18 @@
         "N4.13.7",
         "N4.14.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "思",
+          "role": "recognition",
+          "readingInWord": "おも"
+        },
+        {
+          "char": "切",
+          "role": "recognition",
+          "readingInWord": "き"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.o",
         "kana.mo",
@@ -447,10 +461,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d05.omoikiru.1",
-          "ja": "おもいきって、べつのほうほうをえらびました。",
+          "ja": "思い切って、別の方法を選びました。",
           "reading": "おもいきってべつのほうほうをえらびました",
           "segments": [
-            "おもいきって、べつのほうほうをえらびました。"
+            "思い切って、",
+            "別の方法を選びました。"
           ],
           "es": "Me decidí a elegir otro método."
         }
@@ -582,7 +597,10 @@
       "romaji": "kaichou",
       "meaningEs": "presidente; director de una asociación",
       "acceptedMeaningsEs": [
-        "presidente; director de una asociación"
+        "presidente",
+        "presidenta",
+        "presidente de una asociación",
+        "director de una asociación"
       ],
       "pos": "&n;",
       "level": "N4",
@@ -590,7 +608,18 @@
         "N4.16.2",
         "N4.16.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "会",
+          "role": "recognition",
+          "readingInWord": "かい"
+        },
+        {
+          "char": "長",
+          "role": "recognition",
+          "readingInWord": "ちょう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
         "kana.i",
@@ -602,10 +631,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d05.kaichou.1",
-          "ja": "かいちょうは、よていをせつめいしました。",
+          "ja": "会長は、予定を説明しました。",
           "reading": "かいちょうはよていをせつめいしました",
           "segments": [
-            "かいちょうは、よていをせつめいしました。"
+            "会長",
+            "は、予定を説明しました。"
           ],
           "es": "El presidente explicó el plan."
         }
@@ -2343,7 +2373,18 @@
         "N4.14.1",
         "N4.14.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "体",
+          "role": "recognition",
+          "readingInWord": "たい"
+        },
+        {
+          "char": "質",
+          "role": "recognition",
+          "readingInWord": "しつ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ta",
         "kana.i",
@@ -2355,12 +2396,13 @@
       "examples": [
         {
           "id": "ex.word.n4.d05.taishitsu.1",
-          "ja": "ひとによって、ねむくなるくすりがちがいます。",
-          "reading": "ひとによってねむくなるくすりがちがいます",
+          "ja": "体質によって、合う薬が違います。",
+          "reading": "たいしつによってあうくすりがちがいます",
           "segments": [
-            "ひとによって、ねむくなるくすりがちがいます。"
+            "体質",
+            "によって、合う薬が違います。"
           ],
-          "es": "El medicamento que da sueño varía según la constitución de cada persona."
+          "es": "Según la constitución física, varía el medicamento adecuado."
         }
       ],
       "source": {

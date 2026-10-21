@@ -126,7 +126,10 @@
       "reading": "おもいきる",
       "meaning": "decidirse; tomar una decisión audaz",
       "meanings": [
-        "decidirse; tomar una decisión audaz"
+        "decidirse",
+        "atreverse",
+        "tomar una decisión audaz",
+        "resolverse"
       ],
       "forms": [
         "おもいきる"
@@ -646,7 +649,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "おもいきって、べつのほうほうをえらびました。",
+      "stimulus": "思い切って、別の方法を選びました。",
       "payloadLoading": "deferred"
     },
     {
@@ -676,7 +679,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "おもいきって、べつのほうほうをえらびました。",
+      "stimulus": "思い切って、別の方法を選びました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d05.omoikiru.reading.guided",
+      "itemId": "word.n4.d05.omoikiru",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d05.omoikiru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "思い切る",
+      "acceptedAnswers": [
+        "おもいきる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d05.omoikiru.reading.isolated",
+      "itemId": "word.n4.d05.omoikiru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d05.omoikiru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "思い切る",
+      "acceptedAnswers": [
+        "おもいきる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d05.omoikiru.reading.context",
+      "itemId": "word.n4.d05.omoikiru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d05.omoikiru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "思い切って、別の方法を選びました。",
+      "acceptedAnswers": [
+        "おもいきる"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -1124,6 +1181,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d05.omoikiru.kana-structure-retrieval",
+      "itemId": "word.n4.d05.omoikiru",
+      "unitId": "ud.n4.d05.condicion-consejo",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n4.d05.omoikiru."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n4.d05.omoikiru."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d05.omoikiru."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n4.d05.omoikiru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d05.omoikiru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.pat.n4.d05.condition-choice.written-structure-retrieval",
       "itemId": "pat.n4.d05.condition-choice",
       "unitId": "ud.n4.d05.condicion-consejo",
@@ -1262,7 +1363,8 @@
           "obj.word.n4.d05.ito.lexical-meaning-retrieval",
           "obj.word.n4.d05.ito.written-form-production",
           "obj.word.n4.d05.omoikiru.lexical-meaning-retrieval",
-          "obj.word.n4.d05.omoikiru.written-form-production"
+          "obj.word.n4.d05.omoikiru.written-form-production",
+          "obj.word.n4.d05.omoikiru.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1286,10 +1388,11 @@
           {
             "id": "ex.word.n4.d05.omoikiru.1",
             "itemId": "word.n4.d05.omoikiru",
-            "context": "おもいきって、べつのほうほうをえらびました。",
+            "context": "思い切って、別の方法を選びました。",
             "note": "Me decidí a elegir otro método.",
             "segments": [
-              "おもいきって、べつのほうほうをえらびました。"
+              "思い切って、",
+              "別の方法を選びました。"
             ]
           }
         ]

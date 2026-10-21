@@ -69,7 +69,9 @@
       "reading": "うんきゅう",
       "meaning": "suspensión del servicio de transporte",
       "meanings": [
-        "suspensión del servicio de transporte"
+        "suspensión del servicio",
+        "suspensión del servicio de transporte",
+        "servicio suspendido"
       ],
       "forms": [
         "うんきゅう"
@@ -408,7 +410,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "そのうんきゅうについて、みんなではなしました。",
+      "stimulus": "台風のため、朝から電車が運休しています。",
       "payloadLoading": "deferred"
     },
     {
@@ -438,7 +440,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "そのうんきゅうについて、みんなではなしました。",
+      "stimulus": "台風のため、朝から電車が運休しています。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d06.unkyuu.reading.guided",
+      "itemId": "word.n4.d06.unkyuu",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d06.unkyuu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "運休",
+      "acceptedAnswers": [
+        "うんきゅう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d06.unkyuu.reading.isolated",
+      "itemId": "word.n4.d06.unkyuu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d06.unkyuu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "運休",
+      "acceptedAnswers": [
+        "うんきゅう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d06.unkyuu.reading.context",
+      "itemId": "word.n4.d06.unkyuu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d06.unkyuu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "台風のため、朝から電車が運休しています。",
+      "acceptedAnswers": [
+        "うんきゅう"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -883,6 +939,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d06.unkyuu.kana-structure-retrieval",
+      "itemId": "word.n4.d06.unkyuu",
+      "unitId": "ud.n4.d06.voces-instrucciones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d06.unkyuu."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d06.unkyuu."
+        },
+        {
+          "objectiveId": "obj.kana.kyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.kyu antes de word.n4.d06.unkyuu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d06.shiunten.lexical-meaning-retrieval",
       "itemId": "word.n4.d06.shiunten",
       "unitId": "ud.n4.d06.voces-instrucciones",
@@ -1105,7 +1193,8 @@
           "obj.word.n4.d06.shiraseru.lexical-meaning-retrieval",
           "obj.word.n4.d06.shiraseru.written-form-production",
           "obj.word.n4.d06.unkyuu.lexical-meaning-retrieval",
-          "obj.word.n4.d06.unkyuu.written-form-production"
+          "obj.word.n4.d06.unkyuu.written-form-production",
+          "obj.word.n4.d06.unkyuu.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1138,10 +1227,12 @@
           {
             "id": "ex.word.n4.d06.unkyuu.1",
             "itemId": "word.n4.d06.unkyuu",
-            "context": "そのうんきゅうについて、みんなではなしました。",
-            "note": "Hablamos entre todos sobre suspensión del servicio de transporte.",
+            "context": "台風のため、朝から電車が運休しています。",
+            "note": "Por el tifón, el servicio de trenes está suspendido desde la mañana.",
             "segments": [
-              "そのうんきゅうについて、みんなではなしました。"
+              "台風のため、朝から電車が",
+              "運休",
+              "しています。"
             ]
           }
         ]

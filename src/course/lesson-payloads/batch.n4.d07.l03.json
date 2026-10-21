@@ -69,7 +69,9 @@
       "reading": "し",
       "meaning": "municipio; ciudad",
       "meanings": [
-        "municipio; ciudad"
+        "ciudad",
+        "municipio",
+        "municipalidad"
       ],
       "forms": [
         "し"
@@ -421,7 +423,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "受付で市について聞きました。",
+      "stimulus": "市の図書館は、この道の先にあります。",
       "payloadLoading": "deferred"
     },
     {
@@ -451,7 +453,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "受付で市について聞きました。",
+      "stimulus": "市の図書館は、この道の先にあります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.18.reading.guided",
+      "itemId": "word.n4.d07.18",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d07.18.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "市",
+      "acceptedAnswers": [
+        "し"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.18.reading.isolated",
+      "itemId": "word.n4.d07.18",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.18.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "市",
+      "acceptedAnswers": [
+        "し"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.18.reading.context",
+      "itemId": "word.n4.d07.18",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.18.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "市の図書館は、この道の先にあります。",
+      "acceptedAnswers": [
+        "し"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -947,6 +1003,26 @@
       }
     },
     {
+      "id": "obj.word.n4.d07.18.kana-structure-retrieval",
+      "itemId": "word.n4.d07.18",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d07.18."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d07.19.lexical-meaning-retrieval",
       "itemId": "word.n4.d07.19",
       "unitId": "ud.n4.d07.servicios-trato",
@@ -1174,7 +1250,8 @@
           "obj.word.n4.d07.17.lexical-meaning-retrieval",
           "obj.word.n4.d07.17.written-form-production",
           "obj.word.n4.d07.18.lexical-meaning-retrieval",
-          "obj.word.n4.d07.18.written-form-production"
+          "obj.word.n4.d07.18.written-form-production",
+          "obj.word.n4.d07.18.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1207,10 +1284,11 @@
           {
             "id": "ex.word.n4.d07.18.1",
             "itemId": "word.n4.d07.18",
-            "context": "受付で市について聞きました。",
-            "note": "Pregunté en recepción sobre municipio; ciudad.",
+            "context": "市の図書館は、この道の先にあります。",
+            "note": "La biblioteca municipal está al final de esta calle.",
             "segments": [
-              "受付で市について聞きました。"
+              "市の",
+              "図書館は、この道の先にあります。"
             ]
           }
         ]
