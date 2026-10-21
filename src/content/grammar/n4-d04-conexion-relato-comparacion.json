@@ -1,0 +1,872 @@
+{
+  "schema": 1,
+  "domainId": "n4-d04-conexion-relato-comparacion",
+  "level": "N4",
+  "unitId": "ud.n4.d04.conexion-relato-comparacion",
+  "patterns": [
+    {
+      "id": "pat.n4.d04.adjective-link",
+      "lessonId": "batch.n4.d04.l01",
+      "editorialIds": [
+        "N4.10.1",
+        "N4.10.2"
+      ],
+      "pattern": "い-adj-くて／な-adj・N-で",
+      "reading": "いけいようし くて なけいようし と めいし で",
+      "functionEs": "Une dos descripciones de una misma persona, lugar u objeto.",
+      "structure": "Adjetivo い: raíz + くて; adjetivo な o sustantivo: + で.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d04.katachi"
+      ],
+      "explanationEs": [
+        "～くて enlaza adjetivos い y puede describir dos propiedades en una misma cláusula.",
+        "～で enlaza adjetivos な o sustantivos; no se añade くて a una forma な."
+      ],
+      "contrastNoteEs": "El conector no marca por sí solo una secuencia temporal; conserva la forma que corresponde al tipo de palabra.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d04.adjective-link.1",
+          "ja": "この部屋は広くて、明るいです。",
+          "reading": "このへやはひろくてあかるいです",
+          "segments": [
+            "この部屋は",
+            "広くて、明るいです。"
+          ],
+          "es": "Esta habitación es amplia y luminosa."
+        },
+        {
+          "id": "ex.pat.n4.d04.adjective-link.2",
+          "ja": "駅は静かで、きれいです。",
+          "reading": "えきはしずかできれいです",
+          "segments": [
+            "駅は",
+            "静かで、きれいです。"
+          ],
+          "es": "La estación es tranquila y limpia."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d04.adjective-link.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Une las dos descripciones con la forma adecuada.",
+          "stimulus": "このへやは広いです。明るいです。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このへやはひろくてあかるいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.adjective-link.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que la estación es tranquila y limpia.",
+          "stimulus": "静か + きれい",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "えきはしずかできれいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.adjective-link.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Une las descripciones sin cambiar su sentido.",
+          "stimulus": "このみせは大きいです。便利です。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このみせはおおきくてべんりです"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-10",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y formas de respuesta pendientes de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n4.d04.kedo-contrast",
+      "lessonId": "batch.n4.d04.l02",
+      "editorialIds": [
+        "N4.10.3"
+      ],
+      "pattern": "～けれど／～けど／～が",
+      "reading": "けれど けど が",
+      "functionEs": "Conecta cláusulas para presentar un contraste o una limitación.",
+      "structure": "Forma llana o cortés + けれど／けど; forma cortés + が.",
+      "level": "N4",
+      "prerequisiteIds": [],
+      "explanationEs": [
+        "La cláusula anterior da un contexto y la siguiente presenta el contraste.",
+        "けど es frecuente en conversación; が puede sonar más formal o dejar una petición implícita."
+      ],
+      "contrastNoteEs": "けど no significa siempre una oposición fuerte: también suaviza el inicio de una consulta.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d04.kedo-contrast.1",
+          "ja": "雨ですけれど、出かけます。",
+          "reading": "あめですけれどでかけます",
+          "segments": [
+            "雨ですけれど",
+            "出かけます。"
+          ],
+          "es": "Llueve, pero saldré."
+        },
+        {
+          "id": "ex.pat.n4.d04.kedo-contrast.2",
+          "ja": "すみませんが、駅はどちらですか。",
+          "reading": "すみませんがえきはどちらですか",
+          "segments": [
+            "すみませんが",
+            "駅はどちらですか。"
+          ],
+          "es": "Disculpe, ¿por dónde queda la estación?"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d04.kedo-contrast.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Une la lluvia con la decisión de salir usando けれど.",
+          "stimulus": "雨です。出かけます。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "あめですけれどでかけます"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.kedo-contrast.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe una consulta cortés que empiece con una disculpa.",
+          "stimulus": "すみません + が + 駅はどちらですか",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "すみませんがえきはどちらですか"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.kedo-contrast.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que la habitación es pequeña, pero está limpia.",
+          "stimulus": "小さいです。きれいです。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "へやはちいさいけれどきれいです"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-10",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y formas de respuesta pendientes de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n4.d04.discourse-connectors",
+      "lessonId": "batch.n4.d04.l03",
+      "editorialIds": [
+        "N4.10.4",
+        "N4.10.6"
+      ],
+      "pattern": "そして／それに／でも",
+      "reading": "そして それに でも",
+      "functionEs": "Añade una idea o presenta un contraste entre oraciones del discurso.",
+      "structure": "Conector al inicio de la oración siguiente: そして para continuidad, それに para suma y でも para contraste.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d04.ippou"
+      ],
+      "explanationEs": [
+        "Elige el conector según la relación lógica, no solo por la posición de la frase.",
+        "それに suma una razón o dato; でも contrapone una expectativa; そして continúa una secuencia."
+      ],
+      "contrastNoteEs": "Conectores como しかし y そのため aparecen en textos más formales y se amplían en niveles posteriores.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d04.discourse-connectors.1",
+          "ja": "店は広いです。それに、駅に近いです。",
+          "reading": "みせはひろいですそれにえきにちかいです",
+          "segments": [
+            "店は広いです。",
+            "それに、駅に近いです。"
+          ],
+          "es": "La tienda es amplia. Además, queda cerca de la estación."
+        },
+        {
+          "id": "ex.pat.n4.d04.discourse-connectors.2",
+          "ja": "雨です。でも、試合はあります。",
+          "reading": "あめですでもしあいはあります",
+          "segments": [
+            "雨です。",
+            "でも、試合はあります。"
+          ],
+          "es": "Llueve. Aun así, el partido se celebrará."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d04.discourse-connectors.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Añade un dato favorable con それに.",
+          "stimulus": "店は広いです。駅に近いです。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みせはひろいですそれにえきにちかいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.discourse-connectors.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Contrapón la lluvia con la decisión de celebrar el partido.",
+          "stimulus": "雨です。試合はあります。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "あめですでもしあいはあります"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.discourse-connectors.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Continúa la secuencia: abre la puerta y después entra.",
+          "stimulus": "ドアを開けます。中に入ります。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "どあをあけますそしてなかにはいります"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-10",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y formas de respuesta pendientes de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n4.d04.te-kara-sequence",
+      "lessonId": "batch.n4.d04.l04",
+      "editorialIds": [
+        "N4.10.5"
+      ],
+      "pattern": "Vてから",
+      "reading": "どうし てから",
+      "functionEs": "Marca que una acción ocurre después de completar la acción anterior.",
+      "structure": "Verbo en forma て + から + acción posterior.",
+      "level": "N4",
+      "prerequisiteIds": [],
+      "explanationEs": [
+        "La acción en forma て se completa antes de la acción que sigue a から.",
+        "Puede describir orden temporal y, según el contexto, una condición previa."
+      ],
+      "contrastNoteEs": "Vてから pone énfasis en el punto desde el que empieza la acción posterior; no es idéntico a una simple enumeración con て.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d04.te-kara-sequence.1",
+          "ja": "本を読んでから、感想を書きます。",
+          "reading": "ほんをよんでからかんそうをかきます",
+          "segments": [
+            "本を読んでから",
+            "感想を書きます。"
+          ],
+          "es": "Después de leer el libro, escribo mi impresión."
+        },
+        {
+          "id": "ex.pat.n4.d04.te-kara-sequence.2",
+          "ja": "地図を調べてから、出発します。",
+          "reading": "ちずをしらべてからしゅっぱつします",
+          "segments": [
+            "地図を調べてから",
+            "出発します。"
+          ],
+          "es": "Después de consultar el mapa, salgo."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d04.te-kara-sequence.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que primero lees y luego escribes una impresión.",
+          "stimulus": "本を読む → 感想を書く",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ほんをよんでからかんそうをかきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.te-kara-sequence.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Indica que consultarás el mapa antes de salir.",
+          "stimulus": "地図を調べる → 出発する",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ちずをしらべてからしゅっぱつします"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.te-kara-sequence.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Ordena las dos acciones con Vてから.",
+          "stimulus": "食事をする → 散歩する",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しょくじをしてからさんぽします"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-10",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y formas de respuesta pendientes de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n4.d04.relative-modifier",
+      "lessonId": "batch.n4.d04.l05",
+      "editorialIds": [
+        "N4.11.1",
+        "N4.11.2"
+      ],
+      "pattern": "frase llana + sustantivo",
+      "reading": "ふつうけい めいし",
+      "functionEs": "Usa una cláusula corta para identificar o describir el sustantivo siguiente.",
+      "structure": "Predicado en forma llana, sin pausa de oración, antes del sustantivo modificado.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d04.shujinkou"
+      ],
+      "explanationEs": [
+        "La cláusula que modifica al sustantivo aparece inmediatamente antes de él.",
+        "El predicado principal de la oración se encuentra después del sustantivo modificado."
+      ],
+      "contrastNoteEs": "La cláusula relativa no lleva です／ます antes del sustantivo, aunque el predicado principal sea cortés.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d04.relative-modifier.1",
+          "ja": "昨日読んだ本は短いです。",
+          "reading": "きのうよんだほんはみじかいです",
+          "segments": [
+            "昨日読んだ本は",
+            "短いです。"
+          ],
+          "es": "El libro que leí ayer es corto."
+        },
+        {
+          "id": "ex.pat.n4.d04.relative-modifier.2",
+          "ja": "東京で見た番組を覚えています。",
+          "reading": "とうきょうでみたばんぐみをおぼえています",
+          "segments": [
+            "東京で見た番組を",
+            "覚えています。"
+          ],
+          "es": "Recuerdo el programa que vi en Tokio."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d04.relative-modifier.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Modifica 本 con la cláusula «leí ayer».",
+          "stimulus": "昨日読む + 本",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "きのうよんだほん"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.relative-modifier.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe «el programa que vi en Tokio».",
+          "stimulus": "東京で見る + 番組",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "とうきょうでみたばんぐみ"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.relative-modifier.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Modifica 人物 con «aparece en la historia».",
+          "stimulus": "物語に登場する + 人物",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ものがたりにとうじょうするじんぶつ"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-11",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y formas de respuesta pendientes de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n4.d04.comparison",
+      "lessonId": "batch.n4.d04.l09",
+      "editorialIds": [
+        "N4.12.1",
+        "N4.12.3",
+        "N4.12.5"
+      ],
+      "pattern": "AよりBのほうが／Nの中で一番",
+      "reading": "えーよりびーのほうが めいしのなかでいちばん",
+      "functionEs": "Compara dos opciones o expresa un superlativo dentro de un conjunto.",
+      "structure": "AよりBのほうが + adjetivo; conjuntoの中で + elementoが一番 + adjetivo.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d04.hirosa",
+        "word.n4.d04.omosa"
+      ],
+      "explanationEs": [
+        "より marca el referente con el que se compara; のほうが introduce la opción con el grado mayor.",
+        "一番 compara un elemento con los demás dentro del conjunto indicado."
+      ],
+      "contrastNoteEs": "～ほど～ない y comparativos más matizados se reconocen como ampliación posterior, sin exigirlos aquí.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d04.comparison.1",
+          "ja": "電車よりバスのほうが安いです。",
+          "reading": "でんしゃよりばすのほうがやすいです",
+          "segments": [
+            "電車より",
+            "バスのほうが安いです。"
+          ],
+          "es": "El autobús es más barato que el tren."
+        },
+        {
+          "id": "ex.pat.n4.d04.comparison.2",
+          "ja": "この町で港が一番大きいです。",
+          "reading": "このまちでみなとがいちばんおおきいです",
+          "segments": [
+            "この町で",
+            "港が一番大きいです。"
+          ],
+          "es": "En esta ciudad, el puerto es el más grande."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d04.comparison.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Compara el tren y el autobús con la forma del patrón.",
+          "stimulus": "電車 (caro) / バス (barato)",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "でんしゃよりばすのほうがやすいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.comparison.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que el puerto es el más grande de la ciudad.",
+          "stimulus": "この町 / 港 / 一番大きい",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このまちでみなとがいちばんおおきいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.comparison.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Compara dos opciones y escribe cuál es más tranquila.",
+          "stimulus": "Forma AよりBのほうが + adjetivo",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "えきまえよりこうえんのほうがしずかです"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-12",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y formas de respuesta pendientes de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n4.d04.relative-reading",
+      "lessonId": "batch.n4.d04.l10",
+      "editorialIds": [
+        "N4.11.3",
+        "N4.11.4",
+        "N4.11.5",
+        "N4.11.6",
+        "N4.10.5",
+        "N4.10.6"
+      ],
+      "pattern": "cláusula relativa + sustantivo + predicado principal",
+      "reading": "めいしをせつめいするぶん",
+      "functionEs": "Recupera el referente omitido y distingue la cláusula descriptiva del predicado principal.",
+      "structure": "La cláusula relativa precede al sustantivo; su sujeto puede marcarse con が y el predicado principal queda después del sustantivo.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d04.relative-modifier",
+        "pat.n4.d04.adjective-link"
+      ],
+      "explanationEs": [
+        "Dentro de una relativa, が puede marcar el sujeto subordinado aunque la oración principal use は.",
+        "El referente omitido se recupera del sustantivo modificado y del contexto; el predicado final pertenece a la oración principal."
+      ],
+      "contrastNoteEs": "Una pausa o un predicado final no se atribuyen automáticamente a la relativa: identifica primero su sustantivo núcleo.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d04.relative-reading.1",
+          "ja": "公園で見た小鳥は、港の近くにいました。",
+          "reading": "こうえんでみたことりはみなとのちかくにいました",
+          "segments": [
+            "公園で見た小鳥は",
+            "港の近くにいました。"
+          ],
+          "es": "El pajarito que vi en el parque estaba cerca del puerto."
+        },
+        {
+          "id": "ex.pat.n4.d04.relative-reading.2",
+          "ja": "作者が書いた物語は、特別な題名です。",
+          "reading": "さくしゃがかいたものがたりはとくべつなだいめいです",
+          "segments": [
+            "作者が書いた物語は",
+            "特別な題名です。"
+          ],
+          "es": "El relato que escribió el autor tiene un título especial."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d04.relative-reading.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Identifica el referente de la cláusula relativa.",
+          "stimulus": "公園で見た小鳥は、港の近くにいました。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ことり",
+            "小鳥"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.relative-reading.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe qué escribió el autor.",
+          "stimulus": "作者が書いた物語",
+          "responseSpec": {
+            "language": "ja",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ものがたり",
+            "un relato",
+            "una historia"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.relative-reading.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Señala qué parte afirma dónde estaba el pajarito.",
+          "stimulus": "公園で見た小鳥は、港の近くにいました。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みなとのちかくにいました",
+            "cerca del puerto"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-11",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y formas de respuesta pendientes de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n4.d04.choice-listening",
+      "lessonId": "batch.n4.d04.l11",
+      "editorialIds": [
+        "N4.12.2",
+        "N4.12.4",
+        "N4.12.5"
+      ],
+      "pattern": "AとBとどちらが好きですか／Bのほうが好きだと思います",
+      "reading": "えーとびーとどちらがすきですか びーのほうがすきだとおもいます",
+      "functionEs": "Pregunta cuál de dos opciones se prefiere y permite justificar la opinión.",
+      "structure": "AとBとどちら／どっちが + valoración; responder con la opción + のほうが y, si procede, ～と思います.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d04.comparison"
+      ],
+      "explanationEs": [
+        "どちら es adecuado en un intercambio cortés; どっち es más informal.",
+        "La respuesta puede nombrar la opción y explicar el criterio con と思います."
+      ],
+      "contrastNoteEs": "La pregunta compara dos opciones; para tres o más opciones se usa el superlativo o se cambia la estructura.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d04.choice-listening.1",
+          "ja": "西洋の絵と東洋の絵と、どちらが好きですか。",
+          "reading": "せいようのえととうようのえとどちらがすきですか",
+          "segments": [
+            "西洋の絵と東洋の絵と",
+            "どちらが好きですか。"
+          ],
+          "es": "¿Qué pinturas te gustan más, las occidentales o las orientales?",
+          "audioRef": "audio.n4.d04.example.pattern.choice-listening.1"
+        },
+        {
+          "id": "ex.pat.n4.d04.choice-listening.2",
+          "ja": "私は東洋の絵のほうが好きだと思います。",
+          "reading": "わたしはとうようのえのほうがすきだとおもいます",
+          "segments": [
+            "私は",
+            "東洋の絵のほうが好きだと思います。"
+          ],
+          "es": "Creo que prefiero las pinturas orientales.",
+          "audioRef": "audio.n4.d04.example.pattern.choice-listening.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d04.choice-listening.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta cuál de dos tipos de pintura prefiere la otra persona.",
+          "stimulus": "西洋の絵 / 東洋の絵",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "せいようととうようのえとどちらがすきですか"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.choice-listening.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Responde que prefieres la pintura oriental y explica que es tu opinión.",
+          "stimulus": "東洋の絵 + 好き + と思います",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "とうようのえのほうがすきだとおもいます"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d04.choice-listening.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe una pregunta informal que compare dos ciudades.",
+          "stimulus": "東京 / 京都 / どっち",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "とうきょうときょうととどっちがすき"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-12",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y formas de respuesta pendientes de revisión lingüística humana."
+      }
+    }
+  ]
+}
