@@ -545,15 +545,33 @@ las 180 filas confirma 0 caracteres Han sin anotación `recognition`/lectura.
 corresponde al corte previo a las correcciones y no certifica el árbol actual;
 hay que repetir R-CONTENIDO y alcanzar ≤5 % para cerrar G3. El balance de 148
 coincidencias N4→N5 queda explicado por 9 aliases seguros y 139 ítems propios;
-el crecimiento neto es +595 frente al objetivo +750 (−20,7 %). La tarea
-`word.n4.d10.41` (`消しゴム`) sigue bloqueada: el generador selecciona un solo
-sistema de escritura (`katakana`) para una forma con kanji y katakana, y la
-entrada integrada no produce esa forma mixta. Registrar `CAP-N4-MIXED-WRITE`;
-resolverlo en el contrato genérico de entrada/evaluación, no con una excepción
-por palabra. La navegación web inspeccionó cinco paneles de sublección D01, pero
-sus tareas siguen ocultas por prerrequisitos y el perfil local vacío; faltan
-cinco lecciones con tareas desbloqueadas, `npm run build` y nueva auditoría.
-Revisión humana sigue `draft`.
+el crecimiento neto es +595 frente al objetivo +750 (−20,7 %). `消しゴム` ya
+no requiere entrada de grafía mixta: el ítem acepta su lectura `けしごむ`, y el
+generador deriva `responseSpec.system: hiragana` de `entry.reading`, de modo que
+la conversión integrada produce la alternativa aceptada. El generador rechaza
+lecturas de filas léxicas propias que mezclen hiragana y katakana hasta disponer
+de una alternativa de un solo sistema; los aliases no generan esa entrada. No
+hay una excepción por palabra. La navegación
+inspeccionó cinco paneles D01, pero las tareas siguen ocultas por prerrequisitos
+y perfil local vacío; faltan cinco lecciones con tareas desbloqueadas y repetir
+R-CONTENIDO para alcanzar ≤5 %. Revisión humana sigue `draft`.
+
+
+## Sistema de escritura del generador desde la lectura aceptada (2026-10-21)
+
+La fuente léxica mantiene la grafía canónica y la lectura como alternativa
+escrita cuando difieren. `scripts/build-content-batches.mjs` elige ahora
+`responseSpec.system` a partir de `entry.reading`, para que romaji se convierta
+en una grafía kana aceptada aunque el lema combine kanji y katakana. El corte
+actual halló un único desacuerdo: `word.n4.d10.41` (`消しゴム` / `けしごむ`);
+la tarea proyecta `hiragana`, `keshigomu` convierte a `けしごむ` y la evaluación
+lo acepta mediante `Item.forms`.
+
+La fixture del generador cubre esa grafía; `npm run check:content-batches`
+valida el escenario y los artefactos. Esto no implementa conversión arbitraria
+de kana mixto ni acredita IME físico. Si una futura lectura mezcla hiragana y
+katakana, se debe bloquear y documentar la fila en vez de inferir otro sistema.
+La nueva política conserva IDs, respuestas registradas y Session v1.
 
 La función implementada sigue siendo la del [pipeline G3](#cierre-g3-n4-d10-d12-2026-10-21); esta nota registra la remediación y sus límites.
 

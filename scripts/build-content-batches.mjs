@@ -84,6 +84,13 @@ function audioTasksForPattern(pattern) {
   return [...new Map(tasks.map(task => [task.audioRef, task])).values()];
 }
 
+function formSystemForReading(entry) {
+  const readingHasHiragana = /[\u3041-\u3096]/u.test(entry.reading);
+  const readingHasKatakana = /[\u30a1-\u30fa]/u.test(entry.reading);
+  if (readingHasHiragana && readingHasKatakana) throw new Error(`${entry.id}: la lectura mezcla hiragana y katakana; bloquea la proyección hasta disponer de una alternativa kana de un solo sistema.`);
+  return readingHasKatakana || (!readingHasHiragana && entry.reading.includes('ー')) ? 'katakana' : 'hiragana';
+}
+
 function sourceHrefFor(editorialId, editorialIndex) {
   const chapter = editorialIndex.find(entry => entry.subtopics?.includes(editorialId));
   if (!chapter) throw new Error(`${editorialId}: no existe en src/generated/curriculum-index.json`);
@@ -91,6 +98,9 @@ function sourceHrefFor(editorialId, editorialIndex) {
 }
 
 function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, coverPlan, schema, currentArtifact, textFiles = []) {
+  for (const { data } of lexiconFiles) for (const entry of data.entries) {
+    if (!entry.reusesCanonicalItemId) formSystemForReading(entry);
+  }
   const generatedItemIds = new Set(currentArtifact.items.map(item => item.id));
   const generatedObjectiveIds = new Set(currentArtifact.objectives.map(objective => objective.id));
   const generatedLessonIds = new Set(currentArtifact.lessons.map(lesson => lesson.id));
@@ -409,7 +419,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       if (!objectiveSet) continue;
       const { meaning, form, kanji, listening } = objectiveSet;
       introducedByLesson.get(entry.lessonId).push(meaning.id, form.id, ...(kanji ? [kanji.id] : []), ...(listening ? [listening.id] : []));
-      const formSystem = /[\u30a1-\u30fa\u30fc]/u.test(entry.lemma) ? 'katakana' : 'hiragana';
+      const formSystem = formSystemForReading(entry);
       const firstExample = entry.examples[0];
       const includeContextTasks = entry.practiceDepth !== 'compact';
       if (includeContextTasks) addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.guided`, itemId, kind: 'meaning', mode: 'guided', objectiveId: meaning.id,
@@ -606,6 +616,7 @@ function fixtureFiles() {
     ['家','いえ','ie',['kana.i','kana.e']], ['い','い','i',['kana.i']], ['う','う','u',['kana.u']],
     ['キャッシュ','キャッシュ','kyasshu',['kana.kya','kana.shu','pattern.f07.sokuon']],
     ['コーヒー','コーヒー','koohii',['kana.katakana.ko','kana.katakana.hi','word.f07.kohi'],'audio.fixture.coffee','audio.fixture.coffee.example'],
+    ['消しゴム','けしごむ','keshigomu',['kana.ke','kana.shi','kana.go','kana.mu']],
   ];
   const entries = chars.map(([lemma, reading, romaji, prerequisiteItemIds, audioRef, exampleAudioRef], index) => ({
     id: `word.fixture.${index + 1}`, lessonId, lemma, reading, romaji,
@@ -644,8 +655,8 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
   const emptyArtifact = { items: [], objectives: [], lessons: [], units: [] };
   const projection = buildProjection(fixture.lexiconFiles, fixture.grammarFiles, catalog, editorialIndex, coverPlan, schema, emptyArtifact);
   const generated = projection.artifact;
-  assert.equal(generated.items.length, 6, '5 lexemas y 1 patrón deben generar seis ítems.');
-  assert.equal(generated.objectives.length, 13, 'una palabra con kanji, cuatro palabras, un patrón y una tarea auditiva generan trece objetivos.');
+  assert.equal(generated.items.length, 7, '6 lexemas y 1 patrón deben generar siete ítems.');
+  assert.equal(generated.objectives.length, 15, 'dos objetivos por cada lexema, más kanji, escucha y gramática, deben generar quince objetivos.');
   assert.equal(generated.lessons.length, 1);
   assert.equal(generated.units.length, 1);
   assert.equal(generated.teachingPlans[0].steps.length, 3, 'dos pasos léxicos y uno gramatical.');
@@ -659,6 +670,14 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
   const coffeeListening = generated.objectives.find(objective => objective.id === 'obj.word.fixture.5.listening-comprehension');
   assert.equal(coffeeListening.modality, 'listening');
   assert(generated.lessons[0].tasks.some(task => task.objectiveId === coffeeListening.id && task.audioRef === 'audio.fixture.coffee'));
+  const mixedScriptItem = generated.items.find(item => item.id === 'word.fixture.6');
+  assert(mixedScriptItem.forms.includes('けしごむ'), 'la lectura kana debe quedar aceptada para una forma con grafía mixta.');
+  const mixedScriptTask = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.6.form.gloss');
+  assert.equal(mixedScriptTask.responseSpec.system, 'hiragana', 'el convertidor debe seguir la escritura de la lectura aceptada, no la mezcla ortográfica del lema.');
+  const mixedKanaFixture = structuredClone(fixture.lexiconFiles);
+  mixedKanaFixture[0].data.entries.find(entry => entry.id === 'word.fixture.6').reading = 'けしゴム';
+  assert.throws(() => buildProjection(mixedKanaFixture, fixture.grammarFiles, catalog, editorialIndex, coverPlan, schema, emptyArtifact), /la lectura mezcla hiragana y katakana/u,
+    'una lectura kana mixta sin convertidor compatible debe bloquear la proyección.');
   assert(generated.lessons[0].tasks.filter(task => task.mode === 'independent').length >= generated.objectives.length * 2);
   assert.equal(projection.coverPlan.covers.filter(cover => ['ud.fixture.content', 'lesson.fixture.content'].includes(cover.targetId)).length, 2);
   for (const selected of coverPlan.covers.filter(cover => cover.status === 'selected')) {
