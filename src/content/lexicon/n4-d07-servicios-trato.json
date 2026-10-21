@@ -128,7 +128,13 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "申",
+          "role": "recognition",
+          "readingInWord": "もう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.mo",
         "kana.u",
@@ -180,11 +186,23 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "受",
+          "role": "recognition",
+          "readingInWord": "うけ"
+        },
+        {
+          "char": "付",
+          "role": "recognition",
+          "readingInWord": "つけ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.u",
         "kana.ke",
-        "kana.tsu"
+        "kana.tsu",
+        "word.n5.d02.uketsuke"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: recepción; mostrador de atención.",
@@ -232,23 +250,37 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "住",
+          "role": "recognition",
+          "readingInWord": "じゅう"
+        },
+        {
+          "char": "所",
+          "role": "recognition",
+          "readingInWord": "しょ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ju",
         "kana.u",
-        "kana.sho"
+        "kana.sho",
+        "word.n5.d12.juusho"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: domicilio; dirección.",
       "examples": [
         {
           "id": "ex.word.n4.d07.03.1",
-          "ja": "受付で住所について聞きました。",
-          "reading": "うけつけでじゅうしょについてききました。",
+          "ja": "引っ越したら、住所を市役所に知らせます。",
+          "reading": "ひっこしたら、じゅうしょをしやくしょにしらせます。",
           "segments": [
-            "受付で住所について聞きました。"
+            "引っ越したら、",
+            "住所",
+            "を市役所に知らせます。"
           ],
-          "es": "Pregunté en recepción sobre domicilio; dirección."
+          "es": "Al mudarme, aviso de mi dirección en la municipalidad."
         }
       ],
       "source": {
@@ -284,24 +316,38 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "案",
+          "role": "recognition",
+          "readingInWord": "あん"
+        },
+        {
+          "char": "内",
+          "role": "recognition",
+          "readingInWord": "ない"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.a",
         "kana.n",
         "kana.na",
-        "kana.i"
+        "kana.i",
+        "word.n5.d12.annai"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: orientación; guía.",
       "examples": [
         {
           "id": "ex.word.n4.d07.04.1",
-          "ja": "受付で案内について聞きました。",
-          "reading": "うけつけであんないについてききました。",
+          "ja": "駅員が出口まで案内してくれました。",
+          "reading": "えきいんがでぐちまであんないしてくれました。",
           "segments": [
-            "受付で案内について聞きました。"
+            "駅員が出口まで",
+            "案内",
+            "してくれました。"
           ],
-          "es": "Pregunté en recepción sobre orientación; guía."
+          "es": "El empleado de la estación me acompañó hasta la salida."
         }
       ],
       "source": {
@@ -356,7 +402,8 @@
         "kana.re",
         "kana.n",
         "kana.ra",
-        "kana.ku"
+        "kana.ku",
+        "word.n5.d11.g2.06.renraku"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: contacto; aviso.",
@@ -406,24 +453,38 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "相",
+          "role": "recognition",
+          "readingInWord": "そう"
+        },
+        {
+          "char": "談",
+          "role": "recognition",
+          "readingInWord": "だん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.so",
         "kana.u",
         "kana.da",
-        "kana.n"
+        "kana.n",
+        "word.n5.d11.soudan"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: consulta; orientación.",
       "examples": [
         {
           "id": "ex.word.n4.d07.06.1",
-          "ja": "受付で相談について聞きました。",
-          "reading": "うけつけでそうだんについてききました。",
+          "ja": "困ったときは、先生に相談してください。",
+          "reading": "こまったときは、せんせいにそうだんしてください。",
           "segments": [
-            "受付で相談について聞きました。"
+            "困ったときは、先生に",
+            "相談",
+            "してください。"
           ],
-          "es": "Pregunté en recepción sobre consulta; orientación."
+          "es": "Cuando tenga un problema, consúltelo con el profesor."
         }
       ],
       "source": {
@@ -458,12 +519,24 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "必",
+          "role": "recognition",
+          "readingInWord": "ひつ"
+        },
+        {
+          "char": "要",
+          "role": "recognition",
+          "readingInWord": "よう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.hi",
         "kana.tsu",
         "kana.yo",
-        "kana.u"
+        "kana.u",
+        "word.n5.d11.hitsuyou"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: necesario/a.",
@@ -510,10 +583,17 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "待",
+          "role": "recognition",
+          "readingInWord": "ま"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ma",
-        "kana.tsu"
+        "kana.tsu",
+        "word.n5.d07.matsu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: esperar.",
@@ -560,23 +640,37 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "支",
+          "role": "recognition",
+          "readingInWord": "し"
+        },
+        {
+          "char": "度",
+          "role": "recognition",
+          "readingInWord": "たく"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.shi",
         "kana.ta",
-        "kana.ku"
+        "kana.ku",
+        "word.n5.d07.dekakeru"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: preparativos.",
       "examples": [
         {
           "id": "ex.word.n4.d07.09.1",
-          "ja": "受付で支度について聞きました。",
-          "reading": "うけつけでしたくについてききました。",
+          "ja": "出かける支度をしてから、友達に電話しました。",
+          "reading": "でかけるしたくをしてから、ともだちにでんわしました。",
           "segments": [
-            "受付で支度について聞きました。"
+            "出かける",
+            "支度",
+            "をしてから、友達に電話しました。"
           ],
-          "es": "Pregunté en recepción sobre preparativos."
+          "es": "Después de prepararme para salir, llamé a un amigo."
         }
       ],
       "source": {
@@ -611,24 +705,37 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "銀",
+          "role": "recognition",
+          "readingInWord": "ぎん"
+        },
+        {
+          "char": "行",
+          "role": "recognition",
+          "readingInWord": "こう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.gi",
         "kana.n",
         "kana.ko",
-        "kana.u"
+        "kana.u",
+        "word.n5.d02.ginkou"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: banco.",
       "examples": [
         {
           "id": "ex.word.n4.d07.10.1",
-          "ja": "受付で銀行について聞きました。",
-          "reading": "うけつけでぎんこうについてききました。",
+          "ja": "銀行で新しい口座を作りました。",
+          "reading": "ぎんこうであたらしいこうざをつくりました。",
           "segments": [
-            "受付で銀行について聞きました。"
+            "銀行",
+            "で新しい口座を作りました。"
           ],
-          "es": "Pregunté en recepción sobre banco."
+          "es": "Abrí una cuenta nueva en el banco."
         }
       ],
       "source": {
@@ -663,24 +770,42 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "図",
+          "role": "recognition",
+          "readingInWord": "と"
+        },
+        {
+          "char": "書",
+          "role": "recognition",
+          "readingInWord": "しょ"
+        },
+        {
+          "char": "館",
+          "role": "recognition",
+          "readingInWord": "かん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.to",
         "kana.sho",
         "kana.ka",
-        "kana.n"
+        "kana.n",
+        "word.n5.d03.g2.12.toshokan"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: biblioteca.",
       "examples": [
         {
           "id": "ex.word.n4.d07.11.1",
-          "ja": "受付で図書館について聞きました。",
-          "reading": "うけつけでとしょかんについてききました。",
+          "ja": "図書館で本を借りて、家で読みました。",
+          "reading": "としょかんでほんをかりて、いえでよみました。",
           "segments": [
-            "受付で図書館について聞きました。"
+            "図書館",
+            "で本を借りて、家で読みました。"
           ],
-          "es": "Pregunté en recepción sobre biblioteca."
+          "es": "Pedí un libro prestado en la biblioteca y lo leí en casa."
         }
       ],
       "source": {
@@ -715,24 +840,38 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "病",
+          "role": "recognition",
+          "readingInWord": "びょう"
+        },
+        {
+          "char": "院",
+          "role": "recognition",
+          "readingInWord": "いん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.byo",
         "kana.u",
         "kana.i",
-        "kana.n"
+        "kana.n",
+        "word.n5.d02.byouin"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: hospital.",
       "examples": [
         {
           "id": "ex.word.n4.d07.12.1",
-          "ja": "受付で病院について聞きました。",
-          "reading": "うけつけでびょういんについてききました。",
+          "ja": "熱が続いたので、病院へ行きました。",
+          "reading": "ねつがつづいたので、びょういんへいきました。",
           "segments": [
-            "受付で病院について聞きました。"
+            "熱が続いたので、",
+            "病院",
+            "へ行きました。"
           ],
-          "es": "Pregunté en recepción sobre hospital."
+          "es": "Como la fiebre continuó, fui al hospital."
         }
       ],
       "source": {
@@ -768,23 +907,36 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "近",
+          "role": "recognition",
+          "readingInWord": "きん"
+        },
+        {
+          "char": "所",
+          "role": "recognition",
+          "readingInWord": "じょ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ki",
         "kana.n",
-        "kana.jo"
+        "kana.jo",
+        "word.n5.d11.kinjo"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: vecindario; alrededores.",
       "examples": [
         {
           "id": "ex.word.n4.d07.13.1",
-          "ja": "受付で近所について聞きました。",
-          "reading": "うけつけできんじょについてききました。",
+          "ja": "近所の人が、なくしたかぎを見つけてくれました。",
+          "reading": "きんじょのひとが、なくしたかぎをみつけてくれました。",
           "segments": [
-            "受付で近所について聞きました。"
+            "近所",
+            "の人が、なくしたかぎを見つけてくれました。"
           ],
-          "es": "Pregunté en recepción sobre vecindario; alrededores."
+          "es": "Una persona del vecindario encontró la llave que había perdido."
         }
       ],
       "source": {
@@ -820,7 +972,13 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "住",
+          "role": "recognition",
+          "readingInWord": "す"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.su",
         "kana.mu"
@@ -871,12 +1029,24 @@
         "N4.23.7",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "手",
+          "role": "recognition",
+          "readingInWord": "て"
+        },
+        {
+          "char": "伝",
+          "role": "recognition",
+          "readingInWord": "つだ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.te",
         "kana.tsu",
         "kana.da",
-        "kana.u"
+        "kana.u",
+        "word.n5.d11.tetsudau"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: ayudar.",
@@ -924,7 +1094,18 @@
         "N4.23.7",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "忘",
+          "role": "recognition",
+          "readingInWord": "わす"
+        },
+        {
+          "char": "物",
+          "role": "recognition",
+          "readingInWord": "もの"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.wa",
         "kana.su",
@@ -978,22 +1159,30 @@
         "N4.23.7",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "駅",
+          "role": "recognition",
+          "readingInWord": "えき"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.e",
-        "kana.ki"
+        "kana.ki",
+        "word.n5.d02.eki"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: estación.",
       "examples": [
         {
           "id": "ex.word.n4.d07.17.1",
-          "ja": "受付で駅について聞きました。",
-          "reading": "うけつけでえきについてききました。",
+          "ja": "駅で友達と待ち合わせをしました。",
+          "reading": "えきでともだちとまちあわせをしました。",
           "segments": [
-            "受付で駅について聞きました。"
+            "駅",
+            "で友達と待ち合わせをしました。"
           ],
-          "es": "Pregunté en recepción sobre estación."
+          "es": "Quedé con un amigo en la estación."
         }
       ],
       "source": {
@@ -1089,7 +1278,18 @@
         "N4.23.7",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "国",
+          "role": "recognition",
+          "readingInWord": "こく"
+        },
+        {
+          "char": "立",
+          "role": "recognition",
+          "readingInWord": "りつ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ko",
         "kana.ku",
@@ -1142,22 +1342,36 @@
         "N4.23.7",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "場",
+          "role": "recognition",
+          "readingInWord": "ば"
+        },
+        {
+          "char": "所",
+          "role": "recognition",
+          "readingInWord": "しょ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ba",
-        "kana.sho"
+        "kana.sho",
+        "word.n5.d02.basho"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: lugar.",
       "examples": [
         {
           "id": "ex.word.n4.d07.20.1",
-          "ja": "受付で場所について聞きました。",
-          "reading": "うけつけでばしょについてききました。",
+          "ja": "会議をする場所を先に決めました。",
+          "reading": "かいぎをするばしょをさきにきめました。",
           "segments": [
-            "受付で場所について聞きました。"
+            "会議をする",
+            "場所",
+            "を先に決めました。"
           ],
-          "es": "Pregunté en recepción sobre lugar."
+          "es": "Decidimos de antemano el lugar de la reunión."
         }
       ],
       "source": {
@@ -1193,22 +1407,31 @@
         "N4.23.7",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "店",
+          "role": "recognition",
+          "readingInWord": "みせ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.mi",
-        "kana.se"
+        "kana.se",
+        "word.n5.d02.mise"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: tienda.",
       "examples": [
         {
           "id": "ex.word.n4.d07.21.1",
-          "ja": "受付で店について聞きました。",
-          "reading": "うけつけでみせについてききました。",
+          "ja": "駅前の店で、母の誕生日の花を買いました。",
+          "reading": "えきまえのみせで、ははのたんじょうびのはなをかいました。",
           "segments": [
-            "受付で店について聞きました。"
+            "駅前の",
+            "店",
+            "で、母の誕生日の花を買いました。"
           ],
-          "es": "Pregunté en recepción sobre tienda."
+          "es": "Compré flores para el cumpleaños de mi madre en una tienda frente a la estación."
         }
       ],
       "source": {
@@ -1231,8 +1454,8 @@
       "id": "word.n4.d07.22",
       "lessonId": "batch.n4.d07.l04",
       "lemma": "店員",
-      "reading": "ていいん",
-      "romaji": "teiin",
+      "reading": "てんいん",
+      "romaji": "ten'in",
       "meaningEs": "dependiente; empleado de tienda",
       "acceptedMeaningsEs": [
         "dependiente",
@@ -1244,23 +1467,36 @@
         "N4.23.6",
         "N4.24.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "店",
+          "role": "recognition",
+          "readingInWord": "てん"
+        },
+        {
+          "char": "員",
+          "role": "recognition",
+          "readingInWord": "いん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.te",
         "kana.i",
-        "kana.n"
+        "kana.n",
+        "word.n5.d03.tenin"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: dependiente; empleado de tienda.",
       "examples": [
         {
           "id": "ex.word.n4.d07.22.1",
-          "ja": "受付で店員について聞きました。",
-          "reading": "うけつけでていいんについてききました。",
+          "ja": "店員にサイズを聞いてから、青い服を買いました。",
+          "reading": "てんいんにさいずをきいてから、あおいふくをかいました。",
           "segments": [
-            "受付で店員について聞きました。"
+            "店員",
+            "にサイズを聞いてから、青い服を買いました。"
           ],
-          "es": "Pregunté en recepción sobre dependiente; empleado de tienda."
+          "es": "Le pregunté la talla a un empleado y luego compré ropa azul."
         }
       ],
       "source": {
@@ -1296,7 +1532,13 @@
         "N4.23.6",
         "N4.24.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "客",
+          "role": "recognition",
+          "readingInWord": "きゃく"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.kya",
         "kana.ku"
@@ -1306,12 +1548,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d07.23.1",
-          "ja": "受付で客について聞きました。",
-          "reading": "うけつけできゃくについてききました。",
+          "ja": "店の客が多かったので、外で少し待ちました。",
+          "reading": "みせのきゃくがおおかったので、そとですこしまちました。",
           "segments": [
-            "受付で客について聞きました。"
+            "店の",
+            "客",
+            "が多かったので、外で少し待ちました。"
           ],
-          "es": "Pregunté en recepción sobre cliente; visitante."
+          "es": "Había muchos clientes en la tienda, así que esperé un poco afuera."
         }
       ],
       "source": {
@@ -1346,23 +1590,36 @@
         "N4.23.6",
         "N4.24.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "会",
+          "role": "recognition",
+          "readingInWord": "かい"
+        },
+        {
+          "char": "社",
+          "role": "recognition",
+          "readingInWord": "しゃ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
         "kana.i",
-        "kana.sha"
+        "kana.sha",
+        "word.n5.d02.kaisha"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: empresa.",
       "examples": [
         {
           "id": "ex.word.n4.d07.24.1",
-          "ja": "受付で会社について聞きました。",
-          "reading": "うけつけでかいしゃについてききました。",
+          "ja": "会社に着いたら、受付で名前を伝えます。",
+          "reading": "かいしゃについたら、うけつけでなまえをつたえます。",
           "segments": [
-            "受付で会社について聞きました。"
+            "会社",
+            "に着いたら、受付で名前を伝えます。"
           ],
-          "es": "Pregunté en recepción sobre empresa."
+          "es": "Cuando llegue a la empresa, daré mi nombre en recepción."
         }
       ],
       "source": {
@@ -1397,23 +1654,36 @@
         "N4.23.6",
         "N4.24.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "病",
+          "role": "recognition",
+          "readingInWord": "びょう"
+        },
+        {
+          "char": "気",
+          "role": "recognition",
+          "readingInWord": "き"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.byo",
         "kana.u",
-        "kana.ki"
+        "kana.ki",
+        "word.n5.d11.byouki"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: enfermedad.",
       "examples": [
         {
           "id": "ex.word.n4.d07.25.1",
-          "ja": "受付で病気について聞きました。",
-          "reading": "うけつけでびょうきについてききました。",
+          "ja": "病気で学校を休むときは、先生に連絡します。",
+          "reading": "びょうきでがっこうをやすむときは、せんせいにれんらくします。",
           "segments": [
-            "受付で病気について聞きました。"
+            "病気",
+            "で学校を休むときは、先生に連絡します。"
           ],
-          "es": "Pregunté en recepción sobre enfermedad."
+          "es": "Cuando falte a la escuela por enfermedad, avisaré al profesor."
         }
       ],
       "source": {
@@ -1531,19 +1801,22 @@
       "prerequisiteItemIds": [
         "kana.yo",
         "kana.ya",
-        "kana.ku"
+        "kana.ku",
+        "word.n5.d11.yoyaku"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: reserva; cita.",
       "examples": [
         {
           "id": "ex.word.n4.d07.27.1",
-          "ja": "受付で予約について聞きました。",
-          "reading": "うけつけでよやくについてききました。",
+          "ja": "病院の予約を電話で取りました。",
+          "reading": "びょういんのよやくをでんわでとりました。",
           "segments": [
-            "受付で予約について聞きました。"
+            "病院の",
+            "予約",
+            "を電話で取りました。"
           ],
-          "es": "Pregunté en recepción sobre reserva; cita."
+          "es": "Pedí una cita en el hospital por teléfono."
         }
       ],
       "source": {
@@ -1579,7 +1852,13 @@
         "N4.23.6",
         "N4.24.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "受",
+          "role": "recognition",
+          "readingInWord": "う"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.u",
         "kana.ke",
@@ -1631,11 +1910,18 @@
         "N4.23.2",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "借",
+          "role": "recognition",
+          "readingInWord": "か"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
         "kana.ri",
-        "kana.ru"
+        "kana.ru",
+        "word.n5.d09.kariru"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: pedir prestado; alquilar.",
@@ -1682,7 +1968,13 @@
         "N4.23.2",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "払",
+          "role": "recognition",
+          "readingInWord": "はら"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ha",
         "kana.ra",
@@ -1734,24 +2026,38 @@
         "N4.23.2",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "料",
+          "role": "recognition",
+          "readingInWord": "りょう"
+        },
+        {
+          "char": "金",
+          "role": "recognition",
+          "readingInWord": "きん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ryo",
         "kana.u",
         "kana.ki",
-        "kana.n"
+        "kana.n",
+        "word.n5.d07.ryoukin"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: tarifa; costo.",
       "examples": [
         {
           "id": "ex.word.n4.d07.31.1",
-          "ja": "受付で料金について聞きました。",
-          "reading": "うけつけでりょうきんについてききました。",
+          "ja": "このバスは駅までの料金が三百円です。",
+          "reading": "このばすはえきまでのりょうきんがさんびゃくえんです。",
           "segments": [
-            "受付で料金について聞きました。"
+            "このバスは駅までの",
+            "料金",
+            "が三百円です。"
           ],
-          "es": "Pregunté en recepción sobre tarifa; costo."
+          "es": "El pasaje de este autobús hasta la estación cuesta 300 yenes."
         }
       ],
       "source": {
@@ -1787,11 +2093,18 @@
         "N4.23.2",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "送",
+          "role": "recognition",
+          "readingInWord": "おく"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.o",
         "kana.ku",
-        "kana.ru"
+        "kana.ru",
+        "word.n5.d07.okuru"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: enviar; acompañar.",
@@ -1838,23 +2151,37 @@
         "N4.23.2",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "返",
+          "role": "recognition",
+          "readingInWord": "へん"
+        },
+        {
+          "char": "事",
+          "role": "recognition",
+          "readingInWord": "じ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.he",
         "kana.n",
-        "kana.ji"
+        "kana.ji",
+        "word.n5.d11.henji"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: respuesta.",
       "examples": [
         {
           "id": "ex.word.n4.d07.33.1",
-          "ja": "受付で返事について聞きました。",
-          "reading": "うけつけでへんじについてききました。",
+          "ja": "メールの返事を今日のうちに送りました。",
+          "reading": "めーるのへんじをきょうのうちにおくりました。",
           "segments": [
-            "受付で返事について聞きました。"
+            "メールの",
+            "返事",
+            "を今日のうちに送りました。"
           ],
-          "es": "Pregunté en recepción sobre respuesta."
+          "es": "Envié la respuesta al correo durante el día de hoy."
         }
       ],
       "source": {
@@ -1890,23 +2217,37 @@
         "N4.23.2",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "約",
+          "role": "recognition",
+          "readingInWord": "やく"
+        },
+        {
+          "char": "束",
+          "role": "recognition",
+          "readingInWord": "そく"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ya",
         "kana.ku",
-        "kana.so"
+        "kana.so",
+        "word.n5.d11.yakusoku"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: promesa; cita acordada.",
       "examples": [
         {
           "id": "ex.word.n4.d07.34.1",
-          "ja": "受付で約束について聞きました。",
-          "reading": "うけつけでやくそくについてききました。",
+          "ja": "日曜日に友達と会う約束をしました。",
+          "reading": "にちようびにともだちとあうやくそくをしました。",
           "segments": [
-            "受付で約束について聞きました。"
+            "日曜日に友達と会う",
+            "約束",
+            "をしました。"
           ],
-          "es": "Pregunté en recepción sobre promesa; cita acordada."
+          "es": "Quedé en reunirme con un amigo el domingo."
         }
       ],
       "source": {
@@ -1941,23 +2282,37 @@
         "N4.23.2",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "仕",
+          "role": "recognition",
+          "readingInWord": "し"
+        },
+        {
+          "char": "事",
+          "role": "recognition",
+          "readingInWord": "ごと"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.shi",
         "kana.go",
-        "kana.to"
+        "kana.to",
+        "word.n5.d03.shigoto"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: trabajo.",
       "examples": [
         {
           "id": "ex.word.n4.d07.35.1",
-          "ja": "受付で仕事について聞きました。",
-          "reading": "うけつけでしごとについてききました。",
+          "ja": "父は仕事が終わってから、家に電話しました。",
+          "reading": "ちちはしごとがおわってから、いえにでんわしました。",
           "segments": [
-            "受付で仕事について聞きました。"
+            "父は",
+            "仕事",
+            "が終わってから、家に電話しました。"
           ],
-          "es": "Pregunté en recepción sobre trabajo."
+          "es": "Mi padre llamó a casa después de terminar el trabajo."
         }
       ],
       "source": {
@@ -1992,12 +2347,19 @@
         "N4.23.5",
         "N4.24.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "遅",
+          "role": "recognition",
+          "readingInWord": "おく"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.o",
         "kana.ku",
         "kana.re",
-        "kana.ru"
+        "kana.ru",
+        "word.n5.d11.okureru"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: retrasarse.",
@@ -2045,12 +2407,19 @@
         "N4.23.5",
         "N4.24.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "必",
+          "role": "recognition",
+          "readingInWord": "かなら"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
         "kana.na",
         "kana.ra",
-        "kana.zu"
+        "kana.zu",
+        "word.n5.d11.kanarazu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: sin falta; necesariamente.",
@@ -2098,11 +2467,23 @@
         "N4.23.5",
         "N4.24.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "不",
+          "role": "recognition",
+          "readingInWord": "ふ"
+        },
+        {
+          "char": "便",
+          "role": "recognition",
+          "readingInWord": "べん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.fu",
         "kana.be",
-        "kana.n"
+        "kana.n",
+        "word.n5.d04.fuben"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: poco práctico; incómodo.",
@@ -2150,12 +2531,24 @@
         "N4.23.5",
         "N4.24.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "心",
+          "role": "recognition",
+          "readingInWord": "しん"
+        },
+        {
+          "char": "配",
+          "role": "recognition",
+          "readingInWord": "ぱい"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.shi",
         "kana.n",
         "kana.pa",
-        "kana.i"
+        "kana.i",
+        "word.n5.d11.shinpai"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: preocupación; preocuparse.",
@@ -2203,11 +2596,23 @@
         "N4.23.5",
         "N4.24.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "普",
+          "role": "recognition",
+          "readingInWord": "ふ"
+        },
+        {
+          "char": "通",
+          "role": "recognition",
+          "readingInWord": "つう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.fu",
         "kana.tsu",
-        "kana.u"
+        "kana.u",
+        "word.n5.d07.g2.04.futsuu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: normal; corriente.",
@@ -2254,11 +2659,23 @@
         "N4.23.5",
         "N4.24.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "旅",
+          "role": "recognition",
+          "readingInWord": "りょ"
+        },
+        {
+          "char": "行",
+          "role": "recognition",
+          "readingInWord": "こう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ryo",
         "kana.ko",
-        "kana.u"
+        "kana.u",
+        "word.n5.d07.ryokou"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: viaje.",
@@ -2306,11 +2723,23 @@
         "N4.23.5",
         "N4.24.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "運",
+          "role": "recognition",
+          "readingInWord": "うん"
+        },
+        {
+          "char": "転",
+          "role": "recognition",
+          "readingInWord": "てん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.u",
         "kana.n",
-        "kana.te"
+        "kana.te",
+        "word.n5.d07.g2.05.unten"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: conducción; conducir.",
@@ -2357,7 +2786,13 @@
         "N4.23.3",
         "N4.24.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "買",
+          "role": "recognition",
+          "readingInWord": "か"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
         "kana.u"
@@ -2389,7 +2824,8 @@
       "review": {
         "status": "draft",
         "note": "Sentido, ejemplo y uso contextual pendientes de revisión lingüística humana."
-      }
+      },
+      "reusesCanonicalItemId": "word.n5.d05.kau"
     },
     {
       "id": "word.n4.d07.44",
@@ -2407,7 +2843,13 @@
         "N4.23.3",
         "N4.24.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "売",
+          "role": "recognition",
+          "readingInWord": "う"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.u",
         "kana.ru"
@@ -2439,7 +2881,8 @@
       "review": {
         "status": "draft",
         "note": "Sentido, ejemplo y uso contextual pendientes de revisión lingüística humana."
-      }
+      },
+      "reusesCanonicalItemId": "word.n5.d05.uru"
     },
     {
       "id": "word.n4.d07.45",
@@ -2458,23 +2901,37 @@
         "N4.23.3",
         "N4.24.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "交",
+          "role": "recognition",
+          "readingInWord": "こう"
+        },
+        {
+          "char": "通",
+          "role": "recognition",
+          "readingInWord": "つう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ko",
         "kana.u",
-        "kana.tsu"
+        "kana.tsu",
+        "word.n5.d07.koutsuu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: transporte; tráfico.",
       "examples": [
         {
           "id": "ex.word.n4.d07.45.1",
-          "ja": "受付で交通について聞きました。",
-          "reading": "うけつけでこうつうについてききました。",
+          "ja": "この町は交通が便利で、駅も近いです。",
+          "reading": "このまちはこうつうがべんりで、えきもちかいです。",
           "segments": [
-            "受付で交通について聞きました。"
+            "この町は",
+            "交通",
+            "が便利で、駅も近いです。"
           ],
-          "es": "Pregunté en recepción sobre transporte; tráfico."
+          "es": "El transporte en esta ciudad es cómodo y la estación también queda cerca."
         }
       ],
       "source": {
@@ -2509,22 +2966,36 @@
         "N4.23.3",
         "N4.24.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "地",
+          "role": "recognition",
+          "readingInWord": "ち"
+        },
+        {
+          "char": "図",
+          "role": "recognition",
+          "readingInWord": "ず"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.chi",
-        "kana.zu"
+        "kana.zu",
+        "word.n5.d07.chizu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: mapa.",
       "examples": [
         {
           "id": "ex.word.n4.d07.46.1",
-          "ja": "受付で地図について聞きました。",
-          "reading": "うけつけでちずについてききました。",
+          "ja": "初めての町なので、地図を見ながら歩きました。",
+          "reading": "はじめてのまちなので、ちずをみながらあるきました。",
           "segments": [
-            "受付で地図について聞きました。"
+            "初めての町なので、",
+            "地図",
+            "を見ながら歩きました。"
           ],
-          "es": "Pregunté en recepción sobre mapa."
+          "es": "Como era la primera vez que visitaba la ciudad, caminé mirando el mapa."
         }
       ],
       "source": {
@@ -2565,16 +3036,18 @@
         "kana.katakana.su"
       ],
       "registerBand": "consenso-registros",
-      "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: autobús.",
+      "contextNoteEs": "Se reutiliza el ítem N5 word.n5.d01.basu; no crea una nueva práctica de vocabulario.",
       "examples": [
         {
           "id": "ex.word.n4.d07.47.1",
-          "ja": "受付でバスについて聞きました。",
-          "reading": "うけつけでバスについてききました。",
+          "ja": "雨の日は、駅までバスに乗ります。",
+          "reading": "あめのひは、えきまでばすにのります。",
           "segments": [
-            "受付でバスについて聞きました。"
+            "雨の日は、駅まで",
+            "バス",
+            "に乗ります。"
           ],
-          "es": "Pregunté en recepción sobre autobús."
+          "es": "Los días de lluvia tomo el autobús hasta la estación."
         }
       ],
       "source": {
@@ -2590,8 +3063,9 @@
       "status": "validado",
       "review": {
         "status": "draft",
-        "note": "Sentido, ejemplo y uso contextual pendientes de revisión lingüística humana."
-      }
+        "note": "Alias contextual de word.n5.d01.basu; no duplica objetivo ni añade audio."
+      },
+      "reusesCanonicalItemId": "word.n5.d01.basu"
     },
     {
       "id": "word.n4.d07.48",
@@ -2610,7 +3084,23 @@
         "N4.23.3",
         "N4.24.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "図",
+          "role": "recognition",
+          "readingInWord": "と"
+        },
+        {
+          "char": "書",
+          "role": "recognition",
+          "readingInWord": "しょ"
+        },
+        {
+          "char": "室",
+          "role": "recognition",
+          "readingInWord": "しつ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.to",
         "kana.sho",
@@ -2622,12 +3112,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d07.48.1",
-          "ja": "受付で図書室について聞きました。",
-          "reading": "うけつけでとしょしつについてききました。",
+          "ja": "昼休みに図書室で本を読みます。",
+          "reading": "ひるやすみにとしょしつでほんをよみます。",
           "segments": [
-            "受付で図書室について聞きました。"
+            "昼休みに",
+            "図書室",
+            "で本を読みます。"
           ],
-          "es": "Pregunté en recepción sobre sala de lectura; biblioteca escolar."
+          "es": "Leo un libro en la sala de lectura durante el descanso del mediodía."
         }
       ],
       "source": {
@@ -2662,24 +3154,37 @@
         "N4.23.3",
         "N4.24.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "教",
+          "role": "recognition",
+          "readingInWord": "きょう"
+        },
+        {
+          "char": "室",
+          "role": "recognition",
+          "readingInWord": "しつ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.kyo",
         "kana.u",
         "kana.shi",
-        "kana.tsu"
+        "kana.tsu",
+        "word.n5.d02.kyoushitsu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: aula.",
       "examples": [
         {
           "id": "ex.word.n4.d07.49.1",
-          "ja": "受付で教室について聞きました。",
-          "reading": "うけつけできょうしつについてききました。",
+          "ja": "教室の後ろに、忘れ物が置いてありました。",
+          "reading": "きょうしつのうしろに、わすれものがおいてありました。",
           "segments": [
-            "受付で教室について聞きました。"
+            "教室",
+            "の後ろに、忘れ物が置いてありました。"
           ],
-          "es": "Pregunté en recepción sobre aula."
+          "es": "Habían dejado un objeto olvidado en la parte de atrás del aula."
         }
       ],
       "source": {
@@ -2715,7 +3220,13 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "治",
+          "role": "recognition",
+          "readingInWord": "なお"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.na",
         "kana.o",
@@ -2767,23 +3278,37 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "具",
+          "role": "recognition",
+          "readingInWord": "ぐ"
+        },
+        {
+          "char": "合",
+          "role": "recognition",
+          "readingInWord": "あい"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.gu",
         "kana.a",
-        "kana.i"
+        "kana.i",
+        "word.n5.d11.guai"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: estado; condición física.",
       "examples": [
         {
           "id": "ex.word.n4.d07.51.1",
-          "ja": "受付で具合について聞きました。",
-          "reading": "うけつけでぐあいについてききました。",
+          "ja": "朝から具合が悪いので、病院に行きます。",
+          "reading": "あさからぐあいがわるいので、びょういんにいきます。",
           "segments": [
-            "受付で具合について聞きました。"
+            "朝から",
+            "具合",
+            "が悪いので、病院に行きます。"
           ],
-          "es": "Pregunté en recepción sobre estado; condición física."
+          "es": "Me siento mal desde la mañana, así que iré al hospital."
         }
       ],
       "source": {
@@ -2818,23 +3343,37 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "手",
+          "role": "recognition",
+          "readingInWord": "て"
+        },
+        {
+          "char": "紙",
+          "role": "recognition",
+          "readingInWord": "がみ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.te",
         "kana.ga",
-        "kana.mi"
+        "kana.mi",
+        "word.n5.d09.tegami"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: carta.",
       "examples": [
         {
           "id": "ex.word.n4.d07.52.1",
-          "ja": "受付で手紙について聞きました。",
-          "reading": "うけつけでてがみについてききました。",
+          "ja": "遠くに住む祖母へ、誕生日の手紙を書きました。",
+          "reading": "とおくにすむそぼへ、たんじょうびのてがみをかきました。",
           "segments": [
-            "受付で手紙について聞きました。"
+            "遠くに住む祖母へ、誕生日の",
+            "手紙",
+            "を書きました。"
           ],
-          "es": "Pregunté en recepción sobre carta."
+          "es": "Le escribí una carta de cumpleaños a mi abuela, que vive lejos."
         }
       ],
       "source": {
@@ -2869,24 +3408,38 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "質",
+          "role": "recognition",
+          "readingInWord": "しつ"
+        },
+        {
+          "char": "問",
+          "role": "recognition",
+          "readingInWord": "もん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.shi",
         "kana.tsu",
         "kana.mo",
-        "kana.n"
+        "kana.n",
+        "word.n5.d09.shitsumon"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: pregunta.",
       "examples": [
         {
           "id": "ex.word.n4.d07.53.1",
-          "ja": "受付で質問について聞きました。",
-          "reading": "うけつけでしつもんについてききました。",
+          "ja": "わからないところがあれば、授業の後で質問してください。",
+          "reading": "わからないところがあれば、じゅぎょうのあとでしつもんしてください。",
           "segments": [
-            "受付で質問について聞きました。"
+            "わからないところがあれば、授業の後で",
+            "質問",
+            "してください。"
           ],
-          "es": "Pregunté en recepción sobre pregunta."
+          "es": "Si hay algo que no entiende, haga una pregunta después de la clase."
         }
       ],
       "source": {
@@ -2922,24 +3475,39 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "問",
+          "role": "recognition",
+          "readingInWord": "もん"
+        },
+        {
+          "char": "題",
+          "role": "recognition",
+          "readingInWord": "だい"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.mo",
         "kana.n",
         "kana.da",
-        "kana.i"
+        "kana.i",
+        "word.n5.d09.mondai",
+        "word.n5.d02.kono"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: problema; asunto.",
       "examples": [
         {
           "id": "ex.word.n4.d07.54.1",
-          "ja": "受付で問題について聞きました。",
-          "reading": "うけつけでもんだいについてききました。",
+          "ja": "この問題の答えを、友達と一緒に考えました。",
+          "reading": "このもんだいのこたえを、ともだちといっしょにかんがえました。",
           "segments": [
-            "受付で問題について聞きました。"
+            "この",
+            "問題",
+            "の答えを、友達と一緒に考えました。"
           ],
-          "es": "Pregunté en recepción sobre problema; asunto."
+          "es": "Pensé la respuesta a este problema junto con un amigo."
         }
       ],
       "source": {
@@ -2975,23 +3543,37 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "予",
+          "role": "recognition",
+          "readingInWord": "よ"
+        },
+        {
+          "char": "定",
+          "role": "recognition",
+          "readingInWord": "てい"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.yo",
         "kana.te",
-        "kana.i"
+        "kana.i",
+        "word.n5.d11.yotei"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: plan; agenda.",
       "examples": [
         {
           "id": "ex.word.n4.d07.55.1",
-          "ja": "受付で予定について聞きました。",
-          "reading": "うけつけでよていについてききました。",
+          "ja": "来週の予定を確認してから、店に電話します。",
+          "reading": "らいしゅうのよていをかくにんしてから、みせにでんわします。",
           "segments": [
-            "受付で予定について聞きました。"
+            "来週の",
+            "予定",
+            "を確認してから、店に電話します。"
           ],
-          "es": "Pregunté en recepción sobre plan; agenda."
+          "es": "Confirmaré mis planes para la próxima semana antes de llamar a la tienda."
         }
       ],
       "source": {
@@ -3027,23 +3609,37 @@
         "N4.23.4",
         "N4.24.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "理",
+          "role": "recognition",
+          "readingInWord": "り"
+        },
+        {
+          "char": "由",
+          "role": "recognition",
+          "readingInWord": "ゆう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ri",
         "kana.yu",
-        "kana.u"
+        "kana.u",
+        "word.n5.d11.riyuu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: motivo; razón.",
       "examples": [
         {
           "id": "ex.word.n4.d07.56.1",
-          "ja": "受付で理由について聞きました。",
-          "reading": "うけつけでりゆうについてききました。",
+          "ja": "遅れた理由を、先生に説明しました。",
+          "reading": "おくれたりゆうを、せんせいにせつめいしました。",
           "segments": [
-            "受付で理由について聞きました。"
+            "遅れた",
+            "理由",
+            "を、先生に説明しました。"
           ],
-          "es": "Pregunté en recepción sobre motivo; razón."
+          "es": "Le expliqué al profesor por qué llegué tarde."
         }
       ],
       "source": {
@@ -3079,23 +3675,36 @@
         "N4.23.5",
         "N4.24.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "用",
+          "role": "recognition",
+          "readingInWord": "よう"
+        },
+        {
+          "char": "事",
+          "role": "recognition",
+          "readingInWord": "じ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.yo",
         "kana.u",
-        "kana.ji"
+        "kana.ji",
+        "word.n5.d11.youji"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: asunto; recado.",
       "examples": [
         {
           "id": "ex.word.n4.d07.57.1",
-          "ja": "受付で用事について聞きました。",
-          "reading": "うけつけでようじについてききました。",
+          "ja": "用事が終わったら、駅で友達に会います。",
+          "reading": "ようじがおわったら、えきでともだちにあいます。",
           "segments": [
-            "受付で用事について聞きました。"
+            "用事",
+            "が終わったら、駅で友達に会います。"
           ],
-          "es": "Pregunté en recepción sobre asunto; recado."
+          "es": "Cuando termine el recado, me reuniré con un amigo en la estación."
         }
       ],
       "source": {
@@ -3130,24 +3739,38 @@
         "N4.23.5",
         "N4.24.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "買",
+          "role": "recognition",
+          "readingInWord": "か"
+        },
+        {
+          "char": "物",
+          "role": "recognition",
+          "readingInWord": "もの"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
         "kana.i",
         "kana.mo",
-        "kana.no"
+        "kana.no",
+        "word.n5.d05.kaimono"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: compras.",
       "examples": [
         {
           "id": "ex.word.n4.d07.58.1",
-          "ja": "受付で買い物について聞きました。",
-          "reading": "うけつけでかいものについてききました。",
+          "ja": "母と買い物に行き、食べ物を買いました。",
+          "reading": "ははとかいものにいき、たべものをかいました。",
           "segments": [
-            "受付で買い物について聞きました。"
+            "母と",
+            "買い物",
+            "に行き、食べ物を買いました。"
           ],
-          "es": "Pregunté en recepción sobre compras."
+          "es": "Fui de compras con mi madre y compré comida."
         }
       ],
       "source": {
@@ -3170,8 +3793,8 @@
       "id": "word.n4.d07.59",
       "lessonId": "batch.n4.d07.l09",
       "lemma": "入口",
-      "reading": "いりくち",
-      "romaji": "irikuchi",
+      "reading": "いりぐち",
+      "romaji": "iriguchi",
       "meaningEs": "entrada",
       "acceptedMeaningsEs": [
         "entrada"
@@ -3182,24 +3805,37 @@
         "N4.23.5",
         "N4.24.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "入",
+          "role": "recognition",
+          "readingInWord": "いり"
+        },
+        {
+          "char": "口",
+          "role": "recognition",
+          "readingInWord": "ぐち"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.i",
         "kana.ri",
-        "kana.ku",
-        "kana.chi"
+        "kana.gu",
+        "kana.chi",
+        "word.n5.d02.iriguchi"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: entrada.",
       "examples": [
         {
           "id": "ex.word.n4.d07.59.1",
-          "ja": "受付で入口について聞きました。",
-          "reading": "うけつけでいりくちについてききました。",
+          "ja": "入口で名前を書いてから、中に入りました。",
+          "reading": "いりぐちでなまえをかいてから、なかにはいりました。",
           "segments": [
-            "受付で入口について聞きました。"
+            "入口",
+            "で名前を書いてから、中に入りました。"
           ],
-          "es": "Pregunté en recepción sobre entrada."
+          "es": "Escribí mi nombre en la entrada y luego pasé."
         }
       ],
       "source": {
@@ -3234,23 +3870,36 @@
         "N4.23.5",
         "N4.24.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "出",
+          "role": "recognition",
+          "readingInWord": "で"
+        },
+        {
+          "char": "口",
+          "role": "recognition",
+          "readingInWord": "ぐち"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.de",
         "kana.gu",
-        "kana.chi"
+        "kana.chi",
+        "word.n5.d02.deguchi"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: salida.",
       "examples": [
         {
           "id": "ex.word.n4.d07.60.1",
-          "ja": "受付で出口について聞きました。",
-          "reading": "うけつけででぐちについてききました。",
+          "ja": "出口の近くで、友達が待っています。",
+          "reading": "でぐちのちかくで、ともだちがまっています。",
           "segments": [
-            "受付で出口について聞きました。"
+            "出口",
+            "の近くで、友達が待っています。"
           ],
-          "es": "Pregunté en recepción sobre salida."
+          "es": "Un amigo me espera cerca de la salida."
         }
       ],
       "source": {
@@ -3285,23 +3934,37 @@
         "N4.23.5",
         "N4.24.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "旅",
+          "role": "recognition",
+          "readingInWord": "りょ"
+        },
+        {
+          "char": "館",
+          "role": "recognition",
+          "readingInWord": "かん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ryo",
         "kana.ka",
-        "kana.n"
+        "kana.n",
+        "word.n5.d11.ryokan"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: posada japonesa.",
       "examples": [
         {
           "id": "ex.word.n4.d07.61.1",
-          "ja": "受付で旅館について聞きました。",
-          "reading": "うけつけでりょかんについてききました。",
+          "ja": "京都の旅館で、家族と一晩過ごしました。",
+          "reading": "きょうとのりょかんで、かぞくとひとばんすごしました。",
           "segments": [
-            "受付で旅館について聞きました。"
+            "京都の",
+            "旅館",
+            "で、家族と一晩過ごしました。"
           ],
-          "es": "Pregunté en recepción sobre posada japonesa."
+          "es": "Pasé una noche con mi familia en una posada de Kioto."
         }
       ],
       "source": {
@@ -3337,24 +4000,38 @@
         "N4.23.5",
         "N4.24.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "出",
+          "role": "recognition",
+          "readingInWord": "しゅっ"
+        },
+        {
+          "char": "発",
+          "role": "recognition",
+          "readingInWord": "ぱつ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.shu",
         "kana.pa",
         "kana.tsu",
-        "word.f07.kitte"
+        "word.f07.kitte",
+        "word.n5.d07.shuppatsu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: salida; partida.",
       "examples": [
         {
           "id": "ex.word.n4.d07.62.1",
-          "ja": "受付で出発について聞きました。",
-          "reading": "うけつけでしゅっぱつについてききました。",
+          "ja": "朝七時に駅を出発して、海へ向かいました。",
+          "reading": "あさしちじにえきをしゅっぱつして、うみへむかいました。",
           "segments": [
-            "受付で出発について聞きました。"
+            "朝七時に駅を",
+            "出発",
+            "して、海へ向かいました。"
           ],
-          "es": "Pregunté en recepción sobre salida; partida."
+          "es": "Salí de la estación a las siete de la mañana y me dirigí al mar."
         }
       ],
       "source": {
