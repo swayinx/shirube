@@ -62,13 +62,22 @@ export default function BeginnerApp() {
   useEffect(()=>{ const navigate=()=>{const next=currentPage();if(next!==page)previousPage.current=page;setPage(next);setMenu(false);window.scrollTo(0,0);};window.addEventListener('hashchange',navigate);return()=>window.removeEventListener('hashchange',navigate);},[page]);
   useEffect(()=>{
     document.title=`Shirube · ${pages[page]}`;
-    if(page==='estudio'&&session.phase==='practice')return;
-    const focus=()=>{const heading=document.querySelector<HTMLElement>('h1.page-title');const target=page==='historial'?heading:document.querySelector<HTMLElement>('main [data-primary-action]')??heading;target?.focus({preventScroll:true});return !!target;};
+    const focus=()=>{
+      const heading=document.querySelector<HTMLElement>('h1.page-title');
+      const practice=page==='estudio'&&session.phase==='practice';
+      const target=practice
+        ?session.feedback
+          ?document.querySelector<HTMLElement>('main [data-primary-action]')??heading
+          :document.querySelector<HTMLElement>('main #beginner-open-response:not(:disabled), main #beginner-answer:not(:disabled)')
+        :page==='historial'?heading:document.querySelector<HTMLElement>('main [data-primary-action]')??heading;
+      if(!target||target.closest('fieldset:disabled')||target.matches(':disabled'))return false;
+      target.focus({preventScroll:true});return document.activeElement===target;
+    };
     if(focus())return;
     const observer=new MutationObserver(()=>{if(focus())observer.disconnect();});
-    observer.observe(document.querySelector('main')??document.body,{childList:true,subtree:true});
+    observer.observe(document.querySelector('main')??document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['disabled']});
     return()=>observer.disconnect();
-  },[page,session.phase,session.lessonIndex,storage.activeProfile?.id]);
+  },[page,session.phase,session.lessonIndex,session.taskIndex,session.feedback,storage.activeProfile?.id,storage.blocked,storage.loading]);
   useEffect(()=>{setSelected(session.lessonIndex);},[storage.activeProfile?.id]);
   useEffect(()=>{if(!applyUiTheme(theme))setStorageWarning('La apariencia se aplicó, pero no pudo guardarse.');},[theme]);
   useEffect(()=>{if(!saveUiFontSize(fontSize))setStorageWarning('El tamaño de letra se aplicó, pero no pudo guardarse.');},[fontSize]);
@@ -97,11 +106,12 @@ export default function BeginnerApp() {
     }else continueStudy();
   };
   function openActivity(id:string) {
+    const activity=lessons.find(candidate=>candidate.id===id);
     const resuming=lessons[session.lessonIndex].id===id&&session.phase!=='complete'||session.pausedActivities?.some(checkpoint=>checkpoint.lessonId===id);
     const resumed=resuming?openLesson(session,id):undefined;
     const availability=resumed?eligibilityForActiveLesson(resumed,courseAccess):eligibilityForLesson(id,session,courseAccess);
     if(!availability.eligible&&!(courseAccess.access==='preview'&&resuming))return;
-    setSession(s=>openLesson(s,id));
+    setSession(s=>{const opened=openLesson(s,id);return activity?.review&&opened.phase==='intro'?beginLessonPractice(opened):opened;});
     go('estudio');
   }
   function showLesson(id:string) {
@@ -114,7 +124,7 @@ export default function BeginnerApp() {
     if(!bank?.review||!group.taskIds.length||group.taskIds.some(id=>{const task=bank.tasks.find(task=>task.id===id);return !task||!eligibilityForTask(task,session,courseAccess).eligible;})){
       setStorageWarning('Estas preguntas todavía necesitan sus bases o revisión.');return;
     }
-    setSession(s=>openLesson(s,bank.id,{reviewTaskIds:group.taskIds}));go('estudio');
+    setSession(s=>beginLessonPractice(openLesson(s,bank.id,{reviewTaskIds:group.taskIds})));go('estudio');
   }
   const primary=<button data-primary-action className="btn btn-primary" onClick={continueStudy}>{overview.next.kind==='complete'?'Ver mis intentos':overview.next.kind==='blocked'?'Revisar requisitos':!overview.started?'Empezar':'Continuar'}<ArrowRight size={18}/></button>;
   const reset=()=>openActivity(lessons[0].id);

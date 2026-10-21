@@ -842,6 +842,11 @@ necesaria. Eso requiere dictamen humano registrado.
 - Cada intento conserva el `activityId`, versión del contenido/evaluador,
   `eventId`, fecha real, modalidad, ayuda/corrección y evidencia original necesaria.
   No cambiar el intento pasado al actualizar respuesta esperada, grafo o audio.
+- Las tareas con una revisión de atribución declaran `evidenceRevision` (la
+  ausencia equivale a revisión 1); `session.ts` la copia al intento y
+  `evidence.ts` solo acredita como independiente la revisión vigente. Los
+  intentos anteriores se conservan y se proyectan como práctica con apoyo, sin
+  reescribir sus eventos ni incluirlos en el denominador independiente.
 - Versionar por separado el schema de contenido, la política de requisitos y el
   scheduler. Al cambiar aristas, regenerar elegibilidad con política versionada;
   al cambiar requisitos de memoria, no reescribir eventos ni dominio. Un evento
@@ -850,6 +855,20 @@ necesaria. Eso requiere dictamen humano registrado.
 - Guardar por qué se ofreció la actividad, las versiones de reglas/contenido y los
   requisitos satisfechos. Mantener IDs/eventos de la demo actual; no migrar su
   secuencia al motor completo antes de definir la traducción de evidencias.
+
+**Tareas generadas y versiones de evidencia.** `catalog.ts` declara el campo
+opcional `Task.evidenceRevision`; el generador lo emite para tareas cuyo estímulo
+cambia de modo que altera qué información se entrega antes de responder. Los
+drills gramaticales pueden declarar la misma revisión en su tabla fuente. Al
+responder, `session.ts` guarda la revisión opcional en `Attempt`; ausencia en un
+intento anterior se interpreta como revisión 1, por lo que `decodeSession` lo
+conserva bajo Session v1. `evidence.ts` deduplica por tarea, revisión y ronda; si
+la revisión histórica no coincide con la actual, conserva el intento como apoyo
+y no lo atribuye a recuperación independiente. Para modificarlo, subir la
+revisión solo de las tareas cuyo contrato de evidencia cambie, regenerar lotes y
+payloads, y ejecutar `check:content-batches`, `check:lesson-payloads`,
+`check:unit-evidence`, `check:profiles` y `check:learning-report`. No editar ni
+migrar eventos guardados.
 
 ## Dónde trabajar en este repositorio
 
@@ -941,3 +960,45 @@ modalidades explícitos; después añadir sus requisitos revisados a una fuente
 canónica y ampliar el auditor existente para detectar referencias inválidas,
 ciclos y huérfanos por modalidad. Registrar resultados como evidencia de esa
 familia, sin promover el resto del catálogo.
+
+## Proyección de producción contextual y versión de evidencia (2026-10-21)
+
+**Finalidad y contrato.** Una tarea `form.context` de escritura independiente no
+debe mostrar en su estímulo la misma forma que pide producir. El proyector común
+usa el ejemplo existente y sustituye cada aparición exacta del lema por `＿＿`;
+la consigna pide la forma japonesa de diccionario que corresponde al contexto.
+Si el estímulo cambia, la tarea lleva `evidenceRevision: 2`. Se conservan sus IDs,
+objetivo, modalidad y modo independiente. La fixture comprueba que el lema no
+aparece, el hueco sí y la tarea sigue independiente.
+
+**Fuente, flujo y consumidores.** La regla vive en
+`scripts/build-content-batches.mjs`; la tabla dueña sigue siendo la de léxico.
+La revisión fluye por `src/content/schema.ts`, `src/course/catalog.ts`,
+`src/course/session.ts` y `src/course/evidence.ts`, hasta los payloads y la
+vista existente. Cambiar el comportamiento requiere editar el proyector, validar
+el entero positivo en el esquema y añadir fixtures para estímulo y atribución.
+Regenerar con `npm run generate:content-batches` y
+`npm run generate:lesson-payloads`; no parchear derivados.
+
+**Efecto en datos anteriores y límites.** Session v1 sigue aceptando intentos sin
+`evidenceRevision` como revisión 1. Los intentos históricos se conservan sin
+reescritura; cuando la tarea vigente usa revisión 2, esos intentos se clasifican
+como asistidos y no acreditan recuperación independiente con el estímulo nuevo.
+Los intentos nuevos guardan la revisión de su tarea. La regla aplica a cualquier
+ejemplo léxico que revele el lema; no agrega excepciones por palabra. El hueco
+puede requerir ajuste si cae dentro de una colocación; la auditoría Sol 6.1 nueva
+debe cotejarlo. No cambia contenido `draft` a revisado ni acredita uso real.
+
+**Evidencia.** Fixtures de generación y `check-unit-evidence.mjs` cubren la
+nueva revisión y los intentos anteriores; pasaron `check:content-batches`,
+`check:lesson-payloads`, `typecheck`, `check:profiles`,
+`check:learning-report`, `check:n4`, `check:texts`, `metrics.mjs`,
+simulación F→N4 y `build:ui`. El build integral (`npm run build`) pasó con
+69.127/204.800 bytes gzip de entrada. Tras la simulación, preview aislado abrió
+cinco lecciones N4.01.1–N4.02.1 con su primera tarea habilitada; no se añadieron
+intentos durante la inspección. La sesión es sintética y no constituye uso real.
+
+**Siguiente paso y límites.** G3 espera una reauditoría R-CONTENIDO de Sol 6.1
+sobre el SHA inmutable de este corte, con ≤5 % de hallazgos graves. Revisión
+humana sigue `draft`; audios N4 permanecen `planned` y la muestra técnica no
+aprueba contenido ni publicación.

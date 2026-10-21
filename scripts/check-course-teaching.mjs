@@ -82,9 +82,18 @@ try {
   assert.ok(vowelSequence.steps.some(step => step.paragraphs.some(text => /no enseña ni comprueba el conteo/u.test(text))));
   assert.ok(vowelSequence.steps.some(step => step.paragraphs.some(text => /あおい/u.test(text) && /愛/u.test(text))));
   const kPlan = teaching.teachingForLesson('demo.k-row');
-  assert.ok(kPlan.steps.some(step => step.paragraphs.some(text => /No incluye さ行/u.test(text))));
+  assert.ok(kPlan.steps.some(step => step.paragraphs.some(text => /no incluye さ行/iu.test(text))));
+  assert.equal(kPlan.steps.length, 1, 'La fila K presenta sus cinco signos en una sola pantalla de explicación.');
+  assert.equal(kPlan.steps[0].itemIds.length, 5, 'La fila K conserva los cinco signos en el mismo modelo.');
+  assert.equal(kPlan.steps[0].examples?.length ?? 0, 0, 'La fila K no repite los mismos signos en tarjetas de ejemplo.');
 
   const lexicalPlan = teaching.teachingForLesson('demo.k-words');
+  assert.equal(lexicalPlan.steps.length, 1, 'Las palabras con K presentan forma, lectura y significado juntas.');
+  assert.equal(lexicalPlan.steps[0].itemIds.length, 3, 'Las tres palabras con K permanecen en el mismo modelo.');
+  assert.equal(lexicalPlan.steps[0].examples?.length ?? 0, 0, 'Las palabras con K no repiten las mismas fichas como ejemplos.');
+  for (const item of lexicalPlan.steps[0].itemIds) for (const dimension of ['kana-decoding','written-form-production','lexical-meaning-retrieval']) {
+    assert.ok(lexicalPlan.steps[0].introducedObjectiveIds.includes(`obj.${item}.${dimension}`), `${item} conserva el objetivo ${dimension} en la explicación compacta.`);
+  }
   const originalReview = lexicalPlan.review;
   lexicalPlan.review = { status: 'approved', reviewer: 'fixture-only', reviewedAt: '2026-10-15T12:00:00.000Z', scope: ['teaching','sources'] };
   assert.deepEqual(teaching.teachingPublicationIssues(lexicalPlan.lessonId), [], 'Una revisión completa permite pasar el gate futuro.');

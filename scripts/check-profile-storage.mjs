@@ -91,7 +91,7 @@ try {
   const restored = await backups.restoreProfileBackup(backup);
   const again = await backups.restoreProfileBackup(backup);
   assert.equal(restored.unchanged, false); assert.equal(again.unchanged, true); assert.equal(again.profile.id, restored.profile.id);
-  assert.deepEqual(restored.state.session.presentations, persistedOther.session.presentations);
+  assert.deepEqual(restored.state.session.presentations, committedState.session.presentations);
   assert.deepEqual(restored.state.session.pausedActivities,committedState.session.pausedActivities);
   const reviewRestored=sessionModule.openLesson(restored.state.session,reviewBank.id);
   assert.deepEqual(reviewRestored.reviewTaskIds,reviewTasks);

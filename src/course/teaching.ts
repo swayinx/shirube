@@ -17,6 +17,8 @@ export type TeachingExample = {
 };
 export type TeachingStep = {
   id: string;
+  /** IDs of steps stored in older sessions; cursors migrate to this step. */
+  legacyStepIds?: string[];
   kind: 'explanation'|'model'|'application'|'contrast';
   title: string;
   paragraphs: string[];
@@ -144,35 +146,17 @@ export const teachingPlans: TeachingPlan[] = [
   {
     lessonId: 'demo.k-row', review: draftReview, sourceRefs: [kanaSource],
     steps: [
-      { id: 'k-row.pattern', kind: 'explanation', title: 'La consonante K se combina con cada vocal',
-        paragraphs: ['Esta parte presenta cinco signos de la familia K. Observa qué cambia entre sus lecturas y qué patrón comparten; usa la tabla como modelo y después mira cada signo por separado.', 'El alcance de esta actividad es か・き・く・け・こ. No incluye さ行 ni pretende completar F.03.2.'],
-        itemIds: kRow.map(item => item.id), introducedObjectiveIds: kanaObjectiveIds(kRow.map(item => item.id)),
-        examples: kRow.map(item => example(item, 'Empareja cada signo de la familia K con su lectura.', 'k-row-pattern')) },
-      { id: 'k-row.contrast', kind: 'contrast', title: 'Conserva la vocal de cada signo',
-        paragraphs: ['El patrón común no hace que todos los signos se lean igual. Atiende a la vocal escrita después de k: cambiar el signo cambia la lectura.', 'La respuesta escrita evalúa lectura visual en esta muestra; no acredita pronunciación, escucha, escritura manual ni habilidad general con el teclado.'],
-        itemIds: kRow.map(item => item.id), introducedObjectiveIds: kanaObjectiveIds(kRow.map(item => item.id)),
-        examples: [example(kRow[1], 'Compara el signo ki con ka.', 'k-row-ki-ka', 'No respondas ka solo porque ambos pertenecen a la familia K.'), example(kRow[4], 'Compara ko con ku.', 'k-row-ko-ku', 'La última vocal de la lectura cambia.') ] },
+      { id: 'k-row.pattern', legacyStepIds: ['k-row.contrast'], kind: 'explanation', title: 'La fila K: ka, ki, ku, ke, ko',
+        paragraphs: ['En か・き・く・け・こ, el signo conserva k y la vocal final indica la lectura: ka, ki, ku, ke, ko. Cada combinación tiene su propio kana.', 'Alcance: solo esta fila; no incluye さ行 ni cubre F.03.2 completo. La respuesta escrita evalúa lectura visual, no pronunciación, escucha, escritura manual ni habilidad general con el teclado.'],
+        itemIds: kRow.map(item => item.id), introducedObjectiveIds: kanaObjectiveIds(kRow.map(item => item.id)) },
     ],
   },
   {
     lessonId: 'demo.k-words', review: draftReview, sourceRefs: [kanaSource, ...kWords.map(itemSource)],
     steps: [
-      { id: 'k-words.reading', kind: 'model', title: 'Combina signos ya presentados',
-        paragraphs: ['Sigue cada signo de la palabra y usa la lectura de sus componentes conocidos. La aplicación usa vocales y parte de la familia K; no hace falta terminar el capítulo ni completar la fila S.', 'La lectura kana de la palabra es independiente de saber leer la grafía kanji que podría representarla.'],
-        itemIds: kWords.map(item => item.id), introducedObjectiveIds: kWords.map(item => `obj.${item.id}.kana-decoding`),
-        examples: kWords.map(item => example(item, 'Lee la palabra recorriendo los signos que la componen.', 'k-word-reading')) },
-      { id: 'k-words.production', kind: 'application', title: 'Escribe la forma en hiragana',
-        paragraphs: ['Parte de la lectura del modelo para producir la palabra completa en hiragana. La tarea observa forma escrita con teclado; no mide trazo ni lectura del kanji de referencia.', 'Después compara la secuencia con el modelo para localizar qué signo cambió.'],
-        itemIds: kWords.map(item => item.id), introducedObjectiveIds: kWords.map(item => `obj.${item.id}.written-form-production`),
-        examples: [example(kWords[0], 'Escribe la forma kana correspondiente a la lectura de la ficha.', 'k-word-production-kao'), example(kWords[1], 'Compara ambos signos de la forma al terminar.', 'k-word-production-koe')] },
-      { id: 'k-words.meaning', kind: 'explanation', title: 'Relaciona cada palabra con su sentido',
-        paragraphs: ['Lee el sentido candidato y su contexto antes de intentar recuperarlo. No deduzcas el significado únicamente a partir de que puedes leer los kana.', 'Las notas de contexto y traducciones de estas tres palabras siguen pendientes de revisión léxica humana.'],
-        itemIds: kWords.map(item => item.id), introducedObjectiveIds: kWords.map(item => `obj.${item.id}.lexical-meaning-retrieval`),
-        examples: kWords.map(item => example(item, lexicalContexts[item.id], 'k-word-meaning', 'Traducción/contexto candidatos; verificar antes de publicar.')) },
-      { id: 'k-words.contrast', kind: 'contrast', title: 'Separar forma, lectura y sentido',
-        paragraphs: ['Forma en kana, lectura escrita y significado son datos relacionados, pero no intercambiables. Un acierto escribiendo desde el sentido no acredita lectura visual, y descifrar kana no acredita conocimiento del kanji.'],
-        itemIds: kWords.map(item => item.id), introducedObjectiveIds: [],
-        examples: [example(kWords[2], 'Compara la forma en hiragana, su lectura y el significado de la ficha.', 'k-word-lexical-contrast', 'La respuesta usa hiragana; no se pide producir 池.') ] },
+      { id: 'k-words.reading', legacyStepIds: ['k-words.production','k-words.meaning','k-words.contrast'], kind: 'model', title: 'Tres palabras con kana conocidos',
+        paragraphs: ['Lee cada forma junto con su lectura y significado. Son datos distintos que puedes consultar a la vez; no hace falta saber leer el kanji que puede representar la palabra.', 'La escritura se practica en hiragana con teclado, no a mano. Los sentidos y contextos siguen en borrador, pendientes de revisión léxica.'],
+        itemIds: kWords.map(item => item.id), introducedObjectiveIds: kWords.flatMap(item => [`obj.${item.id}.kana-decoding`,`obj.${item.id}.written-form-production`,`obj.${item.id}.lexical-meaning-retrieval`]) },
     ],
   },
 ];
@@ -227,18 +211,22 @@ function validatePlan(value: unknown): PlanValidation {
     if (!valid) failReferences(`referencia inválida: ${id || '(sin ID)'}.`);
     else sourceUrls.add(url);
   }
-  const stepIds = new Set<string>(), exampleIds = new Set<string>(), taughtPairs = new Set<string>();
+  const stepIds = new Set<string>(), legacyStepIds = new Set<string>(), exampleIds = new Set<string>(), taughtPairs = new Set<string>();
   for (const rawStep of rawSteps) {
     stepCount++;
     if (!isRecord(rawStep)) { failShape('hay un paso sin registro válido.'); continue; }
     const stepId = typeof rawStep.id === 'string' ? rawStep.id : '';
+    const rawLegacyStepIds = rawStep.legacyStepIds === undefined ? [] : Array.isArray(rawStep.legacyStepIds) ? rawStep.legacyStepIds : null;
+    const legacyIdsValid = rawLegacyStepIds !== null && rawLegacyStepIds.every(id => typeof id === 'string' && !!id.trim()) &&
+      new Set(rawLegacyStepIds).size === rawLegacyStepIds.length && rawLegacyStepIds.every(id => typeof id === 'string' && !stepIds.has(id) && !legacyStepIds.has(id) && id !== stepId);
     const itemIds = Array.isArray(rawStep.itemIds) ? rawStep.itemIds.filter((id): id is string => typeof id === 'string') : [];
     const objectiveIds = Array.isArray(rawStep.introducedObjectiveIds) ? rawStep.introducedObjectiveIds.filter((id): id is string => typeof id === 'string') : [];
     const paragraphs = Array.isArray(rawStep.paragraphs) ? rawStep.paragraphs : [];
-    if (!stepId || stepIds.has(stepId) || !['explanation','model','application','contrast'].includes(String(rawStep.kind)) ||
+    if (!stepId || stepIds.has(stepId) || legacyStepIds.has(stepId) || !legacyIdsValid || !['explanation','model','application','contrast'].includes(String(rawStep.kind)) ||
         typeof rawStep.title !== 'string' || !rawStep.title.trim() || !paragraphs.length || !paragraphs.every(paragraph => typeof paragraph === 'string' && !!paragraph.trim()) ||
         !Array.isArray(rawStep.itemIds) || !Array.isArray(rawStep.introducedObjectiveIds)) failShape(`paso inválido o duplicado: ${stepId || '(sin ID)'}.`);
     if (stepId) stepIds.add(stepId);
+    if (rawLegacyStepIds) for (const id of rawLegacyStepIds) if (typeof id === 'string') legacyStepIds.add(id);
     if (!itemIds.length || itemIds.some(id => !items.some(item => item.id === id) || !lesson.items.some(item => item.id === id))) failReferences(`paso con ítems ausentes o ajenos: ${stepId || '(sin ID)'}.`);
     for (const objectiveId of objectiveIds) {
       objectiveCount++;

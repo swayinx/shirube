@@ -21,7 +21,7 @@ export type EditorialReviewScope = 'objective'|'prerequisites'|'form'|'reading'|
 export type EditorialReview = { status: 'draft'; note: string } | { status: 'approved'; reviewer: string; reviewedAt: string; scope: EditorialReviewScope[]; note?: string };
 export type Objective = { id: string; itemId: string; unitId: string; modality: Modality; dimension: ObjectiveDimension; status: 'draft' | 'published'; prerequisites: ObjectivePrerequisite[]; supportEditorialIds?: string[]; review: EditorialReview };
 export type Item = { id: string; form: string; forms?: string[]; reading: string; readings?:string[]; meaning?: string; meanings?: string[]; context?: string; source?: string; componentIds?: string[]; review: EditorialReview; payloadLoading?: 'deferred' };
-export type Task = { id: string; itemId: string; kind: 'reading' | 'writing' | 'meaning' | 'short-answer' | 'open-response'; mode: 'guided' | 'independent' | 'review'; objectiveId: string; responseSpec: ResponseSpec; prompt?: string; stimulus?: string; acceptedAnswers?: string[]; rubricRef?: string; modelAnswer?: string; selfCheckCriteria?: string[]; textRef?: string; audioRef?: string; payloadLoading?: 'deferred' };
+export type Task = { id: string; itemId: string; kind: 'reading' | 'writing' | 'meaning' | 'short-answer' | 'open-response'; mode: 'guided' | 'independent' | 'review'; objectiveId: string; responseSpec: ResponseSpec; prompt?: string; stimulus?: string; acceptedAnswers?: string[]; rubricRef?: string; modelAnswer?: string; selfCheckCriteria?: string[]; textRef?: string; audioRef?: string; evidenceRevision?: number; payloadLoading?: 'deferred' };
 export type Lesson = { id: string; reference: string; title: string; description: string; intro?: string; note: string; art?: string; coverMediaId?: string; coverStatus?:'selected-preview'|'pending-selection'; payloadLoading?: 'deferred'; introducedObjectiveIds: string[]; coverTone: 'foundation'|'vocabulary'|'review'|'pattern'|'application'|'mixed'; items: Item[]; tasks: Task[]; review?: boolean; reviewForUnitId?:string; reviewBank?:boolean };
 type ContentBatchArtifact = {
   schema: 1;
@@ -135,6 +135,7 @@ export function objectiveForTask(taskValue: Task): Objective {
   return objective;
 }
 export function validateTaskContract(taskValue: Task): void {
+  if (taskValue.evidenceRevision !== undefined && (!Number.isSafeInteger(taskValue.evidenceRevision) || taskValue.evidenceRevision < 1)) throw new TypeError(`Invalid evidence revision: ${taskValue.id}`);
   if (taskValue.payloadLoading === 'deferred') return;
   inputModeForResponse(taskValue.responseSpec);
   if (taskValue.kind === 'short-answer' && (!taskValue.prompt?.trim() || !Array.isArray(taskValue.acceptedAnswers) || !taskValue.acceptedAnswers.length || taskValue.acceptedAnswers.some(answer => typeof answer !== 'string' || !answer.trim()))) throw new TypeError(`Short answer requires a prompt and declared answers: ${taskValue.id}`);

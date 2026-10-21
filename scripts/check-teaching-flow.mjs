@@ -47,14 +47,29 @@ try {
   const legacy={...engine.freshSession()};delete legacy.presentations;
   const legacyText=JSON.stringify(legacy);assert.equal(engine.decodeSession(legacy),legacy);
   assert.equal(Object.hasOwn(legacy,'introStepId'),false);assert.equal(JSON.stringify(legacy),legacyText);
+  for(const [lessonId,canonicalStepId,legacyStepIds] of [
+    ['demo.k-row','k-row.pattern',['k-row.contrast']],
+    ['demo.k-words','k-words.reading',['k-words.production','k-words.meaning','k-words.contrast']],
+  ]) {
+    const lessonIndex=catalog.lessons.findIndex(lesson=>lesson.id===lessonId);
+    const oldCursor={...engine.freshSession(),started:true,lessonIndex,phase:'intro',introStepId:legacyStepIds.at(-1),viewedTeachingStepIds:[canonicalStepId,...legacyStepIds.slice(0,-1)]};
+    const migrated=engine.decodeSession(oldCursor);
+    assert.equal(migrated.introStepId,canonicalStepId,`${lessonId}: cursor antiguo apunta al paso actual.`);
+    assert.deepEqual(migrated.viewedTeachingStepIds,[canonicalStepId],`${lessonId}: cursores de pasos antiguos se deduplican.`);
+    const paused=engine.openLesson(oldCursor,'demo.vowels');
+    const resumed=engine.openLesson(paused,lessonId);
+    assert.equal(resumed.introStepId,canonicalStepId,`${lessonId}: la pausa recupera el cursor compatible.`);
+    const oldPresentation={...engine.freshSession(),started:true,lessonIndex,phase:'practice',presentations:[{id:`legacy-${lessonId}`,at:'2026-10-21T00:00:00.000Z',lessonId,objectiveIds:[...catalog.lessons[lessonIndex].introducedObjectiveIds],source:'lesson-introduction',teachingStepIds:[canonicalStepId,...legacyStepIds]}]};
+    assert.equal(engine.decodeSession(oldPresentation),oldPresentation,`${lessonId}: presentaciones ya guardadas conservan sus IDs originales.`);
+  }
   assert.equal(JSON.stringify(original),originalText);
   const reviewIndex=catalog.lessons.findIndex(lesson=>lesson.review);
   const review=engine.advanceTeaching({...original,lessonIndex:reviewIndex});
   assert.equal(review.phase,'practice');assert.equal(review.presentations.length,0);
   const routeLesson=catalog.lessons.find(lesson=>lesson.id==='batch.n5.communication.identity');
   const routeMarkup=renderToStaticMarkup(React.createElement(studyIntroduction.default,{session:original,lesson:routeLesson,access:'preview',canPractice:false,onContinue(){},onPrevious(){}}));
-  const routeList=routeMarkup.match(/<h2 class="card-title">Actividades del recorrido<\/h2>[\s\S]*?<ol class="teaching-sequence">([\s\S]*?)<\/ol>/)?.[1];
-  assert.ok(routeList,'La introducción presenta una lista explícita de actividades del recorrido.');
+  const routeList=routeMarkup.match(/<h3>Actividades del recorrido<\/h3>[\s\S]*?<ol class="teaching-sequence">([\s\S]*?)<\/ol>/)?.[1];
+  assert.ok(routeList,'La información plegable conserva la lista del recorrido.');
   const renderedRouteIds=[...routeList.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(match=>match[1]);
   const expectedRouteIds=catalog.learningPathLessonIds.map(id=>catalog.lessons.find(lesson=>lesson.id===id)).filter(Boolean).map(lesson=>renderToStaticMarkup(React.createElement('li',null,`${lesson.title}${lesson.id===routeLesson.id?' · Estás aquí':''}`)).replace(/^<li>|<\/li>$/g,''));
   assert.deepEqual(renderedRouteIds,expectedRouteIds,'La lista visible usa el orden pedagógico learningPath, no el índice de almacenamiento lessons.');

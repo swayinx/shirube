@@ -4,7 +4,7 @@ import { lessons, objectives, reviewLessonIds } from './catalog-runtime';
 export type TeachingIndexReview =
   | { status: 'draft'; note: string }
   | { status: 'approved'; reviewer: string; reviewedAt: string; scope: Array<'teaching'|'sources'>; note?: string };
-export type TeachingIndexStep = { id: string; introducedObjectiveIds: string[] };
+export type TeachingIndexStep = { id: string; introducedObjectiveIds: string[]; legacyStepIds?: string[] };
 export type TeachingPlanIndex = {
   lessonId: string;
   steps: TeachingIndexStep[];
@@ -13,7 +13,7 @@ export type TeachingPlanIndex = {
   publicationReady: boolean;
 };
 
-type GeneratedPlan = [lessonIndex: number, steps: Array<[id: string, introducedObjectiveIndices: number[]]>, reviewIndex: number, publicationIssueIndices: number[]];
+type GeneratedPlan = [lessonIndex: number, steps: Array<[id: string, introducedObjectiveIndices: number[], legacyStepIds?: string[]]>, reviewIndex: number, publicationIssueIndices: number[]];
 type GeneratedIndex = { publicationIssueStrings: string[]; reviewRecords?: TeachingIndexReview[]; plans: Array<GeneratedPlan | (Omit<TeachingPlanIndex, 'publicationReady'> & { publicationIssueIndices?: number[] })> };
 const data = generated as unknown as GeneratedIndex;
 const knownLessons = new Set(lessons.map(lesson => lesson.id));
@@ -35,14 +35,14 @@ const plans = new Map<string, Omit<TeachingPlanIndex, 'publicationReady'>>(
     const lessonId = lessons[lessonIndex]?.id;
     const review = data.reviewRecords?.[reviewIndex];
     if (!lessonId || !review) throw new RangeError('Invalid compact teaching plan reference.');
-    const steps = compactSteps.map(([encodedId, objectiveIndices]) => {
+    const steps = compactSteps.map(([encodedId, objectiveIndices, legacyStepIds]) => {
       const id = encodedId.startsWith('~') ? `teach.${lessonId}.${encodedId.slice(1)}` : encodedId;
       const introducedObjectiveIds = objectiveIndices.map(index => {
         const objectiveId = objectives[index]?.id;
         if (!objectiveId) throw new RangeError(`Unknown objective index in teaching plan ${lessonId}`);
         return objectiveId;
       });
-      return { id, introducedObjectiveIds };
+      return { id, introducedObjectiveIds, ...(legacyStepIds?.length ? { legacyStepIds } : {}) };
     });
     return [lessonId, {
       lessonId, steps, review,

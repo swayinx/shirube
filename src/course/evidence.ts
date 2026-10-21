@@ -52,7 +52,8 @@ function evidenceForObjectiveSet(objectiveIds: readonly string[], session: Pick<
     const task = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
     const objectiveId = attempt.objectiveId ?? task?.objectiveId;
     if (!task || task.itemId !== attempt.itemId || !objectiveById.has(objectiveId!) || !objectiveSet.has(objectiveId!) || !Number.isSafeInteger(attempt.round) || attempt.round < 0 || !Number.isFinite(Date.parse(attempt.at))) continue;
-    const key = `${attempt.lessonId}\u0000${attempt.taskId}\u0000${attempt.round}`;
+    const revision = attempt.evidenceRevision ?? 1;
+    const key = `${attempt.lessonId}\u0000${attempt.taskId}\u0000${revision}\u0000${attempt.round}`;
     if (!first.has(key)) first.set(key, attempt);
   }
 
@@ -61,6 +62,12 @@ function evidenceForObjectiveSet(objectiveIds: readonly string[], session: Pick<
     const task = taskByLessonAndId.get(attempt.lessonId)!.get(attempt.taskId)!;
     const objectiveId = attempt.objectiveId ?? task.objectiveId;
     const stats = statsByObjective.get(objectiveId)!;
+    if ((attempt.evidenceRevision ?? 1) !== (task.evidenceRevision ?? 1)) {
+      // Se conserva el intento histórico, pero no se atribuye como recuperación
+      // independiente bajo una revisión de estímulo distinta.
+      stats.helped++;
+      continue;
+    }
     const evaluated = evaluateAttempt(attempt);
     if (evaluated.outcome === 'submitted-for-review') continue;
     if (evaluated.outcome === 'redirected' || evaluated.diagnosis === 'target-mismatch') {

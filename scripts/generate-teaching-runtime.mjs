@@ -97,7 +97,7 @@ try {
         return index;
       });
       const id = step.id.startsWith(stepPrefix) ? `~${step.id.slice(stepPrefix.length)}` : step.id;
-      return [id, introduced];
+      return step.legacyStepIds?.length ? [id, introduced, step.legacyStepIds] : [id, introduced];
     });
     const issues = (deferredLessonIds.has(plan.lessonId) && plan.review.status === 'draft'
       ? ['El plan de enseñanza aún no tiene revisión aprobada.']
