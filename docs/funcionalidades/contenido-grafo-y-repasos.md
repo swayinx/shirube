@@ -408,6 +408,39 @@ los checks focales de ambos dominios pasan después del ajuste.
   `review: draft`, las cubiertas son vista previa y el build raíz se difiere
   hasta D12. Sigue D08, según el [orden maestro](../plan-maestro/README.md).
 
+### Lote G3 N4 D08: lectura integrada del entorno (2026-10-20)
+
+Las tablas [léxica](../../src/content/lexicon/n4-d08-integracion-entorno.json),
+[gramatical](../../src/content/grammar/n4-d08-integracion-entorno.json) y de
+[textos](../../src/content/texts/n4-d08-integracion-entorno.json) contienen 62
+lemas distintos del pool N4 de 5.187 candidatos, 7 patrones, una lectura y tres
+referencias de audio para tareas auditivas independientes. Los ejemplos y el
+pasaje conectan salidas de estación, clima, paisaje y cambio de recorrido. Las
+12 filas N4.25.1–.6 y N4.26.1–.6 de `curriculum-disposition.json` enlazan la
+unidad como `partial-in-demo`.
+
+**Contrato, entradas y consumidores.** Se preservan `schema: 1`, IDs estables,
+procedencia/licencia y estado `validado` con revisión humana `draft`. Los 73
+caracteres kanji distintos en las formas del lote incluyen 29 no presentes en
+D01–D07; estar en una palabra no acredita dominio. Las tablas generan el lote,
+11 payloads de lección, runtime de textos, planes de enseñanza, tareas, medios y
+shards consumidos por catálogo, elegibilidad, UI y simulador. No cambia Session
+v1 ni se migran intentos.
+
+**Modificación y comprobaciones.** Editar primero las tres tablas y las 12
+disposiciones; ejecutar `generate:content-batches` → `generate:lesson-payloads`
+→ `generate:texts` → `generate:audio` → `generate:teaching-runtime` →
+`generate:level-shards`; validar con
+`node scripts/validate-content-batches.mjs --domain n4-d08-integracion-entorno`
+y simular con `node scripts/simulate-learner.mjs --level N4`. La enseñanza
+compacta de medios se regenera después de `generate:audio` para incluir nuevos
+refs. Validación, `check:global-course`, `generate:audio --check` y simulación
+pasaron; el fixture recorrió F→N4 con 307 lecciones y 0 bloqueos sin motivo.
+VOICEVOX no respondió: los tres clips siguen `planned`, 60 refs N4 esperan audio
+y no hay revisión humana. `build:ui`, muestra de navegador N4 y build raíz se
+reservan para el cierre G3; las portadas continúan pendientes para G8. Sigue
+D09. [Alcance N4](../plan-maestro/alcance-n4.md) · [estado](../estado-actual.md).
+
 ## Diseño recomendado para Shirube
 
 Separar cuatro capas relacionadas por IDs, sin deducir una de otra:

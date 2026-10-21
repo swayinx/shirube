@@ -1,0 +1,251 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d08.l10",
+  "lessonContent": {
+    "intro": "Explica qué ruta siguió la persona y por qué cambió su plan.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d08.change-through-routine",
+      "form": "Lectura integrada: recorrido, previsión y cambio de plan",
+      "reading": "じゅんじょ りゆう へんこう しゅっぱつ",
+      "meaning": "Integra referencias de ubicación, orden temporal y motivo para reconstruir un recorrido que cambia.",
+      "context": "Relaciona los marcadores de lugar y tiempo con la causa explícita y el cambio de plan del relato.",
+      "source": "temario-02-n5-n4.md#N4-25",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d08.change-through-routine.guided",
+      "itemId": "pat.n4.d08.change-through-routine",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d08.change-through-routine.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué causó el cambio de plan?",
+      "stimulus": "風が強くなったので、西口で休みました。",
+      "acceptedAnswers": [
+        "El viento se intensificó.",
+        "Hacía mucho viento."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d08.change-through-routine.independent.1",
+      "itemId": "pat.n4.d08.change-through-routine",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d08.change-through-routine.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Dónde descansó la persona después del cambio?",
+      "stimulus": "風が強くなったので、西口で休みました。",
+      "acceptedAnswers": [
+        "En la salida oeste.",
+        "Descansó en la salida oeste."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d08.change-through-routine.independent.2",
+      "itemId": "pat.n4.d08.change-through-routine",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d08.change-through-routine.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cómo regresó la persona hasta la estación?",
+      "stimulus": "帰りは駅前まで歩きました。",
+      "acceptedAnswers": [
+        "Caminó hasta el frente de la estación.",
+        "A pie."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d08.route-and-weather.1",
+      "itemId": "pat.n4.d08.change-through-routine",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d08.change-through-routine.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Por cuál salida pasó el autobús y qué lugar recorrió?",
+      "stimulus": "ある人は空港に行くため、駅前でバスを待ちました。駅員に聞くと、バスは東口から出て海岸の近くを通るそうです。出発の前に天気予報を見て、そろそろホームへ向かいました。途中で風が強くなったので、予定を変えて西口で休みました。帰りは駅前まで歩きました。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "東口から出て、海岸の近くを通りました。",
+      "selfCheckCriteria": [
+        "Menciona la salida este.",
+        "Indica que pasó cerca de la costa.",
+        "Conserva el orden entre la salida y el recorrido."
+      ],
+      "textRef": "text.n4.d08.route-and-weather",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d08.route-and-weather.2",
+      "itemId": "pat.n4.d08.change-through-routine",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d08.change-through-routine.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Por qué cambió el plan y cómo regresó la persona?",
+      "stimulus": "ある人は空港に行くため、駅前でバスを待ちました。駅員に聞くと、バスは東口から出て海岸の近くを通るそうです。出発の前に天気予報を見て、そろそろホームへ向かいました。途中で風が強くなったので、予定を変えて西口で休みました。帰りは駅前まで歩きました。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "風が強くなったので、西口で休み、帰りは駅前まで歩きました。",
+      "selfCheckCriteria": [
+        "Relaciona el cambio con el viento fuerte.",
+        "Menciona el descanso en la salida oeste.",
+        "Indica que regresó caminando hasta la estación."
+      ],
+      "textRef": "text.n4.d08.route-and-weather",
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d08.change-through-routine.written-structure-retrieval",
+      "itemId": "pat.n4.d08.change-through-routine",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d08.te-kara-route.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d08.te-kara-route antes de pat.n4.d08.change-through-routine."
+        },
+        {
+          "objectiveId": "obj.pat.n4.d08.before-after.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d08.before-after antes de pat.n4.d08.change-through-routine."
+        },
+        {
+          "objectiveId": "obj.pat.n4.d08.nagara.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d08.nagara antes de pat.n4.d08.change-through-routine."
+        },
+        {
+          "objectiveId": "obj.pat.n4.d08.te-shimau.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d08.te-shimau antes de pat.n4.d08.change-through-routine."
+        },
+        {
+          "objectiveId": "obj.pat.n4.d08.te-oku.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d08.te-oku antes de pat.n4.d08.change-through-routine."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d08.change-through-routine.inferential-comprehension",
+      "itemId": "pat.n4.d08.change-through-routine",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d08.change-through-routine.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Lectura integrada: recorrido, previsión y cambio de plan antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d08.l10",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.24b5a5cb5e97",
+        "title": "temario-02-n5-n4.md#N4-25",
+        "url": "temario-02-n5-n4.md#N4-25",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d08.change-through-routine; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d08.l10.grammar.pat.n4.d08.change-through-routine",
+        "kind": "explanation",
+        "title": "Lectura integrada: recorrido, previsión y cambio de plan",
+        "paragraphs": [
+          "Localiza primero el punto de salida y el destino previsto.",
+          "Después identifica qué cambió y qué acción explica ese cambio.",
+          "La recuperación se basa en información escrita del pasaje y sus relaciones; no se apoya en pistas visuales ni en audio."
+        ],
+        "itemIds": [
+          "pat.n4.d08.change-through-routine"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d08.change-through-routine.written-structure-retrieval",
+          "obj.pat.n4.d08.change-through-routine.inferential-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d08.change-through-routine.1",
+            "itemId": "pat.n4.d08.change-through-routine",
+            "context": "風が強くなったので、西口で休みました。",
+            "note": "Como el viento se intensificó, descansé en la salida oeste.",
+            "segments": [
+              "風が強くなったので、西口で休みました。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d08.change-through-routine.2",
+            "itemId": "pat.n4.d08.change-through-routine",
+            "context": "帰りは駅前まで歩きました。",
+            "note": "Al volver, caminé hasta el frente de la estación.",
+            "segments": [
+              "帰りは駅前まで歩きました。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

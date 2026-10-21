@@ -1,0 +1,786 @@
+{
+  "schema": 1,
+  "domainId": "n4-d08-integracion-entorno",
+  "level": "N4",
+  "unitId": "ud.n4.d08-integracion-entorno",
+  "patterns": [
+    {
+      "id": "pat.n4.d08.te-kara-route",
+      "lessonId": "batch.n4.d08.l02",
+      "editorialIds": [
+        "N4.25.1",
+        "N4.25.6",
+        "N4.26.3"
+      ],
+      "pattern": "Vてから: acciones antes de seguir una ruta",
+      "reading": "てから",
+      "functionEs": "Ordena una acción previa y la acción que comienza después, por ejemplo, subir a un medio antes de llegar al destino.",
+      "structure": "Vてから + acción posterior. La forma て conecta las acciones y から marca el punto desde el que continúa la secuencia.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d04.te-kara-sequence"
+      ],
+      "explanationEs": [
+        "La acción con てから ocurre primero.",
+        "La segunda parte indica qué hace la persona a continuación."
+      ],
+      "contrastNoteEs": "Se usa para ordenar acciones concretas del recorrido; no expresa por sí solo un horario ni una causa.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d08.te-kara-route.1",
+          "ja": "駅前でバスに乗ってから、海岸へ行きます。",
+          "reading": "えきまえでばすにのってから、かいがんへいきます。",
+          "segments": [
+            "駅前でバスに乗ってから、海岸へ行きます。"
+          ],
+          "es": "Después de subir al autobús frente a la estación, voy a la costa."
+        },
+        {
+          "id": "ex.pat.n4.d08.te-kara-route.2",
+          "ja": "天気予報を見てから、ホームへ向かいました。",
+          "reading": "てんきよほうをみてから、ほーむへむかいました。",
+          "segments": [
+            "天気予報を見てから、ホームへ向かいました。"
+          ],
+          "es": "Después de ver el pronóstico, fui al andén."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d08.te-kara-route.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué hace primero la persona?",
+          "stimulus": "駅前でバスに乗ってから、海岸へ行きます。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Sube al autobús frente a la estación.",
+            "Se sube al autobús en la estación."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d08.te-kara-route.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Adónde va después de subir al autobús?",
+          "stimulus": "駅前でバスに乗ってから、海岸へ行きます。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "A la costa.",
+            "Va a la costa."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d08.te-kara-route.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué consultó antes de ir al andén?",
+          "stimulus": "天気予報を見てから、ホームへ向かいました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "El pronóstico del tiempo.",
+            "Consultó el pronóstico del tiempo."
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-25",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y alcance pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n4.d08.before-after",
+      "lessonId": "batch.n4.d08.l04",
+      "editorialIds": [
+        "N4.25.2",
+        "N4.25.4",
+        "N4.26.2"
+      ],
+      "pattern": "Vる前に／Vた後で: antes y después de una salida",
+      "reading": "まえに あとで",
+      "functionEs": "Ubica una preparación antes de una actividad y una acción posterior a un evento.",
+      "structure": "Vる前に + acción; Vた後で + acción. Con sustantivos, se usa Nの前に／後で.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d08.te-kara-route"
+      ],
+      "explanationEs": [
+        "Vる前に presenta lo que se hace antes de otra acción.",
+        "Vた後で coloca la acción principal después de que termina el evento."
+      ],
+      "contrastNoteEs": "La forma verbal distingue si el evento de referencia se presenta como pendiente (前に) o ya realizado (後で).",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d08.before-after.1",
+          "ja": "出発する前に、天気予報を見ます。",
+          "reading": "しゅっぱつするまえに、てんきよほうをみます。",
+          "segments": [
+            "出発する前に、天気予報を見ます。"
+          ],
+          "es": "Antes de salir, miro el pronóstico del tiempo."
+        },
+        {
+          "id": "ex.pat.n4.d08.before-after.2",
+          "ja": "空港に着いた後で、駅前で休みました。",
+          "reading": "くうこうについたあとで、えきまえでやすみました。",
+          "segments": [
+            "空港に着いた後で、駅前で休みました。"
+          ],
+          "es": "Después de llegar al aeropuerto, descansé frente a la estación."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d08.before-after.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué hace antes de salir?",
+          "stimulus": "出発する前に、天気予報を見ます。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Mira el pronóstico del tiempo.",
+            "Consulta el pronóstico."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d08.before-after.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Cuándo descansó la persona?",
+          "stimulus": "空港に着いた後で、駅前で休みました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Después de llegar al aeropuerto.",
+            "Descansó después de llegar al aeropuerto."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d08.before-after.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué acción se sitúa antes del viaje?",
+          "stimulus": "旅行の前に、天気予報を確認しました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Consultar el pronóstico.",
+            "Revisó el pronóstico del tiempo."
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-25",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y alcance pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n4.d08.nagara",
+      "lessonId": "batch.n4.d08.l05",
+      "editorialIds": [
+        "N4.25.5",
+        "N4.26.4"
+      ],
+      "pattern": "Vます-stem + ながら: dos acciones simultáneas",
+      "reading": "ながら",
+      "functionEs": "Presenta una acción que ocurre mientras la persona realiza otra.",
+      "structure": "Verbo en forma ます sin ます + ながら + predicado principal.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d08.te-kara-route"
+      ],
+      "explanationEs": [
+        "La acción con ながら acompaña la acción principal.",
+        "El sujeto de las dos acciones suele ser el mismo."
+      ],
+      "contrastNoteEs": "La acción principal aparece al final; no se usa para describir dos actividades de personas distintas.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d08.nagara.1",
+          "ja": "歩きながら景色を見ました。",
+          "reading": "あるきながらけしきをみました。",
+          "segments": [
+            "歩きながら景色を見ました。"
+          ],
+          "es": "Miré el paisaje mientras caminaba."
+        },
+        {
+          "id": "ex.pat.n4.d08.nagara.2",
+          "ja": "駅員に聞きながら、地図を見ました。",
+          "reading": "えきいんにききながら、ちずをみました。",
+          "segments": [
+            "駅員に聞きながら、地図を見ました。"
+          ],
+          "es": "Miré el mapa mientras preguntaba al empleado de la estación."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d08.nagara.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué acción acompaña a mirar el paisaje?",
+          "stimulus": "歩きながら景色を見ました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Caminar.",
+            "La persona caminaba."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d08.nagara.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué hacía la persona al mismo tiempo que miraba el mapa?",
+          "stimulus": "駅員に聞きながら、地図を見ました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Preguntaba al empleado de la estación.",
+            "Le preguntaba al empleado de la estación."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d08.nagara.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Cuáles son las dos acciones de la oración?",
+          "stimulus": "歩きながら景色を見ました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Caminar y mirar el paisaje.",
+            "Mirar el paisaje mientras camina."
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-25",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y alcance pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n4.d08.te-shimau",
+      "lessonId": "batch.n4.d08.l08",
+      "editorialIds": [
+        "N4.25.3",
+        "N4.26.5"
+      ],
+      "pattern": "Vてしまう: resultado inesperado o acción completada",
+      "reading": "てしまう",
+      "functionEs": "Expresa que una acción terminó por completo o que ocurrió un resultado imprevisto, a veces con pesar.",
+      "structure": "Vて + しまう; en pasado, Vてしまった／Vてしまいました.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d08.before-after"
+      ],
+      "explanationEs": [
+        "El contexto permite distinguir una acción simplemente terminada de un resultado no deseado.",
+        "La forma pasada presenta el resultado como ocurrido."
+      ],
+      "contrastNoteEs": "No significa siempre que la acción sea un error; el matiz de pesar depende de la situación.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d08.te-shimau.1",
+          "ja": "急行に乗り過ごしてしまいました。",
+          "reading": "きゅうこうにのりすごしてしまいました。",
+          "segments": [
+            "急行に乗り過ごしてしまいました。"
+          ],
+          "es": "Me pasé de mi parada en el tren rápido."
+        },
+        {
+          "id": "ex.pat.n4.d08.te-shimau.2",
+          "ja": "雨が強くなって、試合が中止になってしまいました。",
+          "reading": "あめがつよくなって、しあいがちゅうしになってしまいました。",
+          "segments": [
+            "雨が強くなって、試合が中止になってしまいました。"
+          ],
+          "es": "La lluvia se intensificó y el partido terminó cancelándose."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d08.te-shimau.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué resultado inesperado ocurrió?",
+          "stimulus": "急行に乗り過ごしてしまいました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Se pasó de su parada en el tren rápido.",
+            "Se pasó de estación."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d08.te-shimau.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Por qué no se jugó el partido?",
+          "stimulus": "雨が強くなって、試合が中止になってしまいました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Porque la lluvia se intensificó.",
+            "La lluvia se hizo fuerte."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d08.te-shimau.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué comunica しまいました en esta situación?",
+          "stimulus": "急行に乗り過ごしてしまいました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Que ocurrió un resultado no deseado.",
+            "Que se pasó de la parada y lo lamenta."
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-26",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y alcance pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n4.d08.te-oku",
+      "lessonId": "batch.n4.d08.l06",
+      "editorialIds": [
+        "N4.25.4",
+        "N4.26.2"
+      ],
+      "pattern": "Vておく: preparación para una actividad posterior",
+      "reading": "ておく",
+      "functionEs": "Indica una acción hecha con anticipación para preparar lo que se hará después.",
+      "structure": "Vて + おく; en pasado, Vておいた／Vておきました.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d08.before-after"
+      ],
+      "explanationEs": [
+        "La acción se completa antes de la actividad para la que sirve.",
+        "El contexto aclara qué se está preparando."
+      ],
+      "contrastNoteEs": "A diferencia de una secuencia neutral, ておく presenta la acción como preparación o medida previa.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d08.te-oku.1",
+          "ja": "旅行の前に、天気予報を見ておきます。",
+          "reading": "りょこうのまえに、てんきよほうをみておきます。",
+          "segments": [
+            "旅行の前に、天気予報を見ておきます。"
+          ],
+          "es": "Antes del viaje, revisaré el pronóstico del tiempo."
+        },
+        {
+          "id": "ex.pat.n4.d08.te-oku.2",
+          "ja": "駅前で乗り物を調べておきました。",
+          "reading": "えきまえでのりものをしらべておきました。",
+          "segments": [
+            "駅前で乗り物を調べておきました。"
+          ],
+          "es": "Dejé investigados los medios de transporte frente a la estación."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d08.te-oku.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué deja preparado antes del viaje?",
+          "stimulus": "旅行の前に、天気予報を見ておきます。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Revisa el pronóstico del tiempo.",
+            "Consulta el pronóstico."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d08.te-oku.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué investigó la persona por adelantado?",
+          "stimulus": "駅前で乗り物を調べておきました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Los medios de transporte.",
+            "Cómo llegar usando los medios de transporte."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d08.te-oku.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Para qué revisa el pronóstico antes del viaje?",
+          "stimulus": "旅行の前に、天気予報を見ておきます。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Para prepararse para el viaje.",
+            "Para planificar la salida según el tiempo."
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-25",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y alcance pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n4.d08.change-through-routine",
+      "lessonId": "batch.n4.d08.l10",
+      "editorialIds": [
+        "N4.25.2",
+        "N4.25.5",
+        "N4.25.6",
+        "N4.26.3",
+        "N4.26.4"
+      ],
+      "pattern": "Lectura integrada: recorrido, previsión y cambio de plan",
+      "reading": "じゅんじょ りゆう へんこう しゅっぱつ",
+      "functionEs": "Integra referencias de ubicación, orden temporal y motivo para reconstruir un recorrido que cambia.",
+      "structure": "Relaciona los marcadores de lugar y tiempo con la causa explícita y el cambio de plan del relato.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d08.te-kara-route",
+        "pat.n4.d08.before-after",
+        "pat.n4.d08.nagara",
+        "pat.n4.d08.te-shimau",
+        "pat.n4.d08.te-oku"
+      ],
+      "explanationEs": [
+        "Localiza primero el punto de salida y el destino previsto.",
+        "Después identifica qué cambió y qué acción explica ese cambio."
+      ],
+      "contrastNoteEs": "La recuperación se basa en información escrita del pasaje y sus relaciones; no se apoya en pistas visuales ni en audio.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d08.change-through-routine.1",
+          "ja": "風が強くなったので、西口で休みました。",
+          "reading": "かぜがつよくなったので、にしぐちでやすみました。",
+          "segments": [
+            "風が強くなったので、西口で休みました。"
+          ],
+          "es": "Como el viento se intensificó, descansé en la salida oeste."
+        },
+        {
+          "id": "ex.pat.n4.d08.change-through-routine.2",
+          "ja": "帰りは駅前まで歩きました。",
+          "reading": "かえりはえきまえまであるきました。",
+          "segments": [
+            "帰りは駅前まで歩きました。"
+          ],
+          "es": "Al volver, caminé hasta el frente de la estación."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d08.change-through-routine.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué causó el cambio de plan?",
+          "stimulus": "風が強くなったので、西口で休みました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "El viento se intensificó.",
+            "Hacía mucho viento."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d08.change-through-routine.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Dónde descansó la persona después del cambio?",
+          "stimulus": "風が強くなったので、西口で休みました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "En la salida oeste.",
+            "Descansó en la salida oeste."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d08.change-through-routine.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Cómo regresó la persona hasta la estación?",
+          "stimulus": "帰りは駅前まで歩きました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Caminó hasta el frente de la estación.",
+            "A pie."
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-25",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y alcance pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n4.d08.listening-route",
+      "lessonId": "batch.n4.d08.l11",
+      "editorialIds": [
+        "N4.25.1",
+        "N4.25.4",
+        "N4.26.1",
+        "N4.26.6"
+      ],
+      "pattern": "Comprensión auditiva: salida, recorrido y destino",
+      "reading": "ひがしぐち かいがん つぎのえき ほくぐち",
+      "functionEs": "Recupera por escrito en español la salida, el trayecto o el destino a partir de indicaciones orales breves.",
+      "structure": "Escucha el lugar de salida, los puntos de referencia y la dirección; responde después de oír el mensaje completo.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d08.change-through-routine"
+      ],
+      "explanationEs": [
+        "Distingue nombres de salidas y lugares mencionados en el mensaje.",
+        "Relaciona la dirección con el destino indicado."
+      ],
+      "contrastNoteEs": "Cada tarea usa un audioRef independiente; la transcripción permanece oculta hasta enviar la respuesta.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d08.listening-route.1",
+          "ja": "東口から出て、海岸の近くを通ってください。",
+          "reading": "ひがしぐちからでて、かいがんのちかくをとおってください。",
+          "segments": [
+            "東口から出て、海岸の近くを通ってください。"
+          ],
+          "es": "Salga por la salida este y pase cerca de la costa.",
+          "audioRef": "audio.n4.d08.example.pattern.listening-route.1"
+        },
+        {
+          "id": "ex.pat.n4.d08.listening-route.2",
+          "ja": "このバスは海岸を通って、空港に着きます。",
+          "reading": "このばすはかいがんをとおって、くうこうにつきます。",
+          "segments": [
+            "このバスは海岸を通って、空港に着きます。"
+          ],
+          "es": "Este autobús pasa por la costa y llega al aeropuerto.",
+          "audioRef": "audio.n4.d08.example.pattern.listening-route.2"
+        },
+        {
+          "id": "ex.pat.n4.d08.listening-route.3",
+          "ja": "次の駅前で降りてから、北口へ向かってください。",
+          "reading": "つぎのえきまえでおりてから、きたぐちへむかってください。",
+          "segments": [
+            "次の駅前で降りてから、北口へ向かってください。"
+          ],
+          "es": "Baje frente a la siguiente estación y luego diríjase a la salida norte.",
+          "audioRef": "audio.n4.d08.example.pattern.listening-route.3"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d08.listening-route.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe por cuál salida debe ir la persona.",
+          "stimulus": "東口から出る",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ひがしぐちからでてください。"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d08.listening-route.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe a dónde llega este autobús.",
+          "stimulus": "このバスは海岸を通って、空港に着きます。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "くうこうにつきます。",
+            "くうこうです。"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d08.listening-route.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe a cuál salida debe dirigirse después de bajar.",
+          "stimulus": "次の駅前で降りてから、北口へ向かってください。",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "きたぐちへむかってください。",
+            "きたぐちです。"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-25",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos, lectura y alcance de la escucha pendientes de revisión lingüística y didáctica humana."
+      }
+    }
+  ]
+}
