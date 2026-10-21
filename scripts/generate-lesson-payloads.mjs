@@ -210,7 +210,7 @@ try {
     globalReviewIncluded.has(objective.id) ? [] : [index],
   );
   const compactCatalog = {
-    schema: 8,
+    schema: 9,
     modalities,
     dimensions,
     prerequisiteRelations,
@@ -245,7 +245,7 @@ try {
       const lessonExtra = { ...extra, ...(coverStatus ? { coverStatus } : {}) };
       const taskRuns = (() => {
           const runs = [];
-          for (const { id: taskId, itemId, objectiveId, kindIndex, modeIndex, responseSpecIndex, audioRef } of tasks) {
+          for (const { id: taskId, itemId, objectiveId, kindIndex, modeIndex, responseSpecIndex, audioRef, evidenceRevision } of tasks) {
           if (!lessonItemIds.includes(itemId)) throw new Error(`${id}/${taskId}: item is absent from the lesson item list.`);
           const objectiveIndex = objectiveIds.get(objectiveId);
           if (objectiveById.get(objectiveId)?.itemId !== itemId || objectiveIndex === undefined) throw new Error(`${id}/${taskId}: task objective does not identify its item.`);
@@ -269,7 +269,11 @@ try {
             : compactTaskId.startsWith(drillExamplePrefix) ? `~d!${compactTaskId.slice(drillExamplePrefix.length)}`
               : compactTaskId;
           const compactTask = [encodedTaskId, taskTemplateIndex({ kindIndex, modeIndex, responseSpecIndex })];
-          if (audioRef) compactTask.push(audioRef);
+          if (audioRef !== undefined) compactTask.push(audioRef);
+          if (evidenceRevision !== undefined) {
+            if (audioRef === undefined) compactTask.push(null);
+            compactTask.push(evidenceRevision);
+          }
           const lastRun = runs.at(-1);
           if (lastRun?.[0] === localObjectiveIndex) lastRun[1].push(compactTask);
           else runs.push([localObjectiveIndex, [compactTask]]);

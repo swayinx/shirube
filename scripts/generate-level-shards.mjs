@@ -22,7 +22,7 @@ const [catalog, teaching, media, requirements] = await Promise.all([
   read('src/course/media-runtime.json'),
   read('src/course/unit-requirements.runtime.json'),
 ]);
-assert.equal(catalog.schema, 8, 'The level sharder only accepts catalog schema 8.');
+assert.equal(catalog.schema, 9, 'The level sharder only accepts catalog schema 9.');
 
 const itemIds = catalog.items.map(row => row[0]);
 const objectiveIds = catalog.objectives.map((row, index) => {

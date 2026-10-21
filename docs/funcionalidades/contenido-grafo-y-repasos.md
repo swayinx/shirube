@@ -1002,3 +1002,37 @@ intentos durante la inspección. La sesión es sintética y no constituye uso re
 sobre el SHA inmutable de este corte, con ≤5 % de hallazgos graves. Revisión
 humana sigue `draft`; audios N4 permanecen `planned` y la muestra técnica no
 aprueba contenido ni publicación.
+
+## Propagación de revisión de evidencia a tareas N4 (2026-10-21)
+
+**Finalidad y contrato.** Cuando cambia el estímulo de una tarea, la revisión que
+la identifica debe sobrevivir todos los pasos hasta el intento y sus
+consumidores. La ausencia en un intento Session v1 equivale a revisión 1; una
+tarea vigente en revisión 2 conserva el intento anterior, pero no lo atribuye
+como recuperación independiente actual.
+
+**Fuente, flujo y consumidores.** Las tablas/proyectores declaran
+`Task.evidenceRevision`. `scripts/generate-lesson-payloads.mjs` lo codifica en la
+tupla compacta de tarea; el índice pasa a esquema 9. `src/course/catalog-runtime.ts`
+lo restaura en el catálogo eager. `taskFromLessonPayload` compara la revisión
+normalizada del payload y del runtime y falla explícitamente ante una
+discordancia. `recordAnswer` persiste la revisión recibida. `evidence.ts` conserva
+la comparación de historial y `eligibility.ts` aplica la misma regla antes de
+emitir hechos de recuperación para prerrequisitos.
+
+**Cómo modificar y efecto en datos anteriores.** Cambiar la tabla o proyección
+responsable, no los payloads generados a mano; ejecutar
+`npm run generate:lesson-payloads` y `npm run generate:level-shards`. Session v1,
+IDs, eventos y respuestas anteriores quedan intactos: los eventos sin campo
+siguen representando revisión 1 y pasan a apoyo cuando el estímulo actual es
+revisión 2. No se reescriben perfiles ni se inventa evidencia.
+
+**Comprobaciones y límites.** `check:lesson-payloads` contrasta fuente, runtime,
+payload e hidratación para las **1.095 tareas versionadas**; incluye rechazo de
+revisiones discordantes. `check:unit-evidence` separa un intento antiguo sin
+revisión de uno nuevo y verifica lo que `recordAnswer` guarda.
+`check:eligibility` confirma que solo la revisión actual habilita el hecho de
+recuperación. También pasan `check:content-batches`, `check:n4-catalog-metadata`,
+`typecheck` y `npm run build`; el build mide **69.126/204.800 bytes gzip** de
+entrada. La reauditoría Sol 6.1 sobre el nuevo SHA queda pendiente; G3 sigue
+abierto y N3 no inicia.

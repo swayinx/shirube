@@ -58,8 +58,10 @@ export function taskFromLessonPayload(payload: LessonPayload, requested: Task): 
       && candidate.kind === requested.kind && candidate.mode === 'review') : undefined);
   if (!task || (!globalReview && task.id !== requested.id) || task.itemId !== requested.itemId || task.objectiveId !== requested.objectiveId
     || task.kind !== requested.kind || (requested.audioRef !== undefined && task.audioRef !== requested.audioRef)
-    || (requested.textRef !== undefined && task.textRef !== requested.textRef)) throw new TypeError(`Lesson payload task identity failure: ${requested.id}`);
+    || (requested.textRef !== undefined && task.textRef !== requested.textRef)
+    || (requested.evidenceRevision ?? 1) !== (task.evidenceRevision ?? 1)) throw new TypeError(`Lesson payload task identity failure: ${requested.id}`);
   return { ...requested, prompt: task.prompt, stimulus: task.stimulus, acceptedAnswers: task.acceptedAnswers,
     rubricRef: task.rubricRef, modelAnswer: task.modelAnswer, selfCheckCriteria: task.selfCheckCriteria,
-    audioRef: requested.audioRef ?? task.audioRef, textRef: requested.textRef ?? task.textRef };
+    audioRef: requested.audioRef ?? task.audioRef, textRef: requested.textRef ?? task.textRef,
+    ...(requested.evidenceRevision === undefined && task.evidenceRevision !== undefined ? { evidenceRevision: task.evidenceRevision } : {}) };
 }
