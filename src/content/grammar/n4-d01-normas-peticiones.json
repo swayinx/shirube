@@ -83,8 +83,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use adjetivo y sustantivo en forma corta.",
-          "stimulus": "Forma una frase original: adjetivo y sustantivo en forma corta.",
+          "prompt": "Escribe en japonés, en forma corta: este lugar es seguro.",
+          "stimulus": "この場所は安全だ。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -100,8 +100,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón な-adj/N + だ.",
-          "stimulus": "Forma una frase original: adjetivo y sustantivo en forma corta.",
+          "prompt": "Escribe en japonés, en forma corta: esta habitación es práctica.",
+          "stimulus": "この部屋は便利だ。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -132,25 +132,14 @@
         "N4.01.4"
       ],
       "pattern": "V diccionario／Vない",
-      "reading": "どうしじしょけいないけい",
+      "reading": "どうし じしょけい ないけい",
       "functionEs": "Forma no cortés afirmativa o negativa.",
       "structure": "La forma corta se elige según tiempo y polaridad.",
       "level": "N4",
       "prerequisiteIds": [
-        "word.n4.d01.anzen",
-        "word.n4.d01.kiken",
-        "word.n4.d01.chuui",
-        "word.n4.d01.kisoku",
-        "word.n4.d01.ruuru",
-        "word.n4.d01.anshin",
-        "word.n4.d01.buji",
-        "word.n4.d01.hi",
-        "word.n4.d01.kaji",
-        "word.n4.d01.himoto",
-        "word.n4.d01.nigeru",
-        "word.n4.d01.jishin",
-        "word.n4.d01.yuuji",
-        "word.n4.d01.kaji-14",
+        "word.n5.d06.kyou",
+        "word.n5.d05.niku",
+        "word.n5.d05.taberu",
         "kana.do",
         "kana.u",
         "kana.shi",
@@ -168,21 +157,24 @@
       "examples": [
         {
           "id": "ex.pat.n4.d01.plain-verb-forms.1",
-          "ja": "まいにちかじをする",
-          "reading": "まいにちかじをする",
+          "ja": "肉を食べる。",
+          "reading": "にくをたべる。",
           "segments": [
-            "まいにちかじをする"
+            "肉を",
+            "食べる。"
           ],
-          "es": "Hago las tareas domésticas todos los días."
+          "es": "Como carne."
         },
         {
           "id": "ex.pat.n4.d01.plain-verb-forms.2",
-          "ja": "きょうはでんきをつけない",
-          "reading": "きょうはでんきをつけない",
+          "ja": "今日は肉を食べない。",
+          "reading": "きょうはにくをたべない。",
           "segments": [
-            "きょうはでんきをつけない"
+            "今日は",
+            "肉を",
+            "食べない。"
           ],
-          "es": "Hoy no encenderé la luz."
+          "es": "Hoy no como carne."
         }
       ],
       "drills": [
@@ -192,15 +184,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Di que hoy no se usa la calefacción.",
-          "stimulus": "Di que hoy no se usa la calefacción.",
+          "prompt": "Escribe en japonés: no como carne.",
+          "stimulus": "肉を食べる（否定）",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "きょうはだんぼうをつかわない"
+            "にくをたべない"
           ]
         },
         {
@@ -209,15 +201,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use verbos en forma corta presente y negativa.",
-          "stimulus": "Forma una frase original: verbos en forma corta presente y negativa.",
+          "prompt": "Escribe en japonés: hoy no como carne.",
+          "stimulus": "今日は肉を食べる（否定）",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "きょうはれいぼうをつかわない"
+            "きょうはにくをたべない"
           ]
         },
         {
@@ -226,15 +218,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón V diccionario／Vない.",
-          "stimulus": "Forma una frase original: verbos en forma corta presente y negativa.",
+          "prompt": "Escribe en japonés: como carne, usando la forma diccionario.",
+          "stimulus": "肉を食べる（forma diccionario）",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "きょうはでんきをつけない"
+            "にくをたべる"
           ]
         }
       ],
@@ -345,8 +337,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use forma corta antes de razón u opinión.",
-          "stimulus": "Forma una frase original: forma corta antes de razón u opinión.",
+          "prompt": "Escribe en japonés, en forma corta: mañana es día libre, así que ordenaré la habitación.",
+          "stimulus": "明日は休みだから、部屋を片づける。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -362,8 +354,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón V/い-adj/Nだ + と思う・から・けど.",
-          "stimulus": "Forma una frase original: forma corta antes de razón u opinión.",
+          "prompt": "Escribe en japonés, en forma corta: creo que esta regla es necesaria.",
+          "stimulus": "この規則は必要だと思う。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -602,8 +594,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use petición afirmativa y negativa.",
-          "stimulus": "Forma una frase original: petición afirmativa y negativa.",
+          "prompt": "Pide en japonés que no tiren esta herramienta.",
+          "stimulus": "この道具を捨てないでください。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -619,8 +611,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón Vてください／Vないでください.",
-          "stimulus": "Forma una frase original: petición afirmativa y negativa.",
+          "prompt": "Pide en japonés que no usen este interruptor.",
+          "stimulus": "このスイッチを使わないでください。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -759,8 +751,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use permiso y respuesta.",
-          "stimulus": "Forma una frase original: permiso y respuesta.",
+          "prompt": "Pregunta en japonés si puedes usar esta herramienta.",
+          "stimulus": "この道具を使ってもいいですか。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -776,8 +768,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón Vてもいいですか.",
-          "stimulus": "Forma una frase original: permiso y respuesta.",
+          "prompt": "Pregunta en japonés si puedes encender esta lámpara.",
+          "stimulus": "この電灯をつけてもいいですか。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -921,8 +913,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use prohibición cortés.",
-          "stimulus": "Forma una frase original: prohibición cortés.",
+          "prompt": "Di en japonés que está prohibido tirar basura aquí.",
+          "stimulus": "ここでごみを捨ててはいけません。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -938,8 +930,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón Vてはいけません.",
-          "stimulus": "Forma una frase original: prohibición cortés.",
+          "prompt": "Di en japonés que no se debe beber esta agua.",
+          "stimulus": "この水を飲んではいけません。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -1206,8 +1198,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use obligación y forma contraída.",
-          "stimulus": "Forma una frase original: obligación y forma contraída.",
+          "prompt": "Di en japonés que es necesario preparar los suministros para evacuar.",
+          "stimulus": "避難の準備をしなければならない。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -1223,8 +1215,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón Vなければならない／Vなきゃ.",
-          "stimulus": "Forma una frase original: obligación y forma contraída.",
+          "prompt": "Di en japonés que debo llegar a tiempo a la reunión.",
+          "stimulus": "会議に間に合わなければならない。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -1384,8 +1376,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use ausencia de obligación.",
-          "stimulus": "Forma una frase original: ausencia de obligación.",
+          "prompt": "Di en japonés que aquí no hace falta quitarse los zapatos.",
+          "stimulus": "ここでは靴を脱がなくてもいい。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -1401,8 +1393,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón Vなくてもいい.",
-          "stimulus": "Forma una frase original: ausencia de obligación.",
+          "prompt": "Di en japonés, de forma cortés, que no hace falta apresurarse.",
+          "stimulus": "急がなくてもいいです。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",

@@ -89,7 +89,9 @@
       "reading": "なおす",
       "meaning": "reparar",
       "meanings": [
-        "reparar"
+        "reparar",
+        "arreglar",
+        "corregir"
       ],
       "forms": [
         "なおす"
@@ -585,6 +587,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d01.naosu.reading.guided",
+      "itemId": "word.n4.d01.naosu",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d01.naosu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "直す",
+      "acceptedAnswers": [
+        "なおす"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d01.naosu.reading.isolated",
+      "itemId": "word.n4.d01.naosu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d01.naosu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "直す",
+      "acceptedAnswers": [
+        "なおす"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d01.naosu.reading.context",
+      "itemId": "word.n4.d01.naosu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d01.naosu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "父といっしょに、古い時計を直しました。",
+      "acceptedAnswers": [
+        "なおす"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d01.naoru.meaning.guided",
       "itemId": "word.n4.d01.naoru",
       "kind": "meaning",
@@ -763,8 +819,8 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe otra frase que use prohibición cortés.",
-      "stimulus": "Forma una frase original: prohibición cortés.",
+      "prompt": "Di en japonés que está prohibido tirar basura aquí.",
+      "stimulus": "ここでごみを捨ててはいけません。",
       "acceptedAnswers": [
         "ここでごみをすててはいけません"
       ],
@@ -781,8 +837,8 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Forma una frase original con el patrón Vてはいけません.",
-      "stimulus": "Forma una frase original: prohibición cortés.",
+      "prompt": "Di en japonés que no se debe beber esta agua.",
+      "stimulus": "この水を飲んではいけません。",
       "acceptedAnswers": [
         "このみずをのんではいけません"
       ],
@@ -1092,6 +1148,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d01.naosu.kana-structure-retrieval",
+      "itemId": "word.n4.d01.naosu",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n4.d01.naosu."
+        },
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n4.d01.naosu."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n4.d01.naosu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1691,6 +1779,7 @@
         "introducedObjectiveIds": [
           "obj.word.n4.d01.naosu.lexical-meaning-retrieval",
           "obj.word.n4.d01.naosu.written-form-production",
+          "obj.word.n4.d01.naosu.kana-structure-retrieval",
           "obj.word.n4.d01.naoru.lexical-meaning-retrieval",
           "obj.word.n4.d01.naoru.written-form-production",
           "obj.word.n4.d01.kawaku.lexical-meaning-retrieval",

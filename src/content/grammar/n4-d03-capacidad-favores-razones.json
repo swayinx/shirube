@@ -81,8 +81,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use capacidad con forma potencial.",
-          "stimulus": "Forma una frase original: capacidad con forma potencial.",
+          "prompt": "Escribe en japonés que puedes usar esta técnica.",
+          "stimulus": "この技術を使えます。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -98,8 +98,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón Vられる／Vえる.",
-          "stimulus": "Forma una frase original: capacidad con forma potencial.",
+          "prompt": "Escribe en japonés que puedes explicarlo en japonés.",
+          "stimulus": "日本語で説明できます。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -208,8 +208,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use posibilidad y habilidad situacional.",
-          "stimulus": "Forma una frase original: posibilidad y habilidad situacional.",
+          "prompt": "Escribe en japonés que puedes realizar el trabajo con esta técnica.",
+          "stimulus": "この技術で作業ができます。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -225,8 +225,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón Nができる／見える.",
-          "stimulus": "Forma una frase original: posibilidad y habilidad situacional.",
+          "prompt": "Escribe en japonés que puedes realizar el trabajo por tu cuenta.",
+          "stimulus": "自分で作業ができます。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -257,32 +257,14 @@
         "N4.08.2"
       ],
       "pattern": "あげる／くれる",
-      "reading": "あげるくれる",
+      "reading": "あげる くれる",
       "functionEs": "Marca quién da algo y desde qué perspectiva.",
       "structure": "くれる presenta algo que llega al hablante o su grupo.",
       "level": "N4",
       "prerequisiteIds": [
-        "word.n4.d03.gijutsu",
-        "word.n4.d03.sewa",
-        "word.n4.d03.gen-in",
-        "word.n4.d03.kankei",
-        "word.n4.d03.kibun",
-        "word.n4.d03.shoukai",
-        "word.n4.d03.tsutaeru",
-        "word.n4.d03.todokeru",
-        "word.n4.d03.mochimono",
-        "word.n4.d03.sagyou",
-        "word.n4.d03.jiyuu",
-        "word.n4.d03.setsumei",
-        "word.n4.d03.yuuyou",
-        "word.n4.d03.ichiri",
-        "word.n4.d03.ningenmi",
-        "word.n4.d03.seken",
-        "word.n4.d03.osowaru",
-        "word.n4.d03.kashidashi",
-        "word.n4.d03.iu",
-        "word.n4.d03.kotae",
-        "word.n4.d03.kikai",
+        "word.n5.d03.tomodachi",
+        "word.n5.d02.hon",
+        "word.n4.d01.dougu",
         "kana.a",
         "kana.ge",
         "kana.ru",
@@ -297,12 +279,13 @@
       "examples": [
         {
           "id": "ex.pat.n4.d03.giving-receiving.1",
-          "ja": "せんせいがわたしにほんをくれました",
-          "reading": "せんせいがわたしにほんをくれました",
+          "ja": "ともだちがわたしにほんをくれました",
+          "reading": "ともだちがわたしにほんをくれました",
           "segments": [
-            "せんせいがわたしにほんをくれました"
+            "ともだちが",
+            "わたしにほんをくれました"
           ],
-          "es": "El profesor me dio un libro."
+          "es": "Un amigo me dio un libro."
         },
         {
           "id": "ex.pat.n4.d03.giving-receiving.2",
@@ -321,15 +304,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Di que una compañera te dio ayuda.",
-          "stimulus": "Di que una compañera te dio ayuda.",
+          "prompt": "Escribe en japonés: mi amigo me regaló un libro.",
+          "stimulus": "友だちが私に本をくれる（過去）。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "どうりょうがわたしにてつだいをくれました"
+            "ともだちがわたしにほんをくれました"
           ]
         },
         {
@@ -338,15 +321,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use dirección de dar y recibir.",
-          "stimulus": "Forma una frase original: dirección de dar y recibir.",
+          "prompt": "Escribe en japonés: le regalé una herramienta a mi amigo.",
+          "stimulus": "私は友だちに道具をあげる（過去）。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "わたしはせんせいにおれいをあげました"
+            "わたしはともだちにどうぐをあげました"
           ]
         },
         {
@@ -355,15 +338,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón あげる／くれる.",
-          "stimulus": "Forma una frase original: dirección de dar y recibir.",
+          "prompt": "Escribe en japonés: mi amigo me regaló una herramienta.",
+          "stimulus": "友だちが私に道具をくれる（過去）。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "わたしはともだちにどうぐをあげました"
+            "ともだちがわたしにどうぐをくれました"
           ]
         }
       ],
@@ -475,8 +458,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use recibir un objeto o favor.",
-          "stimulus": "Forma una frase original: recibir un objeto o favor.",
+          "prompt": "Escribe en japonés: recibí el agradecimiento de mi amigo.",
+          "stimulus": "友だちからお礼をもらいました。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -492,15 +475,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón もらう.",
-          "stimulus": "Forma una frase original: recibir un objeto o favor.",
+          "prompt": "Escribe en japonés: recibí una herramienta de mi vecino.",
+          "stimulus": "隣の人から道具をもらいました。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "となりのひとにどうぐをかりました"
+            "となりのひとからどうぐをもらいました"
           ]
         }
       ],
@@ -781,8 +764,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use favor recibido o solicitado.",
-          "stimulus": "Forma una frase original: favor recibido o solicitado.",
+          "prompt": "Escribe en japonés: el instructor me enseñó la técnica.",
+          "stimulus": "教員に技術を教えてもらいました。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -798,8 +781,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón Vてくれる／Vてもらう.",
-          "stimulus": "Forma una frase original: favor recibido o solicitado.",
+          "prompt": "Escribe en japonés: mi amigo me indicó el camino.",
+          "stimulus": "友だちに道を教えてもらいました。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -1111,8 +1094,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use causa directa.",
-          "stimulus": "Forma una frase original: causa directa.",
+          "prompt": "Escribe en japonés: hoy es mi día libre, así que avisaré mañana.",
+          "stimulus": "今日は休みだから、明日連絡します。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -1128,15 +1111,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón ～から.",
-          "stimulus": "Forma una frase original: causa directa.",
+          "prompt": "Escribe en japonés: como tengo trabajo, hoy no descansaré.",
+          "stimulus": "仕事があるから、今日は休みません。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "じゆうなじかんがないから、きょうはやすみます"
+            "しごとがあるから、きょうはやすみません"
           ]
         }
       ],
@@ -1160,73 +1143,21 @@
         "N4.09.5"
       ],
       "pattern": "～ので",
-      "reading": "ぶんので",
+      "reading": "ぶん ので",
       "functionEs": "Presenta una razón con tono explicativo más suave.",
       "structure": "La forma previa depende del tipo de predicado.",
       "level": "N4",
       "prerequisiteIds": [
-        "word.n4.d03.gijutsu",
-        "word.n4.d03.sewa",
-        "word.n4.d03.gen-in",
-        "word.n4.d03.kankei",
-        "word.n4.d03.kibun",
-        "word.n4.d03.shoukai",
-        "word.n4.d03.tsutaeru",
-        "word.n4.d03.todokeru",
-        "word.n4.d03.mochimono",
-        "word.n4.d03.sagyou",
-        "word.n4.d03.jiyuu",
-        "word.n4.d03.setsumei",
-        "word.n4.d03.yuuyou",
-        "word.n4.d03.ichiri",
-        "word.n4.d03.ningenmi",
-        "word.n4.d03.seken",
-        "word.n4.d03.osowaru",
-        "word.n4.d03.kashidashi",
-        "word.n4.d03.iu",
-        "word.n4.d03.kotae",
-        "word.n4.d03.kikai",
-        "word.n4.d03.orei",
-        "word.n4.d03.ayamaru",
-        "word.n4.d03.shouchi",
-        "word.n4.d03.dakara",
-        "word.n4.d03.kokoro",
-        "word.n4.d03.ude",
-        "word.n4.d03.gakuryoku",
-        "word.n4.d03.jiritsu",
-        "word.n4.d03.jishu",
-        "word.n4.d03.yasuragu",
-        "word.n4.d03.minarai",
-        "word.n4.d03.hakken",
-        "word.n4.d03.mochikaeru",
-        "word.n4.d03.mochidasu",
-        "word.n4.d03.teire",
-        "word.n4.d03.riyou",
-        "word.n4.d03.koudou",
-        "word.n4.d03.chikara",
-        "word.n4.d03.jibun",
-        "word.n4.d03.fuan",
-        "word.n4.d03.moushiageru",
-        "word.n4.d03.monogataru",
-        "word.n4.d03.tekitou",
-        "word.n4.d03.wake",
-        "word.n4.d03.douri",
-        "word.n4.d03.fuchuui",
-        "word.n4.d03.soubetsu",
-        "word.n4.d03.fushinsetsu",
-        "word.n4.d03.mucha",
-        "word.n4.d03.yakunitatsu",
+        "word.n5.d07.michi",
+        "word.n5.d10.wakaru",
         "word.n4.d03.tazuneru",
-        "word.n4.d03.mochisaru",
-        "word.n4.d03.naraigoto",
-        "word.n4.d03.hitoanshin",
-        "word.n4.d03.kashidasu",
+        "word.n5.d11.riyuu",
         "word.n4.d03.kyouin",
-        "word.n4.d03.shikataganai",
-        "word.n4.d03.kokochi",
-        "word.n4.d03.imi",
-        "word.n4.d03.jimon",
-        "word.n4.d03.soukin",
+        "word.n5.d11.jikan",
+        "word.n5.d07.kaeru",
+        "word.n5.d06.kyou",
+        "word.n4.d03.fuan",
+        "word.n5.d11.soudan",
         "kana.bu",
         "kana.n",
         "kana.no",
@@ -1274,7 +1205,8 @@
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "りゆうがわからないので、きょういんにたずねます"
+            "りゆうがわからないので、きょういんにたずねます",
+            "りゆうがわからないのできょういんにたずねます"
           ]
         },
         {
@@ -1283,15 +1215,16 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use causa y explicación cortés.",
-          "stimulus": "Forma una frase original: causa y explicación cortés.",
+          "prompt": "Escribe en japonés, de forma cortés: como no tengo tiempo, volveré antes.",
+          "stimulus": "時間がないので、先に帰ります。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "じかんがないので、さきにかえります"
+            "じかんがないので、さきにかえります",
+            "じかんがないのでさきにかえります"
           ]
         },
         {
@@ -1300,15 +1233,16 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón ～ので.",
-          "stimulus": "Forma una frase original: causa y explicación cortés.",
+          "prompt": "Escribe en japonés, de forma cortés: como hoy estoy preocupado, pediré consejo.",
+          "stimulus": "今日は不安なので、相談します。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "きょうはふあんなので、そうだんします"
+            "きょうはふあんなので、そうだんします",
+            "きょうはふあんなのでそうだんします"
           ]
         }
       ],
@@ -1464,8 +1398,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use petición y agradecimiento.",
-          "stimulus": "Forma una frase original: petición y agradecimiento.",
+          "prompt": "Escribe en japonés: gracias por venir a visitarme.",
+          "stimulus": "訪ねてくれて、ありがとうございます。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -1481,8 +1415,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón Vてもらえませんか／お礼.",
-          "stimulus": "Forma una frase original: petición y agradecimiento.",
+          "prompt": "Escribe en japonés: gracias por enseñármelo.",
+          "stimulus": "教えてくれてありがとうございます。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",

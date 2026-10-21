@@ -86,12 +86,12 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué información necesitaba confirmar Kimura para completar la gestión?",
-      "stimulus": "ある人は市役所の受付で住所について相談しました。係の人は「こちらの用紙に住所を書いてください」と案内しました。ある人は必要な用紙を出し、係の人はそのことを説明しました。最後に、その人は予約の時間を聞いてから帰りました。",
+      "prompt": "Responde en japonés: ¿qué dato escribió la persona y qué entregó para completar la gestión?",
+      "stimulus": "市役所の受付で、係の人は「こちらの用紙に住所を書いてください」と案内しました。私は住所を書いて、必要な用紙を出しました。係の方が手続きについてご説明くださいました。最後に、予約の時間を聞いてから帰りました。",
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "住所について相談し、必要な用紙を出しました。",
+      "modelAnswer": "住所を書いて、必要な用紙を出しました。",
       "selfCheckCriteria": [
-        "Menciona que confirmó la dirección.",
+        "Menciona que escribió la dirección.",
         "Indica que entregó los documentos necesarios.",
         "No confunde la gestión con una reserva hospitalaria."
       ],
@@ -109,14 +109,14 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué hizo el empleado después de recibir los documentos?",
-      "stimulus": "ある人は市役所の受付で住所について相談しました。係の人は「こちらの用紙に住所を書いてください」と案内しました。ある人は必要な用紙を出し、係の人はそのことを説明しました。最後に、その人は予約の時間を聞いてから帰りました。",
+      "prompt": "Responde en japonés: ¿qué hizo la persona encargada después de recibir los documentos?",
+      "stimulus": "市役所の受付で、係の人は「こちらの用紙に住所を書いてください」と案内しました。私は住所を書いて、必要な用紙を出しました。係の方が手続きについてご説明くださいました。最後に、予約の時間を聞いてから帰りました。",
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "係の人は説明しました。",
+      "modelAnswer": "係の方が手続きについてご説明くださいました。",
       "selfCheckCriteria": [
         "Menciona que explicó el trámite.",
         "Atribuye la explicación al empleado.",
-        "Reconoce la fórmula deferente como trato cortés."
+        "Identifica ご説明くださいました como una fórmula respetuosa."
       ],
       "textRef": "text.n4.d07.service-registration",
       "payloadLoading": "deferred"
