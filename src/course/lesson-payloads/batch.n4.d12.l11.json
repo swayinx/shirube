@@ -28,14 +28,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d12.polite-listening.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué le pide al interlocutor en la primera frase?",
-      "stimulus": "この書類を見せていただけませんか。",
+      "prompt": "Formula la petición cortés para que te muestren el documento.",
+      "stimulus": "この書類を見せる / ていただけませんか",
       "acceptedAnswers": [
-        "Que le muestre el documento."
+        "このしょるいをみせていただけませんか"
       ],
       "payloadLoading": "deferred"
     },
@@ -46,15 +46,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d12.polite-listening.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué permiso solicita la segunda persona?",
-      "stimulus": "ここで写真を撮らせていただけますか。",
+      "prompt": "Pide permiso para tomar una foto aquí usando ～させていただけますか.",
+      "stimulus": "ここで写真を撮る / させていただけますか",
       "acceptedAnswers": [
-        "Tomar una foto allí.",
-        "Que le permitan tomar una foto."
+        "ここでしゃしんをとらせていただけますか"
       ],
       "payloadLoading": "deferred"
     },
@@ -65,15 +64,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d12.polite-listening.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Hasta dónde acompañará el personal?",
-      "stimulus": "係の者が会場までご案内いたします。",
+      "prompt": "Escribe que el personal ofrecerá acompañarte hasta el recinto.",
+      "stimulus": "係の者が会場まで / ご案内いたします",
       "acceptedAnswers": [
-        "Hasta el recinto.",
-        "Acompañará a la persona hasta el recinto."
+        "かかりのものがかいじょうまでごあんないいたします"
       ],
       "payloadLoading": "deferred"
     },
