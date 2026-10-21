@@ -577,7 +577,7 @@
         "El destinatario se marca con に cuando se explicita.",
         "La frase debe mantener la forma y el sentido que pide la consigna."
       ],
-      "contrastNoteEs": "Puede sonar presuntuoso si se usa sin atender a la relación.",
+      "contrastNoteEs": "～てあげる presenta una acción beneficiosa para un igual o alguien cercano; hacia una persona superior puede sonar presuntuoso. En ese caso, usa una forma respetuosa como お届けする.",
       "examples": [
         {
           "id": "ex.pat.n4.d03.te-ageru.1",
@@ -590,12 +590,13 @@
         },
         {
           "id": "ex.pat.n4.d03.te-ageru.2",
-          "ja": "せんせいにしりょうをとどけてあげます",
-          "reading": "せんせいにしりょうをとどけてあげます",
+          "ja": "後輩に資料を届けてあげます。",
+          "reading": "こうはいにしりょうをとどけてあげます",
           "segments": [
-            "せんせいにしりょうをとどけてあげます"
+            "後輩に資料を",
+            "届けてあげます。"
           ],
-          "es": "Le llevaré el material al profesor."
+          "es": "Le llevaré los documentos a un compañero menor."
         }
       ],
       "drills": [
@@ -605,15 +606,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Di que llevarás las pertenencias a tu compañera.",
-          "stimulus": "Di que llevarás las pertenencias a tu compañera.",
+          "prompt": "Escribe en hiragana: llevaré los documentos a una amistad.",
+          "stimulus": "友だちに資料を届ける / てあげる",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "どうりょうにもちものをもってかえってあげます"
+            "ともだちにしりょうをとどけてあげます"
           ]
         },
         {
@@ -622,15 +623,16 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use favor que uno hace.",
-          "stimulus": "Forma una frase original: favor que uno hace.",
+          "prompt": "Escribe en hiragana: ayudaré a una amistad con la tarea.",
+          "stimulus": "友だちの作業を手伝う / てあげる",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "ともだちにれんらくをつたえてあげます"
+            "ともだちのさぎょうをてつだってあげます",
+            "ともだちのしごとをてつだってあげます"
           ]
         },
         {
@@ -639,15 +641,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón Vてあげる.",
-          "stimulus": "Forma una frase original: favor que uno hace.",
+          "prompt": "Escribe en hiragana: llevaré los documentos a un compañero menor.",
+          "stimulus": "後輩に資料を届ける / てあげる",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "せんせいにしりょうをとどけてあげます"
+            "こうはいにしりょうをとどけてあげます"
           ]
         }
       ],
@@ -829,7 +831,7 @@
         "N4.09.3"
       ],
       "pattern": "V/い-adj/な-adj/N + んです／～んですか",
-      "reading": "どうしけいようしめいしんですんですか",
+      "reading": "んです んですか",
       "functionEs": "Añade una explicación contextual o pregunta por ella.",
       "structure": "La forma anterior cambia con la clase de palabra; la pregunta conserva んですか.",
       "level": "N4",
@@ -927,15 +929,17 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Pregunta por qué la persona está inquieta.",
-          "stimulus": "Pregunta por qué la persona está inquieta.",
+          "prompt": "Escribe en hiragana: pregunta por qué la persona está inquieta.",
+          "stimulus": "どうして / 不安だ / んですか",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "どうしてふあんなんですか"
+            "どうしてふあんなんですか",
+            "なぜふあんなんですか",
+            "どうしてしんぱいなんですか"
           ]
         },
         {
@@ -944,8 +948,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use explicación contextual y pregunta.",
-          "stimulus": "Forma una frase original: explicación contextual y pregunta.",
+          "prompt": "Escribe en hiragana: pregunta si hay alguna razón.",
+          "stimulus": "何か理由がある / んですか",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -961,8 +965,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón V/い-adj/な-adj/N + んです／～んですか.",
-          "stimulus": "Forma una frase original: explicación contextual y pregunta.",
+          "prompt": "Escribe en hiragana: pregunta por qué la persona tiene problemas.",
+          "stimulus": "どうして / 困っている / んですか",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",

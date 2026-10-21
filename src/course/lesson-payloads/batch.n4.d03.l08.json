@@ -50,12 +50,14 @@
       "reading": "たずねる",
       "meaning": "preguntar",
       "meanings": [
-        "preguntar"
+        "preguntar",
+        "indagar",
+        "consultar"
       ],
       "forms": [
         "たずねる"
       ],
-      "context": "Término de habilidades, apoyo y trabajo; ejemplo provisional original, sujeto a revisión lingüística.",
+      "context": "Significa preguntar; se distingue de 訪ねる, que significa visitar.",
       "source": "Candidato JMdict NG/OpenJLPT 1369940 (openjlpt; etiquetas ichi1,news2,nf27); seleccionado mediante scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -346,7 +348,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "尋ねるについて話します。",
+      "stimulus": "道がわからなかったので、駅員に尋ねました。",
       "payloadLoading": "deferred"
     },
     {
@@ -376,7 +378,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "尋ねるについて話します。",
+      "stimulus": "道がわからなかったので、駅員に尋ねました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.tazuneru.reading.guided",
+      "itemId": "word.n4.d03.tazuneru",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "尋ねる",
+      "acceptedAnswers": [
+        "たずねる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.tazuneru.reading.isolated",
+      "itemId": "word.n4.d03.tazuneru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "尋ねる",
+      "acceptedAnswers": [
+        "たずねる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.tazuneru.reading.context",
+      "itemId": "word.n4.d03.tazuneru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "道がわからなかったので、駅員に尋ねました。",
+      "acceptedAnswers": [
+        "たずねる"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -571,7 +627,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "一安心について話します。",
+      "stimulus": "ぶじに試験がおわって、一安心しました。",
       "payloadLoading": "deferred"
     },
     {
@@ -601,7 +657,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "一安心について話します。",
+      "stimulus": "ぶじに試験がおわって、一安心しました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.hitoanshin.reading.guided",
+      "itemId": "word.n4.d03.hitoanshin",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "一安心",
+      "acceptedAnswers": [
+        "ひとあんしん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.hitoanshin.reading.isolated",
+      "itemId": "word.n4.d03.hitoanshin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "一安心",
+      "acceptedAnswers": [
+        "ひとあんしん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.hitoanshin.reading.context",
+      "itemId": "word.n4.d03.hitoanshin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "ぶじに試験がおわって、一安心しました。",
+      "acceptedAnswers": [
+        "ひとあんしん"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -904,6 +1014,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
+      "itemId": "word.n4.d03.tazuneru",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d03.tazuneru."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zu antes de word.n4.d03.tazuneru."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de word.n4.d03.tazuneru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d03.tazuneru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d03.mochisaru.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.mochisaru",
       "unitId": "ud.n4.d03.capacidad-favores-razones",
@@ -1087,6 +1235,50 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
+      "itemId": "word.n4.d03.hitoanshin",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d03.hitoanshin."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1562,7 +1754,7 @@
         "paragraphs": [
           "Término de habilidades, apoyo y trabajo; ejemplo provisional original, sujeto a revisión lingüística.",
           "Término de habilidades, apoyo y trabajo; ejemplo provisional original, sujeto a revisión lingüística.",
-          "Término de habilidades, apoyo y trabajo; ejemplo provisional original, sujeto a revisión lingüística.",
+          "Significa preguntar; se distingue de 訪ねる, que significa visitar.",
           "Término de habilidades, apoyo y trabajo; ejemplo provisional original, sujeto a revisión lingüística."
         ],
         "itemIds": [
@@ -1578,6 +1770,7 @@
           "obj.word.n4.d03.yakunitatsu.written-form-production",
           "obj.word.n4.d03.tazuneru.lexical-meaning-retrieval",
           "obj.word.n4.d03.tazuneru.written-form-production",
+          "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
           "obj.word.n4.d03.mochisaru.lexical-meaning-retrieval",
           "obj.word.n4.d03.mochisaru.written-form-production"
         ],
@@ -1605,11 +1798,11 @@
           {
             "id": "ex.word.n4.d03.tazuneru.1",
             "itemId": "word.n4.d03.tazuneru",
-            "context": "尋ねるについて話します。",
-            "note": "Hablamos sobre «preguntar».",
+            "context": "道がわからなかったので、駅員に尋ねました。",
+            "note": "Como no sabía el camino, le pregunté al empleado de la estación.",
             "segments": [
-              "尋ねる",
-              "について話します。"
+              "道がわからなかったので、駅員に",
+              "尋ねました。"
             ]
           },
           {
@@ -1643,6 +1836,7 @@
           "obj.word.n4.d03.naraigoto.written-form-production",
           "obj.word.n4.d03.hitoanshin.lexical-meaning-retrieval",
           "obj.word.n4.d03.hitoanshin.written-form-production",
+          "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
           "obj.word.n4.d03.kashidasu.lexical-meaning-retrieval",
           "obj.word.n4.d03.kashidasu.written-form-production"
         ],
@@ -1660,11 +1854,12 @@
           {
             "id": "ex.word.n4.d03.hitoanshin.1",
             "itemId": "word.n4.d03.hitoanshin",
-            "context": "一安心について話します。",
-            "note": "Hablamos sobre «alivio».",
+            "context": "ぶじに試験がおわって、一安心しました。",
+            "note": "El examen terminó sin contratiempos y sentí un alivio.",
             "segments": [
+              "ぶじに試験がおわって、",
               "一安心",
-              "について話します。"
+              "しました。"
             ]
           },
           {

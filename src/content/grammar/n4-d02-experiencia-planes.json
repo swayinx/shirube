@@ -388,10 +388,10 @@
       "editorialIds": [
         "N4.05.1"
       ],
-      "pattern": "Vたい",
+      "pattern": "Vたい／Vたがる",
       "reading": "どうしますけいたい",
-      "functionEs": "Expresa lo que el hablante quiere hacer.",
-      "structure": "La forma verbal se construye sobre la base ます.",
+      "functionEs": "Distingue el deseo del hablante del deseo observado en otra persona.",
+      "structure": "Base ます + たい expresa el deseo propio; たがる presenta el deseo visible de otra persona.",
       "level": "N4",
       "prerequisiteIds": [
         "word.n4.d02.keiken",
@@ -432,10 +432,10 @@
         "kana.ta"
       ],
       "explanationEs": [
-        "La forma verbal se construye sobre la base ます.",
-        "La frase debe mantener la forma y el sentido que pide la consigna."
+        "Usa ～たい para expresar el deseo propio.",
+        "Usa ～たがる para describir el deseo que manifiesta otra persona."
       ],
-      "contrastNoteEs": "No atribuyas el deseo de otra persona sin marcarlo.",
+      "contrastNoteEs": "～たい suele referirse al deseo del hablante; ～たがる atribuye una tendencia observable a otra persona.",
       "examples": [
         {
           "id": "ex.pat.n4.d02.want-to.1",
@@ -448,12 +448,14 @@
         },
         {
           "id": "ex.pat.n4.d02.want-to.2",
-          "ja": "あたらしいさくひんをみたいです",
-          "reading": "あたらしいさくひんをみたいです",
+          "ja": "弟は新しい作品を見たがっています。",
+          "reading": "おとうとはあたらしいさくひんをみたがっています",
           "segments": [
-            "あたらしいさくひんをみたいです"
+            "弟は",
+            "新しい作品を",
+            "見たがっています。"
           ],
-          "es": "Quiero ver una obra nueva."
+          "es": "Mi hermano menor parece querer ver una obra nueva."
         }
       ],
       "drills": [
@@ -463,15 +465,17 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Di que quieres visitar la escuela secundaria.",
-          "stimulus": "Di que quieres visitar la escuela secundaria.",
+          "prompt": "Escribe en hiragana que quieres visitar una escuela secundaria.",
+          "stimulus": "中学校を訪ねる / たい",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "ちゅうがっこうをたずねたいです"
+            "ちゅうがっこうをたずねたいです",
+            "ちゅうがっこうへいきたいです",
+            "ちゅうがっこうにいきたいです"
           ]
         },
         {
@@ -480,8 +484,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use deseo del hablante.",
-          "stimulus": "Forma una frase original: deseo del hablante.",
+          "prompt": "Escribe en hiragana: quiero participar en el próximo torneo.",
+          "stimulus": "次の大会に出る / たい",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -497,15 +501,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón Vたい.",
-          "stimulus": "Forma una frase original: deseo del hablante.",
+          "prompt": "Escribe en hiragana: mi amigo parece querer ver una obra nueva.",
+          "stimulus": "友だちは新しい作品を見る / たがる",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "あたらしいさくひんをみたいです"
+            "ともだちはあたらしいさくひんをみたがっています"
           ]
         }
       ],
@@ -528,7 +532,7 @@
         "N4.05.3"
       ],
       "pattern": "Vつもりだ",
-      "reading": "どうしじしょけいないつもり",
+      "reading": "どうし じしょけい ないけい つもりだ",
       "functionEs": "Expresa una intención actual.",
       "structure": "Puede afirmarse o negarse según la forma anterior.",
       "level": "N4",
@@ -629,15 +633,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use intención prevista.",
-          "stimulus": "Forma una frase original: intención prevista.",
+          "prompt": "Escribe en hiragana que no piensas participar en el torneo.",
+          "stimulus": "大会に出ない / つもりです",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "こんてすとにでないつもりです"
+            "たいかいにでないつもりです"
           ]
         },
         {
@@ -646,8 +650,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón Vつもりだ.",
-          "stimulus": "Forma una frase original: intención prevista.",
+          "prompt": "Escribe en hiragana que piensas cambiar este plan.",
+          "stimulus": "この計画は変える / つもりです",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",

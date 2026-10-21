@@ -1479,9 +1479,11 @@
       "lemma": "研究室",
       "reading": "けんきゅうしつ",
       "romaji": "kenkyuushitsu",
-      "meaningEs": "laboratorio",
+      "meaningEs": "seminario de investigación; laboratorio",
       "acceptedMeaningsEs": [
-        "laboratorio"
+        "seminario de investigación",
+        "laboratorio",
+        "despacho de investigación"
       ],
       "pos": "&n;",
       "level": "N4",
@@ -1492,17 +1494,17 @@
         {
           "char": "研",
           "role": "recognition",
-          "readingInWord": "けんきゅうしつ"
+          "readingInWord": "けん"
         },
         {
           "char": "究",
           "role": "recognition",
-          "readingInWord": "けんきゅうしつ"
+          "readingInWord": "きゅう"
         },
         {
           "char": "室",
-          "role": "exposure",
-          "readingInWord": "けんきゅうしつ"
+          "role": "recognition",
+          "readingInWord": "しつ"
         }
       ],
       "prerequisiteItemIds": [
@@ -1518,13 +1520,13 @@
       "examples": [
         {
           "id": "ex.word.n4.d01.kenkyuushitsu.1",
-          "ja": "研究室について話します。",
-          "reading": "けんきゅうしつについてはなします",
+          "ja": "先生のきょかをもらってから、研究室に入ってください。",
+          "reading": "せんせいのきょかをもらってからけんきゅうしつにはいってください",
           "segments": [
-            "研究室",
-            "について話します。"
+            "先生のきょかをもらってから、",
+            "研究室に入ってください。"
           ],
-          "es": "Hablamos sobre «laboratorio»."
+          "es": "Por favor, entre al laboratorio después de recibir el permiso del profesor."
         }
       ],
       "source": {
@@ -2252,13 +2254,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d01.kitchin.1",
-          "ja": "キッチンについて話します。",
-          "reading": "キッチンについてはなします",
+          "ja": "キッチンの水道がこわれているので、使わないでください。",
+          "reading": "キッチンのすいどうがこわれているので、つかわないでください",
           "segments": [
-            "キッチン",
-            "について話します。"
+            "キッチンの",
+            "水道がこわれているので、",
+            "使わないでください。"
           ],
-          "es": "Hablamos sobre «cocina»."
+          "es": "Como el grifo de la cocina está averiado, por favor no lo use."
         }
       ],
       "source": {
@@ -2493,14 +2496,21 @@
       "romaji": "hirou",
       "meaningEs": "recoger",
       "acceptedMeaningsEs": [
-        "recoger"
+        "recoger",
+        "recolectar"
       ],
       "pos": "&v5u;,&vt;",
       "level": "N4",
       "editorialIds": [
         "N4.02.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "拾",
+          "role": "recognition",
+          "readingInWord": "ひろ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.hi",
         "kana.ro",
@@ -2511,13 +2521,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d01.hirou.1",
-          "ja": "拾うについて話します。",
-          "reading": "ひろうについてはなします",
+          "ja": "道におちているごみを拾って、ごみ箱にすてました。",
+          "reading": "みちにおちているごみをひろって、ごみばこにすてました",
           "segments": [
-            "拾う",
-            "について話します。"
+            "道におちているごみを",
+            "拾って、",
+            "ごみ箱にすてました。"
           ],
-          "es": "Hablamos sobre «recoger»."
+          "es": "Recogí la basura caída en la calle y la tiré a la papelera."
         }
       ],
       "source": {

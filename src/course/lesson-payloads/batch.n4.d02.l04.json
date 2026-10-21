@@ -141,10 +141,10 @@
     },
     {
       "id": "pat.n4.d02.want-to",
-      "form": "Vたい",
+      "form": "Vたい／Vたがる",
       "reading": "どうしますけいたい",
-      "meaning": "Expresa lo que el hablante quiere hacer.",
-      "context": "La forma verbal se construye sobre la base ます.",
+      "meaning": "Distingue el deseo del hablante del deseo observado en otra persona.",
+      "context": "Base ます + たい expresa el deseo propio; たがる presenta el deseo visible de otra persona.",
       "source": "temario-02-n5-n4.md#N4-05",
       "review": {
         "status": "draft",
@@ -690,10 +690,12 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Di que quieres visitar la escuela secundaria.",
-      "stimulus": "Di que quieres visitar la escuela secundaria.",
+      "prompt": "Escribe en hiragana que quieres visitar una escuela secundaria.",
+      "stimulus": "中学校を訪ねる / たい",
       "acceptedAnswers": [
-        "ちゅうがっこうをたずねたいです"
+        "ちゅうがっこうをたずねたいです",
+        "ちゅうがっこうへいきたいです",
+        "ちゅうがっこうにいきたいです"
       ],
       "payloadLoading": "deferred"
     },
@@ -708,8 +710,8 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe otra frase que use deseo del hablante.",
-      "stimulus": "Forma una frase original: deseo del hablante.",
+      "prompt": "Escribe en hiragana: quiero participar en el próximo torneo.",
+      "stimulus": "次の大会に出る / たい",
       "acceptedAnswers": [
         "つぎのたいかいにでたいです"
       ],
@@ -726,10 +728,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Forma una frase original con el patrón Vたい.",
-      "stimulus": "Forma una frase original: deseo del hablante.",
+      "prompt": "Escribe en hiragana: mi amigo parece querer ver una obra nueva.",
+      "stimulus": "友だちは新しい作品を見る / たがる",
       "acceptedAnswers": [
-        "あたらしいさくひんをみたいです"
+        "ともだちはあたらしいさくひんをみたがっています"
       ],
       "payloadLoading": "deferred"
     }
@@ -1550,11 +1552,11 @@
       {
         "id": "teach.batch.n4.d02.l04.grammar.pat.n4.d02.want-to",
         "kind": "explanation",
-        "title": "Vたい",
+        "title": "Vたい／Vたがる",
         "paragraphs": [
-          "La forma verbal se construye sobre la base ます.",
-          "La frase debe mantener la forma y el sentido que pide la consigna.",
-          "No atribuyas el deseo de otra persona sin marcarlo."
+          "Usa ～たい para expresar el deseo propio.",
+          "Usa ～たがる para describir el deseo que manifiesta otra persona.",
+          "～たい suele referirse al deseo del hablante; ～たがる atribuye una tendencia observable a otra persona."
         ],
         "itemIds": [
           "pat.n4.d02.want-to"
@@ -1575,10 +1577,12 @@
           {
             "id": "ex.pat.n4.d02.want-to.2",
             "itemId": "pat.n4.d02.want-to",
-            "context": "あたらしいさくひんをみたいです",
-            "note": "Quiero ver una obra nueva.",
+            "context": "弟は新しい作品を見たがっています。",
+            "note": "Mi hermano menor parece querer ver una obra nueva.",
             "segments": [
-              "あたらしいさくひんをみたいです"
+              "弟は",
+              "新しい作品を",
+              "見たがっています。"
             ]
           }
         ]

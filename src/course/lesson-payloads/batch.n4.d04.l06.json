@@ -374,6 +374,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d04.machigaeru.reading.guided",
+      "itemId": "word.n4.d04.machigaeru",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d04.machigaeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "間違える",
+      "acceptedAnswers": [
+        "まちがえる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.machigaeru.reading.isolated",
+      "itemId": "word.n4.d04.machigaeru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.machigaeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "間違える",
+      "acceptedAnswers": [
+        "まちがえる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.machigaeru.reading.context",
+      "itemId": "word.n4.d04.machigaeru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.machigaeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "地図の道を間違えました。",
+      "acceptedAnswers": [
+        "まちがえる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d04.shiraberu.meaning.guided",
       "itemId": "word.n4.d04.shiraberu",
       "kind": "meaning",
@@ -838,6 +892,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d04.machigaeru.kana-structure-retrieval",
+      "itemId": "word.n4.d04.machigaeru",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n4.d04.machigaeru."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n4.d04.machigaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n4.d04.machigaeru."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n4.d04.machigaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d04.machigaeru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d04.shiraberu.lexical-meaning-retrieval",
       "itemId": "word.n4.d04.shiraberu",
       "unitId": "ud.n4.d04.conexion-relato-comparacion",
@@ -1117,6 +1215,7 @@
           "obj.word.n4.d04.fueru.written-form-production",
           "obj.word.n4.d04.machigaeru.lexical-meaning-retrieval",
           "obj.word.n4.d04.machigaeru.written-form-production",
+          "obj.word.n4.d04.machigaeru.kana-structure-retrieval",
           "obj.word.n4.d04.shiraberu.lexical-meaning-retrieval",
           "obj.word.n4.d04.shiraberu.written-form-production"
         ],

@@ -693,7 +693,10 @@
       "reading": "りよう",
       "meaning": "uso",
       "meanings": [
-        "uso"
+        "uso",
+        "utilización",
+        "utilizar",
+        "usar"
       ],
       "forms": [
         "りよう"
@@ -978,12 +981,14 @@
       "reading": "たずねる",
       "meaning": "preguntar",
       "meanings": [
-        "preguntar"
+        "preguntar",
+        "indagar",
+        "consultar"
       ],
       "forms": [
         "たずねる"
       ],
-      "context": "Término de habilidades, apoyo y trabajo; ejemplo provisional original, sujeto a revisión lingüística.",
+      "context": "Significa preguntar; se distingue de 訪ねる, que significa visitar.",
       "source": "Candidato JMdict NG/OpenJLPT 1369940 (openjlpt; etiquetas ichi1,news2,nf27); seleccionado mediante scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -1262,7 +1267,7 @@
     {
       "id": "pat.n4.d03.n-desu",
       "form": "V/い-adj/な-adj/N + んです／～んですか",
-      "reading": "どうしけいようしめいしんですんですか",
+      "reading": "んです んですか",
       "meaning": "Añade una explicación contextual o pregunta por ella.",
       "context": "La forma anterior cambia con la clase de palabra; la pregunta conserva んですか.",
       "source": "temario-02-n5-n4.md#N4-09",
@@ -2460,6 +2465,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d03.riyou.kana-structure-retrieval",
+      "itemId": "word.n4.d03.riyou",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d03.riyou.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "利用",
+      "acceptedAnswers": [
+        "りよう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d03.koudou.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.koudou",
       "kind": "meaning",
@@ -2910,6 +2933,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d03.tazuneru.kana-structure-retrieval",
+      "itemId": "word.n4.d03.tazuneru",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "尋ねる",
+      "acceptedAnswers": [
+        "たずねる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d03.mochisaru.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.mochisaru",
       "kind": "meaning",
@@ -2997,6 +3038,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "alivio",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
+      "itemId": "word.n4.d03.hitoanshin",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "一安心",
+      "acceptedAnswers": [
+        "ひとあんしん"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -3292,10 +3351,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Di que llevarás las pertenencias a tu compañera.",
-      "stimulus": "Di que llevarás las pertenencias a tu compañera.",
+      "prompt": "Escribe en hiragana: llevaré los documentos a una amistad.",
+      "stimulus": "友だちに資料を届ける / てあげる",
       "acceptedAnswers": [
-        "どうりょうにもちものをもってかえってあげます"
+        "ともだちにしりょうをとどけてあげます"
       ],
       "payloadLoading": "deferred"
     },
@@ -3328,10 +3387,12 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Pregunta por qué la persona está inquieta.",
-      "stimulus": "Pregunta por qué la persona está inquieta.",
+      "prompt": "Escribe en hiragana: pregunta por qué la persona está inquieta.",
+      "stimulus": "どうして / 不安だ / んですか",
       "acceptedAnswers": [
-        "どうしてふあんなんですか"
+        "どうしてふあんなんですか",
+        "なぜふあんなんですか",
+        "どうしてしんぱいなんですか"
       ],
       "payloadLoading": "deferred"
     },
@@ -5428,6 +5489,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d03.riyou.kana-structure-retrieval",
+      "itemId": "word.n4.d03.riyou",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n4.d03.riyou."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n4.d03.riyou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d03.riyou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d03.koudou.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.koudou",
       "unitId": "ud.n4.d03.capacidad-favores-razones",
@@ -6274,6 +6367,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
+      "itemId": "word.n4.d03.tazuneru",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d03.tazuneru."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zu antes de word.n4.d03.tazuneru."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de word.n4.d03.tazuneru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d03.tazuneru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d03.mochisaru.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.mochisaru",
       "unitId": "ud.n4.d03.capacidad-favores-razones",
@@ -6457,6 +6588,50 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
+      "itemId": "word.n4.d03.hitoanshin",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d03.hitoanshin."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {

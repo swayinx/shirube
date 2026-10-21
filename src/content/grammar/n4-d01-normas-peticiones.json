@@ -398,41 +398,7 @@
       "structure": "El orden se interpreta de izquierda a derecha.",
       "level": "N4",
       "prerequisiteIds": [
-        "word.n4.d01.anzen",
-        "word.n4.d01.kiken",
-        "word.n4.d01.chuui",
-        "word.n4.d01.kisoku",
-        "word.n4.d01.ruuru",
-        "word.n4.d01.anshin",
-        "word.n4.d01.buji",
-        "word.n4.d01.hi",
-        "word.n4.d01.kaji",
-        "word.n4.d01.himoto",
-        "word.n4.d01.nigeru",
-        "word.n4.d01.jishin",
-        "word.n4.d01.yuuji",
-        "word.n4.d01.kaji-14",
-        "word.n4.d01.kaden",
-        "word.n4.d01.kakei",
-        "word.n4.d01.kaoku",
-        "word.n4.d01.kajin",
-        "word.n4.d01.rusu",
-        "word.n4.d01.ikka",
-        "word.n4.d01.isshitsu",
-        "word.n4.d01.jishitsu",
-        "word.n4.d01.kuukan",
-        "word.n4.d01.kaigishitsu",
-        "word.n4.d01.kenkyuushitsu",
-        "word.n4.d01.shokudou",
-        "word.n4.d01.okugai",
-        "word.n4.d01.yagai",
-        "kana.do",
-        "kana.u",
-        "kana.shi",
-        "kana.no",
-        "kana.te",
-        "kana.ke",
-        "kana.i"
+        "pat.n5.d09.action-sequence"
       ],
       "explanationEs": [
         "El orden se interpreta de izquierda a derecha.",
@@ -474,6 +440,7 @@
             "input": "keyboard"
           },
           "acceptedAnswers": [
+            "それをひろってかたづけます",
             "それをひろって、かたづけます"
           ]
         },
@@ -483,14 +450,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use secuencia de acciones con て.",
-          "stimulus": "Forma una frase original: secuencia de acciones con て.",
+          "prompt": "Conecta estas acciones con la forma て.",
+          "stimulus": "水道を確認する → 設備を使う",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
+            "すいどうをかくにんしてせつびをつかいます",
             "すいどうをかくにんして、せつびをつかいます"
           ]
         },
@@ -500,14 +468,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón Vて、V.",
-          "stimulus": "Forma una frase original: secuencia de acciones con て.",
+          "prompt": "Conecta estas acciones con la forma て.",
+          "stimulus": "水を止める → 水道を確認する",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
+            "みずをとめてすいどうをかくにんします",
             "みずをとめて、すいどうをかくにんします"
           ]
         }
@@ -1005,69 +974,11 @@
       "structure": "Algunos verbos favorecen una lectura resultativa.",
       "level": "N4",
       "prerequisiteIds": [
-        "word.n4.d01.anzen",
-        "word.n4.d01.kiken",
-        "word.n4.d01.chuui",
-        "word.n4.d01.kisoku",
-        "word.n4.d01.ruuru",
-        "word.n4.d01.anshin",
-        "word.n4.d01.buji",
-        "word.n4.d01.hi",
-        "word.n4.d01.kaji",
-        "word.n4.d01.himoto",
-        "word.n4.d01.nigeru",
-        "word.n4.d01.jishin",
-        "word.n4.d01.yuuji",
-        "word.n4.d01.kaji-14",
-        "word.n4.d01.kaden",
-        "word.n4.d01.kakei",
-        "word.n4.d01.kaoku",
-        "word.n4.d01.kajin",
-        "word.n4.d01.rusu",
-        "word.n4.d01.ikka",
-        "word.n4.d01.isshitsu",
-        "word.n4.d01.jishitsu",
-        "word.n4.d01.kuukan",
-        "word.n4.d01.kaigishitsu",
-        "word.n4.d01.kenkyuushitsu",
-        "word.n4.d01.shokudou",
-        "word.n4.d01.okugai",
-        "word.n4.d01.yagai",
-        "word.n4.d01.jika",
-        "word.n4.d01.byoushitsu",
-        "word.n4.d01.suidou",
-        "word.n4.d01.suidousui",
-        "word.n4.d01.yu",
-        "word.n4.d01.denryoku",
-        "word.n4.d01.dendou",
-        "word.n4.d01.danbou",
-        "word.n4.d01.reibou",
-        "word.n4.d01.kitchin",
-        "word.n4.d01.konsento",
-        "word.n4.d01.suitchi",
-        "word.n4.d01.katazukeru",
-        "word.n4.d01.suteru",
-        "word.n4.d01.hirou",
-        "word.n4.d01.yogoreru",
-        "word.n4.d01.kowasu",
         "word.n4.d01.kowareru",
-        "word.n4.d01.naosu",
-        "word.n4.d01.naoru",
         "word.n4.d01.kawaku",
-        "word.n4.d01.ochiru",
-        "word.n4.d01.shiyou",
-        "word.n4.d01.koshou",
-        "word.n4.d01.dougu",
-        "word.n4.d01.funbetsu",
-        "word.n4.d01.junbi",
-        "word.n4.d01.kyuuyou",
-        "kana.do",
-        "kana.u",
-        "kana.shi",
-        "kana.te",
-        "kana.ke",
-        "kana.i",
-        "kana.ru"
+        "word.n4.d01.suidou",
+        "word.n4.d01.naoru",
+        "word.n4.d01.danbou"
       ],
       "explanationEs": [
         "Algunos verbos favorecen una lectura resultativa.",
@@ -1086,12 +997,13 @@
         },
         {
           "id": "ex.pat.n4.d01.teiru-state.2",
-          "ja": "みずがかわいています",
-          "reading": "みずがかわいています",
+          "ja": "ゆかがかわいています",
+          "reading": "ゆかがかわいています",
           "segments": [
-            "みずがかわいています"
+            "ゆかが",
+            "かわいています"
           ],
-          "es": "El agua se ha secado."
+          "es": "El suelo se ha secado."
         }
       ],
       "drills": [
@@ -1118,8 +1030,8 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe otra frase que use acción en curso o estado resultante.",
-          "stimulus": "Forma una frase original: acción en curso o estado resultante.",
+          "prompt": "Completa en hiragana: 水道が直る / ている",
+          "stimulus": "水道が直る / ている",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -1135,15 +1047,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una frase original con el patrón Vている.",
-          "stimulus": "Forma una frase original: acción en curso o estado resultante.",
+          "prompt": "Completa en hiragana: 床が乾く / ている",
+          "stimulus": "床が乾く / ている",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "みずがかわいています"
+            "ゆかがかわいています"
           ]
         }
       ],

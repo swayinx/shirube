@@ -690,10 +690,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe que primero lees y luego escribes una impresión.",
-      "stimulus": "本を読む → 感想を書く",
+      "prompt": "Escribe en hiragana: primero leo un libro y después vuelvo a casa.",
+      "stimulus": "本を読む → 帰る",
       "acceptedAnswers": [
-        "ほんをよんでからかんそうをかきます"
+        "ほんをよんでからかえります"
       ],
       "payloadLoading": "deferred"
     },
@@ -708,10 +708,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Indica que consultarás el mapa antes de salir.",
-      "stimulus": "地図を調べる → 出発する",
+      "prompt": "Escribe en hiragana: después de ir a la estación, veo a una amistad.",
+      "stimulus": "駅へ行く → 友だちに会う",
       "acceptedAnswers": [
-        "ちずをしらべてからしゅっぱつします"
+        "えきへいってからともだちにあいます"
       ],
       "payloadLoading": "deferred"
     },
@@ -726,10 +726,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Ordena las dos acciones con Vてから.",
-      "stimulus": "食事をする → 散歩する",
+      "prompt": "Ordena en japonés: después de comer, doy un paseo.",
+      "stimulus": "ごはんを食べる → 散歩する",
       "acceptedAnswers": [
-        "しょくじをしてからさんぽします"
+        "ごはんをたべてからさんぽします"
       ],
       "payloadLoading": "deferred"
     }
@@ -1130,7 +1130,14 @@
       "modality": "written-production",
       "dimension": "written-structure-retrieval",
       "status": "draft",
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d09.action-sequence.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n5.d09.action-sequence antes de pat.n4.d04.te-kara-sequence."
+        }
+      ],
       "review": {
         "status": "draft",
         "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
@@ -1313,21 +1320,21 @@
           {
             "id": "ex.pat.n4.d04.te-kara-sequence.1",
             "itemId": "pat.n4.d04.te-kara-sequence",
-            "context": "本を読んでから、感想を書きます。",
-            "note": "Después de leer el libro, escribo mi impresión.",
+            "context": "本を読んでから、帰ります。",
+            "note": "Después de leer un libro, vuelvo a casa.",
             "segments": [
-              "本を読んでから",
-              "感想を書きます。"
+              "本を読んでから、",
+              "帰ります。"
             ]
           },
           {
             "id": "ex.pat.n4.d04.te-kara-sequence.2",
             "itemId": "pat.n4.d04.te-kara-sequence",
-            "context": "地図を調べてから、出発します。",
-            "note": "Después de consultar el mapa, salgo.",
+            "context": "駅へ行ってから、友だちに会います。",
+            "note": "Después de ir a la estación, me encuentro con una amistad.",
             "segments": [
-              "地図を調べてから",
-              "出発します。"
+              "駅へ行ってから、",
+              "友だちに会います。"
             ]
           }
         ]

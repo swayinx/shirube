@@ -793,14 +793,28 @@
       "romaji": "saisho",
       "meaningEs": "principio",
       "acceptedMeaningsEs": [
-        "principio"
+        "principio",
+        "al principio",
+        "primero",
+        "comienzo"
       ],
       "pos": "&adj-no;,&n;,&adv;",
       "level": "N4",
       "editorialIds": [
         "N4.04.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "最",
+          "role": "recognition",
+          "readingInWord": "さい"
+        },
+        {
+          "char": "初",
+          "role": "recognition",
+          "readingInWord": "しょ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.sa",
         "kana.i",
@@ -2404,8 +2418,9 @@
       "lemma": "変える",
       "reading": "かえる",
       "romaji": "kaeru",
-      "meaningEs": "modificar",
+      "meaningEs": "cambiar; modificar",
       "acceptedMeaningsEs": [
+        "cambiar",
         "modificar"
       ],
       "pos": "&v1;,&vt;",
@@ -2413,7 +2428,13 @@
       "editorialIds": [
         "N4.04.6"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "変",
+          "role": "recognition",
+          "readingInWord": "か"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
         "kana.e",
@@ -2424,13 +2445,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d02.kaeru.1",
-          "ja": "変えるについて話します。",
-          "reading": "かえるについてはなします",
+          "ja": "雨なので、来週の旅行の予定を変えることにしました。",
+          "reading": "あめなのでらいしゅうのりょこうのよていをかえることにしました",
           "segments": [
+            "雨なので、来週の旅行の予定を",
             "変える",
-            "について話します。"
+            "ことにしました。"
           ],
-          "es": "Hablamos sobre «modificar»."
+          "es": "Como llueve, decidí cambiar el plan del viaje de la próxima semana."
         }
       ],
       "source": {
@@ -3421,7 +3443,10 @@
       "romaji": "taikai",
       "meaningEs": "torneo",
       "acceptedMeaningsEs": [
-        "torneo"
+        "torneo",
+        "campeonato",
+        "certamen",
+        "concurso"
       ],
       "pos": "&n;",
       "level": "N4",
@@ -3430,9 +3455,14 @@
       ],
       "kanji": [
         {
+          "char": "大",
+          "role": "recognition",
+          "readingInWord": "たい"
+        },
+        {
           "char": "会",
-          "role": "exposure",
-          "readingInWord": "たいかい"
+          "role": "recognition",
+          "readingInWord": "かい"
         }
       ],
       "prerequisiteItemIds": [
@@ -3445,13 +3475,13 @@
       "examples": [
         {
           "id": "ex.word.n4.d02.taikai.1",
-          "ja": "大会に出場します。",
-          "reading": "たいかいにしゅつじょうします",
+          "ja": "来月のスピーチ大会に出るつもりです。",
+          "reading": "らいげつのすぴーちたいかいにでるつもりです",
           "segments": [
-            "大会",
-            "に出場します。"
+            "来月のスピーチ",
+            "大会に出るつもりです。"
           ],
-          "es": "Participo en el torneo."
+          "es": "Pienso participar en el concurso de discursos del mes que viene."
         }
       ],
       "source": {

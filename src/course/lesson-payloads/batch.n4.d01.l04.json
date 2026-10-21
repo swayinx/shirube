@@ -67,9 +67,11 @@
       "id": "word.n4.d01.kenkyuushitsu",
       "form": "研究室",
       "reading": "けんきゅうしつ",
-      "meaning": "laboratorio",
+      "meaning": "seminario de investigación; laboratorio",
       "meanings": [
-        "laboratorio"
+        "seminario de investigación",
+        "laboratorio",
+        "despacho de investigación"
       ],
       "forms": [
         "けんきゅうしつ"
@@ -421,7 +423,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "研究室について話します。",
+      "stimulus": "先生のきょかをもらってから、研究室に入ってください。",
       "payloadLoading": "deferred"
     },
     {
@@ -436,7 +438,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "laboratorio",
+      "stimulus": "seminario de investigación; laboratorio",
       "payloadLoading": "deferred"
     },
     {
@@ -451,7 +453,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "研究室について話します。",
+      "stimulus": "先生のきょかをもらってから、研究室に入ってください。",
       "payloadLoading": "deferred"
     },
     {
@@ -502,7 +504,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "研究室について話します。",
+      "stimulus": "先生のきょかをもらってから、研究室に入ってください。",
       "acceptedAnswers": [
         "けんきゅうしつ"
       ],
@@ -801,6 +803,7 @@
       "prompt": "Escribe: recoge el objeto y luego ordénalo.",
       "stimulus": "Escribe: recoge el objeto y luego ordénalo.",
       "acceptedAnswers": [
+        "それをひろってかたづけます",
         "それをひろって、かたづけます"
       ],
       "payloadLoading": "deferred"
@@ -816,9 +819,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe otra frase que use secuencia de acciones con て.",
-      "stimulus": "Forma una frase original: secuencia de acciones con て.",
+      "prompt": "Conecta estas acciones con la forma て.",
+      "stimulus": "水道を確認する → 設備を使う",
       "acceptedAnswers": [
+        "すいどうをかくにんしてせつびをつかいます",
         "すいどうをかくにんして、せつびをつかいます"
       ],
       "payloadLoading": "deferred"
@@ -834,9 +838,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Forma una frase original con el patrón Vて、V.",
-      "stimulus": "Forma una frase original: secuencia de acciones con て.",
+      "prompt": "Conecta estas acciones con la forma て.",
+      "stimulus": "水を止める → 水道を確認する",
       "acceptedAnswers": [
+        "みずをとめてすいどうをかくにんします",
         "みずをとめて、すいどうをかくにんします"
       ],
       "payloadLoading": "deferred"
@@ -1352,214 +1357,10 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.word.n4.d01.anzen.lexical-meaning-retrieval",
-          "modality": "reading",
+          "objectiveId": "obj.pat.n5.d09.action-sequence.written-structure-retrieval",
+          "modality": "written-production",
           "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.anzen antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kiken.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kiken antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.chuui.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.chuui antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kisoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kisoku antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.ruuru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.ruuru antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.anshin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.anshin antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.buji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.buji antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.hi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.hi antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaji antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.himoto.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.himoto antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.nigeru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.nigeru antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jishin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.jishin antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yuuji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yuuji antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaji-14.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaji-14 antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaden.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaden antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kakei.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kakei antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaoku antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kajin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kajin antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.rusu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.rusu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.ikka.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.ikka antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.isshitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.isshitsu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jishitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.jishitsu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kuukan.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.kuukan antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaigishitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.kaigishitsu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kenkyuushitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.kenkyuushitsu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.shokudou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.shokudou antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.okugai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.okugai antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yagai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.yagai antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.do.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.do antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.shi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.shi antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.no.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.no antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.te.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.te antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.ke.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ke antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de pat.n4.d01.te-sequence."
+          "reason": "Recuperar pat.n5.d09.action-sequence antes de pat.n4.d01.te-sequence."
         }
       ],
       "review": {
@@ -1662,11 +1463,11 @@
           {
             "id": "ex.word.n4.d01.kenkyuushitsu.1",
             "itemId": "word.n4.d01.kenkyuushitsu",
-            "context": "研究室について話します。",
-            "note": "Hablamos sobre «laboratorio».",
+            "context": "先生のきょかをもらってから、研究室に入ってください。",
+            "note": "Por favor, entre al laboratorio después de recibir el permiso del profesor.",
             "segments": [
-              "研究室",
-              "について話します。"
+              "先生のきょかをもらってから、",
+              "研究室に入ってください。"
             ]
           }
         ]

@@ -124,8 +124,9 @@
       "id": "word.n4.d02.kaeru",
       "form": "変える",
       "reading": "かえる",
-      "meaning": "modificar",
+      "meaning": "cambiar; modificar",
       "meanings": [
+        "cambiar",
         "modificar"
       ],
       "forms": [
@@ -646,7 +647,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "変えるについて話します。",
+      "stimulus": "雨なので、来週の旅行の予定を変えることにしました。",
       "payloadLoading": "deferred"
     },
     {
@@ -661,7 +662,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "modificar",
+      "stimulus": "cambiar; modificar",
       "payloadLoading": "deferred"
     },
     {
@@ -676,7 +677,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "変えるについて話します。",
+      "stimulus": "雨なので、来週の旅行の予定を変えることにしました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d02.kaeru.reading.guided",
+      "itemId": "word.n4.d02.kaeru",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d02.kaeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "変える",
+      "acceptedAnswers": [
+        "かえる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d02.kaeru.reading.isolated",
+      "itemId": "word.n4.d02.kaeru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d02.kaeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "変える",
+      "acceptedAnswers": [
+        "かえる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d02.kaeru.reading.context",
+      "itemId": "word.n4.d02.kaeru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d02.kaeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "雨なので、来週の旅行の予定を変えることにしました。",
+      "acceptedAnswers": [
+        "かえる"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -1103,6 +1158,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d02.kaeru.kana-structure-retrieval",
+      "itemId": "word.n4.d02.kaeru",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d02.kaeru."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n4.d02.kaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d02.kaeru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1560,7 +1647,8 @@
           "obj.word.n4.d02.kawaru.lexical-meaning-retrieval",
           "obj.word.n4.d02.kawaru.written-form-production",
           "obj.word.n4.d02.kaeru.lexical-meaning-retrieval",
-          "obj.word.n4.d02.kaeru.written-form-production"
+          "obj.word.n4.d02.kaeru.written-form-production",
+          "obj.word.n4.d02.kaeru.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1586,11 +1674,12 @@
           {
             "id": "ex.word.n4.d02.kaeru.1",
             "itemId": "word.n4.d02.kaeru",
-            "context": "変えるについて話します。",
-            "note": "Hablamos sobre «modificar».",
+            "context": "雨なので、来週の旅行の予定を変えることにしました。",
+            "note": "Como llueve, decidí cambiar el plan del viaje de la próxima semana.",
             "segments": [
+              "雨なので、来週の旅行の予定を",
               "変える",
-              "について話します。"
+              "ことにしました。"
             ]
           }
         ]

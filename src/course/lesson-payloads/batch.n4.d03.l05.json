@@ -744,10 +744,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Di que llevarás las pertenencias a tu compañera.",
-      "stimulus": "Di que llevarás las pertenencias a tu compañera.",
+      "prompt": "Escribe en hiragana: llevaré los documentos a una amistad.",
+      "stimulus": "友だちに資料を届ける / てあげる",
       "acceptedAnswers": [
-        "どうりょうにもちものをもってかえってあげます"
+        "ともだちにしりょうをとどけてあげます"
       ],
       "payloadLoading": "deferred"
     },
@@ -762,10 +762,11 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe otra frase que use favor que uno hace.",
-      "stimulus": "Forma una frase original: favor que uno hace.",
+      "prompt": "Escribe en hiragana: ayudaré a una amistad con la tarea.",
+      "stimulus": "友だちの作業を手伝う / てあげる",
       "acceptedAnswers": [
-        "ともだちにれんらくをつたえてあげます"
+        "ともだちのさぎょうをてつだってあげます",
+        "ともだちのしごとをてつだってあげます"
       ],
       "payloadLoading": "deferred"
     },
@@ -780,10 +781,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Forma una frase original con el patrón Vてあげる.",
-      "stimulus": "Forma una frase original: favor que uno hace.",
+      "prompt": "Escribe en hiragana: llevaré los documentos a un compañero menor.",
+      "stimulus": "後輩に資料を届ける / てあげる",
       "acceptedAnswers": [
-        "せんせいにしりょうをとどけてあげます"
+        "こうはいにしりょうをとどけてあげます"
       ],
       "payloadLoading": "deferred"
     }
@@ -1653,7 +1654,7 @@
         "paragraphs": [
           "El destinatario se marca con に cuando se explicita.",
           "La frase debe mantener la forma y el sentido que pide la consigna.",
-          "Puede sonar presuntuoso si se usa sin atender a la relación."
+          "～てあげる presenta una acción beneficiosa para un igual o alguien cercano; hacia una persona superior puede sonar presuntuoso. En ese caso, usa una forma respetuosa como お届けする."
         ],
         "itemIds": [
           "pat.n4.d03.te-ageru"
@@ -1674,10 +1675,11 @@
           {
             "id": "ex.pat.n4.d03.te-ageru.2",
             "itemId": "pat.n4.d03.te-ageru",
-            "context": "せんせいにしりょうをとどけてあげます",
-            "note": "Le llevaré el material al profesor.",
+            "context": "後輩に資料を届けてあげます。",
+            "note": "Le llevaré los documentos a un compañero menor.",
             "segments": [
-              "せんせいにしりょうをとどけてあげます"
+              "後輩に資料を",
+              "届けてあげます。"
             ]
           }
         ]
