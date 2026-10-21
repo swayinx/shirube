@@ -107,13 +107,13 @@
     {
       "id": "word.n4.d04.irikuchi",
       "form": "入り口",
-      "reading": "いりくち",
+      "reading": "いりぐち",
       "meaning": "entrada",
       "meanings": [
         "entrada"
       ],
       "forms": [
-        "いりくち"
+        "いりぐち"
       ],
       "context": "Lugar por donde se entra a un edificio o espacio.",
       "source": "Candidato N4 JMdict NG/OpenJLPT #1582820; etiquetas ichi1,news1,nf05; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
@@ -221,6 +221,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d04.seiyou.reading.guided",
+      "itemId": "word.n4.d04.seiyou",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d04.seiyou.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "西洋",
+      "acceptedAnswers": [
+        "せいよう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.seiyou.reading.isolated",
+      "itemId": "word.n4.d04.seiyou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.seiyou.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "西洋",
+      "acceptedAnswers": [
+        "せいよう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.seiyou.reading.context",
+      "itemId": "word.n4.d04.seiyou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.seiyou.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "西洋と東洋の絵を比べます。",
+      "acceptedAnswers": [
+        "せいよう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d04.touyou.meaning.guided",
       "itemId": "word.n4.d04.touyou",
       "kind": "meaning",
@@ -293,6 +347,60 @@
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
       "stimulus": "この町では東洋の料理も人気です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.touyou.reading.guided",
+      "itemId": "word.n4.d04.touyou",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d04.touyou.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "東洋",
+      "acceptedAnswers": [
+        "とうよう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.touyou.reading.isolated",
+      "itemId": "word.n4.d04.touyou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.touyou.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "東洋",
+      "acceptedAnswers": [
+        "とうよう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.touyou.reading.context",
+      "itemId": "word.n4.d04.touyou",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.touyou.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "この町では東洋の料理も人気です。",
+      "acceptedAnswers": [
+        "とうよう"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -371,6 +479,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d04.minato.reading.guided",
+      "itemId": "word.n4.d04.minato",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d04.minato.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "港",
+      "acceptedAnswers": [
+        "みなと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.minato.reading.isolated",
+      "itemId": "word.n4.d04.minato",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.minato.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "港",
+      "acceptedAnswers": [
+        "みなと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.minato.reading.context",
+      "itemId": "word.n4.d04.minato",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.minato.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "港から船が出ます。",
+      "acceptedAnswers": [
+        "みなと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d04.saka.meaning.guided",
       "itemId": "word.n4.d04.saka",
       "kind": "meaning",
@@ -443,6 +605,60 @@
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
       "stimulus": "坂の上に美術館があります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.saka.reading.guided",
+      "itemId": "word.n4.d04.saka",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d04.saka.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "坂",
+      "acceptedAnswers": [
+        "さか"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.saka.reading.isolated",
+      "itemId": "word.n4.d04.saka",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.saka.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "坂",
+      "acceptedAnswers": [
+        "さか"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.saka.reading.context",
+      "itemId": "word.n4.d04.saka",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.saka.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "坂の上に美術館があります。",
+      "acceptedAnswers": [
+        "さか"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -650,6 +866,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d04.irikuchi.reading.guided",
+      "itemId": "word.n4.d04.irikuchi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d04.irikuchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "入り口",
+      "acceptedAnswers": [
+        "いりぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.irikuchi.reading.isolated",
+      "itemId": "word.n4.d04.irikuchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.irikuchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "入り口",
+      "acceptedAnswers": [
+        "いりぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.irikuchi.reading.context",
+      "itemId": "word.n4.d04.irikuchi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.irikuchi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "入り口の横に案内があります。",
+      "acceptedAnswers": [
+        "いりぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d04.aida.meaning.guided",
       "itemId": "word.n4.d04.aida",
       "kind": "meaning",
@@ -723,6 +993,60 @@
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
       "stimulus": "駅から学校までの間に、公園があります。",
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.aida.reading.guided",
+      "itemId": "word.n4.d04.aida",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d04.aida.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "間",
+      "acceptedAnswers": [
+        "あいだ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.aida.reading.isolated",
+      "itemId": "word.n4.d04.aida",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.aida.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "間",
+      "acceptedAnswers": [
+        "あいだ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.aida.reading.context",
+      "itemId": "word.n4.d04.aida",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.aida.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "駅から学校までの間に、公園があります。",
+      "acceptedAnswers": [
+        "あいだ"
+      ],
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -785,6 +1109,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d04.seiyou.kana-structure-retrieval",
+      "itemId": "word.n4.d04.seiyou",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n4.d04.seiyou."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d04.seiyou."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n4.d04.seiyou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d04.seiyou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d04.touyou.lexical-meaning-retrieval",
       "itemId": "word.n4.d04.touyou",
       "unitId": "ud.n4.d04.conexion-relato-comparacion",
@@ -834,6 +1196,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d04.touyou.kana-structure-retrieval",
+      "itemId": "word.n4.d04.touyou",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n4.d04.touyou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d04.touyou."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n4.d04.touyou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -889,6 +1283,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d04.minato.kana-structure-retrieval",
+      "itemId": "word.n4.d04.minato",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n4.d04.minato."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n4.d04.minato."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n4.d04.minato."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d04.saka.lexical-meaning-retrieval",
       "itemId": "word.n4.d04.saka",
       "unitId": "ud.n4.d04.conexion-relato-comparacion",
@@ -932,6 +1358,32 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d04.saka.kana-structure-retrieval",
+      "itemId": "word.n4.d04.saka",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n4.d04.saka."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d04.saka."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1051,10 +1503,10 @@
           "reason": "Recuperar kana.ri antes de word.n4.d04.irikuchi."
         },
         {
-          "objectiveId": "obj.kana.ku.kana-decoding",
+          "objectiveId": "obj.kana.gu.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.ku antes de word.n4.d04.irikuchi."
+          "reason": "Recuperar kana.gu antes de word.n4.d04.irikuchi."
         },
         {
           "objectiveId": "obj.kana.chi.kana-decoding",
@@ -1086,6 +1538,44 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d04.irikuchi.kana-structure-retrieval",
+      "itemId": "word.n4.d04.irikuchi",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d04.irikuchi."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n4.d04.irikuchi."
+        },
+        {
+          "objectiveId": "obj.kana.gu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gu antes de word.n4.d04.irikuchi."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n4.d04.irikuchi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1139,6 +1629,38 @@
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n4.d04.aida.kana-structure-retrieval",
+      "itemId": "word.n4.d04.aida",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n4.d04.aida."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d04.aida."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.da antes de word.n4.d04.aida."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1184,12 +1706,16 @@
         "introducedObjectiveIds": [
           "obj.word.n4.d04.seiyou.lexical-meaning-retrieval",
           "obj.word.n4.d04.seiyou.written-form-production",
+          "obj.word.n4.d04.seiyou.kana-structure-retrieval",
           "obj.word.n4.d04.touyou.lexical-meaning-retrieval",
           "obj.word.n4.d04.touyou.written-form-production",
+          "obj.word.n4.d04.touyou.kana-structure-retrieval",
           "obj.word.n4.d04.minato.lexical-meaning-retrieval",
           "obj.word.n4.d04.minato.written-form-production",
+          "obj.word.n4.d04.minato.kana-structure-retrieval",
           "obj.word.n4.d04.saka.lexical-meaning-retrieval",
-          "obj.word.n4.d04.saka.written-form-production"
+          "obj.word.n4.d04.saka.written-form-production",
+          "obj.word.n4.d04.saka.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1254,8 +1780,10 @@
           "obj.word.n4.d04.okujo.kana-structure-retrieval",
           "obj.word.n4.d04.irikuchi.lexical-meaning-retrieval",
           "obj.word.n4.d04.irikuchi.written-form-production",
+          "obj.word.n4.d04.irikuchi.kana-structure-retrieval",
           "obj.word.n4.d04.aida.lexical-meaning-retrieval",
-          "obj.word.n4.d04.aida.written-form-production"
+          "obj.word.n4.d04.aida.written-form-production",
+          "obj.word.n4.d04.aida.kana-structure-retrieval"
         ],
         "examples": [
           {
