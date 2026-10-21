@@ -74,15 +74,15 @@
         "status": "draft",
         "note": "Pasaje original y preguntas estructurados; revisión lingüística/didáctica y auditiva humana pendiente."
       },
-      "body": "きょう、かいぎしつで かでんの こしょうを しらべます。 すいどうの みずも かくにんします。 なおるまで、このすいっちは つかわないでください。",
+      "body": "今日、会議室で家電の故障を調べます。水道の水が出るか見ます。直るまで、このスイッチは使わないでください。",
       "tasks": [
         {
           "id": "text.task.n4.d01.appliance-repair.1",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "¿Qué dos servicios o equipos se revisarán?",
+          "prompt": "Responde en japonés: ¿qué dos servicios o equipos se revisarán?",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "かでんの こしょうと すいどうのみずを しらべます。",
+          "modelAnswer": "家電の故障を調べ、水道の水が出るか見ます。",
           "selfCheckCriteria": [
             "Nombra el equipo con avería.",
             "Incluye la revisión del agua.",
@@ -93,9 +93,9 @@
           "id": "text.task.n4.d01.appliance-repair.2",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "¿Qué instrucción rige hasta la reparación?",
+          "prompt": "Responde en japonés: ¿qué instrucción rige hasta la reparación?",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "なおるまで、このすいっちは つかわないでください。",
+          "modelAnswer": "直るまで、このスイッチは使わないでください。",
           "selfCheckCriteria": [
             "Indica que no se use el interruptor.",
             "Conserva el límite temporal.",
@@ -124,31 +124,31 @@
         "status": "draft",
         "note": "Pasaje original y preguntas estructurados; revisión lingüística/didáctica y auditiva humana pendiente."
       },
-      "body": "じしんの ときは、あわてずに そとへ にげます。 ひなんの まえに、ひもとを かくにんします。 ひつような どうぐを じゅんびします。",
+      "body": "地震の時は、まず体を守ります。揺れが止まったら外へ出て、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
       "tasks": [
         {
           "id": "text.task.n4.d01.earthquake-preparation.1",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "¿Qué acciones se hacen antes de evacuar?",
+          "prompt": "Responde en japonés: ¿qué se hace después de salir a un lugar seguro y qué se prepara de antemano?",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "ひもとを かくにんして、ひつような どうぐを じゅんびします。",
+          "modelAnswer": "揺れが止まったら外へ出て、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
           "selfCheckCriteria": [
-            "Menciona la revisión del origen del fuego.",
-            "Incluye la preparación de herramientas necesarias.",
-            "No añade acciones ausentes."
+            "Indica que sale cuando deja de temblar y comprueba si hay fuego desde un lugar seguro.",
+            "Menciona los objetos que se preparan para salir.",
+            "No añade acciones ausentes del pasaje."
           ]
         },
         {
           "id": "text.task.n4.d01.earthquake-preparation.2",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "¿A dónde se va durante un sismo?",
+          "prompt": "Responde en japonés: ¿qué hace primero cuando ocurre un sismo?",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "そとへ にげます。",
+          "modelAnswer": "まず体を守ります。揺れが止まったら外へ出ます。",
           "selfCheckCriteria": [
-            "Indica el exterior como destino.",
-            "Relaciona la acción con el sismo.",
+            "Indica que primero protege el cuerpo.",
+            "Indica que sale cuando deja de temblar.",
             "Responde con información del pasaje."
           ]
         }
@@ -276,14 +276,14 @@
           "audioRef": "audio.n4.d01.text.emergency-dialogue.turn03",
           "voiceId": "13",
           "audioText": "ひもとはかくにんしましたか",
-          "transcript": "ひもとは かくにんしましたか。"
+          "transcript": "ひもとはかくにんしましたか。"
         },
         {
           "speaker": "Vecina",
           "audioRef": "audio.n4.d01.text.emergency-dialogue.turn04",
           "voiceId": "2",
-          "audioText": "いいえまずそとへでます",
-          "transcript": "いいえ。まず外へ出ます。"
+          "audioText": "いいえまずそとへでますゆれがとまったらひもとをかくにんします",
+          "transcript": "いいえ。まずそとへでます。ゆれがとまったらひもとをかくにんします。"
         }
       ],
       "tasks": [
@@ -291,20 +291,24 @@
           "id": "text.task.n4.d01.emergency-dialogue.1",
           "kind": "short-answer",
           "mode": "independent",
-          "prompt": "¿A dónde propone ir la vecina?",
+          "prompt": "¿Qué propone hacer primero la vecina?",
           "acceptedAnswers": [
             "al exterior",
-            "afuera"
+            "afuera",
+            "fuera",
+            "salir al exterior",
+            "salir afuera"
           ]
         },
         {
           "id": "text.task.n4.d01.emergency-dialogue.2",
           "kind": "short-answer",
           "mode": "independent",
-          "prompt": "¿Qué se revisará después?",
+          "prompt": "¿Qué revisará la vecina cuando deje de temblar?",
           "acceptedAnswers": [
             "el origen del fuego",
-            "el foco del incendio"
+            "el fuego",
+            "la fuente del fuego"
           ]
         }
       ]

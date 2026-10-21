@@ -107,12 +107,14 @@
       "reading": "かわる",
       "meaning": "cambiar",
       "meanings": [
-        "cambiar"
+        "cambiar",
+        "cambiarse",
+        "variar"
       ],
       "forms": [
         "かわる"
       ],
-      "context": "Término de viajes, educación y ocio; ejemplo provisional original, sujeto a revisión lingüística.",
+      "context": "Uso intransitivo: el estado cambia por sí mismo, a menudo con が変わる. Contrasta con el transitivo を変える o を替える, donde un agente cambia algo.",
       "source": "Candidato JMdict NG/OpenJLPT 1510790 (openjlpt; etiquetas ichi1,news1,nf03); seleccionado mediante scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -606,6 +608,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d02.kawaru.reading.guided",
+      "itemId": "word.n4.d02.kawaru",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d02.kawaru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "変わる",
+      "acceptedAnswers": [
+        "かわる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d02.kawaru.reading.isolated",
+      "itemId": "word.n4.d02.kawaru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d02.kawaru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "変わる",
+      "acceptedAnswers": [
+        "かわる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d02.kawaru.reading.context",
+      "itemId": "word.n4.d02.kawaru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d02.kawaru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "季節が変わると、町の景色も変わります。",
+      "acceptedAnswers": [
+        "かわる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d02.kaeru.meaning.guided",
       "itemId": "word.n4.d02.kaeru",
       "kind": "meaning",
@@ -763,8 +819,8 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe otra frase que use plan previsto.",
-      "stimulus": "Forma una frase original: plan previsto.",
+      "prompt": "Escribe en japonés que tienes previsto volver a tu país esta semana.",
+      "stimulus": "今週、帰国する予定です。",
       "acceptedAnswers": [
         "こんしゅう、きこくするよていです"
       ],
@@ -781,8 +837,8 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Forma una frase original con el patrón V／Nの予定だ.",
-      "stimulus": "Forma una frase original: plan previsto.",
+      "prompt": "Escribe en japonés que tienes previsto empezar la investigación.",
+      "stimulus": "研究を始める予定です。",
       "acceptedAnswers": [
         "けんきゅうをはじめるよていです"
       ],
@@ -1106,6 +1162,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d02.kawaru.kana-structure-retrieval",
+      "itemId": "word.n4.d02.kawaru",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d02.kawaru."
+        },
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wa antes de word.n4.d02.kawaru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d02.kawaru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1637,7 +1725,7 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Término de viajes, educación y ocio; ejemplo provisional original, sujeto a revisión lingüística.",
-          "Término de viajes, educación y ocio; ejemplo provisional original, sujeto a revisión lingüística.",
+          "Uso intransitivo: el estado cambia por sí mismo, a menudo con が変わる. Contrasta con el transitivo を変える o を替える, donde un agente cambia algo.",
           "Término de viajes, educación y ocio; ejemplo provisional original, sujeto a revisión lingüística."
         ],
         "itemIds": [
@@ -1650,6 +1738,7 @@
           "obj.word.n4.d02.hajimeru.written-form-production",
           "obj.word.n4.d02.kawaru.lexical-meaning-retrieval",
           "obj.word.n4.d02.kawaru.written-form-production",
+          "obj.word.n4.d02.kawaru.kana-structure-retrieval",
           "obj.word.n4.d02.kaeru.lexical-meaning-retrieval",
           "obj.word.n4.d02.kaeru.written-form-production",
           "obj.word.n4.d02.kaeru.kana-structure-retrieval"

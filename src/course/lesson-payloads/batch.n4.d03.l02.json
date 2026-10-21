@@ -31,7 +31,10 @@
       "reading": "もちもの",
       "meaning": "pertenencias",
       "meanings": [
-        "pertenencias"
+        "pertenencias",
+        "efectos personales",
+        "cosas personales",
+        "objetos personales"
       ],
       "forms": [
         "もちもの"
@@ -88,7 +91,9 @@
       "reading": "せつめい",
       "meaning": "explicación",
       "meanings": [
-        "explicación"
+        "explicación",
+        "explicar",
+        "aclaración"
       ],
       "forms": [
         "せつめい"
@@ -302,6 +307,60 @@
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
       "stimulus": "会場に入る前に、持ち物を確認してください。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.mochimono.reading.guided",
+      "itemId": "word.n4.d03.mochimono",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d03.mochimono.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "持ち物",
+      "acceptedAnswers": [
+        "もちもの"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.mochimono.reading.isolated",
+      "itemId": "word.n4.d03.mochimono",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d03.mochimono.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "持ち物",
+      "acceptedAnswers": [
+        "もちもの"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.mochimono.reading.context",
+      "itemId": "word.n4.d03.mochimono",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d03.mochimono.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "会場に入る前に、持ち物を確認してください。",
+      "acceptedAnswers": [
+        "もちもの"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -530,6 +589,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d03.setsumei.reading.guided",
+      "itemId": "word.n4.d03.setsumei",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d03.setsumei.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "説明",
+      "acceptedAnswers": [
+        "せつめい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.setsumei.reading.isolated",
+      "itemId": "word.n4.d03.setsumei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d03.setsumei.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "説明",
+      "acceptedAnswers": [
+        "せつめい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.setsumei.reading.context",
+      "itemId": "word.n4.d03.setsumei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d03.setsumei.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "先生が、新しい予定を説明しました。",
+      "acceptedAnswers": [
+        "せつめい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d03.yuuyou.meaning.guided",
       "itemId": "word.n4.d03.yuuyou",
       "kind": "meaning",
@@ -708,8 +821,8 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe otra frase que use posibilidad y habilidad situacional.",
-      "stimulus": "Forma una frase original: posibilidad y habilidad situacional.",
+      "prompt": "Escribe en japonés que puedes realizar el trabajo con esta técnica.",
+      "stimulus": "この技術で作業ができます。",
       "acceptedAnswers": [
         "このぎじゅつでさぎょうができます"
       ],
@@ -726,8 +839,8 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Forma una frase original con el patrón Nができる／見える.",
-      "stimulus": "Forma una frase original: posibilidad y habilidad situacional.",
+      "prompt": "Escribe en japonés que puedes realizar el trabajo por tu cuenta.",
+      "stimulus": "自分で作業ができます。",
       "acceptedAnswers": [
         "じぶんでさぎょうができます"
       ],
@@ -843,6 +956,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d03.mochimono.kana-structure-retrieval",
+      "itemId": "word.n4.d03.mochimono",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n4.d03.mochimono."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n4.d03.mochimono."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n4.d03.mochimono."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1005,6 +1150,44 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d03.setsumei.kana-structure-retrieval",
+      "itemId": "word.n4.d03.setsumei",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n4.d03.setsumei."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n4.d03.setsumei."
+        },
+        {
+          "objectiveId": "obj.kana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.me antes de word.n4.d03.setsumei."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d03.setsumei."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1318,6 +1501,7 @@
           "obj.word.n4.d03.todokeru.written-form-production",
           "obj.word.n4.d03.mochimono.lexical-meaning-retrieval",
           "obj.word.n4.d03.mochimono.written-form-production",
+          "obj.word.n4.d03.mochimono.kana-structure-retrieval",
           "obj.word.n4.d03.sagyou.lexical-meaning-retrieval",
           "obj.word.n4.d03.sagyou.written-form-production",
           "obj.word.n4.d03.jiyuu.lexical-meaning-retrieval",
@@ -1387,6 +1571,7 @@
         "introducedObjectiveIds": [
           "obj.word.n4.d03.setsumei.lexical-meaning-retrieval",
           "obj.word.n4.d03.setsumei.written-form-production",
+          "obj.word.n4.d03.setsumei.kana-structure-retrieval",
           "obj.word.n4.d03.yuuyou.lexical-meaning-retrieval",
           "obj.word.n4.d03.yuuyou.written-form-production",
           "obj.word.n4.d03.ichiri.lexical-meaning-retrieval",

@@ -50,8 +50,8 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe otra frase que use obligación y forma contraída.",
-      "stimulus": "Forma una frase original: obligación y forma contraída.",
+      "prompt": "Di en japonés que es necesario preparar los suministros para evacuar.",
+      "stimulus": "避難の準備をしなければならない。",
       "acceptedAnswers": [
         "ひなんのじゅんびをしなければならない"
       ],
@@ -68,8 +68,8 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Forma una frase original con el patrón Vなければならない／Vなきゃ.",
-      "stimulus": "Forma una frase original: obligación y forma contraída.",
+      "prompt": "Di en japonés que debo llegar a tiempo a la reunión.",
+      "stimulus": "会議に間に合わなければならない。",
       "acceptedAnswers": [
         "かいぎにまにあわなければならない"
       ],
@@ -168,10 +168,10 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué dos servicios o equipos se revisarán?",
-      "stimulus": "きょう、かいぎしつで かでんの こしょうを しらべます。 すいどうの みずも かくにんします。 なおるまで、このすいっちは つかわないでください。",
+      "prompt": "Responde en japonés: ¿qué dos servicios o equipos se revisarán?",
+      "stimulus": "今日、会議室で家電の故障を調べます。水道の水が出るか見ます。直るまで、このスイッチは使わないでください。",
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "かでんの こしょうと すいどうのみずを しらべます。",
+      "modelAnswer": "家電の故障を調べ、水道の水が出るか見ます。",
       "selfCheckCriteria": [
         "Nombra el equipo con avería.",
         "Incluye la revisión del agua.",
@@ -191,10 +191,10 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué instrucción rige hasta la reparación?",
-      "stimulus": "きょう、かいぎしつで かでんの こしょうを しらべます。 すいどうの みずも かくにんします。 なおるまで、このすいっちは つかわないでください。",
+      "prompt": "Responde en japonés: ¿qué instrucción rige hasta la reparación?",
+      "stimulus": "今日、会議室で家電の故障を調べます。水道の水が出るか見ます。直るまで、このスイッチは使わないでください。",
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "なおるまで、このすいっちは つかわないでください。",
+      "modelAnswer": "直るまで、このスイッチは使わないでください。",
       "selfCheckCriteria": [
         "Indica que no se use el interruptor.",
         "Conserva el límite temporal.",
@@ -214,14 +214,14 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué acciones se hacen antes de evacuar?",
-      "stimulus": "じしんの ときは、あわてずに そとへ にげます。 ひなんの まえに、ひもとを かくにんします。 ひつような どうぐを じゅんびします。",
+      "prompt": "Responde en japonés: ¿qué se hace después de salir a un lugar seguro y qué se prepara de antemano?",
+      "stimulus": "地震の時は、まず体を守ります。揺れが止まったら外へ出て、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "ひもとを かくにんして、ひつような どうぐを じゅんびします。",
+      "modelAnswer": "揺れが止まったら外へ出て、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
       "selfCheckCriteria": [
-        "Menciona la revisión del origen del fuego.",
-        "Incluye la preparación de herramientas necesarias.",
-        "No añade acciones ausentes."
+        "Indica que sale cuando deja de temblar y comprueba si hay fuego desde un lugar seguro.",
+        "Menciona los objetos que se preparan para salir.",
+        "No añade acciones ausentes del pasaje."
       ],
       "textRef": "text.n4.d01.earthquake-preparation",
       "payloadLoading": "deferred"
@@ -237,13 +237,13 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿A dónde se va durante un sismo?",
-      "stimulus": "じしんの ときは、あわてずに そとへ にげます。 ひなんの まえに、ひもとを かくにんします。 ひつような どうぐを じゅんびします。",
+      "prompt": "Responde en japonés: ¿qué hace primero cuando ocurre un sismo?",
+      "stimulus": "地震の時は、まず体を守ります。揺れが止まったら外へ出て、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "そとへ にげます。",
+      "modelAnswer": "まず体を守ります。揺れが止まったら外へ出ます。",
       "selfCheckCriteria": [
-        "Indica el exterior como destino.",
-        "Relaciona la acción con el sismo.",
+        "Indica que primero protege el cuerpo.",
+        "Indica que sale cuando deja de temblar.",
         "Responde con información del pasaje."
       ],
       "textRef": "text.n4.d01.earthquake-preparation",

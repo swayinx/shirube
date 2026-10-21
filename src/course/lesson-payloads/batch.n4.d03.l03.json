@@ -142,7 +142,7 @@
     {
       "id": "pat.n4.d03.giving-receiving",
       "form": "あげる／くれる",
-      "reading": "あげるくれる",
+      "reading": "あげる くれる",
       "meaning": "Marca quién da algo y desde qué perspectiva.",
       "context": "くれる presenta algo que llega al hablante o su grupo.",
       "source": "temario-02-n5-n4.md#N4-08",
@@ -690,10 +690,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Di que una compañera te dio ayuda.",
-      "stimulus": "Di que una compañera te dio ayuda.",
+      "prompt": "Escribe en japonés: mi amigo me regaló un libro.",
+      "stimulus": "友だちが私に本をくれる（過去）。",
       "acceptedAnswers": [
-        "どうりょうがわたしにてつだいをくれました"
+        "ともだちがわたしにほんをくれました"
       ],
       "payloadLoading": "deferred"
     },
@@ -708,10 +708,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe otra frase que use dirección de dar y recibir.",
-      "stimulus": "Forma una frase original: dirección de dar y recibir.",
+      "prompt": "Escribe en japonés: le regalé una herramienta a mi amigo.",
+      "stimulus": "私は友だちに道具をあげる（過去）。",
       "acceptedAnswers": [
-        "わたしはせんせいにおれいをあげました"
+        "わたしはともだちにどうぐをあげました"
       ],
       "payloadLoading": "deferred"
     },
@@ -726,10 +726,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Forma una frase original con el patrón あげる／くれる.",
-      "stimulus": "Forma una frase original: dirección de dar y recibir.",
+      "prompt": "Escribe en japonés: mi amigo me regaló una herramienta.",
+      "stimulus": "友だちが私に道具をくれる（過去）。",
       "acceptedAnswers": [
-        "わたしはともだちにどうぐをあげました"
+        "ともだちがわたしにどうぐをくれました"
       ],
       "payloadLoading": "deferred"
     }
@@ -1114,130 +1114,22 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.word.n4.d03.gijutsu.lexical-meaning-retrieval",
+          "objectiveId": "obj.word.n5.d03.tomodachi.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d03.gijutsu antes de pat.n4.d03.giving-receiving."
+          "reason": "Recuperar word.n5.d03.tomodachi antes de pat.n4.d03.giving-receiving."
         },
         {
-          "objectiveId": "obj.word.n4.d03.sewa.lexical-meaning-retrieval",
+          "objectiveId": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d03.sewa antes de pat.n4.d03.giving-receiving."
+          "reason": "Recuperar word.n5.d02.hon antes de pat.n4.d03.giving-receiving."
         },
         {
-          "objectiveId": "obj.word.n4.d03.gen-in.lexical-meaning-retrieval",
+          "objectiveId": "obj.word.n4.d01.dougu.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d03.gen-in antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.kankei.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d03.kankei antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.kibun.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d03.kibun antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.shoukai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d03.shoukai antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.tsutaeru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d03.tsutaeru antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.todokeru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d03.todokeru antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.mochimono.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d03.mochimono antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.sagyou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d03.sagyou antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.jiyuu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d03.jiyuu antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.setsumei.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d03.setsumei antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.yuuyou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d03.yuuyou antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.ichiri.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d03.ichiri antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.ningenmi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d03.ningenmi antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.seken.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d03.seken antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.osowaru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d03.osowaru antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.kashidashi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d03.kashidashi antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.iu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d03.iu antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.kotae.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d03.kotae antes de pat.n4.d03.giving-receiving."
-        },
-        {
-          "objectiveId": "obj.word.n4.d03.kikai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d03.kikai antes de pat.n4.d03.giving-receiving."
+          "reason": "Recuperar word.n4.d01.dougu antes de pat.n4.d03.giving-receiving."
         },
         {
           "objectiveId": "obj.kana.a.kana-decoding",
@@ -1457,10 +1349,11 @@
           {
             "id": "ex.pat.n4.d03.giving-receiving.1",
             "itemId": "pat.n4.d03.giving-receiving",
-            "context": "せんせいがわたしにほんをくれました",
-            "note": "El profesor me dio un libro.",
+            "context": "ともだちがわたしにほんをくれました",
+            "note": "Un amigo me dio un libro.",
             "segments": [
-              "せんせいがわたしにほんをくれました"
+              "ともだちが",
+              "わたしにほんをくれました"
             ]
           },
           {

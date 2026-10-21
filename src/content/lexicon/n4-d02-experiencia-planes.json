@@ -1518,7 +1518,9 @@
       "romaji": "daigakuin",
       "meaningEs": "posgrado",
       "acceptedMeaningsEs": [
-        "posgrado"
+        "posgrado",
+        "postgrado",
+        "escuela de posgrado"
       ],
       "pos": "&n;",
       "level": "N4",
@@ -1527,9 +1529,19 @@
       ],
       "kanji": [
         {
+          "char": "大",
+          "role": "recognition",
+          "readingInWord": "だい"
+        },
+        {
+          "char": "学",
+          "role": "recognition",
+          "readingInWord": "がく"
+        },
+        {
           "char": "院",
-          "role": "exposure",
-          "readingInWord": "だいがくいん"
+          "role": "recognition",
+          "readingInWord": "いん"
         }
       ],
       "prerequisiteItemIds": [
@@ -2007,7 +2019,9 @@
       "romaji": "jouei",
       "meaningEs": "proyección",
       "acceptedMeaningsEs": [
-        "proyección"
+        "proyección",
+        "proyectar",
+        "exhibición"
       ],
       "pos": "&n;,&vs;,&vt;",
       "level": "N4",
@@ -2016,9 +2030,14 @@
       ],
       "kanji": [
         {
+          "char": "上",
+          "role": "recognition",
+          "readingInWord": "じょう"
+        },
+        {
           "char": "映",
-          "role": "exposure",
-          "readingInWord": "じょうえい"
+          "role": "recognition",
+          "readingInWord": "えい"
         }
       ],
       "prerequisiteItemIds": [
@@ -2403,21 +2422,29 @@
       "romaji": "kawaru",
       "meaningEs": "cambiar",
       "acceptedMeaningsEs": [
-        "cambiar"
+        "cambiar",
+        "cambiarse",
+        "variar"
       ],
       "pos": "&v5r;,&vi;",
       "level": "N4",
       "editorialIds": [
         "N4.04.6"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "変",
+          "role": "recognition",
+          "readingInWord": "か"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
         "kana.wa",
         "kana.ru"
       ],
       "registerBand": "consenso-registros",
-      "contextNoteEs": "Término de viajes, educación y ocio; ejemplo provisional original, sujeto a revisión lingüística.",
+      "contextNoteEs": "Uso intransitivo: el estado cambia por sí mismo, a menudo con が変わる. Contrasta con el transitivo を変える o を替える, donde un agente cambia algo.",
       "examples": [
         {
           "id": "ex.word.n4.d02.kawaru.1",

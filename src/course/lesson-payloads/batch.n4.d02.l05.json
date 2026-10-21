@@ -104,7 +104,9 @@
       "reading": "じょうえい",
       "meaning": "proyección",
       "meanings": [
-        "proyección"
+        "proyección",
+        "proyectar",
+        "exhibición"
       ],
       "forms": [
         "じょうえい"
@@ -602,6 +604,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d02.jouei.reading.guided",
+      "itemId": "word.n4.d02.jouei",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d02.jouei.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "上映",
+      "acceptedAnswers": [
+        "じょうえい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d02.jouei.reading.isolated",
+      "itemId": "word.n4.d02.jouei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d02.jouei.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "上映",
+      "acceptedAnswers": [
+        "じょうえい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d02.jouei.reading.context",
+      "itemId": "word.n4.d02.jouei",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d02.jouei.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "今夜、駅前の映画館で新しい映画が上映されます。",
+      "acceptedAnswers": [
+        "じょうえい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d02.iken.meaning.guided",
       "itemId": "word.n4.d02.iken",
       "kind": "meaning",
@@ -1060,6 +1116,44 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d02.jouei.kana-structure-retrieval",
+      "itemId": "word.n4.d02.jouei",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.jo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.jo antes de word.n4.d02.jouei."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d02.jouei."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n4.d02.jouei."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d02.jouei."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1530,6 +1624,7 @@
           "obj.word.n4.d02.kontesuto.written-form-production",
           "obj.word.n4.d02.jouei.lexical-meaning-retrieval",
           "obj.word.n4.d02.jouei.written-form-production",
+          "obj.word.n4.d02.jouei.kana-structure-retrieval",
           "obj.word.n4.d02.iken.lexical-meaning-retrieval",
           "obj.word.n4.d02.iken.written-form-production"
         ],

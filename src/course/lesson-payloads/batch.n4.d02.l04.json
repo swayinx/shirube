@@ -69,7 +69,9 @@
       "reading": "だいがくいん",
       "meaning": "posgrado",
       "meanings": [
-        "posgrado"
+        "posgrado",
+        "postgrado",
+        "escuela de posgrado"
       ],
       "forms": [
         "だいがくいん"
@@ -452,6 +454,60 @@
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
       "stimulus": "来年、大学院で日本語を研究する予定です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d02.daigakuin.reading.guided",
+      "itemId": "word.n4.d02.daigakuin",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d02.daigakuin.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "大学院",
+      "acceptedAnswers": [
+        "だいがくいん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d02.daigakuin.reading.isolated",
+      "itemId": "word.n4.d02.daigakuin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d02.daigakuin.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "大学院",
+      "acceptedAnswers": [
+        "だいがくいん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d02.daigakuin.reading.context",
+      "itemId": "word.n4.d02.daigakuin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d02.daigakuin.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "来年、大学院で日本語を研究する予定です。",
+      "acceptedAnswers": [
+        "だいがくいん"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -976,6 +1032,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d02.daigakuin.kana-structure-retrieval",
+      "itemId": "word.n4.d02.daigakuin",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.da antes de word.n4.d02.daigakuin."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d02.daigakuin."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n4.d02.daigakuin."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n4.d02.daigakuin."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d02.daigakuin."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d02.shougakkou.lexical-meaning-retrieval",
       "itemId": "word.n4.d02.shougakkou",
       "unitId": "ud.n4.d02.experiencia-planes",
@@ -1449,7 +1549,8 @@
           "obj.word.n4.d02.kenkyuuin.lexical-meaning-retrieval",
           "obj.word.n4.d02.kenkyuuin.written-form-production",
           "obj.word.n4.d02.daigakuin.lexical-meaning-retrieval",
-          "obj.word.n4.d02.daigakuin.written-form-production"
+          "obj.word.n4.d02.daigakuin.written-form-production",
+          "obj.word.n4.d02.daigakuin.kana-structure-retrieval"
         ],
         "examples": [
           {

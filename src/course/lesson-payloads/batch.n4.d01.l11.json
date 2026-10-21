@@ -50,8 +50,8 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe otra frase que use ausencia de obligación.",
-      "stimulus": "Forma una frase original: ausencia de obligación.",
+      "prompt": "Di en japonés que aquí no hace falta quitarse los zapatos.",
+      "stimulus": "ここでは靴を脱がなくてもいい。",
       "acceptedAnswers": [
         "ここではくつをぬがなくてもいい"
       ],
@@ -68,8 +68,8 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Forma una frase original con el patrón Vなくてもいい.",
-      "stimulus": "Forma una frase original: ausencia de obligación.",
+      "prompt": "Di en japonés, de forma cortés, que no hace falta apresurarse.",
+      "stimulus": "急がなくてもいいです。",
       "acceptedAnswers": [
         "いそがなくてもいいです"
       ],
@@ -122,10 +122,13 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿A dónde propone ir la vecina?",
+      "prompt": "¿Qué propone hacer primero la vecina?",
       "acceptedAnswers": [
         "al exterior",
-        "afuera"
+        "afuera",
+        "fuera",
+        "salir al exterior",
+        "salir afuera"
       ],
       "textRef": "text.n4.d01.emergency-dialogue",
       "payloadLoading": "deferred"
@@ -141,10 +144,11 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué se revisará después?",
+      "prompt": "¿Qué revisará la vecina cuando deje de temblar?",
       "acceptedAnswers": [
         "el origen del fuego",
-        "el foco del incendio"
+        "el fuego",
+        "la fuente del fuego"
       ],
       "textRef": "text.n4.d01.emergency-dialogue",
       "payloadLoading": "deferred"

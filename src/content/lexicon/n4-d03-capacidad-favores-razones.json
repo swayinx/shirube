@@ -539,7 +539,10 @@
       "romaji": "mochimono",
       "meaningEs": "pertenencias",
       "acceptedMeaningsEs": [
-        "pertenencias"
+        "pertenencias",
+        "efectos personales",
+        "cosas personales",
+        "objetos personales"
       ],
       "pos": "&n;",
       "level": "N4",
@@ -549,13 +552,13 @@
       "kanji": [
         {
           "char": "持",
-          "role": "exposure",
-          "readingInWord": "もちもの"
+          "role": "recognition",
+          "readingInWord": "も"
         },
         {
           "char": "物",
-          "role": "exposure",
-          "readingInWord": "もちもの"
+          "role": "recognition",
+          "readingInWord": "もの"
         }
       ],
       "prerequisiteItemIds": [
@@ -723,7 +726,9 @@
       "romaji": "setsumei",
       "meaningEs": "explicación",
       "acceptedMeaningsEs": [
-        "explicación"
+        "explicación",
+        "explicar",
+        "aclaración"
       ],
       "pos": "&n;,&vs;,&vt;",
       "level": "N4",
@@ -732,9 +737,14 @@
       ],
       "kanji": [
         {
+          "char": "説",
+          "role": "recognition",
+          "readingInWord": "せつ"
+        },
+        {
           "char": "明",
-          "role": "exposure",
-          "readingInWord": "せつめい"
+          "role": "recognition",
+          "readingInWord": "めい"
         }
       ],
       "prerequisiteItemIds": [
@@ -2522,7 +2532,11 @@
       "romaji": "monogataru",
       "meaningEs": "relatar",
       "acceptedMeaningsEs": [
-        "relatar"
+        "relatar",
+        "contar",
+        "narrar",
+        "revelar",
+        "reflejar"
       ],
       "pos": "&v5r;,&vt;",
       "level": "N4",
@@ -2532,8 +2546,13 @@
       "kanji": [
         {
           "char": "物",
-          "role": "exposure",
-          "readingInWord": "ものがたる"
+          "role": "recognition",
+          "readingInWord": "もの"
+        },
+        {
+          "char": "語",
+          "role": "recognition",
+          "readingInWord": "がた"
         }
       ],
       "prerequisiteItemIds": [

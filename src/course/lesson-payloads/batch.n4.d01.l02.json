@@ -31,7 +31,8 @@
       "reading": "かじ",
       "meaning": "incendio",
       "meanings": [
-        "incendio"
+        "incendio",
+        "fuego"
       ],
       "forms": [
         "かじ"
@@ -142,7 +143,7 @@
     {
       "id": "pat.n4.d01.plain-verb-forms",
       "form": "V diccionario／Vない",
-      "reading": "どうしじしょけいないけい",
+      "reading": "どうし じしょけい ないけい",
       "meaning": "Forma no cortés afirmativa o negativa.",
       "context": "La forma corta se elige según tiempo y polaridad.",
       "source": "temario-02-n5-n4.md#N4-01",
@@ -302,6 +303,60 @@
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
       "stimulus": "火事のときは、あわてずに外へ出てください。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d01.kaji.reading.guided",
+      "itemId": "word.n4.d01.kaji",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d01.kaji.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "火事",
+      "acceptedAnswers": [
+        "かじ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d01.kaji.reading.isolated",
+      "itemId": "word.n4.d01.kaji",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d01.kaji.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "火事",
+      "acceptedAnswers": [
+        "かじ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d01.kaji.reading.context",
+      "itemId": "word.n4.d01.kaji",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d01.kaji.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "火事のときは、あわてずに外へ出てください。",
+      "acceptedAnswers": [
+        "かじ"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -690,10 +745,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Di que hoy no se usa la calefacción.",
-      "stimulus": "Di que hoy no se usa la calefacción.",
+      "prompt": "Escribe en japonés: no como carne.",
+      "stimulus": "肉を食べる（否定）",
       "acceptedAnswers": [
-        "きょうはだんぼうをつかわない"
+        "にくをたべない"
       ],
       "payloadLoading": "deferred"
     },
@@ -708,10 +763,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe otra frase que use verbos en forma corta presente y negativa.",
-      "stimulus": "Forma una frase original: verbos en forma corta presente y negativa.",
+      "prompt": "Escribe en japonés: hoy no como carne.",
+      "stimulus": "今日は肉を食べる（否定）",
       "acceptedAnswers": [
-        "きょうはれいぼうをつかわない"
+        "きょうはにくをたべない"
       ],
       "payloadLoading": "deferred"
     },
@@ -726,10 +781,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Forma una frase original con el patrón V diccionario／Vない.",
-      "stimulus": "Forma una frase original: verbos en forma corta presente y negativa.",
+      "prompt": "Escribe en japonés: como carne, usando la forma diccionario.",
+      "stimulus": "肉を食べる（forma diccionario）",
       "acceptedAnswers": [
-        "きょうはでんきをつけない"
+        "にくをたべる"
       ],
       "payloadLoading": "deferred"
     }
@@ -819,6 +874,32 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d01.kaji.kana-structure-retrieval",
+      "itemId": "word.n4.d01.kaji",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d01.kaji."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de word.n4.d01.kaji."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1084,88 +1165,22 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.word.n4.d01.anzen.lexical-meaning-retrieval",
+          "objectiveId": "obj.word.n5.d06.kyou.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.anzen antes de pat.n4.d01.plain-verb-forms."
+          "reason": "Recuperar word.n5.d06.kyou antes de pat.n4.d01.plain-verb-forms."
         },
         {
-          "objectiveId": "obj.word.n4.d01.kiken.lexical-meaning-retrieval",
+          "objectiveId": "obj.word.n5.d05.niku.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kiken antes de pat.n4.d01.plain-verb-forms."
+          "reason": "Recuperar word.n5.d05.niku antes de pat.n4.d01.plain-verb-forms."
         },
         {
-          "objectiveId": "obj.word.n4.d01.chuui.lexical-meaning-retrieval",
+          "objectiveId": "obj.word.n5.d05.taberu.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.chuui antes de pat.n4.d01.plain-verb-forms."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kisoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kisoku antes de pat.n4.d01.plain-verb-forms."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.ruuru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.ruuru antes de pat.n4.d01.plain-verb-forms."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.anshin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.anshin antes de pat.n4.d01.plain-verb-forms."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.buji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.buji antes de pat.n4.d01.plain-verb-forms."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.hi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.hi antes de pat.n4.d01.plain-verb-forms."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.kaji antes de pat.n4.d01.plain-verb-forms."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.himoto.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.himoto antes de pat.n4.d01.plain-verb-forms."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.nigeru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.nigeru antes de pat.n4.d01.plain-verb-forms."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jishin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.jishin antes de pat.n4.d01.plain-verb-forms."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yuuji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.yuuji antes de pat.n4.d01.plain-verb-forms."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaji-14.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.kaji-14 antes de pat.n4.d01.plain-verb-forms."
+          "reason": "Recuperar word.n5.d05.taberu antes de pat.n4.d01.plain-verb-forms."
         },
         {
           "objectiveId": "obj.kana.do.kana-decoding",
@@ -1276,6 +1291,7 @@
           "obj.word.n4.d01.hi.written-form-production",
           "obj.word.n4.d01.kaji.lexical-meaning-retrieval",
           "obj.word.n4.d01.kaji.written-form-production",
+          "obj.word.n4.d01.kaji.kana-structure-retrieval",
           "obj.word.n4.d01.himoto.lexical-meaning-retrieval",
           "obj.word.n4.d01.himoto.written-form-production",
           "obj.word.n4.d01.nigeru.lexical-meaning-retrieval",
@@ -1400,19 +1416,22 @@
           {
             "id": "ex.pat.n4.d01.plain-verb-forms.1",
             "itemId": "pat.n4.d01.plain-verb-forms",
-            "context": "まいにちかじをする",
-            "note": "Hago las tareas domésticas todos los días.",
+            "context": "肉を食べる。",
+            "note": "Como carne.",
             "segments": [
-              "まいにちかじをする"
+              "肉を",
+              "食べる。"
             ]
           },
           {
             "id": "ex.pat.n4.d01.plain-verb-forms.2",
             "itemId": "pat.n4.d01.plain-verb-forms",
-            "context": "きょうはでんきをつけない",
-            "note": "Hoy no encenderé la luz.",
+            "context": "今日は肉を食べない。",
+            "note": "Hoy no como carne.",
             "segments": [
-              "きょうはでんきをつけない"
+              "今日は",
+              "肉を",
+              "食べない。"
             ]
           }
         ]
