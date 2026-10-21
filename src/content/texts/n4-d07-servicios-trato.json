@@ -1,0 +1,62 @@
+{
+  "schema": 1,
+  "domainId": "n4-d07-servicios-trato",
+  "batchId": "n4-d07-servicios-trato",
+  "level": "N4",
+  "passages": [
+    {
+      "id": "text.n4.d07.service-registration",
+      "kind": "reading",
+      "lessonId": "batch.n4.d07.l10",
+      "itemId": "pat.n4.d07.integrated-reading-service",
+      "genre": "gestión municipal en un mostrador",
+      "editorialIds": [
+        "N4.21.2",
+        "N4.21.5",
+        "N4.23.4",
+        "N4.24.2",
+        "N4.24.5"
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N4-21–24",
+        "accessedAt": "2026-10-20"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Pasaje y respuestas pendientes de revisión lingüística y didáctica humana."
+      },
+      "body": "ある人は市役所の受付で住所について相談しました。係の人は「こちらの用紙に住所を書いてください」と案内しました。ある人は必要な用紙を出し、係の人はそのことを説明しました。最後に、その人は予約の時間を聞いてから帰りました。",
+      "tasks": [
+        {
+          "id": "text.task.n4.d07.service-registration.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué información necesitaba confirmar Kimura para completar la gestión?",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "住所について相談し、必要な用紙を出しました。",
+          "selfCheckCriteria": [
+            "Menciona que confirmó la dirección.",
+            "Indica que entregó los documentos necesarios.",
+            "No confunde la gestión con una reserva hospitalaria."
+          ]
+        },
+        {
+          "id": "text.task.n4.d07.service-registration.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué hizo el empleado después de recibir los documentos?",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "係の人は説明しました。",
+          "selfCheckCriteria": [
+            "Menciona que explicó el trámite.",
+            "Atribuye la explicación al empleado.",
+            "Reconoce la fórmula deferente como trato cortés."
+          ]
+        }
+      ]
+    }
+  ]
+}

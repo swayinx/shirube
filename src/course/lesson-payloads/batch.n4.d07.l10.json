@@ -1,0 +1,233 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d07.l10",
+  "lessonContent": {
+    "intro": "Reconstruye por escrito qué trámite se hizo y qué información faltaba.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d07.integrated-reading-service",
+      "form": "Lectura funcional de una gestión y sus fórmulas de trato",
+      "reading": "うけつけ しょるい じゅうしょ てつづき",
+      "meaning": "Integra información escrita, vocabulario de servicio y fórmulas de trato para reconstruir una gestión cotidiana.",
+      "context": "Localiza la solicitud, los datos requeridos y la respuesta; usa las fórmulas para identificar el rol de cada persona.",
+      "source": "temario-02-n5-n4.md#N4-24",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d07.integrated-reading-service.guided",
+      "itemId": "pat.n4.d07.integrated-reading-service",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d07.integrated-reading-service.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué documentos entregó la persona?",
+      "stimulus": "必要な書類を出しました。",
+      "acceptedAnswers": [
+        "Los documentos necesarios.",
+        "La documentación requerida."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d07.integrated-reading-service.independent.1",
+      "itemId": "pat.n4.d07.integrated-reading-service",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d07.integrated-reading-service.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué explicó el empleado?",
+      "stimulus": "係の方が手続きを説明してくださいました。",
+      "acceptedAnswers": [
+        "El trámite.",
+        "El procedimiento."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d07.integrated-reading-service.independent.2",
+      "itemId": "pat.n4.d07.integrated-reading-service",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d07.integrated-reading-service.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Explica qué dato se confirmó antes de entregar los documentos.",
+      "stimulus": "受付で住所を確認し、必要な書類を出しました。",
+      "acceptedAnswers": [
+        "La dirección.",
+        "El domicilio."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d07.service-registration.1",
+      "itemId": "pat.n4.d07.integrated-reading-service",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d07.integrated-reading-service.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué información necesitaba confirmar Kimura para completar la gestión?",
+      "stimulus": "ある人は市役所の受付で住所について相談しました。係の人は「こちらの用紙に住所を書いてください」と案内しました。ある人は必要な用紙を出し、係の人はそのことを説明しました。最後に、その人は予約の時間を聞いてから帰りました。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "住所について相談し、必要な用紙を出しました。",
+      "selfCheckCriteria": [
+        "Menciona que confirmó la dirección.",
+        "Indica que entregó los documentos necesarios.",
+        "No confunde la gestión con una reserva hospitalaria."
+      ],
+      "textRef": "text.n4.d07.service-registration",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d07.service-registration.2",
+      "itemId": "pat.n4.d07.integrated-reading-service",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d07.integrated-reading-service.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué hizo el empleado después de recibir los documentos?",
+      "stimulus": "ある人は市役所の受付で住所について相談しました。係の人は「こちらの用紙に住所を書いてください」と案内しました。ある人は必要な用紙を出し、係の人はそのことを説明しました。最後に、その人は予約の時間を聞いてから帰りました。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "係の人は説明しました。",
+      "selfCheckCriteria": [
+        "Menciona que explicó el trámite.",
+        "Atribuye la explicación al empleado.",
+        "Reconoce la fórmula deferente como trato cortés."
+      ],
+      "textRef": "text.n4.d07.service-registration",
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d07.integrated-reading-service.written-structure-retrieval",
+      "itemId": "pat.n4.d07.integrated-reading-service",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d07.honorific-constructions.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d07.honorific-constructions antes de pat.n4.d07.integrated-reading-service."
+        },
+        {
+          "objectiveId": "obj.pat.n4.d07.honorific-benefactive.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d07.honorific-benefactive antes de pat.n4.d07.integrated-reading-service."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d07.integrated-reading-service.inferential-comprehension",
+      "itemId": "pat.n4.d07.integrated-reading-service",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d07.integrated-reading-service.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Lectura funcional de una gestión y sus fórmulas de trato antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d07.l10",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.70003ee5a1b7",
+        "title": "temario-02-n5-n4.md#N4-24",
+        "url": "temario-02-n5-n4.md#N4-24",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d07.integrated-reading-service; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d07.l10.grammar.pat.n4.d07.integrated-reading-service",
+        "kind": "explanation",
+        "title": "Lectura funcional de una gestión y sus fórmulas de trato",
+        "paragraphs": [
+          "El propósito de una gestión se reconstruye uniendo la petición y la confirmación.",
+          "El registro ayuda a identificar quién presta el servicio y quién lo recibe.",
+          "La lectura comprueba información concreta del texto; no certifica conocimiento profesional ni dominio productivo del keigo."
+        ],
+        "itemIds": [
+          "pat.n4.d07.integrated-reading-service"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d07.integrated-reading-service.written-structure-retrieval",
+          "obj.pat.n4.d07.integrated-reading-service.inferential-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d07.integrated-reading-service.1",
+            "itemId": "pat.n4.d07.integrated-reading-service",
+            "context": "受付で住所を確認し、必要な書類を出しました。",
+            "note": "Confirmé la dirección en recepción y entregué los documentos necesarios.",
+            "segments": [
+              "受付で住所を確認し、必要な書類を出しました。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d07.integrated-reading-service.2",
+            "itemId": "pat.n4.d07.integrated-reading-service",
+            "context": "係の方が手続きを説明してくださいました。",
+            "note": "El empleado tuvo la amabilidad de explicar el trámite.",
+            "segments": [
+              "係の方が手続きを説明してくださいました。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
