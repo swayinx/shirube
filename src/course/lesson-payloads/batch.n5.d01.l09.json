@@ -91,6 +91,22 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.g2.06.hoteru",
+      "form": "ホテル",
+      "reading": "ホテル",
+      "meaning": "hotel",
+      "meanings": [
+        "hotel"
+      ],
+      "context": "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1122650 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -654,6 +670,36 @@
         "Es aplicación."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.06.hoteru.meaning.isolated",
+      "itemId": "word.n5.d01.g2.06.hoteru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.06.hoteru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ホテル.",
+      "stimulus": "ホテル",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.06.hoteru.form.gloss",
+      "itemId": "word.n5.d01.g2.06.hoteru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.06.hoteru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "hotel",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1046,6 +1092,58 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.06.hoteru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.g2.06.hoteru",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ho antes de word.n5.d01.g2.06.hoteru."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.te antes de word.n5.d01.g2.06.hoteru."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ru antes de word.n5.d01.g2.06.hoteru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.06.hoteru.written-form-production",
+      "itemId": "word.n5.d01.g2.06.hoteru",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.g2.06.hoteru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ホテル antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1065,7 +1163,8 @@
           "Fuente declarada para スマホ; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para メール; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para インターネット; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para アプリ; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para アプリ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ホテル; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1134,11 +1233,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "red mundial de comunicación digital.",
-          "Programa instalado en un dispositivo."
+          "Programa instalado en un dispositivo.",
+          "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d01.intaanetto",
-          "word.n5.d01.apuri"
+          "word.n5.d01.apuri",
+          "word.n5.d01.g2.06.hoteru"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d01.intaanetto.lexical-meaning-retrieval",
@@ -1146,7 +1247,9 @@
           "obj.word.n5.d01.intaanetto.listening-comprehension",
           "obj.word.n5.d01.apuri.lexical-meaning-retrieval",
           "obj.word.n5.d01.apuri.written-form-production",
-          "obj.word.n5.d01.apuri.listening-comprehension"
+          "obj.word.n5.d01.apuri.listening-comprehension",
+          "obj.word.n5.d01.g2.06.hoteru.lexical-meaning-retrieval",
+          "obj.word.n5.d01.g2.06.hoteru.written-form-production"
         ],
         "examples": [
           {
@@ -1166,6 +1269,16 @@
             "note": "Es aplicación.",
             "segments": [
               "アプリ",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.g2.06.hoteru.1",
+            "itemId": "word.n5.d01.g2.06.hoteru",
+            "context": "ホテルです。",
+            "note": "Es hotel.",
+            "segments": [
+              "ホテル",
               "です。"
             ]
           }

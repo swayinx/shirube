@@ -121,6 +121,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d08.g2.05.yuuyake",
+      "form": "夕焼け",
+      "reading": "ゆうやけ",
+      "meaning": "cielo del atardecer",
+      "meanings": [
+        "cielo del atardecer"
+      ],
+      "forms": [
+        "ゆうやけ"
+      ],
+      "context": "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1542720 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d08.mo-scope",
       "form": "N も + predicado; contraste con は en negación",
       "reading": "やまもたかいです",
@@ -856,6 +875,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d08.g2.05.yuuyake.meaning.isolated",
+      "itemId": "word.n5.d08.g2.05.yuuyake",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d08.g2.05.yuuyake.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 夕焼け.",
+      "stimulus": "夕焼け",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.g2.05.yuuyake.form.gloss",
+      "itemId": "word.n5.d08.g2.05.yuuyake",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d08.g2.05.yuuyake.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cielo del atardecer",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d08.mo-scope.guided",
       "itemId": "pat.n5.d08.mo-scope",
       "kind": "short-answer",
@@ -961,6 +1010,52 @@
       "acceptedAnswers": [
         "Esta montaña tampoco es alta."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d08.reading.02.1",
+      "itemId": "pat.n5.d08.mo-scope",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d08.mo-scope.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿De qué color son las hojas? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "たけのははみどりです。はたけにやさいがあります。かぜはつめたいです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "たけのははみどりです。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: たけのははみどりです。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d08.reading.02",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d08.reading.02.2",
+      "itemId": "pat.n5.d08.mo-scope",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d08.mo-scope.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué hay en el campo y cómo es el viento? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "たけのははみどりです。はたけにやさいがあります。かぜはつめたいです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "はたけにやさいがあり、かぜはつめたいです。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: はたけにやさいがあり、かぜはつめたいです。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d08.reading.02",
       "payloadLoading": "deferred"
     }
   ],
@@ -1724,6 +1819,64 @@
       }
     },
     {
+      "id": "obj.word.n5.d08.g2.05.yuuyake.lexical-meaning-retrieval",
+      "itemId": "word.n5.d08.g2.05.yuuyake",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.yu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yu antes de word.n5.d08.g2.05.yuuyake."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d08.g2.05.yuuyake."
+        },
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d08.g2.05.yuuyake."
+        },
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ke antes de word.n5.d08.g2.05.yuuyake."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d08.g2.05.yuuyake.written-form-production",
+      "itemId": "word.n5.d08.g2.05.yuuyake",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d08.g2.05.yuuyake.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 夕焼け antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d08.mo-scope.written-structure-retrieval",
       "itemId": "pat.n5.d08.mo-scope",
       "unitId": "ud.n5.d08.coordination-nature",
@@ -1864,6 +2017,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d08.mo-scope.inferential-comprehension",
+      "itemId": "pat.n5.d08.mo-scope",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d08.mo-scope.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar N も + predicado; contraste con は en negación antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d08.mo-scope.listening-comprehension",
       "itemId": "pat.n5.d08.mo-scope",
       "unitId": "ud.n5.d08.coordination-nature",
@@ -1902,7 +2075,8 @@
           "Fuente declarada para 雲; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 風; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 太陽; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 星; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 星; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 夕焼け; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1923,12 +2097,14 @@
         "paragraphs": [
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico."
         ],
         "itemIds": [
           "word.n5.d08.sora",
           "word.n5.d08.tenki",
-          "word.n5.d08.kumo"
+          "word.n5.d08.kumo",
+          "word.n5.d08.kaze"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d08.sora.lexical-meaning-retrieval",
@@ -1940,7 +2116,10 @@
           "obj.word.n5.d08.tenki.listening-comprehension",
           "obj.word.n5.d08.kumo.lexical-meaning-retrieval",
           "obj.word.n5.d08.kumo.written-form-production",
-          "obj.word.n5.d08.kumo.listening-comprehension"
+          "obj.word.n5.d08.kumo.listening-comprehension",
+          "obj.word.n5.d08.kaze.lexical-meaning-retrieval",
+          "obj.word.n5.d08.kaze.written-form-production",
+          "obj.word.n5.d08.kaze.listening-comprehension"
         ],
         "examples": [
           {
@@ -1980,35 +2159,7 @@
               "大きい",
               "です。"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d08.l03.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico."
-        ],
-        "itemIds": [
-          "word.n5.d08.kaze",
-          "word.n5.d08.taiyou",
-          "word.n5.d08.hoshi"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d08.kaze.lexical-meaning-retrieval",
-          "obj.word.n5.d08.kaze.written-form-production",
-          "obj.word.n5.d08.kaze.listening-comprehension",
-          "obj.word.n5.d08.taiyou.lexical-meaning-retrieval",
-          "obj.word.n5.d08.taiyou.written-form-production",
-          "obj.word.n5.d08.taiyou.listening-comprehension",
-          "obj.word.n5.d08.hoshi.lexical-meaning-retrieval",
-          "obj.word.n5.d08.hoshi.written-form-production",
-          "obj.word.n5.d08.hoshi.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d08.kaze.1",
             "itemId": "word.n5.d08.kaze",
@@ -2020,7 +2171,34 @@
               "冷たい",
               "です。"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d08.l03.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d08.taiyou",
+          "word.n5.d08.hoshi",
+          "word.n5.d08.g2.05.yuuyake"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d08.taiyou.lexical-meaning-retrieval",
+          "obj.word.n5.d08.taiyou.written-form-production",
+          "obj.word.n5.d08.taiyou.listening-comprehension",
+          "obj.word.n5.d08.hoshi.lexical-meaning-retrieval",
+          "obj.word.n5.d08.hoshi.written-form-production",
+          "obj.word.n5.d08.hoshi.listening-comprehension",
+          "obj.word.n5.d08.g2.05.yuuyake.lexical-meaning-retrieval",
+          "obj.word.n5.d08.g2.05.yuuyake.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d08.taiyou.1",
             "itemId": "word.n5.d08.taiyou",
@@ -2043,6 +2221,16 @@
               "きれい",
               "です。"
             ]
+          },
+          {
+            "id": "ex.word.n5.d08.g2.05.yuuyake.1",
+            "itemId": "word.n5.d08.g2.05.yuuyake",
+            "context": "夕焼けです。",
+            "note": "Es cielo del atardecer.",
+            "segments": [
+              "夕焼け",
+              "です。"
+            ]
           }
         ]
       },
@@ -2059,7 +2247,8 @@
           "pat.n5.d08.mo-scope"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d08.mo-scope.written-structure-retrieval"
+          "obj.pat.n5.d08.mo-scope.written-structure-retrieval",
+          "obj.pat.n5.d08.mo-scope.inferential-comprehension"
         ],
         "examples": [
           {

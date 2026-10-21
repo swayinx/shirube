@@ -119,7 +119,7 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,s
         </section>
         <button ref={continueButton} type="button" className="btn btn-primary" onClick={onAdvance}>Continuar <ArrowRight size={16}/></button>
       </div>:<><div className="practice-prompt open-response-prompt" id="open-response-prompt">
-        <p>{task.stimulus}</p><h2 lang="ja">{task.prompt}</h2>
+        <p lang="ja">{task.stimulus}</p><h2>{task.prompt}</h2>
       </div>
       <form onSubmit={event=>{event.preventDefault();submit(false,true);}} data-task-id={task.id}>
         <label className="form-label" htmlFor="beginner-open-response">Tu respuesta en japonés</label>
@@ -145,7 +145,7 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,s
         <div className="practice-prompt" id="practice-prompt">
           <p>{task.prompt??(writing?`Escribe la palabra en ${mode==='katakana'?'katakana':'hiragana'}.`:meaning?'Escribe su significado en español.':'Escribe la lectura con letras latinas; por ejemplo, あ → a.')}</p>
           {listening ? playback
-            ? <ListeningPracticeAudio media={playback.media} url={playback.url} sequence={completeSequence} onError={()=>setAudioFailed(true)} onEnded={()=>setAudioHeard(true)}/>
+            ? <ListeningPracticeAudio key={task.id} media={playback.media} url={playback.url} sequence={completeSequence} onError={()=>setAudioFailed(true)} onEnded={()=>setAudioHeard(true)}/>
             : <p className="listening-audio-status" role="status">Audio no disponible o pendiente de revisión. Esta pregunta todavía no se puede responder.</p>
             : <h2 lang={writing||shortAnswer?'es':meaning?'ja':'ja'} className={writing||meaning||shortAnswer?'meaning-stimulus':'kana-stimulus'}>{shortAnswer?japaneseAwareText(task.stimulus??item.form):task.stimulus??(writing?item.meaning:item.form)}</h2>}
           {writing&&!task.stimulus&&<span>{item.context}</span>}

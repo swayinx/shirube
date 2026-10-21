@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "domainId": "d07-desplazamientos-estaciones",
+  "batchId": "d07-desplazamientos-estaciones",
+  "level": "N5",
+  "passages": [
+    {
+      "id": "text.n5.d07.reading.01",
+      "kind": "reading",
+      "lessonId": "batch.n5.d07.l01",
+      "itemId": "pat.n5.d07.destination-ni-e",
+      "genre": "indicaciones en una estación",
+      "editorialIds": [
+        "N5.26.4"
+      ],
+      "body": "えきまでまっすぐあるきます。こうさてんでみぎにまがります。かいさつぐちからでんしゃにのります。",
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+      },
+      "tasks": [
+        {
+          "id": "text.task.n5.d07.reading.01.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué camino sigue? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "えきまでまっすぐあるいて、こうさてんでみぎにまがります。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: えきまでまっすぐあるいて、こうさてんでみぎにまがります。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        },
+        {
+          "id": "text.task.n5.d07.reading.01.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Por dónde sube al tren? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "かいさつぐちからでんしゃにのります。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: かいさつぐちからでんしゃにのります。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text.n5.d07.reading.02",
+      "kind": "reading",
+      "lessonId": "batch.n5.d07.l02",
+      "itemId": "pat.n5.d07.transport-de",
+      "genre": "trayecto corto",
+      "editorialIds": [
+        "N5.26.4"
+      ],
+      "body": "ちかてつにのります。つぎのえきでおります。えきまえでともだちにあいます。",
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+      },
+      "tasks": [
+        {
+          "id": "text.task.n5.d07.reading.02.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Dónde baja? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "ちかてつにのって、つぎのえきでおります。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: ちかてつにのって、つぎのえきでおります。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        },
+        {
+          "id": "text.task.n5.d07.reading.02.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿A quién encuentra y dónde? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "えきまえでともだちにあいます。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: えきまえでともだちにあいます。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        }
+      ]
+    }
+  ]
+}

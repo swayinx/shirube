@@ -107,6 +107,15 @@ async function readBatchDirectory(directory) {
   return { files, parseIssues };
 }
 
+function option(name, allowed) {
+  const index = process.argv.indexOf(name);
+  if (index < 0) return undefined;
+  const value = process.argv[index + 1];
+  if (!value || value.startsWith('--')) throw new Error(`${name} requiere un valor.`);
+  if (allowed && !allowed.has(value)) throw new Error(`${name}: valor desconocido ${value}.`);
+  return value;
+}
+
 try {
   const [schema, catalogModule] = await Promise.all([
     server.ssrLoadModule('/src/content/schema.ts'),
@@ -146,20 +155,28 @@ try {
   };
 
   runFixtureChecks(schema.validateContentBatchSet, catalog);
-  const [lexicon, grammar] = await Promise.all([
+  const domain = option('--domain');
+  const level = option('--level', new Set(['F', 'N5', 'N4', 'N3', 'N2', 'N1']));
+  const [lexicon, grammar, texts] = await Promise.all([
     readBatchDirectory('src/content/lexicon'),
     readBatchDirectory('src/content/grammar'),
+    readBatchDirectory('src/content/texts'),
   ]);
+  const keep = ({ data }) => (!domain || data.domainId === domain) && (!level || data.level === level);
+  const lexiconFiles = lexicon.files.filter(keep), grammarFiles = grammar.files.filter(keep), textFiles = texts.files.filter(keep);
+  const selectedFiles = new Set([...lexiconFiles, ...grammarFiles, ...textFiles].map(({ file }) => file));
   const issues = [
-    ...lexicon.parseIssues,
-    ...grammar.parseIssues,
-    ...schema.validateContentBatchSet(lexicon.files, grammar.files, catalog),
+    ...lexicon.parseIssues.filter(error => selectedFiles.has(error.file)),
+    ...grammar.parseIssues.filter(error => selectedFiles.has(error.file)),
+    ...texts.parseIssues.filter(error => selectedFiles.has(error.file)),
+    ...schema.validateContentBatchSet(lexicon.files, grammar.files, catalog, texts.files)
+      .filter(error => selectedFiles.has(error.file)),
   ];
   if (issues.length) {
     for (const error of issues) process.stderr.write(`${error.file}:${error.path}: ${error.message}\n`);
     process.exitCode = 1;
   } else {
-    process.stdout.write(`Tablas válidas: ${lexicon.files.length} léxicas, ${grammar.files.length} gramaticales.\n`);
+    process.stdout.write(`Tablas válidas: ${lexiconFiles.length} léxicas, ${grammarFiles.length} gramaticales, ${textFiles.length} de textos${domain ? `; dominio ${domain}` : ''}${level ? `; nivel ${level}` : ''}.\n`);
   }
 } catch (error) {
   process.stderr.write(`${error.stack ?? error}\n`);

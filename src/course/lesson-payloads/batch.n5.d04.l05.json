@@ -124,6 +124,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d04.g2.10.atsui",
+      "form": "厚い",
+      "reading": "あつい",
+      "meaning": "grueso/a",
+      "meanings": [
+        "grueso/a"
+      ],
+      "forms": [
+        "あつい"
+      ],
+      "context": "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1275320 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d04.i-past",
       "form": "Aかったです／Aくなかったです",
       "reading": "ふるかったです ふるくなかったです よかったです よくなかったです",
@@ -811,6 +830,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d04.g2.10.atsui.meaning.isolated",
+      "itemId": "word.n5.d04.g2.10.atsui",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.10.atsui.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 厚い.",
+      "stimulus": "厚い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.10.atsui.form.gloss",
+      "itemId": "word.n5.d04.g2.10.atsui",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.10.atsui.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "grueso/a",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d04.i-past.guided",
       "itemId": "pat.n5.d04.i-past",
       "kind": "short-answer",
@@ -1413,6 +1462,58 @@
       }
     },
     {
+      "id": "obj.word.n5.d04.g2.10.atsui.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.g2.10.atsui",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d04.g2.10.atsui."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d04.g2.10.atsui."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.g2.10.atsui."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.10.atsui.written-form-production",
+      "itemId": "word.n5.d04.g2.10.atsui",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.g2.10.atsui.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 厚い antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d04.i-past.written-structure-retrieval",
       "itemId": "pat.n5.d04.i-past",
       "unitId": "ud.n5.d04.adjectives-description",
@@ -1501,7 +1602,8 @@
           "Fuente declarada para 速い; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para いい; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 悪い; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 難しい; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 難しい; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 厚い; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1522,12 +1624,14 @@
         "paragraphs": [
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto."
         ],
         "itemIds": [
           "word.n5.d04.hayai",
           "word.n5.d04.osoi",
-          "word.n5.d04.hayai-speed"
+          "word.n5.d04.hayai-speed",
+          "word.n5.d04.ii"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d04.hayai.lexical-meaning-retrieval",
@@ -1538,7 +1642,10 @@
           "obj.word.n5.d04.osoi.listening-comprehension",
           "obj.word.n5.d04.hayai-speed.lexical-meaning-retrieval",
           "obj.word.n5.d04.hayai-speed.written-form-production",
-          "obj.word.n5.d04.hayai-speed.listening-comprehension"
+          "obj.word.n5.d04.hayai-speed.listening-comprehension",
+          "obj.word.n5.d04.ii.lexical-meaning-retrieval",
+          "obj.word.n5.d04.ii.written-form-production",
+          "obj.word.n5.d04.ii.listening-comprehension"
         ],
         "examples": [
           {
@@ -1576,35 +1683,7 @@
               "速い",
               "です"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d04.l05.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
-          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
-          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto."
-        ],
-        "itemIds": [
-          "word.n5.d04.ii",
-          "word.n5.d04.warui",
-          "word.n5.d04.muzukashii"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d04.ii.lexical-meaning-retrieval",
-          "obj.word.n5.d04.ii.written-form-production",
-          "obj.word.n5.d04.ii.listening-comprehension",
-          "obj.word.n5.d04.warui.lexical-meaning-retrieval",
-          "obj.word.n5.d04.warui.written-form-production",
-          "obj.word.n5.d04.warui.listening-comprehension",
-          "obj.word.n5.d04.muzukashii.lexical-meaning-retrieval",
-          "obj.word.n5.d04.muzukashii.written-form-production",
-          "obj.word.n5.d04.muzukashii.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d04.ii.1",
             "itemId": "word.n5.d04.ii",
@@ -1616,7 +1695,34 @@
               "いい",
               "です"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d04.l05.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d04.warui",
+          "word.n5.d04.muzukashii",
+          "word.n5.d04.g2.10.atsui"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d04.warui.lexical-meaning-retrieval",
+          "obj.word.n5.d04.warui.written-form-production",
+          "obj.word.n5.d04.warui.listening-comprehension",
+          "obj.word.n5.d04.muzukashii.lexical-meaning-retrieval",
+          "obj.word.n5.d04.muzukashii.written-form-production",
+          "obj.word.n5.d04.muzukashii.listening-comprehension",
+          "obj.word.n5.d04.g2.10.atsui.lexical-meaning-retrieval",
+          "obj.word.n5.d04.g2.10.atsui.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d04.warui.1",
             "itemId": "word.n5.d04.warui",
@@ -1639,6 +1745,16 @@
               "は",
               "難しい",
               "です"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d04.g2.10.atsui.1",
+            "itemId": "word.n5.d04.g2.10.atsui",
+            "context": "厚いです。",
+            "note": "Es grueso/a.",
+            "segments": [
+              "厚い",
+              "です。"
             ]
           }
         ]

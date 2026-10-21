@@ -121,6 +121,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d08.g2.06.jimen",
+      "form": "地面",
+      "reading": "じめん",
+      "meaning": "suelo",
+      "meanings": [
+        "suelo"
+      ],
+      "forms": [
+        "じめん"
+      ],
+      "context": "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1421510 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d08.ka-choice",
       "form": "N1 か N2: elección sencilla",
       "reading": "やまかうみへいきます",
@@ -799,6 +818,36 @@
       "acceptedAnswers": [
         "Nieva."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.g2.06.jimen.meaning.isolated",
+      "itemId": "word.n5.d08.g2.06.jimen",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d08.g2.06.jimen.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 地面.",
+      "stimulus": "地面",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.g2.06.jimen.form.gloss",
+      "itemId": "word.n5.d08.g2.06.jimen",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d08.g2.06.jimen.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "suelo",
       "payloadLoading": "deferred"
     },
     {
@@ -1566,6 +1615,58 @@
       }
     },
     {
+      "id": "obj.word.n5.d08.g2.06.jimen.lexical-meaning-retrieval",
+      "itemId": "word.n5.d08.g2.06.jimen",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de word.n5.d08.g2.06.jimen."
+        },
+        {
+          "objectiveId": "obj.kana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.me antes de word.n5.d08.g2.06.jimen."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d08.g2.06.jimen."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d08.g2.06.jimen.written-form-production",
+      "itemId": "word.n5.d08.g2.06.jimen",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d08.g2.06.jimen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 地面 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d08.ka-choice.written-structure-retrieval",
       "itemId": "pat.n5.d08.ka-choice",
       "unitId": "ud.n5.d08.coordination-nature",
@@ -1738,7 +1839,8 @@
           "Fuente declarada para 秋; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 冬; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 季節; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 雪; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 雪; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 地面; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1759,12 +1861,14 @@
         "paragraphs": [
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico."
         ],
         "itemIds": [
           "word.n5.d08.haru",
           "word.n5.d08.natsu",
-          "word.n5.d08.aki"
+          "word.n5.d08.aki",
+          "word.n5.d08.fuyu"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d08.haru.lexical-meaning-retrieval",
@@ -1775,7 +1879,10 @@
           "obj.word.n5.d08.natsu.listening-comprehension",
           "obj.word.n5.d08.aki.lexical-meaning-retrieval",
           "obj.word.n5.d08.aki.written-form-production",
-          "obj.word.n5.d08.aki.listening-comprehension"
+          "obj.word.n5.d08.aki.listening-comprehension",
+          "obj.word.n5.d08.fuyu.lexical-meaning-retrieval",
+          "obj.word.n5.d08.fuyu.written-form-production",
+          "obj.word.n5.d08.fuyu.listening-comprehension"
         ],
         "examples": [
           {
@@ -1813,35 +1920,7 @@
               "きれい",
               "です。"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d08.l04.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico."
-        ],
-        "itemIds": [
-          "word.n5.d08.fuyu",
-          "word.n5.d08.kisetsu",
-          "word.n5.d08.yuki"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d08.fuyu.lexical-meaning-retrieval",
-          "obj.word.n5.d08.fuyu.written-form-production",
-          "obj.word.n5.d08.fuyu.listening-comprehension",
-          "obj.word.n5.d08.kisetsu.lexical-meaning-retrieval",
-          "obj.word.n5.d08.kisetsu.written-form-production",
-          "obj.word.n5.d08.kisetsu.listening-comprehension",
-          "obj.word.n5.d08.yuki.lexical-meaning-retrieval",
-          "obj.word.n5.d08.yuki.written-form-production",
-          "obj.word.n5.d08.yuki.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d08.fuyu.1",
             "itemId": "word.n5.d08.fuyu",
@@ -1853,7 +1932,34 @@
               "寒い",
               "です。"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d08.l04.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d08.kisetsu",
+          "word.n5.d08.yuki",
+          "word.n5.d08.g2.06.jimen"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d08.kisetsu.lexical-meaning-retrieval",
+          "obj.word.n5.d08.kisetsu.written-form-production",
+          "obj.word.n5.d08.kisetsu.listening-comprehension",
+          "obj.word.n5.d08.yuki.lexical-meaning-retrieval",
+          "obj.word.n5.d08.yuki.written-form-production",
+          "obj.word.n5.d08.yuki.listening-comprehension",
+          "obj.word.n5.d08.g2.06.jimen.lexical-meaning-retrieval",
+          "obj.word.n5.d08.g2.06.jimen.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d08.kisetsu.1",
             "itemId": "word.n5.d08.kisetsu",
@@ -1876,6 +1982,16 @@
               "雪",
               "が",
               "降ります。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d08.g2.06.jimen.1",
+            "itemId": "word.n5.d08.g2.06.jimen",
+            "context": "地面です。",
+            "note": "Es suelo.",
+            "segments": [
+              "地面",
+              "です。"
             ]
           }
         ]

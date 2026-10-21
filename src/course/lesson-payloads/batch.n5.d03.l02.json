@@ -124,6 +124,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.g2.06.otona",
+      "form": "大人",
+      "reading": "おとな",
+      "meaning": "persona adulta",
+      "meanings": [
+        "persona adulta"
+      ],
+      "forms": [
+        "おとな"
+      ],
+      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1414170 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -959,6 +978,36 @@
         "hermano mayor"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.06.otona.meaning.isolated",
+      "itemId": "word.n5.d03.g2.06.otona",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.06.otona.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 大人.",
+      "stimulus": "大人",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.06.otona.form.gloss",
+      "itemId": "word.n5.d03.g2.06.otona",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.06.otona.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "persona adulta",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1417,6 +1466,58 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.06.otona.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.g2.06.otona",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d03.g2.06.otona."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d03.g2.06.otona."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d03.g2.06.otona."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.06.otona.written-form-production",
+      "itemId": "word.n5.d03.g2.06.otona",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.g2.06.otona.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 大人 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1437,7 +1538,8 @@
           "Fuente declarada para 母; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 両親; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 子; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 兄; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 兄; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 大人; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1449,12 +1551,14 @@
         "paragraphs": [
           "Sentido JMdict seleccionado para este dominio funcional; pendiente de revisión lingüística humana.",
           "Forma habitual al hablar del propio padre; para dirigirse a él se suele usar お父さん.",
-          "Forma habitual al hablar de la propia madre; para dirigirse a ella se suele usar お母さん."
+          "Forma habitual al hablar de la propia madre; para dirigirse a ella se suele usar お母さん.",
+          "Se refiere conjuntamente a los dos padres."
         ],
         "itemIds": [
           "word.n5.d03.kazoku",
           "word.n5.d03.chichi",
-          "word.n5.d03.haha"
+          "word.n5.d03.haha",
+          "word.n5.d03.ryoushin"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d03.kazoku.lexical-meaning-retrieval",
@@ -1467,7 +1571,10 @@
           "obj.word.n5.d03.haha.lexical-meaning-retrieval",
           "obj.word.n5.d03.haha.written-form-production",
           "obj.word.n5.d03.haha.kana-structure-retrieval",
-          "obj.word.n5.d03.haha.listening-comprehension"
+          "obj.word.n5.d03.haha.listening-comprehension",
+          "obj.word.n5.d03.ryoushin.lexical-meaning-retrieval",
+          "obj.word.n5.d03.ryoushin.written-form-production",
+          "obj.word.n5.d03.ryoushin.listening-comprehension"
         ],
         "examples": [
           {
@@ -1496,36 +1603,7 @@
             "segments": [
               "母"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d03.l02.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Se refiere conjuntamente a los dos padres.",
-          "Sustantivo breve para un niño o hijo; 子供 aparece también en el curso.",
-          "Forma habitual al hablar del propio hermano mayor."
-        ],
-        "itemIds": [
-          "word.n5.d03.ryoushin",
-          "word.n5.d03.ko",
-          "word.n5.d03.ani"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d03.ryoushin.lexical-meaning-retrieval",
-          "obj.word.n5.d03.ryoushin.written-form-production",
-          "obj.word.n5.d03.ryoushin.listening-comprehension",
-          "obj.word.n5.d03.ko.lexical-meaning-retrieval",
-          "obj.word.n5.d03.ko.written-form-production",
-          "obj.word.n5.d03.ko.kana-structure-retrieval",
-          "obj.word.n5.d03.ko.listening-comprehension",
-          "obj.word.n5.d03.ani.lexical-meaning-retrieval",
-          "obj.word.n5.d03.ani.written-form-production",
-          "obj.word.n5.d03.ani.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d03.ryoushin.1",
             "itemId": "word.n5.d03.ryoushin",
@@ -1534,7 +1612,35 @@
             "segments": [
               "両親"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d03.l02.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Sustantivo breve para un niño o hijo; 子供 aparece también en el curso.",
+          "Forma habitual al hablar del propio hermano mayor.",
+          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d03.ko",
+          "word.n5.d03.ani",
+          "word.n5.d03.g2.06.otona"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d03.ko.lexical-meaning-retrieval",
+          "obj.word.n5.d03.ko.written-form-production",
+          "obj.word.n5.d03.ko.kana-structure-retrieval",
+          "obj.word.n5.d03.ko.listening-comprehension",
+          "obj.word.n5.d03.ani.lexical-meaning-retrieval",
+          "obj.word.n5.d03.ani.written-form-production",
+          "obj.word.n5.d03.ani.listening-comprehension",
+          "obj.word.n5.d03.g2.06.otona.lexical-meaning-retrieval",
+          "obj.word.n5.d03.g2.06.otona.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d03.ko.1",
             "itemId": "word.n5.d03.ko",
@@ -1551,6 +1657,16 @@
             "note": "hermano mayor",
             "segments": [
               "兄"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.g2.06.otona.1",
+            "itemId": "word.n5.d03.g2.06.otona",
+            "context": "大人です。",
+            "note": "Es persona adulta.",
+            "segments": [
+              "大人",
+              "です。"
             ]
           }
         ]

@@ -125,6 +125,22 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.g2.11.obasan",
+      "form": "おばさん",
+      "reading": "おばさん",
+      "meaning": "tía; señora adulta",
+      "meanings": [
+        "tía; señora adulta"
+      ],
+      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:2261510 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -907,6 +923,36 @@
         "persona extranjera"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.11.obasan.meaning.isolated",
+      "itemId": "word.n5.d03.g2.11.obasan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.11.obasan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de おばさん.",
+      "stimulus": "おばさん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.11.obasan.form.gloss",
+      "itemId": "word.n5.d03.g2.11.obasan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.11.obasan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "tía; señora adulta",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1501,6 +1547,64 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.11.obasan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.g2.11.obasan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d03.g2.11.obasan."
+        },
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n5.d03.g2.11.obasan."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d03.g2.11.obasan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.g2.11.obasan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.11.obasan.written-form-production",
+      "itemId": "word.n5.d03.g2.11.obasan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.g2.11.obasan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de おばさん antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1521,7 +1625,8 @@
           "Fuente declarada para 年齢; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 国籍; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 日本人; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 外国人; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 外国人; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para おばさん; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1533,12 +1638,14 @@
         "paragraphs": [
           "Puede referirse al aparato o a una llamada; el contexto especifica el sentido.",
           "Fecha en que nació una persona; no solicita el año de nacimiento.",
-          "Sustantivo para la edad; las preguntas pueden preferir 何歳."
+          "Sustantivo para la edad; las preguntas pueden preferir 何歳.",
+          "No presupone idioma ni lugar de nacimiento."
         ],
         "itemIds": [
           "word.n5.d03.denwa",
           "word.n5.d03.tanjoubi",
-          "word.n5.d03.nenrei"
+          "word.n5.d03.nenrei",
+          "word.n5.d03.kokuseki"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d03.denwa.lexical-meaning-retrieval",
@@ -1549,7 +1656,10 @@
           "obj.word.n5.d03.tanjoubi.listening-comprehension",
           "obj.word.n5.d03.nenrei.lexical-meaning-retrieval",
           "obj.word.n5.d03.nenrei.written-form-production",
-          "obj.word.n5.d03.nenrei.listening-comprehension"
+          "obj.word.n5.d03.nenrei.listening-comprehension",
+          "obj.word.n5.d03.kokuseki.lexical-meaning-retrieval",
+          "obj.word.n5.d03.kokuseki.written-form-production",
+          "obj.word.n5.d03.kokuseki.listening-comprehension"
         ],
         "examples": [
           {
@@ -1578,37 +1688,7 @@
             "segments": [
               "年齢"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d03.l07.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "No presupone idioma ni lugar de nacimiento.",
-          "La entrada admite también にっぽんじん; aquí se usa にほんじん.",
-          "Palabra de identidad; atiéndase al contexto y a la preferencia de cada persona."
-        ],
-        "itemIds": [
-          "word.n5.d03.kokuseki",
-          "word.n5.d03.nihonjin",
-          "word.n5.d03.gaikokujin"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d03.kokuseki.lexical-meaning-retrieval",
-          "obj.word.n5.d03.kokuseki.written-form-production",
-          "obj.word.n5.d03.kokuseki.listening-comprehension",
-          "obj.word.n5.d03.nihonjin.lexical-meaning-retrieval",
-          "obj.word.n5.d03.nihonjin.written-form-production",
-          "obj.word.n5.d03.nihonjin.kana-structure-retrieval",
-          "obj.word.n5.d03.nihonjin.listening-comprehension",
-          "obj.word.n5.d03.gaikokujin.lexical-meaning-retrieval",
-          "obj.word.n5.d03.gaikokujin.written-form-production",
-          "obj.word.n5.d03.gaikokujin.kana-structure-retrieval",
-          "obj.word.n5.d03.gaikokujin.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d03.kokuseki.1",
             "itemId": "word.n5.d03.kokuseki",
@@ -1617,7 +1697,36 @@
             "segments": [
               "国籍"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d03.l07.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "La entrada admite también にっぽんじん; aquí se usa にほんじん.",
+          "Palabra de identidad; atiéndase al contexto y a la preferencia de cada persona.",
+          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d03.nihonjin",
+          "word.n5.d03.gaikokujin",
+          "word.n5.d03.g2.11.obasan"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d03.nihonjin.lexical-meaning-retrieval",
+          "obj.word.n5.d03.nihonjin.written-form-production",
+          "obj.word.n5.d03.nihonjin.kana-structure-retrieval",
+          "obj.word.n5.d03.nihonjin.listening-comprehension",
+          "obj.word.n5.d03.gaikokujin.lexical-meaning-retrieval",
+          "obj.word.n5.d03.gaikokujin.written-form-production",
+          "obj.word.n5.d03.gaikokujin.kana-structure-retrieval",
+          "obj.word.n5.d03.gaikokujin.listening-comprehension",
+          "obj.word.n5.d03.g2.11.obasan.lexical-meaning-retrieval",
+          "obj.word.n5.d03.g2.11.obasan.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d03.nihonjin.1",
             "itemId": "word.n5.d03.nihonjin",
@@ -1634,6 +1743,16 @@
             "note": "persona extranjera",
             "segments": [
               "外国人"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.g2.11.obasan.1",
+            "itemId": "word.n5.d03.g2.11.obasan",
+            "context": "おばさんです。",
+            "note": "Es tía; señora adulta.",
+            "segments": [
+              "おばさん",
+              "です。"
             ]
           }
         ]

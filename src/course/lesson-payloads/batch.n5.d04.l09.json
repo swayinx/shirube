@@ -102,6 +102,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d04.g2.06.kowai",
+      "form": "怖い",
+      "reading": "こわい",
+      "meaning": "que da miedo",
+      "meanings": [
+        "que da miedo"
+      ],
+      "forms": [
+        "こわい"
+      ],
+      "context": "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1593480 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -664,6 +683,36 @@
         "El docente es admirable."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.06.kowai.meaning.isolated",
+      "itemId": "word.n5.d04.g2.06.kowai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.06.kowai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 怖い.",
+      "stimulus": "怖い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.06.kowai.form.gloss",
+      "itemId": "word.n5.d04.g2.06.kowai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.06.kowai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "que da miedo",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1098,6 +1147,58 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.06.kowai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.g2.06.kowai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d04.g2.06.kowai."
+        },
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wa antes de word.n5.d04.g2.06.kowai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.g2.06.kowai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.06.kowai.written-form-production",
+      "itemId": "word.n5.d04.g2.06.kowai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.g2.06.kowai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 怖い antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1117,7 +1218,8 @@
           "Fuente declarada para 元気; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 有名; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para まじめ; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 立派; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 立派; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 怖い; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1192,11 +1294,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Adjetivo な de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
-          "Adjetivo な de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto."
+          "Adjetivo な de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d04.majime",
-          "word.n5.d04.rippa"
+          "word.n5.d04.rippa",
+          "word.n5.d04.g2.06.kowai"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d04.majime.lexical-meaning-retrieval",
@@ -1204,7 +1308,9 @@
           "obj.word.n5.d04.majime.listening-comprehension",
           "obj.word.n5.d04.rippa.lexical-meaning-retrieval",
           "obj.word.n5.d04.rippa.written-form-production",
-          "obj.word.n5.d04.rippa.listening-comprehension"
+          "obj.word.n5.d04.rippa.listening-comprehension",
+          "obj.word.n5.d04.g2.06.kowai.lexical-meaning-retrieval",
+          "obj.word.n5.d04.g2.06.kowai.written-form-production"
         ],
         "examples": [
           {
@@ -1229,6 +1335,16 @@
               "は",
               "立派",
               "です"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d04.g2.06.kowai.1",
+            "itemId": "word.n5.d04.g2.06.kowai",
+            "context": "怖いです。",
+            "note": "Es que da miedo.",
+            "segments": [
+              "怖い",
+              "です。"
             ]
           }
         ]

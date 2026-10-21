@@ -105,6 +105,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.g2.04.oneesan",
+      "form": "お姉さん",
+      "reading": "おねえさん",
+      "meaning": "hermana mayor de otra persona",
+      "meanings": [
+        "hermana mayor de otra persona"
+      ],
+      "forms": [
+        "おねえさん"
+      ],
+      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1001990 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -721,6 +740,36 @@
         "médico o médica"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.04.oneesan.meaning.isolated",
+      "itemId": "word.n5.d03.g2.04.oneesan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.04.oneesan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de お姉さん.",
+      "stimulus": "お姉さん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.04.oneesan.form.gloss",
+      "itemId": "word.n5.d03.g2.04.oneesan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.04.oneesan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "hermana mayor de otra persona",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1181,6 +1230,70 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.04.oneesan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.g2.04.oneesan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d03.g2.04.oneesan."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de word.n5.d03.g2.04.oneesan."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d03.g2.04.oneesan."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d03.g2.04.oneesan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.g2.04.oneesan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.04.oneesan.written-form-production",
+      "itemId": "word.n5.d03.g2.04.oneesan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.g2.04.oneesan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de お姉さん antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1200,7 +1313,8 @@
           "Fuente declarada para 携帯電話; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 何歳; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 店員; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 医者; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 医者; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para お姉さん; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1267,11 +1381,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Sentido JMdict seleccionado para este dominio funcional; pendiente de revisión lingüística humana.",
-          "La grafía y lectura no indican el género de la persona."
+          "La grafía y lectura no indican el género de la persona.",
+          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d03.tenin",
-          "word.n5.d03.isha"
+          "word.n5.d03.isha",
+          "word.n5.d03.g2.04.oneesan"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d03.tenin.lexical-meaning-retrieval",
@@ -1279,7 +1395,9 @@
           "obj.word.n5.d03.tenin.listening-comprehension",
           "obj.word.n5.d03.isha.lexical-meaning-retrieval",
           "obj.word.n5.d03.isha.written-form-production",
-          "obj.word.n5.d03.isha.listening-comprehension"
+          "obj.word.n5.d03.isha.listening-comprehension",
+          "obj.word.n5.d03.g2.04.oneesan.lexical-meaning-retrieval",
+          "obj.word.n5.d03.g2.04.oneesan.written-form-production"
         ],
         "examples": [
           {
@@ -1298,6 +1416,16 @@
             "note": "médico o médica",
             "segments": [
               "医者"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.g2.04.oneesan.1",
+            "itemId": "word.n5.d03.g2.04.oneesan",
+            "context": "お姉さんです。",
+            "note": "Es hermana mayor de otra persona.",
+            "segments": [
+              "お姉さん",
+              "です。"
             ]
           }
         ]

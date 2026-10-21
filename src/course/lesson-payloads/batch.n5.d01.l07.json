@@ -88,6 +88,22 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d01.g2.04.keeki",
+      "form": "ケーキ",
+      "reading": "ケーキ",
+      "meaning": "pastel",
+      "meanings": [
+        "pastel"
+      ],
+      "context": "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1047860 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d01.katakana-yoon",
       "form": "Yōon estándar en préstamos escritos en katakana",
       "reading": "カタカナのようおん",
@@ -659,6 +675,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d01.g2.04.keeki.meaning.isolated",
+      "itemId": "word.n5.d01.g2.04.keeki",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.04.keeki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ケーキ.",
+      "stimulus": "ケーキ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.04.keeki.form.gloss",
+      "itemId": "word.n5.d01.g2.04.keeki",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.04.keeki.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "pastel",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d01.katakana-yoon.guided",
       "itemId": "pat.n5.d01.katakana-yoon",
       "kind": "short-answer",
@@ -1135,6 +1181,58 @@
       }
     },
     {
+      "id": "obj.word.n5.d01.g2.04.keeki.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.g2.04.keeki",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ke antes de word.n5.d01.g2.04.keeki."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ki antes de word.n5.d01.g2.04.keeki."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.g2.04.keeki."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.04.keeki.written-form-production",
+      "itemId": "word.n5.d01.g2.04.keeki",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.g2.04.keeki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ケーキ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d01.katakana-yoon.written-structure-retrieval",
       "itemId": "pat.n5.d01.katakana-yoon",
       "unitId": "ud.n5.d01.katakana-usos",
@@ -1198,7 +1296,8 @@
           "Fuente declarada para バナナ; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para ハンバーガー; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para ピザ; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para ラーメン; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para ラーメン; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ケーキ; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1276,11 +1375,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "comida horneada con masa y otros ingredientes.",
-          "plato de fideos servido en caldo."
+          "plato de fideos servido en caldo.",
+          "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d01.piza",
-          "word.n5.d01.raamen"
+          "word.n5.d01.raamen",
+          "word.n5.d01.g2.04.keeki"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d01.piza.lexical-meaning-retrieval",
@@ -1288,7 +1389,9 @@
           "obj.word.n5.d01.piza.listening-comprehension",
           "obj.word.n5.d01.raamen.lexical-meaning-retrieval",
           "obj.word.n5.d01.raamen.written-form-production",
-          "obj.word.n5.d01.raamen.listening-comprehension"
+          "obj.word.n5.d01.raamen.listening-comprehension",
+          "obj.word.n5.d01.g2.04.keeki.lexical-meaning-retrieval",
+          "obj.word.n5.d01.g2.04.keeki.written-form-production"
         ],
         "examples": [
           {
@@ -1308,6 +1411,16 @@
             "note": "Es ramen.",
             "segments": [
               "ラーメン",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.g2.04.keeki.1",
+            "itemId": "word.n5.d01.g2.04.keeki",
+            "context": "ケーキです。",
+            "note": "Es pastel.",
+            "segments": [
+              "ケーキ",
               "です。"
             ]
           }

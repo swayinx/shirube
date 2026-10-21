@@ -102,6 +102,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d10.g2.07.dokusho",
+      "form": "読書",
+      "reading": "どくしょ",
+      "meaning": "lectura",
+      "meanings": [
+        "lectura"
+      ],
+      "forms": [
+        "どくしょ"
+      ],
+      "context": "Término cotidiano del tema gustos, preferencias, deseos y habilidades; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1456420 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d10.skill-na-adjectives",
       "form": "Habilidad: N が 上手／下手／得意／苦手です",
       "reading": "うたがじょうずです",
@@ -834,6 +853,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d10.g2.07.dokusho.meaning.isolated",
+      "itemId": "word.n5.d10.g2.07.dokusho",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.07.dokusho.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 読書.",
+      "stimulus": "読書",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.07.dokusho.form.gloss",
+      "itemId": "word.n5.d10.g2.07.dokusho",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.07.dokusho.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "lectura",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d10.skill-na-adjectives.guided",
       "itemId": "pat.n5.d10.skill-na-adjectives",
       "kind": "short-answer",
@@ -939,6 +988,52 @@
       "acceptedAnswers": [
         "No se me da bien nadar."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d10.reading.02.1",
+      "itemId": "pat.n5.d10.skill-na-adjectives",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d10.skill-na-adjectives.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuál es su afición? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "しゅみはえいがです。しゅうまつにコンサートへいきます。ともだちとたのしみます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "しゅみはえいがです。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: しゅみはえいがです。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d10.reading.02",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d10.reading.02.2",
+      "itemId": "pat.n5.d10.skill-na-adjectives",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d10.skill-na-adjectives.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué plan tiene el fin de semana? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "しゅみはえいがです。しゅうまつにコンサートへいきます。ともだちとたのしみます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "しゅうまつにともだちとコンサートへいきます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: しゅうまつにともだちとコンサートへいきます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d10.reading.02",
       "payloadLoading": "deferred"
     }
   ],
@@ -1784,6 +1879,58 @@
       }
     },
     {
+      "id": "obj.word.n5.d10.g2.07.dokusho.lexical-meaning-retrieval",
+      "itemId": "word.n5.d10.g2.07.dokusho",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d10.g2.07.dokusho."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d10.g2.07.dokusho."
+        },
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n5.d10.g2.07.dokusho."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d10.g2.07.dokusho.written-form-production",
+      "itemId": "word.n5.d10.g2.07.dokusho",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d10.g2.07.dokusho.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 読書 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d10.skill-na-adjectives.written-structure-retrieval",
       "itemId": "pat.n5.d10.skill-na-adjectives",
       "unitId": "ud.n5.d10.likes-skills",
@@ -1918,6 +2065,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d10.skill-na-adjectives.inferential-comprehension",
+      "itemId": "pat.n5.d10.skill-na-adjectives",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d10.skill-na-adjectives.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Habilidad: N が 上手／下手／得意／苦手です antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d10.skill-na-adjectives.listening-comprehension",
       "itemId": "pat.n5.d10.skill-na-adjectives",
       "unitId": "ud.n5.d10.likes-skills",
@@ -1955,7 +2122,8 @@
           "Fuente declarada para 下手; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 得意; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 苦手; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 分かる; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 分かる; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 読書; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -2043,11 +2211,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
-          "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT."
+          "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
+          "Término cotidiano del tema gustos, preferencias, deseos y habilidades; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d10.nigate",
-          "word.n5.d10.wakaru"
+          "word.n5.d10.wakaru",
+          "word.n5.d10.g2.07.dokusho"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d10.nigate.lexical-meaning-retrieval",
@@ -2056,7 +2226,9 @@
           "obj.word.n5.d10.wakaru.lexical-meaning-retrieval",
           "obj.word.n5.d10.wakaru.written-form-production",
           "obj.word.n5.d10.wakaru.kana-structure-retrieval",
-          "obj.word.n5.d10.wakaru.listening-comprehension"
+          "obj.word.n5.d10.wakaru.listening-comprehension",
+          "obj.word.n5.d10.g2.07.dokusho.lexical-meaning-retrieval",
+          "obj.word.n5.d10.g2.07.dokusho.written-form-production"
         ],
         "examples": [
           {
@@ -2082,6 +2254,16 @@
               "が",
               "分かります。"
             ]
+          },
+          {
+            "id": "ex.word.n5.d10.g2.07.dokusho.1",
+            "itemId": "word.n5.d10.g2.07.dokusho",
+            "context": "読書です。",
+            "note": "Es lectura.",
+            "segments": [
+              "読書",
+              "です。"
+            ]
           }
         ]
       },
@@ -2098,7 +2280,8 @@
           "pat.n5.d10.skill-na-adjectives"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d10.skill-na-adjectives.written-structure-retrieval"
+          "obj.pat.n5.d10.skill-na-adjectives.written-structure-retrieval",
+          "obj.pat.n5.d10.skill-na-adjectives.inferential-comprehension"
         ],
         "examples": [
           {

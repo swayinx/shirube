@@ -109,6 +109,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.g2.06.hiruyasumi",
+      "form": "昼休み",
+      "reading": "ひるやすみ",
+      "meaning": "descanso del mediodía",
+      "meanings": [
+        "descanso del mediodía"
+      ],
+      "forms": [
+        "ひるやすみ"
+      ],
+      "context": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1426290 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -729,6 +748,36 @@
         "La noche es tranquila."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.06.hiruyasumi.meaning.isolated",
+      "itemId": "word.n5.d06.g2.06.hiruyasumi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.06.hiruyasumi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 昼休み.",
+      "stimulus": "昼休み",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.06.hiruyasumi.form.gloss",
+      "itemId": "word.n5.d06.g2.06.hiruyasumi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.06.hiruyasumi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "descanso del mediodía",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1135,6 +1184,70 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.06.hiruyasumi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.g2.06.hiruyasumi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n5.d06.g2.06.hiruyasumi."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d06.g2.06.hiruyasumi."
+        },
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d06.g2.06.hiruyasumi."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d06.g2.06.hiruyasumi."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d06.g2.06.hiruyasumi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.06.hiruyasumi.written-form-production",
+      "itemId": "word.n5.d06.g2.06.hiruyasumi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.g2.06.hiruyasumi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 昼休み antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1154,7 +1267,8 @@
           "Fuente declarada para 午後; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 昼; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 休み; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 夜; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 夜; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 昼休み; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1224,11 +1338,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Sustantivo para un descanso, día libre o periodo vacacional; el contexto determina cuál.",
-          "Periodo nocturno; puede contrastarse con 晩 como parte final del día."
+          "Periodo nocturno; puede contrastarse con 晩 como parte final del día.",
+          "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d06.yasumi",
-          "word.n5.d06.yoru"
+          "word.n5.d06.yoru",
+          "word.n5.d06.g2.06.hiruyasumi"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d06.yasumi.lexical-meaning-retrieval",
@@ -1236,7 +1352,9 @@
           "obj.word.n5.d06.yasumi.listening-comprehension",
           "obj.word.n5.d06.yoru.lexical-meaning-retrieval",
           "obj.word.n5.d06.yoru.written-form-production",
-          "obj.word.n5.d06.yoru.listening-comprehension"
+          "obj.word.n5.d06.yoru.listening-comprehension",
+          "obj.word.n5.d06.g2.06.hiruyasumi.lexical-meaning-retrieval",
+          "obj.word.n5.d06.g2.06.hiruyasumi.written-form-production"
         ],
         "examples": [
           {
@@ -1257,6 +1375,16 @@
             "segments": [
               "夜",
               "は静かです。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.g2.06.hiruyasumi.1",
+            "itemId": "word.n5.d06.g2.06.hiruyasumi",
+            "context": "昼休みです。",
+            "note": "Es descanso del mediodía.",
+            "segments": [
+              "昼休み",
+              "です。"
             ]
           }
         ]

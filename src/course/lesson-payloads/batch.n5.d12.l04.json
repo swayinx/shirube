@@ -855,6 +855,52 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "text.task.n5.d12.reading.01.1",
+      "itemId": "pat.n5.d12.yori",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d12.yori.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué dos transportes compara? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "ちかてつとばすがあります。どちらがはやいですか。ちかてつのほうがはやいです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "ちかてつとばすがあります。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: ちかてつとばすがあります。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d12.reading.01",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d12.reading.01.2",
+      "itemId": "pat.n5.d12.yori",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d12.yori.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuál es más rápido? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "ちかてつとばすがあります。どちらがはやいですか。ちかてつのほうがはやいです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "ちかてつのほうがはやいです。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: ちかてつのほうがはやいです。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d12.reading.01",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d12.hou-ga.guided",
       "itemId": "pat.n5.d12.hou-ga",
       "kind": "short-answer",
@@ -1719,6 +1765,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d12.yori.inferential-comprehension",
+      "itemId": "pat.n5.d12.yori",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d12.yori.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar A より B のほうが + adjetivo antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d12.hou-ga.written-structure-retrieval",
       "itemId": "pat.n5.d12.hou-ga",
       "unitId": "ud.n5.d12.comparison-reading",
@@ -2155,7 +2221,8 @@
           "pat.n5.d12.yori"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d12.yori.written-structure-retrieval"
+          "obj.pat.n5.d12.yori.written-structure-retrieval",
+          "obj.pat.n5.d12.yori.inferential-comprehension"
         ],
         "examples": [
           {

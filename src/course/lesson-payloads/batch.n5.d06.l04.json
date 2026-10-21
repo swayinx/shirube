@@ -104,6 +104,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.g2.04.sensenshuu",
+      "form": "先々週",
+      "reading": "せんせんしゅう",
+      "meaning": "hace dos semanas",
+      "meanings": [
+        "hace dos semanas"
+      ],
+      "forms": [
+        "せんせんしゅう"
+      ],
+      "context": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1888910 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -935,6 +954,36 @@
         "El mes pasado tuve trabajo."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.04.sensenshuu.meaning.isolated",
+      "itemId": "word.n5.d06.g2.04.sensenshuu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.04.sensenshuu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 先々週.",
+      "stimulus": "先々週",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.04.sensenshuu.form.gloss",
+      "itemId": "word.n5.d06.g2.04.sensenshuu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.04.sensenshuu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "hace dos semanas",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1589,6 +1638,64 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.04.sensenshuu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.g2.04.sensenshuu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d06.g2.04.sensenshuu."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.g2.04.sensenshuu."
+        },
+        {
+          "objectiveId": "obj.kana.shu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shu antes de word.n5.d06.g2.04.sensenshuu."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d06.g2.04.sensenshuu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.04.sensenshuu.written-form-production",
+      "itemId": "word.n5.d06.g2.04.sensenshuu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.g2.04.sensenshuu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 先々週 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1608,7 +1715,8 @@
           "Fuente declarada para 今年; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 毎月; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 来月; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 先月; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 先月; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 先々週; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1680,11 +1788,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Mes que viene después del mes actual.",
-          "Mes inmediatamente anterior al actual."
+          "Mes inmediatamente anterior al actual.",
+          "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d06.raigetsu",
-          "word.n5.d06.sengetsu"
+          "word.n5.d06.sengetsu",
+          "word.n5.d06.g2.04.sensenshuu"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d06.raigetsu.lexical-meaning-retrieval",
@@ -1694,7 +1804,9 @@
           "obj.word.n5.d06.sengetsu.lexical-meaning-retrieval",
           "obj.word.n5.d06.sengetsu.written-form-production",
           "obj.word.n5.d06.sengetsu.kana-structure-retrieval",
-          "obj.word.n5.d06.sengetsu.listening-comprehension"
+          "obj.word.n5.d06.sengetsu.listening-comprehension",
+          "obj.word.n5.d06.g2.04.sensenshuu.lexical-meaning-retrieval",
+          "obj.word.n5.d06.g2.04.sensenshuu.written-form-production"
         ],
         "examples": [
           {
@@ -1715,6 +1827,16 @@
             "segments": [
               "先月",
               "は仕事がありました。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.g2.04.sensenshuu.1",
+            "itemId": "word.n5.d06.g2.04.sensenshuu",
+            "context": "先々週です。",
+            "note": "Es hace dos semanas.",
+            "segments": [
+              "先々週",
+              "です。"
             ]
           }
         ]

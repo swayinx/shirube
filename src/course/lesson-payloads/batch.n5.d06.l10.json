@@ -108,6 +108,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d06.g2.09.sensengetsu",
+      "form": "先々月",
+      "reading": "せんせんげつ",
+      "meaning": "hace dos meses",
+      "meanings": [
+        "hace dos meses"
+      ],
+      "forms": [
+        "せんせんげつ"
+      ],
+      "context": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1596200 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d06.duration-minutes",
       "form": "N分（間）＋predicado",
       "reading": "なんぷんかん などで じかんのながさをあらわします",
@@ -859,6 +878,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d06.g2.09.sensengetsu.meaning.isolated",
+      "itemId": "word.n5.d06.g2.09.sensengetsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.09.sensengetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 先々月.",
+      "stimulus": "先々月",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.09.sensengetsu.form.gloss",
+      "itemId": "word.n5.d06.g2.09.sensengetsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.09.sensengetsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "hace dos meses",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d06.duration-minutes.guided",
       "itemId": "pat.n5.d06.duration-minutes",
       "kind": "short-answer",
@@ -964,6 +1013,52 @@
       "acceptedAnswers": [
         "Estudio durante quince minutos."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d06.reading.01.1",
+      "itemId": "pat.n5.d06.duration-minutes",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d06.duration-minutes.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿A qué hora se levanta? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "まいあさろくじにおきます。あさごはんをたべます。まいばんほんをよみます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "まいあさろくじにおきます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: まいあさろくじにおきます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d06.reading.01",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d06.reading.01.2",
+      "itemId": "pat.n5.d06.duration-minutes",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d06.duration-minutes.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué hace cada noche? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "まいあさろくじにおきます。あさごはんをたべます。まいばんほんをよみます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "まいばんほんをよみます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: まいばんほんをよみます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d06.reading.01",
       "payloadLoading": "deferred"
     },
     {
@@ -1737,6 +1832,64 @@
       }
     },
     {
+      "id": "obj.word.n5.d06.g2.09.sensengetsu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.g2.09.sensengetsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d06.g2.09.sensengetsu."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.g2.09.sensengetsu."
+        },
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n5.d06.g2.09.sensengetsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d06.g2.09.sensengetsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.09.sensengetsu.written-form-production",
+      "itemId": "word.n5.d06.g2.09.sensengetsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.g2.09.sensengetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 先々月 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d06.duration-minutes.written-structure-retrieval",
       "itemId": "pat.n5.d06.duration-minutes",
       "unitId": "ud.n5.d06.daily-routine-time",
@@ -1772,6 +1925,26 @@
       "review": {
         "status": "draft",
         "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d06.duration-minutes.inferential-comprehension",
+      "itemId": "pat.n5.d06.duration-minutes",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d06.duration-minutes.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar N分（間）＋predicado antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
       }
     },
     {
@@ -1864,7 +2037,8 @@
           "Fuente declarada para 半分; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 一週間; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 時刻; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 昨夜; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 昨夜; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 先々月; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1943,11 +2117,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Se refiere a la hora o momento indicado; no es la duración 時間.",
-          "Lectura irregular registrada por JMdict; también existen las lecturas よべ y ゆんべ."
+          "Lectura irregular registrada por JMdict; también existen las lecturas よべ y ゆんべ.",
+          "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d06.jikoku",
-          "word.n5.d06.yuube"
+          "word.n5.d06.yuube",
+          "word.n5.d06.g2.09.sensengetsu"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d06.jikoku.lexical-meaning-retrieval",
@@ -1956,7 +2132,9 @@
           "obj.word.n5.d06.jikoku.listening-comprehension",
           "obj.word.n5.d06.yuube.lexical-meaning-retrieval",
           "obj.word.n5.d06.yuube.written-form-production",
-          "obj.word.n5.d06.yuube.listening-comprehension"
+          "obj.word.n5.d06.yuube.listening-comprehension",
+          "obj.word.n5.d06.g2.09.sensengetsu.lexical-meaning-retrieval",
+          "obj.word.n5.d06.g2.09.sensengetsu.written-form-production"
         ],
         "examples": [
           {
@@ -1978,6 +2156,16 @@
               "昨夜",
               "テレビを見ました。"
             ]
+          },
+          {
+            "id": "ex.word.n5.d06.g2.09.sensengetsu.1",
+            "itemId": "word.n5.d06.g2.09.sensengetsu",
+            "context": "先々月です。",
+            "note": "Es hace dos meses.",
+            "segments": [
+              "先々月",
+              "です。"
+            ]
           }
         ]
       },
@@ -1994,7 +2182,8 @@
           "pat.n5.d06.duration-minutes"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d06.duration-minutes.written-structure-retrieval"
+          "obj.pat.n5.d06.duration-minutes.written-structure-retrieval",
+          "obj.pat.n5.d06.duration-minutes.inferential-comprehension"
         ],
         "examples": [
           {

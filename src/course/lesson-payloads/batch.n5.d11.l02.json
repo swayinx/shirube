@@ -102,6 +102,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d11.g2.02.ashita",
+      "form": "明日",
+      "reading": "あした",
+      "meaning": "mañana",
+      "meanings": [
+        "mañana"
+      ],
+      "forms": [
+        "あした"
+      ],
+      "context": "Término cotidiano del tema invitaciones, propuestas y razones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1584660 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d11.proposal-mashou",
       "form": "Propuesta conjunta: 〜ましょう",
       "reading": "こんどえいがをみましょう",
@@ -672,6 +691,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d11.g2.02.ashita.meaning.isolated",
+      "itemId": "word.n5.d11.g2.02.ashita",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d11.g2.02.ashita.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 明日.",
+      "stimulus": "明日",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d11.g2.02.ashita.form.gloss",
+      "itemId": "word.n5.d11.g2.02.ashita",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d11.g2.02.ashita.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "mañana",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d11.proposal-mashou.guided",
       "itemId": "pat.n5.d11.proposal-mashou",
       "kind": "short-answer",
@@ -777,6 +826,52 @@
       "acceptedAnswers": [
         "Leamos un libro."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d11.reading.02.1",
+      "itemId": "pat.n5.d11.proposal-mashou",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d11.proposal-mashou.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuándo propone reunirse? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "らいしゅう、みんなであつまりませんか。よるはつごうがいいです。あとでれんらくします。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "らいしゅう、みんなであつまりませんか。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: らいしゅう、みんなであつまりませんか。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d11.reading.02",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d11.reading.02.2",
+      "itemId": "pat.n5.d11.proposal-mashou",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d11.proposal-mashou.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué hará después? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "らいしゅう、みんなであつまりませんか。よるはつごうがいいです。あとでれんらくします。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "よるがつごうがよく、あとでれんらくします。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: よるがつごうがよく、あとでれんらくします。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d11.reading.02",
       "payloadLoading": "deferred"
     }
   ],
@@ -1544,6 +1639,58 @@
       }
     },
     {
+      "id": "obj.word.n5.d11.g2.02.ashita.lexical-meaning-retrieval",
+      "itemId": "word.n5.d11.g2.02.ashita",
+      "unitId": "ud.n5.d11.invites-reasons",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d11.g2.02.ashita."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d11.g2.02.ashita."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d11.g2.02.ashita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d11.g2.02.ashita.written-form-production",
+      "itemId": "word.n5.d11.g2.02.ashita",
+      "unitId": "ud.n5.d11.invites-reasons",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d11.g2.02.ashita.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 明日 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d11.proposal-mashou.written-structure-retrieval",
       "itemId": "pat.n5.d11.proposal-mashou",
       "unitId": "ud.n5.d11.invites-reasons",
@@ -1744,6 +1891,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d11.proposal-mashou.inferential-comprehension",
+      "itemId": "pat.n5.d11.proposal-mashou",
+      "unitId": "ud.n5.d11.invites-reasons",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d11.proposal-mashou.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Propuesta conjunta: 〜ましょう antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d11.proposal-mashou.listening-comprehension",
       "itemId": "pat.n5.d11.proposal-mashou",
       "unitId": "ud.n5.d11.invites-reasons",
@@ -1781,7 +1948,8 @@
           "Fuente declarada para 今度; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 今夜; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 夕方; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 時間; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 時間; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 明日; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1869,11 +2037,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT.",
-          "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT."
+          "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT.",
+          "Término cotidiano del tema invitaciones, propuestas y razones; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d11.yuugata",
-          "word.n5.d11.jikan"
+          "word.n5.d11.jikan",
+          "word.n5.d11.g2.02.ashita"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d11.yuugata.lexical-meaning-retrieval",
@@ -1881,7 +2051,9 @@
           "obj.word.n5.d11.yuugata.listening-comprehension",
           "obj.word.n5.d11.jikan.lexical-meaning-retrieval",
           "obj.word.n5.d11.jikan.written-form-production",
-          "obj.word.n5.d11.jikan.listening-comprehension"
+          "obj.word.n5.d11.jikan.listening-comprehension",
+          "obj.word.n5.d11.g2.02.ashita.lexical-meaning-retrieval",
+          "obj.word.n5.d11.g2.02.ashita.written-form-production"
         ],
         "examples": [
           {
@@ -1910,6 +2082,16 @@
               "が",
               "あります。"
             ]
+          },
+          {
+            "id": "ex.word.n5.d11.g2.02.ashita.1",
+            "itemId": "word.n5.d11.g2.02.ashita",
+            "context": "明日です。",
+            "note": "Es mañana.",
+            "segments": [
+              "明日",
+              "です。"
+            ]
           }
         ]
       },
@@ -1926,7 +2108,8 @@
           "pat.n5.d11.proposal-mashou"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d11.proposal-mashou.written-structure-retrieval"
+          "obj.pat.n5.d11.proposal-mashou.written-structure-retrieval",
+          "obj.pat.n5.d11.proposal-mashou.inferential-comprehension"
         ],
         "examples": [
           {

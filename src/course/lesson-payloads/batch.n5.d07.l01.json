@@ -102,6 +102,44 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d07.g2.01.hashi",
+      "form": "橋",
+      "reading": "はし",
+      "meaning": "puente",
+      "meanings": [
+        "puente"
+      ],
+      "forms": [
+        "はし"
+      ],
+      "context": "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1237410 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d07.g2.08.michijun",
+      "form": "道順",
+      "reading": "みちじゅん",
+      "meaning": "ruta; indicaciones",
+      "meanings": [
+        "ruta; indicaciones"
+      ],
+      "forms": [
+        "みちじゅん"
+      ],
+      "context": "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1611770 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d07.destination-ni-e",
       "form": "Lugar に／へ 行きます",
       "reading": "がっこうへいきます",
@@ -888,6 +926,66 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d07.g2.01.hashi.meaning.isolated",
+      "itemId": "word.n5.d07.g2.01.hashi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.g2.01.hashi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 橋.",
+      "stimulus": "橋",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.g2.01.hashi.form.gloss",
+      "itemId": "word.n5.d07.g2.01.hashi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.g2.01.hashi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "puente",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.g2.08.michijun.meaning.isolated",
+      "itemId": "word.n5.d07.g2.08.michijun",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.g2.08.michijun.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 道順.",
+      "stimulus": "道順",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.g2.08.michijun.form.gloss",
+      "itemId": "word.n5.d07.g2.08.michijun",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.g2.08.michijun.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "ruta; indicaciones",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d07.destination-ni-e.guided",
       "itemId": "pat.n5.d07.destination-ni-e",
       "kind": "short-answer",
@@ -993,6 +1091,52 @@
       "acceptedAnswers": [
         "Un amigo viene a la estación."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d07.reading.01.1",
+      "itemId": "pat.n5.d07.destination-ni-e",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.destination-ni-e.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué camino sigue? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "えきまでまっすぐあるきます。こうさてんでみぎにまがります。かいさつぐちからでんしゃにのります。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "えきまでまっすぐあるいて、こうさてんでみぎにまがります。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: えきまでまっすぐあるいて、こうさてんでみぎにまがります。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d07.reading.01",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d07.reading.01.2",
+      "itemId": "pat.n5.d07.destination-ni-e",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.destination-ni-e.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Por dónde sube al tren? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "えきまでまっすぐあるきます。こうさてんでみぎにまがります。かいさつぐちからでんしゃにのります。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "かいさつぐちからでんしゃにのります。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: かいさつぐちからでんしゃにのります。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d07.reading.01",
       "payloadLoading": "deferred"
     }
   ],
@@ -1834,6 +1978,110 @@
       }
     },
     {
+      "id": "obj.word.n5.d07.g2.01.hashi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.g2.01.hashi",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d07.g2.01.hashi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d07.g2.01.hashi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.g2.01.hashi.written-form-production",
+      "itemId": "word.n5.d07.g2.01.hashi",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.g2.01.hashi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 橋 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.g2.08.michijun.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.g2.08.michijun",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d07.g2.08.michijun."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d07.g2.08.michijun."
+        },
+        {
+          "objectiveId": "obj.kana.ju.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ju antes de word.n5.d07.g2.08.michijun."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d07.g2.08.michijun."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.g2.08.michijun.written-form-production",
+      "itemId": "word.n5.d07.g2.08.michijun",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.g2.08.michijun.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 道順 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d07.destination-ni-e.written-structure-retrieval",
       "itemId": "pat.n5.d07.destination-ni-e",
       "unitId": "ud.n5.d07.movement-stations",
@@ -1974,6 +2222,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d07.destination-ni-e.inferential-comprehension",
+      "itemId": "pat.n5.d07.destination-ni-e",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d07.destination-ni-e.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Lugar に／へ 行きます antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d07.destination-ni-e.listening-comprehension",
       "itemId": "pat.n5.d07.destination-ni-e",
       "unitId": "ud.n5.d07.movement-stations",
@@ -2011,7 +2279,9 @@
           "Fuente declarada para 来る; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 帰る; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 出る; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 入る; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 入る; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 橋; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 道順; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -2032,12 +2302,14 @@
         "paragraphs": [
           "Verbo de movimiento; se elige la lectura いく para el uso cotidiano de ir a un destino.",
           "La forma de diccionario es 来る y se lee くる.",
-          "Indica regresar al lugar de referencia, normalmente el hogar."
+          "Indica regresar al lugar de referencia, normalmente el hogar.",
+          "El lugar que se deja puede marcarse con を en este uso de movimiento."
         ],
         "itemIds": [
           "word.n5.d07.iku",
           "word.n5.d07.kuru",
-          "word.n5.d07.kaeru"
+          "word.n5.d07.kaeru",
+          "word.n5.d07.deru"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d07.iku.lexical-meaning-retrieval",
@@ -2050,7 +2322,11 @@
           "obj.word.n5.d07.kuru.listening-comprehension",
           "obj.word.n5.d07.kaeru.lexical-meaning-retrieval",
           "obj.word.n5.d07.kaeru.written-form-production",
-          "obj.word.n5.d07.kaeru.listening-comprehension"
+          "obj.word.n5.d07.kaeru.listening-comprehension",
+          "obj.word.n5.d07.deru.lexical-meaning-retrieval",
+          "obj.word.n5.d07.deru.written-form-production",
+          "obj.word.n5.d07.deru.kana-structure-retrieval",
+          "obj.word.n5.d07.deru.listening-comprehension"
         ],
         "examples": [
           {
@@ -2085,32 +2361,7 @@
               "へ",
               "帰ります。"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d07.l01.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "El lugar que se deja puede marcarse con を en este uso de movimiento.",
-          "Se usa la lectura はいる para el verbo 入る."
-        ],
-        "itemIds": [
-          "word.n5.d07.deru",
-          "word.n5.d07.hairu"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d07.deru.lexical-meaning-retrieval",
-          "obj.word.n5.d07.deru.written-form-production",
-          "obj.word.n5.d07.deru.kana-structure-retrieval",
-          "obj.word.n5.d07.deru.listening-comprehension",
-          "obj.word.n5.d07.hairu.lexical-meaning-retrieval",
-          "obj.word.n5.d07.hairu.written-form-production",
-          "obj.word.n5.d07.hairu.kana-structure-retrieval",
-          "obj.word.n5.d07.hairu.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d07.deru.1",
             "itemId": "word.n5.d07.deru",
@@ -2121,7 +2372,34 @@
               "を",
               "出ます。"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d07.l01.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Se usa la lectura はいる para el verbo 入る.",
+          "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d07.hairu",
+          "word.n5.d07.g2.01.hashi",
+          "word.n5.d07.g2.08.michijun"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d07.hairu.lexical-meaning-retrieval",
+          "obj.word.n5.d07.hairu.written-form-production",
+          "obj.word.n5.d07.hairu.kana-structure-retrieval",
+          "obj.word.n5.d07.hairu.listening-comprehension",
+          "obj.word.n5.d07.g2.01.hashi.lexical-meaning-retrieval",
+          "obj.word.n5.d07.g2.01.hashi.written-form-production",
+          "obj.word.n5.d07.g2.08.michijun.lexical-meaning-retrieval",
+          "obj.word.n5.d07.g2.08.michijun.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d07.hairu.1",
             "itemId": "word.n5.d07.hairu",
@@ -2131,6 +2409,26 @@
               "家",
               "に",
               "入ります。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.g2.01.hashi.1",
+            "itemId": "word.n5.d07.g2.01.hashi",
+            "context": "橋です。",
+            "note": "Es puente.",
+            "segments": [
+              "橋",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.g2.08.michijun.1",
+            "itemId": "word.n5.d07.g2.08.michijun",
+            "context": "道順です。",
+            "note": "Es ruta; indicaciones.",
+            "segments": [
+              "道順",
+              "です。"
             ]
           }
         ]
@@ -2148,7 +2446,8 @@
           "pat.n5.d07.destination-ni-e"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d07.destination-ni-e.written-structure-retrieval"
+          "obj.pat.n5.d07.destination-ni-e.written-structure-retrieval",
+          "obj.pat.n5.d07.destination-ni-e.inferential-comprehension"
         ],
         "examples": [
           {

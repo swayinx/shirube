@@ -104,6 +104,44 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.g2.03.satou",
+      "form": "砂糖",
+      "reading": "さとう",
+      "meaning": "azúcar",
+      "meanings": [
+        "azúcar"
+      ],
+      "forms": [
+        "さとう"
+      ],
+      "context": "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1291600 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.g2.07.yaoya",
+      "form": "八百屋",
+      "reading": "やおや",
+      "meaning": "verdulería",
+      "meanings": [
+        "verdulería"
+      ],
+      "forms": [
+        "やおや"
+      ],
+      "context": "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1476960 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -881,6 +919,66 @@
         "huevo"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.03.satou.meaning.isolated",
+      "itemId": "word.n5.d05.g2.03.satou",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.03.satou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 砂糖.",
+      "stimulus": "砂糖",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.03.satou.form.gloss",
+      "itemId": "word.n5.d05.g2.03.satou",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.03.satou.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "azúcar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.07.yaoya.meaning.isolated",
+      "itemId": "word.n5.d05.g2.07.yaoya",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.07.yaoya.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 八百屋.",
+      "stimulus": "八百屋",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.07.yaoya.form.gloss",
+      "itemId": "word.n5.d05.g2.07.yaoya",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.07.yaoya.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "verdulería",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1377,6 +1475,104 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.03.satou.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.g2.03.satou",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d05.g2.03.satou."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d05.g2.03.satou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d05.g2.03.satou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.03.satou.written-form-production",
+      "itemId": "word.n5.d05.g2.03.satou",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.g2.03.satou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 砂糖 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.07.yaoya.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.g2.07.yaoya",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d05.g2.07.yaoya."
+        },
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d05.g2.07.yaoya."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.07.yaoya.written-form-production",
+      "itemId": "word.n5.d05.g2.07.yaoya",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.g2.07.yaoya.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 八百屋 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1396,7 +1592,9 @@
           "Fuente declarada para 牛肉; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 鶏肉; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 魚; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 卵; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 卵; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 砂糖; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 八百屋; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1408,12 +1606,14 @@
         "paragraphs": [
           "Nombre general de carne; se especifica el animal en 牛肉, 豚肉 y 鶏肉.",
           "Carne de vacuno; palabra de menú y tienda.",
-          "Carne de pollo; 鶏 se lee とり en esta palabra."
+          "Carne de pollo; 鶏 se lee とり en esta palabra.",
+          "Pez o pescado según contexto; aquí se usa como alimento."
         ],
         "itemIds": [
           "word.n5.d05.niku",
           "word.n5.d05.gyuuniku",
-          "word.n5.d05.toriniku"
+          "word.n5.d05.toriniku",
+          "word.n5.d05.sakana"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d05.niku.lexical-meaning-retrieval",
@@ -1426,7 +1626,11 @@
           "obj.word.n5.d05.gyuuniku.listening-comprehension",
           "obj.word.n5.d05.toriniku.lexical-meaning-retrieval",
           "obj.word.n5.d05.toriniku.written-form-production",
-          "obj.word.n5.d05.toriniku.listening-comprehension"
+          "obj.word.n5.d05.toriniku.listening-comprehension",
+          "obj.word.n5.d05.sakana.lexical-meaning-retrieval",
+          "obj.word.n5.d05.sakana.written-form-production",
+          "obj.word.n5.d05.sakana.kana-structure-retrieval",
+          "obj.word.n5.d05.sakana.listening-comprehension"
         ],
         "examples": [
           {
@@ -1455,32 +1659,7 @@
             "segments": [
               "鶏肉"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d05.l04.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Pez o pescado según contexto; aquí se usa como alimento.",
-          "Huevo como alimento; no se enseña aquí la lectura alternativa 玉子."
-        ],
-        "itemIds": [
-          "word.n5.d05.sakana",
-          "word.n5.d05.tamago"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d05.sakana.lexical-meaning-retrieval",
-          "obj.word.n5.d05.sakana.written-form-production",
-          "obj.word.n5.d05.sakana.kana-structure-retrieval",
-          "obj.word.n5.d05.sakana.listening-comprehension",
-          "obj.word.n5.d05.tamago.lexical-meaning-retrieval",
-          "obj.word.n5.d05.tamago.written-form-production",
-          "obj.word.n5.d05.tamago.kana-structure-retrieval",
-          "obj.word.n5.d05.tamago.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d05.sakana.1",
             "itemId": "word.n5.d05.sakana",
@@ -1489,7 +1668,34 @@
             "segments": [
               "魚"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d05.l04.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Huevo como alimento; no se enseña aquí la lectura alternativa 玉子.",
+          "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d05.tamago",
+          "word.n5.d05.g2.03.satou",
+          "word.n5.d05.g2.07.yaoya"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.tamago.lexical-meaning-retrieval",
+          "obj.word.n5.d05.tamago.written-form-production",
+          "obj.word.n5.d05.tamago.kana-structure-retrieval",
+          "obj.word.n5.d05.tamago.listening-comprehension",
+          "obj.word.n5.d05.g2.03.satou.lexical-meaning-retrieval",
+          "obj.word.n5.d05.g2.03.satou.written-form-production",
+          "obj.word.n5.d05.g2.07.yaoya.lexical-meaning-retrieval",
+          "obj.word.n5.d05.g2.07.yaoya.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d05.tamago.1",
             "itemId": "word.n5.d05.tamago",
@@ -1497,6 +1703,26 @@
             "note": "huevo",
             "segments": [
               "卵"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.g2.03.satou.1",
+            "itemId": "word.n5.d05.g2.03.satou",
+            "context": "砂糖です。",
+            "note": "Es azúcar.",
+            "segments": [
+              "砂糖",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.g2.07.yaoya.1",
+            "itemId": "word.n5.d05.g2.07.yaoya",
+            "context": "八百屋です。",
+            "note": "Es verdulería.",
+            "segments": [
+              "八百屋",
+              "です。"
             ]
           }
         ]

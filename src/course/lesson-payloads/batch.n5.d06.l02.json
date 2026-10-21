@@ -100,6 +100,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.g2.02.maiban",
+      "form": "毎晩",
+      "reading": "まいばん",
+      "meaning": "cada noche",
+      "meanings": [
+        "cada noche"
+      ],
+      "forms": [
+        "まいばん"
+      ],
+      "context": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1524730 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -927,6 +946,36 @@
         "Los jueves tengo universidad."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.02.maiban.meaning.isolated",
+      "itemId": "word.n5.d06.g2.02.maiban",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.02.maiban.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 毎晩.",
+      "stimulus": "毎晩",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.02.maiban.form.gloss",
+      "itemId": "word.n5.d06.g2.02.maiban",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.02.maiban.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cada noche",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1617,6 +1666,64 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.02.maiban.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.g2.02.maiban",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d06.g2.02.maiban."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d06.g2.02.maiban."
+        },
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n5.d06.g2.02.maiban."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d06.g2.02.maiban."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.02.maiban.written-form-production",
+      "itemId": "word.n5.d06.g2.02.maiban",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.g2.02.maiban.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 毎晩 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1636,7 +1743,8 @@
           "Fuente declarada para 月曜日; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 火曜日; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 金曜日; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 木曜日; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 木曜日; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 毎晩; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1708,11 +1816,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Día de la semana; no debe confundirse 金曜日 con 金 como dinero fuera de contexto.",
-          "Día de la semana; 曜日 completa el nombre del día."
+          "Día de la semana; 曜日 completa el nombre del día.",
+          "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d06.kinyoubi",
-          "word.n5.d06.mokuyoubi"
+          "word.n5.d06.mokuyoubi",
+          "word.n5.d06.g2.02.maiban"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d06.kinyoubi.lexical-meaning-retrieval",
@@ -1722,7 +1832,9 @@
           "obj.word.n5.d06.mokuyoubi.lexical-meaning-retrieval",
           "obj.word.n5.d06.mokuyoubi.written-form-production",
           "obj.word.n5.d06.mokuyoubi.kana-structure-retrieval",
-          "obj.word.n5.d06.mokuyoubi.listening-comprehension"
+          "obj.word.n5.d06.mokuyoubi.listening-comprehension",
+          "obj.word.n5.d06.g2.02.maiban.lexical-meaning-retrieval",
+          "obj.word.n5.d06.g2.02.maiban.written-form-production"
         ],
         "examples": [
           {
@@ -1743,6 +1855,16 @@
             "segments": [
               "木曜日",
               "は大学です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.g2.02.maiban.1",
+            "itemId": "word.n5.d06.g2.02.maiban",
+            "context": "毎晩です。",
+            "note": "Es cada noche.",
+            "segments": [
+              "毎晩",
+              "です。"
             ]
           }
         ]

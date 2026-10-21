@@ -100,6 +100,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.g2.06.hantaigawa",
+      "form": "反対側",
+      "reading": "はんたいがわ",
+      "meaning": "lado opuesto",
+      "meanings": [
+        "lado opuesto"
+      ],
+      "forms": [
+        "はんたいがわ"
+      ],
+      "context": "Término cotidiano del tema comparación, direcciones y lectura integrada; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1480720 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -927,6 +946,36 @@
         "Hablo sobre un país."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.g2.06.hantaigawa.meaning.isolated",
+      "itemId": "word.n5.d12.g2.06.hantaigawa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.06.hantaigawa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 反対側.",
+      "stimulus": "反対側",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.g2.06.hantaigawa.form.gloss",
+      "itemId": "word.n5.d12.g2.06.hantaigawa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.06.hantaigawa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "lado opuesto",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1449,6 +1498,76 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d12.g2.06.hantaigawa.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.g2.06.hantaigawa",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d12.g2.06.hantaigawa."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d12.g2.06.hantaigawa."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d12.g2.06.hantaigawa."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d12.g2.06.hantaigawa."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d12.g2.06.hantaigawa."
+        },
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wa antes de word.n5.d12.g2.06.hantaigawa."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.g2.06.hantaigawa.written-form-production",
+      "itemId": "word.n5.d12.g2.06.hantaigawa",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.g2.06.hantaigawa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 反対側 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1468,7 +1587,8 @@
           "Fuente declarada para 南; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 東; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 西; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 国; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 国; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 反対側; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1543,11 +1663,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Dirección cardinal usada para indicar un destino.",
-          "Se refiere a un país como territorio o entidad."
+          "Se refiere a un país como territorio o entidad.",
+          "Término cotidiano del tema comparación, direcciones y lectura integrada; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d12.nishi",
-          "word.n5.d12.kuni"
+          "word.n5.d12.kuni",
+          "word.n5.d12.g2.06.hantaigawa"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d12.nishi.lexical-meaning-retrieval",
@@ -1557,7 +1679,9 @@
           "obj.word.n5.d12.kuni.lexical-meaning-retrieval",
           "obj.word.n5.d12.kuni.written-form-production",
           "obj.word.n5.d12.kuni.kana-structure-retrieval",
-          "obj.word.n5.d12.kuni.listening-comprehension"
+          "obj.word.n5.d12.kuni.listening-comprehension",
+          "obj.word.n5.d12.g2.06.hantaigawa.lexical-meaning-retrieval",
+          "obj.word.n5.d12.g2.06.hantaigawa.written-form-production"
         ],
         "examples": [
           {
@@ -1580,6 +1704,16 @@
               "国",
               "について",
               "話します。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.g2.06.hantaigawa.1",
+            "itemId": "word.n5.d12.g2.06.hantaigawa",
+            "context": "反対側です。",
+            "note": "Es lado opuesto.",
+            "segments": [
+              "反対側",
+              "です。"
             ]
           }
         ]

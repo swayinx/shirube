@@ -106,6 +106,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.g2.01.genkan",
+      "form": "玄関",
+      "reading": "げんかん",
+      "meaning": "entrada de casa",
+      "meanings": [
+        "entrada de casa"
+      ],
+      "forms": [
+        "げんかん"
+      ],
+      "context": "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1263400 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -723,6 +742,36 @@
         "gato"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.01.genkan.meaning.isolated",
+      "itemId": "word.n5.d02.g2.01.genkan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.01.genkan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 玄関.",
+      "stimulus": "玄関",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.01.genkan.form.gloss",
+      "itemId": "word.n5.d02.g2.01.genkan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.01.genkan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "entrada de casa",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1105,6 +1154,58 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d02.g2.01.genkan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.g2.01.genkan",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n5.d02.g2.01.genkan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d02.g2.01.genkan."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d02.g2.01.genkan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.g2.01.genkan.written-form-production",
+      "itemId": "word.n5.d02.g2.01.genkan",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.g2.01.genkan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 玄関 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1124,7 +1225,8 @@
           "Fuente declarada para 部屋; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 物; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 本; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 猫; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 猫; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 玄関; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1191,11 +1293,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Se presenta la grafía 本 para el significado de ほん ya conocido.",
-          "Nombra un gato; se puede usar como referente animado con いる."
+          "Nombra un gato; se puede usar como referente animado con いる.",
+          "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d02.hon",
-          "word.n5.d02.neko"
+          "word.n5.d02.neko",
+          "word.n5.d02.g2.01.genkan"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d02.hon.lexical-meaning-retrieval",
@@ -1203,7 +1307,9 @@
           "obj.word.n5.d02.hon.listening-comprehension",
           "obj.word.n5.d02.neko.lexical-meaning-retrieval",
           "obj.word.n5.d02.neko.written-form-production",
-          "obj.word.n5.d02.neko.listening-comprehension"
+          "obj.word.n5.d02.neko.listening-comprehension",
+          "obj.word.n5.d02.g2.01.genkan.lexical-meaning-retrieval",
+          "obj.word.n5.d02.g2.01.genkan.written-form-production"
         ],
         "examples": [
           {
@@ -1222,6 +1328,16 @@
             "note": "gato",
             "segments": [
               "猫"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.g2.01.genkan.1",
+            "itemId": "word.n5.d02.g2.01.genkan",
+            "context": "玄関です。",
+            "note": "Es entrada de casa.",
+            "segments": [
+              "玄関",
+              "です。"
             ]
           }
         ]

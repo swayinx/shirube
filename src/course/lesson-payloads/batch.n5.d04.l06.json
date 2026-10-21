@@ -95,6 +95,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d04.g2.04.wakai",
+      "form": "若い",
+      "reading": "わかい",
+      "meaning": "joven",
+      "meanings": [
+        "joven"
+      ],
+      "forms": [
+        "わかい"
+      ],
+      "context": "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1324300 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -653,6 +672,36 @@
         "Esto es amargo."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.04.wakai.meaning.isolated",
+      "itemId": "word.n5.d04.g2.04.wakai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.04.wakai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 若い.",
+      "stimulus": "若い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.04.wakai.form.gloss",
+      "itemId": "word.n5.d04.g2.04.wakai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.04.wakai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "joven",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1075,6 +1124,58 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.04.wakai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.g2.04.wakai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wa antes de word.n5.d04.g2.04.wakai."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d04.g2.04.wakai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.g2.04.wakai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.04.wakai.written-form-production",
+      "itemId": "word.n5.d04.g2.04.wakai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.g2.04.wakai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 若い antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1094,7 +1195,8 @@
           "Fuente declarada para まずい; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 甘い; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 辛い; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 苦い; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 苦い; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 若い; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1169,11 +1271,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
-          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto."
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d04.karai",
-          "word.n5.d04.nigai"
+          "word.n5.d04.nigai",
+          "word.n5.d04.g2.04.wakai"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d04.karai.lexical-meaning-retrieval",
@@ -1181,7 +1285,9 @@
           "obj.word.n5.d04.karai.listening-comprehension",
           "obj.word.n5.d04.nigai.lexical-meaning-retrieval",
           "obj.word.n5.d04.nigai.written-form-production",
-          "obj.word.n5.d04.nigai.listening-comprehension"
+          "obj.word.n5.d04.nigai.listening-comprehension",
+          "obj.word.n5.d04.g2.04.wakai.lexical-meaning-retrieval",
+          "obj.word.n5.d04.g2.04.wakai.written-form-production"
         ],
         "examples": [
           {
@@ -1206,6 +1312,16 @@
               "は",
               "苦い",
               "です"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d04.g2.04.wakai.1",
+            "itemId": "word.n5.d04.g2.04.wakai",
+            "context": "若いです。",
+            "note": "Es joven.",
+            "segments": [
+              "若い",
+              "です。"
             ]
           }
         ]

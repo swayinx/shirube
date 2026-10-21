@@ -108,6 +108,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.g2.05.senmenjo",
+      "form": "洗面所",
+      "reading": "せんめんじょ",
+      "meaning": "lavabo",
+      "meanings": [
+        "lavabo"
+      ],
+      "forms": [
+        "せんめんじょ"
+      ],
+      "context": "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1391070 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -673,6 +692,36 @@
         "aula"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.05.senmenjo.meaning.isolated",
+      "itemId": "word.n5.d02.g2.05.senmenjo",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.05.senmenjo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 洗面所.",
+      "stimulus": "洗面所",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.05.senmenjo.form.gloss",
+      "itemId": "word.n5.d02.g2.05.senmenjo",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.05.senmenjo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "lavabo",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1023,6 +1072,64 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d02.g2.05.senmenjo.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.g2.05.senmenjo",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n5.d02.g2.05.senmenjo."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d02.g2.05.senmenjo."
+        },
+        {
+          "objectiveId": "obj.kana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.me antes de word.n5.d02.g2.05.senmenjo."
+        },
+        {
+          "objectiveId": "obj.kana.jo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.jo antes de word.n5.d02.g2.05.senmenjo."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.g2.05.senmenjo.written-form-production",
+      "itemId": "word.n5.d02.g2.05.senmenjo",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.g2.05.senmenjo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 洗面所 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1042,7 +1149,8 @@
           "Fuente declarada para 所; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 店; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 駅; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 教室; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 教室; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 洗面所; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1108,11 +1216,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Nombra una estación, un punto frecuente para preguntar por dirección.",
-          "Nombra un aula o salón de clase."
+          "Nombra un aula o salón de clase.",
+          "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d02.eki",
-          "word.n5.d02.kyoushitsu"
+          "word.n5.d02.kyoushitsu",
+          "word.n5.d02.g2.05.senmenjo"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d02.eki.lexical-meaning-retrieval",
@@ -1120,7 +1230,9 @@
           "obj.word.n5.d02.eki.listening-comprehension",
           "obj.word.n5.d02.kyoushitsu.lexical-meaning-retrieval",
           "obj.word.n5.d02.kyoushitsu.written-form-production",
-          "obj.word.n5.d02.kyoushitsu.listening-comprehension"
+          "obj.word.n5.d02.kyoushitsu.listening-comprehension",
+          "obj.word.n5.d02.g2.05.senmenjo.lexical-meaning-retrieval",
+          "obj.word.n5.d02.g2.05.senmenjo.written-form-production"
         ],
         "examples": [
           {
@@ -1139,6 +1251,16 @@
             "note": "aula",
             "segments": [
               "教室"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.g2.05.senmenjo.1",
+            "itemId": "word.n5.d02.g2.05.senmenjo",
+            "context": "洗面所です。",
+            "note": "Es lavabo.",
+            "segments": [
+              "洗面所",
+              "です。"
             ]
           }
         ]

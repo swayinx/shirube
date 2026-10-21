@@ -119,6 +119,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d08.g2.07.suna",
+      "form": "砂",
+      "reading": "すな",
+      "meaning": "arena",
+      "meanings": [
+        "arena"
+      ],
+      "forms": [
+        "すな"
+      ],
+      "context": "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1291500 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -840,6 +859,36 @@
       "acceptedAnswers": [
         "Este color es bonito."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.g2.07.suna.meaning.isolated",
+      "itemId": "word.n5.d08.g2.07.suna",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d08.g2.07.suna.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 砂.",
+      "stimulus": "砂",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.g2.07.suna.form.gloss",
+      "itemId": "word.n5.d08.g2.07.suna",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d08.g2.07.suna.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "arena",
       "payloadLoading": "deferred"
     }
   ],
@@ -1613,6 +1662,52 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d08.g2.07.suna.lexical-meaning-retrieval",
+      "itemId": "word.n5.d08.g2.07.suna",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d08.g2.07.suna."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d08.g2.07.suna."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d08.g2.07.suna.written-form-production",
+      "itemId": "word.n5.d08.g2.07.suna",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d08.g2.07.suna.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 砂 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1633,7 +1728,8 @@
           "Fuente declarada para 赤い; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 青い; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 緑; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 色; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 色; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 砂; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1645,12 +1741,14 @@
         "paragraphs": [
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico."
         ],
         "itemIds": [
           "word.n5.d08.shiroi",
           "word.n5.d08.kuroi",
-          "word.n5.d08.akai"
+          "word.n5.d08.akai",
+          "word.n5.d08.aoi"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d08.shiroi.lexical-meaning-retrieval",
@@ -1662,7 +1760,10 @@
           "obj.word.n5.d08.kuroi.listening-comprehension",
           "obj.word.n5.d08.akai.lexical-meaning-retrieval",
           "obj.word.n5.d08.akai.written-form-production",
-          "obj.word.n5.d08.akai.listening-comprehension"
+          "obj.word.n5.d08.akai.listening-comprehension",
+          "obj.word.n5.d08.aoi.lexical-meaning-retrieval",
+          "obj.word.n5.d08.aoi.written-form-production",
+          "obj.word.n5.d08.aoi.listening-comprehension"
         ],
         "examples": [
           {
@@ -1701,35 +1802,7 @@
               "が",
               "あります。"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d08.l05.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico."
-        ],
-        "itemIds": [
-          "word.n5.d08.aoi",
-          "word.n5.d08.midori",
-          "word.n5.d08.iro"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d08.aoi.lexical-meaning-retrieval",
-          "obj.word.n5.d08.aoi.written-form-production",
-          "obj.word.n5.d08.aoi.listening-comprehension",
-          "obj.word.n5.d08.midori.lexical-meaning-retrieval",
-          "obj.word.n5.d08.midori.written-form-production",
-          "obj.word.n5.d08.midori.listening-comprehension",
-          "obj.word.n5.d08.iro.lexical-meaning-retrieval",
-          "obj.word.n5.d08.iro.written-form-production",
-          "obj.word.n5.d08.iro.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d08.aoi.1",
             "itemId": "word.n5.d08.aoi",
@@ -1740,7 +1813,34 @@
               "空",
               "です。"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d08.l05.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d08.midori",
+          "word.n5.d08.iro",
+          "word.n5.d08.g2.07.suna"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d08.midori.lexical-meaning-retrieval",
+          "obj.word.n5.d08.midori.written-form-production",
+          "obj.word.n5.d08.midori.listening-comprehension",
+          "obj.word.n5.d08.iro.lexical-meaning-retrieval",
+          "obj.word.n5.d08.iro.written-form-production",
+          "obj.word.n5.d08.iro.listening-comprehension",
+          "obj.word.n5.d08.g2.07.suna.lexical-meaning-retrieval",
+          "obj.word.n5.d08.g2.07.suna.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d08.midori.1",
             "itemId": "word.n5.d08.midori",
@@ -1763,6 +1863,16 @@
               "色",
               "は",
               "きれい",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d08.g2.07.suna.1",
+            "itemId": "word.n5.d08.g2.07.suna",
+            "context": "砂です。",
+            "note": "Es arena.",
+            "segments": [
+              "砂",
               "です。"
             ]
           }

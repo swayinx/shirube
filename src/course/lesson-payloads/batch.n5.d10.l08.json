@@ -100,6 +100,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d10.g2.08.kaiga",
+      "form": "絵画",
+      "reading": "かいが",
+      "meaning": "pintura",
+      "meanings": [
+        "pintura"
+      ],
+      "forms": [
+        "かいが"
+      ],
+      "context": "Término cotidiano del tema gustos, preferencias, deseos y habilidades; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1202300 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -872,6 +891,36 @@
       "acceptedAnswers": [
         "Escribo una redacción en la escuela."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.08.kaiga.meaning.isolated",
+      "itemId": "word.n5.d10.g2.08.kaiga",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.08.kaiga.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 絵画.",
+      "stimulus": "絵画",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.08.kaiga.form.gloss",
+      "itemId": "word.n5.d10.g2.08.kaiga",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.08.kaiga.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "pintura",
       "payloadLoading": "deferred"
     }
   ],
@@ -1801,6 +1850,58 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d10.g2.08.kaiga.lexical-meaning-retrieval",
+      "itemId": "word.n5.d10.g2.08.kaiga",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d10.g2.08.kaiga."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d10.g2.08.kaiga."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d10.g2.08.kaiga."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d10.g2.08.kaiga.written-form-production",
+      "itemId": "word.n5.d10.g2.08.kaiga",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d10.g2.08.kaiga.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 絵画 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1820,7 +1921,8 @@
           "Fuente declarada para 高校生; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 高校; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 絵; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 作文; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 作文; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 絵画; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1897,11 +1999,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
-          "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT."
+          "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
+          "Término cotidiano del tema gustos, preferencias, deseos y habilidades; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d10.e",
-          "word.n5.d10.sakubun"
+          "word.n5.d10.sakubun",
+          "word.n5.d10.g2.08.kaiga"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d10.e.lexical-meaning-retrieval",
@@ -1910,7 +2014,9 @@
           "obj.word.n5.d10.e.listening-comprehension",
           "obj.word.n5.d10.sakubun.lexical-meaning-retrieval",
           "obj.word.n5.d10.sakubun.written-form-production",
-          "obj.word.n5.d10.sakubun.listening-comprehension"
+          "obj.word.n5.d10.sakubun.listening-comprehension",
+          "obj.word.n5.d10.g2.08.kaiga.lexical-meaning-retrieval",
+          "obj.word.n5.d10.g2.08.kaiga.written-form-production"
         ],
         "examples": [
           {
@@ -1935,6 +2041,16 @@
               "作文",
               "を",
               "書きます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d10.g2.08.kaiga.1",
+            "itemId": "word.n5.d10.g2.08.kaiga",
+            "context": "絵画です。",
+            "note": "Es pintura.",
+            "segments": [
+              "絵画",
+              "です。"
             ]
           }
         ]

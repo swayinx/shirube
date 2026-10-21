@@ -102,6 +102,44 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d04.g2.02.tsuyoi",
+      "form": "強い",
+      "reading": "つよい",
+      "meaning": "fuerte",
+      "meanings": [
+        "fuerte"
+      ],
+      "forms": [
+        "つよい"
+      ],
+      "context": "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1236070 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d04.g2.08.yasashii",
+      "form": "優しい",
+      "reading": "やさしい",
+      "meaning": "amable",
+      "meanings": [
+        "amable"
+      ],
+      "forms": [
+        "やさしい"
+      ],
+      "context": "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1539040 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -661,6 +699,66 @@
         "Esto es ligero."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.02.tsuyoi.meaning.isolated",
+      "itemId": "word.n5.d04.g2.02.tsuyoi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.02.tsuyoi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 強い.",
+      "stimulus": "強い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.02.tsuyoi.form.gloss",
+      "itemId": "word.n5.d04.g2.02.tsuyoi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.02.tsuyoi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "fuerte",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.08.yasashii.meaning.isolated",
+      "itemId": "word.n5.d04.g2.08.yasashii",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.08.yasashii.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 優しい.",
+      "stimulus": "優しい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.08.yasashii.form.gloss",
+      "itemId": "word.n5.d04.g2.08.yasashii",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.08.yasashii.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "amable",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1107,6 +1205,116 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.02.tsuyoi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.g2.02.tsuyoi",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d04.g2.02.tsuyoi."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d04.g2.02.tsuyoi."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.g2.02.tsuyoi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.02.tsuyoi.written-form-production",
+      "itemId": "word.n5.d04.g2.02.tsuyoi",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.g2.02.tsuyoi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 強い antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.08.yasashii.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.g2.08.yasashii",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d04.g2.08.yasashii."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d04.g2.08.yasashii."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d04.g2.08.yasashii."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.g2.08.yasashii."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.08.yasashii.written-form-production",
+      "itemId": "word.n5.d04.g2.08.yasashii",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.g2.08.yasashii.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 優しい antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1126,7 +1334,9 @@
           "Fuente declarada para 新しい; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 古い; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 重い; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 軽い; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 軽い; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 強い; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 優しい; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1138,12 +1348,14 @@
         "paragraphs": [
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto."
         ],
         "itemIds": [
           "word.n5.d04.yasui",
           "word.n5.d04.atarashii",
-          "word.n5.d04.furui"
+          "word.n5.d04.furui",
+          "word.n5.d04.omoi"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d04.yasui.lexical-meaning-retrieval",
@@ -1154,7 +1366,10 @@
           "obj.word.n5.d04.atarashii.listening-comprehension",
           "obj.word.n5.d04.furui.lexical-meaning-retrieval",
           "obj.word.n5.d04.furui.written-form-production",
-          "obj.word.n5.d04.furui.listening-comprehension"
+          "obj.word.n5.d04.furui.listening-comprehension",
+          "obj.word.n5.d04.omoi.lexical-meaning-retrieval",
+          "obj.word.n5.d04.omoi.written-form-production",
+          "obj.word.n5.d04.omoi.listening-comprehension"
         ],
         "examples": [
           {
@@ -1194,30 +1409,7 @@
               "古い",
               "です"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d04.l03.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
-          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto."
-        ],
-        "itemIds": [
-          "word.n5.d04.omoi",
-          "word.n5.d04.karui"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d04.omoi.lexical-meaning-retrieval",
-          "obj.word.n5.d04.omoi.written-form-production",
-          "obj.word.n5.d04.omoi.listening-comprehension",
-          "obj.word.n5.d04.karui.lexical-meaning-retrieval",
-          "obj.word.n5.d04.karui.written-form-production",
-          "obj.word.n5.d04.karui.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d04.omoi.1",
             "itemId": "word.n5.d04.omoi",
@@ -1229,7 +1421,33 @@
               "重い",
               "です"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d04.l03.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d04.karui",
+          "word.n5.d04.g2.02.tsuyoi",
+          "word.n5.d04.g2.08.yasashii"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d04.karui.lexical-meaning-retrieval",
+          "obj.word.n5.d04.karui.written-form-production",
+          "obj.word.n5.d04.karui.listening-comprehension",
+          "obj.word.n5.d04.g2.02.tsuyoi.lexical-meaning-retrieval",
+          "obj.word.n5.d04.g2.02.tsuyoi.written-form-production",
+          "obj.word.n5.d04.g2.08.yasashii.lexical-meaning-retrieval",
+          "obj.word.n5.d04.g2.08.yasashii.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d04.karui.1",
             "itemId": "word.n5.d04.karui",
@@ -1240,6 +1458,26 @@
               "は",
               "軽い",
               "です"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d04.g2.02.tsuyoi.1",
+            "itemId": "word.n5.d04.g2.02.tsuyoi",
+            "context": "強いです。",
+            "note": "Es fuerte.",
+            "segments": [
+              "強い",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d04.g2.08.yasashii.1",
+            "itemId": "word.n5.d04.g2.08.yasashii",
+            "context": "優しいです。",
+            "note": "Es amable.",
+            "segments": [
+              "優しい",
+              "です。"
             ]
           }
         ]

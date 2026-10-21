@@ -146,6 +146,8 @@ export const mediaResources: CourseMedia[] = compactCatalog.resources.map(resour
     license,
   };
 });
+const mediaById = new Map<string, CourseMedia>(mediaResources.map(resource => [resource.id, resource] as const));
+const findMedia = (id: string) => mediaById.get(id) ?? mediaResources.find(resource => resource.id === id);
 
 /** Candidatos declarados para enseñanza de un ítem; conserva los planned para que la UI explique la falta de audio. */
 export function teachingAudioForItem(itemId: string): CourseMedia[] {
@@ -153,7 +155,7 @@ export function teachingAudioForItem(itemId: string): CourseMedia[] {
 }
 
 export function mediaFor(id: string): CourseMedia {
-  const media = mediaResources.find(resource => resource.id === id);
+  const media = findMedia(id);
   if (!media) throw new RangeError(`Unknown course media: ${id}`);
   return media;
 }
@@ -169,7 +171,7 @@ export function listeningPurposeFor(media: CourseMedia): Extract<MediaPurpose, '
 /** Contrato común para elegibilidad y UI; una pregunta no se responde sin audio usable. */
 export function listeningPracticeUsable(id: string | undefined, access: MediaAccess): { usable: boolean; reasons: string[] } {
   if (!id) return { usable: false, reasons: ['falta una referencia de audio'] };
-  const media = mediaResources.find(resource => resource.id === id);
+  const media = findMedia(id);
   if (!media) return { usable: false, reasons: ['el audio no está disponible en el runtime'] };
   const purpose = listeningPurposeFor(media);
   if (!purpose) return { usable: false, reasons: ['el medio no declara un propósito de escucha'] };

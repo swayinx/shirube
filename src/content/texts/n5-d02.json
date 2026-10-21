@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "domainId": "d02-demostrativos-existencia",
+  "batchId": "d02-demostrativos-existencia",
+  "level": "N5",
+  "passages": [
+    {
+      "id": "text.n5.d02.reading.01",
+      "kind": "reading",
+      "lessonId": "batch.n5.d02.l04",
+      "itemId": "pat.n5.d02.position-nouns",
+      "genre": "descripción de una habitación",
+      "editorialIds": [
+        "N5.26.1",
+        "N5.04.3",
+        "N5.04.4",
+        "N5.04.5",
+        "N5.11.5",
+        "N5.11.6",
+        "N5.12.3",
+        "N5.12.5"
+      ],
+      "body": "かばんはつくえのしたです。ほんはつくえのうえです。いすはつくえのまえです。",
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+      },
+      "tasks": [
+        {
+          "id": "text.task.n5.d02.reading.01.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Dónde está el bolso? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "かばんはつくえのしたです。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: かばんはつくえのしたです。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        },
+        {
+          "id": "text.task.n5.d02.reading.01.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué dos objetos localiza el texto? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "ほんはつくえのうえで、いすはつくえのまえです。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: ほんはつくえのうえで、いすはつくえのまえです。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text.n5.d02.reading.02",
+      "kind": "reading",
+      "lessonId": "batch.n5.d02.l08",
+      "itemId": "pat.n5.d02.aru-iru",
+      "genre": "aviso de orientación",
+      "editorialIds": [
+        "N5.26.1",
+        "N5.04.3",
+        "N5.04.4",
+        "N5.04.5",
+        "N5.11.5",
+        "N5.11.6",
+        "N5.12.3",
+        "N5.12.5"
+      ],
+      "body": "へやのそとはにわです。まどのちかくにいすがあります。たなにはほんがあります。",
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+      },
+      "tasks": [
+        {
+          "id": "text.task.n5.d02.reading.02.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué hay cerca de la ventana? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "へやのそとはにわです。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: へやのそとはにわです。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        },
+        {
+          "id": "text.task.n5.d02.reading.02.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué permite ubicar el libro? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "まどのちかくにいすがあり、たなにほんがあります。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: まどのちかくにいすがあり、たなにほんがあります。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        }
+      ]
+    }
+  ]
+}

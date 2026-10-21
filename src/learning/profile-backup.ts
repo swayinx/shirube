@@ -71,7 +71,7 @@ export async function encodeProfileBackup(profile: Profile, state: ProfileState,
   try { sources = await listProfileSources(profile.id); sourcesAvailable = true; } catch { /* Memory snapshot remains exportable if storage is unavailable. */ }
   const payload: BackupPayload = { profile: checkedProfile(profile), state: checked, sources, sourcesAvailable, snapshotStatus: { origin, revision: checked.revision, committedRevision } };
   const backup: Backup = { format: contract.format, version: contract.backupVersion, exportedAt: new Date().toISOString(), checksum: await checksum(payload), payload };
-  const text = JSON.stringify(backup, null, 2);
+  const text = JSON.stringify(backup);
   if (new TextEncoder().encode(text).byteLength > contract.maxBackupBytes) throw new RangeError('El respaldo supera el límite permitido.');
   return text;
 }

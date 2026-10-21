@@ -106,6 +106,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d03.g2.03.oniisan",
+      "form": "お兄さん",
+      "reading": "おにいさん",
+      "meaning": "hermano mayor de otra persona",
+      "meanings": [
+        "hermano mayor de otra persona"
+      ],
+      "forms": [
+        "おにいさん"
+      ],
+      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1001830 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.g2.10.ojisan",
+      "form": "おじさん",
+      "reading": "おじさん",
+      "meaning": "tío; señor adulto",
+      "meanings": [
+        "tío; señor adulto"
+      ],
+      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:2261490 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.g2.12.toshokan",
+      "form": "図書館",
+      "reading": "としょかん",
+      "meaning": "biblioteca",
+      "meanings": [
+        "biblioteca"
+      ],
+      "forms": [
+        "としょかん"
+      ],
+      "context": "Establecimiento público de consulta y préstamo de libros, útil para ubicar servicios en la ciudad.",
+      "source": "JMdict:1370420 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d03.nominal-identity",
       "form": "N は N です／N じゃありません",
       "reading": "めいしはめいしです めいしじゃありません",
@@ -693,6 +747,96 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d03.g2.03.oniisan.meaning.isolated",
+      "itemId": "word.n5.d03.g2.03.oniisan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.03.oniisan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de お兄さん.",
+      "stimulus": "お兄さん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.03.oniisan.form.gloss",
+      "itemId": "word.n5.d03.g2.03.oniisan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.03.oniisan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "hermano mayor de otra persona",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.10.ojisan.meaning.isolated",
+      "itemId": "word.n5.d03.g2.10.ojisan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.10.ojisan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de おじさん.",
+      "stimulus": "おじさん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.10.ojisan.form.gloss",
+      "itemId": "word.n5.d03.g2.10.ojisan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.10.ojisan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "tío; señor adulto",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.12.toshokan.meaning.isolated",
+      "itemId": "word.n5.d03.g2.12.toshokan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.12.toshokan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 図書館.",
+      "stimulus": "図書館",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.12.toshokan.form.gloss",
+      "itemId": "word.n5.d03.g2.12.toshokan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.12.toshokan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "biblioteca",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d03.nominal-identity.guided",
       "itemId": "pat.n5.d03.nominal-identity",
       "kind": "short-answer",
@@ -798,6 +942,52 @@
       "acceptedAnswers": [
         "Mi padre no es empleado de empresa."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d03.reading.02.1",
+      "itemId": "pat.n5.d03.nominal-identity",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d03.nominal-identity.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuántas personas hay? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "わたしのかぞくはごにんです。おじいさんとおばあさんもいっしょです。みんなでごはんをたべます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "わたしのかぞくはごにんです。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: わたしのかぞくはごにんです。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d03.reading.02",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d03.reading.02.2",
+      "itemId": "pat.n5.d03.nominal-identity",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d03.nominal-identity.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Quiénes acompañan a la persona? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "わたしのかぞくはごにんです。おじいさんとおばあさんもいっしょです。みんなでごはんをたべます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "おじいさんとおばあさんもいっしょにごはんをたべます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: おじいさんとおばあさんもいっしょにごはんをたべます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d03.reading.02",
       "payloadLoading": "deferred"
     },
     {
@@ -1301,6 +1491,186 @@
       }
     },
     {
+      "id": "obj.word.n5.d03.g2.03.oniisan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.g2.03.oniisan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d03.g2.03.oniisan."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d03.g2.03.oniisan."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.g2.03.oniisan."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d03.g2.03.oniisan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.g2.03.oniisan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.03.oniisan.written-form-production",
+      "itemId": "word.n5.d03.g2.03.oniisan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.g2.03.oniisan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de お兄さん antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.10.ojisan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.g2.10.ojisan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d03.g2.10.ojisan."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de word.n5.d03.g2.10.ojisan."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d03.g2.10.ojisan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.g2.10.ojisan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.10.ojisan.written-form-production",
+      "itemId": "word.n5.d03.g2.10.ojisan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.g2.10.ojisan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de おじさん antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.12.toshokan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.g2.12.toshokan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d03.g2.12.toshokan."
+        },
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n5.d03.g2.12.toshokan."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d03.g2.12.toshokan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.g2.12.toshokan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.12.toshokan.written-form-production",
+      "itemId": "word.n5.d03.g2.12.toshokan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.g2.12.toshokan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 図書館 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d03.nominal-identity.written-structure-retrieval",
       "itemId": "pat.n5.d03.nominal-identity",
       "unitId": "ud.n5.d03.people-family-belonging",
@@ -1438,6 +1808,26 @@
       "review": {
         "status": "draft",
         "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d03.nominal-identity.inferential-comprehension",
+      "itemId": "pat.n5.d03.nominal-identity",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d03.nominal-identity.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar N は N です／N じゃありません antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
       }
     },
     {
@@ -1662,7 +2052,10 @@
           "Fuente declarada para 学校; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 会社員; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 仕事; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 職業; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 職業; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para お兄さん; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para おじさん; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 図書館; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1692,12 +2085,14 @@
         "paragraphs": [
           "Sentido JMdict seleccionado para este dominio funcional; pendiente de revisión lingüística humana.",
           "La pequeña っ requiere soporte de lectura ya enseñado.",
-          "La forma 会社 ya apareció en D02."
+          "La forma 会社 ya apareció en D02.",
+          "Sentido JMdict seleccionado para este dominio funcional; pendiente de revisión lingüística humana."
         ],
         "itemIds": [
           "word.n5.d03.daigaku",
           "word.n5.d03.gakkou",
-          "word.n5.d03.kaishain"
+          "word.n5.d03.kaishain",
+          "word.n5.d03.shigoto"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d03.daigaku.lexical-meaning-retrieval",
@@ -1708,7 +2103,10 @@
           "obj.word.n5.d03.gakkou.listening-comprehension",
           "obj.word.n5.d03.kaishain.lexical-meaning-retrieval",
           "obj.word.n5.d03.kaishain.written-form-production",
-          "obj.word.n5.d03.kaishain.listening-comprehension"
+          "obj.word.n5.d03.kaishain.listening-comprehension",
+          "obj.word.n5.d03.shigoto.lexical-meaning-retrieval",
+          "obj.word.n5.d03.shigoto.written-form-production",
+          "obj.word.n5.d03.shigoto.listening-comprehension"
         ],
         "examples": [
           {
@@ -1737,30 +2135,7 @@
             "segments": [
               "会社員"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d03.l06.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Sentido JMdict seleccionado para este dominio funcional; pendiente de revisión lingüística humana.",
-          "No asigna valor social a los trabajos."
-        ],
-        "itemIds": [
-          "word.n5.d03.shigoto",
-          "word.n5.d03.shokugyou"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d03.shigoto.lexical-meaning-retrieval",
-          "obj.word.n5.d03.shigoto.written-form-production",
-          "obj.word.n5.d03.shigoto.listening-comprehension",
-          "obj.word.n5.d03.shokugyou.lexical-meaning-retrieval",
-          "obj.word.n5.d03.shokugyou.written-form-production",
-          "obj.word.n5.d03.shokugyou.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d03.shigoto.1",
             "itemId": "word.n5.d03.shigoto",
@@ -1769,7 +2144,37 @@
             "segments": [
               "仕事"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d03.l06.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "No asigna valor social a los trabajos.",
+          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+          "Establecimiento público de consulta y préstamo de libros, útil para ubicar servicios en la ciudad."
+        ],
+        "itemIds": [
+          "word.n5.d03.shokugyou",
+          "word.n5.d03.g2.03.oniisan",
+          "word.n5.d03.g2.10.ojisan",
+          "word.n5.d03.g2.12.toshokan"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d03.shokugyou.lexical-meaning-retrieval",
+          "obj.word.n5.d03.shokugyou.written-form-production",
+          "obj.word.n5.d03.shokugyou.listening-comprehension",
+          "obj.word.n5.d03.g2.03.oniisan.lexical-meaning-retrieval",
+          "obj.word.n5.d03.g2.03.oniisan.written-form-production",
+          "obj.word.n5.d03.g2.10.ojisan.lexical-meaning-retrieval",
+          "obj.word.n5.d03.g2.10.ojisan.written-form-production",
+          "obj.word.n5.d03.g2.12.toshokan.lexical-meaning-retrieval",
+          "obj.word.n5.d03.g2.12.toshokan.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d03.shokugyou.1",
             "itemId": "word.n5.d03.shokugyou",
@@ -1777,6 +2182,36 @@
             "note": "ocupación",
             "segments": [
               "職業"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.g2.03.oniisan.1",
+            "itemId": "word.n5.d03.g2.03.oniisan",
+            "context": "お兄さんです。",
+            "note": "Es hermano mayor de otra persona.",
+            "segments": [
+              "お兄さん",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.g2.10.ojisan.1",
+            "itemId": "word.n5.d03.g2.10.ojisan",
+            "context": "おじさんです。",
+            "note": "Es tío; señor adulto.",
+            "segments": [
+              "おじさん",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.g2.12.toshokan.1",
+            "itemId": "word.n5.d03.g2.12.toshokan",
+            "context": "図書館です。",
+            "note": "Es una biblioteca.",
+            "segments": [
+              "図書館",
+              "です。"
             ]
           }
         ]
@@ -1794,7 +2229,8 @@
           "pat.n5.d03.nominal-identity"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d03.nominal-identity.written-structure-retrieval"
+          "obj.pat.n5.d03.nominal-identity.written-structure-retrieval",
+          "obj.pat.n5.d03.nominal-identity.inferential-comprehension"
         ],
         "examples": [
           {

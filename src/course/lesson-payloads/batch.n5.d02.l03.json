@@ -110,6 +110,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.g2.03.hikidashi",
+      "form": "引き出し",
+      "reading": "ひきだし",
+      "meaning": "cajón",
+      "meanings": [
+        "cajón"
+      ],
+      "forms": [
+        "ひきだし"
+      ],
+      "context": "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1601650 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -947,6 +966,36 @@
         "detrás"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.03.hikidashi.meaning.isolated",
+      "itemId": "word.n5.d02.g2.03.hikidashi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.03.hikidashi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 引き出し.",
+      "stimulus": "引き出し",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.03.hikidashi.form.gloss",
+      "itemId": "word.n5.d02.g2.03.hikidashi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.03.hikidashi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cajón",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1421,6 +1470,64 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d02.g2.03.hikidashi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.g2.03.hikidashi",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n5.d02.g2.03.hikidashi."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d02.g2.03.hikidashi."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.da antes de word.n5.d02.g2.03.hikidashi."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d02.g2.03.hikidashi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.g2.03.hikidashi.written-form-production",
+      "itemId": "word.n5.d02.g2.03.hikidashi",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.g2.03.hikidashi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 引き出し antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1440,7 +1547,8 @@
           "Fuente declarada para 上; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 下; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 前; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 後ろ; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 後ろ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 引き出し; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1509,11 +1617,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "En este bloque expresa la posición delante de un lugar u objeto.",
-          "Indica la parte de atrás o una posición detrás del referente."
+          "Indica la parte de atrás o una posición detrás del referente.",
+          "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d02.mae",
-          "word.n5.d02.ushiro"
+          "word.n5.d02.ushiro",
+          "word.n5.d02.g2.03.hikidashi"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d02.mae.lexical-meaning-retrieval",
@@ -1523,7 +1633,9 @@
           "obj.word.n5.d02.ushiro.lexical-meaning-retrieval",
           "obj.word.n5.d02.ushiro.written-form-production",
           "obj.word.n5.d02.ushiro.kana-structure-retrieval",
-          "obj.word.n5.d02.ushiro.listening-comprehension"
+          "obj.word.n5.d02.ushiro.listening-comprehension",
+          "obj.word.n5.d02.g2.03.hikidashi.lexical-meaning-retrieval",
+          "obj.word.n5.d02.g2.03.hikidashi.written-form-production"
         ],
         "examples": [
           {
@@ -1542,6 +1654,16 @@
             "note": "detrás",
             "segments": [
               "後ろ"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.g2.03.hikidashi.1",
+            "itemId": "word.n5.d02.g2.03.hikidashi",
+            "context": "引き出しです。",
+            "note": "Es cajón.",
+            "segments": [
+              "引き出し",
+              "です。"
             ]
           }
         ]

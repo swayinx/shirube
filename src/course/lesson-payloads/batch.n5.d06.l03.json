@@ -104,6 +104,22 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.g2.03.tokidoki",
+      "form": "ときどき",
+      "reading": "ときどき",
+      "meaning": "a veces",
+      "meanings": [
+        "a veces"
+      ],
+      "context": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1598680 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -827,6 +843,36 @@
         "La semana pasada estuve en casa."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.03.tokidoki.meaning.isolated",
+      "itemId": "word.n5.d06.g2.03.tokidoki",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.03.tokidoki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ときどき.",
+      "stimulus": "ときどき",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.03.tokidoki.form.gloss",
+      "itemId": "word.n5.d06.g2.03.tokidoki",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.03.tokidoki.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "a veces",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1423,6 +1469,58 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.03.tokidoki.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.g2.03.tokidoki",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d06.g2.03.tokidoki."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d06.g2.03.tokidoki."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d06.g2.03.tokidoki."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.03.tokidoki.written-form-production",
+      "itemId": "word.n5.d06.g2.03.tokidoki",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.g2.03.tokidoki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ときどき antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1442,7 +1540,8 @@
           "Fuente declarada para 毎週; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 日曜日; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 来週; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 先週; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 先週; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ときどき; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1514,11 +1613,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Semana que viene después de la semana actual.",
-          "Semana inmediatamente anterior a la actual."
+          "Semana inmediatamente anterior a la actual.",
+          "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d06.raishuu",
-          "word.n5.d06.senshuu"
+          "word.n5.d06.senshuu",
+          "word.n5.d06.g2.03.tokidoki"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d06.raishuu.lexical-meaning-retrieval",
@@ -1526,7 +1627,9 @@
           "obj.word.n5.d06.raishuu.listening-comprehension",
           "obj.word.n5.d06.senshuu.lexical-meaning-retrieval",
           "obj.word.n5.d06.senshuu.written-form-production",
-          "obj.word.n5.d06.senshuu.listening-comprehension"
+          "obj.word.n5.d06.senshuu.listening-comprehension",
+          "obj.word.n5.d06.g2.03.tokidoki.lexical-meaning-retrieval",
+          "obj.word.n5.d06.g2.03.tokidoki.written-form-production"
         ],
         "examples": [
           {
@@ -1547,6 +1650,16 @@
             "segments": [
               "先週",
               "は家にいました。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.g2.03.tokidoki.1",
+            "itemId": "word.n5.d06.g2.03.tokidoki",
+            "context": "ときどきです。",
+            "note": "Es a veces.",
+            "segments": [
+              "ときどき",
+              "です。"
             ]
           }
         ]

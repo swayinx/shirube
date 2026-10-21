@@ -102,6 +102,22 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d07.g2.06.massugu",
+      "form": "まっすぐ",
+      "reading": "まっすぐ",
+      "meaning": "recto; directamente",
+      "meanings": [
+        "recto; directamente"
+      ],
+      "context": "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1580600 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d07.companion-to",
       "form": "Persona と 一緒に movimiento",
       "reading": "ともだちといっしょにいきます",
@@ -669,6 +685,36 @@
       "acceptedAnswers": [
         "Acompaño a un amigo hasta la estación."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.g2.06.massugu.meaning.isolated",
+      "itemId": "word.n5.d07.g2.06.massugu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.g2.06.massugu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de まっすぐ.",
+      "stimulus": "まっすぐ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.g2.06.massugu.form.gloss",
+      "itemId": "word.n5.d07.g2.06.massugu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.g2.06.massugu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "recto; directamente",
       "payloadLoading": "deferred"
     },
     {
@@ -1490,6 +1536,64 @@
       }
     },
     {
+      "id": "obj.word.n5.d07.g2.06.massugu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.g2.06.massugu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d07.g2.06.massugu."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d07.g2.06.massugu."
+        },
+        {
+          "objectiveId": "obj.kana.gu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gu antes de word.n5.d07.g2.06.massugu."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n5.d07.g2.06.massugu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.g2.06.massugu.written-form-production",
+      "itemId": "word.n5.d07.g2.06.massugu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.g2.06.massugu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de まっすぐ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d07.companion-to.written-structure-retrieval",
       "itemId": "pat.n5.d07.companion-to",
       "unitId": "ud.n5.d07.movement-stations",
@@ -1679,7 +1783,8 @@
           "Fuente declarada para 一人; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 会う; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 迎える; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 送る; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 送る; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para まっすぐ; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1766,11 +1871,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Ir a un lugar para recibir a alguien que llega.",
-          "El verbo también significa enviar objetos; aquí se enseña acompañar a una persona."
+          "El verbo también significa enviar objetos; aquí se enseña acompañar a una persona.",
+          "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d07.mukaeru",
-          "word.n5.d07.okuru"
+          "word.n5.d07.okuru",
+          "word.n5.d07.g2.06.massugu"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d07.mukaeru.lexical-meaning-retrieval",
@@ -1778,7 +1885,9 @@
           "obj.word.n5.d07.mukaeru.listening-comprehension",
           "obj.word.n5.d07.okuru.lexical-meaning-retrieval",
           "obj.word.n5.d07.okuru.written-form-production",
-          "obj.word.n5.d07.okuru.listening-comprehension"
+          "obj.word.n5.d07.okuru.listening-comprehension",
+          "obj.word.n5.d07.g2.06.massugu.lexical-meaning-retrieval",
+          "obj.word.n5.d07.g2.06.massugu.written-form-production"
         ],
         "examples": [
           {
@@ -1805,6 +1914,16 @@
               "駅",
               "まで",
               "送ります。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.g2.06.massugu.1",
+            "itemId": "word.n5.d07.g2.06.massugu",
+            "context": "まっすぐです。",
+            "note": "Es recto; directamente.",
+            "segments": [
+              "まっすぐ",
+              "です。"
             ]
           }
         ]

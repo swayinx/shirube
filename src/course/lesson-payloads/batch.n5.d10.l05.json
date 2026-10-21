@@ -100,6 +100,22 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d10.g2.05.konsaato",
+      "form": "コンサート",
+      "reading": "コンサート",
+      "meaning": "concierto",
+      "meanings": [
+        "concierto"
+      ],
+      "context": "Término cotidiano del tema gustos, preferencias, deseos y habilidades; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1051970 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -872,6 +888,36 @@
       "acceptedAnswers": [
         "Estudio idiomas."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.05.konsaato.meaning.isolated",
+      "itemId": "word.n5.d10.g2.05.konsaato",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.05.konsaato.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de コンサート.",
+      "stimulus": "コンサート",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.05.konsaato.form.gloss",
+      "itemId": "word.n5.d10.g2.05.konsaato",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.05.konsaato.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "concierto",
       "payloadLoading": "deferred"
     }
   ],
@@ -1873,6 +1919,70 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d10.g2.05.konsaato.lexical-meaning-retrieval",
+      "itemId": "word.n5.d10.g2.05.konsaato",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ko antes de word.n5.d10.g2.05.konsaato."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.n antes de word.n5.d10.g2.05.konsaato."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.sa antes de word.n5.d10.g2.05.konsaato."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.to antes de word.n5.d10.g2.05.konsaato."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d10.g2.05.konsaato."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d10.g2.05.konsaato.written-form-production",
+      "itemId": "word.n5.d10.g2.05.konsaato",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d10.g2.05.konsaato.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de コンサート antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1892,7 +2002,8 @@
           "Fuente declarada para 外国; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 留学生; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 言葉; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 語学; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 語学; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para コンサート; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1969,11 +2080,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
-          "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT."
+          "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
+          "Término cotidiano del tema gustos, preferencias, deseos y habilidades; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d10.kotoba",
-          "word.n5.d10.gogaku"
+          "word.n5.d10.gogaku",
+          "word.n5.d10.g2.05.konsaato"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d10.kotoba.lexical-meaning-retrieval",
@@ -1982,7 +2095,9 @@
           "obj.word.n5.d10.gogaku.lexical-meaning-retrieval",
           "obj.word.n5.d10.gogaku.written-form-production",
           "obj.word.n5.d10.gogaku.kana-structure-retrieval",
-          "obj.word.n5.d10.gogaku.listening-comprehension"
+          "obj.word.n5.d10.gogaku.listening-comprehension",
+          "obj.word.n5.d10.g2.05.konsaato.lexical-meaning-retrieval",
+          "obj.word.n5.d10.g2.05.konsaato.written-form-production"
         ],
         "examples": [
           {
@@ -2006,6 +2121,16 @@
               "語学",
               "を",
               "勉強します。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d10.g2.05.konsaato.1",
+            "itemId": "word.n5.d10.g2.05.konsaato",
+            "context": "コンサートです。",
+            "note": "Es concierto.",
+            "segments": [
+              "コンサート",
+              "です。"
             ]
           }
         ]

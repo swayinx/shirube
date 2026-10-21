@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "domainId": "d05-comida-compras-transaccion",
+  "batchId": "d05-comida-compras-transaccion",
+  "level": "N5",
+  "passages": [
+    {
+      "id": "text.n5.d05.reading.01",
+      "kind": "reading",
+      "lessonId": "batch.n5.d05.l06",
+      "itemId": "pat.n5.d05.polite-order",
+      "genre": "lista de compra",
+      "editorialIds": [
+        "N5.26.3"
+      ],
+      "body": "くだものやでりんごとみかんをかいます。いちごもかいます。ぎゅうにゅうもかいます。",
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+      },
+      "tasks": [
+        {
+          "id": "text.task.n5.d05.reading.01.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué frutas compra? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "りんごとみかんといちごをかいます。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: りんごとみかんといちごをかいます。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        },
+        {
+          "id": "text.task.n5.d05.reading.01.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué compra además de fruta? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "くだものとぎゅうにゅうをかいます。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: くだものとぎゅうにゅうをかいます。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text.n5.d05.reading.02",
+      "kind": "reading",
+      "lessonId": "batch.n5.d05.l09",
+      "itemId": "pat.n5.d05.availability-question",
+      "genre": "pedido de almuerzo",
+      "editorialIds": [
+        "N5.26.3"
+      ],
+      "body": "おにぎりとみそしるをたべます。やさいもたべます。おちゃをのみます。",
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+      },
+      "tasks": [
+        {
+          "id": "text.task.n5.d05.reading.02.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué alimentos come? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "おにぎりとみそしるとやさいをたべます。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: おにぎりとみそしるとやさいをたべます。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        },
+        {
+          "id": "text.task.n5.d05.reading.02.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué bebe? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "おちゃをのみます。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: おちゃをのみます。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        }
+      ]
+    }
+  ]
+}

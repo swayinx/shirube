@@ -31,11 +31,11 @@
 - **Motivo:**
   La alternativa 1 congela el proyecto antes de que una sola persona pueda estudiar un nivel completo; la alternativa 2 incumple los descriptores receptivos de N5 (lectura de pasajes breves y escucha cotidiana lenta) y la meta del plan maestro.
 - **Consecuencia:**
-  El curso N5 se cierra cuando `scripts/metrics.mjs` acredita los umbrales de D1 en estado `validado` y al menos un dominio alcanza `usado`. No se abre N4 (salvo conservar la unidad histórica `ud.n4.short-forms.verbs` ya integrada) hasta cumplir esta salida.
+  El contenido N5 queda listo para uso privado en `preview` cuando `scripts/metrics.mjs` acredita los umbrales de D1 en estado `validado`. D9 reemplaza el requisito anterior de alcanzar `usado` antes de abrir el siguiente nivel: el uso real avanza en paralelo con G3–G6 y solo se registra con intentos auténticos.
 - **Qué la invalidaría:**
   Que al mapear los capítulos `N5.01`–`N5.27` queden subtemas pertinentes sin ningún objetivo asociado, o que tras eliminar flexiones duplicadas el léxico funcional real de N5 baje de 700 entradas.
 - **Qué se verifica:**
-  Salida de `node scripts/metrics.mjs` y `npm run check:course`: `lemas_unicos_n5 >= 750`, `kanji_unicos_n5 == 84`, `patrones_gramatica_n5 >= 60`, `pasajes_lectura_n5 >= 24`, `tareas_escucha_n5 >= 36`, `cobertura_audio_n5 == 100%` y los capítulos `N5.01`–`N5.27` con sus partes pertinentes en estado `implemented`. Los 84 son candidatos internos deduplicados del inventario, no un requisito oficial JLPT.
+  Salida de `node scripts/metrics.mjs` y `npm run check:course`: `lemas_unicos_n5 >= 750`, `kanji_unicos_n5 == 84`, `patrones_gramatica_n5 >= 60`, `pasajes_lectura_n5 >= 24`, `tareas_escucha_n5 >= 36`, `cobertura_audio_n5 == 100%` de referencias declaradas con medio disponible o motivo individual, y capítulos `N5.01`–`N5.27` con sus partes pertinentes en estado `implemented`. Los 84 son candidatos internos deduplicados del inventario, no un requisito oficial JLPT.
 
 ---
 

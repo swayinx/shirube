@@ -126,7 +126,7 @@ const manifest = {
   },
 };
 
-const outputs = new Map([['manifest.json', pretty(manifest)], ...levels.map(level => [`${level}.json`, pretty(shards[level])])]);
+const outputs = new Map([['manifest.json', pretty(manifest)], ...levels.map(level => [`${level}.json`, JSON.stringify(shards[level])])]);
 const sizes = new Map([...outputs].map(([name, content]) => [name, gzipSync(content).byteLength]));
 const largestShard = Math.max(...levels.map(level => sizes.get(`${level}.json`)));
 const startupBytes = [...sizes.values()].reduce((total, bytes) => total + bytes, 0);

@@ -1,4 +1,5 @@
 export type ContentStatus = 'generado' | 'validado' | 'revisado' | 'usado';
+export type ContentLevel = 'F' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
 export type RegisterBand = 'consenso-registros' | 'sesgo-escrito' | 'sesgo-conversacional' | 'funcional-n5';
 export type EditorialReview = {
   status: 'draft' | 'checked';
@@ -18,7 +19,9 @@ export type LexiconEntry = {
   meaningEs: string;
   acceptedMeaningsEs: string[];
   pos: string;
-  level: 'N5';
+  level: ContentLevel;
+  listeningMode?: 'practice' | 'resource-only';
+  practiceDepth?: 'standard' | 'compact';
   editorialIds: string[];
   kanji: Array<{ char: string; role: 'recognition' | 'exposure'; readingInWord: string }>;
   prerequisiteItemIds: string[];
@@ -35,7 +38,7 @@ export type LexiconEntry = {
 export type LexiconBatch = {
   schema: 1;
   domainId: string;
-  level: 'N5';
+  level: ContentLevel;
   unitId: string;
   unitTitle: string;
   unitDescription: string;
@@ -63,7 +66,7 @@ export type GrammarPattern = {
   reading: string;
   functionEs: string;
   structure: string;
-  level: 'N5';
+  level: ContentLevel;
   prerequisiteIds: string[];
   explanationEs: string[];
   contrastNoteEs: string;
@@ -75,7 +78,8 @@ export type GrammarPattern = {
   status: ContentStatus;
   review: EditorialReview;
 };
-export type GrammarBatch = { schema: 1; domainId: string; level: 'N5'; unitId: string; patterns: GrammarPattern[] };
+export type GrammarBatch = { schema: 1; domainId: string; level: ContentLevel; unitId: string; patterns: GrammarPattern[] };
+export type TextBatch = { schema: 1; domainId: string; batchId: string; level: ContentLevel; passages: Array<Record<string, unknown>> };
 export type ContentBatchFile = { file: string; data: unknown };
 export type CatalogSnapshot = {
   items: Array<{ id: string; form: string; forms?: string[]; reading?: string; readings?: string[] }>;
@@ -97,6 +101,7 @@ const isText = (value: unknown): value is string => typeof value === 'string' &&
 const statuses = new Set<ContentStatus>(['generado', 'validado', 'revisado', 'usado']);
 const registerBands = new Set<RegisterBand>(['consenso-registros', 'sesgo-escrito', 'sesgo-conversacional', 'funcional-n5']);
 const coverTones = new Set(['foundation', 'vocabulary', 'pattern', 'application', 'mixed']);
+const levels = new Set<ContentLevel>(['F', 'N5', 'N4', 'N3', 'N2', 'N1']);
 const kanaPattern = /^[\u3041-\u3096\u30a1-\u30fa\u30fc・\s]+$/u;
 function normalizeKana(value: string): string {
   return [...value].map(char => /[\u30a1-\u30f6]/u.test(char)
@@ -259,7 +264,7 @@ function checkLexiconBatch(value: unknown, file: string, issues: ContentIssue[])
   if (value.schema !== 1) issue(issues, file, '$.schema', 'debe ser 1');
   const domainId = requiredText(value.domainId, file, '$.domainId', issues);
   if (domainId && file.split('/').at(-1) !== `${domainId}.json`) issue(issues, file, '$.domainId', 'debe coincidir con el nombre del archivo');
-  if (value.level !== 'N5') issue(issues, file, '$.level', 'Fase 2 admite solo N5');
+  if (!levels.has(value.level as ContentLevel)) issue(issues, file, '$.level', 'nivel curricular desconocido');
   requiredText(value.unitId, file, '$.unitId', issues);
   requiredText(value.unitTitle, file, '$.unitTitle', issues);
   requiredText(value.unitDescription, file, '$.unitDescription', issues);
@@ -302,7 +307,9 @@ function checkLexiconBatch(value: unknown, file: string, issues: ContentIssue[])
     requiredText(entry.meaningEs, file, `${path}.meaningEs`, issues);
     textList(entry.acceptedMeaningsEs, file, `${path}.acceptedMeaningsEs`, issues);
     requiredText(entry.pos, file, `${path}.pos`, issues);
-    if (entry.level !== 'N5') issue(issues, file, `${path}.level`, 'debe ser N5');
+    if (entry.level !== value.level) issue(issues, file, `${path}.level`, 'debe coincidir con el nivel del lote');
+    if (entry.listeningMode !== undefined && !['practice', 'resource-only'].includes(entry.listeningMode as string)) issue(issues, file, `${path}.listeningMode`, 'debe ser practice o resource-only');
+    if (entry.practiceDepth !== undefined && !['standard', 'compact'].includes(entry.practiceDepth as string)) issue(issues, file, `${path}.practiceDepth`, 'debe ser standard o compact');
     checkEditorialIds(entry.editorialIds, editorialIds, file, `${path}.editorialIds`, issues);
     textList(entry.prerequisiteItemIds, file, `${path}.prerequisiteItemIds`, issues, 0);
     requiredText(entry.contextNoteEs, file, `${path}.contextNoteEs`, issues);
@@ -353,7 +360,7 @@ function checkGrammarBatch(value: unknown, file: string, issues: ContentIssue[])
   if (value.schema !== 1) issue(issues, file, '$.schema', 'debe ser 1');
   const domainId = requiredText(value.domainId, file, '$.domainId', issues);
   if (domainId && file.split('/').at(-1) !== `${domainId}.json`) issue(issues, file, '$.domainId', 'debe coincidir con el nombre del archivo');
-  if (value.level !== 'N5') issue(issues, file, '$.level', 'Fase 2 admite solo N5');
+  if (!levels.has(value.level as ContentLevel)) issue(issues, file, '$.level', 'nivel curricular desconocido');
   requiredText(value.unitId, file, '$.unitId', issues);
   if (!Array.isArray(value.patterns) || value.patterns.length === 0) issue(issues, file, '$.patterns', 'requiere al menos un patrón');
   const patternIds: string[] = [];
@@ -371,7 +378,7 @@ function checkGrammarBatch(value: unknown, file: string, issues: ContentIssue[])
     if (reading && !kanaPattern.test(reading)) issue(issues, file, `${path}.reading`, 'debe usar kana japoneses');
     requiredText(pattern.functionEs, file, `${path}.functionEs`, issues);
     requiredText(pattern.structure, file, `${path}.structure`, issues);
-    if (pattern.level !== 'N5') issue(issues, file, `${path}.level`, 'debe ser N5');
+    if (pattern.level !== value.level) issue(issues, file, `${path}.level`, 'debe coincidir con el nivel del lote');
     textList(pattern.prerequisiteIds, file, `${path}.prerequisiteIds`, issues, 0);
     const explanations = textList(pattern.explanationEs, file, `${path}.explanationEs`, issues);
     if (explanations.length > 3) issue(issues, file, `${path}.explanationEs`, 'admite como máximo 3 párrafos');
@@ -422,19 +429,91 @@ function checkGrammarBatch(value: unknown, file: string, issues: ContentIssue[])
   if (new Set(patternIds).size !== patternIds.length) issue(issues, file, '$.patterns', 'IDs de patrón duplicados');
 }
 
+function checkTextBatch(value: unknown, file: string, issues: ContentIssue[]): void {
+  if (!isRecord(value)) {
+    issue(issues, file, '$', 'la tabla debe ser un objeto JSON');
+    return;
+  }
+  if (value.schema !== 1) issue(issues, file, '$.schema', 'debe ser 1');
+  const domainId = requiredText(value.domainId, file, '$.domainId', issues);
+  if (value.batchId !== domainId) issue(issues, file, '$.batchId', 'debe coincidir con domainId');
+  if (!levels.has(value.level as ContentLevel)) issue(issues, file, '$.level', 'nivel curricular desconocido');
+  if (!Array.isArray(value.passages) || value.passages.length === 0) issue(issues, file, '$.passages', 'requiere al menos un pasaje');
+  const ids: string[] = [];
+  for (const [index, passage] of (Array.isArray(value.passages) ? value.passages : []).entries()) {
+    const p = `$.passages[${index}]`;
+    if (!isRecord(passage)) { issue(issues, file, p, 'debe ser un objeto'); continue; }
+    const id = requiredText(passage.id, file, `${p}.id`, issues);
+    ids.push(id);
+    if (id && !/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/u.test(id)) issue(issues, file, `${p}.id`, 'formato de ID no válido');
+    if (passage.kind !== 'reading' && passage.kind !== 'listening') issue(issues, file, `${p}.kind`, 'debe ser reading o listening');
+    requiredText(passage.lessonId, file, `${p}.lessonId`, issues);
+    requiredText(passage.itemId, file, `${p}.itemId`, issues);
+    requiredText(passage.genre, file, `${p}.genre`, issues);
+    textList(passage.editorialIds, file, `${p}.editorialIds`, issues);
+    if (!isRecord(passage.source)) issue(issues, file, `${p}.source`, 'requiere procedencia');
+    else {
+      requiredText(passage.source.author, file, `${p}.source.author`, issues);
+      requiredText(passage.source.reference, file, `${p}.source.reference`, issues);
+      const accessedAt = requiredText(passage.source.accessedAt, file, `${p}.source.accessedAt`, issues);
+      if (accessedAt && !isIsoDay(accessedAt)) issue(issues, file, `${p}.source.accessedAt`, 'debe ser una fecha ISO YYYY-MM-DD');
+    }
+    requiredText(passage.license, file, `${p}.license`, issues);
+    if (passage.status !== 'validado' && passage.status !== 'revisado' && passage.status !== 'usado') issue(issues, file, `${p}.status`, 'un pasaje migrado debe estar validado o en un estado posterior');
+    checkReview(passage.review, passage.status ?? 'generado', file, `${p}.review`, issues);
+    if (!Array.isArray(passage.tasks) || passage.tasks.length < 2) issue(issues, file, `${p}.tasks`, 'requiere al menos dos preguntas/tareas');
+    else for (const [taskIndex, task] of passage.tasks.entries()) {
+      const t = `${p}.tasks[${taskIndex}]`;
+      if (!isRecord(task)) { issue(issues, file, t, 'debe ser un objeto'); continue; }
+      requiredText(task.id, file, `${t}.id`, issues);
+      requiredText(task.prompt, file, `${t}.prompt`, issues);
+      if (task.mode !== 'independent') issue(issues, file, `${t}.mode`, 'debe ser independent');
+      if (passage.kind === 'reading') {
+        if (task.kind !== 'open-response') issue(issues, file, `${t}.kind`, 'reading requiere open-response');
+        requiredText(task.rubricRef, file, `${t}.rubricRef`, issues);
+        requiredText(task.modelAnswer, file, `${t}.modelAnswer`, issues);
+        const criteria = textList(task.selfCheckCriteria, file, `${t}.selfCheckCriteria`, issues, 3);
+        if (Array.isArray(task.selfCheckCriteria) && criteria.length !== 3) issue(issues, file, `${t}.selfCheckCriteria`, 'debe declarar exactamente tres criterios');
+        if (task.acceptedAnswers !== undefined) issue(issues, file, `${t}.acceptedAnswers`, 'open-response no admite respuestas cerradas');
+      } else {
+        if (task.kind !== 'short-answer') issue(issues, file, `${t}.kind`, 'listening requiere short-answer');
+        textList(task.acceptedAnswers, file, `${t}.acceptedAnswers`, issues);
+      }
+    }
+    if (passage.kind === 'reading') {
+      requiredText(passage.body, file, `${p}.body`, issues);
+      if (passage.turns !== undefined) issue(issues, file, `${p}.turns`, 'reading no admite turnos');
+    } else {
+      if (!Array.isArray(passage.turns) || passage.turns.length < 2) issue(issues, file, `${p}.turns`, 'listening requiere al menos dos turnos');
+      for (const [turnIndex, turn] of (Array.isArray(passage.turns) ? passage.turns : []).entries()) {
+        const t = `${p}.turns[${turnIndex}]`;
+        if (!isRecord(turn)) { issue(issues, file, t, 'debe ser un objeto'); continue; }
+        requiredText(turn.audioRef, file, `${t}.audioRef`, issues);
+        requiredText(turn.voiceId, file, `${t}.voiceId`, issues);
+        requiredText(turn.transcript, file, `${t}.transcript`, issues);
+        requiredText(turn.audioText, file, `${t}.audioText`, issues);
+      }
+    }
+  }
+  if (new Set(ids).size !== ids.length) issue(issues, file, '$.passages', 'IDs de pasaje duplicados');
+}
+
 export function validateContentBatchSet(
   lexiconFiles: ContentBatchFile[],
   grammarFiles: ContentBatchFile[],
   catalog: CatalogSnapshot,
+  textFiles: ContentBatchFile[] = [],
 ): ContentIssue[] {
   const issues: ContentIssue[] = [];
   lexiconFiles.forEach(({ file, data }) => checkLexiconBatch(data, file, issues));
   grammarFiles.forEach(({ file, data }) => checkGrammarBatch(data, file, issues));
+  textFiles.forEach(({ file, data }) => checkTextBatch(data, file, issues));
 
   const lexicons = lexiconFiles.filter(({ data }) => isRecord(data)).map(({ file, data }) => ({ file, batch: data as unknown as LexiconBatch }));
   const grammars = grammarFiles.filter(({ data }) => isRecord(data)).map(({ file, data }) => ({ file, batch: data as unknown as GrammarBatch }));
   const lexByDomain = new Map<string, typeof lexicons[number]>();
   const grammarByDomain = new Map<string, typeof grammars[number]>();
+  const texts = textFiles.filter(({ data }) => isRecord(data)).map(({ file, data }) => ({ file, batch: data as unknown as TextBatch }));
   for (const source of lexicons) {
     if (lexByDomain.has(source.batch.domainId)) issue(issues, source.file, '$.domainId', `lote léxico duplicado: ${source.batch.domainId}`);
     else lexByDomain.set(source.batch.domainId, source);
@@ -511,6 +590,27 @@ export function validateContentBatchSet(
       for (const example of Array.isArray(pattern.examples) ? pattern.examples : []) registerId(example?.id, file, `${path}.examples[].id`);
       for (const drill of Array.isArray(pattern.drills) ? pattern.drills : []) registerId(drill?.id, file, `${path}.drills[].id`);
       if (pattern.id) patterns.set(pattern.id, { file, domainId, pattern, lessonOrder: lessonOrder.get(pattern.lessonId) ?? -1, patternOrder: index });
+    }
+  }
+  for (const { file, batch } of texts) {
+    for (const [index, passage] of (batch.passages ?? []).entries()) {
+      registerId(passage.id, file, `$.passages[${index}].id`);
+      for (const [taskIndex, task] of (Array.isArray(passage.tasks) ? passage.tasks : []).entries()) registerId(task?.id, file, `$.passages[${index}].tasks[${taskIndex}].id`);
+    }
+    const lexicon = lexByDomain.get(batch.domainId);
+    const grammar = grammarByDomain.get(batch.domainId);
+    if (!lexicon || !grammar) issue(issues, file, '$.domainId', `falta el lote léxico/gramatical de ${batch.domainId}`);
+    else {
+      if (batch.level !== lexicon.batch.level || batch.level !== grammar.batch.level) issue(issues, file, '$.level', 'debe coincidir con los lotes léxico y gramatical');
+      const patternsById = new Map(grammar.batch.patterns.map(pattern => [pattern.id, pattern]));
+      const lessonIds = new Set(lexicon.batch.lessons.map(lesson => lesson.id));
+      for (const [index, passage] of (batch.passages ?? []).entries()) {
+        const pattern = patternsById.get(passage.itemId as string);
+        if (!pattern || pattern.lessonId !== passage.lessonId) issue(issues, file, `$.passages[${index}]`, 'itemId/lessonId deben corresponder al patrón gramatical dueño');
+        if (!lessonIds.has(passage.lessonId as string)) issue(issues, file, `$.passages[${index}].lessonId`, 'la lección no existe en el lote del dominio');
+        const editorialIds = new Set(lexicon.batch.editorialIds);
+        for (const editorialId of Array.isArray(passage.editorialIds) ? passage.editorialIds : []) if (!editorialIds.has(editorialId as string)) issue(issues, file, `$.passages[${index}].editorialIds`, `ID editorial fuera del lote: ${String(editorialId)}`);
+      }
     }
   }
 

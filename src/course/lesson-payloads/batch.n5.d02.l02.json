@@ -105,6 +105,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.g2.02.reizouko",
+      "form": "冷蔵庫",
+      "reading": "れいぞうこ",
+      "meaning": "refrigerador",
+      "meanings": [
+        "refrigerador"
+      ],
+      "forms": [
+        "れいぞうこ"
+      ],
+      "context": "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1557110 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -667,6 +686,36 @@
         "caja"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.02.reizouko.meaning.isolated",
+      "itemId": "word.n5.d02.g2.02.reizouko",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.02.reizouko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 冷蔵庫.",
+      "stimulus": "冷蔵庫",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.02.reizouko.form.gloss",
+      "itemId": "word.n5.d02.g2.02.reizouko",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.02.reizouko.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "refrigerador",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1017,6 +1066,70 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d02.g2.02.reizouko.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.g2.02.reizouko",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.re antes de word.n5.d02.g2.02.reizouko."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d02.g2.02.reizouko."
+        },
+        {
+          "objectiveId": "obj.kana.zo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zo antes de word.n5.d02.g2.02.reizouko."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d02.g2.02.reizouko."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d02.g2.02.reizouko."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.g2.02.reizouko.written-form-production",
+      "itemId": "word.n5.d02.g2.02.reizouko",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.g2.02.reizouko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 冷蔵庫 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1036,7 +1149,8 @@
           "Fuente declarada para 机; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 椅子; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 鍵; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 箱; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 箱; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 冷蔵庫; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1102,11 +1216,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Nombra una llave, objeto pequeño cuya ubicación puede preguntarse.",
-          "Nombra una caja o recipiente, útil para practicar dentro y fuera."
+          "Nombra una caja o recipiente, útil para practicar dentro y fuera.",
+          "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d02.kagi",
-          "word.n5.d02.hako"
+          "word.n5.d02.hako",
+          "word.n5.d02.g2.02.reizouko"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d02.kagi.lexical-meaning-retrieval",
@@ -1114,7 +1230,9 @@
           "obj.word.n5.d02.kagi.listening-comprehension",
           "obj.word.n5.d02.hako.lexical-meaning-retrieval",
           "obj.word.n5.d02.hako.written-form-production",
-          "obj.word.n5.d02.hako.listening-comprehension"
+          "obj.word.n5.d02.hako.listening-comprehension",
+          "obj.word.n5.d02.g2.02.reizouko.lexical-meaning-retrieval",
+          "obj.word.n5.d02.g2.02.reizouko.written-form-production"
         ],
         "examples": [
           {
@@ -1133,6 +1251,16 @@
             "note": "caja",
             "segments": [
               "箱"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.g2.02.reizouko.1",
+            "itemId": "word.n5.d02.g2.02.reizouko",
+            "context": "冷蔵庫です。",
+            "note": "Es refrigerador.",
+            "segments": [
+              "冷蔵庫",
+              "です。"
             ]
           }
         ]

@@ -1,7 +1,7 @@
 # Plan maestro de Shirube
 
-**Fecha:** 2026-10-20. **Estado:** higiene y canalización cerradas; el curso completo F–N1 sigue el plan operativo G0–G8.
-VIS-01 base y D01–D12 están validados; la auditoría de salida de Fase 3 no satisface §6.2. Este documento
+**Fecha:** 2026-10-20. **Estado:** G2 completada; Fase 4 en paralelo: uso real de N5. G3–G8 no iniciadas.
+F3-T3 quedó cerrada según [ejecución G2](ejecucion-g2.md); quedan pendientes revisión humana/audio y portadas de G8. Este documento
 manda sobre higiene, estados y reglas de ejecución. Desde D9, el orden y alcance curricular vigentes los fija
 el [plan final F–N1](plan-final-curso-completo.md), que sustituye la prioridad anterior «N5 primero» y la
 secuencia cerrada Fase 3 → Fase 4. Los temarios mandan sobre el contenido; las reglas están en
@@ -24,16 +24,16 @@ generador → validador) y un proceso de verificación por niveles.
 
 ## 1. Meta y principios
 
-**Meta 1 (la que se persigue ahora): «N5 usable de principio a fin».** Una persona
-parte de cero y puede estudiar kana, katakana, kanji N5, vocabulario, gramática N5,
-lectura corta y escucha, con audio y repasos. N4–N1 repiten el mismo patrón después.
+**Meta vigente:** curso completo F–N1 según el [plan final](plan-final-curso-completo.md).
+Con G2 cerrado, el uso real de N5 avanza en paralelo mientras el contenido de los
+niveles superiores sigue su orden de etapas.
 
 Principios (resumen; detalle en las reglas):
 
 1. **Datos, no código, por lección.** El contenido es una fila en una tabla; las
    plantillas y el motor ya existen.
-2. **Vertical antes que horizontal.** Un nivel completo usable vale más que seis
-   niveles a medias.
+2. **Progreso por etapas verificables.** El plan final habilita la producción de
+   niveles superiores sin esperar a que termine el uso real de N5.
 3. **Verificación proporcional.** Un cambio pequeño no paga un build completo, una
    ficha ni QA en navegador.
 4. **Todo estado tiene nombre:** `generado` → `validado` → `revisado` → `usado`
@@ -106,35 +106,13 @@ Prompts listos en [prompts-planificacion.md](prompts-planificacion.md).
 
 ### Fase 3 — Producir N5 por dominios (el grueso del trabajo)
 
-**Inicio (2026-10-19); corte (2026-10-20):** VIS-01 base quedó cerrado con 41
-destinos `pending` justificados. D01 está validado con 50 lemas, 4 patrones y 9
-lecciones; D02 con 50 lemas, 6 patrones, 10 lecciones y 11 portadas propias;
-D03 con 50 lemas, 5 patrones, 9 lecciones y 10 portadas propias; D04 con 55
-entradas léxicas (40 adjetivos い, 14 な y 起きる como apoyo), 6 patrones, 10
-lecciones y 11 portadas propias; D05 con 54 lemas canónicos, cuatro reutilizados
-de D04, 3 patrones, 10 lecciones y 11 portadas propias; D06 con 50 lemas
-canónicos, un alias de 起きる de D04, 4 patrones, 10 lecciones y 11 portadas
-propias; D07 añade 45 lemas canónicos, tres alias reutilizados de D01/D02, 6
-patrones, 9 lecciones y 10 portadas propias; D08 añade 45 lemas canónicos, un
-alias reutilizado de D06, 7 patrones, 8 lecciones y 9 portadas propias; D09
-añade 50 lemas canónicos, dos aliases reutilizados de D05/D06, 11 patrones, 11
-lecciones y 12 portadas propias; D10 y D11 añaden cada uno 45 lemas canónicos,
-6 patrones, 9 lecciones y 10 portadas propias. D01–D12 están en `validado`, con
-revisión humana `draft`; seis apartados editoriales de D03 sin lección enlazada
-siguen `planned`. D12 añade 45 lemas canónicos, 6 patrones, 10 lecciones y 11
-portadas propias. D01–D12 están en `validado`; revisión humana en `draft`.
-
-**Auditoría de salida, 2026-10-20:** `metrics.mjs` registra 646/750 lemas,
-84/84 kanji, 153 patrones N5, 219 lecciones y 244/285 cubiertas asignadas.
-Hay 1.388 tareas independientes con referencias de escucha, pero no recursos
-de audio usables; se localizaron 10 ejemplos de varias oraciones en D08/D11/D12,
-sin contrato de pasajes ni evidencia del mínimo 24. Los 27 capítulos N5 aparecen
-en `didacticUnits`, pero 0/27 tienen todos sus subtemas `implemented` y nueve de
-156 subtemas no tienen enlace. `npm run build:ui` pasa; `npm run build` completa sus
-guardias y Vite, pero termina en `check-budget` con 301.301/204.800 bytes gzip
-(+96.501). **Fase 3 sigue abierta.** Siguiente: resolver la carga por unidad D4
-sin cambiar Session v1 ni los IDs; luego cerrar las brechas de contenido,
-lectura/audio y cobertura editorial con evidencia.
+**Corte G2 (2026-10-20):** F3-T3 completada: 750 lemas únicos, 24 lecturas y un
+pasaje de escucha en `texts`, 156/156 subtemas N5 enlazados e implementados y
+1.276 tareas independientes de escucha N5. `npm run build` y el simulador pasan;
+la muestra de navegador cubre cinco lecciones. Los medios tienen audio disponible
+o estado `planned` con motivo por clip; VOICEVOX local no respondió y la revisión
+de pronunciación sigue pendiente. Fase 3 no se declara globalmente cerrada porque
+las portadas permanecen en 244/285; G8 conserva esos 41 destinos pendientes.
 
 Dominios de ≈ 10–15 lecciones: katakana, kanji N5 por campos, vocabulario por
 situación (familia, comida, lugares, tiempo, compras, transporte…), gramática N5,
@@ -148,6 +126,9 @@ frecuencia documentadas (D2/D3), respetando prerrequisitos.
   portadas asignadas) contra D1 y D8. Estado `validado`; audio y portadas SVG generados.
 
 ### Fase 4 — Uso real (puede solaparse con el final de la Fase 3)
+
+**Estado vigente:** abierta en paralelo tras G2. La prueba real se registra en
+`docs/plan-maestro/bitacora-uso.md`; el simulador no cuenta como uso.
 
 La persona usuaria estudia N5 en la app durante dos semanas con perfil real. Se
 anotan fallos y fricciones en `docs/plan-maestro/bitacora-uso.md` (fecha, qué
@@ -187,7 +168,8 @@ dato y medio publicado.
 - Reconstruir el motor, crear otro modelo de datos o reescribir la UI.
 - Escribir ficha, matriz y reporte JSON por cada lote generado.
 - Un QA de navegador por lección. Se hace por **muestra** por lote.
-- Abrir N3–N1 antes de cerrar la Fase 3.
+- Exigir uso real de N5 antes de abrir la siguiente etapa del plan final; D9
+  permite que ambos recorridos avancen en paralelo.
 - Añadir portadas de relleno o inventar medios.
 - Crear una goal o chats paralelos sin petición expresa.
 - Contar cantidades editoriales como requisitos oficiales JLPT.

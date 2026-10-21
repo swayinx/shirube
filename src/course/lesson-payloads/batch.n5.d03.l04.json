@@ -106,6 +106,41 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.g2.01.otousan",
+      "form": "お父さん",
+      "reading": "おとうさん",
+      "meaning": "padre de otra persona",
+      "meanings": [
+        "padre de otra persona"
+      ],
+      "forms": [
+        "おとうさん"
+      ],
+      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1002590 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.g2.08.ojiisan",
+      "form": "おじいさん",
+      "reading": "おじいさん",
+      "meaning": "abuelo; señor mayor",
+      "meanings": [
+        "abuelo; señor mayor"
+      ],
+      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1002320 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -831,6 +866,66 @@
         "mujer"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.01.otousan.meaning.isolated",
+      "itemId": "word.n5.d03.g2.01.otousan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.01.otousan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de お父さん.",
+      "stimulus": "お父さん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.01.otousan.form.gloss",
+      "itemId": "word.n5.d03.g2.01.otousan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.01.otousan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "padre de otra persona",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.08.ojiisan.meaning.isolated",
+      "itemId": "word.n5.d03.g2.08.ojiisan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.08.ojiisan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de おじいさん.",
+      "stimulus": "おじいさん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.08.ojiisan.form.gloss",
+      "itemId": "word.n5.d03.g2.08.ojiisan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.08.ojiisan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "abuelo; señor mayor",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1403,6 +1498,134 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.01.otousan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.g2.01.otousan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d03.g2.01.otousan."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d03.g2.01.otousan."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d03.g2.01.otousan."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d03.g2.01.otousan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.g2.01.otousan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.01.otousan.written-form-production",
+      "itemId": "word.n5.d03.g2.01.otousan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.g2.01.otousan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de お父さん antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.08.ojiisan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.g2.08.ojiisan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d03.g2.08.ojiisan."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de word.n5.d03.g2.08.ojiisan."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d03.g2.08.ojiisan."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d03.g2.08.ojiisan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.g2.08.ojiisan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.08.ojiisan.written-form-production",
+      "itemId": "word.n5.d03.g2.08.ojiisan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.g2.08.ojiisan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de おじいさん antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1422,7 +1645,9 @@
           "Fuente declarada para 皆; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 皆さん; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 男の人; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 女の人; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 女の人; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para お父さん; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para おじいさん; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1434,12 +1659,14 @@
         "paragraphs": [
           "Sentido JMdict seleccionado para este dominio funcional; pendiente de revisión lingüística humana.",
           "Lectura coloquial; 皆さん es la forma cortés para dirigirse a un grupo.",
-          "Forma cortés para dirigirse a un grupo."
+          "Forma cortés para dirigirse a un grupo.",
+          "Expresión corriente para referirse a un hombre."
         ],
         "itemIds": [
           "word.n5.d03.tomodachi",
           "word.n5.d03.minna",
-          "word.n5.d03.minasan"
+          "word.n5.d03.minasan",
+          "word.n5.d03.otokonohito"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d03.tomodachi.lexical-meaning-retrieval",
@@ -1451,7 +1678,11 @@
           "obj.word.n5.d03.minna.listening-comprehension",
           "obj.word.n5.d03.minasan.lexical-meaning-retrieval",
           "obj.word.n5.d03.minasan.written-form-production",
-          "obj.word.n5.d03.minasan.listening-comprehension"
+          "obj.word.n5.d03.minasan.listening-comprehension",
+          "obj.word.n5.d03.otokonohito.lexical-meaning-retrieval",
+          "obj.word.n5.d03.otokonohito.written-form-production",
+          "obj.word.n5.d03.otokonohito.kana-structure-retrieval",
+          "obj.word.n5.d03.otokonohito.listening-comprehension"
         ],
         "examples": [
           {
@@ -1480,32 +1711,7 @@
             "segments": [
               "皆さん"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d03.l04.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Expresión corriente para referirse a un hombre.",
-          "Expresión corriente para referirse a una mujer."
-        ],
-        "itemIds": [
-          "word.n5.d03.otokonohito",
-          "word.n5.d03.onnanohito"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d03.otokonohito.lexical-meaning-retrieval",
-          "obj.word.n5.d03.otokonohito.written-form-production",
-          "obj.word.n5.d03.otokonohito.kana-structure-retrieval",
-          "obj.word.n5.d03.otokonohito.listening-comprehension",
-          "obj.word.n5.d03.onnanohito.lexical-meaning-retrieval",
-          "obj.word.n5.d03.onnanohito.written-form-production",
-          "obj.word.n5.d03.onnanohito.kana-structure-retrieval",
-          "obj.word.n5.d03.onnanohito.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d03.otokonohito.1",
             "itemId": "word.n5.d03.otokonohito",
@@ -1514,7 +1720,34 @@
             "segments": [
               "男の人"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d03.l04.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Expresión corriente para referirse a una mujer.",
+          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d03.onnanohito",
+          "word.n5.d03.g2.01.otousan",
+          "word.n5.d03.g2.08.ojiisan"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d03.onnanohito.lexical-meaning-retrieval",
+          "obj.word.n5.d03.onnanohito.written-form-production",
+          "obj.word.n5.d03.onnanohito.kana-structure-retrieval",
+          "obj.word.n5.d03.onnanohito.listening-comprehension",
+          "obj.word.n5.d03.g2.01.otousan.lexical-meaning-retrieval",
+          "obj.word.n5.d03.g2.01.otousan.written-form-production",
+          "obj.word.n5.d03.g2.08.ojiisan.lexical-meaning-retrieval",
+          "obj.word.n5.d03.g2.08.ojiisan.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d03.onnanohito.1",
             "itemId": "word.n5.d03.onnanohito",
@@ -1522,6 +1755,26 @@
             "note": "mujer",
             "segments": [
               "女の人"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.g2.01.otousan.1",
+            "itemId": "word.n5.d03.g2.01.otousan",
+            "context": "お父さんです。",
+            "note": "Es padre de otra persona.",
+            "segments": [
+              "お父さん",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.g2.08.ojiisan.1",
+            "itemId": "word.n5.d03.g2.08.ojiisan",
+            "context": "おじいさんです。",
+            "note": "Es abuelo; señor mayor.",
+            "segments": [
+              "おじいさん",
+              "です。"
             ]
           }
         ]

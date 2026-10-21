@@ -112,6 +112,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d02.g2.04.tana",
+      "form": "棚",
+      "reading": "たな",
+      "meaning": "estante",
+      "meanings": [
+        "estante"
+      ],
+      "forms": [
+        "たな"
+      ],
+      "context": "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1416700 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d02.position-nouns",
       "form": "N の 上／下／中／前／後ろ／外",
       "reading": "のうえしたなかまえうしろそと",
@@ -746,6 +765,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d02.g2.04.tana.meaning.isolated",
+      "itemId": "word.n5.d02.g2.04.tana",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.04.tana.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 棚.",
+      "stimulus": "棚",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.04.tana.form.gloss",
+      "itemId": "word.n5.d02.g2.04.tana",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.04.tana.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "estante",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d02.position-nouns.guided",
       "itemId": "pat.n5.d02.position-nouns",
       "kind": "short-answer",
@@ -853,6 +902,52 @@
       "acceptedAnswers": [
         "El gato está fuera de la casa."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d02.reading.01.1",
+      "itemId": "pat.n5.d02.position-nouns",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.position-nouns.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Dónde está el bolso? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "かばんはつくえのしたです。ほんはつくえのうえです。いすはつくえのまえです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "かばんはつくえのしたです。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: かばんはつくえのしたです。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d02.reading.01",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d02.reading.01.2",
+      "itemId": "pat.n5.d02.position-nouns",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d02.position-nouns.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué dos objetos localiza el texto? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "かばんはつくえのしたです。ほんはつくえのうえです。いすはつくえのまえです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "ほんはつくえのうえで、いすはつくえのまえです。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: ほんはつくえのうえで、いすはつくえのまえです。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d02.reading.01",
       "payloadLoading": "deferred"
     }
   ],
@@ -1232,6 +1327,52 @@
       }
     },
     {
+      "id": "obj.word.n5.d02.g2.04.tana.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.g2.04.tana",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d02.g2.04.tana."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d02.g2.04.tana."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.g2.04.tana.written-form-production",
+      "itemId": "word.n5.d02.g2.04.tana",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.g2.04.tana.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 棚 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d02.position-nouns.written-structure-retrieval",
       "itemId": "pat.n5.d02.position-nouns",
       "unitId": "ud.n5.d02.existence-location",
@@ -1432,6 +1573,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d02.position-nouns.inferential-comprehension",
+      "itemId": "pat.n5.d02.position-nouns",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d02.position-nouns.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar N の 上／下／中／前／後ろ／外 antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d02.position-nouns.listening-comprehension",
       "itemId": "pat.n5.d02.position-nouns",
       "unitId": "ud.n5.d02.existence-location",
@@ -1469,7 +1630,8 @@
           "Fuente declarada para 近く; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 隣; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 横; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 向こう; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 向こう; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 棚; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1545,11 +1707,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Nombra el costado o lado de un objeto o lugar.",
-          "Se refiere al otro lado o a un punto que queda más allá del referente."
+          "Se refiere al otro lado o a un punto que queda más allá del referente.",
+          "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d02.yoko",
-          "word.n5.d02.mukou"
+          "word.n5.d02.mukou",
+          "word.n5.d02.g2.04.tana"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d02.yoko.lexical-meaning-retrieval",
@@ -1557,7 +1721,9 @@
           "obj.word.n5.d02.yoko.listening-comprehension",
           "obj.word.n5.d02.mukou.lexical-meaning-retrieval",
           "obj.word.n5.d02.mukou.written-form-production",
-          "obj.word.n5.d02.mukou.listening-comprehension"
+          "obj.word.n5.d02.mukou.listening-comprehension",
+          "obj.word.n5.d02.g2.04.tana.lexical-meaning-retrieval",
+          "obj.word.n5.d02.g2.04.tana.written-form-production"
         ],
         "examples": [
           {
@@ -1577,6 +1743,16 @@
             "segments": [
               "向こう"
             ]
+          },
+          {
+            "id": "ex.word.n5.d02.g2.04.tana.1",
+            "itemId": "word.n5.d02.g2.04.tana",
+            "context": "棚です。",
+            "note": "Es estante.",
+            "segments": [
+              "棚",
+              "です。"
+            ]
           }
         ]
       },
@@ -1593,7 +1769,8 @@
           "pat.n5.d02.position-nouns"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d02.position-nouns.written-structure-retrieval"
+          "obj.pat.n5.d02.position-nouns.written-structure-retrieval",
+          "obj.pat.n5.d02.position-nouns.inferential-comprehension"
         ],
         "examples": [
           {

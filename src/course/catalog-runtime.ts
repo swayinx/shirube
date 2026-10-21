@@ -1,6 +1,7 @@
 import { catalogIndex, teachingIndex, unitRequirementsIndex } from './course-shards';
 import { buildUnitReviews } from './review-catalog';
 import { shortAnswerResponseSupported } from './response-contract';
+import { textRefForTask } from './texts';
 import type { DidacticUnit, EditorialReview, EditorialReviewScope, Item, Lesson, ModalityRequirement, Objective, ResponseSpec, Task } from './catalog';
 export type * from './catalog';
 
@@ -137,9 +138,11 @@ const lessonSlots = catalog.lessons.map((row, lessonIndex) => {
       const objective = objectiveById.get(objectiveId);
       const itemId = objective?.itemId;
       if (!objectiveId || !itemId || !lessonItemIds.includes(itemId)) throw new RangeError(`Cannot resolve task objective in generated catalog: ${String(id)}/${String(itemId)}`);
+      const resolvedTaskId = taskIdFor(taskId, itemId, kindIndex, modeIndex);
       return {
-        id: taskIdFor(taskId, itemId, kindIndex, modeIndex), itemId, objectiveId,
+        id: resolvedTaskId, itemId, objectiveId,
         kindIndex, modeIndex, responseSpecIndex, ...optional('audioRef', audioRef), payloadLoading: 'deferred' as const,
+        ...optional('textRef', textRefForTask(resolvedTaskId)),
       };
     })),
     itemIds: lessonItemIds, ...optional('payloadLoading', payloadLoading === 1 ? 'deferred' : payloadLoading), ...optional('review', review),

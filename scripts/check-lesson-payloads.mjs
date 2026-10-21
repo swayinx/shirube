@@ -16,6 +16,7 @@ const runtimeCatalog = await server.ssrLoadModule('/src/course/catalog-runtime.t
 const sourceCatalog = await server.ssrLoadModule('/src/course/catalog.ts');
 const payloadContract = await server.ssrLoadModule('/src/course/lesson-payload-contract.ts');
 const shards = await server.ssrLoadModule('/src/course/course-shards.ts');
+const teachingIndex = await server.ssrLoadModule('/src/course/teaching-index.ts');
 await server.close();
 const audioPayload = { schema: 1, lessonId: 'lesson.fixture.audio', lessonContent: { note: '' }, items: [], objectives: [], tasks: [
   { id: 'task.fixture.audio', itemId: 'word.fixture.audio', objectiveId: 'obj.fixture.audio', kind: 'short-answer', mode: 'independent',
@@ -81,6 +82,9 @@ for (const lessonId of index.lessonIds) {
   const payload = JSON.parse(raw);
   if (payload.schema !== 1 || payload.lessonId !== lessonId) fail(`${lessonId}: payload identity/schema mismatch.`);
   if (!payload.lessonContent || typeof payload.lessonContent.note !== 'string') fail(`${lessonId}: payload lesson content is missing.`);
+  const indexedTeaching = teachingIndex.teachingIndexForLesson(lessonId);
+  const teachingObjectives = plan => plan?.steps.map(step => step.introducedObjectiveIds);
+  if (!isDeepStrictEqual(teachingObjectives(indexedTeaching), teachingObjectives(payload.teachingPlan))) fail(`${lessonId}: teaching index and deferred payload introduce different objectives.`);
   for (const field of ['items', 'tasks', 'objectives']) if (!Array.isArray(payload[field]) || (!payload.review && !payload[field].length)) fail(`${lessonId}: empty/missing ${field}.`);
   const items = new Set(payload.items.map(item => item.id)), objectives = new Set(payload.objectives.map(objective => objective.id));
   if (items.size !== payload.items.length || objectives.size !== payload.objectives.length) fail(`${lessonId}: duplicate item/objective IDs.`);

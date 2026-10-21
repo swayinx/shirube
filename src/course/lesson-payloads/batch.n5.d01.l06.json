@@ -89,6 +89,38 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.g2.03.suupu",
+      "form": "スープ",
+      "reading": "スープ",
+      "meaning": "sopa",
+      "meanings": [
+        "sopa"
+      ],
+      "context": "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1067040 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.g2.10.seetaa",
+      "form": "セーター",
+      "reading": "セーター",
+      "meaning": "suéter",
+      "meanings": [
+        "suéter"
+      ],
+      "context": "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1074270 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -650,6 +682,66 @@
         "Es cacao."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.03.suupu.meaning.isolated",
+      "itemId": "word.n5.d01.g2.03.suupu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.03.suupu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de スープ.",
+      "stimulus": "スープ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.03.suupu.form.gloss",
+      "itemId": "word.n5.d01.g2.03.suupu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.03.suupu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "sopa",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.10.seetaa.meaning.isolated",
+      "itemId": "word.n5.d01.g2.10.seetaa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.10.seetaa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de セーター.",
+      "stimulus": "セーター",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.10.seetaa.form.gloss",
+      "itemId": "word.n5.d01.g2.10.seetaa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.10.seetaa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "suéter",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1024,6 +1116,110 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.03.suupu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.g2.03.suupu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.su antes de word.n5.d01.g2.03.suupu."
+        },
+        {
+          "objectiveId": "obj.kana.pu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pu antes de word.n5.d01.g2.03.suupu."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.g2.03.suupu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.03.suupu.written-form-production",
+      "itemId": "word.n5.d01.g2.03.suupu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.g2.03.suupu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de スープ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.10.seetaa.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.g2.10.seetaa",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.se antes de word.n5.d01.g2.10.seetaa."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ta antes de word.n5.d01.g2.10.seetaa."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.g2.10.seetaa."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.10.seetaa.written-form-production",
+      "itemId": "word.n5.d01.g2.10.seetaa",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.g2.10.seetaa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de セーター antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1043,7 +1239,9 @@
           "Fuente declarada para ワイン; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para コーヒーショップ; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para コーラ; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para ココア; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para ココア; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para スープ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para セーター; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1055,12 +1253,14 @@
         "paragraphs": [
           "Bebida sin alcohol que se ofrece en envases o cartas.",
           "bebida alcohólica hecha de uva.",
-          "Establecimiento donde se sirven café y otras bebidas."
+          "Establecimiento donde se sirven café y otras bebidas.",
+          "Refresco con sabor a cola."
         ],
         "itemIds": [
           "word.n5.d01.juusu",
           "word.n5.d01.wain",
-          "word.n5.d01.koohii-shoppu"
+          "word.n5.d01.koohii-shoppu",
+          "word.n5.d01.koora"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d01.juusu.lexical-meaning-retrieval",
@@ -1071,7 +1271,10 @@
           "obj.word.n5.d01.wain.listening-comprehension",
           "obj.word.n5.d01.koohii-shoppu.lexical-meaning-retrieval",
           "obj.word.n5.d01.koohii-shoppu.written-form-production",
-          "obj.word.n5.d01.koohii-shoppu.listening-comprehension"
+          "obj.word.n5.d01.koohii-shoppu.listening-comprehension",
+          "obj.word.n5.d01.koora.lexical-meaning-retrieval",
+          "obj.word.n5.d01.koora.written-form-production",
+          "obj.word.n5.d01.koora.listening-comprehension"
         ],
         "examples": [
           {
@@ -1103,30 +1306,7 @@
               "コーヒーショップ",
               "です。"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d01.l06.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Refresco con sabor a cola.",
-          "Bebida de cacao, servida fría o caliente."
-        ],
-        "itemIds": [
-          "word.n5.d01.koora",
-          "word.n5.d01.kokoa"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d01.koora.lexical-meaning-retrieval",
-          "obj.word.n5.d01.koora.written-form-production",
-          "obj.word.n5.d01.koora.listening-comprehension",
-          "obj.word.n5.d01.kokoa.lexical-meaning-retrieval",
-          "obj.word.n5.d01.kokoa.written-form-production",
-          "obj.word.n5.d01.kokoa.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d01.koora.1",
             "itemId": "word.n5.d01.koora",
@@ -1136,7 +1316,33 @@
               "コーラ",
               "です。"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d01.l06.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Bebida de cacao, servida fría o caliente.",
+          "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d01.kokoa",
+          "word.n5.d01.g2.03.suupu",
+          "word.n5.d01.g2.10.seetaa"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d01.kokoa.lexical-meaning-retrieval",
+          "obj.word.n5.d01.kokoa.written-form-production",
+          "obj.word.n5.d01.kokoa.listening-comprehension",
+          "obj.word.n5.d01.g2.03.suupu.lexical-meaning-retrieval",
+          "obj.word.n5.d01.g2.03.suupu.written-form-production",
+          "obj.word.n5.d01.g2.10.seetaa.lexical-meaning-retrieval",
+          "obj.word.n5.d01.g2.10.seetaa.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d01.kokoa.1",
             "itemId": "word.n5.d01.kokoa",
@@ -1144,6 +1350,26 @@
             "note": "Es cacao.",
             "segments": [
               "ココア",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.g2.03.suupu.1",
+            "itemId": "word.n5.d01.g2.03.suupu",
+            "context": "スープです。",
+            "note": "Es sopa.",
+            "segments": [
+              "スープ",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.g2.10.seetaa.1",
+            "itemId": "word.n5.d01.g2.10.seetaa",
+            "context": "セーターです。",
+            "note": "Es suéter.",
+            "segments": [
+              "セーター",
               "です。"
             ]
           }

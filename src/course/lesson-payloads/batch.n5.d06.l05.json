@@ -107,6 +107,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.g2.05.shuumatsu",
+      "form": "週末",
+      "reading": "しゅうまつ",
+      "meaning": "fin de semana",
+      "meanings": [
+        "fin de semana"
+      ],
+      "forms": [
+        "しゅうまつ"
+      ],
+      "context": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1333520 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -887,6 +906,36 @@
         "El próximo año estaré en la universidad."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.05.shuumatsu.meaning.isolated",
+      "itemId": "word.n5.d06.g2.05.shuumatsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.05.shuumatsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 週末.",
+      "stimulus": "週末",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.05.shuumatsu.form.gloss",
+      "itemId": "word.n5.d06.g2.05.shuumatsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.05.shuumatsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "fin de semana",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1467,6 +1516,64 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.05.shuumatsu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.g2.05.shuumatsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shu antes de word.n5.d06.g2.05.shuumatsu."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d06.g2.05.shuumatsu."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d06.g2.05.shuumatsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d06.g2.05.shuumatsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.05.shuumatsu.written-form-production",
+      "itemId": "word.n5.d06.g2.05.shuumatsu",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.g2.05.shuumatsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 週末 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1486,7 +1593,8 @@
           "Fuente declarada para 午前; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 去年; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 毎年; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 来年; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 来年; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 週末; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1557,11 +1665,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "JMdict también registra la lectura まいねん; aquí se fija まいとし.",
-          "Año que viene después del año actual."
+          "Año que viene después del año actual.",
+          "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d06.maitoshi",
-          "word.n5.d06.rainen"
+          "word.n5.d06.rainen",
+          "word.n5.d06.g2.05.shuumatsu"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d06.maitoshi.lexical-meaning-retrieval",
@@ -1571,7 +1681,9 @@
           "obj.word.n5.d06.rainen.lexical-meaning-retrieval",
           "obj.word.n5.d06.rainen.written-form-production",
           "obj.word.n5.d06.rainen.kana-structure-retrieval",
-          "obj.word.n5.d06.rainen.listening-comprehension"
+          "obj.word.n5.d06.rainen.listening-comprehension",
+          "obj.word.n5.d06.g2.05.shuumatsu.lexical-meaning-retrieval",
+          "obj.word.n5.d06.g2.05.shuumatsu.written-form-production"
         ],
         "examples": [
           {
@@ -1592,6 +1704,16 @@
             "segments": [
               "来年",
               "は大学です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.g2.05.shuumatsu.1",
+            "itemId": "word.n5.d06.g2.05.shuumatsu",
+            "context": "週末です。",
+            "note": "Es fin de semana.",
+            "segments": [
+              "週末",
+              "です。"
             ]
           }
         ]

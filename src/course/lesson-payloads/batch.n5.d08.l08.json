@@ -102,6 +102,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d08.g2.02.hatake",
+      "form": "畑",
+      "reading": "はたけ",
+      "meaning": "campo de cultivo",
+      "meanings": [
+        "campo de cultivo"
+      ],
+      "forms": [
+        "はたけ"
+      ],
+      "context": "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1476520 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d08.kara-reason",
       "form": "Cláusula + から: motivo sencillo",
       "reading": "てんきがいいですからうみへいきます",
@@ -669,6 +688,36 @@
       "acceptedAnswers": [
         "Veo fuegos artificiales en verano."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.g2.02.hatake.meaning.isolated",
+      "itemId": "word.n5.d08.g2.02.hatake",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d08.g2.02.hatake.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 畑.",
+      "stimulus": "畑",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.g2.02.hatake.form.gloss",
+      "itemId": "word.n5.d08.g2.02.hatake",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d08.g2.02.hatake.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "campo de cultivo",
       "payloadLoading": "deferred"
     },
     {
@@ -1400,6 +1449,58 @@
       }
     },
     {
+      "id": "obj.word.n5.d08.g2.02.hatake.lexical-meaning-retrieval",
+      "itemId": "word.n5.d08.g2.02.hatake",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d08.g2.02.hatake."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d08.g2.02.hatake."
+        },
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ke antes de word.n5.d08.g2.02.hatake."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d08.g2.02.hatake.written-form-production",
+      "itemId": "word.n5.d08.g2.02.hatake",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d08.g2.02.hatake.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 畑 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d08.kara-reason.written-structure-retrieval",
       "itemId": "pat.n5.d08.kara-reason",
       "unitId": "ud.n5.d08.coordination-nature",
@@ -1601,7 +1702,8 @@
           "Fuente declarada para 自然; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 砂浜; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 波; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 花火; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 花火; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 畑; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1687,11 +1789,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico."
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d08.nami",
-          "word.n5.d08.hanabi"
+          "word.n5.d08.hanabi",
+          "word.n5.d08.g2.02.hatake"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d08.nami.lexical-meaning-retrieval",
@@ -1699,7 +1803,9 @@
           "obj.word.n5.d08.nami.listening-comprehension",
           "obj.word.n5.d08.hanabi.lexical-meaning-retrieval",
           "obj.word.n5.d08.hanabi.written-form-production",
-          "obj.word.n5.d08.hanabi.listening-comprehension"
+          "obj.word.n5.d08.hanabi.listening-comprehension",
+          "obj.word.n5.d08.g2.02.hatake.lexical-meaning-retrieval",
+          "obj.word.n5.d08.g2.02.hatake.written-form-production"
         ],
         "examples": [
           {
@@ -1726,6 +1832,16 @@
               "花火",
               "を",
               "見ます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d08.g2.02.hatake.1",
+            "itemId": "word.n5.d08.g2.02.hatake",
+            "context": "畑です。",
+            "note": "Es campo de cultivo.",
+            "segments": [
+              "畑",
+              "です。"
             ]
           }
         ]

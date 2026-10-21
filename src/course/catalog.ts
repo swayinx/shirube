@@ -343,6 +343,14 @@ for (const unit of contentBatch.units) {
   const review = generatedReviewLessons.find(lesson => lesson.reviewForUnitId === unit.id);
   if (review) lessons.push(review);
 }
+const n5CurricularLessons = new Map(lessons.filter(lesson => !lesson.review).map(lesson => [lesson.id, lesson]));
+for (const unit of didacticUnits) for (const part of unit.parts) if (/^N5\./u.test(part.editorialId)) {
+  const independentTasks = part.lessonIds.reduce((count, lessonId) => count
+    + (n5CurricularLessons.get(lessonId)?.tasks.filter(task => task.mode === 'independent').length ?? 0), 0);
+  if (part.lessonIds.length && independentTasks >= 2) {
+    part.status = 'implemented';
+  }
+}
 const coverAssignmentByTarget = new Map((contentBatch.coverAssignments ?? []).map(cover => [cover.targetId, cover]));
 for (const unit of didacticUnits) {
   const cover = coverAssignmentByTarget.get(unit.id);

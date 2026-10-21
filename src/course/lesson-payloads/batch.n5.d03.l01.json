@@ -125,6 +125,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d03.g2.05.kodomo",
+      "form": "子ども",
+      "reading": "こども",
+      "meaning": "niño/a",
+      "meanings": [
+        "niño/a"
+      ],
+      "forms": [
+        "こども"
+      ],
+      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1307850 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d03.identity-questions",
       "form": "N は 何ですか／誰ですか",
       "reading": "めいしはなんですか だれですか",
@@ -1080,6 +1099,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d03.g2.05.kodomo.meaning.isolated",
+      "itemId": "word.n5.d03.g2.05.kodomo",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.05.kodomo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 子ども.",
+      "stimulus": "子ども",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.05.kodomo.form.gloss",
+      "itemId": "word.n5.d03.g2.05.kodomo",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.05.kodomo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "niño/a",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d03.identity-questions.guided",
       "itemId": "pat.n5.d03.identity-questions",
       "kind": "short-answer",
@@ -1185,6 +1234,52 @@
       "acceptedAnswers": [
         "¿Qué es esto?"
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d03.reading.01.1",
+      "itemId": "pat.n5.d03.identity-questions",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d03.identity-questions.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Quiénes están en casa? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "おとうさんとおかあさんはうちにいます。おにいさんはがっこうにいます。いもうとはへやにいます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "おとうさんとおかあさんはうちにいます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: おとうさんとおかあさんはうちにいます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d03.reading.01",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d03.reading.01.2",
+      "itemId": "pat.n5.d03.identity-questions",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d03.identity-questions.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Dónde están los otros dos familiares? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "おとうさんとおかあさんはうちにいます。おにいさんはがっこうにいます。いもうとはへやにいます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "おにいさんはがっこうにいて、いもうとはへやにいます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: おにいさんはがっこうにいて、いもうとはへやにいます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d03.reading.01",
       "payloadLoading": "deferred"
     }
   ],
@@ -1764,6 +1859,58 @@
       }
     },
     {
+      "id": "obj.word.n5.d03.g2.05.kodomo.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.g2.05.kodomo",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d03.g2.05.kodomo."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d03.g2.05.kodomo."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n5.d03.g2.05.kodomo."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.05.kodomo.written-form-production",
+      "itemId": "word.n5.d03.g2.05.kodomo",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.g2.05.kodomo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 子ども antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d03.identity-questions.written-structure-retrieval",
       "itemId": "pat.n5.d03.identity-questions",
       "unitId": "ud.n5.d03.people-family-belonging",
@@ -1916,6 +2063,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d03.identity-questions.inferential-comprehension",
+      "itemId": "pat.n5.d03.identity-questions",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d03.identity-questions.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar N は 何ですか／誰ですか antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d03.identity-questions.listening-comprehension",
       "itemId": "pat.n5.d03.identity-questions",
       "unitId": "ud.n5.d03.people-family-belonging",
@@ -1954,7 +2121,8 @@
           "Fuente declarada para 名字; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 何; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 誰; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 出身; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 出身; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 子ども; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1975,12 +2143,14 @@
         "paragraphs": [
           "Lectura ひと; en compuestos 人 puede leerse じん o にん.",
           "Nombre de una persona.",
-          "Apellido familiar, distinto del nombre 名前."
+          "Apellido familiar, distinto del nombre 名前.",
+          "La lectura cambia según el entorno; compárese con 何歳（なんさい）."
         ],
         "itemIds": [
           "word.n5.d03.hito",
           "word.n5.d03.namae",
-          "word.n5.d03.myouji"
+          "word.n5.d03.myouji",
+          "word.n5.d03.nani"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d03.hito.lexical-meaning-retrieval",
@@ -1994,7 +2164,11 @@
           "obj.word.n5.d03.myouji.lexical-meaning-retrieval",
           "obj.word.n5.d03.myouji.written-form-production",
           "obj.word.n5.d03.myouji.kana-structure-retrieval",
-          "obj.word.n5.d03.myouji.listening-comprehension"
+          "obj.word.n5.d03.myouji.listening-comprehension",
+          "obj.word.n5.d03.nani.lexical-meaning-retrieval",
+          "obj.word.n5.d03.nani.written-form-production",
+          "obj.word.n5.d03.nani.kana-structure-retrieval",
+          "obj.word.n5.d03.nani.listening-comprehension"
         ],
         "examples": [
           {
@@ -2023,37 +2197,7 @@
             "segments": [
               "名字"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d03.l01.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "La lectura cambia según el entorno; compárese con 何歳（なんさい）.",
-          "Grafía con kanji de だれ, cuya forma en kana ya aparece en el material de comunicación.",
-          "Indica de dónde es alguien o de qué escuela procede."
-        ],
-        "itemIds": [
-          "word.n5.d03.nani",
-          "word.n5.d03.dare-kanji",
-          "word.n5.d03.shusshin"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d03.nani.lexical-meaning-retrieval",
-          "obj.word.n5.d03.nani.written-form-production",
-          "obj.word.n5.d03.nani.kana-structure-retrieval",
-          "obj.word.n5.d03.nani.listening-comprehension",
-          "obj.word.n5.d03.dare-kanji.lexical-meaning-retrieval",
-          "obj.word.n5.d03.dare-kanji.written-form-production",
-          "obj.word.n5.d03.dare-kanji.kana-structure-retrieval",
-          "obj.word.n5.d03.dare-kanji.listening-comprehension",
-          "obj.word.n5.d03.shusshin.lexical-meaning-retrieval",
-          "obj.word.n5.d03.shusshin.written-form-production",
-          "obj.word.n5.d03.shusshin.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d03.nani.1",
             "itemId": "word.n5.d03.nani",
@@ -2062,7 +2206,35 @@
             "segments": [
               "何"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d03.l01.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Grafía con kanji de だれ, cuya forma en kana ya aparece en el material de comunicación.",
+          "Indica de dónde es alguien o de qué escuela procede.",
+          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d03.dare-kanji",
+          "word.n5.d03.shusshin",
+          "word.n5.d03.g2.05.kodomo"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d03.dare-kanji.lexical-meaning-retrieval",
+          "obj.word.n5.d03.dare-kanji.written-form-production",
+          "obj.word.n5.d03.dare-kanji.kana-structure-retrieval",
+          "obj.word.n5.d03.dare-kanji.listening-comprehension",
+          "obj.word.n5.d03.shusshin.lexical-meaning-retrieval",
+          "obj.word.n5.d03.shusshin.written-form-production",
+          "obj.word.n5.d03.shusshin.listening-comprehension",
+          "obj.word.n5.d03.g2.05.kodomo.lexical-meaning-retrieval",
+          "obj.word.n5.d03.g2.05.kodomo.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d03.dare-kanji.1",
             "itemId": "word.n5.d03.dare-kanji",
@@ -2080,6 +2252,16 @@
             "segments": [
               "出身"
             ]
+          },
+          {
+            "id": "ex.word.n5.d03.g2.05.kodomo.1",
+            "itemId": "word.n5.d03.g2.05.kodomo",
+            "context": "子どもです。",
+            "note": "Es niño/a.",
+            "segments": [
+              "子ども",
+              "です。"
+            ]
           }
         ]
       },
@@ -2096,7 +2278,8 @@
           "pat.n5.d03.identity-questions"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d03.identity-questions.written-structure-retrieval"
+          "obj.pat.n5.d03.identity-questions.written-structure-retrieval",
+          "obj.pat.n5.d03.identity-questions.inferential-comprehension"
         ],
         "examples": [
           {
