@@ -1,0 +1,426 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d11.l11",
+  "lessonContent": {
+    "intro": "Escribe en español qué desea la persona y qué cambio se aproxima.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d11.desire-object-listening",
+      "form": "～がほしい／～ほしがる: deseo propio y deseo observable",
+      "reading": "がほしい・ほしがる",
+      "meaning": "Expresa el deseo de tener algo y distingue el autoinforme de la observación del deseo de otra persona.",
+      "context": "Sujeto + objeto が + ほしい; para deseo observable de otra persona, objeto を + ほしがる.",
+      "source": "temario-02-n5-n4.md#N4-35",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "pat.n4.d11.directional-change-listening",
+      "form": "～てくる／～ていく: trayectoria y cambio desde el presente",
+      "reading": "てくる・ていく",
+      "meaning": "Presenta una acción o un cambio que se acerca al presente, se desarrolla desde ahora hacia adelante o sigue una trayectoria.",
+      "context": "Vて + くる enfoca movimiento hacia el hablante o un cambio que llega hasta el presente; Vて + いく enfoca movimiento desde el presente o un desarrollo hacia adelante.",
+      "source": "temario-02-n5-n4.md#N4-37",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d11.desire-object-listening.guided",
+      "itemId": "pat.n4.d11.desire-object-listening",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d11.desire-object-listening.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Quién parece querer una muñeca?",
+      "stimulus": "息子は新しい人形をほしがっています。",
+      "acceptedAnswers": [
+        "El hijo del hablante.",
+        "Su hijo."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d11.desire-object-listening.independent.1",
+      "itemId": "pat.n4.d11.desire-object-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d11.desire-object-listening.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué parece querer la hermana menor?",
+      "stimulus": "妹は着物をほしがっているようです。",
+      "acceptedAnswers": [
+        "Un kimono.",
+        "Parece querer un kimono."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d11.desire-object-listening.independent.2",
+      "itemId": "pat.n4.d11.desire-object-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d11.desire-object-listening.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿La segunda oración informa de un deseo propio o de una observación?",
+      "stimulus": "妹は着物をほしがっているようです。",
+      "acceptedAnswers": [
+        "De una observación sobre otra persona.",
+        "De lo que parece querer otra persona."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d11.desire-object-listening.listening.example.ex.pat.n4.d11.desire-object-listening.1",
+      "itemId": "pat.n4.d11.desire-object-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d11.desire-object-listening.listening-comprehension",
+      "audioRef": "audio.n4.d11.example.pattern.desire-object-listening.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Mi hijo parece querer una muñeca nueva."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d11.desire-object-listening.listening.example.ex.pat.n4.d11.desire-object-listening.2",
+      "itemId": "pat.n4.d11.desire-object-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d11.desire-object-listening.listening-comprehension",
+      "audioRef": "audio.n4.d11.example.pattern.desire-object-listening.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Parece que mi hermana menor quiere un kimono."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d11.directional-change-listening.guided",
+      "itemId": "pat.n4.d11.directional-change-listening",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d11.directional-change-listening.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué cambio ha ocurrido en la ciudad hasta ahora?",
+      "stimulus": "この町では緑が多くなってきました。",
+      "acceptedAnswers": [
+        "Ha aumentado la vegetación.",
+        "Hay más vegetación que antes."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d11.directional-change-listening.independent.1",
+      "itemId": "pat.n4.d11.directional-change-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d11.directional-change-listening.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué seguirá haciendo la persona desde ahora?",
+      "stimulus": "これからも毎朝少しずつ歩いていきます。",
+      "acceptedAnswers": [
+        "Seguirá caminando un poco cada mañana.",
+        "Caminará cada mañana."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d11.directional-change-listening.independent.2",
+      "itemId": "pat.n4.d11.directional-change-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d11.directional-change-listening.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuál forma expresa un desarrollo que llega hasta el presente?",
+      "stimulus": "この町では緑が多くなってきました。",
+      "acceptedAnswers": [
+        "てきました.",
+        "～てくる."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d11.directional-change-listening.listening.example.ex.pat.n4.d11.directional-change-listening.1",
+      "itemId": "pat.n4.d11.directional-change-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d11.directional-change-listening.listening-comprehension",
+      "audioRef": "audio.n4.d11.example.pattern.directional-change-listening.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "En esta ciudad ha ido aumentando la vegetación."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d11.directional-change-listening.listening.example.ex.pat.n4.d11.directional-change-listening.2",
+      "itemId": "pat.n4.d11.directional-change-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d11.directional-change-listening.listening-comprehension",
+      "audioRef": "audio.n4.d11.example.pattern.directional-change-listening.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "De ahora en adelante seguiré caminando un poco cada mañana."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d11.desire-object-listening.written-structure-retrieval",
+      "itemId": "pat.n4.d11.desire-object-listening",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d11.01.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d11.01 antes de pat.n4.d11.desire-object-listening."
+        },
+        {
+          "objectiveId": "obj.word.n4.d11.43.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d11.43 antes de pat.n4.d11.desire-object-listening."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d11.directional-change-listening.written-structure-retrieval",
+      "itemId": "pat.n4.d11.directional-change-listening",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d11.19.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d11.19 antes de pat.n4.d11.directional-change-listening."
+        },
+        {
+          "objectiveId": "obj.word.n4.d11.45.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d11.45 antes de pat.n4.d11.directional-change-listening."
+        },
+        {
+          "objectiveId": "obj.word.n4.d11.49.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d11.49 antes de pat.n4.d11.directional-change-listening."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d11.desire-object-listening.listening-comprehension",
+      "itemId": "pat.n4.d11.desire-object-listening",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d11.desire-object-listening.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de ～がほしい／～ほしがる: deseo propio y deseo observable antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d11.directional-change-listening.listening-comprehension",
+      "itemId": "pat.n4.d11.directional-change-listening",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d11.directional-change-listening.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de ～てくる／～ていく: trayectoria y cambio desde el presente antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d11.l11",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.7d93f6a1f1fc",
+        "title": "temario-02-n5-n4.md#N4-35",
+        "url": "temario-02-n5-n4.md#N4-35",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d11.desire-object-listening; el patrón sigue pendiente de revisión editorial."
+        ]
+      },
+      {
+        "id": "source.content.329a97f1d62b",
+        "title": "temario-02-n5-n4.md#N4-37",
+        "url": "temario-02-n5-n4.md#N4-37",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d11.directional-change-listening; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d11.l11.grammar.pat.n4.d11.desire-object-listening",
+        "kind": "explanation",
+        "title": "～がほしい／～ほしがる: deseo propio y deseo observable",
+        "paragraphs": [
+          "ほしい expresa el deseo propio y se comporta como un adjetivo-i.",
+          "ほしがる presenta el deseo de otra persona a partir de lo que se observa; no equivale a conocer directamente su estado interno.",
+          "En escucha, distingue quién expresa el deseo y si habla de una preferencia propia o de otra persona."
+        ],
+        "itemIds": [
+          "pat.n4.d11.desire-object-listening"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d11.desire-object-listening.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d11.desire-object-listening.1",
+            "itemId": "pat.n4.d11.desire-object-listening",
+            "context": "息子は新しい人形をほしがっています。",
+            "note": "Mi hijo parece querer una muñeca nueva.",
+            "segments": [
+              "息子は新しい人形をほしがっています。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d11.desire-object-listening.2",
+            "itemId": "pat.n4.d11.desire-object-listening",
+            "context": "妹は着物をほしがっているようです。",
+            "note": "Parece que mi hermana menor quiere un kimono.",
+            "segments": [
+              "妹は着物をほしがっているようです。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n4.d11.l11.grammar.pat.n4.d11.directional-change-listening",
+        "kind": "explanation",
+        "title": "～てくる／～ていく: trayectoria y cambio desde el presente",
+        "paragraphs": [
+          "てくる puede describir un movimiento hacia el hablante o un cambio acumulado hasta ahora.",
+          "ていく puede marcar desplazamiento desde el punto de referencia o continuidad hacia el futuro.",
+          "La lectura depende del verbo, el lugar de referencia y la perspectiva temporal.",
+          "En escucha, identifica el punto de referencia antes de decidir si la trayectoria se acerca, se aleja o continúa hacia el futuro."
+        ],
+        "itemIds": [
+          "pat.n4.d11.directional-change-listening"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d11.directional-change-listening.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d11.directional-change-listening.1",
+            "itemId": "pat.n4.d11.directional-change-listening",
+            "context": "この町では緑が多くなってきました。",
+            "note": "En esta ciudad ha ido aumentando la vegetación.",
+            "segments": [
+              "この町では緑が多くなってきました。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d11.directional-change-listening.2",
+            "itemId": "pat.n4.d11.directional-change-listening",
+            "context": "これからも毎朝少しずつ歩いていきます。",
+            "note": "De ahora en adelante seguiré caminando un poco cada mañana.",
+            "segments": [
+              "これからも毎朝少しずつ歩いていきます。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
