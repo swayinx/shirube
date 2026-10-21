@@ -1,0 +1,330 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d05.l10",
+  "lessonContent": {
+    "intro": "Observa qué información permite elegir la condición, el consejo o la opinión adecuada.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d05.integrated-reading",
+      "form": "condición + consejo u opinión en un texto breve",
+      "reading": "じょうけん たら じょげん いけん",
+      "meaning": "Integra una condición con una recomendación u opinión sin confundir pronóstico, consejo y evidencia.",
+      "context": "Recupera primero la condición; luego identifica si la conclusión es consejo, conjetura u opinión atribuida.",
+      "source": "temario-02-n5-n4.md#N4-13",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d05.integrated-reading.guided",
+      "itemId": "pat.n4.d05.integrated-reading",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d05.integrated-reading.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Conecta la fiebre persistente con el consejo de consultar.",
+      "stimulus": "ねつがつづく / いしゃにそうだんする",
+      "acceptedAnswers": [
+        "ねつがつづいたらいしゃにそうだんしたほうがいいです"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d05.integrated-reading.independent.1",
+      "itemId": "pat.n4.d05.integrated-reading",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d05.integrated-reading.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Separa el pronóstico de la recomendación en la situación descrita.",
+      "stimulus": "よるにあめがふりそう / かさをもつ",
+      "acceptedAnswers": [
+        "よるにあめがふりそうなのでかさをもったほうがいいです"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d05.integrated-reading.independent.2",
+      "itemId": "pat.n4.d05.integrated-reading",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d05.integrated-reading.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe que el informe cita una previsión para mañana.",
+      "stimulus": "てんきよほう / あしたははれる / と言っていました",
+      "acceptedAnswers": [
+        "てんきよほうではあしたははれるといっていました"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d05.typhoon-plan.1",
+      "itemId": "pat.n4.d05.integrated-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d05.integrated-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué debe hacer la persona si la lluvia se intensifica por la noche?",
+      "stimulus": "たいふうがくると、かわの水がふえることがあります。よるにあめがつよくなったら、そとへ出ないでください。ひなんする場所がわからなければ、じもとの人に聞いてください。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "そとへ出ないでください。",
+      "selfCheckCriteria": [
+        "Indica que debe quedarse fuera de la calle.",
+        "Relaciona la instrucción con la lluvia nocturna.",
+        "No afirma que el tifón ya haya llegado."
+      ],
+      "textRef": "text.n4.d05.typhoon-plan",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d05.typhoon-plan.2",
+      "itemId": "pat.n4.d05.integrated-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d05.integrated-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿A quién puede preguntar si no sabe dónde refugiarse?",
+      "stimulus": "たいふうがくると、かわの水がふえることがあります。よるにあめがつよくなったら、そとへ出ないでください。ひなんする場所がわからなければ、じもとの人に聞いてください。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "じもとの人に聞きます。",
+      "selfCheckCriteria": [
+        "Menciona a una persona de la zona.",
+        "Identifica que la duda es sobre el refugio.",
+        "No inventa una oficina o un número de emergencia."
+      ],
+      "textRef": "text.n4.d05.typhoon-plan",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d05.health-advice.1",
+      "itemId": "pat.n4.d05.integrated-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d05.integrated-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué aconseja el texto hacer cuando hay fiebre?",
+      "stimulus": "ねつがあるときは、むりにうんどうしないほうがいいです。すこしねて、水をのんでください。ねつがさがらなかったら、いしゃにそうだんしたほうがいいです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "むりにうんどうしないで、ねて水をのみます。",
+      "selfCheckCriteria": [
+        "Menciona evitar el ejercicio forzado.",
+        "Incluye descanso o agua.",
+        "No presenta la recomendación como una cura garantizada."
+      ],
+      "textRef": "text.n4.d05.health-advice",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d05.health-advice.2",
+      "itemId": "pat.n4.d05.integrated-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d05.integrated-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué hacer si la fiebre no baja?",
+      "stimulus": "ねつがあるときは、むりにうんどうしないほうがいいです。すこしねて、水をのんでください。ねつがさがらなかったら、いしゃにそうだんしたほうがいいです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "いしゃにそうだんしたほうがいいです。",
+      "selfCheckCriteria": [
+        "Recomienda consultar al médico.",
+        "Relaciona la consulta con la fiebre persistente.",
+        "No afirma que ya se haya visitado al médico."
+      ],
+      "textRef": "text.n4.d05.health-advice",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d05.press-report.1",
+      "itemId": "pat.n4.d05.integrated-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d05.integrated-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué informó el gobernador sobre las obras?",
+      "stimulus": "きのう、ちじはかいけんで、こうじはらいしゅうおわると言いました。しみんは、あめがつよくなったら、こうえんをつかわないほうがいいと思っています。てんきよほうによると、あめはたぶんつよくなるでしょう。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "こうじはらいしゅうおわると言いました。",
+      "selfCheckCriteria": [
+        "Menciona que las obras acabarán la próxima semana.",
+        "Atribuye la información al gobernador.",
+        "No afirma que ya hayan terminado."
+      ],
+      "textRef": "text.n4.d05.press-report",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d05.press-report.2",
+      "itemId": "pat.n4.d05.integrated-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d05.integrated-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué recomienda la opinión de los ciudadanos si la lluvia se intensifica?",
+      "stimulus": "きのう、ちじはかいけんで、こうじはらいしゅうおわると言いました。しみんは、あめがつよくなったら、こうえんをつかわないほうがいいと思っています。てんきよほうによると、あめはたぶんつよくなるでしょう。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "こうえんをつかわないほうがいいと思っています。",
+      "selfCheckCriteria": [
+        "Indica que aconsejan no usar el parque.",
+        "Relaciona la recomendación con el aumento de la lluvia.",
+        "Distingue la opinión ciudadana del pronóstico."
+      ],
+      "textRef": "text.n4.d05.press-report",
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d05.integrated-reading.written-structure-retrieval",
+      "itemId": "pat.n4.d05.integrated-reading",
+      "unitId": "ud.n4.d05.condicion-consejo",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d05.condition-choice.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d05.condition-choice antes de pat.n4.d05.integrated-reading."
+        },
+        {
+          "objectiveId": "obj.pat.n4.d05.advice.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d05.advice antes de pat.n4.d05.integrated-reading."
+        },
+        {
+          "objectiveId": "obj.pat.n4.d05.opinion.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d05.opinion antes de pat.n4.d05.integrated-reading."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d05.integrated-reading.inferential-comprehension",
+      "itemId": "pat.n4.d05.integrated-reading",
+      "unitId": "ud.n4.d05.condicion-consejo",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d05.integrated-reading.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar condición + consejo u opinión en un texto breve antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d05.l10",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.14a19bc33ae6",
+        "title": "temario-02-n5-n4.md#N4-13",
+        "url": "temario-02-n5-n4.md#N4-13",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d05.integrated-reading; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d05.l10.grammar.pat.n4.d05.integrated-reading",
+        "kind": "explanation",
+        "title": "condición + consejo u opinión en un texto breve",
+        "paragraphs": [
+          "Relaciona conectores y referentes para recuperar el motivo de una recomendación.",
+          "Distingue entre una apariencia observada, una previsión y una cita de otra persona.",
+          "Las formas ampliadas de hipótesis distante y evidencia se reservan para niveles posteriores."
+        ],
+        "itemIds": [
+          "pat.n4.d05.integrated-reading"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d05.integrated-reading.written-structure-retrieval",
+          "obj.pat.n4.d05.integrated-reading.inferential-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d05.integrated-reading.1",
+            "itemId": "pat.n4.d05.integrated-reading",
+            "context": "ねつがつづいたら、いしゃにそうだんしたほうがいいと思います。",
+            "note": "Si la fiebre continúa, creo que conviene consultar a un médico.",
+            "segments": [
+              "ねつがつづいたら、",
+              "いしゃにそうだんしたほうがいいと思います。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d05.integrated-reading.2",
+            "itemId": "pat.n4.d05.integrated-reading",
+            "context": "天気予報では、よるにあめがふりそうです。",
+            "note": "Según el pronóstico, parece que lloverá por la noche.",
+            "segments": [
+              "てんきよほうでは、",
+              "よるにあめがふりそうです。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

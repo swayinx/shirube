@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d05.l11",
+  "lessonContent": {
+    "intro": "Observa qué información permite elegir la condición, el consejo o la opinión adecuada.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d05.listening-advice",
+      "form": "situación + motivo + consejo en conversación",
+      "reading": "じょうきょう りゆう じょげん",
+      "meaning": "Recupera una recomendación oral y el motivo que la justifica.",
+      "context": "Escucha la situación, identifica la condición y relaciona el consejo con la razón expresada.",
+      "source": "temario-02-n5-n4.md#N4-14",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d05.listening-advice.guided",
+      "itemId": "pat.n4.d05.listening-advice",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d05.listening-advice.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Redacta un consejo oral para una persona con fiebre.",
+      "stimulus": "ねつがある / やすむ",
+      "acceptedAnswers": [
+        "ねつがあるならやすんだほうがいいです"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d05.listening-advice.independent.1",
+      "itemId": "pat.n4.d05.listening-advice",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d05.listening-advice.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el consejo para alguien cuya fiebre continúa.",
+      "stimulus": "ねつがつづく / いしゃにそうだんする",
+      "acceptedAnswers": [
+        "ねつがつづくならいしゃにそうだんしてください"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d05.listening-advice.independent.2",
+      "itemId": "pat.n4.d05.listening-advice",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d05.listening-advice.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Expresa que, si no puede dormir, podría hablar con el médico.",
+      "stimulus": "ねむれない / いしゃにそうだんする / たらどうですか",
+      "acceptedAnswers": [
+        "ねむれないならいしゃにそうだんしたらどうですか"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d05.listening-advice.listening.example.ex.pat.n4.d05.listening-advice.1",
+      "itemId": "pat.n4.d05.listening-advice",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d05.listening-advice.listening-comprehension",
+      "audioRef": "audio.n4.d05.example.pattern.listening-advice.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Si tiene fiebre, hoy es mejor descansar."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d05.listening-advice.listening.example.ex.pat.n4.d05.listening-advice.2",
+      "itemId": "pat.n4.d05.listening-advice",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d05.listening-advice.listening-comprehension",
+      "audioRef": "audio.n4.d05.example.pattern.listening-advice.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Aunque tome el medicamento, si la fiebre continúa, consulte al médico."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d05.doctor-advice.1",
+      "itemId": "pat.n4.d05.listening-advice",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d05.listening-advice.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué recomienda la médica para hoy?",
+      "acceptedAnswers": [
+        "descansar y no hacer ejercicio",
+        "no hacer ejercicio y descansar"
+      ],
+      "textRef": "text.n4.d05.doctor-advice",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d05.doctor-advice.2",
+      "itemId": "pat.n4.d05.listening-advice",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d05.listening-advice.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué debe hacer si la fiebre continúa pese al medicamento?",
+      "acceptedAnswers": [
+        "consultar otra vez al médico",
+        "volver a consultar al médico"
+      ],
+      "textRef": "text.n4.d05.doctor-advice",
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d05.listening-advice.written-structure-retrieval",
+      "itemId": "pat.n4.d05.listening-advice",
+      "unitId": "ud.n4.d05.condicion-consejo",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d05.advice.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d05.advice antes de pat.n4.d05.listening-advice."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d05.listening-advice.listening-comprehension",
+      "itemId": "pat.n4.d05.listening-advice",
+      "unitId": "ud.n4.d05.condicion-consejo",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d05.listening-advice.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de situación + motivo + consejo en conversación antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d05.l11",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.4ddd4cd6739e",
+        "title": "temario-02-n5-n4.md#N4-14",
+        "url": "temario-02-n5-n4.md#N4-14",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d05.listening-advice; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d05.l11.grammar.pat.n4.d05.listening-advice",
+        "kind": "explanation",
+        "title": "situación + motivo + consejo en conversación",
+        "paragraphs": [
+          "En una conversación, una recomendación puede aparecer después del motivo.",
+          "No confundas la voz que aconseja con quien describe el problema.",
+          "Las preguntas de escucha no muestran transcripción antes de la respuesta."
+        ],
+        "itemIds": [
+          "pat.n4.d05.listening-advice"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d05.listening-advice.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d05.listening-advice.1",
+            "itemId": "pat.n4.d05.listening-advice",
+            "context": "ねつがあるなら、きょうはやすんだほうがいいです。",
+            "note": "Si tiene fiebre, hoy es mejor descansar.",
+            "segments": [
+              "ねつがあるなら、",
+              "きょうはやすんだほうがいいです。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d05.listening-advice.2",
+            "itemId": "pat.n4.d05.listening-advice",
+            "context": "くすりをのんでも、ねつがつづくなら、いしゃにそうだんしてください。",
+            "note": "Aunque tome el medicamento, si la fiebre continúa, consulte al médico.",
+            "segments": [
+              "くすりをのんでも、",
+              "ねつがつづくなら、いしゃにそうだんしてください。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

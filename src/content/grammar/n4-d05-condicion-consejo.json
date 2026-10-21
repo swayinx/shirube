@@ -1,0 +1,881 @@
+{
+  "schema": 1,
+  "domainId": "n4-d05-condicion-consejo",
+  "level": "N4",
+  "unitId": "ud.n4.d05.condicion-consejo",
+  "patterns": [
+    {
+      "id": "pat.n4.d05.condition-choice",
+      "lessonId": "batch.n4.d05.l01",
+      "editorialIds": [
+        "N4.13.1",
+        "N4.13.2",
+        "N4.13.3",
+        "N4.13.4",
+        "N4.13.5"
+      ],
+      "pattern": "～と／～たら／～ば／～なら",
+      "reading": "と たら ば なら",
+      "functionEs": "Relaciona una condición con una consecuencia, una secuencia temporal o una decisión basada en el contexto.",
+      "structure": "～と presenta un resultado regular o previsible; ～たら admite condición o secuencia; ～ば expresa una condición general; ～なら toma como punto de partida información previa.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d04.te-kara-sequence"
+      ],
+      "explanationEs": [
+        "Elige la forma según la relación entre las cláusulas; no son intercambiables en todos los contextos.",
+        "～と suele presentar resultados regulares y restringe algunas recomendaciones directas; ～なら responde a un tema ya planteado."
+      ],
+      "contrastNoteEs": "Una condición no implica por sí sola que el resultado ya haya ocurrido.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d05.condition-choice.1",
+          "ja": "このぼたんをおすと、でんきがつきます。",
+          "reading": "このぼたんをおすとでんきがつきます",
+          "segments": [
+            "このぼたんをおすと、",
+            "でんきがつきます。"
+          ],
+          "es": "Al presionar este botón, se enciende la luz."
+        },
+        {
+          "id": "ex.pat.n4.d05.condition-choice.2",
+          "ja": "あめがふったら、いえにいます。",
+          "reading": "あめがふったらいえにいます",
+          "segments": [
+            "あめがふったら、",
+            "いえにいます。"
+          ],
+          "es": "Si llueve, me quedaré en casa."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d05.condition-choice.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa el resultado regular de pulsar el botón.",
+          "stimulus": "このぼたんを押す → 電気がつく",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このぼたんをおすとでんきがつきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.condition-choice.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe qué harás si llueve.",
+          "stimulus": "雨が降る / 家にいる / たら",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "あめがふったらいえにいます"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.condition-choice.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Responde a una situación que la otra persona ya planteó usando なら.",
+          "stimulus": "日本へ行く / 京都を見学する",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "にほんへいくならきょうとをけんがくしたほうがいいです"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-13",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Contrastes, ejemplos y respuestas pendientes de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n4.d05.advice",
+      "lessonId": "batch.n4.d05.l02",
+      "editorialIds": [
+        "N4.13.7",
+        "N4.14.1",
+        "N4.14.2",
+        "N4.14.3",
+        "N4.14.4"
+      ],
+      "pattern": "～たほうがいい／～ないほうがいい／～たらどうですか",
+      "reading": "たほうがいい ないほうがいい たらどうですか",
+      "functionEs": "Da un consejo o sugiere una acción considerando la situación y la relación entre las personas.",
+      "structure": "Verbo en pasado + ほうがいい; verbo negativo + ほうがいい para desaconsejar; forma た + らどうですか para proponer una opción.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d05.condition-choice"
+      ],
+      "explanationEs": [
+        "～たほうがいい recomienda; ～ないほうがいい aconseja evitar una acción.",
+        "～たらどうですか puede sonar más indirecto; ～ばよかった expresa arrepentimiento retrospectivo, no consejo presente."
+      ],
+      "contrastNoteEs": "Evita presentar un consejo como obligación absoluta; el tono depende del contexto y de la relación.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d05.advice.1",
+          "ja": "ねつがあるなら、きょうはやすんだほうがいいです。",
+          "reading": "ねつがあるならきょうはやすんだほうがいいです",
+          "segments": [
+            "ねつがあるなら、",
+            "きょうはやすんだほうがいいです。"
+          ],
+          "es": "Si tiene fiebre, hoy es mejor descansar."
+        },
+        {
+          "id": "ex.pat.n4.d05.advice.2",
+          "ja": "ねむれないなら、しずかにしてみたらどうですか。",
+          "reading": "ねむれないならしずかにしてみたらどうですか",
+          "segments": [
+            "ねむれないなら、",
+            "しずかにしてみたらどうですか。"
+          ],
+          "es": "Si no puede dormir, ¿qué le parece probar a quedarse en silencio?"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d05.advice.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Aconseja descansar a una persona con fiebre.",
+          "stimulus": "ねつがある / やすむ / たほうがいい",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ねつがあるならやすんだほうがいいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.advice.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Desaconseja hacer ejercicio cuando hay fiebre.",
+          "stimulus": "ねつがある / うんどうする / ないほうがいい",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ねつがあるときはうんどうしないほうがいいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.advice.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Sugiere consultar al médico si el dolor continúa.",
+          "stimulus": "いたみがつづく / いしゃにそうだんする / たらどうですか",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いたみがつづいたらいしゃにそうだんしたらどうですか"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-14",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Consejos y matices de cortesía pendientes de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n4.d05.probability",
+      "lessonId": "batch.n4.d05.l03",
+      "editorialIds": [
+        "N4.15.1",
+        "N4.15.2"
+      ],
+      "pattern": "たぶん／きっと + ～でしょう／～だろう",
+      "reading": "たぶん きっと でしょう だろう",
+      "functionEs": "Presenta una conjetura o solicita confirmación con un grado de seguridad moderado.",
+      "structure": "たぶん suele acompañar una conjetura; きっと expresa mayor confianza; ～でしょう／～だろう cierra la predicción o pregunta de confirmación.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d05.condition-choice"
+      ],
+      "explanationEs": [
+        "～でしょう es cortés y puede confirmar una expectativa; ～だろう es más llano.",
+        "Los adverbios orientan la seguridad del hablante, pero no convierten la conjetura en un hecho comprobado."
+      ],
+      "contrastNoteEs": "Marca la diferencia entre dato observado y previsión.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d05.probability.1",
+          "ja": "あしたはたぶんあめでしょう。",
+          "reading": "あしたはたぶんあめでしょう",
+          "segments": [
+            "あしたはたぶん",
+            "あめでしょう。"
+          ],
+          "es": "Probablemente mañana lloverá."
+        },
+        {
+          "id": "ex.pat.n4.d05.probability.2",
+          "ja": "ちじはもうすぐ来るでしょう。",
+          "reading": "ちじはもうすぐくるでしょう",
+          "segments": [
+            "ちじはもうすぐ",
+            "来るでしょう。"
+          ],
+          "es": "El gobernador probablemente llegará pronto."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d05.probability.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Predice con cautela que mañana lloverá.",
+          "stimulus": "あした / たぶん / あめ",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "あしたはたぶんあめでしょう"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.probability.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que seguramente el programa será interesante.",
+          "stimulus": "きっと / ばんぐみ / おもしろい",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "きっとばんぐみはおもしろいでしょう"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.probability.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta si la reunión probablemente terminará pronto.",
+          "stimulus": "かいぎ / もうすぐおわる / でしょう",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かいぎはもうすぐおわるでしょう"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-15",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Grado de certeza y prosodia pendientes de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n4.d05.appearance",
+      "lessonId": "batch.n4.d05.l04",
+      "editorialIds": [
+        "N4.15.3",
+        "N4.15.4",
+        "N4.15.5",
+        "N4.15.6"
+      ],
+      "pattern": "～そうです (apariencia visible)",
+      "reading": "そうです",
+      "functionEs": "Describe una apariencia observada o una acción que parece inminente.",
+      "structure": "Adjetivo い: raíz + そう; adjetivo な: raíz + そう; verbo: raíz de ます + そう para una acción inminente.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d05.probability"
+      ],
+      "explanationEs": [
+        "Con adjetivos, そう resume una impresión visual: おいしそう, よさそう, なさそう.",
+        "Con verbos, la raíz de ます + そう expresa que algo parece estar por ocurrir: ふりそう.",
+        "La apariencia visible se distingue del rumor con forma llana + そうだ, que se amplía en N4.31."
+      ],
+      "contrastNoteEs": "いい cambia a よさそう y ない a なさそう; no añadas そう directamente a esas formas.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d05.appearance.1",
+          "ja": "このスープはおいしそうです。",
+          "reading": "このすーぷはおいしそうです",
+          "segments": [
+            "このすーぷは",
+            "おいしそうです。"
+          ],
+          "es": "Esta sopa se ve deliciosa."
+        },
+        {
+          "id": "ex.pat.n4.d05.appearance.2",
+          "ja": "あめがふりそうです。",
+          "reading": "あめがふりそうです",
+          "segments": [
+            "あめが",
+            "ふりそうです。"
+          ],
+          "es": "Parece que va a llover."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d05.appearance.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Describe cómo parece la sopa a la vista.",
+          "stimulus": "このすーぷ / おいしい",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このすーぷはおいしそうです"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.appearance.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que la lluvia parece inminente.",
+          "stimulus": "あめがふる / そう",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "あめがふりそうです"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.appearance.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe la forma de apariencia de いい.",
+          "stimulus": "このみせ / いい",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このみせはよさそうです"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-15",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Formación y contraste con rumor pendientes de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n4.d05.opinion",
+      "lessonId": "batch.n4.d05.l07",
+      "editorialIds": [
+        "N4.16.1",
+        "N4.16.4"
+      ],
+      "pattern": "forma llana + と思います／と思っています",
+      "reading": "ふつうけい とおもいます とおもっています",
+      "functionEs": "Expresa una opinión o un pensamiento que continúa en el presente.",
+      "structure": "Forma llana + と思います; sustantivo o adjetivo な + だと思います.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d05.condition-choice"
+      ],
+      "explanationEs": [
+        "La forma llana aparece antes de と思う, incluso cuando el marco exterior es cortés.",
+        "～と思っています presenta un pensamiento mantenido; una razón puede preceder con から."
+      ],
+      "contrastNoteEs": "La opinión del hablante no equivale a un dato confirmado ni a una cita de otra persona.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d05.opinion.1",
+          "ja": "このかんがえかたがよいと思います。",
+          "reading": "このかんがえかたがよいとおもいます",
+          "segments": [
+            "このかんがえかたがよい",
+            "と思います。"
+          ],
+          "es": "Creo que esta forma de pensar es buena."
+        },
+        {
+          "id": "ex.pat.n4.d05.opinion.2",
+          "ja": "けんこうがいちばん大切だと思っています。",
+          "reading": "けんこうがいちばんたいせつだとおもっています",
+          "segments": [
+            "けんこうがいちばんたいせつだ",
+            "と思っています。"
+          ],
+          "es": "Pienso que la salud es lo más importante."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d05.opinion.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que, en tu opinión, la salud es importante.",
+          "stimulus": "けんこう / 大切",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "けんこうがたいせつだとおもいます"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.opinion.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Explica que piensas que es mejor salir temprano.",
+          "stimulus": "はやく出る / ほうがいい",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "はやくでたほうがいいとおもいます"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.opinion.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Da una razón y añade tu opinión sobre consultar a un médico.",
+          "stimulus": "ねつがあるから / いしゃにそうだんする",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ねつがあるからいしゃにそうだんしたほうがいいとおもいます"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-16",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Formas llanas y matiz de opinión pendientes de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n4.d05.reported-speech",
+      "lessonId": "batch.n4.d05.l08",
+      "editorialIds": [
+        "N4.16.2",
+        "N4.16.3",
+        "N4.16.5"
+      ],
+      "pattern": "cláusula citada + と言う／と言っていました",
+      "reading": "ぶん と いう といっていました",
+      "functionEs": "Transmite una cita o reporta lo que otra persona dijo antes.",
+      "structure": "Palabras o cláusula citada + と + 言う／言っていました.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d05.opinion"
+      ],
+      "explanationEs": [
+        "と delimita lo dicho y puede introducir un reporte indirecto.",
+        "言っていました permite informar de una declaración anterior; conserva quién habló y cuándo."
+      ],
+      "contrastNoteEs": "Una cita conserva la fuente; no la presentes como opinión propia si pertenece a otra persona.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d05.reported-speech.1",
+          "ja": "ちじは、あしたあめだと言いました。",
+          "reading": "ちじはあしたあめだといいました",
+          "segments": [
+            "ちじは、",
+            "あしたあめだと言いました。"
+          ],
+          "es": "El gobernador dijo que mañana lloverá."
+        },
+        {
+          "id": "ex.pat.n4.d05.reported-speech.2",
+          "ja": "先生は、むりをしないほうがいいと言っていました。",
+          "reading": "せんせいはむりをしないほうがいいといっていました",
+          "segments": [
+            "先生は、",
+            "むりをしないほうがいいと言っていました。"
+          ],
+          "es": "El profesor había dicho que era mejor no esforzarse."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d05.reported-speech.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Reporta que el médico dijo que había que descansar.",
+          "stimulus": "いしゃ / やすんだほうがいい",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いしゃはやすんだほうがいいといいました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.reported-speech.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Cuenta lo que la presidenta dijo sobre el horario.",
+          "stimulus": "かいちょう / あつまるじかん / はちじ",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かいちょうはあつまるじかんははちじだといいました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.reported-speech.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Reporta una instrucción previa de no salir.",
+          "stimulus": "そとへ出ないでください / と言っていました",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "そとへでないでくださいといっていました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-16",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Cita, tiempo y atribución pendientes de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n4.d05.integrated-reading",
+      "lessonId": "batch.n4.d05.l10",
+      "editorialIds": [
+        "N4.13.6",
+        "N4.14.5",
+        "N4.15.6",
+        "N4.16.5"
+      ],
+      "pattern": "condición + consejo u opinión en un texto breve",
+      "reading": "じょうけん たら じょげん いけん",
+      "functionEs": "Integra una condición con una recomendación u opinión sin confundir pronóstico, consejo y evidencia.",
+      "structure": "Recupera primero la condición; luego identifica si la conclusión es consejo, conjetura u opinión atribuida.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d05.condition-choice",
+        "pat.n4.d05.advice",
+        "pat.n4.d05.opinion"
+      ],
+      "explanationEs": [
+        "Relaciona conectores y referentes para recuperar el motivo de una recomendación.",
+        "Distingue entre una apariencia observada, una previsión y una cita de otra persona."
+      ],
+      "contrastNoteEs": "Las formas ampliadas de hipótesis distante y evidencia se reservan para niveles posteriores.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d05.integrated-reading.1",
+          "ja": "ねつがつづいたら、いしゃにそうだんしたほうがいいと思います。",
+          "reading": "ねつがつづいたらいしゃにそうだんしたほうがいいとおもいます",
+          "segments": [
+            "ねつがつづいたら、",
+            "いしゃにそうだんしたほうがいいと思います。"
+          ],
+          "es": "Si la fiebre continúa, creo que conviene consultar a un médico."
+        },
+        {
+          "id": "ex.pat.n4.d05.integrated-reading.2",
+          "ja": "天気予報では、よるにあめがふりそうです。",
+          "reading": "てんきよほうではよるにあめがふりそうです",
+          "segments": [
+            "てんきよほうでは、",
+            "よるにあめがふりそうです。"
+          ],
+          "es": "Según el pronóstico, parece que lloverá por la noche."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d05.integrated-reading.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Conecta la fiebre persistente con el consejo de consultar.",
+          "stimulus": "ねつがつづく / いしゃにそうだんする",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ねつがつづいたらいしゃにそうだんしたほうがいいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.integrated-reading.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Separa el pronóstico de la recomendación en la situación descrita.",
+          "stimulus": "よるにあめがふりそう / かさをもつ",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "よるにあめがふりそうなのでかさをもったほうがいいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.integrated-reading.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que el informe cita una previsión para mañana.",
+          "stimulus": "てんきよほう / あしたははれる / と言っていました",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "てんきよほうではあしたははれるといっていました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-13",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Integración de condición, consejo y evidencia pendiente de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n4.d05.listening-advice",
+      "lessonId": "batch.n4.d05.l11",
+      "editorialIds": [
+        "N4.13.5",
+        "N4.14.3",
+        "N4.14.4"
+      ],
+      "pattern": "situación + motivo + consejo en conversación",
+      "reading": "じょうきょう りゆう じょげん",
+      "functionEs": "Recupera una recomendación oral y el motivo que la justifica.",
+      "structure": "Escucha la situación, identifica la condición y relaciona el consejo con la razón expresada.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d05.advice"
+      ],
+      "explanationEs": [
+        "En una conversación, una recomendación puede aparecer después del motivo.",
+        "No confundas la voz que aconseja con quien describe el problema."
+      ],
+      "contrastNoteEs": "Las preguntas de escucha no muestran transcripción antes de la respuesta.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d05.listening-advice.1",
+          "ja": "ねつがあるなら、きょうはやすんだほうがいいです。",
+          "reading": "ねつがあるならきょうはやすんだほうがいいです",
+          "segments": [
+            "ねつがあるなら、",
+            "きょうはやすんだほうがいいです。"
+          ],
+          "es": "Si tiene fiebre, hoy es mejor descansar.",
+          "audioRef": "audio.n4.d05.example.pattern.listening-advice.1"
+        },
+        {
+          "id": "ex.pat.n4.d05.listening-advice.2",
+          "ja": "くすりをのんでも、ねつがつづくなら、いしゃにそうだんしてください。",
+          "reading": "くすりをのんでもねつがつづくならいしゃにそうだんしてください",
+          "segments": [
+            "くすりをのんでも、",
+            "ねつがつづくなら、いしゃにそうだんしてください。"
+          ],
+          "es": "Aunque tome el medicamento, si la fiebre continúa, consulte al médico.",
+          "audioRef": "audio.n4.d05.example.pattern.listening-advice.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d05.listening-advice.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Redacta un consejo oral para una persona con fiebre.",
+          "stimulus": "ねつがある / やすむ",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ねつがあるならやすんだほうがいいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.listening-advice.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe el consejo para alguien cuya fiebre continúa.",
+          "stimulus": "ねつがつづく / いしゃにそうだんする",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ねつがつづくならいしゃにそうだんしてください"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d05.listening-advice.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que, si no puede dormir, podría hablar con el médico.",
+          "stimulus": "ねむれない / いしゃにそうだんする / たらどうですか",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ねむれないならいしゃにそうだんしたらどうですか"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-14",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Contenido auditivo y adecuación del consejo pendientes de revisión humana."
+      }
+    }
+  ]
+}
