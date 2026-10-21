@@ -198,6 +198,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d01.shusseki.reading.guided",
+      "itemId": "word.n4.d01.shusseki",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d01.shusseki.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "出席",
+      "acceptedAnswers": [
+        "しゅっせき"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d01.shusseki.reading.isolated",
+      "itemId": "word.n4.d01.shusseki",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d01.shusseki.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "出席",
+      "acceptedAnswers": [
+        "しゅっせき"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d01.shusseki.reading.context",
+      "itemId": "word.n4.d01.shusseki",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d01.shusseki.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "明日の会議に出席します。",
+      "acceptedAnswers": [
+        "しゅっせき"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d01.kaigi.meaning.guided",
       "itemId": "word.n4.d01.kaigi",
       "kind": "meaning",
@@ -903,6 +957,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d01.shusseki.kana-structure-retrieval",
+      "itemId": "word.n4.d01.shusseki",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shu antes de word.n4.d01.shusseki."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n4.d01.shusseki."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n4.d01.shusseki."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n4.d01.shusseki."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d01.kaigi.lexical-meaning-retrieval",
       "itemId": "word.n4.d01.kaigi",
       "unitId": "ud.n4.d01.normas-peticiones",
@@ -1411,6 +1503,7 @@
         "introducedObjectiveIds": [
           "obj.word.n4.d01.shusseki.lexical-meaning-retrieval",
           "obj.word.n4.d01.shusseki.written-form-production",
+          "obj.word.n4.d01.shusseki.kana-structure-retrieval",
           "obj.word.n4.d01.kaigi.lexical-meaning-retrieval",
           "obj.word.n4.d01.kaigi.written-form-production",
           "obj.word.n4.d01.kaigi.kana-structure-retrieval",

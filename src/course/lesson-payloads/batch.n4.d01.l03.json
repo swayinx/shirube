@@ -875,6 +875,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d01.ikka.reading.guided",
+      "itemId": "word.n4.d01.ikka",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d01.ikka.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "一家",
+      "acceptedAnswers": [
+        "いっか"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d01.ikka.reading.isolated",
+      "itemId": "word.n4.d01.ikka",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d01.ikka.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "一家",
+      "acceptedAnswers": [
+        "いっか"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d01.ikka.reading.context",
+      "itemId": "word.n4.d01.ikka",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d01.ikka.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "一家は同じ町に住んでいます。",
+      "acceptedAnswers": [
+        "いっか"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d01.isshitsu.meaning.guided",
       "itemId": "word.n4.d01.isshitsu",
       "kind": "meaning",
@@ -947,6 +1001,60 @@
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
       "stimulus": "ホテルの一室を予約しました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d01.isshitsu.reading.guided",
+      "itemId": "word.n4.d01.isshitsu",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d01.isshitsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "一室",
+      "acceptedAnswers": [
+        "いっしつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d01.isshitsu.reading.isolated",
+      "itemId": "word.n4.d01.isshitsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d01.isshitsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "一室",
+      "acceptedAnswers": [
+        "いっしつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d01.isshitsu.reading.context",
+      "itemId": "word.n4.d01.isshitsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d01.isshitsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "ホテルの一室を予約しました。",
+      "acceptedAnswers": [
+        "いっしつ"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -1478,6 +1586,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d01.ikka.kana-structure-retrieval",
+      "itemId": "word.n4.d01.ikka",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d01.ikka."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d01.ikka."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n4.d01.ikka."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d01.isshitsu.lexical-meaning-retrieval",
       "itemId": "word.n4.d01.isshitsu",
       "unitId": "ud.n4.d01.normas-peticiones",
@@ -1533,6 +1673,44 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d01.isshitsu.kana-structure-retrieval",
+      "itemId": "word.n4.d01.isshitsu",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d01.isshitsu."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d01.isshitsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n4.d01.isshitsu."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n4.d01.isshitsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1876,8 +2054,10 @@
           "obj.word.n4.d01.rusu.kana-structure-retrieval",
           "obj.word.n4.d01.ikka.lexical-meaning-retrieval",
           "obj.word.n4.d01.ikka.written-form-production",
+          "obj.word.n4.d01.ikka.kana-structure-retrieval",
           "obj.word.n4.d01.isshitsu.lexical-meaning-retrieval",
-          "obj.word.n4.d01.isshitsu.written-form-production"
+          "obj.word.n4.d01.isshitsu.written-form-production",
+          "obj.word.n4.d01.isshitsu.kana-structure-retrieval"
         ],
         "examples": [
           {

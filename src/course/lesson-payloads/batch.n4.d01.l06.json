@@ -704,6 +704,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d01.katazukeru.reading.guided",
+      "itemId": "word.n4.d01.katazukeru",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d01.katazukeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "片付ける",
+      "acceptedAnswers": [
+        "かたづける"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d01.katazukeru.reading.isolated",
+      "itemId": "word.n4.d01.katazukeru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d01.katazukeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "片付ける",
+      "acceptedAnswers": [
+        "かたづける"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d01.katazukeru.reading.context",
+      "itemId": "word.n4.d01.katazukeru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d01.katazukeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "使った道具を、元の場所に片付けました。",
+      "acceptedAnswers": [
+        "かたづける"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d01.suteru.meaning.guided",
       "itemId": "word.n4.d01.suteru",
       "kind": "meaning",
@@ -1319,6 +1373,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d01.katazukeru.kana-structure-retrieval",
+      "itemId": "word.n4.d01.katazukeru",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d01.katazukeru."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d01.katazukeru."
+        },
+        {
+          "objectiveId": "obj.kana.du.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.du antes de word.n4.d01.katazukeru."
+        },
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ke antes de word.n4.d01.katazukeru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d01.katazukeru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d01.suteru.lexical-meaning-retrieval",
       "itemId": "word.n4.d01.suteru",
       "unitId": "ud.n4.d01.normas-peticiones",
@@ -1855,6 +1953,7 @@
           "obj.word.n4.d01.suitchi.written-form-production",
           "obj.word.n4.d01.katazukeru.lexical-meaning-retrieval",
           "obj.word.n4.d01.katazukeru.written-form-production",
+          "obj.word.n4.d01.katazukeru.kana-structure-retrieval",
           "obj.word.n4.d01.suteru.lexical-meaning-retrieval",
           "obj.word.n4.d01.suteru.written-form-production",
           "obj.word.n4.d01.suteru.kana-structure-retrieval"

@@ -2237,6 +2237,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d01.ikka.kana-structure-retrieval",
+      "itemId": "word.n4.d01.ikka",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d01.ikka.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "一家",
+      "acceptedAnswers": [
+        "いっか"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d01.isshitsu.lexical-meaning-retrieval",
       "itemId": "word.n4.d01.isshitsu",
       "kind": "meaning",
@@ -2264,6 +2282,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "una habitación",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.obj.word.n4.d01.isshitsu.kana-structure-retrieval",
+      "itemId": "word.n4.d01.isshitsu",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d01.isshitsu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "一室",
+      "acceptedAnswers": [
+        "いっしつ"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -3155,6 +3191,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d01.katazukeru.kana-structure-retrieval",
+      "itemId": "word.n4.d01.katazukeru",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d01.katazukeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "片付ける",
+      "acceptedAnswers": [
+        "かたづける"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d01.suteru.lexical-meaning-retrieval",
       "itemId": "word.n4.d01.suteru",
       "kind": "meaning",
@@ -3902,6 +3956,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "asistencia",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.obj.word.n4.d01.shusseki.kana-structure-retrieval",
+      "itemId": "word.n4.d01.shusseki",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d01.shusseki.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "出席",
+      "acceptedAnswers": [
+        "しゅっせき"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -5890,6 +5962,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d01.ikka.kana-structure-retrieval",
+      "itemId": "word.n4.d01.ikka",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d01.ikka."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d01.ikka."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n4.d01.ikka."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d01.isshitsu.lexical-meaning-retrieval",
       "itemId": "word.n4.d01.isshitsu",
       "unitId": "ud.n4.d01.normas-peticiones",
@@ -5945,6 +6049,44 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d01.isshitsu.kana-structure-retrieval",
+      "itemId": "word.n4.d01.isshitsu",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d01.isshitsu."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d01.isshitsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n4.d01.isshitsu."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n4.d01.isshitsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -7686,6 +7828,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d01.katazukeru.kana-structure-retrieval",
+      "itemId": "word.n4.d01.katazukeru",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d01.katazukeru."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d01.katazukeru."
+        },
+        {
+          "objectiveId": "obj.kana.du.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.du antes de word.n4.d01.katazukeru."
+        },
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ke antes de word.n4.d01.katazukeru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d01.katazukeru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d01.suteru.lexical-meaning-retrieval",
       "itemId": "word.n4.d01.suteru",
       "unitId": "ud.n4.d01.normas-peticiones",
@@ -9037,6 +9223,44 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d01.shusseki.kana-structure-retrieval",
+      "itemId": "word.n4.d01.shusseki",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shu antes de word.n4.d01.shusseki."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n4.d01.shusseki."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n4.d01.shusseki."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n4.d01.shusseki."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {

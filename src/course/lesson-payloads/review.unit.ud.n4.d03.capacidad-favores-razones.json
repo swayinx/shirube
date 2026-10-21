@@ -2030,6 +2030,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d03.ningenmi.kana-structure-retrieval",
+      "itemId": "word.n4.d03.ningenmi",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d03.ningenmi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "人間味",
+      "acceptedAnswers": [
+        "にんげんみ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d03.seken.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.seken",
       "kind": "meaning",
@@ -2249,6 +2267,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "respuesta",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.obj.word.n4.d03.kotae.kana-structure-retrieval",
+      "itemId": "word.n4.d03.kotae",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d03.kotae.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "答",
+      "acceptedAnswers": [
+        "こたえ"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -2837,6 +2873,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "descubrimiento",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.obj.word.n4.d03.hakken.kana-structure-retrieval",
+      "itemId": "word.n4.d03.hakken",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d03.hakken.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "発見",
+      "acceptedAnswers": [
+        "はっけん"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -3830,6 +3884,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d03.naraigoto.kana-structure-retrieval",
+      "itemId": "word.n4.d03.naraigoto",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d03.naraigoto.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "習い事",
+      "acceptedAnswers": [
+        "ならいごと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d03.hitoanshin.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.hitoanshin",
       "kind": "meaning",
@@ -4049,6 +4121,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "sensación",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.obj.word.n4.d03.kokochi.kana-structure-retrieval",
+      "itemId": "word.n4.d03.kokochi",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d03.kokochi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "心地",
+      "acceptedAnswers": [
+        "ここち"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -5675,6 +5765,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d03.ningenmi.kana-structure-retrieval",
+      "itemId": "word.n4.d03.ningenmi",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n4.d03.ningenmi."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d03.ningenmi."
+        },
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n4.d03.ningenmi."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n4.d03.ningenmi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d03.seken.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.seken",
       "unitId": "ud.n4.d03.capacidad-favores-razones",
@@ -6060,6 +6188,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d03.kotae.kana-structure-retrieval",
+      "itemId": "word.n4.d03.kotae",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n4.d03.kotae."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d03.kotae."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n4.d03.kotae."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -7094,6 +7254,44 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d03.hakken.kana-structure-retrieval",
+      "itemId": "word.n4.d03.hakken",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n4.d03.hakken."
+        },
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ke antes de word.n4.d03.hakken."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d03.hakken."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n4.d03.hakken."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -9021,6 +9219,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d03.naraigoto.kana-structure-retrieval",
+      "itemId": "word.n4.d03.naraigoto",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n4.d03.naraigoto."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n4.d03.naraigoto."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d03.naraigoto."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n4.d03.naraigoto."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n4.d03.naraigoto."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d03.hitoanshin.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.hitoanshin",
       "unitId": "ud.n4.d03.capacidad-favores-razones",
@@ -9484,6 +9726,32 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d03.kokochi.kana-structure-retrieval",
+      "itemId": "word.n4.d03.kokochi",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n4.d03.kokochi."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n4.d03.kokochi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
