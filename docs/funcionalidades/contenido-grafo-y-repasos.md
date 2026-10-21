@@ -497,9 +497,16 @@ cerradas correctas, 96 abiertas sin calificación y 66 tareas omitidas por audio
 `planned` con motivo; 0 bloqueos sin motivo. Chromium muestreó cinco lecciones
 D08-D12 sin respuestas; `npm run build:ui` y `npm run build` pasan. Se ajustó
 `check-course-teaching.mjs` para reconocer los dos IDs legacy N4 por su prefijo
-estable y no confundirlos con lecciones generadas D01. Pendientes: 75 refs N4
-de audio `planned`, revisión humana y 185 portadas para G8. Siguiente: G4 N3.
-[Alcance](../plan-maestro/alcance-n4.md) · [estado](../estado-actual.md).
+estable y no confundirlos con lecciones generadas D01.
+
+**Bloqueo `SIM-SNAPSHOT-01`.** El requisito por dominio pide simular N4 con un
+snapshot sintético de niveles previos completados. El script actual solo ofrece
+`--level N4`: comienza en `freshSession()` y recorre desde F, por lo que no puede
+probar esa variante. La corrida completa F→N4 sí pasa, pero no sustituye esta
+evidencia específica. La implementación de soporte debe ser una tarea de
+capacidad separada, sin cambios de código por lote; repetir entonces las
+simulaciones por dominio. No iniciar G4 hasta resolver el bloqueo. Otros límites:
+75 refs N4 de audio `planned`, revisión humana y 185 portadas para G8. [Alcance](../plan-maestro/alcance-n4.md) · [estado](../estado-actual.md).
 
 ## Diseño recomendado para Shirube
 
