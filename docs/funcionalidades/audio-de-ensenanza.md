@@ -8,6 +8,19 @@
 - **Proyección runtime G0:** hashes, notas y propuestas de archivo permanecen en `media-catalog.json` y se validan con `check:media`; `media-runtime.json` omite los campos no consumidos por la interfaz. La compuerta usa archivo disponible, procedencia/licencia y estado técnico comprobado, no un hash transportado al cliente.
 - **Fuente responsable:** `src/course/media-catalog.json` mantiene ID, ítem, archivo, transcript, uso, fuente/obra, creador, voz declarada, fecha, URL y licencia. `src/course/audio-voice-catalog.json` es la fuente de voces, créditos y términos aplicables. `scripts/generate-audio.mjs` crea recursos desde tablas léxicas/gramaticales y `src/content/audio-references/{fundamentos,n5}.json`; cada fila declara `audioRef`, `itemId`, transcripción y campo canónico `form`/`reading`. Las asociaciones compartidas solo se agregan cuando la transcripción coincide exactamente con el catálogo; se conserva el objetivo del recurso existente. `src/course/media.ts` centraliza tipos/compuertas y `Task.audioRef` se conserva en payload/catálogo compacto. Los WAV fuente están en `prototipo-ui/assets/audio/`; el generador usa `/usr/bin/ffmpeg` y ambos checkers verifican SHA-256 fuera del bundle.
 
+## Referencias N4 G3 D01–D03 (2026-10-20)
+
+Las tablas gramaticales enlazan 12 ejemplos auditivos (dos ejemplos por cada uno
+de los dos patrones finales en cada dominio); los seis diálogos de `texts`
+aportan 24 referencias de turno. `generate:audio` registró los 36 medios como
+`planned`, cada uno con motivo, porque VOICEVOX en `127.0.0.1:50021` no responde.
+`check:media` pasa; no hay clips N4 disponibles ni publicables, y
+`pronunciation` sigue `pending`. Las fuentes son
+`src/content/grammar/n4-d01-*` a `n4-d03-*` y `src/content/texts/n4-d01-*` a
+`n4-d03-*`; no requiere cambio del runtime. Siguiente acción: reanudar síntesis,
+verificar archivo/hash/créditos por referencia y mantener pendiente la revisión de
+pronunciación humana.
+
 ## Lote presente y atribución
 
 Los cinco ficheros vienen de grabaciones de pronunciación japonesa del proyecto Lingua Libre en Wikimedia Commons. La ficha individual declara kana transcrito, fecha, hablante/registrador y licencia. Los cuatro clips de Fukujinzuke usan CC BY 4.0; el clip de い de フィリピン人 tiene CC0. No se cambió ni recodificó el audio. Los hash se calcularon sobre el archivo incorporado; en あ・う・え・お coinciden con el SHA-256 estructurado en Commons.

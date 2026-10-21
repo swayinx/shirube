@@ -3,7 +3,7 @@
 Investigación y propuesta documental, 2026-10-15. Esa entrega no implementó
 esquema, validador, contenido, audio ni algoritmo de repaso. F2-T2 incorporó
 después el contrato versionado de entrada y su validador; F2-T3 añadió la
-generación directa al catálogo. D01–D11 ya incorporan tablas productivas en
+generación directa al catálogo. Los lotes N5 D01–D12 y el tramo N4 D01–D03 incorporan tablas productivas en
 estado `validado`; su revisión humana sigue en `draft`. Audio publicable y
 cambios al algoritmo de repaso continúan pendientes. Se consultaron
 las especificaciones de Shirube indicadas abajo y documentación/repositorios
@@ -25,6 +25,39 @@ les añaden refs independientes.
 El contenido sigue en `validado` y revisión `draft`; las comprobaciones de
 Argon/automatizadas no cuentan como revisión humana ni como uso. Evidencia de
 cierre, salida del simulador y muestra de navegador: [ejecución G2](../plan-maestro/ejecucion-g2.md).
+
+## Tramo G3 N4 D01–D03 (2026-10-20)
+
+**Finalidad y contrato.** Se añadieron tres dominios de 62 lemas, 10 patrones y
+cinco pasajes cada uno (tres lecturas y dos diálogos), derivados de candidatos
+N4 del pool sin copiar sus sentidos. Las tablas `lexicon`, `grammar` y `texts`
+conservan `schema: 1`, IDs estables, procedencia/licencia y revisión `draft`;
+`validado` describe la comprobación estructural, no revisión japonesa.
+
+**Fuentes, consumidores y efectos.** Los capítulos N4.01–.09 de
+`temario-02-n5-n4.md`, los campos T enlazados en
+[`alcance-n4.md`](../plan-maestro/alcance-n4.md), el pool JMdict/OpenJLPT y D13
+rigen la selección. Fuentes: `src/content/{lexicon,grammar,texts}/n4-d01-*` a
+`n4-d03-*` y `curriculum-disposition.json`. `build-content-batches.mjs`
+proyecta `src/course/content-batches.generated.json`, grafo, tareas y partes; los
+generadores de audio, textos, payloads, enseñanza y shards sirven esos datos a
+elegibilidad, UI y simulador. Para ampliar: editar las tres tablas y la disposición;
+ejecutar `generate:content-batches` → `generate:audio` → `generate:lesson-payloads`
+→ `generate:texts` → `generate:teaching-runtime` → `generate:level-shards`;
+validar el dominio, simular N4 y cerrar con commit y línea de continuidad. No se
+cambió el contrato de sesión ni se migraron intentos anteriores; 48 IDs
+editoriales se declaran `partial-in-demo`, dos sin lección siguen `planned`.
+
+**Evidencia y límites.** Los tres `validate-content-batches.mjs --domain` pasan.
+`simulate-learner.mjs --level N4` completa F→N4 (252 lecciones) con 0 bloqueos
+sin motivo; omite 33 tareas cuyos clips permanecen `planned`. `metrics.mjs`
+mide 186 lemas y 34 patrones N4, 9 lecturas/6 escuchas, 36 recursos N4
+pendientes y 0 % revisión humana. Contra el inventario, las formas cubren
+157/169 caracteres candidatos N4 (145 estaban en formas de F+N5); quedan 12
+ausentes. Estar en una forma no equivale a dominio del kanji. `build:ui` pasa; Vite conserva advertencias de chunks grandes y un import dinámico
+ineficaz. VOICEVOX local no responde;
+la bitácora de uso no existe y no hay revisión humana, muestra de navegador N4 ni
+uso real. Siguiente tramo: D04–D06; no se cierra G3 hasta cumplir su salida.
 
 ## Contratos compartidos G1.2 (2026-10-20)
 
