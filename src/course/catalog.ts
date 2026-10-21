@@ -450,7 +450,7 @@ export function validateCatalog(): CatalogValidationReport {
   for (const unit of didacticUnits) {
     const mediaId = unit.cover?.mediaId;
     if (typeof mediaId === 'string') coverOwners.set(mediaId, [...(coverOwners.get(mediaId) ?? []), unit.id]);
-    if (!unit.description.trim() || !['foundation','vocabulary','pattern','application'].includes(unit.coverTone)) missingReferences.push(`unit:${unit.id}->description-or-tone`);
+    if (!unit.description.trim() || !['foundation','vocabulary','pattern','application','mixed'].includes(unit.coverTone)) missingReferences.push(`unit:${unit.id}->description-or-tone`);
     if (!['selected-preview','pending-selection'].includes(unit.cover?.status) || unit.cover?.unique !== true || !unit.cover.note?.trim() ||
         (unit.cover.status==='selected-preview'?!mediaId?.trim():mediaId!==undefined)) missingReferences.push(`unit:${unit.id}->cover-assignment`);
     const partEditorialIds = unit.parts.map(part => part.editorialId);
