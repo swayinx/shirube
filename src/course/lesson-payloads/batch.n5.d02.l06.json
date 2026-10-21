@@ -106,6 +106,22 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.g2.06.doa",
+      "form": "ドア",
+      "reading": "ドア",
+      "meaning": "puerta",
+      "meanings": [
+        "puerta"
+      ],
+      "context": "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1087820 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -669,6 +685,36 @@
         "banco"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.06.doa.meaning.isolated",
+      "itemId": "word.n5.d02.g2.06.doa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.06.doa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ドア.",
+      "stimulus": "ドア",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.06.doa.form.gloss",
+      "itemId": "word.n5.d02.g2.06.doa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.06.doa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "puerta",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1061,6 +1107,52 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d02.g2.06.doa.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.g2.06.doa",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d02.g2.06.doa."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.a antes de word.n5.d02.g2.06.doa."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.g2.06.doa.written-form-production",
+      "itemId": "word.n5.d02.g2.06.doa",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.g2.06.doa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ドア antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1080,7 +1172,8 @@
           "Fuente declarada para 出口; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 受付; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 郵便局; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 銀行; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 銀行; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ドア; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1146,11 +1239,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Nombra una oficina de correos, un servicio cuya ubicación se puede pedir.",
-          "Nombra una entidad bancaria o el edificio donde funciona."
+          "Nombra una entidad bancaria o el edificio donde funciona.",
+          "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d02.yuubinkyoku",
-          "word.n5.d02.ginkou"
+          "word.n5.d02.ginkou",
+          "word.n5.d02.g2.06.doa"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d02.yuubinkyoku.lexical-meaning-retrieval",
@@ -1158,7 +1253,9 @@
           "obj.word.n5.d02.yuubinkyoku.listening-comprehension",
           "obj.word.n5.d02.ginkou.lexical-meaning-retrieval",
           "obj.word.n5.d02.ginkou.written-form-production",
-          "obj.word.n5.d02.ginkou.listening-comprehension"
+          "obj.word.n5.d02.ginkou.listening-comprehension",
+          "obj.word.n5.d02.g2.06.doa.lexical-meaning-retrieval",
+          "obj.word.n5.d02.g2.06.doa.written-form-production"
         ],
         "examples": [
           {
@@ -1177,6 +1274,16 @@
             "note": "banco",
             "segments": [
               "銀行"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.g2.06.doa.1",
+            "itemId": "word.n5.d02.g2.06.doa",
+            "context": "ドアです。",
+            "note": "Es puerta.",
+            "segments": [
+              "ドア",
+              "です。"
             ]
           }
         ]

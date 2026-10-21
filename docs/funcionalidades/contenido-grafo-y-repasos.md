@@ -11,6 +11,21 @@ primarios actuales de Anki, FSRS, Kolibri y H5P, más reportes de usuarios. Las
 referencias externas sirven como patrones y límites; Shirube no adoptará sus
 modelos completos.
 
+## Cobertura F3-T3 / G2 (2026-10-20)
+
+Las tablas y sus derivados registran 750 lemas únicos; 24 pasajes de lectura y
+un pasaje de escucha están en `src/content/texts/`. Los 156 subtemas N5 tienen
+enlace y parte `implemented`; el simulador y una muestra de cinco lecciones en
+navegador se verifican al cerrar G2. `check:global-course` confirma 1.444/1.444
+IDs F–N1 y 160/160 T, 2.783 objetivos y 219 planes curriculares. Los 1.276
+ejercicios independientes de escucha N5 superan el mínimo de 36. Los aliases
+léxicos conservan `reusesCanonicalItemId` y reutilizan el audio canónico: no se
+les añaden refs independientes.
+
+El contenido sigue en `validado` y revisión `draft`; las comprobaciones de
+Argon/automatizadas no cuentan como revisión humana ni como uso. Evidencia de
+cierre, salida del simulador y muestra de navegador: [ejecución G2](../plan-maestro/ejecucion-g2.md).
+
 ## Contratos compartidos G1.2 (2026-10-20)
 
 `src/content/curriculum-disposition.json` declara una disposición por cada ID
@@ -37,16 +52,17 @@ independiente. La sesión y los IDs históricos siguen en Session v1.
 
 G1-I genera `src/content/lexicon-pool.generated.json` desde las fuentes locales
 OpenJLPT y JMdict NG, sin copiar sentidos ni convertir candidatos en contenido
-del curso. El verificador imprime N4 481, N3 1.350, N2 1.223 y N1 1.957
-candidatos; registra los reemplazos 階段, 空腹 y 矢印 y excluye datos CEJC/BCCWJ.
+del curso. El verificador imprime N4 5.187, N3 11.373, N2 7.272 y N1 15.247
+candidatos; prioriza etiquetas comunes, excluye términos marcados y reemplaza
+段/腹/矢 por 階段/空腹/矢印. No incluye datos CEJC/BCCWJ.
 
-**Evidencia de catálogo (`check:global-course`):** cobertura 1.444/1.444 F–N1 y
-160/160 T; 2.550 objetivos, 219 planes, 219 lecciones curriculares, 66 unidades,
-645 lemas únicos de catálogo, 450 kanji en esas palabras, 70 patrones, 2 textos,
-1.409 referencias de audio y 2 `open-response`. Hay 654 payloads diferidos y 0
-filas en `kanji-deferrals.json`; no son cobertura de enseñanza. G1.2 añade dos
-pasajes reales a D12. La tabla y la revisión lingüística siguen en estado
-`draft`/pendiente según sus fuentes; no se declaran revisadas ni usadas.
+**Evidencia de catálogo (`check:global-course`, G2):** cobertura 1.444/1.444 F–N1
+y 160/160 T; 2.783 objetivos, 219 planes, 219 lecciones curriculares, 66 unidades,
+750 lemas únicos, 495 kanji en esas palabras, 170 patrones, 25 pasajes `texts`,
+1.609 referencias de audio y 48 `open-response`. Hay 759 payloads diferidos y
+0 filas en `kanji-deferrals.json`; no son cobertura de enseñanza. Las tablas
+permanecen en `validado`, con revisión humana pendiente; no se declaran `revisadas`
+ni `usadas`.
 
 ## Implementación del validador de lotes (F2-T2)
 

@@ -102,6 +102,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d07.g2.05.unten",
+      "form": "運転",
+      "reading": "うんてん",
+      "meaning": "conducción",
+      "meanings": [
+        "conducción"
+      ],
+      "forms": [
+        "うんてん"
+      ],
+      "context": "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1172830 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d07.route-kara-made-o",
       "form": "Lugar から lugar まで; ruta を 通ります",
       "reading": "いえからえきまであるきます",
@@ -723,6 +742,36 @@
       "acceptedAnswers": [
         "Salgo de casa."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.g2.05.unten.meaning.isolated",
+      "itemId": "word.n5.d07.g2.05.unten",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.g2.05.unten.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 運転.",
+      "stimulus": "運転",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.g2.05.unten.form.gloss",
+      "itemId": "word.n5.d07.g2.05.unten",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.g2.05.unten.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "conducción",
       "payloadLoading": "deferred"
     },
     {
@@ -1498,6 +1547,58 @@
       }
     },
     {
+      "id": "obj.word.n5.d07.g2.05.unten.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.g2.05.unten",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d07.g2.05.unten."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d07.g2.05.unten."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n5.d07.g2.05.unten."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.g2.05.unten.written-form-production",
+      "itemId": "word.n5.d07.g2.05.unten",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.g2.05.unten.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 運転 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d07.route-kara-made-o.written-structure-retrieval",
       "itemId": "pat.n5.d07.route-kara-made-o",
       "unitId": "ud.n5.d07.movement-stations",
@@ -1675,7 +1776,8 @@
           "Fuente declarada para 渡る; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 通る; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 止まる; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 出かける; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 出かける; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 運転; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1756,11 +1858,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Detener el movimiento; se distingue del uso homógrafo de estancias nocturnas.",
-          "Salir de casa para ir a otro lugar."
+          "Salir de casa para ir a otro lugar.",
+          "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d07.tomaru",
-          "word.n5.d07.dekakeru"
+          "word.n5.d07.dekakeru",
+          "word.n5.d07.g2.05.unten"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d07.tomaru.lexical-meaning-retrieval",
@@ -1769,7 +1873,9 @@
           "obj.word.n5.d07.dekakeru.lexical-meaning-retrieval",
           "obj.word.n5.d07.dekakeru.written-form-production",
           "obj.word.n5.d07.dekakeru.kana-structure-retrieval",
-          "obj.word.n5.d07.dekakeru.listening-comprehension"
+          "obj.word.n5.d07.dekakeru.listening-comprehension",
+          "obj.word.n5.d07.g2.05.unten.lexical-meaning-retrieval",
+          "obj.word.n5.d07.g2.05.unten.written-form-production"
         ],
         "examples": [
           {
@@ -1794,6 +1900,16 @@
               "家",
               "から",
               "出かけます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.g2.05.unten.1",
+            "itemId": "word.n5.d07.g2.05.unten",
+            "context": "運転です。",
+            "note": "Es conducción.",
+            "segments": [
+              "運転",
+              "です。"
             ]
           }
         ]

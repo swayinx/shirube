@@ -102,6 +102,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d09.g2.07.kiru",
+      "form": "切る",
+      "reading": "きる",
+      "meaning": "cortar",
+      "meanings": [
+        "cortar"
+      ],
+      "forms": [
+        "きる"
+      ],
+      "context": "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1384830 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d09.mu-bu-nu-nde",
       "form": "Verbos en む・ぶ・ぬ: 〜んで",
       "reading": "よんで",
@@ -450,6 +469,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d09.g2.07.kiru.meaning.isolated",
+      "itemId": "word.n5.d09.g2.07.kiru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.07.kiru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 切る.",
+      "stimulus": "切る",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.g2.07.kiru.form.gloss",
+      "itemId": "word.n5.d09.g2.07.kiru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.07.kiru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cortar",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d09.mu-bu-nu-nde.guided",
       "itemId": "pat.n5.d09.mu-bu-nu-nde",
       "kind": "short-answer",
@@ -555,6 +604,52 @@
       "acceptedAnswers": [
         "Forma て de 遊ぶ."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d09.reading.02.1",
+      "itemId": "pat.n5.d09.mu-bu-nu-nde",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.mu-bu-nu-nde.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué dos cosas prepara? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "くつをはきます。かさをもちます。いそいでそとへでます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "くつをはいて、かさをもちます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: くつをはいて、かさをもちます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d09.reading.02",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d09.reading.02.2",
+      "itemId": "pat.n5.d09.mu-bu-nu-nde",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.mu-bu-nu-nde.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cómo y adónde sale? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "くつをはきます。かさをもちます。いそいでそとへでます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "いそいでそとへでます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: いそいでそとへでます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d09.reading.02",
       "payloadLoading": "deferred"
     }
   ],
@@ -902,6 +997,52 @@
       }
     },
     {
+      "id": "obj.word.n5.d09.g2.07.kiru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.g2.07.kiru",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d09.g2.07.kiru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d09.g2.07.kiru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.g2.07.kiru.written-form-production",
+      "itemId": "word.n5.d09.g2.07.kiru",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.g2.07.kiru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 切る antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d09.mu-bu-nu-nde.written-structure-retrieval",
       "itemId": "pat.n5.d09.mu-bu-nu-nde",
       "unitId": "ud.n5.d09.te-form",
@@ -976,6 +1117,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d09.mu-bu-nu-nde.inferential-comprehension",
+      "itemId": "pat.n5.d09.mu-bu-nu-nde",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d09.mu-bu-nu-nde.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Verbos en む・ぶ・ぬ: 〜んで antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d09.mu-bu-nu-nde.listening-comprehension",
       "itemId": "pat.n5.d09.mu-bu-nu-nde",
       "unitId": "ud.n5.d09.te-form",
@@ -1013,7 +1174,8 @@
           "Fuente declarada para 呼ぶ; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 飛ぶ; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 飲む; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 読む; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 読む; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 切る; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1096,13 +1258,18 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Reutilización contextual de una entrada canónica ya enseñada; no crea un objetivo nuevo.",
-          "Reutilización contextual de una entrada canónica ya enseñada; no crea un objetivo nuevo."
+          "Reutilización contextual de una entrada canónica ya enseñada; no crea un objetivo nuevo.",
+          "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d05.nomu",
-          "word.n5.d06.yomu"
+          "word.n5.d06.yomu",
+          "word.n5.d09.g2.07.kiru"
         ],
-        "introducedObjectiveIds": [],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d09.g2.07.kiru.lexical-meaning-retrieval",
+          "obj.word.n5.d09.g2.07.kiru.written-form-production"
+        ],
         "examples": [
           {
             "id": "ex.word.n5.d09.nomu.1",
@@ -1125,6 +1292,15 @@
               "を",
               "読みます。"
             ]
+          },
+          {
+            "id": "ex.word.n5.d09.g2.07.kiru.1",
+            "itemId": "word.n5.d09.g2.07.kiru",
+            "context": "きります。",
+            "note": "Forma cortés no pasada de cortar.",
+            "segments": [
+              "きります。"
+            ]
           }
         ]
       },
@@ -1141,7 +1317,8 @@
           "pat.n5.d09.mu-bu-nu-nde"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d09.mu-bu-nu-nde.written-structure-retrieval"
+          "obj.pat.n5.d09.mu-bu-nu-nde.written-structure-retrieval",
+          "obj.pat.n5.d09.mu-bu-nu-nde.inferential-comprehension"
         ],
         "examples": [
           {

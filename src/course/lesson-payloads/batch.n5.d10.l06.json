@@ -100,6 +100,22 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d10.g2.06.gitaa",
+      "form": "ギター",
+      "reading": "ギター",
+      "meaning": "guitarra",
+      "meanings": [
+        "guitarra"
+      ],
+      "context": "Término cotidiano del tema gustos, preferencias, deseos y habilidades; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1042820 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -818,6 +834,36 @@
       "acceptedAnswers": [
         "Hay deberes de lengua."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.06.gitaa.meaning.isolated",
+      "itemId": "word.n5.d10.g2.06.gitaa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.06.gitaa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ギター.",
+      "stimulus": "ギター",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.06.gitaa.form.gloss",
+      "itemId": "word.n5.d10.g2.06.gitaa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.06.gitaa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "guitarra",
       "payloadLoading": "deferred"
     }
   ],
@@ -1715,6 +1761,58 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d10.g2.06.gitaa.lexical-meaning-retrieval",
+      "itemId": "word.n5.d10.g2.06.gitaa",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gi antes de word.n5.d10.g2.06.gitaa."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ta antes de word.n5.d10.g2.06.gitaa."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d10.g2.06.gitaa."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d10.g2.06.gitaa.written-form-production",
+      "itemId": "word.n5.d10.g2.06.gitaa",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d10.g2.06.gitaa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ギター antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1734,7 +1832,8 @@
           "Fuente declarada para 数学; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 歴史; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 美術; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 国語; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 国語; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ギター; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1812,11 +1911,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
-          "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT."
+          "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
+          "Término cotidiano del tema gustos, preferencias, deseos y habilidades; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d10.bijutsu",
-          "word.n5.d10.kokugo"
+          "word.n5.d10.kokugo",
+          "word.n5.d10.g2.06.gitaa"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d10.bijutsu.lexical-meaning-retrieval",
@@ -1825,7 +1926,9 @@
           "obj.word.n5.d10.kokugo.lexical-meaning-retrieval",
           "obj.word.n5.d10.kokugo.written-form-production",
           "obj.word.n5.d10.kokugo.kana-structure-retrieval",
-          "obj.word.n5.d10.kokugo.listening-comprehension"
+          "obj.word.n5.d10.kokugo.listening-comprehension",
+          "obj.word.n5.d10.g2.06.gitaa.lexical-meaning-retrieval",
+          "obj.word.n5.d10.g2.06.gitaa.written-form-production"
         ],
         "examples": [
           {
@@ -1851,6 +1954,16 @@
               "宿題",
               "が",
               "あります。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d10.g2.06.gitaa.1",
+            "itemId": "word.n5.d10.g2.06.gitaa",
+            "context": "ギターです。",
+            "note": "Es guitarra.",
+            "segments": [
+              "ギター",
+              "です。"
             ]
           }
         ]

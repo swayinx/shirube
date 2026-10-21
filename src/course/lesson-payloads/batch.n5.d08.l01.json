@@ -119,6 +119,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d08.g2.03.tanbo",
+      "form": "田んぼ",
+      "reading": "たんぼ",
+      "meaning": "arrozal",
+      "meanings": [
+        "arrozal"
+      ],
+      "forms": [
+        "たんぼ"
+      ],
+      "context": "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1442840 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -895,6 +914,36 @@
         "Hay un estanque."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.g2.03.tanbo.meaning.isolated",
+      "itemId": "word.n5.d08.g2.03.tanbo",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d08.g2.03.tanbo.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 田んぼ.",
+      "stimulus": "田んぼ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.g2.03.tanbo.form.gloss",
+      "itemId": "word.n5.d08.g2.03.tanbo",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d08.g2.03.tanbo.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "arrozal",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1663,6 +1712,58 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d08.g2.03.tanbo.lexical-meaning-retrieval",
+      "itemId": "word.n5.d08.g2.03.tanbo",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d08.g2.03.tanbo."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d08.g2.03.tanbo."
+        },
+        {
+          "objectiveId": "obj.kana.bo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bo antes de word.n5.d08.g2.03.tanbo."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d08.g2.03.tanbo.written-form-production",
+      "itemId": "word.n5.d08.g2.03.tanbo",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d08.g2.03.tanbo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 田んぼ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1683,7 +1784,8 @@
           "Fuente declarada para 海; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 島; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 湖; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 池; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 池; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 田んぼ; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1695,12 +1797,14 @@
         "paragraphs": [
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico."
         ],
         "itemIds": [
           "word.n5.d08.yama",
           "word.n5.d08.kawa",
-          "word.n5.d08.umi"
+          "word.n5.d08.umi",
+          "word.n5.d08.shima"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d08.yama.lexical-meaning-retrieval",
@@ -1713,7 +1817,10 @@
           "obj.word.n5.d08.kawa.listening-comprehension",
           "obj.word.n5.d08.umi.lexical-meaning-retrieval",
           "obj.word.n5.d08.umi.written-form-production",
-          "obj.word.n5.d08.umi.listening-comprehension"
+          "obj.word.n5.d08.umi.listening-comprehension",
+          "obj.word.n5.d08.shima.lexical-meaning-retrieval",
+          "obj.word.n5.d08.shima.written-form-production",
+          "obj.word.n5.d08.shima.listening-comprehension"
         ],
         "examples": [
           {
@@ -1750,35 +1857,7 @@
               "へ",
               "行きます。"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d08.l01.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico."
-        ],
-        "itemIds": [
-          "word.n5.d08.shima",
-          "word.n5.d08.mizuumi",
-          "word.n5.d08.ike"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d08.shima.lexical-meaning-retrieval",
-          "obj.word.n5.d08.shima.written-form-production",
-          "obj.word.n5.d08.shima.listening-comprehension",
-          "obj.word.n5.d08.mizuumi.lexical-meaning-retrieval",
-          "obj.word.n5.d08.mizuumi.written-form-production",
-          "obj.word.n5.d08.mizuumi.listening-comprehension",
-          "obj.word.n5.d08.ike.lexical-meaning-retrieval",
-          "obj.word.n5.d08.ike.written-form-production",
-          "obj.word.n5.d08.ike.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d08.shima.1",
             "itemId": "word.n5.d08.shima",
@@ -1789,7 +1868,34 @@
               "へ",
               "行きます。"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d08.l01.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d08.mizuumi",
+          "word.n5.d08.ike",
+          "word.n5.d08.g2.03.tanbo"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d08.mizuumi.lexical-meaning-retrieval",
+          "obj.word.n5.d08.mizuumi.written-form-production",
+          "obj.word.n5.d08.mizuumi.listening-comprehension",
+          "obj.word.n5.d08.ike.lexical-meaning-retrieval",
+          "obj.word.n5.d08.ike.written-form-production",
+          "obj.word.n5.d08.ike.listening-comprehension",
+          "obj.word.n5.d08.g2.03.tanbo.lexical-meaning-retrieval",
+          "obj.word.n5.d08.g2.03.tanbo.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d08.mizuumi.1",
             "itemId": "word.n5.d08.mizuumi",
@@ -1811,6 +1917,16 @@
               "池",
               "が",
               "あります。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d08.g2.03.tanbo.1",
+            "itemId": "word.n5.d08.g2.03.tanbo",
+            "context": "田んぼです。",
+            "note": "Es arrozal.",
+            "segments": [
+              "田んぼ",
+              "です。"
             ]
           }
         ]

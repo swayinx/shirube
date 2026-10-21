@@ -105,9 +105,13 @@ try {
     return [lessonIndex, steps, reviewRecordIndex(plan.review), issues];
   });
   const lessonIds = catalog.lessons.map(lesson => lesson.id);
+  const activeItemIds = new Set(catalog.items.map(item => item.id));
   const referencedMedia = new Set([
     ...catalog.lessons.map(lesson => lesson.coverMediaId).filter(Boolean),
     ...catalog.didacticUnits.flatMap(unit => unit.cover?.mediaId ? [unit.cover.mediaId] : []),
+    ...catalog.lessons.flatMap(lesson => lesson.tasks.map(task => task.audioRef).filter(Boolean)),
+    ...mediaSource.resources.filter(media => media.kind === 'audio' && media.status === 'planned' &&
+      media.itemIds?.some(itemId => activeItemIds.has(itemId))).map(media => media.id),
   ]);
   const runtimeMedia = {
     schema: mediaSource.schema,

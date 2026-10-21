@@ -9,10 +9,8 @@
   "editorialIds": [
     "N5.06.1",
     "N5.06.2",
-    "N5.06.3",
     "N5.06.4",
     "N5.06.5",
-    "N5.06.6",
     "N5.07.5",
     "N5.07.6",
     "N5.08.6",
@@ -22,7 +20,10 @@
     "N5.25.2",
     "N5.25.5",
     "N5.25.6",
-    "N5.25.7"
+    "N5.25.7",
+    "N5.26.3",
+    "N5.16.4",
+    "N5.23.3"
   ],
   "lessons": [
     {
@@ -3707,6 +3708,651 @@
         "status": "draft",
         "note": "Entrada JMdict identificada y ejemplo original provisional; pendiente de revisión lingüística humana."
       }
+    },
+    {
+      "id": "word.n5.d06.g2.01.maiasa",
+      "lessonId": "batch.n5.d06.l01",
+      "lemma": "毎朝",
+      "reading": "まいあさ",
+      "romaji": "maiasa",
+      "meaningEs": "cada mañana",
+      "acceptedMeaningsEs": [
+        "cada mañana"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.06.2"
+      ],
+      "kanji": [
+        {
+          "char": "毎",
+          "role": "exposure",
+          "readingInWord": "まいあさ"
+        },
+        {
+          "char": "朝",
+          "role": "exposure",
+          "readingInWord": "まいあさ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ma",
+        "kana.i",
+        "kana.a",
+        "kana.sa"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d06.g2.01.maiasa.1",
+          "ja": "毎朝です。",
+          "reading": "まいあさです。",
+          "segments": [
+            "毎朝",
+            "です。"
+          ],
+          "es": "Es cada mañana.",
+          "audioRef": "audio.n5.d06.g2.01.maiasa.example"
+        }
+      ],
+      "audioRef": "audio.n5.d06.g2.01.maiasa.word",
+      "source": {
+        "lexicon": "JMdict:1524700",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema y lectura contrastados con JMdict; significado y ejemplo originales pendientes de revisión lingüística humana."
+      },
+      "listeningMode": "resource-only",
+      "practiceDepth": "compact"
+    },
+    {
+      "id": "word.n5.d06.g2.02.maiban",
+      "lessonId": "batch.n5.d06.l02",
+      "lemma": "毎晩",
+      "reading": "まいばん",
+      "romaji": "maiban",
+      "meaningEs": "cada noche",
+      "acceptedMeaningsEs": [
+        "cada noche"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.06.2"
+      ],
+      "kanji": [
+        {
+          "char": "毎",
+          "role": "exposure",
+          "readingInWord": "まいばん"
+        },
+        {
+          "char": "晩",
+          "role": "exposure",
+          "readingInWord": "まいばん"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.ma",
+        "kana.i",
+        "kana.ba",
+        "kana.n"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d06.g2.02.maiban.1",
+          "ja": "毎晩です。",
+          "reading": "まいばんです。",
+          "segments": [
+            "毎晩",
+            "です。"
+          ],
+          "es": "Es cada noche.",
+          "audioRef": "audio.n5.d06.g2.02.maiban.example"
+        }
+      ],
+      "audioRef": "audio.n5.d06.g2.02.maiban.word",
+      "source": {
+        "lexicon": "JMdict:1524730",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema y lectura contrastados con JMdict; significado y ejemplo originales pendientes de revisión lingüística humana."
+      },
+      "listeningMode": "resource-only",
+      "practiceDepth": "compact"
+    },
+    {
+      "id": "word.n5.d06.g2.03.tokidoki",
+      "lessonId": "batch.n5.d06.l03",
+      "lemma": "ときどき",
+      "reading": "ときどき",
+      "romaji": "tokidoki",
+      "meaningEs": "a veces",
+      "acceptedMeaningsEs": [
+        "a veces"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.06.2"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.to",
+        "kana.ki",
+        "kana.do"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d06.g2.03.tokidoki.1",
+          "ja": "ときどきです。",
+          "reading": "ときどきです。",
+          "segments": [
+            "ときどき",
+            "です。"
+          ],
+          "es": "Es a veces.",
+          "audioRef": "audio.n5.d06.g2.03.tokidoki.example"
+        }
+      ],
+      "audioRef": "audio.n5.d06.g2.03.tokidoki.word",
+      "source": {
+        "lexicon": "JMdict:1598680",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema y lectura contrastados con JMdict; significado y ejemplo originales pendientes de revisión lingüística humana."
+      },
+      "listeningMode": "resource-only",
+      "practiceDepth": "compact"
+    },
+    {
+      "id": "word.n5.d06.g2.04.sensenshuu",
+      "lessonId": "batch.n5.d06.l04",
+      "lemma": "先々週",
+      "reading": "せんせんしゅう",
+      "romaji": "sensenshuu",
+      "meaningEs": "hace dos semanas",
+      "acceptedMeaningsEs": [
+        "hace dos semanas"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.06.2"
+      ],
+      "kanji": [
+        {
+          "char": "先",
+          "role": "exposure",
+          "readingInWord": "せんせんしゅう"
+        },
+        {
+          "char": "々",
+          "role": "exposure",
+          "readingInWord": "せんせんしゅう"
+        },
+        {
+          "char": "週",
+          "role": "exposure",
+          "readingInWord": "せんせんしゅう"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.se",
+        "kana.n",
+        "kana.shu",
+        "kana.u"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d06.g2.04.sensenshuu.1",
+          "ja": "先々週です。",
+          "reading": "せんせんしゅうです。",
+          "segments": [
+            "先々週",
+            "です。"
+          ],
+          "es": "Es hace dos semanas.",
+          "audioRef": "audio.n5.d06.g2.04.sensenshuu.example"
+        }
+      ],
+      "audioRef": "audio.n5.d06.g2.04.sensenshuu.word",
+      "source": {
+        "lexicon": "JMdict:1888910",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema y lectura contrastados con JMdict; significado y ejemplo originales pendientes de revisión lingüística humana."
+      },
+      "listeningMode": "resource-only",
+      "practiceDepth": "compact"
+    },
+    {
+      "id": "word.n5.d06.g2.05.shuumatsu",
+      "lessonId": "batch.n5.d06.l05",
+      "lemma": "週末",
+      "reading": "しゅうまつ",
+      "romaji": "shuumatsu",
+      "meaningEs": "fin de semana",
+      "acceptedMeaningsEs": [
+        "fin de semana"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.06.2"
+      ],
+      "kanji": [
+        {
+          "char": "週",
+          "role": "exposure",
+          "readingInWord": "しゅうまつ"
+        },
+        {
+          "char": "末",
+          "role": "exposure",
+          "readingInWord": "しゅうまつ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.shu",
+        "kana.u",
+        "kana.ma",
+        "kana.tsu"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d06.g2.05.shuumatsu.1",
+          "ja": "週末です。",
+          "reading": "しゅうまつです。",
+          "segments": [
+            "週末",
+            "です。"
+          ],
+          "es": "Es fin de semana.",
+          "audioRef": "audio.n5.d06.g2.05.shuumatsu.example"
+        }
+      ],
+      "audioRef": "audio.n5.d06.g2.05.shuumatsu.word",
+      "source": {
+        "lexicon": "JMdict:1333520",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema y lectura contrastados con JMdict; significado y ejemplo originales pendientes de revisión lingüística humana."
+      },
+      "listeningMode": "resource-only",
+      "practiceDepth": "compact"
+    },
+    {
+      "id": "word.n5.d06.g2.06.hiruyasumi",
+      "lessonId": "batch.n5.d06.l06",
+      "lemma": "昼休み",
+      "reading": "ひるやすみ",
+      "romaji": "hiruyasumi",
+      "meaningEs": "descanso del mediodía",
+      "acceptedMeaningsEs": [
+        "descanso del mediodía"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.23.4"
+      ],
+      "kanji": [
+        {
+          "char": "昼",
+          "role": "exposure",
+          "readingInWord": "ひるやすみ"
+        },
+        {
+          "char": "休",
+          "role": "exposure",
+          "readingInWord": "ひるやすみ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.hi",
+        "kana.ru",
+        "kana.ya",
+        "kana.su",
+        "kana.mi"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d06.g2.06.hiruyasumi.1",
+          "ja": "昼休みです。",
+          "reading": "ひるやすみです。",
+          "segments": [
+            "昼休み",
+            "です。"
+          ],
+          "es": "Es descanso del mediodía.",
+          "audioRef": "audio.n5.d06.g2.06.hiruyasumi.example"
+        }
+      ],
+      "audioRef": "audio.n5.d06.g2.06.hiruyasumi.word",
+      "source": {
+        "lexicon": "JMdict:1426290",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema y lectura contrastados con JMdict; significado y ejemplo originales pendientes de revisión lingüística humana."
+      },
+      "listeningMode": "resource-only",
+      "practiceDepth": "compact"
+    },
+    {
+      "id": "word.n5.d06.g2.07.asatte",
+      "lessonId": "batch.n5.d06.l08",
+      "lemma": "あさって",
+      "reading": "あさって",
+      "romaji": "asatte",
+      "meaningEs": "pasado mañana",
+      "acceptedMeaningsEs": [
+        "pasado mañana"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.23.1"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.a",
+        "kana.sa",
+        "kana.te",
+        "word.f07.kitte"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d06.g2.07.asatte.1",
+          "ja": "あさってです。",
+          "reading": "あさってです。",
+          "segments": [
+            "あさって",
+            "です。"
+          ],
+          "es": "Es pasado mañana.",
+          "audioRef": "audio.n5.d06.g2.07.asatte.example"
+        }
+      ],
+      "audioRef": "audio.n5.d06.g2.07.asatte.word",
+      "source": {
+        "lexicon": "JMdict:1584640",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema y lectura contrastados con JMdict; significado y ejemplo originales pendientes de revisión lingüística humana."
+      },
+      "listeningMode": "resource-only",
+      "practiceDepth": "compact"
+    },
+    {
+      "id": "word.n5.d06.g2.08.ototoi",
+      "lessonId": "batch.n5.d06.l09",
+      "lemma": "おととい",
+      "reading": "おととい",
+      "romaji": "ototoi",
+      "meaningEs": "anteayer",
+      "acceptedMeaningsEs": [
+        "anteayer"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.07.6"
+      ],
+      "kanji": [],
+      "prerequisiteItemIds": [
+        "kana.o",
+        "kana.to",
+        "kana.i"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d06.g2.08.ototoi.1",
+          "ja": "おとといです。",
+          "reading": "おとといです。",
+          "segments": [
+            "おととい",
+            "です。"
+          ],
+          "es": "Es anteayer.",
+          "audioRef": "audio.n5.d06.g2.08.ototoi.example"
+        }
+      ],
+      "audioRef": "audio.n5.d06.g2.08.ototoi.word",
+      "source": {
+        "lexicon": "JMdict:1576050",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema y lectura contrastados con JMdict; significado y ejemplo originales pendientes de revisión lingüística humana."
+      },
+      "listeningMode": "resource-only",
+      "practiceDepth": "compact"
+    },
+    {
+      "id": "word.n5.d06.g2.09.sensengetsu",
+      "lessonId": "batch.n5.d06.l10",
+      "lemma": "先々月",
+      "reading": "せんせんげつ",
+      "romaji": "sensengetsu",
+      "meaningEs": "hace dos meses",
+      "acceptedMeaningsEs": [
+        "hace dos meses"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.06.4"
+      ],
+      "kanji": [
+        {
+          "char": "先",
+          "role": "exposure",
+          "readingInWord": "せんせんげつ"
+        },
+        {
+          "char": "々",
+          "role": "exposure",
+          "readingInWord": "せんせんげつ"
+        },
+        {
+          "char": "月",
+          "role": "exposure",
+          "readingInWord": "せんせんげつ"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.se",
+        "kana.n",
+        "kana.ge",
+        "kana.tsu"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d06.g2.09.sensengetsu.1",
+          "ja": "先々月です。",
+          "reading": "せんせんげつです。",
+          "segments": [
+            "先々月",
+            "です。"
+          ],
+          "es": "Es hace dos meses.",
+          "audioRef": "audio.n5.d06.g2.09.sensengetsu.example"
+        }
+      ],
+      "audioRef": "audio.n5.d06.g2.09.sensengetsu.word",
+      "source": {
+        "lexicon": "JMdict:1596200",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema y lectura contrastados con JMdict; significado y ejemplo originales pendientes de revisión lingüística humana."
+      },
+      "listeningMode": "resource-only",
+      "practiceDepth": "compact"
+    },
+    {
+      "id": "word.n5.d06.g2.10.hiruma",
+      "lessonId": "batch.n5.d06.l01",
+      "lemma": "昼間",
+      "reading": "ひるま",
+      "romaji": "hiruma",
+      "meaningEs": "durante el día",
+      "acceptedMeaningsEs": [
+        "durante el día"
+      ],
+      "pos": "noun",
+      "level": "N5",
+      "editorialIds": [
+        "N5.06.2"
+      ],
+      "kanji": [
+        {
+          "char": "昼",
+          "role": "exposure",
+          "readingInWord": "ひるま"
+        },
+        {
+          "char": "間",
+          "role": "exposure",
+          "readingInWord": "ひるま"
+        }
+      ],
+      "prerequisiteItemIds": [
+        "kana.hi",
+        "kana.ru",
+        "kana.ma"
+      ],
+      "registerBand": "consenso-registros",
+      "contextNoteEs": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "examples": [
+        {
+          "id": "ex.word.n5.d06.g2.10.hiruma.1",
+          "ja": "昼間です。",
+          "reading": "ひるまです。",
+          "segments": [
+            "昼間",
+            "です。"
+          ],
+          "es": "Es durante el día.",
+          "audioRef": "audio.n5.d06.g2.10.hiruma.example"
+        }
+      ],
+      "audioRef": "audio.n5.d06.g2.10.hiruma.word",
+      "source": {
+        "lexicon": "JMdict:1581710",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "examplesAuthor": "Shirube"
+      },
+      "license": {
+        "lexicon": "CC-BY-SA-4.0",
+        "examples": "Shirube-Original-1.0"
+      },
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lema y lectura contrastados con JMdict; significado y ejemplo originales pendientes de revisión lingüística humana."
+      },
+      "listeningMode": "resource-only",
+      "practiceDepth": "compact"
     }
   ]
 }

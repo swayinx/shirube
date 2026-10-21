@@ -100,6 +100,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d11.g2.05.owaru",
+      "form": "終わる",
+      "reading": "おわる",
+      "meaning": "terminar",
+      "meanings": [
+        "terminar"
+      ],
+      "forms": [
+        "おわる"
+      ],
+      "context": "Término cotidiano del tema invitaciones, propuestas y razones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1589600 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -711,6 +730,36 @@
         "Tengo un resfriado."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d11.g2.05.owaru.meaning.isolated",
+      "itemId": "word.n5.d11.g2.05.owaru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d11.g2.05.owaru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 終わる.",
+      "stimulus": "終わる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d11.g2.05.owaru.form.gloss",
+      "itemId": "word.n5.d11.g2.05.owaru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d11.g2.05.owaru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "terminar",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1309,6 +1358,58 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d11.g2.05.owaru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d11.g2.05.owaru",
+      "unitId": "ud.n5.d11.invites-reasons",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d11.g2.05.owaru."
+        },
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wa antes de word.n5.d11.g2.05.owaru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d11.g2.05.owaru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d11.g2.05.owaru.written-form-production",
+      "itemId": "word.n5.d11.g2.05.owaru",
+      "unitId": "ud.n5.d11.invites-reasons",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d11.g2.05.owaru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 終わる antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1328,7 +1429,8 @@
           "Fuente declarada para 忙しい; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 用事; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 病気; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 風邪; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 風邪; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 終わる; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1405,11 +1507,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT.",
-          "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT."
+          "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT.",
+          "Término cotidiano del tema invitaciones, propuestas y razones; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d11.byouki",
-          "word.n5.d11.kaze"
+          "word.n5.d11.kaze",
+          "word.n5.d11.g2.05.owaru"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d11.byouki.lexical-meaning-retrieval",
@@ -1418,7 +1522,9 @@
           "obj.word.n5.d11.byouki.listening-comprehension",
           "obj.word.n5.d11.kaze.lexical-meaning-retrieval",
           "obj.word.n5.d11.kaze.written-form-production",
-          "obj.word.n5.d11.kaze.listening-comprehension"
+          "obj.word.n5.d11.kaze.listening-comprehension",
+          "obj.word.n5.d11.g2.05.owaru.lexical-meaning-retrieval",
+          "obj.word.n5.d11.g2.05.owaru.written-form-production"
         ],
         "examples": [
           {
@@ -1439,6 +1545,15 @@
             "segments": [
               "風邪",
               "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d11.g2.05.owaru.1",
+            "itemId": "word.n5.d11.g2.05.owaru",
+            "context": "おわります。",
+            "note": "Forma cortés no pasada de terminar.",
+            "segments": [
+              "おわります。"
             ]
           }
         ]

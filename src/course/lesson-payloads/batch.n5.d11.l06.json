@@ -102,6 +102,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d11.g2.06.renraku",
+      "form": "連絡",
+      "reading": "れんらく",
+      "meaning": "comunicación; contactar",
+      "meanings": [
+        "comunicación; contactar"
+      ],
+      "forms": [
+        "れんらく"
+      ],
+      "context": "Término cotidiano del tema invitaciones, propuestas y razones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1559900 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d11.offer-mashouka",
       "form": "Ofrecer ayuda: 〜ましょうか",
       "reading": "にもつをもちましょうか",
@@ -669,6 +688,36 @@
       "acceptedAnswers": [
         "Llevo un libro a la escuela."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d11.g2.06.renraku.meaning.isolated",
+      "itemId": "word.n5.d11.g2.06.renraku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d11.g2.06.renraku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 連絡.",
+      "stimulus": "連絡",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d11.g2.06.renraku.form.gloss",
+      "itemId": "word.n5.d11.g2.06.renraku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d11.g2.06.renraku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "comunicación; contactar",
       "payloadLoading": "deferred"
     },
     {
@@ -1430,6 +1479,64 @@
       }
     },
     {
+      "id": "obj.word.n5.d11.g2.06.renraku.lexical-meaning-retrieval",
+      "itemId": "word.n5.d11.g2.06.renraku",
+      "unitId": "ud.n5.d11.invites-reasons",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.re antes de word.n5.d11.g2.06.renraku."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d11.g2.06.renraku."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n5.d11.g2.06.renraku."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d11.g2.06.renraku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d11.g2.06.renraku.written-form-production",
+      "itemId": "word.n5.d11.g2.06.renraku",
+      "unitId": "ud.n5.d11.invites-reasons",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d11.g2.06.renraku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 連絡 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d11.offer-mashouka.written-structure-retrieval",
       "itemId": "pat.n5.d11.offer-mashouka",
       "unitId": "ud.n5.d11.invites-reasons",
@@ -1649,7 +1756,8 @@
           "Fuente declarada para 頼む; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 助ける; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 荷物; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 運ぶ; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 運ぶ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 連絡; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1732,11 +1840,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT.",
-          "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT."
+          "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT.",
+          "Término cotidiano del tema invitaciones, propuestas y razones; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d11.nimotsu",
-          "word.n5.d11.hakobu"
+          "word.n5.d11.hakobu",
+          "word.n5.d11.g2.06.renraku"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d11.nimotsu.lexical-meaning-retrieval",
@@ -1744,7 +1854,9 @@
           "obj.word.n5.d11.nimotsu.listening-comprehension",
           "obj.word.n5.d11.hakobu.lexical-meaning-retrieval",
           "obj.word.n5.d11.hakobu.written-form-production",
-          "obj.word.n5.d11.hakobu.listening-comprehension"
+          "obj.word.n5.d11.hakobu.listening-comprehension",
+          "obj.word.n5.d11.g2.06.renraku.lexical-meaning-retrieval",
+          "obj.word.n5.d11.g2.06.renraku.written-form-production"
         ],
         "examples": [
           {
@@ -1769,6 +1881,16 @@
               "学校",
               "へ",
               "運びます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d11.g2.06.renraku.1",
+            "itemId": "word.n5.d11.g2.06.renraku",
+            "context": "連絡です。",
+            "note": "Es comunicación; contactar.",
+            "segments": [
+              "連絡",
+              "です。"
             ]
           }
         ]

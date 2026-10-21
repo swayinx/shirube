@@ -12,6 +12,10 @@ export const courseAccess: CourseAccess = { access: policy.access };
 export const selectionPolicyVersion = policy.id;
 const unitByLessonId = new Map(didacticUnits.flatMap(unit => unit.lessons.map(lessonId => [lessonId, unit] as const)));
 const supportUnitByObjective = new Map(didacticUnits.flatMap(unit => (unit.supportObjectiveIds ?? []).map(objectiveId => [objectiveId, unit] as const)));
+const introducingLessonByObjectiveId = new Map<string, Lesson>();
+for (const lesson of lessons) if (!lesson.review) for (const objectiveId of lesson.introducedObjectiveIds) {
+  if (!introducingLessonByObjectiveId.has(objectiveId)) introducingLessonByObjectiveId.set(objectiveId, lesson);
+}
 
 export function prerequisiteDetails(requirements: MissingPrerequisite[]) {
   return [...new Map(requirements.map(requirement=>[requirement.objectiveId,requirement])).values()].map(requirement=>{
@@ -20,7 +24,7 @@ export function prerequisiteDetails(requirements: MissingPrerequisite[]) {
     const item=itemFor(objective.itemId);
     const supportUnit=supportUnitByObjective.get(objective.id);
     const lesson=supportUnit?.lessons.map(id=>lessonById.get(id)).find((candidate):candidate is Lesson=>!!candidate&&candidate.introducedObjectiveIds.includes(objective.id))
-      ??lessons.find(candidate=>!candidate.review&&candidate.introducedObjectiveIds.includes(objective.id));
+      ??introducingLessonByObjectiveId.get(objective.id);
     return {objectiveId:objective.id,form:item.form,reading:item.reading,label:modalityLabels[objective.modality],lessonId:lesson?.id};
   });
 }

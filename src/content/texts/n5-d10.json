@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "domainId": "d10-gustos-habilidades",
+  "batchId": "d10-gustos-habilidades",
+  "level": "N5",
+  "passages": [
+    {
+      "id": "text.n5.d10.reading.01",
+      "kind": "reading",
+      "lessonId": "batch.n5.d10.l02",
+      "itemId": "pat.n5.d10.likes-dislikes",
+      "genre": "nota de aficiones",
+      "editorialIds": [
+        "N5.26.5",
+        "N5.16.4"
+      ],
+      "body": "わたしはうたがすきです。まいにちおんがくをききます。ときどきピアノをひきます。",
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+      },
+      "tasks": [
+        {
+          "id": "text.task.n5.d10.reading.01.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué le gusta? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "わたしはうたがすきです。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: わたしはうたがすきです。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        },
+        {
+          "id": "text.task.n5.d10.reading.01.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué dos actividades musicales hace? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "まいにちおんがくをきいて、ときどきピアノをひきます。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: まいにちおんがくをきいて、ときどきピアノをひきます。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text.n5.d10.reading.02",
+      "kind": "reading",
+      "lessonId": "batch.n5.d10.l07",
+      "itemId": "pat.n5.d10.skill-na-adjectives",
+      "genre": "plan de fin de semana",
+      "editorialIds": [
+        "N5.26.5",
+        "N5.16.4"
+      ],
+      "body": "しゅみはえいがです。しゅうまつにコンサートへいきます。ともだちとたのしみます。",
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+      },
+      "tasks": [
+        {
+          "id": "text.task.n5.d10.reading.02.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Cuál es su afición? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "しゅみはえいがです。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: しゅみはえいがです。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        },
+        {
+          "id": "text.task.n5.d10.reading.02.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué plan tiene el fin de semana? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "しゅうまつにともだちとコンサートへいきます。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: しゅうまつにともだちとコンサートへいきます。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        }
+      ]
+    }
+  ]
+}

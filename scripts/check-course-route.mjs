@@ -54,17 +54,18 @@ try {
   assert.equal(n4Unit?.access.state, 'blocked', 'La unidad N4 está bloqueada con sesión inicial vacía.');
   assert.equal(prerequisiteDetails([{ objectiveId: 'obj.kana.ko.kana-decoding', modality: 'reading', reason: 'F.03.2' }])[0].lessonId, 'curriculum.hiragana.ko-recovery', 'El enlace contextual a la base こ prioriza la unidad curricular, aunque el orden histórico mantenga demo.k-row antes.');
   assert.equal(prerequisiteDetails([{ objectiveId: 'obj.kana.ka.kana-decoding', modality: 'reading', reason: 'F.03.2' }])[0].lessonId, 'curriculum.hiragana.k-recovery', 'El enlace contextual a las bases かきくけ prioriza la unidad curricular, sin usar demo.k-row.');
-  assert.ok(fresh.units.slice(3,26).every(unit => unit.editorialStatus === 'draft' && unit.unit.parts.every(part => part.status === 'partial')));
+  assert.ok(fresh.units.slice(3,26).every(unit => unit.editorialStatus === 'draft' && unit.unit.parts.every(part => /^N5\./u.test(part.editorialId) ? part.status === 'implemented' : part.status === 'partial')));
   assert.ok(fresh.units.slice(26,33).every(unit => unit.editorialStatus === 'draft' && unit.unit.parts.every(part => part.status === 'implemented')));
   const generatedUnitsById = new Map(contentBatchArtifact.units.map(unit => [unit.id, unit]));
   for (const routedUnit of fresh.units.slice(33)) {
     assert.equal(routedUnit.editorialStatus, 'draft', `${routedUnit.unit.id}: el material nuevo sigue en borrador editorial.`);
     const generatedUnit = generatedUnitsById.get(routedUnit.unit.id);
     if (!generatedUnit) {
-      assert.ok(routedUnit.unit.parts.every(part => part.status === 'partial'), `${routedUnit.unit.id}: los bloques existentes conservan su cobertura parcial.`);
+      assert.ok(routedUnit.unit.parts.every(part => /^N5\./u.test(part.editorialId) ? part.status === 'implemented' : ['implemented', 'partial', 'planned'].includes(part.status)), `${routedUnit.unit.id}: las partes N5 con dos tareas independientes están implementadas.`);
       continue;
     }
-    assert.ok(generatedUnit.parts.every(part => ['partial', 'planned'].includes(part.status)), `${generatedUnit.id}: el generador solo asigna estados parciales o planificados.`);
+    assert.ok(generatedUnit.parts.every(part => ['implemented', 'partial', 'planned'].includes(part.status)), `${generatedUnit.id}: estados de parte permitidos.`);
+    assert.ok(generatedUnit.parts.filter(part => /^N5\./u.test(part.editorialId)).every(part => part.status === 'implemented'), `${generatedUnit.id}: cada parte N5 enlazada queda implementada.`);
     assert.deepEqual(
       routedUnit.unit.parts.map(({ id, status }) => ({ id, status })),
       generatedUnit.parts.map(({ id, status }) => ({ id, status })),

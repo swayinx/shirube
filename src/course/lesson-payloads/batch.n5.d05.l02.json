@@ -101,6 +101,44 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.g2.02.butaniku",
+      "form": "豚肉",
+      "reading": "ぶたにく",
+      "meaning": "carne de cerdo",
+      "meanings": [
+        "carne de cerdo"
+      ],
+      "forms": [
+        "ぶたにく"
+      ],
+      "context": "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1457440 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.g2.05.bentou",
+      "form": "弁当",
+      "reading": "べんとう",
+      "meaning": "comida preparada",
+      "meanings": [
+        "comida preparada"
+      ],
+      "forms": [
+        "べんとう"
+      ],
+      "context": "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1513060 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -719,6 +757,66 @@
         "udon; fideos gruesos de trigo"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.02.butaniku.meaning.isolated",
+      "itemId": "word.n5.d05.g2.02.butaniku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.02.butaniku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 豚肉.",
+      "stimulus": "豚肉",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.02.butaniku.form.gloss",
+      "itemId": "word.n5.d05.g2.02.butaniku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.02.butaniku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "carne de cerdo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.05.bentou.meaning.isolated",
+      "itemId": "word.n5.d05.g2.05.bentou",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.05.bentou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 弁当.",
+      "stimulus": "弁当",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.05.bentou.form.gloss",
+      "itemId": "word.n5.d05.g2.05.bentou",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.05.bentou.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "comida preparada",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1149,6 +1247,122 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.02.butaniku.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.g2.02.butaniku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.bu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bu antes de word.n5.d05.g2.02.butaniku."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d05.g2.02.butaniku."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d05.g2.02.butaniku."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d05.g2.02.butaniku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.02.butaniku.written-form-production",
+      "itemId": "word.n5.d05.g2.02.butaniku",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.g2.02.butaniku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 豚肉 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.05.bentou.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.g2.05.bentou",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.be antes de word.n5.d05.g2.05.bentou."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.g2.05.bentou."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d05.g2.05.bentou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d05.g2.05.bentou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.05.bentou.written-form-production",
+      "itemId": "word.n5.d05.g2.05.bentou",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.g2.05.bentou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 弁当 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1168,7 +1382,9 @@
           "Fuente declarada para おにぎり; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para みそ汁; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 定食; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para うどん; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para うどん; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 豚肉; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 弁当; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1180,12 +1396,14 @@
         "paragraphs": [
           "Comida preparada y servida en una caja individual.",
           "Bola de arroz que puede llevar un relleno; el término se escribe comúnmente con kana.",
-          "Sopa hecha con miso; se usa aquí la grafía mixta con kana."
+          "Sopa hecha con miso; se usa aquí la grafía mixta con kana.",
+          "Comida servida como conjunto establecido; no es solo una lista de platos."
         ],
         "itemIds": [
           "word.n5.d05.obento",
           "word.n5.d05.onigiri",
-          "word.n5.d05.miso-shiru"
+          "word.n5.d05.miso-shiru",
+          "word.n5.d05.teishoku"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d05.obento.lexical-meaning-retrieval",
@@ -1196,7 +1414,11 @@
           "obj.word.n5.d05.onigiri.listening-comprehension",
           "obj.word.n5.d05.miso-shiru.lexical-meaning-retrieval",
           "obj.word.n5.d05.miso-shiru.written-form-production",
-          "obj.word.n5.d05.miso-shiru.listening-comprehension"
+          "obj.word.n5.d05.miso-shiru.listening-comprehension",
+          "obj.word.n5.d05.teishoku.lexical-meaning-retrieval",
+          "obj.word.n5.d05.teishoku.written-form-production",
+          "obj.word.n5.d05.teishoku.kana-structure-retrieval",
+          "obj.word.n5.d05.teishoku.listening-comprehension"
         ],
         "examples": [
           {
@@ -1225,31 +1447,7 @@
             "segments": [
               "みそ汁"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d05.l02.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Comida servida como conjunto establecido; no es solo una lista de platos.",
-          "Fideos gruesos japoneses; se enseña la forma habitual en kana, no el kanji poco frecuente 饂飩."
-        ],
-        "itemIds": [
-          "word.n5.d05.teishoku",
-          "word.n5.d05.udon"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d05.teishoku.lexical-meaning-retrieval",
-          "obj.word.n5.d05.teishoku.written-form-production",
-          "obj.word.n5.d05.teishoku.kana-structure-retrieval",
-          "obj.word.n5.d05.teishoku.listening-comprehension",
-          "obj.word.n5.d05.udon.lexical-meaning-retrieval",
-          "obj.word.n5.d05.udon.written-form-production",
-          "obj.word.n5.d05.udon.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d05.teishoku.1",
             "itemId": "word.n5.d05.teishoku",
@@ -1258,7 +1456,33 @@
             "segments": [
               "定食"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d05.l02.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Fideos gruesos japoneses; se enseña la forma habitual en kana, no el kanji poco frecuente 饂飩.",
+          "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d05.udon",
+          "word.n5.d05.g2.02.butaniku",
+          "word.n5.d05.g2.05.bentou"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.udon.lexical-meaning-retrieval",
+          "obj.word.n5.d05.udon.written-form-production",
+          "obj.word.n5.d05.udon.listening-comprehension",
+          "obj.word.n5.d05.g2.02.butaniku.lexical-meaning-retrieval",
+          "obj.word.n5.d05.g2.02.butaniku.written-form-production",
+          "obj.word.n5.d05.g2.05.bentou.lexical-meaning-retrieval",
+          "obj.word.n5.d05.g2.05.bentou.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d05.udon.1",
             "itemId": "word.n5.d05.udon",
@@ -1266,6 +1490,26 @@
             "note": "udon; fideos gruesos de trigo",
             "segments": [
               "うどん"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.g2.02.butaniku.1",
+            "itemId": "word.n5.d05.g2.02.butaniku",
+            "context": "豚肉です。",
+            "note": "Es carne de cerdo.",
+            "segments": [
+              "豚肉",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.g2.05.bentou.1",
+            "itemId": "word.n5.d05.g2.05.bentou",
+            "context": "弁当です。",
+            "note": "Es comida preparada.",
+            "segments": [
+              "弁当",
+              "です。"
             ]
           }
         ]

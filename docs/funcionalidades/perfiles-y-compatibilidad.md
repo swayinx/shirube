@@ -20,6 +20,13 @@ el ID solicitado que se guarda en Session v1 permanece igual. La ruta por nivel
 es presentación de catálogo y no añade preferencias al perfil. `check:reviews`,
 `check:review-session` y `check:profiles` pasan sin reescribir sesiones previas.
 
+**Corrección Argon aplicada antes de G2:** `attemptListExtends()` solo confirma
+linaje cuando las dos listas comparten una raíz registrada; las listas externas
+o ramas no descendientes devuelven `undefined` y `profile-store.ts` comprueba el
+prefijo por contenido. Esto evita tratar ramas distintas como pérdida o extensión
+válida. `npm run check:profiles` y `npm run check:review-session` pasan con 20.000
+intentos y Session v1 intacta.
+
 - **Finalidad y estado:** Implementación local inicial. Perfiles aislados para la
   app del curso, con migración conservadora de la sesión de la UI. Sin autenticación
   remota ni sincronización.

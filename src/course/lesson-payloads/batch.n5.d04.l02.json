@@ -1052,6 +1052,52 @@
         "Es un libro pequeño."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d04.reading.02.1",
+      "itemId": "pat.n5.d04.i-modifier",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d04.i-modifier.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuál bolso es ligero? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "このかばんはおもいです。あのかばんはかるいです。かるいほうがべんりです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "あのかばんはかるいです。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: あのかばんはかるいです。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d04.reading.02",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d04.reading.02.2",
+      "itemId": "pat.n5.d04.i-modifier",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d04.i-modifier.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuál resulta más conveniente? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "このかばんはおもいです。あのかばんはかるいです。かるいほうがべんりです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "かるいかばんのほうがべんりです。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: かるいかばんのほうがべんりです。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d04.reading.02",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1706,6 +1752,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d04.i-modifier.inferential-comprehension",
+      "itemId": "pat.n5.d04.i-modifier",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d04.i-modifier.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Aい + N antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d04.i-modifier.listening-comprehension",
       "itemId": "pat.n5.d04.i-modifier",
       "unitId": "ud.n5.d04.adjectives-description",
@@ -1918,7 +1984,8 @@
           "pat.n5.d04.i-modifier"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d04.i-modifier.written-structure-retrieval"
+          "obj.pat.n5.d04.i-modifier.written-structure-retrieval",
+          "obj.pat.n5.d04.i-modifier.inferential-comprehension"
         ],
         "examples": [
           {

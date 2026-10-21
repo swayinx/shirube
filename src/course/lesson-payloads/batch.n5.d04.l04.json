@@ -103,6 +103,41 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d04.g2.03.yowai",
+      "form": "弱い",
+      "reading": "よわい",
+      "meaning": "débil",
+      "meanings": [
+        "débil"
+      ],
+      "forms": [
+        "よわい"
+      ],
+      "context": "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1324520 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d04.g2.09.kakkoii",
+      "form": "かっこいい",
+      "reading": "かっこいい",
+      "meaning": "genial; atractivo/a",
+      "meanings": [
+        "genial; atractivo/a"
+      ],
+      "context": "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1577490 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -663,6 +698,66 @@
         "La casa es cálida."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.03.yowai.meaning.isolated",
+      "itemId": "word.n5.d04.g2.03.yowai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.03.yowai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 弱い.",
+      "stimulus": "弱い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.03.yowai.form.gloss",
+      "itemId": "word.n5.d04.g2.03.yowai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.03.yowai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "débil",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.09.kakkoii.meaning.isolated",
+      "itemId": "word.n5.d04.g2.09.kakkoii",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.09.kakkoii.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de かっこいい.",
+      "stimulus": "かっこいい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.09.kakkoii.form.gloss",
+      "itemId": "word.n5.d04.g2.09.kakkoii",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.09.kakkoii.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "genial; atractivo/a",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1073,6 +1168,116 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.03.yowai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.g2.03.yowai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d04.g2.03.yowai."
+        },
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wa antes de word.n5.d04.g2.03.yowai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.g2.03.yowai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.03.yowai.written-form-production",
+      "itemId": "word.n5.d04.g2.03.yowai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.g2.03.yowai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 弱い antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.09.kakkoii.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.g2.09.kakkoii",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d04.g2.09.kakkoii."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d04.g2.09.kakkoii."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.g2.09.kakkoii."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n5.d04.g2.09.kakkoii."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.09.kakkoii.written-form-production",
+      "itemId": "word.n5.d04.g2.09.kakkoii",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.g2.09.kakkoii.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de かっこいい antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1092,7 +1297,9 @@
           "Fuente declarada para 寒い; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 熱い; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 冷たい; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 暖かい; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 暖かい; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 弱い; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para かっこいい; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1104,12 +1311,14 @@
         "paragraphs": [
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto."
         ],
         "itemIds": [
           "word.n5.d04.atsui-weather",
           "word.n5.d04.samui",
-          "word.n5.d04.atsui-object"
+          "word.n5.d04.atsui-object",
+          "word.n5.d04.tsumetai"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d04.atsui-weather.lexical-meaning-retrieval",
@@ -1120,7 +1329,10 @@
           "obj.word.n5.d04.samui.listening-comprehension",
           "obj.word.n5.d04.atsui-object.lexical-meaning-retrieval",
           "obj.word.n5.d04.atsui-object.written-form-production",
-          "obj.word.n5.d04.atsui-object.listening-comprehension"
+          "obj.word.n5.d04.atsui-object.listening-comprehension",
+          "obj.word.n5.d04.tsumetai.lexical-meaning-retrieval",
+          "obj.word.n5.d04.tsumetai.written-form-production",
+          "obj.word.n5.d04.tsumetai.listening-comprehension"
         ],
         "examples": [
           {
@@ -1154,30 +1366,7 @@
               "熱い",
               "です"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d04.l04.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
-          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto."
-        ],
-        "itemIds": [
-          "word.n5.d04.tsumetai",
-          "word.n5.d04.atatakai"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d04.tsumetai.lexical-meaning-retrieval",
-          "obj.word.n5.d04.tsumetai.written-form-production",
-          "obj.word.n5.d04.tsumetai.listening-comprehension",
-          "obj.word.n5.d04.atatakai.lexical-meaning-retrieval",
-          "obj.word.n5.d04.atatakai.written-form-production",
-          "obj.word.n5.d04.atatakai.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d04.tsumetai.1",
             "itemId": "word.n5.d04.tsumetai",
@@ -1189,7 +1378,33 @@
               "冷たい",
               "です"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d04.l04.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d04.atatakai",
+          "word.n5.d04.g2.03.yowai",
+          "word.n5.d04.g2.09.kakkoii"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d04.atatakai.lexical-meaning-retrieval",
+          "obj.word.n5.d04.atatakai.written-form-production",
+          "obj.word.n5.d04.atatakai.listening-comprehension",
+          "obj.word.n5.d04.g2.03.yowai.lexical-meaning-retrieval",
+          "obj.word.n5.d04.g2.03.yowai.written-form-production",
+          "obj.word.n5.d04.g2.09.kakkoii.lexical-meaning-retrieval",
+          "obj.word.n5.d04.g2.09.kakkoii.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d04.atatakai.1",
             "itemId": "word.n5.d04.atatakai",
@@ -1200,6 +1415,26 @@
               "は",
               "暖かい",
               "です"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d04.g2.03.yowai.1",
+            "itemId": "word.n5.d04.g2.03.yowai",
+            "context": "弱いです。",
+            "note": "Es débil.",
+            "segments": [
+              "弱い",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d04.g2.09.kakkoii.1",
+            "itemId": "word.n5.d04.g2.09.kakkoii",
+            "context": "かっこいいです。",
+            "note": "Es genial; atractivo/a.",
+            "segments": [
+              "かっこいい",
+              "です。"
             ]
           }
         ]

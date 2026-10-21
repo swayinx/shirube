@@ -123,6 +123,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.g2.08.miso",
+      "form": "味噌",
+      "reading": "みそ",
+      "meaning": "miso",
+      "meanings": [
+        "miso"
+      ],
+      "forms": [
+        "みそ"
+      ],
+      "context": "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1527040 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -960,6 +979,36 @@
         "dulces; golosinas"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.08.miso.meaning.isolated",
+      "itemId": "word.n5.d05.g2.08.miso",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.08.miso.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 味噌.",
+      "stimulus": "味噌",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.08.miso.form.gloss",
+      "itemId": "word.n5.d05.g2.08.miso",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.08.miso.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "miso",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1448,6 +1497,52 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.08.miso.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.g2.08.miso",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d05.g2.08.miso."
+        },
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.so antes de word.n5.d05.g2.08.miso."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.08.miso.written-form-production",
+      "itemId": "word.n5.d05.g2.08.miso",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.g2.08.miso.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 味噌 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1468,7 +1563,8 @@
           "Fuente declarada para 塩; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 味; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para お茶; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para お菓子; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para お菓子; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 味噌; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1480,12 +1576,14 @@
         "paragraphs": [
           "Grano de arroz antes de cocinar; distinguir de ご飯, que suele ser arroz cocido o comida.",
           "Condimento líquido de soja fermentada; se usa la forma habitual en kana.",
-          "Condimento que aporta sabor salado."
+          "Condimento que aporta sabor salado.",
+          "Sabor o cualidad gustativa; no nombra un ingrediente por sí solo."
         ],
         "itemIds": [
           "word.n5.d05.kome",
           "word.n5.d05.shouyu",
-          "word.n5.d05.shio"
+          "word.n5.d05.shio",
+          "word.n5.d05.aji"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d05.kome.lexical-meaning-retrieval",
@@ -1497,7 +1595,11 @@
           "obj.word.n5.d05.shouyu.listening-comprehension",
           "obj.word.n5.d05.shio.lexical-meaning-retrieval",
           "obj.word.n5.d05.shio.written-form-production",
-          "obj.word.n5.d05.shio.listening-comprehension"
+          "obj.word.n5.d05.shio.listening-comprehension",
+          "obj.word.n5.d05.aji.lexical-meaning-retrieval",
+          "obj.word.n5.d05.aji.written-form-production",
+          "obj.word.n5.d05.aji.kana-structure-retrieval",
+          "obj.word.n5.d05.aji.listening-comprehension"
         ],
         "examples": [
           {
@@ -1526,37 +1628,7 @@
             "segments": [
               "塩"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d05.l05.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Sabor o cualidad gustativa; no nombra un ingrediente por sí solo.",
-          "Té, a menudo verde o de cebada; el tipo exacto depende del contexto.",
-          "Categoría de dulces o productos de confitería; el sentido exacto depende del artículo."
-        ],
-        "itemIds": [
-          "word.n5.d05.aji",
-          "word.n5.d05.ocha",
-          "word.n5.d05.okashi"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d05.aji.lexical-meaning-retrieval",
-          "obj.word.n5.d05.aji.written-form-production",
-          "obj.word.n5.d05.aji.kana-structure-retrieval",
-          "obj.word.n5.d05.aji.listening-comprehension",
-          "obj.word.n5.d05.ocha.lexical-meaning-retrieval",
-          "obj.word.n5.d05.ocha.written-form-production",
-          "obj.word.n5.d05.ocha.kana-structure-retrieval",
-          "obj.word.n5.d05.ocha.listening-comprehension",
-          "obj.word.n5.d05.okashi.lexical-meaning-retrieval",
-          "obj.word.n5.d05.okashi.written-form-production",
-          "obj.word.n5.d05.okashi.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d05.aji.1",
             "itemId": "word.n5.d05.aji",
@@ -1565,7 +1637,35 @@
             "segments": [
               "味"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d05.l05.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Té, a menudo verde o de cebada; el tipo exacto depende del contexto.",
+          "Categoría de dulces o productos de confitería; el sentido exacto depende del artículo.",
+          "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d05.ocha",
+          "word.n5.d05.okashi",
+          "word.n5.d05.g2.08.miso"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.ocha.lexical-meaning-retrieval",
+          "obj.word.n5.d05.ocha.written-form-production",
+          "obj.word.n5.d05.ocha.kana-structure-retrieval",
+          "obj.word.n5.d05.ocha.listening-comprehension",
+          "obj.word.n5.d05.okashi.lexical-meaning-retrieval",
+          "obj.word.n5.d05.okashi.written-form-production",
+          "obj.word.n5.d05.okashi.listening-comprehension",
+          "obj.word.n5.d05.g2.08.miso.lexical-meaning-retrieval",
+          "obj.word.n5.d05.g2.08.miso.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d05.ocha.1",
             "itemId": "word.n5.d05.ocha",
@@ -1582,6 +1682,16 @@
             "note": "dulces; golosinas",
             "segments": [
               "お菓子"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.g2.08.miso.1",
+            "itemId": "word.n5.d05.g2.08.miso",
+            "context": "味噌です。",
+            "note": "Es miso.",
+            "segments": [
+              "味噌",
+              "です。"
             ]
           }
         ]

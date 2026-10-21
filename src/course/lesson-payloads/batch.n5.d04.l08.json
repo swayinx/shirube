@@ -97,6 +97,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d04.g2.05.itai",
+      "form": "痛い",
+      "reading": "いたい",
+      "meaning": "doloroso/a",
+      "meanings": [
+        "doloroso/a"
+      ],
+      "forms": [
+        "いたい"
+      ],
+      "context": "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1432680 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d04.na-predicate",
       "form": "Aです／Aじゃありません／Aでした／Aじゃありませんでした",
       "reading": "しずかです しずかじゃありません しずかでした しずかじゃありませんでした",
@@ -681,6 +700,36 @@
       "acceptedAnswers": [
         "Estoy libre."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.05.itai.meaning.isolated",
+      "itemId": "word.n5.d04.g2.05.itai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.05.itai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 痛い.",
+      "stimulus": "痛い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.05.itai.form.gloss",
+      "itemId": "word.n5.d04.g2.05.itai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.05.itai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "doloroso/a",
       "payloadLoading": "deferred"
     },
     {
@@ -1340,6 +1389,52 @@
       }
     },
     {
+      "id": "obj.word.n5.d04.g2.05.itai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.g2.05.itai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.g2.05.itai."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d04.g2.05.itai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.05.itai.written-form-production",
+      "itemId": "word.n5.d04.g2.05.itai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.g2.05.itai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 痛い antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d04.na-predicate.written-structure-retrieval",
       "itemId": "pat.n5.d04.na-predicate",
       "unitId": "ud.n5.d04.adjectives-description",
@@ -1497,7 +1592,8 @@
           "Fuente declarada para にぎやか; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para きれい; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 汚い; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para ひま; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para ひま; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 痛い; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1582,11 +1678,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
-          "Adjetivo な de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto."
+          "Adjetivo な de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d04.kitanai",
-          "word.n5.d04.hima"
+          "word.n5.d04.hima",
+          "word.n5.d04.g2.05.itai"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d04.kitanai.lexical-meaning-retrieval",
@@ -1594,7 +1692,9 @@
           "obj.word.n5.d04.kitanai.listening-comprehension",
           "obj.word.n5.d04.hima.lexical-meaning-retrieval",
           "obj.word.n5.d04.hima.written-form-production",
-          "obj.word.n5.d04.hima.listening-comprehension"
+          "obj.word.n5.d04.hima.listening-comprehension",
+          "obj.word.n5.d04.g2.05.itai.lexical-meaning-retrieval",
+          "obj.word.n5.d04.g2.05.itai.written-form-production"
         ],
         "examples": [
           {
@@ -1619,6 +1719,16 @@
               "は",
               "ひま",
               "です"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d04.g2.05.itai.1",
+            "itemId": "word.n5.d04.g2.05.itai",
+            "context": "痛いです。",
+            "note": "Es doloroso/a.",
+            "segments": [
+              "痛い",
+              "です。"
             ]
           }
         ]

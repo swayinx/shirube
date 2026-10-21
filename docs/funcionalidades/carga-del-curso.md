@@ -1,22 +1,22 @@
 # PERF-01 · Índice didáctico ligero y carga de contenido
 
-**Estado vigente, G1.2 cerrada (2026-10-20):** el índice de disposición cubre
-1.444 IDs F–N1 y 160 IDs T, y el verificador rechaza IDs duplicados, referencias
-rotas y ciclos. La ruta separa unidades por nivel, renderiza el nivel abierto y
-mantiene “Continuar” visible con su estado de disponibilidad. `npm run build` y
-`build:ui` pasan; la entrada estática mide **69.125/204.800 B gzip**.
-`node scripts/check-perf.mjs` midió **41,8 ms combinados** (ruta 11,7; Inicio
-3,2; repaso 26,9; 10.000 ítems, 1.400 lecciones y 20.000 intentos); el build
-integrado midió 39,8 ms. `check:level-shards` mide 221.630 B gzip iniciales, con
-N5 como shard mayor en 149.172 B. Session v1 conserva sus 288 posiciones y los
-datos históricos. La muestra del navegador recorrió F/N5/N4 por teclado; la
-escucha secuencial y la respuesta abierta se probaron en un montaje aislado de
-las tareas reales de D12, porque su ruta sigue bloqueada por prerrequisitos.
-Vite conserva los avisos de chunks >500 kB y del import dinámico ineficaz de
+**Estado vigente, G2 cerrada (2026-10-20):** disposición 1.444/1.444 IDs F–N1
+y 160/160 IDs T; el verificador rechaza duplicados, referencias rotas y ciclos.
+La ruta separa unidades por nivel, renderiza el nivel abierto y mantiene
+“Continuar” con su disponibilidad. `npm run build` y `build:ui` pasan; la entrada
+estática mide **69.125/204.800 B gzip**. El benchmark integrado midió **86,7 ms**
+combinados (ruta 63,3; Inicio 3,3; repasos 20,1; 10.000 ítems, 1.400 lecciones
+y 20.000 intentos); `check:perf` focal midió 114,2 ms. `check:level-shards`
+registra N5 como shard mayor en 133.675 B gzip y **202.796 B** de arranque F+N5
+(1.116 ítems, 2.783 objetivos, 288 lecciones). Session v1 conserva sus 288
+posiciones y los datos históricos. El navegador abrió cinco lecciones F en
+vista previa; la unidad N5 inspeccionada mantiene sus prerrequisitos observables.
+VOICEVOX local no respondió y el contenido no tiene revisión humana. Vite
+conserva los avisos de chunks >500 kB y del import dinámico ineficaz de
 `src/course/lesson-payloads/index.json`; no afectan al presupuesto de entrada.
-G1.2 y sus límites quedan en [su ejecución](../plan-maestro/ejecucion-g1-2.md).
-La medida histórica de primera apertura (273.616 B gzip en G0) cubría otro grafo
-y no se suma al presupuesto estático.
+Detalle y límites en [ejecución G2](../plan-maestro/ejecucion-g2.md). La medida
+histórica de primera apertura (273.616 B gzip en G0) cubría otro grafo y no se
+suma al presupuesto estático.
 
 **G1.1 histórico (2026-10-20):** `level-shards` divide catálogo, enseñanza,
 medios y requisitos entre `F`–`N1`; los seis shards se hidratan completos al

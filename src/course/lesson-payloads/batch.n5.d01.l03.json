@@ -106,6 +106,22 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d01.g2.07.shatsu",
+      "form": "シャツ",
+      "reading": "シャツ",
+      "meaning": "camisa",
+      "meanings": [
+        "camisa"
+      ],
+      "context": "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1061520 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d01.sokuon",
       "form": "カタカナ語の促音「ッ」",
       "reading": "かたかなごのそくおん",
@@ -790,6 +806,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d01.g2.07.shatsu.meaning.isolated",
+      "itemId": "word.n5.d01.g2.07.shatsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.07.shatsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de シャツ.",
+      "stimulus": "シャツ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.07.shatsu.form.gloss",
+      "itemId": "word.n5.d01.g2.07.shatsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.07.shatsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "camisa",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d01.sokuon.guided",
       "itemId": "pat.n5.d01.sokuon",
       "kind": "short-answer",
@@ -895,6 +941,52 @@
       "acceptedAnswers": [
         "Es sándwich."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d01.reading.02.1",
+      "itemId": "pat.n5.d01.sokuon",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.sokuon.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué come? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "レストランでサラダをたべます。スープもたべます。ケーキはあとでたべます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "サラダとスープをたべます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: サラダとスープをたべます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d01.reading.02",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d01.reading.02.2",
+      "itemId": "pat.n5.d01.sokuon",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.sokuon.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuándo come el pastel? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "レストランでサラダをたべます。スープもたべます。ケーキはあとでたべます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "ケーキはあとでたべます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: ケーキはあとでたべます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d01.reading.02",
       "payloadLoading": "deferred"
     }
   ],
@@ -1356,6 +1448,52 @@
       }
     },
     {
+      "id": "obj.word.n5.d01.g2.07.shatsu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.g2.07.shatsu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sha antes de word.n5.d01.g2.07.shatsu."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.tsu antes de word.n5.d01.g2.07.shatsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.07.shatsu.written-form-production",
+      "itemId": "word.n5.d01.g2.07.shatsu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.g2.07.shatsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de シャツ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d01.sokuon.written-structure-retrieval",
       "itemId": "pat.n5.d01.sokuon",
       "unitId": "ud.n5.d01.katakana-usos",
@@ -1379,6 +1517,26 @@
       "review": {
         "status": "draft",
         "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d01.sokuon.inferential-comprehension",
+      "itemId": "pat.n5.d01.sokuon",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d01.sokuon.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar カタカナ語の促音「ッ」 antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
       }
     },
     {
@@ -1424,6 +1582,15 @@
         ]
       },
       {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1061520",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para シャツ; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      },
+      {
         "id": "source.content.d85cc7444ace",
         "title": "temario-01-fundamentos.md#F-07",
         "url": "temario-01-fundamentos.md#F-07",
@@ -1441,12 +1608,14 @@
         "paragraphs": [
           "Nombre del televisor en una lista de objetos del hogar.",
           "Nombre del aparato de radio en una lista de objetos del hogar.",
-          "Bebida en una carta de restaurante."
+          "Bebida en una carta de restaurante.",
+          "Mueble nombrado en un plano sencillo de una habitación."
         ],
         "itemIds": [
           "word.n5.d01.terebi",
           "word.n5.d01.rajio",
-          "word.n5.d01.biiru"
+          "word.n5.d01.biiru",
+          "word.n5.d01.teeburu"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d01.terebi.lexical-meaning-retrieval",
@@ -1457,7 +1626,10 @@
           "obj.word.n5.d01.rajio.listening-comprehension",
           "obj.word.n5.d01.biiru.lexical-meaning-retrieval",
           "obj.word.n5.d01.biiru.written-form-production",
-          "obj.word.n5.d01.biiru.listening-comprehension"
+          "obj.word.n5.d01.biiru.listening-comprehension",
+          "obj.word.n5.d01.teeburu.lexical-meaning-retrieval",
+          "obj.word.n5.d01.teeburu.written-form-production",
+          "obj.word.n5.d01.teeburu.listening-comprehension"
         ],
         "examples": [
           {
@@ -1486,35 +1658,7 @@
             "segments": [
               "ビール"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d01.l03.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Mueble nombrado en un plano sencillo de una habitación.",
-          "Material escolar en una lista de objetos del aula.",
-          "Comida preparada en la sección de un menú o tienda."
-        ],
-        "itemIds": [
-          "word.n5.d01.teeburu",
-          "word.n5.d01.nooto",
-          "word.n5.d01.sandoicchi"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d01.teeburu.lexical-meaning-retrieval",
-          "obj.word.n5.d01.teeburu.written-form-production",
-          "obj.word.n5.d01.teeburu.listening-comprehension",
-          "obj.word.n5.d01.nooto.lexical-meaning-retrieval",
-          "obj.word.n5.d01.nooto.written-form-production",
-          "obj.word.n5.d01.nooto.listening-comprehension",
-          "obj.word.n5.d01.sandoicchi.lexical-meaning-retrieval",
-          "obj.word.n5.d01.sandoicchi.written-form-production",
-          "obj.word.n5.d01.sandoicchi.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d01.teeburu.1",
             "itemId": "word.n5.d01.teeburu",
@@ -1523,7 +1667,34 @@
             "segments": [
               "テーブル"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d01.l03.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Material escolar en una lista de objetos del aula.",
+          "Comida preparada en la sección de un menú o tienda.",
+          "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d01.nooto",
+          "word.n5.d01.sandoicchi",
+          "word.n5.d01.g2.07.shatsu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d01.nooto.lexical-meaning-retrieval",
+          "obj.word.n5.d01.nooto.written-form-production",
+          "obj.word.n5.d01.nooto.listening-comprehension",
+          "obj.word.n5.d01.sandoicchi.lexical-meaning-retrieval",
+          "obj.word.n5.d01.sandoicchi.written-form-production",
+          "obj.word.n5.d01.sandoicchi.listening-comprehension",
+          "obj.word.n5.d01.g2.07.shatsu.lexical-meaning-retrieval",
+          "obj.word.n5.d01.g2.07.shatsu.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d01.nooto.1",
             "itemId": "word.n5.d01.nooto",
@@ -1541,6 +1712,16 @@
             "segments": [
               "サンドイッチ"
             ]
+          },
+          {
+            "id": "ex.word.n5.d01.g2.07.shatsu.1",
+            "itemId": "word.n5.d01.g2.07.shatsu",
+            "context": "シャツです。",
+            "note": "Es camisa.",
+            "segments": [
+              "シャツ",
+              "です。"
+            ]
           }
         ]
       },
@@ -1557,7 +1738,8 @@
           "pat.n5.d01.sokuon"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d01.sokuon.written-structure-retrieval"
+          "obj.pat.n5.d01.sokuon.written-structure-retrieval",
+          "obj.pat.n5.d01.sokuon.inferential-comprehension"
         ],
         "examples": [
           {

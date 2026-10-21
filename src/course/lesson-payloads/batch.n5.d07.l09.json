@@ -102,6 +102,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d07.g2.07.kaisatsuguchi",
+      "form": "改札口",
+      "reading": "かいさつぐち",
+      "meaning": "torniquetes de estación",
+      "meanings": [
+        "torniquetes de estación"
+      ],
+      "forms": [
+        "かいさつぐち"
+      ],
+      "context": "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1200850 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d07.purpose-ni-iku",
       "form": "Sustantivo／raíz ます + に行きます",
       "reading": "きっぷをかいにいきます",
@@ -777,6 +796,36 @@
       "acceptedAnswers": [
         "Descanso en el camino a la escuela."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.g2.07.kaisatsuguchi.meaning.isolated",
+      "itemId": "word.n5.d07.g2.07.kaisatsuguchi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.g2.07.kaisatsuguchi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 改札口.",
+      "stimulus": "改札口",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.g2.07.kaisatsuguchi.form.gloss",
+      "itemId": "word.n5.d07.g2.07.kaisatsuguchi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.g2.07.kaisatsuguchi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "torniquetes de estación",
       "payloadLoading": "deferred"
     },
     {
@@ -1692,6 +1741,76 @@
       }
     },
     {
+      "id": "obj.word.n5.d07.g2.07.kaisatsuguchi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.g2.07.kaisatsuguchi",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d07.g2.07.kaisatsuguchi."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d07.g2.07.kaisatsuguchi."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d07.g2.07.kaisatsuguchi."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d07.g2.07.kaisatsuguchi."
+        },
+        {
+          "objectiveId": "obj.kana.gu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gu antes de word.n5.d07.g2.07.kaisatsuguchi."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d07.g2.07.kaisatsuguchi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.g2.07.kaisatsuguchi.written-form-production",
+      "itemId": "word.n5.d07.g2.07.kaisatsuguchi",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.g2.07.kaisatsuguchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 改札口 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d07.purpose-ni-iku.written-structure-retrieval",
       "itemId": "pat.n5.d07.purpose-ni-iku",
       "unitId": "ud.n5.d07.movement-stations",
@@ -1899,7 +2018,8 @@
           "Fuente declarada para 出発; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 到着; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 目的地; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 途中; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 途中; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 改札口; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1982,11 +2102,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Lugar al que se dirige un trayecto.",
-          "Parte intermedia de un recorrido, proceso o actividad."
+          "Parte intermedia de un recorrido, proceso o actividad.",
+          "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d07.mokutekichi",
-          "word.n5.d07.tochuu"
+          "word.n5.d07.tochuu",
+          "word.n5.d07.g2.07.kaisatsuguchi"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d07.mokutekichi.lexical-meaning-retrieval",
@@ -1994,7 +2116,9 @@
           "obj.word.n5.d07.mokutekichi.listening-comprehension",
           "obj.word.n5.d07.tochuu.lexical-meaning-retrieval",
           "obj.word.n5.d07.tochuu.written-form-production",
-          "obj.word.n5.d07.tochuu.listening-comprehension"
+          "obj.word.n5.d07.tochuu.listening-comprehension",
+          "obj.word.n5.d07.g2.07.kaisatsuguchi.lexical-meaning-retrieval",
+          "obj.word.n5.d07.g2.07.kaisatsuguchi.written-form-production"
         ],
         "examples": [
           {
@@ -2021,6 +2145,16 @@
               "途中",
               "で",
               "休みます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.g2.07.kaisatsuguchi.1",
+            "itemId": "word.n5.d07.g2.07.kaisatsuguchi",
+            "context": "改札口です。",
+            "note": "Es torniquetes de estación.",
+            "segments": [
+              "改札口",
+              "です。"
             ]
           }
         ]

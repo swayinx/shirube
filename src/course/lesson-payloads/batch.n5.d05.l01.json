@@ -102,6 +102,44 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.g2.01.gyuunyuu",
+      "form": "牛乳",
+      "reading": "ぎゅうにゅう",
+      "meaning": "leche",
+      "meanings": [
+        "leche"
+      ],
+      "forms": [
+        "ぎゅうにゅう"
+      ],
+      "context": "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1231590 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.g2.04.tamagoyaki",
+      "form": "卵焼き",
+      "reading": "たまごやき",
+      "meaning": "tortilla japonesa",
+      "meanings": [
+        "tortilla japonesa"
+      ],
+      "forms": [
+        "たまごやき"
+      ],
+      "context": "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1597170 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -877,6 +915,66 @@
         "cena"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.01.gyuunyuu.meaning.isolated",
+      "itemId": "word.n5.d05.g2.01.gyuunyuu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.01.gyuunyuu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 牛乳.",
+      "stimulus": "牛乳",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.01.gyuunyuu.form.gloss",
+      "itemId": "word.n5.d05.g2.01.gyuunyuu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.01.gyuunyuu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "leche",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.04.tamagoyaki.meaning.isolated",
+      "itemId": "word.n5.d05.g2.04.tamagoyaki",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.04.tamagoyaki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 卵焼き.",
+      "stimulus": "卵焼き",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.04.tamagoyaki.form.gloss",
+      "itemId": "word.n5.d05.g2.04.tamagoyaki",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.04.tamagoyaki.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "tortilla japonesa",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1421,6 +1519,122 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.01.gyuunyuu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.g2.01.gyuunyuu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.gyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gyu antes de word.n5.d05.g2.01.gyuunyuu."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d05.g2.01.gyuunyuu."
+        },
+        {
+          "objectiveId": "obj.kana.nyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.nyu antes de word.n5.d05.g2.01.gyuunyuu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.01.gyuunyuu.written-form-production",
+      "itemId": "word.n5.d05.g2.01.gyuunyuu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.g2.01.gyuunyuu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 牛乳 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.04.tamagoyaki.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.g2.04.tamagoyaki",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d05.g2.04.tamagoyaki."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d05.g2.04.tamagoyaki."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n5.d05.g2.04.tamagoyaki."
+        },
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d05.g2.04.tamagoyaki."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d05.g2.04.tamagoyaki."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.04.tamagoyaki.written-form-production",
+      "itemId": "word.n5.d05.g2.04.tamagoyaki",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.g2.04.tamagoyaki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 卵焼き antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1440,7 +1654,9 @@
           "Fuente declarada para 食事; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 朝ご飯; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 昼ご飯; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 晩ご飯; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 晩ご飯; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 牛乳; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 卵焼き; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1452,12 +1668,14 @@
         "paragraphs": [
           "Arroz ya cocido o comida; no equivale al grano 米.",
           "Comida entendida como ocasión o acto de comer.",
-          "Nombre cotidiano del desayuno; literalmente, comida de la mañana."
+          "Nombre cotidiano del desayuno; literalmente, comida de la mañana.",
+          "Comida del mediodía; en español peruano, almuerzo."
         ],
         "itemIds": [
           "word.n5.d05.gohan",
           "word.n5.d05.shokuji",
-          "word.n5.d05.asagohan"
+          "word.n5.d05.asagohan",
+          "word.n5.d05.hirugohan"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d05.gohan.lexical-meaning-retrieval",
@@ -1471,7 +1689,11 @@
           "obj.word.n5.d05.asagohan.lexical-meaning-retrieval",
           "obj.word.n5.d05.asagohan.written-form-production",
           "obj.word.n5.d05.asagohan.kana-structure-retrieval",
-          "obj.word.n5.d05.asagohan.listening-comprehension"
+          "obj.word.n5.d05.asagohan.listening-comprehension",
+          "obj.word.n5.d05.hirugohan.lexical-meaning-retrieval",
+          "obj.word.n5.d05.hirugohan.written-form-production",
+          "obj.word.n5.d05.hirugohan.kana-structure-retrieval",
+          "obj.word.n5.d05.hirugohan.listening-comprehension"
         ],
         "examples": [
           {
@@ -1500,31 +1722,7 @@
             "segments": [
               "朝ご飯"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d05.l01.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Comida del mediodía; en español peruano, almuerzo.",
-          "Comida de la tarde-noche; forma cotidiana de cena."
-        ],
-        "itemIds": [
-          "word.n5.d05.hirugohan",
-          "word.n5.d05.bangohan"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d05.hirugohan.lexical-meaning-retrieval",
-          "obj.word.n5.d05.hirugohan.written-form-production",
-          "obj.word.n5.d05.hirugohan.kana-structure-retrieval",
-          "obj.word.n5.d05.hirugohan.listening-comprehension",
-          "obj.word.n5.d05.bangohan.lexical-meaning-retrieval",
-          "obj.word.n5.d05.bangohan.written-form-production",
-          "obj.word.n5.d05.bangohan.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d05.hirugohan.1",
             "itemId": "word.n5.d05.hirugohan",
@@ -1533,7 +1731,33 @@
             "segments": [
               "昼ご飯"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d05.l01.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Comida de la tarde-noche; forma cotidiana de cena.",
+          "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d05.bangohan",
+          "word.n5.d05.g2.01.gyuunyuu",
+          "word.n5.d05.g2.04.tamagoyaki"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.bangohan.lexical-meaning-retrieval",
+          "obj.word.n5.d05.bangohan.written-form-production",
+          "obj.word.n5.d05.bangohan.listening-comprehension",
+          "obj.word.n5.d05.g2.01.gyuunyuu.lexical-meaning-retrieval",
+          "obj.word.n5.d05.g2.01.gyuunyuu.written-form-production",
+          "obj.word.n5.d05.g2.04.tamagoyaki.lexical-meaning-retrieval",
+          "obj.word.n5.d05.g2.04.tamagoyaki.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d05.bangohan.1",
             "itemId": "word.n5.d05.bangohan",
@@ -1541,6 +1765,26 @@
             "note": "cena",
             "segments": [
               "晩ご飯"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.g2.01.gyuunyuu.1",
+            "itemId": "word.n5.d05.g2.01.gyuunyuu",
+            "context": "牛乳です。",
+            "note": "Es leche.",
+            "segments": [
+              "牛乳",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.g2.04.tamagoyaki.1",
+            "itemId": "word.n5.d05.g2.04.tamagoyaki",
+            "context": "卵焼きです。",
+            "note": "Es tortilla japonesa.",
+            "segments": [
+              "卵焼き",
+              "です。"
             ]
           }
         ]

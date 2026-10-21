@@ -72,7 +72,9 @@ Antes de implementar, escribir `docs/plan-maestro/ejecucion-g0.md` (≤ 1 págin
 
 ### G2 — Cierre de F + N5 (M)
 
-`F3-T3` (≥ 750 lemas, 24 pasajes migrados a `texts`, 156/156 subtemas enlazados, partes `implemented`) + escucha N5 ≥ 36 tareas + audio 100 % + simulador verde + muestra de 5 lecciones en navegador. **Salida:** criterios §6.2 de [fase-2-tareas.md](fase-2-tareas.md) excepto portadas (pasan a G8).
+`F3-T3` (≥ 750 lemas, 24 pasajes migrados a `texts`, 156/156 subtemas enlazados, partes `implemented`) + escucha N5 ≥ 36 tareas + audio 100 % contabilizado por clip (disponible o motivo explícito) + simulador verde + muestra de 5 lecciones en navegador. **Salida:** criterios §6.2 de [fase-2-tareas.md](fase-2-tareas.md) excepto portadas (pasan a G8).
+
+**Cierre 2026-10-20:** cumplido: 750 lemas; 24 lecturas y un pasaje de escucha; 156/156 enlaces/partes implementados; 1.276 tareas independientes de escucha N5; 1.609 referencias de audio verificadas y todas las pendientes con motivo; simulador y build verdes; cinco lecciones abiertas en navegador. `Fase 4 en paralelo: uso real de N5` queda como paso vigente. 41 portadas siguen pendientes, sin cambios, para G8. No se marca contenido como `revisado` ni `usado`; detalle en [ejecución G2](ejecucion-g2.md).
 
 ### G3–G6 — N4, N3, N2, N1 (M por tramo de 3–4 dominios)
 

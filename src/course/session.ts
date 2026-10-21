@@ -12,6 +12,25 @@ export type Presentation = { id:string;at:string;lessonId:string;objectiveIds:st
 export type ActivityCheckpoint = TeachingCursor & ReviewCursor & {lessonId:string;phase:'intro'|'practice';taskIndex:number;answer:string;pendingLatin?:PendingLatinBuffer;helpUsed:boolean;correctionUsed:boolean;feedback:Attempt['outcome']|null;round:number};
 export type Session = TeachingCursor & ReviewCursor & {version:1;started:boolean;lessonIndex:number;phase:'intro'|'practice'|'complete';taskIndex:number;answer:string;pendingLatin?:PendingLatinBuffer;helpUsed:boolean;correctionUsed:boolean;feedback:Attempt['outcome']|null;completed:string[];attempts:Attempt[];round:number;presentations?:Presentation[];pausedActivities?:ActivityCheckpoint[]};
 export type EvaluatedSessionAttempt = { attempt:Attempt;index:number;outcome:Attempt['outcome'] };
+type AttemptVersion={length:number;parent?:AttemptVersion};
+const attemptVersions=new WeakMap<readonly Attempt[],AttemptVersion>();
+function registerAttemptRoot(attempts:readonly Attempt[]) { if(!attemptVersions.has(attempts))attemptVersions.set(attempts,{length:attempts.length}); }
+function appendAttempt(previous:Attempt[],attempt:Attempt):Attempt[] {
+  registerAttemptRoot(previous);
+  const next=[...previous,attempt];
+  attemptVersions.set(next,{length:next.length,parent:attemptVersions.get(previous)});
+  return next;
+}
+/** Undefined means an external array needs a content comparison in profile storage. */
+export function attemptListExtends(previous:readonly Attempt[],next:readonly Attempt[]):boolean|undefined {
+  if(previous===next)return true;
+  if(next.length<previous.length)return false;
+  const previousVersion=attemptVersions.get(previous),nextVersion=attemptVersions.get(next);
+  if(!previousVersion||!nextVersion)return undefined;
+  let version:AttemptVersion|undefined=nextVersion;
+  while(version&&version.length>previousVersion.length)version=version.parent;
+  return version===previousVersion?true:undefined;
+}
 const evaluatedAttemptsCache = new WeakMap<object,EvaluatedSessionAttempt[]>();
 /** Session snapshots are append-only; cache pure outcome evaluation for the read models sharing one snapshot. */
 export function evaluatedAttempts(session:Pick<Session,'attempts'>):EvaluatedSessionAttempt[] {
@@ -21,7 +40,7 @@ export function evaluatedAttempts(session:Pick<Session,'attempts'>):EvaluatedSes
   evaluatedAttemptsCache.set(session,evaluated);
   return evaluated;
 }
-export const freshSession = ():Session => ({version:1,started:false,lessonIndex:0,phase:'intro',taskIndex:0,answer:'',helpUsed:false,correctionUsed:false,feedback:null,completed:[],attempts:[],round:0,presentations:[]});
+export const freshSession = ():Session => { const session:Session={version:1,started:false,lessonIndex:0,phase:'intro',taskIndex:0,answer:'',helpUsed:false,correctionUsed:false,feedback:null,completed:[],attempts:[],round:0,presentations:[]}; registerAttemptRoot(session.attempts); return session; };
 function tasksForLesson(lesson:typeof lessons[number],taskIds:unknown) {
   if(taskIds===undefined)return lesson.tasks;
   if(!lesson.review||!Array.isArray(taskIds)||!taskIds.length||new Set(taskIds).size!==taskIds.length||
@@ -123,7 +142,8 @@ export function recordAnswer(s:Session,omitted=false,itemOverride?:Item,taskOver
   const mismatch=!omitted&&q.kind==='reading'&&!correct&&matchesMeaning(item,s.answer);
   const outcome=omitted?'omitted':q.kind==='open-response'?'submitted-for-review':correct?'correct':mismatch?'redirected':'wrong';
   if(!omitted&&!s.answer.trim())return s;
-  return {...s,feedback:outcome,attempts:[...s.attempts,{id:crypto.randomUUID(),at:new Date().toISOString(),lessonId:lesson.id,taskId:q.id,itemId:q.itemId,objectiveId:q.objectiveId,kind:q.kind,mode:q.mode,answer:s.answer,outcome,assisted:q.mode==='guided'||s.helpUsed||s.correctionUsed,correction:s.correctionUsed,round:s.round,...(q.kind==='open-response'?{}:{evaluationVersion:q.kind==='short-answer'?'declared-answer-v1':'typed-target-v2'}),...(mismatch?{diagnosis:'target-mismatch' as const,recognizedKind:'meaning' as const}:!omitted&&outcome==='wrong'&&isNearForm(s.answer,expected,q.kind)?{diagnosis:'near-form' as const}:{})}]};
+  const attempt:Attempt={id:crypto.randomUUID(),at:new Date().toISOString(),lessonId:lesson.id,taskId:q.id,itemId:q.itemId,objectiveId:q.objectiveId,kind:q.kind,mode:q.mode,answer:s.answer,outcome,assisted:q.mode==='guided'||s.helpUsed||s.correctionUsed,correction:s.correctionUsed,round:s.round,...(q.kind==='open-response'?{}:{evaluationVersion:q.kind==='short-answer'?'declared-answer-v1':'typed-target-v2'}),...(mismatch?{diagnosis:'target-mismatch' as const,recognizedKind:'meaning' as const}:!omitted&&outcome==='wrong'&&isNearForm(s.answer,expected,q.kind)?{diagnosis:'near-form' as const}:{})};
+  return {...s,feedback:outcome,attempts:appendAttempt(s.attempts,attempt)};
 }
 export function nextTask(s:Session):Session {
   if(!s.feedback)return s;
@@ -264,7 +284,9 @@ export function decodeSession(value: unknown): Session {
       pausedIds.add(checkpoint.lessonId);
     }
   }
-  return value as Session;
+  const session=value as Session;
+  registerAttemptRoot(session.attempts);
+  return session;
 }
 
 export const storageKey = 'shirube.ui.beginner.v1';

@@ -14,12 +14,29 @@ const ids = new Set();
 const taskIds = new Set();
 const mediaCatalog = JSON.parse(await readFile(path.join(root, 'src/course/media-catalog.json'), 'utf8'));
 const mediaById = new Map(mediaCatalog.resources.map(media => [media.id, media]));
+const payloadIndex = JSON.parse(await readFile(path.join(root, 'src/course/lesson-payloads/index.json'), 'utf8'));
+const lessonPosition = new Map(payloadIndex.catalogLessonIds.map((id, index) => [id, index]));
+const characterFirstTaught = new Map();
+for (const lessonId of payloadIndex.catalogLessonIds) {
+  const payloadRef = payloadIndex.payloads[lessonId];
+  if (!payloadRef) continue;
+  const payloadPath = path.join(root, 'src/course', payloadRef.path.replace(/^\.\//u, ''));
+  const payload = JSON.parse(await readFile(payloadPath, 'utf8'));
+  for (const item of payload.items ?? []) {
+    if (!item.id?.startsWith('word.') && !item.id?.startsWith('kanji.')) continue;
+    for (const character of [...[item.form, ...(item.forms ?? [])].filter(Boolean).join('')]) {
+      if (!/\p{Script=Han}/u.test(character) || characterFirstTaught.has(character)) continue;
+      characterFirstTaught.set(character, lessonPosition.get(lessonId));
+    }
+  }
+}
 
 for (const name of (await readdir(sourceDir)).filter(value => value.endsWith('.json')).sort()) {
   const source = `src/content/texts/${name}`;
   const table = JSON.parse(await readFile(path.join(root, source), 'utf8'));
   assert.equal(table.schema, 1, `${source}: schema 1 requerido`);
   assert(levels.has(table.level), `${source}: nivel desconocido`);
+  assert.equal(table.batchId, table.domainId, `${source}: batchId debe coincidir con domainId`);
   assert(Array.isArray(table.passages), `${source}: passages requerido`);
   for (const passage of table.passages) {
     assert.match(passage.id ?? '', /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/u, `${source}: id estable requerido`);
@@ -27,8 +44,16 @@ for (const name of (await readdir(sourceDir)).filter(value => value.endsWith('.j
     ids.add(passage.id);
     assert(['reading', 'listening'].includes(passage.kind), `${passage.id}: kind inválido`);
     assert(passage.lessonId && passage.itemId && Array.isArray(passage.editorialIds) && passage.editorialIds.length, `${passage.id}: referencias curriculares incompletas`);
+    assert(passage.genre?.trim() && ['validado', 'revisado', 'usado'].includes(passage.status) && passage.review?.status, `${passage.id}: genre, estado y revisión requeridos`);
     assert(passage.source?.author && passage.source?.reference && passage.source?.accessedAt && passage.license, `${passage.id}: procedencia/licencia requerida`);
     assert(Array.isArray(passage.tasks) && passage.tasks.length >= 2, `${passage.id}: requiere al menos dos tareas`);
+    const targetPosition = lessonPosition.get(passage.lessonId);
+    assert(Number.isInteger(targetPosition), `${passage.id}: lessonId ausente del orden curricular`);
+    const authoredText = [passage.body, ...(passage.turns ?? []).map(turn => turn.transcript), ...passage.tasks.flatMap(task => [task.modelAnswer, ...(task.acceptedAnswers ?? [])])].filter(Boolean).join('\n');
+    for (const character of new Set([...authoredText].filter(value => /\p{Script=Han}/u.test(value)))) {
+      const firstTaught = characterFirstTaught.get(character);
+      assert(Number.isInteger(firstTaught) && firstTaught <= targetPosition, `${passage.id}: kanji ${character} no aparece en una palabra enseñada antes o durante ${passage.lessonId}`);
+    }
     const independent = passage.tasks.filter(task => task.mode === 'independent');
     assert(independent.length >= 2, `${passage.id}: requiere dos tareas independientes`);
     for (const task of passage.tasks) {
@@ -47,13 +72,15 @@ for (const name of (await readdir(sourceDir)).filter(value => value.endsWith('.j
       assert(Array.isArray(passage.turns) && passage.turns.length >= 2, `${passage.id}: diálogo requiere dos turnos`);
       const voices = new Set();
       for (const turn of passage.turns) {
-        assert(typeof turn.audioRef === 'string' && typeof turn.voiceId === 'string' && turn.voiceId.trim() && turn.transcript?.trim() && turn.audioText?.trim(), `${passage.id}: cada turno requiere audioRef, voz escalar, transcripción y texto de síntesis`);
+        assert(typeof turn.audioRef === 'string' && typeof turn.voiceId === 'string' && turn.voiceId.trim() && turn.speaker?.trim() && turn.transcript?.trim() && turn.audioText?.trim(), `${passage.id}: cada turno requiere speaker, audioRef, voz escalar, transcripción y texto de síntesis`);
         const media = mediaById.get(turn.audioRef);
-        assert(media?.kind === 'audio' && media.status === 'available' && media.itemIds.includes(passage.itemId), `${passage.id}: referencia de audio ausente o desasociada: ${turn.audioRef}`);
-        assert(media.production?.voiceId === turn.voiceId, `${passage.id}: voiceId no coincide con la producción de ${turn.audioRef}`);
+        assert(media?.kind === 'audio' && ['available', 'planned'].includes(media.status) && media.itemIds.includes(passage.itemId), `${passage.id}: referencia de audio ausente o desasociada: ${turn.audioRef}`);
         assert(media.transcript === turn.audioText, `${passage.id}: texto TTS distinto del medio ${turn.audioRef}`);
-        assert(media.file.startsWith(`public/course-audio/${table.level.toLowerCase()}/${table.domainId}/`), `${passage.id}: audio fuera del directorio del nivel/dominio`);
-        assert(media.source?.speaker && media.source?.creator && media.source?.licenseUrl && media.license?.id && media.license?.name && media.license?.redistribution, `${passage.id}: falta crédito/licencia 1:1 para ${turn.audioRef}`);
+        if (media.status === 'available') {
+          assert(media.production?.voiceId === turn.voiceId, `${passage.id}: voiceId no coincide con la producción de ${turn.audioRef}`);
+          assert(media.file.startsWith(`public/course-audio/${table.level.toLowerCase()}/${table.domainId}/`), `${passage.id}: audio fuera del directorio del nivel/dominio`);
+          assert(media.source?.speaker && media.source?.creator && media.source?.licenseUrl && media.license?.id && media.license?.name && media.license?.redistribution, `${passage.id}: falta crédito/licencia 1:1 para ${turn.audioRef}`);
+        } else assert(media.plannedReason?.trim(), `${turn.audioRef}: audio planned requiere un motivo por clip`);
         voices.add(turn.voiceId);
       }
       assert(voices.size >= 2, `${passage.id}: diálogo requiere al menos dos voces`);
@@ -66,7 +93,8 @@ const runtimePassages = texts.map(({ body: _body, tasks: _tasks, source: _source
   ...passage,
   ...(turns ? { turns: turns.map(({ audioRef, voiceId }) => ({ audioRef, voiceId })) } : {}),
 }));
-const content = `${JSON.stringify({ schema: 'shirube.texts.v1', passages: runtimePassages }, null, 2)}\n`;
+const taskRefs = Object.fromEntries(texts.flatMap(passage => passage.tasks.map(task => [task.id, passage.id])));
+const content = `${JSON.stringify({ schema: 'shirube.texts.v1', passages: runtimePassages, taskRefs }, null, 2)}\n`;
 if (check) {
   let current = '';
   try { current = await readFile(output, 'utf8'); } catch { /* generated output missing */ }

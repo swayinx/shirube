@@ -122,6 +122,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.g2.07.yuujin",
+      "form": "友人",
+      "reading": "ゆうじん",
+      "meaning": "amigo/a",
+      "meanings": [
+        "amigo/a"
+      ],
+      "forms": [
+        "ゆうじん"
+      ],
+      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1540150 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -847,6 +866,36 @@
         "hermanas"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.07.yuujin.meaning.isolated",
+      "itemId": "word.n5.d03.g2.07.yuujin",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.07.yuujin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 友人.",
+      "stimulus": "友人",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.07.yuujin.form.gloss",
+      "itemId": "word.n5.d03.g2.07.yuujin",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.07.yuujin.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "amigo/a",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1337,6 +1386,64 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.07.yuujin.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.g2.07.yuujin",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.yu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yu antes de word.n5.d03.g2.07.yuujin."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d03.g2.07.yuujin."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de word.n5.d03.g2.07.yuujin."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.g2.07.yuujin."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.07.yuujin.written-form-production",
+      "itemId": "word.n5.d03.g2.07.yuujin",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.g2.07.yuujin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 友人 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1357,7 +1464,8 @@
           "Fuente declarada para 弟; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 妹; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 兄弟; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 姉妹; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 姉妹; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 友人; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1369,12 +1477,14 @@
         "paragraphs": [
           "Persona en la infancia; 供 queda como exposición.",
           "Forma habitual al hablar de la propia hermana mayor.",
-          "Forma habitual al hablar del propio hermano menor."
+          "Forma habitual al hablar del propio hermano menor.",
+          "Forma habitual al hablar de la propia hermana menor."
         ],
         "itemIds": [
           "word.n5.d03.kodomo",
           "word.n5.d03.ane",
-          "word.n5.d03.otouto"
+          "word.n5.d03.otouto",
+          "word.n5.d03.imouto"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d03.kodomo.lexical-meaning-retrieval",
@@ -1386,7 +1496,10 @@
           "obj.word.n5.d03.ane.listening-comprehension",
           "obj.word.n5.d03.otouto.lexical-meaning-retrieval",
           "obj.word.n5.d03.otouto.written-form-production",
-          "obj.word.n5.d03.otouto.listening-comprehension"
+          "obj.word.n5.d03.otouto.listening-comprehension",
+          "obj.word.n5.d03.imouto.lexical-meaning-retrieval",
+          "obj.word.n5.d03.imouto.written-form-production",
+          "obj.word.n5.d03.imouto.listening-comprehension"
         ],
         "examples": [
           {
@@ -1415,35 +1528,7 @@
             "segments": [
               "弟"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d03.l03.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Forma habitual al hablar de la propia hermana menor.",
-          "Puede referirse al conjunto de hermanos y hermanas.",
-          "Conjunto de hermanas."
-        ],
-        "itemIds": [
-          "word.n5.d03.imouto",
-          "word.n5.d03.kyoudai",
-          "word.n5.d03.shimai"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d03.imouto.lexical-meaning-retrieval",
-          "obj.word.n5.d03.imouto.written-form-production",
-          "obj.word.n5.d03.imouto.listening-comprehension",
-          "obj.word.n5.d03.kyoudai.lexical-meaning-retrieval",
-          "obj.word.n5.d03.kyoudai.written-form-production",
-          "obj.word.n5.d03.kyoudai.listening-comprehension",
-          "obj.word.n5.d03.shimai.lexical-meaning-retrieval",
-          "obj.word.n5.d03.shimai.written-form-production",
-          "obj.word.n5.d03.shimai.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d03.imouto.1",
             "itemId": "word.n5.d03.imouto",
@@ -1452,7 +1537,34 @@
             "segments": [
               "妹"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d03.l03.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Puede referirse al conjunto de hermanos y hermanas.",
+          "Conjunto de hermanas.",
+          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d03.kyoudai",
+          "word.n5.d03.shimai",
+          "word.n5.d03.g2.07.yuujin"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d03.kyoudai.lexical-meaning-retrieval",
+          "obj.word.n5.d03.kyoudai.written-form-production",
+          "obj.word.n5.d03.kyoudai.listening-comprehension",
+          "obj.word.n5.d03.shimai.lexical-meaning-retrieval",
+          "obj.word.n5.d03.shimai.written-form-production",
+          "obj.word.n5.d03.shimai.listening-comprehension",
+          "obj.word.n5.d03.g2.07.yuujin.lexical-meaning-retrieval",
+          "obj.word.n5.d03.g2.07.yuujin.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d03.kyoudai.1",
             "itemId": "word.n5.d03.kyoudai",
@@ -1469,6 +1581,16 @@
             "note": "hermanas",
             "segments": [
               "姉妹"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.g2.07.yuujin.1",
+            "itemId": "word.n5.d03.g2.07.yuujin",
+            "context": "友人です。",
+            "note": "Es amigo/a.",
+            "segments": [
+              "友人",
+              "です。"
             ]
           }
         ]

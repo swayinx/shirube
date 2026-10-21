@@ -73,6 +73,7 @@ export async function validateCourseMedia(catalog, baseDir = root) {
 
     if (media?.status === 'planned') {
       if (media.file || media.sha256 || media.mimeType) fail('planned no puede afirmar archivo, MIME o hash');
+      if (media.kind === 'audio' && (typeof media.plannedReason !== 'string' || !media.plannedReason.trim())) fail('audio planned requiere un motivo específico por clip');
       pending.push(media.id);
       errors.push(...mediaErrors);
       continue;
@@ -316,7 +317,7 @@ async function loadExternalModules(coursePath) {
   } finally { await vite.close(); }
 }
 
-export async function runRuntimeSmoke(media, sourceCatalog) {
+export async function runRuntimeSmoke(media, sourceCatalog, course) {
   const coverPlan = JSON.parse(await readFile(path.join(root, 'src/course/cover-plan.json'), 'utf8'));
   const selectedPlanIds = coverPlan.covers.filter(cover => cover.status === 'selected').map(cover => cover.id).sort();
   const covers = structuredClone(sourceCatalog.resources.filter(resource => resource.id.startsWith('cover.reference.') && !resource.semantic));
@@ -352,8 +353,14 @@ export async function runRuntimeSmoke(media, sourceCatalog) {
   const declaredAudios = sourceCatalog.resources.filter(resource => resource.kind === 'audio');
   assert.ok(declaredAudios.length >= 16, 'source catalog preserves the sixteen initial audio models; new planned/generated assets may be appended');
   const audios = media.mediaResources.filter(resource => resource.kind === 'audio');
-  assert.deepEqual(audios.map(audio => audio.id), declaredAudios.filter(audio => audio.status === 'available').map(audio => audio.id),
-    'runtime must retain every available audio model and omit planned models');
+  const activeItemIds = new Set((course?.items ?? []).map(item => item.id));
+  const expectedRuntimeAudioIds = declaredAudios.filter(audio => audio.status === 'available' ||
+    audio.status === 'planned' && audio.itemIds?.some(itemId => activeItemIds.has(itemId))).map(audio => audio.id);
+  assert.deepEqual(audios.map(audio => audio.id), expectedRuntimeAudioIds,
+    'runtime must retain every available audio model and planned clips associated with active items');
+  for (const audio of audios.filter(value => value.status === 'planned')) {
+    assert.ok(audio.plannedReason?.trim(), `${audio.id} planned runtime audio requires its per-clip reason`);
+  }
   assert.ok(audios.every(audio => !Object.hasOwn(audio, 'sha256') && !audio.intendedUse && !audio.source.proposal && Object.values(audio.reviews).every(review => !review || !Object.hasOwn(review, 'note'))),
     'runtime audio projection omits hashes and notes retained by media-catalog.json');
   const voiceCatalog = JSON.parse(await readFile(path.join(root, 'src/course/audio-voice-catalog.json'), 'utf8'));
@@ -379,8 +386,10 @@ export async function runRuntimeSmoke(media, sourceCatalog) {
       'compact VOICEVOX metadata keeps listening-model blocked while pronunciation is pending');
   } finally { media.mediaResources.splice(compactAudioLength); }
   const plannedAudios = declaredAudios.filter(audio => audio.status === 'planned');
+  const runtimeAudioIds = new Set(media.mediaResources.filter(audio => audio.kind === 'audio').map(audio => audio.id));
+  const plannedAudiosOmittedFromRuntime = plannedAudios.filter(audio => !runtimeAudioIds.has(audio.id));
   const audioRuntimeLength = media.mediaResources.length;
-  media.mediaResources.push(...plannedAudios.map(audio => structuredClone(audio)));
+  media.mediaResources.push(...plannedAudiosOmittedFromRuntime.map(audio => structuredClone(audio)));
   try {
   for (const audio of audios) {
     const assetChecked = ['checked', 'approved'].includes(audio.reviews.asset?.status);
@@ -500,7 +509,7 @@ if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.me
   const courseRelativePath = path.relative(root, absoluteCoursePath);
   if (courseRelativePath.startsWith('..') || path.isAbsolute(courseRelativePath)) throw new Error('el catálogo externo debe estar dentro del proyecto');
   const modules = await loadExternalModules(`/${courseRelativePath.replaceAll('\\', '/')}`);
-  await runRuntimeSmoke(modules.media,catalog);
+  await runRuntimeSmoke(modules.media,catalog,modules.course);
   runUnitCoverSmokeFixtures(modules.course, catalog);
   const partialItems = courseRelativePath !== 'src/course/catalog.ts';
   if (!partialItems) runItemReferenceSmoke(modules.course, catalog);

@@ -1,11 +1,31 @@
+import { existsSync } from 'node:fs';
 import { readFile, readdir } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const levels = ['F', 'N5', 'N4', 'N3', 'N2', 'N1'];
 const readJson = async file => JSON.parse(await readFile(path.join(root, file), 'utf8'));
 const clean = value => typeof value === 'string' ? value.normalize('NFC').trim() : '';
+const audioTypes = ['lemmas', 'examples', 'texts'];
+
+function audioRefsByLevel() {
+  return new Map(levels.map(level => [level, new Map(audioTypes.map(type => [type, new Set()]))]));
+}
+
+function addAudioRef(refsByLevel, level, type, value) {
+  if (typeof value === 'string' && value.trim()) refsByLevel.get(level)?.get(type)?.add(value.trim());
+}
+
+function collectAudioRefs(refsByLevel, level, type, value) {
+  if (!value || typeof value !== 'object') return;
+  if (Array.isArray(value)) { for (const entry of value) collectAudioRefs(refsByLevel, level, type, entry); return; }
+  for (const [key, child] of Object.entries(value)) {
+    if (key === 'audioRef') addAudioRef(refsByLevel, level, type, child);
+    else collectAudioRefs(refsByLevel, level, type, child);
+  }
+}
 
 async function jsonFiles(directory) {
   try {
@@ -18,8 +38,8 @@ async function jsonFiles(directory) {
   }
 }
 
-function metricKey(form, reading, meaning) {
-  const parts = [form, reading, meaning].map(clean);
+function metricKey(form, reading) {
+  const parts = [form, reading].map(clean);
   return parts.every(Boolean) ? JSON.stringify(parts) : undefined;
 }
 
@@ -42,22 +62,30 @@ async function initialGzipBytes() {
 }
 
 async function main() {
-  const [catalog, payloadIndex, mediaCatalog, kanjiInventory, coverPlan] = await Promise.all([
+  const [catalog, payloadIndex, mediaCatalog, kanjiInventory, coverPlan, textRuntime, curriculum, disposition, deferrals] = await Promise.all([
     readJson('src/course/lesson-payloads/catalog-index.json'),
     readJson('src/course/lesson-payloads/index.json'),
     readJson('src/course/media-catalog.json'),
     readJson('docs/material/kanji/inventario.json'),
     readJson('src/course/cover-plan.json'),
+    readJson('src/course/texts-runtime.generated.json'),
+    readJson('src/generated/curriculum-index.json'),
+    readJson('src/content/curriculum-disposition.json'),
+    readJson('src/content/kanji-deferrals.json'),
   ]);
   if (catalog.schema !== 8 || !Array.isArray(catalog.items) || !Array.isArray(catalog.objectives) || !Array.isArray(catalog.didacticUnits)) {
     throw new Error('El índice compacto del curso cambió de contrato; actualiza scripts/metrics.mjs.');
   }
 
+  const levelShards = await Promise.all(levels.map(level => readJson(`src/course/level-shards/${level}.json`)));
+  const unitLevelByIndex = new Map();
+  for (const [index, shard] of levelShards.entries()) for (const unit of shard.catalog.didacticUnits) unitLevelByIndex.set(unit.index, levels[index]);
   const n5UnitIndices = new Set(catalog.didacticUnits.flatMap((unit, index) =>
-    /^ud\.n5\./.test(unit[0]) || unit[4]?.some(part => /^N5\./.test(part[1])) ? [index] : []));
+    unitLevelByIndex.get(index) === 'N5' ? [index] : []));
   const n5ItemIds = new Set(catalog.objectives
     .filter(objective => n5UnitIndices.has(objective[2]))
     .map(objective => catalog.items[objective[1]]?.[0]).filter(Boolean));
+  const audioRefs = audioRefsByLevel();
   const lexiconLevelById = new Map();
   const kanjiByItemId = new Map();
   for (const file of await jsonFiles('src/content/lexicon')) {
@@ -65,12 +93,23 @@ async function main() {
     for (const entry of batch.entries ?? []) {
       lexiconLevelById.set(entry.id, batch.level);
       kanjiByItemId.set(entry.id, (entry.kanji ?? []).map(kanji => kanji.char).filter(Boolean));
+      addAudioRef(audioRefs, batch.level, 'lemmas', entry.audioRef);
+      collectAudioRefs(audioRefs, batch.level, 'examples', entry.examples ?? []);
     }
   }
   const grammarById = new Map();
   for (const file of await jsonFiles('src/content/grammar')) {
     const batch = await readJson(file);
-    for (const pattern of batch.patterns ?? []) grammarById.set(pattern.id, { level: batch.level, review: pattern.review });
+    for (const pattern of batch.patterns ?? []) {
+      grammarById.set(pattern.id, { level: batch.level, review: pattern.review });
+      collectAudioRefs(audioRefs, batch.level, 'examples', pattern);
+    }
+  }
+  const itemLevelById = new Map();
+  for (const objective of catalog.objectives) {
+    const itemId = catalog.items[objective[1]]?.[0];
+    const level = unitLevelByIndex.get(objective[2]);
+    if (itemId && level && !itemLevelById.has(itemId)) itemLevelById.set(itemId, level);
   }
 
   const payloadEntries = Object.entries(payloadIndex.payloads ?? {});
@@ -87,7 +126,7 @@ async function main() {
   for (const payload of payloads) {
     for (const item of payload.items ?? []) {
       if (item.id?.startsWith('word.') || lexiconLevelById.has(item.id)) {
-        const key = metricKey(item.form, item.reading, item.meaning || item.meanings?.[0]);
+        const key = metricKey(item.form, item.reading);
         if (!key) continue;
         const metric = lexicalItems.get(key) ?? { n5: false, reviewed: false, itemIds: new Set(), kanji: new Set() };
         metric.n5 ||= n5ItemIds.has(item.id) || lexiconLevelById.get(item.id) === 'N5';
@@ -115,9 +154,26 @@ async function main() {
 
   const n5Kanji = new Set(kanjiInventory.characters?.N5?.map(candidate => candidate.character) ?? []);
   if (!n5Kanji.size) throw new Error('El inventario candidato N5 no contiene caracteres.');
+  const kanjiDeferralsByLevel = new Map(levels.map(level => [level, new Set()]));
+  for (const entry of deferrals.deferrals ?? []) if (kanjiDeferralsByLevel.has(entry.level)) kanjiDeferralsByLevel.get(entry.level).add(entry.character);
   const mediaForItem = new Map();
+  const mediaById = new Map((mediaCatalog.resources ?? []).filter(media => media.kind === 'audio').map(media => [media.id, media]));
+  const audioFileExists = media => !!media.file && existsSync(path.resolve(root, media.file));
+  const audioByLevel = new Map(levels.map(level => [level, { available: 0, planned: 0, plannedWithReason: 0, missing: 0 }]));
+  const audioCoverage = new Map();
   for (const media of mediaCatalog.resources ?? []) {
-    if (media.kind !== 'audio' || media.status !== 'available' || !media.file || !media.sha256 || !media.uses?.includes('teaching-audio')) continue;
+    if (media.kind === 'audio') {
+      const idLevel = media.id.match(/^audio\.(f|n[1-5])\./iu)?.[1]?.toUpperCase();
+      const itemLevel = (media.itemIds ?? []).map(id => lexiconLevelById.get(id) ?? itemLevelById.get(id) ?? id.match(/(?:^|\.)(n[1-5])(?:\.|-)/iu)?.[1]?.toUpperCase()).find(value => levels.includes(value));
+      const level = idLevel ?? itemLevel ?? 'F';
+      const counts = audioByLevel.get(level);
+      if (counts) {
+        if (media.status === 'available' && audioFileExists(media)) counts.available++;
+        else if (media.status === 'planned') { counts.planned++; if (typeof media.plannedReason === 'string' && media.plannedReason.trim()) counts.plannedWithReason++; else counts.missing++; }
+        else counts.missing++;
+      }
+    }
+    if (media.kind !== 'audio' || media.status !== 'available' || !audioFileExists(media) || !media.sha256 || !media.uses?.includes('teaching-audio')) continue;
     for (const itemId of media.itemIds ?? []) mediaForItem.set(itemId, true);
   }
   const withAudio = [...lexicalItems.values()].filter(item => [...item.itemIds].some(id => mediaForItem.has(id))).length;
@@ -128,25 +184,128 @@ async function main() {
   const curricularLessons = payloads.filter(payload => payload.review !== true).length;
   const reviewLessons = payloads.length - curricularLessons;
   const independentTasks = payloads.flatMap(payload => payload.review === true ? [] : payload.tasks ?? []).filter(task => task.mode === 'independent').length;
+  const uniqueLemmasByLevel = new Map(levels.map(level => [level, new Set()]));
+  for (const [key, metric] of lexicalItems) for (const itemId of metric.itemIds) {
+    const level = lexiconLevelById.get(itemId) ?? itemLevelById.get(itemId) ?? itemId.match(/(?:^|\.)(n[1-5])(?:\.|-)/iu)?.[1]?.toUpperCase() ?? 'F';
+    uniqueLemmasByLevel.get(level)?.add(key);
+  }
+  const patternsByLevel = new Map(levels.map(level => [level, 0]));
+  for (const id of patterns.keys()) {
+    const level = grammarById.get(id)?.level ?? itemLevelById.get(id) ?? 'F';
+    if (patternsByLevel.has(level)) patternsByLevel.set(level, patternsByLevel.get(level) + 1);
+  }
+  const passagesByLevel = new Map(levels.map(level => [level, { reading: 0, listening: 0 }]));
+  for (const passage of textRuntime.passages ?? []) {
+    const counts = passagesByLevel.get(passage.level);
+    if (counts && Object.hasOwn(counts, passage.kind)) counts[passage.kind]++;
+    collectAudioRefs(audioRefs, passage.level, 'texts', passage);
+  }
+  const listeningTasksByLevel = new Map(levels.map(level => [level, 0]));
+  const lessonLevelById = new Map();
+  const unitIndexById = new Map(catalog.didacticUnits.map((unit, index) => [unit[0], index]));
+  for (const [unitIndex, unit] of catalog.didacticUnits.entries()) for (const lessonIndex of unit[5] ?? []) {
+    const lessonId = catalog.lessons[lessonIndex]?.[0];
+    if (lessonId) lessonLevelById.set(lessonId, unitLevelByIndex.get(unitIndex) ?? 'F');
+  }
+  for (const lesson of catalog.lessons) {
+    const lessonId = lesson[0];
+    const unitId = lessonId?.startsWith('review.unit.') ? lessonId.slice('review.unit.'.length) : undefined;
+    const unitIndex = unitId ? unitIndexById.get(unitId) : undefined;
+    if (lessonId && unitIndex !== undefined) lessonLevelById.set(lessonId, unitLevelByIndex.get(unitIndex) ?? 'F');
+    else if (lessonId && !lessonLevelById.has(lessonId)) lessonLevelById.set(lessonId, 'F');
+  }
+  for (const level of levels) for (const type of audioTypes) {
+    const refs = audioRefs.get(level).get(type);
+    const counts = { available: 0, plannedWithReason: 0, missing: 0, total: refs.size };
+    for (const ref of refs) {
+      const media = mediaById.get(ref);
+      if (media?.status === 'available' && audioFileExists(media)) counts.available++;
+      else if (media?.status === 'planned' && typeof media.plannedReason === 'string' && media.plannedReason.trim()) counts.plannedWithReason++;
+      else counts.missing++;
+    }
+    audioCoverage.set(`${level}:${type}`, counts);
+  }
+  const unitsByLevel = new Map(levels.map(level => [level, 0]));
+  for (const [index] of catalog.didacticUnits.entries()) {
+    const level = unitLevelByIndex.get(index) ?? 'F';
+    unitsByLevel.set(level, (unitsByLevel.get(level) ?? 0) + 1);
+  }
+  const lessonsByLevel = new Map(levels.map(level => [level, { curricular: 0, review: 0, independentTasks: 0, openResponse: 0 }]));
+  for (const payload of payloads) {
+    const counts = lessonsByLevel.get(lessonLevelById.get(payload.lessonId) ?? 'F');
+    if (!counts) continue;
+    if (payload.review === true) counts.review++;
+    else {
+      counts.curricular++;
+      for (const task of payload.tasks ?? []) {
+        if (task.mode === 'independent') counts.independentTasks++;
+        if (task.kind === 'open-response') counts.openResponse++;
+      }
+    }
+  }
+  const dispositionById = new Map((disposition.rows ?? []).map(row => [row.id, row]));
+  const dispositionNames = ['planned', 'partial-in-demo', 'implemented-in-demo', 'deferred'];
+  const dispositionBySource = new Map();
+  for (const chapter of curriculum) {
+    const counts = dispositionBySource.get(chapter.source) ?? new Map(dispositionNames.map(name => [name, 0]));
+    for (const id of chapter.subtopics) {
+      const row = dispositionById.get(id);
+      if (row && counts.has(row.disposition)) counts.set(row.disposition, counts.get(row.disposition) + 1);
+    }
+    dispositionBySource.set(chapter.source, counts);
+  }
+  for (const payload of payloads) for (const task of payload.review === true ? [] : payload.tasks ?? []) {
+    if (task.mode === 'independent' && task.audioRef && task.objectiveId?.endsWith('.listening-comprehension')) {
+      const level = lessonLevelById.get(payload.lessonId) ?? 'F';
+      listeningTasksByLevel.set(level, (listeningTasksByLevel.get(level) ?? 0) + 1);
+    }
+  }
   const initialBytes = await initialGzipBytes();
   const pct = (numerator, denominator) => denominator ? `${(100 * numerator / denominator).toFixed(1)}% (${numerator}/${denominator})` : 'n/a (0/0)';
   const assignedCovers = coverPlan.covers.filter(cover => cover.status === 'selected').length;
   const date = new Intl.DateTimeFormat('sv-SE').format(new Date());
+  const dispositionTotals = new Map(dispositionNames.map(name => [name, 0]));
+  const dispositionRows = [...dispositionBySource.entries()].sort(([left], [right]) => left.localeCompare(right)).map(([source, counts]) => {
+    for (const [name, count] of counts) dispositionTotals.set(name, dispositionTotals.get(name) + count);
+    return [`IDs editoriales por disposición · ${source}`, dispositionNames.map(name => `${name} ${counts.get(name)}`).join(' · ')];
+  });
+  dispositionRows.push(['IDs editoriales por disposición · Total', dispositionNames.map(name => `${name} ${dispositionTotals.get(name)}`).join(' · ')]);
+  const audioTypeLabel = { lemmas: 'lemas', examples: 'ejemplos', texts: 'texts' };
+  const audioCoverageRows = audioTypes.map(type => [
+    `Audio ${audioTypeLabel[type]} por nivel (disponible / planned con motivo / total)`,
+    levels.map(level => {
+      const count = audioCoverage.get(`${level}:${type}`);
+      const missing = count.missing ? `; sin recurso o motivo ${count.missing}` : '';
+      return `${level} ${count.available}/${count.plannedWithReason}/${count.total} · ${pct(count.available + count.plannedWithReason, count.total)} contabilizado${missing}`;
+    }).join(' · '),
+  ]);
   const rows = [
     ['Fecha', date],
     ['Lemas únicos enseñados', lexicalItems.size],
     ['Lemas únicos N5', [...lexicalItems.values()].filter(item => item.n5).length],
+    ['Lemas únicos por nivel', levels.map(level => `${level} ${uniqueLemmasByLevel.get(level).size}`).join(' · ')],
+    ['Unidades didácticas por nivel', levels.map(level => `${level} ${unitsByLevel.get(level)}`).join(' · ')],
+    ['Lecciones curriculares / repaso por nivel', levels.map(level => { const count = lessonsByLevel.get(level); return `${level} ${count.curricular}/${count.review}`; }).join(' · ')],
+    ['Tareas independientes por nivel', levels.map(level => `${level} ${lessonsByLevel.get(level).independentTasks}`).join(' · ')],
+    ['Respuestas abiertas por nivel', levels.map(level => `${level} ${lessonsByLevel.get(level).openResponse}`).join(' · ')],
     ['Kanji únicos en lemas', allKanji.size],
     ['Kanji únicos N5 / inventario candidato', `${taughtN5Kanji.size}/${n5Kanji.size}`],
+    ['Kanji diferidos por nivel', levels.map(level => `${level} ${kanjiDeferralsByLevel.get(level).size}`).join(' · ')],
     ['Patrones gramaticales', patterns.size],
     ['Patrones gramaticales N5', [...patterns.values()].filter(pattern => pattern.n5).length],
+    ['Patrones gramaticales por nivel', levels.map(level => `${level} ${patternsByLevel.get(level)}`).join(' · ')],
+    ['Pasajes en texts (lectura / escucha)', levels.map(level => `${level} ${passagesByLevel.get(level).reading}/${passagesByLevel.get(level).listening}`).join(' · ')],
+    ['Tareas independientes de escucha N5', listeningTasksByLevel.get('N5')],
     ['Lecciones curriculares', curricularLessons],
     ['Lecciones de repaso', reviewLessons],
     ['Tareas independientes', independentTasks],
     ['Lemas con audio de enseñanza disponible', pct(withAudio, lexicalItems.size)],
+    ['Recursos de audio por nivel (disponibles / planned con motivo / faltantes)', levels.map(level => { const count = audioByLevel.get(level); return `${level} ${count.available}/${count.plannedWithReason}/${count.missing}`; }).join(' · ')],
+    ...audioCoverageRows,
     ['Portadas asignadas / total', `${assignedCovers}/${coverPlan.covers.length} (${coverPlan.covers.length ? (100 * assignedCovers / coverPlan.covers.length).toFixed(1) : 'n/a'}%)`],
     ['Léxico/gramática revisados por persona', pct(reviewed, reviewedSubjects.length)],
     ['Entrada inicial gzip', initialBytes === undefined ? 'no medida (falta dist/.vite/manifest.json)' : `${initialBytes} bytes`],
+    ...dispositionRows,
   ];
   console.log(['| Métrica | Valor |', '|---|---:|', ...rows.map(([name, value]) => `| ${name} | ${value} |`)].join('\n'));
 }

@@ -102,6 +102,44 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.g2.01.maiasa",
+      "form": "毎朝",
+      "reading": "まいあさ",
+      "meaning": "cada mañana",
+      "meanings": [
+        "cada mañana"
+      ],
+      "forms": [
+        "まいあさ"
+      ],
+      "context": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1524700 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.g2.10.hiruma",
+      "form": "昼間",
+      "reading": "ひるま",
+      "meaning": "durante el día",
+      "meanings": [
+        "durante el día"
+      ],
+      "forms": [
+        "ひるま"
+      ],
+      "context": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1581710 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -931,6 +969,66 @@
         "Tomo té todos los días."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.01.maiasa.meaning.isolated",
+      "itemId": "word.n5.d06.g2.01.maiasa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.01.maiasa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 毎朝.",
+      "stimulus": "毎朝",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.01.maiasa.form.gloss",
+      "itemId": "word.n5.d06.g2.01.maiasa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.01.maiasa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cada mañana",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.10.hiruma.meaning.isolated",
+      "itemId": "word.n5.d06.g2.10.hiruma",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.10.hiruma.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 昼間.",
+      "stimulus": "昼間",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.10.hiruma.form.gloss",
+      "itemId": "word.n5.d06.g2.10.hiruma",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.10.hiruma.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "durante el día",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1549,6 +1647,116 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.01.maiasa.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.g2.01.maiasa",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d06.g2.01.maiasa."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d06.g2.01.maiasa."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d06.g2.01.maiasa."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d06.g2.01.maiasa."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.01.maiasa.written-form-production",
+      "itemId": "word.n5.d06.g2.01.maiasa",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.g2.01.maiasa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 毎朝 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.10.hiruma.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.g2.10.hiruma",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n5.d06.g2.10.hiruma."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d06.g2.10.hiruma."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d06.g2.10.hiruma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.10.hiruma.written-form-production",
+      "itemId": "word.n5.d06.g2.10.hiruma",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.g2.10.hiruma.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 昼間 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1568,7 +1776,9 @@
           "Fuente declarada para 昨日; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 今晩; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 今日; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 毎日; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 毎日; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 毎朝; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 昼間; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1580,12 +1790,14 @@
         "paragraphs": [
           "Lectura irregular de la palabra; la forma completa se lee けさ.",
           "Lectura irregular de la palabra; se usa como referencia temporal relativa sin に.",
-          "Referencia al anochecer o la noche del día actual."
+          "Referencia al anochecer o la noche del día actual.",
+          "Referencia al día actual; en la oración funciona como expresión temporal directa."
         ],
         "itemIds": [
           "word.n5.d06.kesa",
           "word.n5.d06.kinou",
-          "word.n5.d06.konban"
+          "word.n5.d06.konban",
+          "word.n5.d06.kyou"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d06.kesa.lexical-meaning-retrieval",
@@ -1599,7 +1811,11 @@
           "obj.word.n5.d06.konban.lexical-meaning-retrieval",
           "obj.word.n5.d06.konban.written-form-production",
           "obj.word.n5.d06.konban.kana-structure-retrieval",
-          "obj.word.n5.d06.konban.listening-comprehension"
+          "obj.word.n5.d06.konban.listening-comprehension",
+          "obj.word.n5.d06.kyou.lexical-meaning-retrieval",
+          "obj.word.n5.d06.kyou.written-form-production",
+          "obj.word.n5.d06.kyou.kana-structure-retrieval",
+          "obj.word.n5.d06.kyou.listening-comprehension"
         ],
         "examples": [
           {
@@ -1631,32 +1847,7 @@
               "今晩",
               "うどんを食べます。"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d06.l01.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Referencia al día actual; en la oración funciona como expresión temporal directa.",
-          "Expresión temporal de frecuencia habitual; no lleva に en el uso de esta lección."
-        ],
-        "itemIds": [
-          "word.n5.d06.kyou",
-          "word.n5.d06.mainichi"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d06.kyou.lexical-meaning-retrieval",
-          "obj.word.n5.d06.kyou.written-form-production",
-          "obj.word.n5.d06.kyou.kana-structure-retrieval",
-          "obj.word.n5.d06.kyou.listening-comprehension",
-          "obj.word.n5.d06.mainichi.lexical-meaning-retrieval",
-          "obj.word.n5.d06.mainichi.written-form-production",
-          "obj.word.n5.d06.mainichi.kana-structure-retrieval",
-          "obj.word.n5.d06.mainichi.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d06.kyou.1",
             "itemId": "word.n5.d06.kyou",
@@ -1666,7 +1857,34 @@
               "今日",
               "は元気です。"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d06.l01.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Expresión temporal de frecuencia habitual; no lleva に en el uso de esta lección.",
+          "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d06.mainichi",
+          "word.n5.d06.g2.01.maiasa",
+          "word.n5.d06.g2.10.hiruma"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d06.mainichi.lexical-meaning-retrieval",
+          "obj.word.n5.d06.mainichi.written-form-production",
+          "obj.word.n5.d06.mainichi.kana-structure-retrieval",
+          "obj.word.n5.d06.mainichi.listening-comprehension",
+          "obj.word.n5.d06.g2.01.maiasa.lexical-meaning-retrieval",
+          "obj.word.n5.d06.g2.01.maiasa.written-form-production",
+          "obj.word.n5.d06.g2.10.hiruma.lexical-meaning-retrieval",
+          "obj.word.n5.d06.g2.10.hiruma.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d06.mainichi.1",
             "itemId": "word.n5.d06.mainichi",
@@ -1675,6 +1893,26 @@
             "segments": [
               "毎日",
               "お茶を飲みます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.g2.01.maiasa.1",
+            "itemId": "word.n5.d06.g2.01.maiasa",
+            "context": "毎朝です。",
+            "note": "Es cada mañana.",
+            "segments": [
+              "毎朝",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.g2.10.hiruma.1",
+            "itemId": "word.n5.d06.g2.10.hiruma",
+            "context": "昼間です。",
+            "note": "Es durante el día.",
+            "segments": [
+              "昼間",
+              "です。"
             ]
           }
         ]

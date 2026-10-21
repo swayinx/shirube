@@ -114,6 +114,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.g2.06.nikuya",
+      "form": "肉屋",
+      "reading": "にくや",
+      "meaning": "carnicería",
+      "meanings": [
+        "carnicería"
+      ],
+      "forms": [
+        "にくや"
+      ],
+      "context": "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1463540 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -729,6 +748,36 @@
         "mandarina"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.06.nikuya.meaning.isolated",
+      "itemId": "word.n5.d05.g2.06.nikuya",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.06.nikuya.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 肉屋.",
+      "stimulus": "肉屋",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.06.nikuya.form.gloss",
+      "itemId": "word.n5.d05.g2.06.nikuya",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.06.nikuya.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "carnicería",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1129,6 +1178,58 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.06.nikuya.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.g2.06.nikuya",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d05.g2.06.nikuya."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d05.g2.06.nikuya."
+        },
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d05.g2.06.nikuya."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.06.nikuya.written-form-production",
+      "itemId": "word.n5.d05.g2.06.nikuya",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.g2.06.nikuya.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 肉屋 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1149,7 +1250,8 @@
           "Fuente declarada para りんご; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para いちご; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para みかん; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 甘い; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 甘い; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 肉屋; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1161,12 +1263,14 @@
         "paragraphs": [
           "Alimentos vegetales en el sentido culinario; JMdict registra otros sentidos que no se enseñan aquí.",
           "Fruta como categoría de alimentos.",
-          "Fruta de uso frecuente; se escribe aquí en kana."
+          "Fruta de uso frecuente; se escribe aquí en kana.",
+          "Fruta roja pequeña; se escribe aquí en kana."
         ],
         "itemIds": [
           "word.n5.d05.yasai",
           "word.n5.d05.kudamono",
-          "word.n5.d05.ringo"
+          "word.n5.d05.ringo",
+          "word.n5.d05.ichigo"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d05.yasai.lexical-meaning-retrieval",
@@ -1178,7 +1282,10 @@
           "obj.word.n5.d05.kudamono.listening-comprehension",
           "obj.word.n5.d05.ringo.lexical-meaning-retrieval",
           "obj.word.n5.d05.ringo.written-form-production",
-          "obj.word.n5.d05.ringo.listening-comprehension"
+          "obj.word.n5.d05.ringo.listening-comprehension",
+          "obj.word.n5.d05.ichigo.lexical-meaning-retrieval",
+          "obj.word.n5.d05.ichigo.written-form-production",
+          "obj.word.n5.d05.ichigo.listening-comprehension"
         ],
         "examples": [
           {
@@ -1207,32 +1314,7 @@
             "segments": [
               "りんご"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d05.l03.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Fruta roja pequeña; se escribe aquí en kana.",
-          "Cítrico común; el término cotidiano suele escribirse en kana.",
-          "Sabor dulce en un alimento; no se enseña el sentido figurado."
-        ],
-        "itemIds": [
-          "word.n5.d05.ichigo",
-          "word.n5.d05.mikan",
-          "word.n5.d04.amai"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d05.ichigo.lexical-meaning-retrieval",
-          "obj.word.n5.d05.ichigo.written-form-production",
-          "obj.word.n5.d05.ichigo.listening-comprehension",
-          "obj.word.n5.d05.mikan.lexical-meaning-retrieval",
-          "obj.word.n5.d05.mikan.written-form-production",
-          "obj.word.n5.d05.mikan.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d05.ichigo.1",
             "itemId": "word.n5.d05.ichigo",
@@ -1241,7 +1323,31 @@
             "segments": [
               "いちご"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d05.l03.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Cítrico común; el término cotidiano suele escribirse en kana.",
+          "Sabor dulce en un alimento; no se enseña el sentido figurado.",
+          "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d05.mikan",
+          "word.n5.d04.amai",
+          "word.n5.d05.g2.06.nikuya"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.mikan.lexical-meaning-retrieval",
+          "obj.word.n5.d05.mikan.written-form-production",
+          "obj.word.n5.d05.mikan.listening-comprehension",
+          "obj.word.n5.d05.g2.06.nikuya.lexical-meaning-retrieval",
+          "obj.word.n5.d05.g2.06.nikuya.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d05.mikan.1",
             "itemId": "word.n5.d05.mikan",
@@ -1258,6 +1364,16 @@
             "note": "dulce",
             "segments": [
               "甘い"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.g2.06.nikuya.1",
+            "itemId": "word.n5.d05.g2.06.nikuya",
+            "context": "肉屋です。",
+            "note": "Es carnicería.",
+            "segments": [
+              "肉屋",
+              "です。"
             ]
           }
         ]

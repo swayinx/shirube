@@ -7,6 +7,13 @@ import type { TeachingPlan } from './teaching';
 
 const bundles = [numbers, time, journeys];
 
+function partCoverage(editorialId: string, sourceLessons: readonly { id: string; editorialId?: string; tasks: readonly { objectiveId?: string; mode: string }[] }[], sourceObjectives: readonly { id: string; editorialId?: string }[]) {
+  const objectiveIds = new Set(sourceObjectives.filter(objective => objective.editorialId === editorialId).map(objective => objective.id));
+  const lessons = sourceLessons.filter(lesson => lesson.editorialId === editorialId || lesson.tasks.some(task => objectiveIds.has(task.objectiveId ?? '')));
+  const independentTasks = lessons.flatMap(lesson => lesson.tasks).filter(task => task.mode === 'independent' && objectiveIds.has(task.objectiveId ?? '')).length;
+  return { lessonIds: lessons.map(lesson => lesson.id), independentTasks, status: independentTasks >= 2 ? 'implemented' as const : lessons.length ? 'partial' as const : 'planned' as const };
+}
+
 export function buildN5SmallBatches(baseItems: Item[] = [], baseObjectives: Objective[] = []) {
   const items: Item[] = bundles.flatMap(source => source.items.map(item => ({ ...item, review: item.review as Item['review'] })));
   const itemById = new Map(items.map(item => [item.id, item]));
@@ -34,12 +41,15 @@ export function buildN5SmallBatches(baseItems: Item[] = [], baseObjectives: Obje
   const units: DidacticUnit[] = bundles.flatMap(source => source.units.map(unit => ({
     id: unit.id, title: unit.title, description: unit.scope, coverTone: 'application', status: 'draft',
     editorialIds: unit.editorialIds,
-    parts: unit.editorialIds.map(editorialId => ({
-      id: `part.${editorialId.toLowerCase().replaceAll('.', '-')}`,
-      editorialId, sourceHref: `temario-02-n5-n4.md#${editorialId.split('.').slice(0, 2).join('-')}`,
-      scope: source.scope.included.filter(entry => entry.includes(editorialId)).join(' ') || unit.scope, status: 'partial',
-      lessonIds: source.lessons.filter(lesson => lesson.editorialId === editorialId || lesson.tasks.some(task => source.objectives.some(objective => objective.id === task.objectiveId && objective.editorialId === editorialId))).map(lesson => lesson.id),
-    })),
+    parts: unit.editorialIds.map(editorialId => {
+      const coverage = partCoverage(editorialId, source.lessons, source.objectives);
+      return {
+        id: `part.${editorialId.toLowerCase().replaceAll('.', '-')}`,
+        editorialId, sourceHref: `temario-02-n5-n4.md#${editorialId.split('.').slice(0, 2).join('-')}`,
+        scope: source.scope.included.filter(entry => entry.includes(editorialId)).join(' ') || unit.scope,
+        status: coverage.status, lessonIds: coverage.lessonIds,
+      };
+    }),
     lessons: unit.lessons, objectiveIds: source.objectives.filter(objective => unit.editorialIds.includes(objective.editorialId)).map(objective => objective.id),
     cover: { status: 'pending-selection', unique: true, note: 'Portada propia pendiente de selección; derechos y revisión humana pendientes, sin relleno.' },
     review: { status: 'draft', note: 'Contenido parcial; revisión humana, medios y derechos pendientes.' },
@@ -80,7 +90,7 @@ export function buildN5SmallBatches(baseItems: Item[] = [], baseObjectives: Obje
     const rowTasks = new Set(rows.flatMap(row => row.taskIds));
     return { id, reference: editorialId, title: `N5 · ${editorialId} · Contadores`, description: `Selección parcial de contadores de ${editorialId}.`, intro: 'Estudia cada forma antes de recuperarla.', note: 'Una respuesta por tarea; hiragana por teclado.', coverTone: 'application', coverStatus: 'pending-selection', payloadLoading: 'deferred', introducedObjectiveIds: [...new Set(rows.map(row => row.objectiveId))], items: [...new Set(rows.map(row => row.itemId))].map(itemId => counterItems.find(item => item.id === itemId)!), tasks: counters.tasks.filter(task => rowTasks.has(task.id)).map(task => ({ id: task.id, itemId: task.itemId, kind: task.kind as Task['kind'], mode: task.mode as Task['mode'], objectiveId: task.objectiveId, responseSpec: task.responseSpec as Task['responseSpec'], prompt: task.prompt, stimulus: task.stimulus, acceptedAnswers: task.acceptedAnswers })) };
   });
-  const counterUnit: DidacticUnit = { id: 'ud.n5.counters', title: 'Contadores · selección inicial', description: 'Práctica parcial de contadores y formas irregulares seleccionadas.', coverTone: 'application', status: 'draft', editorialIds: counters.editorialIds, parts: counters.editorialIds.map(editorialId => ({ id: `part.${editorialId.toLowerCase().replaceAll('.', '-')}`, editorialId, sourceHref: `temario-02-n5-n4.md#${editorialId.split('.').slice(0, 2).join('-')}`, scope: counters.scope.included.find(value => value.includes(editorialId)) ?? 'Selección parcial de tareas escritas.', status: 'partial', lessonIds: counterLessons.filter(lesson => lesson.reference === editorialId).map(lesson => lesson.id) })), lessons: counterLessons.map(lesson => lesson.id), objectiveIds: counterObjectives.map(objective => objective.id), cover: { status: 'pending-selection', unique: true, note: 'Portada propia pendiente; sin relleno. Derechos y revisión pendientes.' }, review: { status: 'draft', note: 'Revisión humana, alcance y derechos pendientes.' }, requirements: [
+  const counterUnit: DidacticUnit = { id: 'ud.n5.counters', title: 'Contadores · selección inicial', description: 'Práctica parcial de contadores y formas irregulares seleccionadas.', coverTone: 'application', status: 'draft', editorialIds: counters.editorialIds, parts: counters.editorialIds.map(editorialId => { const taskIds = new Set(counters.coverage.filter(row => row.editorialId === editorialId).flatMap(row => row.taskIds)); const independentTasks = counters.tasks.filter(task => taskIds.has(task.id) && task.mode === 'independent').length; return { id: `part.${editorialId.toLowerCase().replaceAll('.', '-')}`, editorialId, sourceHref: `temario-02-n5-n4.md#${editorialId.split('.').slice(0, 2).join('-')}`, scope: counters.scope.included.find(value => value.includes(editorialId)) ?? 'Selección de tareas escritas.', status: independentTasks >= 2 ? 'implemented' : 'partial', lessonIds: counterLessons.filter(lesson => lesson.reference === editorialId).map(lesson => lesson.id) }; }), lessons: counterLessons.map(lesson => lesson.id), objectiveIds: counterObjectives.map(objective => objective.id), cover: { status: 'pending-selection', unique: true, note: 'Portada propia pendiente; sin relleno. Derechos y revisión pendientes.' }, review: { status: 'draft', note: 'Revisión humana, alcance y derechos pendientes.' }, requirements: [
     { modality: 'reading', status: 'not-applicable', basis: 'No se pregunta lectura kana aislada; esta aparece como prerequisito.' },
     { modality: 'listening', status: 'not-applicable', basis: 'No se enseña ni evalúa escucha.' },
     { modality: 'keyboard', status: 'proposed', basis: 'El teclado es entrada de producción escrita, no dimensión evaluada.' },

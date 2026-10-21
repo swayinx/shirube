@@ -100,6 +100,22 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d10.g2.01.supootsu",
+      "form": "スポーツ",
+      "reading": "スポーツ",
+      "meaning": "deporte",
+      "meanings": [
+        "deporte"
+      ],
+      "context": "Término cotidiano del tema gustos, preferencias, deseos y habilidades; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1073210 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -710,6 +726,36 @@
       "acceptedAnswers": [
         "Veo una película por primera vez."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.01.supootsu.meaning.isolated",
+      "itemId": "word.n5.d10.g2.01.supootsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.01.supootsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de スポーツ.",
+      "stimulus": "スポーツ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.01.supootsu.form.gloss",
+      "itemId": "word.n5.d10.g2.01.supootsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.01.supootsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "deporte",
       "payloadLoading": "deferred"
     }
   ],
@@ -1381,6 +1427,64 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d10.g2.01.supootsu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d10.g2.01.supootsu",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.su antes de word.n5.d10.g2.01.supootsu."
+        },
+        {
+          "objectiveId": "obj.kana.po.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.po antes de word.n5.d10.g2.01.supootsu."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.tsu antes de word.n5.d10.g2.01.supootsu."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d10.g2.01.supootsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d10.g2.01.supootsu.written-form-production",
+      "itemId": "word.n5.d10.g2.01.supootsu",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d10.g2.01.supootsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de スポーツ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1400,7 +1504,8 @@
           "Fuente declarada para 暇; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 興味; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 音楽; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 初めて; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 初めて; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para スポーツ; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1476,11 +1581,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
-          "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT."
+          "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
+          "Término cotidiano del tema gustos, preferencias, deseos y habilidades; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d10.ongaku",
-          "word.n5.d10.hajimete"
+          "word.n5.d10.hajimete",
+          "word.n5.d10.g2.01.supootsu"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d10.ongaku.lexical-meaning-retrieval",
@@ -1489,7 +1596,9 @@
           "obj.word.n5.d10.ongaku.listening-comprehension",
           "obj.word.n5.d10.hajimete.lexical-meaning-retrieval",
           "obj.word.n5.d10.hajimete.written-form-production",
-          "obj.word.n5.d10.hajimete.listening-comprehension"
+          "obj.word.n5.d10.hajimete.listening-comprehension",
+          "obj.word.n5.d10.g2.01.supootsu.lexical-meaning-retrieval",
+          "obj.word.n5.d10.g2.01.supootsu.written-form-production"
         ],
         "examples": [
           {
@@ -1513,6 +1622,16 @@
               "映画",
               "を",
               "見ます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d10.g2.01.supootsu.1",
+            "itemId": "word.n5.d10.g2.01.supootsu",
+            "context": "スポーツです。",
+            "note": "Es deporte.",
+            "segments": [
+              "スポーツ",
+              "です。"
             ]
           }
         ]

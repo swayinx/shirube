@@ -119,6 +119,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.g2.10.yakisoba",
+      "form": "焼きそば",
+      "reading": "やきそば",
+      "meaning": "yakisoba",
+      "meanings": [
+        "yakisoba"
+      ],
+      "forms": [
+        "やきそば"
+      ],
+      "context": "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1350450 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -955,6 +974,36 @@
         "お茶 cuesta mil yenes."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.10.yakisoba.meaning.isolated",
+      "itemId": "word.n5.d05.g2.10.yakisoba",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.10.yakisoba.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 焼きそば.",
+      "stimulus": "焼きそば",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.10.yakisoba.form.gloss",
+      "itemId": "word.n5.d05.g2.10.yakisoba",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.10.yakisoba.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "yakisoba",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1557,6 +1606,64 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.10.yakisoba.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.g2.10.yakisoba",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d05.g2.10.yakisoba."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d05.g2.10.yakisoba."
+        },
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.so antes de word.n5.d05.g2.10.yakisoba."
+        },
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n5.d05.g2.10.yakisoba."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.10.yakisoba.written-form-production",
+      "itemId": "word.n5.d05.g2.10.yakisoba",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.g2.10.yakisoba.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 焼きそば antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1577,7 +1684,8 @@
           "Fuente declarada para 支払う; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para おつり; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para レシート; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 千円; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 千円; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 焼きそば; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1589,12 +1697,14 @@
         "paragraphs": [
           "Dinero de manera general; incluye efectivo y otras formas de pago.",
           "Dinero en efectivo disponible para pagar; no especifica denominación.",
-          "Verbo para entregar el importe debido; en una tienda puede referirse al pago en caja."
+          "Verbo para entregar el importe debido; en una tienda puede referirse al pago en caja.",
+          "Dinero que se devuelve cuando se paga más que el precio; no incluye otros sentidos del homógrafo."
         ],
         "itemIds": [
           "word.n5.d05.okane",
           "word.n5.d05.genkin",
-          "word.n5.d05.shiharau"
+          "word.n5.d05.shiharau",
+          "word.n5.d05.otsuri"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d05.okane.lexical-meaning-retrieval",
@@ -1607,7 +1717,10 @@
           "obj.word.n5.d05.genkin.listening-comprehension",
           "obj.word.n5.d05.shiharau.lexical-meaning-retrieval",
           "obj.word.n5.d05.shiharau.written-form-production",
-          "obj.word.n5.d05.shiharau.listening-comprehension"
+          "obj.word.n5.d05.shiharau.listening-comprehension",
+          "obj.word.n5.d05.otsuri.lexical-meaning-retrieval",
+          "obj.word.n5.d05.otsuri.written-form-production",
+          "obj.word.n5.d05.otsuri.listening-comprehension"
         ],
         "examples": [
           {
@@ -1636,36 +1749,7 @@
             "segments": [
               "支払う"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d05.l08.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Dinero que se devuelve cuando se paga más que el precio; no incluye otros sentidos del homógrafo.",
-          "Comprobante impreso de una compra; se distingue del cambio おつり.",
-          "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental."
-        ],
-        "itemIds": [
-          "word.n5.d05.otsuri",
-          "word.n5.d05.reshiito",
-          "word.n5.d05.senen"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d05.otsuri.lexical-meaning-retrieval",
-          "obj.word.n5.d05.otsuri.written-form-production",
-          "obj.word.n5.d05.otsuri.listening-comprehension",
-          "obj.word.n5.d05.reshiito.lexical-meaning-retrieval",
-          "obj.word.n5.d05.reshiito.written-form-production",
-          "obj.word.n5.d05.reshiito.listening-comprehension",
-          "obj.word.n5.d05.senen.lexical-meaning-retrieval",
-          "obj.word.n5.d05.senen.written-form-production",
-          "obj.word.n5.d05.senen.kana-structure-retrieval",
-          "obj.word.n5.d05.senen.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d05.otsuri.1",
             "itemId": "word.n5.d05.otsuri",
@@ -1674,7 +1758,35 @@
             "segments": [
               "おつり"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d05.l08.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Comprobante impreso de una compra; se distingue del cambio おつり.",
+          "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental.",
+          "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d05.reshiito",
+          "word.n5.d05.senen",
+          "word.n5.d05.g2.10.yakisoba"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.reshiito.lexical-meaning-retrieval",
+          "obj.word.n5.d05.reshiito.written-form-production",
+          "obj.word.n5.d05.reshiito.listening-comprehension",
+          "obj.word.n5.d05.senen.lexical-meaning-retrieval",
+          "obj.word.n5.d05.senen.written-form-production",
+          "obj.word.n5.d05.senen.kana-structure-retrieval",
+          "obj.word.n5.d05.senen.listening-comprehension",
+          "obj.word.n5.d05.g2.10.yakisoba.lexical-meaning-retrieval",
+          "obj.word.n5.d05.g2.10.yakisoba.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d05.reshiito.1",
             "itemId": "word.n5.d05.reshiito",
@@ -1693,6 +1805,16 @@
               "お茶",
               "は",
               "千円",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d05.g2.10.yakisoba.1",
+            "itemId": "word.n5.d05.g2.10.yakisoba",
+            "context": "焼きそばです。",
+            "note": "Es yakisoba.",
+            "segments": [
+              "焼きそば",
               "です。"
             ]
           }

@@ -103,6 +103,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d02.g2.07.niwa",
+      "form": "庭",
+      "reading": "にわ",
+      "meaning": "jardín",
+      "meanings": [
+        "jardín"
+      ],
+      "forms": [
+        "にわ"
+      ],
+      "context": "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1436130 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -669,6 +688,36 @@
         "empresa"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.07.niwa.meaning.isolated",
+      "itemId": "word.n5.d02.g2.07.niwa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.07.niwa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 庭.",
+      "stimulus": "庭",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.07.niwa.form.gloss",
+      "itemId": "word.n5.d02.g2.07.niwa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.07.niwa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "jardín",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1031,6 +1080,52 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d02.g2.07.niwa.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.g2.07.niwa",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d02.g2.07.niwa."
+        },
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wa antes de word.n5.d02.g2.07.niwa."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.g2.07.niwa.written-form-production",
+      "itemId": "word.n5.d02.g2.07.niwa",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.g2.07.niwa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 庭 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1050,7 +1145,8 @@
           "Fuente declarada para いる; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 病院; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 公園; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 会社; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 会社; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 庭; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1116,11 +1212,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Nombra un parque público o espacio abierto.",
-          "Nombra una compañía o empresa; puede referirse al lugar de trabajo."
+          "Nombra una compañía o empresa; puede referirse al lugar de trabajo.",
+          "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d02.kouen",
-          "word.n5.d02.kaisha"
+          "word.n5.d02.kaisha",
+          "word.n5.d02.g2.07.niwa"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d02.kouen.lexical-meaning-retrieval",
@@ -1128,7 +1226,9 @@
           "obj.word.n5.d02.kouen.listening-comprehension",
           "obj.word.n5.d02.kaisha.lexical-meaning-retrieval",
           "obj.word.n5.d02.kaisha.written-form-production",
-          "obj.word.n5.d02.kaisha.listening-comprehension"
+          "obj.word.n5.d02.kaisha.listening-comprehension",
+          "obj.word.n5.d02.g2.07.niwa.lexical-meaning-retrieval",
+          "obj.word.n5.d02.g2.07.niwa.written-form-production"
         ],
         "examples": [
           {
@@ -1147,6 +1247,16 @@
             "note": "empresa",
             "segments": [
               "会社"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.g2.07.niwa.1",
+            "itemId": "word.n5.d02.g2.07.niwa",
+            "context": "庭です。",
+            "note": "Es jardín.",
+            "segments": [
+              "庭",
+              "です。"
             ]
           }
         ]

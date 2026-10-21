@@ -103,6 +103,44 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d04.g2.01.suzushii",
+      "form": "涼しい",
+      "reading": "すずしい",
+      "meaning": "fresco/a",
+      "meanings": [
+        "fresco/a"
+      ],
+      "forms": [
+        "すずしい"
+      ],
+      "context": "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1554370 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d04.g2.07.ureshii",
+      "form": "嬉しい",
+      "reading": "うれしい",
+      "meaning": "contento/a",
+      "meanings": [
+        "contento/a"
+      ],
+      "forms": [
+        "うれしい"
+      ],
+      "context": "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1219510 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d04.i-present",
       "form": "Aいです／Aくないです",
       "reading": "おおきいです おおきくないです",
@@ -890,6 +928,66 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d04.g2.01.suzushii.meaning.isolated",
+      "itemId": "word.n5.d04.g2.01.suzushii",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.01.suzushii.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 涼しい.",
+      "stimulus": "涼しい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.01.suzushii.form.gloss",
+      "itemId": "word.n5.d04.g2.01.suzushii",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.01.suzushii.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "fresco/a",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.07.ureshii.meaning.isolated",
+      "itemId": "word.n5.d04.g2.07.ureshii",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.07.ureshii.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 嬉しい.",
+      "stimulus": "嬉しい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d04.g2.07.ureshii.form.gloss",
+      "itemId": "word.n5.d04.g2.07.ureshii",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.g2.07.ureshii.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "contento/a",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d04.i-present.guided",
       "itemId": "pat.n5.d04.i-present",
       "kind": "short-answer",
@@ -995,6 +1093,52 @@
       "acceptedAnswers": [
         "El libro no es grande."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d04.reading.01.1",
+      "itemId": "pat.n5.d04.i-present",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d04.i-present.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cómo es la habitación? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "このへやはひろいです。まどもおおきいです。とてもしずかです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "このへやはひろくてしずかです。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: このへやはひろくてしずかです。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d04.reading.01",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d04.reading.01.2",
+      "itemId": "pat.n5.d04.i-present",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d04.i-present.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué detalle apoya esa descripción? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "このへやはひろいです。まどもおおきいです。とてもしずかです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "まどもおおきいです。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: まどもおおきいです。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d04.reading.01",
       "payloadLoading": "deferred"
     }
   ],
@@ -1620,6 +1764,122 @@
       }
     },
     {
+      "id": "obj.word.n5.d04.g2.01.suzushii.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.g2.01.suzushii",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d04.g2.01.suzushii."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zu antes de word.n5.d04.g2.01.suzushii."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d04.g2.01.suzushii."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.g2.01.suzushii."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.01.suzushii.written-form-production",
+      "itemId": "word.n5.d04.g2.01.suzushii",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.g2.01.suzushii.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 涼しい antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.07.ureshii.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.g2.07.ureshii",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d04.g2.07.ureshii."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.re antes de word.n5.d04.g2.07.ureshii."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d04.g2.07.ureshii."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.g2.07.ureshii."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.g2.07.ureshii.written-form-production",
+      "itemId": "word.n5.d04.g2.07.ureshii",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.g2.07.ureshii.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 嬉しい antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d04.i-present.written-structure-retrieval",
       "itemId": "pat.n5.d04.i-present",
       "unitId": "ud.n5.d04.adjectives-description",
@@ -1676,6 +1936,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d04.i-present.inferential-comprehension",
+      "itemId": "pat.n5.d04.i-present",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d04.i-present.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Aいです／Aくないです antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d04.i-present.listening-comprehension",
       "itemId": "pat.n5.d04.i-present",
       "unitId": "ud.n5.d04.adjectives-description",
@@ -1713,7 +1993,9 @@
           "Fuente declarada para 小さい; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 高い; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 低い; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 長い; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 長い; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 涼しい; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 嬉しい; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1734,12 +2016,14 @@
         "paragraphs": [
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto."
         ],
         "itemIds": [
           "word.n5.d04.ookii",
           "word.n5.d04.chiisai",
-          "word.n5.d04.takai"
+          "word.n5.d04.takai",
+          "word.n5.d04.hikui"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d04.ookii.lexical-meaning-retrieval",
@@ -1753,7 +2037,10 @@
           "obj.word.n5.d04.takai.lexical-meaning-retrieval",
           "obj.word.n5.d04.takai.written-form-production",
           "obj.word.n5.d04.takai.kana-structure-retrieval",
-          "obj.word.n5.d04.takai.listening-comprehension"
+          "obj.word.n5.d04.takai.listening-comprehension",
+          "obj.word.n5.d04.hikui.lexical-meaning-retrieval",
+          "obj.word.n5.d04.hikui.written-form-production",
+          "obj.word.n5.d04.hikui.listening-comprehension"
         ],
         "examples": [
           {
@@ -1792,31 +2079,7 @@
               "高い",
               "です"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d04.l01.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
-          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto."
-        ],
-        "itemIds": [
-          "word.n5.d04.hikui",
-          "word.n5.d04.nagai"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d04.hikui.lexical-meaning-retrieval",
-          "obj.word.n5.d04.hikui.written-form-production",
-          "obj.word.n5.d04.hikui.listening-comprehension",
-          "obj.word.n5.d04.nagai.lexical-meaning-retrieval",
-          "obj.word.n5.d04.nagai.written-form-production",
-          "obj.word.n5.d04.nagai.kana-structure-retrieval",
-          "obj.word.n5.d04.nagai.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d04.hikui.1",
             "itemId": "word.n5.d04.hikui",
@@ -1828,7 +2091,34 @@
               "低い",
               "です"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d04.l01.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+          "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d04.nagai",
+          "word.n5.d04.g2.01.suzushii",
+          "word.n5.d04.g2.07.ureshii"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d04.nagai.lexical-meaning-retrieval",
+          "obj.word.n5.d04.nagai.written-form-production",
+          "obj.word.n5.d04.nagai.kana-structure-retrieval",
+          "obj.word.n5.d04.nagai.listening-comprehension",
+          "obj.word.n5.d04.g2.01.suzushii.lexical-meaning-retrieval",
+          "obj.word.n5.d04.g2.01.suzushii.written-form-production",
+          "obj.word.n5.d04.g2.07.ureshii.lexical-meaning-retrieval",
+          "obj.word.n5.d04.g2.07.ureshii.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d04.nagai.1",
             "itemId": "word.n5.d04.nagai",
@@ -1840,6 +2130,26 @@
               "は",
               "長い",
               "です"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d04.g2.01.suzushii.1",
+            "itemId": "word.n5.d04.g2.01.suzushii",
+            "context": "涼しいです。",
+            "note": "Es fresco/a.",
+            "segments": [
+              "涼しい",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d04.g2.07.ureshii.1",
+            "itemId": "word.n5.d04.g2.07.ureshii",
+            "context": "嬉しいです。",
+            "note": "Es contento/a.",
+            "segments": [
+              "嬉しい",
+              "です。"
             ]
           }
         ]
@@ -1857,7 +2167,8 @@
           "pat.n5.d04.i-present"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d04.i-present.written-structure-retrieval"
+          "obj.pat.n5.d04.i-present.written-structure-retrieval",
+          "obj.pat.n5.d04.i-present.inferential-comprehension"
         ],
         "examples": [
           {

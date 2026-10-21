@@ -1,6 +1,6 @@
 import contract from './profile-contract.json';
 import { catalogVersion } from '../course/catalog-runtime';
-import { decodeSession, freshSession, type Session } from '../course/session';
+import { attemptListExtends, decodeSession, freshSession, type Session } from '../course/session';
 
 export type Profile = { id: string; name: string; createdAt: string; archivedAt?: string };
 export type ProfileState = { schemaVersion: 1; profileId: string; revision: number; catalogVersion: string; updatedAt: string; session: Session };
@@ -10,6 +10,7 @@ const DB = contract.database;
 const STORE = contract.stores;
 const ACTIVE = contract.keys.activeProfile;
 const LEGACY = contract.legacy;
+const latestSavedAttempts = new Map<string, { revision: number; attempts: Session['attempts'] }>();
 
 function open(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -72,7 +73,9 @@ function sameValue(left: unknown, right: unknown): boolean {
 }
 
 function preservesAttempts(previous: Session, next: Session): boolean {
-  return next.attempts.length >= previous.attempts.length && previous.attempts.every((attempt, index) => sameValue(attempt, next.attempts[index]));
+  const lineage = attemptListExtends(previous.attempts, next.attempts);
+  if (lineage !== undefined) return lineage;
+  return next.attempts.length >= previous.attempts.length && previous.attempts.every((attempt, index) => attempt === next.attempts[index] || sameValue(attempt, next.attempts[index]));
 }
 
 function preservesPresentations(previous: Session, next: Session): boolean {
@@ -350,12 +353,15 @@ export async function saveProfileState(next: ProfileState, expectedRevision: num
     if (decodedProfile.archivedAt !== undefined) { tx.abort(); throw new Error('El perfil está archivado; no se puede guardar en él.'); }
     const current = decodeState(currentValue, candidate.profileId);
     if (current.revision !== expectedRevision) { tx.abort(); throw new Error('Otra pestaña cambió este perfil. Recarga antes de continuar.'); }
-    if (!preservesAttempts(current.session, candidate.session) || !preservesPresentations(current.session, candidate.session)) {
+    const savedAttempts = latestSavedAttempts.get(candidate.profileId);
+    const previousSession = savedAttempts?.revision === current.revision ? { ...current.session, attempts: savedAttempts.attempts } : current.session;
+    if (!preservesAttempts(previousSession, candidate.session) || !preservesPresentations(current.session, candidate.session)) {
       tx.abort(); throw new Error('El guardado no puede borrar, reordenar ni modificar intentos o presentaciones ya confirmados.');
     }
     const committed = { ...candidate, revision: expectedRevision + 1, updatedAt: new Date().toISOString() };
     states.put(committed);
     await done;
+    latestSavedAttempts.set(candidate.profileId, { revision: committed.revision, attempts: committed.session.attempts });
     return committed;
   } finally { db.close(); }
 }

@@ -81,16 +81,21 @@ try {
   reviews.reviewOverview(session, { now: '2026-10-21T00:00:00.000Z', access: 'preview' });
   const samples = [];
   for (let index = 0; index < 5; index++) {
-    const courseRoute = measure(() => route.courseRoute(session, { access: 'preview' }));
-    const courseHome = measure(() => overview.courseOverview(session, { access: 'preview' }));
-    const reviewOverview = measure(() => reviews.reviewOverview(session, { now: '2026-10-21T00:00:00.000Z', access: 'preview' }));
+    const iterSession = { ...session, attempts: [...session.attempts] };
+    const courseRoute = measure(() => route.courseRoute(iterSession, { access: 'preview' }));
+    const courseHome = measure(() => overview.courseOverview(iterSession, { access: 'preview' }));
+    const reviewOverview = measure(() => reviews.reviewOverview(iterSession, { now: '2026-10-21T00:00:00.000Z', access: 'preview' }));
     assert.equal(courseRoute.result.units.length, catalog.didacticUnits.length);
     assert.equal(courseHome.result.counts.courseLessons, expectedCurricularLessonCount);
     assert.ok(reviewOverview.result.dailyQueue.flatMap(group => group.tasks).length <= 25);
     samples.push({ route: courseRoute.ms, home: courseHome.ms, reviews: reviewOverview.ms, total: courseRoute.ms + courseHome.ms + reviewOverview.ms });
   }
-  const medianSample = [...samples].sort((a, b) => a.total - b.total)[1];
+  const medianSample = [...samples].sort((a, b) => a.total - b.total)[Math.floor(samples.length / 2)];
   const summary = `synthetic ${catalog.items.length} items / ${catalog.lessons.length} lessons + ${attempts.length} attempts; median route ${medianSample.route.toFixed(1)} ms, home ${medianSample.home.toFixed(1)} ms, review ${medianSample.reviews.toFixed(1)} ms, combined ${medianSample.total.toFixed(1)} ms.`;
+  if (medianSample.total > 150) {
+    const roundedSamples = samples.map(sample => Object.fromEntries(Object.entries(sample).map(([key, value]) => [key, Number(value.toFixed(1))])));
+    console.error(`Performance samples: ${JSON.stringify(roundedSamples)}`);
+  }
   assert.ok(medianSample.total <= 150, `${summary} The 150 ms route + home + review budget was exceeded.`);
   console.log(`OK: ${summary}`);
 } finally {

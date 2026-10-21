@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "domainId": "d01-katakana-usos",
+  "batchId": "d01-katakana-usos",
+  "level": "N5",
+  "passages": [
+    {
+      "id": "text.n5.d01.reading.01",
+      "kind": "reading",
+      "lessonId": "batch.n5.d01.l02",
+      "itemId": "pat.n5.d01.long-vowel",
+      "genre": "nota de cafetería",
+      "editorialIds": [
+        "N5.26.1"
+      ],
+      "body": "これはコーヒーです。あれはジュースです。コーヒーはジュースよりすきです。",
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+      },
+      "tasks": [
+        {
+          "id": "text.task.n5.d01.reading.01.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué bebida prefiere? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "コーヒーはジュースよりすきです。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: コーヒーはジュースよりすきです。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        },
+        {
+          "id": "text.task.n5.d01.reading.01.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué dos bebidas compara? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "コーヒーとジュースがあります。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: コーヒーとジュースがあります。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text.n5.d01.reading.02",
+      "kind": "reading",
+      "lessonId": "batch.n5.d01.l03",
+      "itemId": "pat.n5.d01.sokuon",
+      "genre": "menú breve",
+      "editorialIds": [
+        "N5.26.1"
+      ],
+      "body": "レストランでサラダをたべます。スープもたべます。ケーキはあとでたべます。",
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+      },
+      "tasks": [
+        {
+          "id": "text.task.n5.d01.reading.02.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué come? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "サラダとスープをたべます。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: サラダとスープをたべます。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        },
+        {
+          "id": "text.task.n5.d01.reading.02.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Cuándo come el pastel? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "ケーキはあとでたべます。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: ケーキはあとでたべます。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        }
+      ]
+    }
+  ]
+}

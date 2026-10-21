@@ -96,6 +96,22 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d02.g2.09.soba",
+      "form": "そば",
+      "reading": "そば",
+      "meaning": "cerca; junto a",
+      "meanings": [
+        "cerca; junto a"
+      ],
+      "context": "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1403830 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d02.place-demonstratives",
       "form": "ここ／そこ／あそこ／どこ",
       "reading": "ここそこあそこどこ",
@@ -688,6 +704,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d02.g2.09.soba.meaning.isolated",
+      "itemId": "word.n5.d02.g2.09.soba",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.09.soba.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de そば.",
+      "stimulus": "そば",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.09.soba.form.gloss",
+      "itemId": "word.n5.d02.g2.09.soba",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.09.soba.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cerca; junto a",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d02.place-demonstratives.guided",
       "itemId": "pat.n5.d02.place-demonstratives",
       "kind": "short-answer",
@@ -1264,6 +1310,52 @@
       }
     },
     {
+      "id": "obj.word.n5.d02.g2.09.soba.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.g2.09.soba",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.so antes de word.n5.d02.g2.09.soba."
+        },
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n5.d02.g2.09.soba."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.g2.09.soba.written-form-production",
+      "itemId": "word.n5.d02.g2.09.soba",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.g2.09.soba.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de そば antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d02.place-demonstratives.written-structure-retrieval",
       "itemId": "pat.n5.d02.place-demonstratives",
       "unitId": "ud.n5.d02.existence-location",
@@ -1571,7 +1663,8 @@
           "Fuente declarada para こちら; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para そちら; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para あちら; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para どちら; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para どちら; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para そば; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1647,11 +1740,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Forma cortés para señalar una dirección distante de ambos interlocutores.",
-          "Forma cortés para preguntar cuál de varias direcciones o lugares."
+          "Forma cortés para preguntar cuál de varias direcciones o lugares.",
+          "Término cotidiano del tema existencia, ubicación y objetos cercanos; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d02.achira",
-          "word.n5.d02.dochira"
+          "word.n5.d02.dochira",
+          "word.n5.d02.g2.09.soba"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d02.achira.lexical-meaning-retrieval",
@@ -1659,7 +1754,9 @@
           "obj.word.n5.d02.achira.listening-comprehension",
           "obj.word.n5.d02.dochira.lexical-meaning-retrieval",
           "obj.word.n5.d02.dochira.written-form-production",
-          "obj.word.n5.d02.dochira.listening-comprehension"
+          "obj.word.n5.d02.dochira.listening-comprehension",
+          "obj.word.n5.d02.g2.09.soba.lexical-meaning-retrieval",
+          "obj.word.n5.d02.g2.09.soba.written-form-production"
         ],
         "examples": [
           {
@@ -1678,6 +1775,16 @@
             "note": "por dónde / cuál dirección",
             "segments": [
               "どちら"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d02.g2.09.soba.1",
+            "itemId": "word.n5.d02.g2.09.soba",
+            "context": "そばです。",
+            "note": "Es cerca; junto a.",
+            "segments": [
+              "そば",
+              "です。"
             ]
           }
         ]

@@ -107,6 +107,22 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d06.g2.08.ototoi",
+      "form": "おととい",
+      "reading": "おととい",
+      "meaning": "anteayer",
+      "meanings": [
+        "anteayer"
+      ],
+      "context": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1576050 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d06.positive-frequency",
       "form": "よく／時々＋Vます",
       "reading": "よく ときどき うごきます",
@@ -806,6 +822,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d06.g2.08.ototoi.meaning.isolated",
+      "itemId": "word.n5.d06.g2.08.ototoi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.08.ototoi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de おととい.",
+      "stimulus": "おととい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.08.ototoi.form.gloss",
+      "itemId": "word.n5.d06.g2.08.ototoi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.08.ototoi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "anteayer",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d06.positive-frequency.guided",
       "itemId": "pat.n5.d06.positive-frequency",
       "kind": "short-answer",
@@ -911,6 +957,52 @@
       "acceptedAnswers": [
         "A veces escucho la radio."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d06.reading.02.1",
+      "itemId": "pat.n5.d06.positive-frequency",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d06.positive-frequency.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué tiene hoy? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "きょうはしゅくだいがあります。あしたはやすみです。せんしゅうもやすみでした。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "きょうはしゅくだいがあります。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: きょうはしゅくだいがあります。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d06.reading.02",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d06.reading.02.2",
+      "itemId": "pat.n5.d06.positive-frequency",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d06.positive-frequency.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Cuándo tiene descanso? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "きょうはしゅくだいがあります。あしたはやすみです。せんしゅうもやすみでした。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "あしたとせんしゅうはやすみです。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: あしたとせんしゅうはやすみです。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d06.reading.02",
       "payloadLoading": "deferred"
     },
     {
@@ -1508,6 +1600,58 @@
       }
     },
     {
+      "id": "obj.word.n5.d06.g2.08.ototoi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.g2.08.ototoi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d06.g2.08.ototoi."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d06.g2.08.ototoi."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d06.g2.08.ototoi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.08.ototoi.written-form-production",
+      "itemId": "word.n5.d06.g2.08.ototoi",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.g2.08.ototoi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de おととい antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d06.positive-frequency.written-structure-retrieval",
       "itemId": "pat.n5.d06.positive-frequency",
       "unitId": "ud.n5.d06.daily-routine-time",
@@ -1555,6 +1699,26 @@
       "review": {
         "status": "draft",
         "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d06.positive-frequency.inferential-comprehension",
+      "itemId": "pat.n5.d06.positive-frequency",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d06.positive-frequency.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar よく／時々＋Vます antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
       }
     },
     {
@@ -1665,7 +1829,8 @@
           "Fuente declarada para 雨; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 時々; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para よく; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 全然; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 全然; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para おととい; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1746,11 +1911,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Se limita al sentido adverbial de frecuencia; otros sentidos de よく dependen del contexto.",
-          "En este nivel se presenta junto a una negación para expresar ausencia total; otros usos enfáticos requieren contexto."
+          "En este nivel se presenta junto a una negación para expresar ausencia total; otros usos enfáticos requieren contexto.",
+          "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d06.yoku",
-          "word.n5.d06.zenzen"
+          "word.n5.d06.zenzen",
+          "word.n5.d06.g2.08.ototoi"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d06.yoku.lexical-meaning-retrieval",
@@ -1758,7 +1925,9 @@
           "obj.word.n5.d06.yoku.listening-comprehension",
           "obj.word.n5.d06.zenzen.lexical-meaning-retrieval",
           "obj.word.n5.d06.zenzen.written-form-production",
-          "obj.word.n5.d06.zenzen.listening-comprehension"
+          "obj.word.n5.d06.zenzen.listening-comprehension",
+          "obj.word.n5.d06.g2.08.ototoi.lexical-meaning-retrieval",
+          "obj.word.n5.d06.g2.08.ototoi.written-form-production"
         ],
         "examples": [
           {
@@ -1780,6 +1949,16 @@
               "日曜日",
               "は全然働きません。"
             ]
+          },
+          {
+            "id": "ex.word.n5.d06.g2.08.ototoi.1",
+            "itemId": "word.n5.d06.g2.08.ototoi",
+            "context": "おとといです。",
+            "note": "Es anteayer.",
+            "segments": [
+              "おととい",
+              "です。"
+            ]
           }
         ]
       },
@@ -1796,7 +1975,8 @@
           "pat.n5.d06.positive-frequency"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d06.positive-frequency.written-structure-retrieval"
+          "obj.pat.n5.d06.positive-frequency.written-structure-retrieval",
+          "obj.pat.n5.d06.positive-frequency.inferential-comprehension"
         ],
         "examples": [
           {

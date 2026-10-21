@@ -114,8 +114,7 @@ function eligibilityForObjectives(objectiveIds: string[], session: Session, opti
 }
 
 /** Evalúa una única tarea futura; habilita colas parciales sin atribuir al resto de una lección sus bases. */
-export function eligibilityForTask(task: Task, session: Session, options: CourseAccess, localIntroducedObjectiveIds: readonly string[] = []): LessonEligibility {
-  const result = eligibilityForObjectives([task.objectiveId], session, options, task.mode === 'review', localIntroducedObjectiveIds);
+function applyTaskAvailability(task: Task, result: LessonEligibility, options: CourseAccess): LessonEligibility {
   if (objectiveById.get(task.objectiveId)?.dimension !== 'listening-comprehension') return result;
   const audioRefs = task.textRef ? textAudioRefsFor(task.textRef) : task.audioRef ? [task.audioRef] : [];
   const media = audioRefs.map(audioRef => listeningPracticeUsable(audioRef, options.access));
@@ -126,6 +125,11 @@ export function eligibilityForTask(task: Task, session: Session, options: Course
     eligible: false,
     reasons: unique([...result.reasons, `Escucha bloqueada: ${reasons.join('; ') || 'el pasaje no tiene audio declarado.'}`]),
   };
+}
+
+export function eligibilityForTask(task: Task, session: Session, options: CourseAccess, localIntroducedObjectiveIds: readonly string[] = []): LessonEligibility {
+  const result = eligibilityForObjectives([task.objectiveId], session, options, task.mode === 'review', localIntroducedObjectiveIds);
+  return applyTaskAvailability(task, result, options);
 }
 
 /** Una lección se ofrece como un todo solo cuando cada tarea que renderiza satisface sus requisitos. */
@@ -147,7 +151,16 @@ export function eligibilityForActiveLesson(session:Session,options:CourseAccess)
 
 function assessLesson(lesson:typeof lessons[number],session:Session,options:CourseAccess):LessonEligibility {
   const localIntroducedObjectiveIds = lesson.review ? [] : lesson.introducedObjectiveIds;
-  const taskResults = lesson.tasks.map(task => eligibilityForTask(task, session, options, localIntroducedObjectiveIds));
+  const objectiveEligibility = new Map<string, LessonEligibility>();
+  const taskResults = lesson.tasks.map(task => {
+    const key = `${task.objectiveId}\u0000${task.mode === 'review'}`;
+    let result = objectiveEligibility.get(key);
+    if (!result) {
+      result = eligibilityForObjectives([task.objectiveId], session, options, task.mode === 'review', localIntroducedObjectiveIds);
+      objectiveEligibility.set(key, result);
+    }
+    return applyTaskAvailability(task, result, options);
+  });
   const missingPrerequisites = taskResults.flatMap(result => result.missingPrerequisites);
   const uniqueMissing = [...new Map(missingPrerequisites.map(requirement => [`${requirement.objectiveId}:${requirement.modality}:${requirement.reason}`, requirement])).values()];
   const targetIds = unique(lesson.tasks.map(task => task.objectiveId));

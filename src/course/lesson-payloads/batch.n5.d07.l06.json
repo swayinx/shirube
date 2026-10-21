@@ -102,6 +102,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d07.g2.04.futsuu",
+      "form": "普通",
+      "reading": "ふつう",
+      "meaning": "tren local; normal",
+      "meanings": [
+        "tren local; normal"
+      ],
+      "forms": [
+        "ふつう"
+      ],
+      "context": "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1497190 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d07.action-place-de-location-ni",
       "form": "Lugar de acción で／ubicación に",
       "reading": "えきでちずをみます",
@@ -669,6 +688,36 @@
       "acceptedAnswers": [
         "Giro aquí."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.g2.04.futsuu.meaning.isolated",
+      "itemId": "word.n5.d07.g2.04.futsuu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.g2.04.futsuu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 普通.",
+      "stimulus": "普通",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.g2.04.futsuu.form.gloss",
+      "itemId": "word.n5.d07.g2.04.futsuu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.g2.04.futsuu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "tren local; normal",
       "payloadLoading": "deferred"
     },
     {
@@ -1328,6 +1377,58 @@
       }
     },
     {
+      "id": "obj.word.n5.d07.g2.04.futsuu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.g2.04.futsuu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.fu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.fu antes de word.n5.d07.g2.04.futsuu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d07.g2.04.futsuu."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d07.g2.04.futsuu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.g2.04.futsuu.written-form-production",
+      "itemId": "word.n5.d07.g2.04.futsuu",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.g2.04.futsuu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 普通 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d07.action-place-de-location-ni.written-structure-retrieval",
       "itemId": "pat.n5.d07.action-place-de-location-ni",
       "unitId": "ud.n5.d07.movement-stations",
@@ -1511,7 +1612,8 @@
           "Fuente declarada para 地図; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 交差点; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 信号; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 曲がる; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 曲がる; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 普通; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1594,11 +1696,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "En esta unidad se prioriza el sentido de semáforo vial.",
-          "Cambiar de dirección en un cruce o al seguir una ruta."
+          "Cambiar de dirección en un cruce o al seguir una ruta.",
+          "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d07.shingou",
-          "word.n5.d07.magaru"
+          "word.n5.d07.magaru",
+          "word.n5.d07.g2.04.futsuu"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d07.shingou.lexical-meaning-retrieval",
@@ -1606,7 +1710,9 @@
           "obj.word.n5.d07.shingou.listening-comprehension",
           "obj.word.n5.d07.magaru.lexical-meaning-retrieval",
           "obj.word.n5.d07.magaru.written-form-production",
-          "obj.word.n5.d07.magaru.listening-comprehension"
+          "obj.word.n5.d07.magaru.listening-comprehension",
+          "obj.word.n5.d07.g2.04.futsuu.lexical-meaning-retrieval",
+          "obj.word.n5.d07.g2.04.futsuu.written-form-production"
         ],
         "examples": [
           {
@@ -1629,6 +1735,16 @@
               "ここ",
               "で",
               "曲がります。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d07.g2.04.futsuu.1",
+            "itemId": "word.n5.d07.g2.04.futsuu",
+            "context": "普通です。",
+            "note": "Es tren local; normal.",
+            "segments": [
+              "普通",
+              "です。"
             ]
           }
         ]

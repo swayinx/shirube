@@ -105,6 +105,22 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d06.g2.07.asatte",
+      "form": "あさって",
+      "reading": "あさって",
+      "meaning": "pasado mañana",
+      "meanings": [
+        "pasado mañana"
+      ],
+      "context": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1584640 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -667,6 +683,36 @@
         "Descanso los domingos."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.07.asatte.meaning.isolated",
+      "itemId": "word.n5.d06.g2.07.asatte",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.07.asatte.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de あさって.",
+      "stimulus": "あさって",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d06.g2.07.asatte.form.gloss",
+      "itemId": "word.n5.d06.g2.07.asatte",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d06.g2.07.asatte.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "pasado mañana",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1065,6 +1111,64 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.07.asatte.lexical-meaning-retrieval",
+      "itemId": "word.n5.d06.g2.07.asatte",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d06.g2.07.asatte."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d06.g2.07.asatte."
+        },
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n5.d06.g2.07.asatte."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n5.d06.g2.07.asatte."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d06.g2.07.asatte.written-form-production",
+      "itemId": "word.n5.d06.g2.07.asatte",
+      "unitId": "ud.n5.d06.daily-routine-time",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d06.g2.07.asatte.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de あさって antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1084,7 +1188,8 @@
           "Fuente declarada para 働く; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 見る; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 使う; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 休む; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 休む; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para あさって; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1150,11 +1255,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Verbo godan para utilizar una herramienta u objeto.",
-          "Verbo godan de descanso o ausencia; se diferencia del sustantivo 休み."
+          "Verbo godan de descanso o ausencia; se diferencia del sustantivo 休み.",
+          "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d06.tsukau",
-          "word.n5.d06.yasumu"
+          "word.n5.d06.yasumu",
+          "word.n5.d06.g2.07.asatte"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d06.tsukau.lexical-meaning-retrieval",
@@ -1162,7 +1269,9 @@
           "obj.word.n5.d06.tsukau.listening-comprehension",
           "obj.word.n5.d06.yasumu.lexical-meaning-retrieval",
           "obj.word.n5.d06.yasumu.written-form-production",
-          "obj.word.n5.d06.yasumu.listening-comprehension"
+          "obj.word.n5.d06.yasumu.listening-comprehension",
+          "obj.word.n5.d06.g2.07.asatte.lexical-meaning-retrieval",
+          "obj.word.n5.d06.g2.07.asatte.written-form-production"
         ],
         "examples": [
           {
@@ -1182,6 +1291,16 @@
             "segments": [
               "日曜日",
               "は休みます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d06.g2.07.asatte.1",
+            "itemId": "word.n5.d06.g2.07.asatte",
+            "context": "あさってです。",
+            "note": "Es pasado mañana.",
+            "segments": [
+              "あさって",
+              "です。"
             ]
           }
         ]

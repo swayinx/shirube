@@ -87,6 +87,38 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d01.g2.01.koohii",
+      "form": "コーヒー",
+      "reading": "コーヒー",
+      "meaning": "café",
+      "meanings": [
+        "café"
+      ],
+      "context": "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1049180 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.g2.08.nekutai",
+      "form": "ネクタイ",
+      "reading": "ネクタイ",
+      "meaning": "corbata",
+      "meanings": [
+        "corbata"
+      ],
+      "context": "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1092820 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d01.nasal-n",
       "form": "カタカナ語の撥音「ン」",
       "reading": "かたかなごのはつおん",
@@ -657,6 +689,66 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d01.g2.01.koohii.meaning.isolated",
+      "itemId": "word.n5.d01.g2.01.koohii",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.01.koohii.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de コーヒー.",
+      "stimulus": "コーヒー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.01.koohii.form.gloss",
+      "itemId": "word.n5.d01.g2.01.koohii",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.01.koohii.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "café",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.08.nekutai.meaning.isolated",
+      "itemId": "word.n5.d01.g2.08.nekutai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.08.nekutai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ネクタイ.",
+      "stimulus": "ネクタイ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.08.nekutai.form.gloss",
+      "itemId": "word.n5.d01.g2.08.nekutai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.08.nekutai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "corbata",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d01.nasal-n.guided",
       "itemId": "pat.n5.d01.nasal-n",
       "kind": "short-answer",
@@ -1145,6 +1237,116 @@
       }
     },
     {
+      "id": "obj.word.n5.d01.g2.01.koohii.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.g2.01.koohii",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ko antes de word.n5.d01.g2.01.koohii."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.hi antes de word.n5.d01.g2.01.koohii."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.g2.01.koohii."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.01.koohii.written-form-production",
+      "itemId": "word.n5.d01.g2.01.koohii",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.g2.01.koohii.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de コーヒー antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.08.nekutai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.g2.08.nekutai",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ne antes de word.n5.d01.g2.08.nekutai."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ku antes de word.n5.d01.g2.08.nekutai."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ta antes de word.n5.d01.g2.08.nekutai."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.i antes de word.n5.d01.g2.08.nekutai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.08.nekutai.written-form-production",
+      "itemId": "word.n5.d01.g2.08.nekutai",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.g2.08.nekutai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ネクタイ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d01.nasal-n.written-structure-retrieval",
       "itemId": "pat.n5.d01.nasal-n",
       "unitId": "ud.n5.d01.katakana-usos",
@@ -1208,7 +1410,9 @@
           "Fuente declarada para シャワー; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para ベッド; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para アパート; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para カーテン; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para カーテン; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para コーヒー; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ネクタイ; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1229,12 +1433,14 @@
         "paragraphs": [
           "aparato que acondiciona el aire de una habitación.",
           "instalación de baño por la que sale agua en forma de chorro.",
-          "mueble para dormir."
+          "mueble para dormir.",
+          "vivienda en un edificio de apartamentos."
         ],
         "itemIds": [
           "word.n5.d01.eakon",
           "word.n5.d01.shawaa",
-          "word.n5.d01.beddo"
+          "word.n5.d01.beddo",
+          "word.n5.d01.apaato"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d01.eakon.lexical-meaning-retrieval",
@@ -1245,7 +1451,10 @@
           "obj.word.n5.d01.shawaa.listening-comprehension",
           "obj.word.n5.d01.beddo.lexical-meaning-retrieval",
           "obj.word.n5.d01.beddo.written-form-production",
-          "obj.word.n5.d01.beddo.listening-comprehension"
+          "obj.word.n5.d01.beddo.listening-comprehension",
+          "obj.word.n5.d01.apaato.lexical-meaning-retrieval",
+          "obj.word.n5.d01.apaato.written-form-production",
+          "obj.word.n5.d01.apaato.listening-comprehension"
         ],
         "examples": [
           {
@@ -1277,30 +1486,7 @@
               "ベッド",
               "です。"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d01.l04.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "vivienda en un edificio de apartamentos.",
-          "pieza de tela que cubre una ventana."
-        ],
-        "itemIds": [
-          "word.n5.d01.apaato",
-          "word.n5.d01.kaaten"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d01.apaato.lexical-meaning-retrieval",
-          "obj.word.n5.d01.apaato.written-form-production",
-          "obj.word.n5.d01.apaato.listening-comprehension",
-          "obj.word.n5.d01.kaaten.lexical-meaning-retrieval",
-          "obj.word.n5.d01.kaaten.written-form-production",
-          "obj.word.n5.d01.kaaten.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d01.apaato.1",
             "itemId": "word.n5.d01.apaato",
@@ -1310,7 +1496,33 @@
               "アパート",
               "です。"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d01.l04.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "pieza de tela que cubre una ventana.",
+          "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d01.kaaten",
+          "word.n5.d01.g2.01.koohii",
+          "word.n5.d01.g2.08.nekutai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d01.kaaten.lexical-meaning-retrieval",
+          "obj.word.n5.d01.kaaten.written-form-production",
+          "obj.word.n5.d01.kaaten.listening-comprehension",
+          "obj.word.n5.d01.g2.01.koohii.lexical-meaning-retrieval",
+          "obj.word.n5.d01.g2.01.koohii.written-form-production",
+          "obj.word.n5.d01.g2.08.nekutai.lexical-meaning-retrieval",
+          "obj.word.n5.d01.g2.08.nekutai.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d01.kaaten.1",
             "itemId": "word.n5.d01.kaaten",
@@ -1318,6 +1530,26 @@
             "note": "Es cortina.",
             "segments": [
               "カーテン",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.g2.01.koohii.1",
+            "itemId": "word.n5.d01.g2.01.koohii",
+            "context": "コーヒーです。",
+            "note": "Es café.",
+            "segments": [
+              "コーヒー",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.g2.08.nekutai.1",
+            "itemId": "word.n5.d01.g2.08.nekutai",
+            "context": "ネクタイです。",
+            "note": "Es corbata.",
+            "segments": [
+              "ネクタイ",
               "です。"
             ]
           }

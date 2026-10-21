@@ -102,6 +102,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d07.g2.02.hodou",
+      "form": "歩道",
+      "reading": "ほどう",
+      "meaning": "acera",
+      "meanings": [
+        "acera"
+      ],
+      "forms": [
+        "ほどう"
+      ],
+      "context": "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1514420 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d07.transport-de",
       "form": "Medio de transporte で 行きます",
       "reading": "でんしゃでいきます",
@@ -726,6 +745,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d07.g2.02.hodou.meaning.isolated",
+      "itemId": "word.n5.d07.g2.02.hodou",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.g2.02.hodou.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 歩道.",
+      "stimulus": "歩道",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.g2.02.hodou.form.gloss",
+      "itemId": "word.n5.d07.g2.02.hodou",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d07.g2.02.hodou.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "acera",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d07.transport-de.guided",
       "itemId": "pat.n5.d07.transport-de",
       "kind": "short-answer",
@@ -831,6 +880,52 @@
       "acceptedAnswers": [
         "Voy a la escuela en metro."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d07.reading.02.1",
+      "itemId": "pat.n5.d07.transport-de",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.transport-de.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Dónde baja? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "ちかてつにのります。つぎのえきでおります。えきまえでともだちにあいます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "ちかてつにのって、つぎのえきでおります。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: ちかてつにのって、つぎのえきでおります。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d07.reading.02",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d07.reading.02.2",
+      "itemId": "pat.n5.d07.transport-de",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d07.transport-de.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿A quién encuentra y dónde? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "ちかてつにのります。つぎのえきでおります。えきまえでともだちにあいます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "えきまえでともだちにあいます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: えきまえでともだちにあいます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d07.reading.02",
       "payloadLoading": "deferred"
     }
   ],
@@ -1540,6 +1635,58 @@
       }
     },
     {
+      "id": "obj.word.n5.d07.g2.02.hodou.lexical-meaning-retrieval",
+      "itemId": "word.n5.d07.g2.02.hodou",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de word.n5.d07.g2.02.hodou."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d07.g2.02.hodou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d07.g2.02.hodou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d07.g2.02.hodou.written-form-production",
+      "itemId": "word.n5.d07.g2.02.hodou",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d07.g2.02.hodou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 歩道 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d07.transport-de.written-structure-retrieval",
       "itemId": "pat.n5.d07.transport-de",
       "unitId": "ud.n5.d07.movement-stations",
@@ -1680,6 +1827,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d07.transport-de.inferential-comprehension",
+      "itemId": "pat.n5.d07.transport-de",
+      "unitId": "ud.n5.d07.movement-stations",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d07.transport-de.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Medio de transporte で 行きます antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d07.transport-de.listening-comprehension",
       "itemId": "pat.n5.d07.transport-de",
       "unitId": "ud.n5.d07.movement-stations",
@@ -1717,7 +1884,8 @@
           "Fuente declarada para 地下鉄; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 新幹線; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 空港; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 料金; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 料金; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 歩道; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1804,11 +1972,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Instalación de salida y llegada de vuelos.",
-          "Precio que se paga por un servicio o trayecto."
+          "Precio que se paga por un servicio o trayecto.",
+          "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d07.kuukou",
-          "word.n5.d07.ryoukin"
+          "word.n5.d07.ryoukin",
+          "word.n5.d07.g2.02.hodou"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d07.kuukou.lexical-meaning-retrieval",
@@ -1816,7 +1986,9 @@
           "obj.word.n5.d07.kuukou.listening-comprehension",
           "obj.word.n5.d07.ryoukin.lexical-meaning-retrieval",
           "obj.word.n5.d07.ryoukin.written-form-production",
-          "obj.word.n5.d07.ryoukin.listening-comprehension"
+          "obj.word.n5.d07.ryoukin.listening-comprehension",
+          "obj.word.n5.d07.g2.02.hodou.lexical-meaning-retrieval",
+          "obj.word.n5.d07.g2.02.hodou.written-form-production"
         ],
         "examples": [
           {
@@ -1841,6 +2013,16 @@
               "高い",
               "です。"
             ]
+          },
+          {
+            "id": "ex.word.n5.d07.g2.02.hodou.1",
+            "itemId": "word.n5.d07.g2.02.hodou",
+            "context": "歩道です。",
+            "note": "Es acera.",
+            "segments": [
+              "歩道",
+              "です。"
+            ]
           }
         ]
       },
@@ -1857,7 +2039,8 @@
           "pat.n5.d07.transport-de"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d07.transport-de.written-structure-retrieval"
+          "obj.pat.n5.d07.transport-de.written-structure-retrieval",
+          "obj.pat.n5.d07.transport-de.inferential-comprehension"
         ],
         "examples": [
           {

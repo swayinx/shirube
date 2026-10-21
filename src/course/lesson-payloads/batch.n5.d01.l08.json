@@ -85,6 +85,22 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.g2.05.kamera",
+      "form": "カメラ",
+      "reading": "カメラ",
+      "meaning": "cámara",
+      "meanings": [
+        "cámara"
+      ],
+      "context": "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1038350 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -642,6 +658,36 @@
         "Es horno."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.05.kamera.meaning.isolated",
+      "itemId": "word.n5.d01.g2.05.kamera",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.05.kamera.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de カメラ.",
+      "stimulus": "カメラ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.05.kamera.form.gloss",
+      "itemId": "word.n5.d01.g2.05.kamera",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.05.kamera.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cámara",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1016,6 +1062,58 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.05.kamera.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.g2.05.kamera",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ka antes de word.n5.d01.g2.05.kamera."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.me antes de word.n5.d01.g2.05.kamera."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ra antes de word.n5.d01.g2.05.kamera."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.05.kamera.written-form-production",
+      "itemId": "word.n5.d01.g2.05.kamera",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.g2.05.kamera.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de カメラ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1035,7 +1133,8 @@
           "Fuente declarada para コップ; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para ナイフ; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para スプーン; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para オーブン; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para オーブン; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para カメラ; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1104,11 +1203,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "utensilio cóncavo para comer o servir.",
-          "aparato cerrado para cocinar con calor."
+          "aparato cerrado para cocinar con calor.",
+          "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d01.supuun",
-          "word.n5.d01.oobun"
+          "word.n5.d01.oobun",
+          "word.n5.d01.g2.05.kamera"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d01.supuun.lexical-meaning-retrieval",
@@ -1116,7 +1217,9 @@
           "obj.word.n5.d01.supuun.listening-comprehension",
           "obj.word.n5.d01.oobun.lexical-meaning-retrieval",
           "obj.word.n5.d01.oobun.written-form-production",
-          "obj.word.n5.d01.oobun.listening-comprehension"
+          "obj.word.n5.d01.oobun.listening-comprehension",
+          "obj.word.n5.d01.g2.05.kamera.lexical-meaning-retrieval",
+          "obj.word.n5.d01.g2.05.kamera.written-form-production"
         ],
         "examples": [
           {
@@ -1136,6 +1239,16 @@
             "note": "Es horno.",
             "segments": [
               "オーブン",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.g2.05.kamera.1",
+            "itemId": "word.n5.d01.g2.05.kamera",
+            "context": "カメラです。",
+            "note": "Es cámara.",
+            "segments": [
+              "カメラ",
               "です。"
             ]
           }

@@ -102,6 +102,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d09.g2.06.watasu",
+      "form": "渡す",
+      "reading": "わたす",
+      "meaning": "entregar; pasar",
+      "meanings": [
+        "entregar; pasar"
+      ],
+      "forms": [
+        "わたす"
+      ],
+      "context": "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1444610 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d09.u-tsu-ru-te",
       "form": "Verbos en う・つ・る: 〜って",
       "reading": "もって",
@@ -672,6 +691,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d09.g2.06.watasu.meaning.isolated",
+      "itemId": "word.n5.d09.g2.06.watasu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.06.watasu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 渡す.",
+      "stimulus": "渡す",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.g2.06.watasu.form.gloss",
+      "itemId": "word.n5.d09.g2.06.watasu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.06.watasu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "entregar; pasar",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d09.u-tsu-ru-te.guided",
       "itemId": "pat.n5.d09.u-tsu-ru-te",
       "kind": "short-answer",
@@ -777,6 +826,52 @@
       "acceptedAnswers": [
         "Forma て de 座る."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d09.reading.01.1",
+      "itemId": "pat.n5.d09.u-tsu-ru-te",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.u-tsu-ru-te.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué hace con la ventana? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "まどをあけます。ほんをつくえにおきます。へやをそうじします。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "まどをあけます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: まどをあけます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d09.reading.01",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d09.reading.01.2",
+      "itemId": "pat.n5.d09.u-tsu-ru-te",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d09.u-tsu-ru-te.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué acciones realiza después? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "まどをあけます。ほんをつくえにおきます。へやをそうじします。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "ほんをつくえにおいて、へやをそうじします。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: ほんをつくえにおいて、へやをそうじします。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d09.reading.01",
       "payloadLoading": "deferred"
     }
   ],
@@ -1310,6 +1405,58 @@
       }
     },
     {
+      "id": "obj.word.n5.d09.g2.06.watasu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.g2.06.watasu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wa antes de word.n5.d09.g2.06.watasu."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d09.g2.06.watasu."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.g2.06.watasu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.g2.06.watasu.written-form-production",
+      "itemId": "word.n5.d09.g2.06.watasu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.g2.06.watasu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 渡す antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d09.u-tsu-ru-te.written-structure-retrieval",
       "itemId": "pat.n5.d09.u-tsu-ru-te",
       "unitId": "ud.n5.d09.te-form",
@@ -1378,6 +1525,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d09.u-tsu-ru-te.inferential-comprehension",
+      "itemId": "pat.n5.d09.u-tsu-ru-te",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d09.u-tsu-ru-te.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Verbos en う・つ・る: 〜って antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d09.u-tsu-ru-te.listening-comprehension",
       "itemId": "pat.n5.d09.u-tsu-ru-te",
       "unitId": "ud.n5.d09.te-form",
@@ -1415,7 +1582,8 @@
           "Fuente declarada para 取る; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 持つ; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 立つ; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 座る; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 座る; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 渡す; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1495,11 +1663,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
-          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos."
+          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+          "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d09.tatsu",
-          "word.n5.d09.suwaru"
+          "word.n5.d09.suwaru",
+          "word.n5.d09.g2.06.watasu"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d09.tatsu.lexical-meaning-retrieval",
@@ -1507,7 +1677,9 @@
           "obj.word.n5.d09.tatsu.listening-comprehension",
           "obj.word.n5.d09.suwaru.lexical-meaning-retrieval",
           "obj.word.n5.d09.suwaru.written-form-production",
-          "obj.word.n5.d09.suwaru.listening-comprehension"
+          "obj.word.n5.d09.suwaru.listening-comprehension",
+          "obj.word.n5.d09.g2.06.watasu.lexical-meaning-retrieval",
+          "obj.word.n5.d09.g2.06.watasu.written-form-production"
         ],
         "examples": [
           {
@@ -1531,6 +1703,15 @@
               "に",
               "座ります。"
             ]
+          },
+          {
+            "id": "ex.word.n5.d09.g2.06.watasu.1",
+            "itemId": "word.n5.d09.g2.06.watasu",
+            "context": "わたします。",
+            "note": "Forma cortés no pasada de entregar; pasar.",
+            "segments": [
+              "わたします。"
+            ]
           }
         ]
       },
@@ -1547,7 +1728,8 @@
           "pat.n5.d09.u-tsu-ru-te"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d09.u-tsu-ru-te.written-structure-retrieval"
+          "obj.pat.n5.d09.u-tsu-ru-te.written-structure-retrieval",
+          "obj.pat.n5.d09.u-tsu-ru-te.inferential-comprehension"
         ],
         "examples": [
           {

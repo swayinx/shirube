@@ -100,6 +100,25 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d10.g2.04.gakki",
+      "form": "楽器",
+      "reading": "がっき",
+      "meaning": "instrumento musical",
+      "meanings": [
+        "instrumento musical"
+      ],
+      "forms": [
+        "がっき"
+      ],
+      "context": "Término cotidiano del tema gustos, preferencias, deseos y habilidades; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1207340 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -764,6 +783,36 @@
       "acceptedAnswers": [
         "Hay libros en la estantería."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.04.gakki.meaning.isolated",
+      "itemId": "word.n5.d10.g2.04.gakki",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.04.gakki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 楽器.",
+      "stimulus": "楽器",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.04.gakki.form.gloss",
+      "itemId": "word.n5.d10.g2.04.gakki",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.04.gakki.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "instrumento musical",
       "payloadLoading": "deferred"
     }
   ],
@@ -1497,6 +1546,58 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d10.g2.04.gakki.lexical-meaning-retrieval",
+      "itemId": "word.n5.d10.g2.04.gakki",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d10.g2.04.gakki."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d10.g2.04.gakki."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n5.d10.g2.04.gakki."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d10.g2.04.gakki.written-form-production",
+      "itemId": "word.n5.d10.g2.04.gakki",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d10.g2.04.gakki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 楽器 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1516,7 +1617,8 @@
           "Fuente declarada para 漫画; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 雑誌; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 小説; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 本棚; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 本棚; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 楽器; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1588,11 +1690,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
-          "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT."
+          "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
+          "Término cotidiano del tema gustos, preferencias, deseos y habilidades; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d10.shousetsu",
-          "word.n5.d10.hondana"
+          "word.n5.d10.hondana",
+          "word.n5.d10.g2.04.gakki"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d10.shousetsu.lexical-meaning-retrieval",
@@ -1602,7 +1706,9 @@
           "obj.word.n5.d10.hondana.lexical-meaning-retrieval",
           "obj.word.n5.d10.hondana.written-form-production",
           "obj.word.n5.d10.hondana.kana-structure-retrieval",
-          "obj.word.n5.d10.hondana.listening-comprehension"
+          "obj.word.n5.d10.hondana.listening-comprehension",
+          "obj.word.n5.d10.g2.04.gakki.lexical-meaning-retrieval",
+          "obj.word.n5.d10.g2.04.gakki.written-form-production"
         ],
         "examples": [
           {
@@ -1627,6 +1733,16 @@
               "本",
               "が",
               "あります。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d10.g2.04.gakki.1",
+            "itemId": "word.n5.d10.g2.04.gakki",
+            "context": "楽器です。",
+            "note": "Es instrumento musical.",
+            "segments": [
+              "楽器",
+              "です。"
             ]
           }
         ]

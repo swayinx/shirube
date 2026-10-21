@@ -1093,6 +1093,52 @@
         "¿Tienen onigiri?"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d05.reading.02.1",
+      "itemId": "pat.n5.d05.availability-question",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d05.availability-question.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué alimentos come? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "おにぎりとみそしるをたべます。やさいもたべます。おちゃをのみます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "おにぎりとみそしるとやさいをたべます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: おにぎりとみそしるとやさいをたべます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d05.reading.02",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d05.reading.02.2",
+      "itemId": "pat.n5.d05.availability-question",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d05.availability-question.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué bebe? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "おにぎりとみそしるをたべます。やさいもたべます。おちゃをのみます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "おちゃをのみます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: おちゃをのみます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d05.reading.02",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1717,6 +1763,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d05.availability-question.inferential-comprehension",
+      "itemId": "pat.n5.d05.availability-question",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d05.availability-question.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar N は ありますか antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d05.availability-question.listening-comprehension",
       "itemId": "pat.n5.d05.availability-question",
       "unitId": "ud.n5.d05.food-shopping-transaction",
@@ -1898,7 +1964,8 @@
           "pat.n5.d05.availability-question"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d05.availability-question.written-structure-retrieval"
+          "obj.pat.n5.d05.availability-question.written-structure-retrieval",
+          "obj.pat.n5.d05.availability-question.inferential-comprehension"
         ],
         "examples": [
           {

@@ -106,6 +106,41 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.g2.02.okaasan",
+      "form": "お母さん",
+      "reading": "おかあさん",
+      "meaning": "madre de otra persona",
+      "meanings": [
+        "madre de otra persona"
+      ],
+      "forms": [
+        "おかあさん"
+      ],
+      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1002650 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d03.g2.09.obaasan",
+      "form": "おばあさん",
+      "reading": "おばあさん",
+      "meaning": "abuela; señora mayor",
+      "meanings": [
+        "abuela; señora mayor"
+      ],
+      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1002330 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -885,6 +920,66 @@
         "persona de menor antigüedad"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.02.okaasan.meaning.isolated",
+      "itemId": "word.n5.d03.g2.02.okaasan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.02.okaasan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de お母さん.",
+      "stimulus": "お母さん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.02.okaasan.form.gloss",
+      "itemId": "word.n5.d03.g2.02.okaasan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.02.okaasan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "madre de otra persona",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.09.obaasan.meaning.isolated",
+      "itemId": "word.n5.d03.g2.09.obaasan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.09.obaasan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de おばあさん.",
+      "stimulus": "おばあさん",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d03.g2.09.obaasan.form.gloss",
+      "itemId": "word.n5.d03.g2.09.obaasan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.g2.09.obaasan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "abuela; señora mayor",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1405,6 +1500,134 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.02.okaasan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.g2.02.okaasan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d03.g2.02.okaasan."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d03.g2.02.okaasan."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d03.g2.02.okaasan."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d03.g2.02.okaasan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.g2.02.okaasan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.02.okaasan.written-form-production",
+      "itemId": "word.n5.d03.g2.02.okaasan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.g2.02.okaasan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de お母さん antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.09.obaasan.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.g2.09.obaasan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d03.g2.09.obaasan."
+        },
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n5.d03.g2.09.obaasan."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n5.d03.g2.09.obaasan."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d03.g2.09.obaasan."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d03.g2.09.obaasan."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.g2.09.obaasan.written-form-production",
+      "itemId": "word.n5.d03.g2.09.obaasan",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.g2.09.obaasan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de おばあさん antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1424,7 +1647,9 @@
           "Fuente declarada para 学生; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 生徒; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 先輩; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 後輩; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 後輩; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para お母さん; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para おばあさん; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1436,12 +1661,14 @@
         "paragraphs": [
           "先生 también funciona como tratamiento respetuoso; no equivale siempre a una profesión.",
           "La entrada consultada destaca el uso para estudiantes universitarios.",
-          "Se usa para alumnado escolar; se contrasta con 学生."
+          "Se usa para alumnado escolar; se contrasta con 学生.",
+          "Relación de antigüedad en un grupo; no indica necesariamente edad."
         ],
         "itemIds": [
           "word.n5.d03.sensei",
           "word.n5.d03.gakusei",
-          "word.n5.d03.seito"
+          "word.n5.d03.seito",
+          "word.n5.d03.senpai"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d03.sensei.lexical-meaning-retrieval",
@@ -1455,7 +1682,11 @@
           "obj.word.n5.d03.seito.lexical-meaning-retrieval",
           "obj.word.n5.d03.seito.written-form-production",
           "obj.word.n5.d03.seito.kana-structure-retrieval",
-          "obj.word.n5.d03.seito.listening-comprehension"
+          "obj.word.n5.d03.seito.listening-comprehension",
+          "obj.word.n5.d03.senpai.lexical-meaning-retrieval",
+          "obj.word.n5.d03.senpai.written-form-production",
+          "obj.word.n5.d03.senpai.kana-structure-retrieval",
+          "obj.word.n5.d03.senpai.listening-comprehension"
         ],
         "examples": [
           {
@@ -1484,31 +1715,7 @@
             "segments": [
               "生徒"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d03.l05.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Relación de antigüedad en un grupo; no indica necesariamente edad.",
-          "Relación de menor antigüedad en escuela o trabajo; no indica necesariamente edad."
-        ],
-        "itemIds": [
-          "word.n5.d03.senpai",
-          "word.n5.d03.kouhai"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d03.senpai.lexical-meaning-retrieval",
-          "obj.word.n5.d03.senpai.written-form-production",
-          "obj.word.n5.d03.senpai.kana-structure-retrieval",
-          "obj.word.n5.d03.senpai.listening-comprehension",
-          "obj.word.n5.d03.kouhai.lexical-meaning-retrieval",
-          "obj.word.n5.d03.kouhai.written-form-production",
-          "obj.word.n5.d03.kouhai.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d03.senpai.1",
             "itemId": "word.n5.d03.senpai",
@@ -1517,7 +1724,33 @@
             "segments": [
               "先輩"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d03.l05.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Relación de menor antigüedad en escuela o trabajo; no indica necesariamente edad.",
+          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d03.kouhai",
+          "word.n5.d03.g2.02.okaasan",
+          "word.n5.d03.g2.09.obaasan"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d03.kouhai.lexical-meaning-retrieval",
+          "obj.word.n5.d03.kouhai.written-form-production",
+          "obj.word.n5.d03.kouhai.listening-comprehension",
+          "obj.word.n5.d03.g2.02.okaasan.lexical-meaning-retrieval",
+          "obj.word.n5.d03.g2.02.okaasan.written-form-production",
+          "obj.word.n5.d03.g2.09.obaasan.lexical-meaning-retrieval",
+          "obj.word.n5.d03.g2.09.obaasan.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d03.kouhai.1",
             "itemId": "word.n5.d03.kouhai",
@@ -1525,6 +1758,26 @@
             "note": "persona de menor antigüedad",
             "segments": [
               "後輩"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.g2.02.okaasan.1",
+            "itemId": "word.n5.d03.g2.02.okaasan",
+            "context": "お母さんです。",
+            "note": "Es madre de otra persona.",
+            "segments": [
+              "お母さん",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d03.g2.09.obaasan.1",
+            "itemId": "word.n5.d03.g2.09.obaasan",
+            "context": "おばあさんです。",
+            "note": "Es abuela; señora mayor.",
+            "segments": [
+              "おばあさん",
+              "です。"
             ]
           }
         ]

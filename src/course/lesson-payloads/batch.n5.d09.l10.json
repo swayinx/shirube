@@ -7,6 +7,98 @@
   },
   "items": [
     {
+      "id": "word.n5.d09.g2.01.tsukeru",
+      "form": "つける",
+      "reading": "つける",
+      "meaning": "encender; poner",
+      "meanings": [
+        "encender; poner"
+      ],
+      "context": "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:2100600 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d09.g2.02.naraberu",
+      "form": "並べる",
+      "reading": "ならべる",
+      "meaning": "poner en fila",
+      "meanings": [
+        "poner en fila"
+      ],
+      "forms": [
+        "ならべる"
+      ],
+      "context": "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1508390 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d09.g2.03.oku",
+      "form": "置く",
+      "reading": "おく",
+      "meaning": "poner; dejar",
+      "meanings": [
+        "poner; dejar"
+      ],
+      "forms": [
+        "おく"
+      ],
+      "context": "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1421850 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d09.g2.04.migaku",
+      "form": "磨く",
+      "reading": "みがく",
+      "meaning": "pulir; cepillar",
+      "meanings": [
+        "pulir; cepillar"
+      ],
+      "forms": [
+        "みがく"
+      ],
+      "context": "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1523940 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d09.g2.05.isogu",
+      "form": "急ぐ",
+      "reading": "いそぐ",
+      "meaning": "darse prisa",
+      "meanings": [
+        "darse prisa"
+      ],
+      "forms": [
+        "いそぐ"
+      ],
+      "context": "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1228650 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d09.permission-introduction",
       "form": "Permiso 〜てもいいですか y prohibición 〜てはいけません",
       "reading": "ここでほんをよんでもいいですか",
@@ -21,6 +113,156 @@
     }
   ],
   "tasks": [
+    {
+      "id": "content.word.n5.d09.g2.01.tsukeru.meaning.isolated",
+      "itemId": "word.n5.d09.g2.01.tsukeru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.01.tsukeru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de つける.",
+      "stimulus": "つける",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.g2.01.tsukeru.form.gloss",
+      "itemId": "word.n5.d09.g2.01.tsukeru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.01.tsukeru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "encender; poner",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.g2.02.naraberu.meaning.isolated",
+      "itemId": "word.n5.d09.g2.02.naraberu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.02.naraberu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 並べる.",
+      "stimulus": "並べる",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.g2.02.naraberu.form.gloss",
+      "itemId": "word.n5.d09.g2.02.naraberu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.02.naraberu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "poner en fila",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.g2.03.oku.meaning.isolated",
+      "itemId": "word.n5.d09.g2.03.oku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.03.oku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 置く.",
+      "stimulus": "置く",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.g2.03.oku.form.gloss",
+      "itemId": "word.n5.d09.g2.03.oku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.03.oku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "poner; dejar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.g2.04.migaku.meaning.isolated",
+      "itemId": "word.n5.d09.g2.04.migaku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.04.migaku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 磨く.",
+      "stimulus": "磨く",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.g2.04.migaku.form.gloss",
+      "itemId": "word.n5.d09.g2.04.migaku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.04.migaku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "pulir; cepillar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.g2.05.isogu.meaning.isolated",
+      "itemId": "word.n5.d09.g2.05.isogu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.05.isogu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 急ぐ.",
+      "stimulus": "急ぐ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.g2.05.isogu.form.gloss",
+      "itemId": "word.n5.d09.g2.05.isogu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.05.isogu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "darse prisa",
+      "payloadLoading": "deferred"
+    },
     {
       "id": "drill.pat.n5.d09.permission-introduction.guided",
       "itemId": "pat.n5.d09.permission-introduction",
@@ -131,6 +373,266 @@
     }
   ],
   "objectives": [
+    {
+      "id": "obj.word.n5.d09.g2.01.tsukeru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.g2.01.tsukeru",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d09.g2.01.tsukeru."
+        },
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ke antes de word.n5.d09.g2.01.tsukeru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d09.g2.01.tsukeru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.g2.01.tsukeru.written-form-production",
+      "itemId": "word.n5.d09.g2.01.tsukeru",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.g2.01.tsukeru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de つける antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.g2.02.naraberu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.g2.02.naraberu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d09.g2.02.naraberu."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n5.d09.g2.02.naraberu."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.be antes de word.n5.d09.g2.02.naraberu."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d09.g2.02.naraberu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.g2.02.naraberu.written-form-production",
+      "itemId": "word.n5.d09.g2.02.naraberu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.g2.02.naraberu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 並べる antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.g2.03.oku.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.g2.03.oku",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d09.g2.03.oku."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d09.g2.03.oku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.g2.03.oku.written-form-production",
+      "itemId": "word.n5.d09.g2.03.oku",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.g2.03.oku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 置く antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.g2.04.migaku.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.g2.04.migaku",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d09.g2.04.migaku."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d09.g2.04.migaku."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d09.g2.04.migaku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.g2.04.migaku.written-form-production",
+      "itemId": "word.n5.d09.g2.04.migaku",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.g2.04.migaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 磨く antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.g2.05.isogu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.g2.05.isogu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d09.g2.05.isogu."
+        },
+        {
+          "objectiveId": "obj.kana.so.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.so antes de word.n5.d09.g2.05.isogu."
+        },
+        {
+          "objectiveId": "obj.kana.gu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gu antes de word.n5.d09.g2.05.isogu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.g2.05.isogu.written-form-production",
+      "itemId": "word.n5.d09.g2.05.isogu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.g2.05.isogu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 急ぐ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
     {
       "id": "obj.pat.n5.d09.permission-introduction.written-structure-retrieval",
       "itemId": "pat.n5.d09.permission-introduction",
@@ -300,6 +802,19 @@
     },
     "sourceRefs": [
       {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:2100600",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para つける; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 並べる; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 置く; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 磨く; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 急ぐ; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      },
+      {
         "id": "source.content.1c77981b2654",
         "title": "temario-02-n5-n4.md#N5-18",
         "url": "temario-02-n5-n4.md#N5-18",
@@ -310,6 +825,97 @@
       }
     ],
     "steps": [
+      {
+        "id": "teach.batch.n5.d09.l10.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d09.g2.01.tsukeru",
+          "word.n5.d09.g2.02.naraberu",
+          "word.n5.d09.g2.03.oku"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d09.g2.01.tsukeru.lexical-meaning-retrieval",
+          "obj.word.n5.d09.g2.01.tsukeru.written-form-production",
+          "obj.word.n5.d09.g2.02.naraberu.lexical-meaning-retrieval",
+          "obj.word.n5.d09.g2.02.naraberu.written-form-production",
+          "obj.word.n5.d09.g2.03.oku.lexical-meaning-retrieval",
+          "obj.word.n5.d09.g2.03.oku.written-form-production"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d09.g2.01.tsukeru.1",
+            "itemId": "word.n5.d09.g2.01.tsukeru",
+            "context": "つけます。",
+            "note": "Forma cortés no pasada de encender; poner.",
+            "segments": [
+              "つけます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d09.g2.02.naraberu.1",
+            "itemId": "word.n5.d09.g2.02.naraberu",
+            "context": "ならべます。",
+            "note": "Forma cortés no pasada de poner en fila.",
+            "segments": [
+              "ならべます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d09.g2.03.oku.1",
+            "itemId": "word.n5.d09.g2.03.oku",
+            "context": "おきます。",
+            "note": "Forma cortés no pasada de poner; dejar.",
+            "segments": [
+              "おきます。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d09.l10.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d09.g2.04.migaku",
+          "word.n5.d09.g2.05.isogu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d09.g2.04.migaku.lexical-meaning-retrieval",
+          "obj.word.n5.d09.g2.04.migaku.written-form-production",
+          "obj.word.n5.d09.g2.05.isogu.lexical-meaning-retrieval",
+          "obj.word.n5.d09.g2.05.isogu.written-form-production"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d09.g2.04.migaku.1",
+            "itemId": "word.n5.d09.g2.04.migaku",
+            "context": "みがきます。",
+            "note": "Forma cortés no pasada de pulir; cepillar.",
+            "segments": [
+              "みがきます。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d09.g2.05.isogu.1",
+            "itemId": "word.n5.d09.g2.05.isogu",
+            "context": "いそぎます。",
+            "note": "Forma cortés no pasada de darse prisa.",
+            "segments": [
+              "いそぎます。"
+            ]
+          }
+        ]
+      },
       {
         "id": "teach.batch.n5.d09.l10.grammar.pat.n5.d09.permission-introduction",
         "kind": "explanation",

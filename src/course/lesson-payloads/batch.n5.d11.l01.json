@@ -102,6 +102,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d11.g2.01.matsuri",
+      "form": "祭り",
+      "reading": "まつり",
+      "meaning": "festival",
+      "meanings": [
+        "festival"
+      ],
+      "forms": [
+        "まつり"
+      ],
+      "context": "Término cotidiano del tema invitaciones, propuestas y razones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1604130 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d11.invitation-masenka",
       "form": "Invitación cortés: 〜ませんか",
       "reading": "にちようびにともだちとえいがをみませんか",
@@ -672,6 +691,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d11.g2.01.matsuri.meaning.isolated",
+      "itemId": "word.n5.d11.g2.01.matsuri",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d11.g2.01.matsuri.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 祭り.",
+      "stimulus": "祭り",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d11.g2.01.matsuri.form.gloss",
+      "itemId": "word.n5.d11.g2.01.matsuri",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d11.g2.01.matsuri.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "festival",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d11.invitation-masenka.guided",
       "itemId": "pat.n5.d11.invitation-masenka",
       "kind": "short-answer",
@@ -777,6 +826,52 @@
       "acceptedAnswers": [
         "¿Comemos en casa el domingo?"
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d11.reading.01.1",
+      "itemId": "pat.n5.d11.invitation-masenka",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d11.invitation-masenka.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿A dónde invita? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "あしたこうえんへいきませんか。いっしょにさんぽしましょう。まつりもあります。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "あしたこうえんへいきませんか。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: あしたこうえんへいきませんか。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d11.reading.01",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d11.reading.01.2",
+      "itemId": "pat.n5.d11.invitation-masenka",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d11.invitation-masenka.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué actividades propone? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "あしたこうえんへいきませんか。いっしょにさんぽしましょう。まつりもあります。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "いっしょにさんぽして、まつりもみます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: いっしょにさんぽして、まつりもみます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d11.reading.01",
       "payloadLoading": "deferred"
     }
   ],
@@ -1544,6 +1639,58 @@
       }
     },
     {
+      "id": "obj.word.n5.d11.g2.01.matsuri.lexical-meaning-retrieval",
+      "itemId": "word.n5.d11.g2.01.matsuri",
+      "unitId": "ud.n5.d11.invites-reasons",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d11.g2.01.matsuri."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d11.g2.01.matsuri."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n5.d11.g2.01.matsuri."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d11.g2.01.matsuri.written-form-production",
+      "itemId": "word.n5.d11.g2.01.matsuri",
+      "unitId": "ud.n5.d11.invites-reasons",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d11.g2.01.matsuri.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 祭り antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d11.invitation-masenka.written-structure-retrieval",
       "itemId": "pat.n5.d11.invitation-masenka",
       "unitId": "ud.n5.d11.invites-reasons",
@@ -1756,6 +1903,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d11.invitation-masenka.inferential-comprehension",
+      "itemId": "pat.n5.d11.invitation-masenka",
+      "unitId": "ud.n5.d11.invites-reasons",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d11.invitation-masenka.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Invitación cortés: 〜ませんか antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d11.invitation-masenka.listening-comprehension",
       "itemId": "pat.n5.d11.invitation-masenka",
       "unitId": "ud.n5.d11.invites-reasons",
@@ -1793,7 +1960,8 @@
           "Fuente declarada para 招待; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 予定; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 約束; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 都合; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 都合; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 祭り; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1881,11 +2049,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT.",
-          "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT."
+          "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT.",
+          "Término cotidiano del tema invitaciones, propuestas y razones; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d11.yakusoku",
-          "word.n5.d11.tsugou"
+          "word.n5.d11.tsugou",
+          "word.n5.d11.g2.01.matsuri"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d11.yakusoku.lexical-meaning-retrieval",
@@ -1893,7 +2063,9 @@
           "obj.word.n5.d11.yakusoku.listening-comprehension",
           "obj.word.n5.d11.tsugou.lexical-meaning-retrieval",
           "obj.word.n5.d11.tsugou.written-form-production",
-          "obj.word.n5.d11.tsugou.listening-comprehension"
+          "obj.word.n5.d11.tsugou.listening-comprehension",
+          "obj.word.n5.d11.g2.01.matsuri.lexical-meaning-retrieval",
+          "obj.word.n5.d11.g2.01.matsuri.written-form-production"
         ],
         "examples": [
           {
@@ -1926,6 +2098,16 @@
               "が",
               "いいですか。"
             ]
+          },
+          {
+            "id": "ex.word.n5.d11.g2.01.matsuri.1",
+            "itemId": "word.n5.d11.g2.01.matsuri",
+            "context": "祭りです。",
+            "note": "Es festival.",
+            "segments": [
+              "祭り",
+              "です。"
+            ]
           }
         ]
       },
@@ -1942,7 +2124,8 @@
           "pat.n5.d11.invitation-masenka"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d11.invitation-masenka.written-structure-retrieval"
+          "obj.pat.n5.d11.invitation-masenka.written-structure-retrieval",
+          "obj.pat.n5.d11.invitation-masenka.inferential-comprehension"
         ],
         "examples": [
           {

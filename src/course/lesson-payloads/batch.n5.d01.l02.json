@@ -1021,6 +1021,52 @@
         "Es supermercado."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d01.reading.01.1",
+      "itemId": "pat.n5.d01.long-vowel",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.long-vowel.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué bebida prefiere? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "これはコーヒーです。あれはジュースです。コーヒーはジュースよりすきです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "コーヒーはジュースよりすきです。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: コーヒーはジュースよりすきです。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d01.reading.01",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d01.reading.01.2",
+      "itemId": "pat.n5.d01.long-vowel",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d01.long-vowel.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué dos bebidas compara? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "これはコーヒーです。あれはジュースです。コーヒーはジュースよりすきです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "コーヒーとジュースがあります。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: コーヒーとジュースがあります。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d01.reading.01",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1573,6 +1619,26 @@
       }
     },
     {
+      "id": "obj.pat.n5.d01.long-vowel.inferential-comprehension",
+      "itemId": "pat.n5.d01.long-vowel",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d01.long-vowel.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar カタカナ語の長音符「ー」 antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
       "id": "obj.pat.n5.d01.long-vowel.listening-comprehension",
       "itemId": "pat.n5.d01.long-vowel",
       "unitId": "ud.n5.d01.katakana-usos",
@@ -1763,7 +1829,8 @@
           "pat.n5.d01.long-vowel"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d01.long-vowel.written-structure-retrieval"
+          "obj.pat.n5.d01.long-vowel.written-structure-retrieval",
+          "obj.pat.n5.d01.long-vowel.inferential-comprehension"
         ],
         "examples": [
           {

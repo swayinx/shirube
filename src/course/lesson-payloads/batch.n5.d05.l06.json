@@ -118,6 +118,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d05.g2.09.tenpura",
+      "form": "天ぷら",
+      "reading": "てんぷら",
+      "meaning": "tempura",
+      "meanings": [
+        "tempura"
+      ],
+      "forms": [
+        "てんぷら"
+      ],
+      "context": "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1440590 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d05.polite-order",
       "form": "N を ください／お願いします",
       "reading": "めいしをください おねがいします",
@@ -852,6 +871,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d05.g2.09.tenpura.meaning.isolated",
+      "itemId": "word.n5.d05.g2.09.tenpura",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.09.tenpura.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 天ぷら.",
+      "stimulus": "天ぷら",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.g2.09.tenpura.form.gloss",
+      "itemId": "word.n5.d05.g2.09.tenpura",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.g2.09.tenpura.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "tempura",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d05.polite-order.guided",
       "itemId": "pat.n5.d05.polite-order",
       "kind": "short-answer",
@@ -975,6 +1024,52 @@
       "acceptedAnswers": [
         "La carta, por favor."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d05.reading.01.1",
+      "itemId": "pat.n5.d05.polite-order",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d05.polite-order.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué frutas compra? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "くだものやでりんごとみかんをかいます。いちごもかいます。ぎゅうにゅうもかいます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "りんごとみかんといちごをかいます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: りんごとみかんといちごをかいます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d05.reading.01",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d05.reading.01.2",
+      "itemId": "pat.n5.d05.polite-order",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d05.polite-order.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué compra además de fruta? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "くだものやでりんごとみかんをかいます。いちごもかいます。ぎゅうにゅうもかいます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "くだものとぎゅうにゅうをかいます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: くだものとぎゅうにゅうをかいます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d05.reading.01",
       "payloadLoading": "deferred"
     }
   ],
@@ -1418,6 +1513,64 @@
       }
     },
     {
+      "id": "obj.word.n5.d05.g2.09.tenpura.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.g2.09.tenpura",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n5.d05.g2.09.tenpura."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d05.g2.09.tenpura."
+        },
+        {
+          "objectiveId": "obj.kana.pu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pu antes de word.n5.d05.g2.09.tenpura."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n5.d05.g2.09.tenpura."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.g2.09.tenpura.written-form-production",
+      "itemId": "word.n5.d05.g2.09.tenpura",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.g2.09.tenpura.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 天ぷら antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d05.polite-order.written-structure-retrieval",
       "itemId": "pat.n5.d05.polite-order",
       "unitId": "ud.n5.d05.food-shopping-transaction",
@@ -1453,6 +1606,26 @@
       "review": {
         "status": "draft",
         "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d05.polite-order.inferential-comprehension",
+      "itemId": "pat.n5.d05.polite-order",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d05.polite-order.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar N を ください／お願いします antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
       }
     },
     {
@@ -1494,7 +1667,8 @@
           "Fuente declarada para メニュー; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 注文; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para おいしい; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 水; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 水; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 天ぷら; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1515,12 +1689,14 @@
         "paragraphs": [
           "Verbo para ingerir alimentos; se presenta en forma de diccionario.",
           "Verbo para beber o tomar una bebida; se presenta en forma de diccionario.",
-          "Lista de comidas y bebidas que se ofrecen; no es el pedido mismo."
+          "Lista de comidas y bebidas que se ofrecen; no es el pedido mismo.",
+          "Solicitud de un producto o comida; en una tienda también puede referirse a una orden de compra."
         ],
         "itemIds": [
           "word.n5.d05.taberu",
           "word.n5.d05.nomu",
-          "word.n5.d05.menuu"
+          "word.n5.d05.menuu",
+          "word.n5.d05.chuumon"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d05.taberu.lexical-meaning-retrieval",
@@ -1533,7 +1709,10 @@
           "obj.word.n5.d05.nomu.listening-comprehension",
           "obj.word.n5.d05.menuu.lexical-meaning-retrieval",
           "obj.word.n5.d05.menuu.written-form-production",
-          "obj.word.n5.d05.menuu.listening-comprehension"
+          "obj.word.n5.d05.menuu.listening-comprehension",
+          "obj.word.n5.d05.chuumon.lexical-meaning-retrieval",
+          "obj.word.n5.d05.chuumon.written-form-production",
+          "obj.word.n5.d05.chuumon.listening-comprehension"
         ],
         "examples": [
           {
@@ -1562,33 +1741,7 @@
             "segments": [
               "メニュー"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d05.l06.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Solicitud de un producto o comida; en una tienda también puede referirse a una orden de compra.",
-          "Valoración positiva del sabor; el juicio depende de quien come.",
-          "Bebida básica en pedidos y compras."
-        ],
-        "itemIds": [
-          "word.n5.d05.chuumon",
-          "word.n5.d04.oishii",
-          "word.n5.d05.mizu"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d05.chuumon.lexical-meaning-retrieval",
-          "obj.word.n5.d05.chuumon.written-form-production",
-          "obj.word.n5.d05.chuumon.listening-comprehension",
-          "obj.word.n5.d05.mizu.lexical-meaning-retrieval",
-          "obj.word.n5.d05.mizu.written-form-production",
-          "obj.word.n5.d05.mizu.kana-structure-retrieval",
-          "obj.word.n5.d05.mizu.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d05.chuumon.1",
             "itemId": "word.n5.d05.chuumon",
@@ -1597,7 +1750,32 @@
             "segments": [
               "注文"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d05.l06.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Valoración positiva del sabor; el juicio depende de quien come.",
+          "Bebida básica en pedidos y compras.",
+          "Término cotidiano del tema comida, compras y transacciones; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d04.oishii",
+          "word.n5.d05.mizu",
+          "word.n5.d05.g2.09.tenpura"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d05.mizu.lexical-meaning-retrieval",
+          "obj.word.n5.d05.mizu.written-form-production",
+          "obj.word.n5.d05.mizu.kana-structure-retrieval",
+          "obj.word.n5.d05.mizu.listening-comprehension",
+          "obj.word.n5.d05.g2.09.tenpura.lexical-meaning-retrieval",
+          "obj.word.n5.d05.g2.09.tenpura.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d05.oishii.1",
             "itemId": "word.n5.d04.oishii",
@@ -1616,6 +1794,16 @@
               "水",
               "です。"
             ]
+          },
+          {
+            "id": "ex.word.n5.d05.g2.09.tenpura.1",
+            "itemId": "word.n5.d05.g2.09.tenpura",
+            "context": "天ぷらです。",
+            "note": "Es tempura.",
+            "segments": [
+              "天ぷら",
+              "です。"
+            ]
           }
         ]
       },
@@ -1632,7 +1820,8 @@
           "pat.n5.d05.polite-order"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d05.polite-order.written-structure-retrieval"
+          "obj.pat.n5.d05.polite-order.written-structure-retrieval",
+          "obj.pat.n5.d05.polite-order.inferential-comprehension"
         ],
         "examples": [
           {

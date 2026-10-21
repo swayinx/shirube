@@ -7,6 +7,95 @@
   },
   "items": [
     {
+      "id": "word.n5.d12.g2.01.dotchi",
+      "form": "どっち",
+      "reading": "どっち",
+      "meaning": "cuál de los dos (informal)",
+      "meanings": [
+        "cuál de los dos (informal)"
+      ],
+      "context": "Término cotidiano del tema comparación, direcciones y lectura integrada; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1189360 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.g2.02.zutto",
+      "form": "ずっと",
+      "reading": "ずっと",
+      "meaning": "mucho más; continuamente",
+      "meanings": [
+        "mucho más; continuamente"
+      ],
+      "context": "Término cotidiano del tema comparación, direcciones y lectura integrada; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1006380 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.g2.03.hantai",
+      "form": "反対",
+      "reading": "はんたい",
+      "meaning": "opuesto/a; contrario/a",
+      "meanings": [
+        "opuesto/a; contrario/a"
+      ],
+      "forms": [
+        "はんたい"
+      ],
+      "context": "Término cotidiano del tema comparación, direcciones y lectura integrada; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1480670 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.g2.04.betsu",
+      "form": "別",
+      "reading": "べつ",
+      "meaning": "otro/a; diferente",
+      "meanings": [
+        "otro/a; diferente"
+      ],
+      "forms": [
+        "べつ"
+      ],
+      "context": "Término cotidiano del tema comparación, direcciones y lectura integrada; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1509430 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d12.g2.05.betsubetsu",
+      "form": "別々",
+      "reading": "べつべつ",
+      "meaning": "por separado",
+      "meanings": [
+        "por separado"
+      ],
+      "forms": [
+        "べつべつ"
+      ],
+      "context": "Término cotidiano del tema comparación, direcciones y lectura integrada; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1603290 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d12.integrated-reading-listening",
       "form": "Leer indicaciones y comparar un dato explícito",
       "reading": "えきまえのあんないじょでちずをもらいます",
@@ -21,6 +110,156 @@
     }
   ],
   "tasks": [
+    {
+      "id": "content.word.n5.d12.g2.01.dotchi.meaning.isolated",
+      "itemId": "word.n5.d12.g2.01.dotchi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.01.dotchi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de どっち.",
+      "stimulus": "どっち",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.g2.01.dotchi.form.gloss",
+      "itemId": "word.n5.d12.g2.01.dotchi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.01.dotchi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cuál de los dos (informal)",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.g2.02.zutto.meaning.isolated",
+      "itemId": "word.n5.d12.g2.02.zutto",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ずっと.",
+      "stimulus": "ずっと",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.g2.02.zutto.form.gloss",
+      "itemId": "word.n5.d12.g2.02.zutto",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.02.zutto.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "mucho más; continuamente",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.g2.03.hantai.meaning.isolated",
+      "itemId": "word.n5.d12.g2.03.hantai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.03.hantai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 反対.",
+      "stimulus": "反対",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.g2.03.hantai.form.gloss",
+      "itemId": "word.n5.d12.g2.03.hantai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.03.hantai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "opuesto/a; contrario/a",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.g2.04.betsu.meaning.isolated",
+      "itemId": "word.n5.d12.g2.04.betsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.04.betsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 別.",
+      "stimulus": "別",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.g2.04.betsu.form.gloss",
+      "itemId": "word.n5.d12.g2.04.betsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.04.betsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "otro/a; diferente",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.g2.05.betsubetsu.meaning.isolated",
+      "itemId": "word.n5.d12.g2.05.betsubetsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.05.betsubetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 別々.",
+      "stimulus": "別々",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d12.g2.05.betsubetsu.form.gloss",
+      "itemId": "word.n5.d12.g2.05.betsubetsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.05.betsubetsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "por separado",
+      "payloadLoading": "deferred"
+    },
     {
       "id": "drill.pat.n5.d12.integrated-reading-listening.guided",
       "itemId": "pat.n5.d12.integrated-reading-listening",
@@ -135,7 +374,7 @@
       "kind": "short-answer",
       "mode": "independent",
       "objectiveId": "obj.pat.n5.d12.integrated-reading-listening.listening-comprehension",
-      "audioRef": "audio.n5.d12.example.pattern.integrated-reading-listening.3",
+      "audioRef": "audio.n5.d12.text.directions.question-south",
       "responseSpec": {
         "language": "es",
         "system": "free-text",
@@ -143,7 +382,7 @@
       },
       "prompt": "Escucha la oración y escribe su significado en español.",
       "acceptedAnswers": [
-        "A: ¿Qué queda más cerca, la salida norte o la sur? B: La salida sur queda más cerca."
+        "¿Qué queda más cerca, la salida norte o la sur?"
       ],
       "payloadLoading": "deferred"
     },
@@ -153,7 +392,7 @@
       "kind": "short-answer",
       "mode": "independent",
       "objectiveId": "obj.pat.n5.d12.integrated-reading-listening.listening-comprehension",
-      "audioRef": "audio.n5.d12.example.pattern.integrated-reading-listening.4",
+      "audioRef": "audio.n5.d12.text.directions.answer-south",
       "responseSpec": {
         "language": "es",
         "system": "free-text",
@@ -161,7 +400,7 @@
       },
       "prompt": "Escucha la oración y escribe su significado en español.",
       "acceptedAnswers": [
-        "A: ¿La derecha y la izquierda son iguales? B: No, son distintas."
+        "La salida sur queda más cerca."
       ],
       "payloadLoading": "deferred"
     },
@@ -171,7 +410,7 @@
       "kind": "short-answer",
       "mode": "independent",
       "objectiveId": "obj.pat.n5.d12.integrated-reading-listening.listening-comprehension",
-      "audioRef": "audio.n5.d12.example.pattern.integrated-reading-listening.5",
+      "audioRef": "audio.n5.d12.example.pattern.integrated-reading-listening.answer-north",
       "responseSpec": {
         "language": "es",
         "system": "free-text",
@@ -179,7 +418,7 @@
       },
       "prompt": "Escucha la oración y escribe su significado en español.",
       "acceptedAnswers": [
-        "A: ¿Cuál de estos dos caminos queda más cerca de la estación? B: El camino del norte queda más cerca."
+        "El camino del norte queda más cerca."
       ],
       "payloadLoading": "deferred"
     },
@@ -268,9 +507,282 @@
       ],
       "textRef": "text.n5.d12.directions-dialogue",
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d12.directions-dialogue.which-exit",
+      "itemId": "pat.n5.d12.integrated-reading-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d12.integrated-reading-listening.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el pasaje y escribe cuál de las dos salidas queda más cerca.",
+      "acceptedAnswers": [
+        "La salida sur",
+        "南口"
+      ],
+      "textRef": "text.n5.d12.directions-dialogue",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
+    {
+      "id": "obj.word.n5.d12.g2.01.dotchi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.g2.01.dotchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n5.d12.g2.01.dotchi."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n5.d12.g2.01.dotchi."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n5.d12.g2.01.dotchi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.g2.01.dotchi.written-form-production",
+      "itemId": "word.n5.d12.g2.01.dotchi",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.g2.01.dotchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de どっち antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.g2.02.zutto",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zu antes de word.n5.d12.g2.02.zutto."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d12.g2.02.zutto."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n5.d12.g2.02.zutto."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.g2.02.zutto.written-form-production",
+      "itemId": "word.n5.d12.g2.02.zutto",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ずっと antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.g2.03.hantai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.g2.03.hantai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d12.g2.03.hantai."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d12.g2.03.hantai."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d12.g2.03.hantai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d12.g2.03.hantai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.g2.03.hantai.written-form-production",
+      "itemId": "word.n5.d12.g2.03.hantai",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.g2.03.hantai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 反対 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.g2.04.betsu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.g2.04.betsu",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.be antes de word.n5.d12.g2.04.betsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d12.g2.04.betsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.g2.04.betsu.written-form-production",
+      "itemId": "word.n5.d12.g2.04.betsu",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.g2.04.betsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 別 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.g2.05.betsubetsu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.g2.05.betsubetsu",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.be antes de word.n5.d12.g2.05.betsubetsu."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n5.d12.g2.05.betsubetsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.g2.05.betsubetsu.written-form-production",
+      "itemId": "word.n5.d12.g2.05.betsubetsu",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.g2.05.betsubetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 別々 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
     {
       "id": "obj.pat.n5.d12.integrated-reading-listening.written-structure-retrieval",
       "itemId": "pat.n5.d12.integrated-reading-listening",
@@ -754,6 +1266,19 @@
     },
     "sourceRefs": [
       {
+        "id": "source.content.846bef7668b2",
+        "title": "JMdict:1189360",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Fuente declarada para どっち; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para ずっと; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 反対; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 別; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 別々; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      },
+      {
         "id": "source.content.e32a348d1d8a",
         "title": "temario-02-n5-n4.md#N5-26",
         "url": "temario-02-n5-n4.md#N5-26",
@@ -764,6 +1289,102 @@
       }
     ],
     "steps": [
+      {
+        "id": "teach.batch.n5.d12.l10.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Término cotidiano del tema comparación, direcciones y lectura integrada; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema comparación, direcciones y lectura integrada; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema comparación, direcciones y lectura integrada; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d12.g2.01.dotchi",
+          "word.n5.d12.g2.02.zutto",
+          "word.n5.d12.g2.03.hantai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d12.g2.01.dotchi.lexical-meaning-retrieval",
+          "obj.word.n5.d12.g2.01.dotchi.written-form-production",
+          "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+          "obj.word.n5.d12.g2.02.zutto.written-form-production",
+          "obj.word.n5.d12.g2.03.hantai.lexical-meaning-retrieval",
+          "obj.word.n5.d12.g2.03.hantai.written-form-production"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d12.g2.01.dotchi.1",
+            "itemId": "word.n5.d12.g2.01.dotchi",
+            "context": "どっちです。",
+            "note": "Es cuál de los dos (informal).",
+            "segments": [
+              "どっち",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.g2.02.zutto.1",
+            "itemId": "word.n5.d12.g2.02.zutto",
+            "context": "ずっとです。",
+            "note": "Es mucho más; continuamente.",
+            "segments": [
+              "ずっと",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.g2.03.hantai.1",
+            "itemId": "word.n5.d12.g2.03.hantai",
+            "context": "反対です。",
+            "note": "Es opuesto/a; contrario/a.",
+            "segments": [
+              "反対",
+              "です。"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d12.l10.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Término cotidiano del tema comparación, direcciones y lectura integrada; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema comparación, direcciones y lectura integrada; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d12.g2.04.betsu",
+          "word.n5.d12.g2.05.betsubetsu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d12.g2.04.betsu.lexical-meaning-retrieval",
+          "obj.word.n5.d12.g2.04.betsu.written-form-production",
+          "obj.word.n5.d12.g2.05.betsubetsu.lexical-meaning-retrieval",
+          "obj.word.n5.d12.g2.05.betsubetsu.written-form-production"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d12.g2.04.betsu.1",
+            "itemId": "word.n5.d12.g2.04.betsu",
+            "context": "別です。",
+            "note": "Es otro/a; diferente.",
+            "segments": [
+              "別",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d12.g2.05.betsubetsu.1",
+            "itemId": "word.n5.d12.g2.05.betsubetsu",
+            "context": "別々です。",
+            "note": "Es por separado.",
+            "segments": [
+              "別々",
+              "です。"
+            ]
+          }
+        ]
+      },
       {
         "id": "teach.batch.n5.d12.l10.grammar.pat.n5.d12.integrated-reading-listening",
         "kind": "explanation",
@@ -809,30 +1430,27 @@
           {
             "id": "ex.pat.n5.d12.integrated-reading-listening.3",
             "itemId": "pat.n5.d12.integrated-reading-listening",
-            "context": "A：北口と南口は、どちらが近いですか。B：南口のほうが近いです。",
-            "note": "A: ¿Qué queda más cerca, la salida norte o la sur? B: La salida sur queda más cerca.",
+            "context": "北口と南口は、どちらが近いですか。",
+            "note": "¿Qué queda más cerca, la salida norte o la sur?",
             "segments": [
-              "北口と南口は、どちらが近いですか。",
-              "南口のほうが近いです。"
+              "北口と南口は、どちらが近いですか。"
             ]
           },
           {
             "id": "ex.pat.n5.d12.integrated-reading-listening.4",
             "itemId": "pat.n5.d12.integrated-reading-listening",
-            "context": "A：右と左は同じですか。B：いいえ、違います。",
-            "note": "A: ¿La derecha y la izquierda son iguales? B: No, son distintas.",
+            "context": "南口のほうが近いです。",
+            "note": "La salida sur queda más cerca.",
             "segments": [
-              "右と左は同じですか。",
-              "いいえ、違います。"
+              "南口のほうが近いです。"
             ]
           },
           {
             "id": "ex.pat.n5.d12.integrated-reading-listening.5",
             "itemId": "pat.n5.d12.integrated-reading-listening",
-            "context": "A：この二つの道では、どちらが駅前に近いですか。B：北の道のほうが近いです。",
-            "note": "A: ¿Cuál de estos dos caminos queda más cerca de la estación? B: El camino del norte queda más cerca.",
+            "context": "北の道のほうが近いです。",
+            "note": "El camino del norte queda más cerca.",
             "segments": [
-              "この二つの道では、どちらが駅前に近いですか。",
               "北の道のほうが近いです。"
             ]
           }

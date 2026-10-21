@@ -70,6 +70,7 @@ function examplesForTeaching(examples, itemId) {
 }
 
 function audioTasksForEntry(entry) {
+  if (entry.listeningMode === 'resource-only') return [];
   const tasks = [];
   if (entry.audioRef) tasks.push({ suffix: 'word', audioRef: entry.audioRef, prompt: 'Escucha la palabra y escribe su significado en español.', acceptedAnswers: entry.acceptedMeaningsEs });
   for (const example of entry.examples ?? []) if (example.audioRef) tasks.push({ suffix: `example.${example.id}`, audioRef: example.audioRef, prompt: 'Escucha la oración y escribe su significado en español.', acceptedAnswers: [example.es] });
@@ -111,7 +112,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
     didacticUnits: catalog.didacticUnits.filter(unit => !generatedUnitIds.has(unit.id)),
   };
   const baseline = sourceSnapshot(baselineCatalog);
-  const issues = schema.validateContentBatchSet(lexiconFiles, grammarFiles, baseline);
+  const issues = schema.validateContentBatchSet(lexiconFiles, grammarFiles, baseline, textFiles);
   if (issues.length) throw new Error(issues.map(value => `${value.file}:${value.path}: ${value.message}`).join('\n'));
 
   const lexicons = new Map(lexiconFiles.map(({ file, data }) => [data.domainId, { file, batch: data }]));
@@ -345,15 +346,27 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
 
     const unitLessonIds = batch.lessons.map(lesson => lesson.id);
     const unitParts = batch.editorialIds.map(editorialId => {
-      const linkedLessons = batch.lessons.filter(lesson => lesson.editorialId === editorialId
-        || batch.entries.some(entry => entry.lessonId === lesson.id && entry.editorialIds.includes(editorialId))
-        || grammar.patterns.some(pattern => pattern.lessonId === lesson.id && pattern.editorialIds.includes(editorialId))).map(lesson => lesson.id);
+      const directlyLinkedLessons = batch.lessons.filter(lesson => lesson.editorialId === editorialId);
+      const directLessonIds = new Set(directlyLinkedLessons.map(lesson => lesson.id));
+      const partEntries = batch.entries.filter(entry => directLessonIds.has(entry.lessonId) || entry.editorialIds.includes(editorialId));
+      const partPatterns = grammar.patterns.filter(pattern => directLessonIds.has(pattern.lessonId) || pattern.editorialIds.includes(editorialId));
+      const partPassages = (texts.get(domainId)?.batch.passages ?? []).filter(passage => passage.editorialIds.includes(editorialId));
+      const linkedLessons = [...new Set([
+        ...directlyLinkedLessons.map(lesson => lesson.id),
+        ...partEntries.map(entry => entry.lessonId),
+        ...partPatterns.map(pattern => pattern.lessonId),
+        ...partPassages.map(passage => passage.lessonId),
+      ])];
+      const independentTasks = partEntries.reduce((count, entry) => count + (entry.practiceDepth === 'compact' ? 2 : 4) + (entry.kanji.some(value => value.role === 'recognition') ? 2 : 0) + audioTasksForEntry(entry).length, 0)
+        + partPatterns.reduce((count, pattern) => count + pattern.drills.filter(drill => drill.mode === 'independent').length + audioTasksForPattern(pattern).length, 0)
+        + partPassages.reduce((count, passage) => count + passage.tasks.filter(task => task.mode === 'independent').length, 0);
+      const implemented = linkedLessons.length > 0 && independentTasks >= 2;
       return {
         id: `part.${batch.unitId}.${editorialId}`,
         editorialId,
         sourceHref: sourceHrefFor(editorialId, editorialIndex),
-        scope: `Selección parcial de ${editorialId} generada para ${batch.unitTitle}; no declara cubierto el apartado editorial completo.`,
-        status: linkedLessons.length ? 'partial' : 'planned',
+        scope: `Selección implementada; revisión editorial pendiente. No declara cubierto todo el apartado: ${editorialId} (${batch.unitTitle}).`,
+        status: implemented ? 'implemented' : linkedLessons.length ? 'partial' : 'planned',
         lessonIds: linkedLessons,
       };
     });
@@ -398,15 +411,16 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       introducedByLesson.get(entry.lessonId).push(meaning.id, form.id, ...(kanji ? [kanji.id] : []), ...(listening ? [listening.id] : []));
       const formSystem = /[\u30a1-\u30fa\u30fc]/u.test(entry.lemma) ? 'katakana' : 'hiragana';
       const firstExample = entry.examples[0];
-      addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.guided`, itemId, kind: 'meaning', mode: 'guided', objectiveId: meaning.id,
+      const includeContextTasks = entry.practiceDepth !== 'compact';
+      if (includeContextTasks) addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.guided`, itemId, kind: 'meaning', mode: 'guided', objectiveId: meaning.id,
         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Observa ${entry.lemma} y escribe su significado.`, stimulus: entry.lemma, payloadLoading: 'deferred' });
       addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.isolated`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Escribe el significado de ${entry.lemma}.`, stimulus: entry.lemma, payloadLoading: 'deferred' });
-      addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.context`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
+      if (includeContextTasks) addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.context`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: 'Escribe el significado de la palabra objetivo en esta oración.', stimulus: firstExample.ja, payloadLoading: 'deferred' });
       addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.gloss`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
         responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: 'Escribe la forma japonesa correspondiente al significado.', stimulus: entry.meaningEs, payloadLoading: 'deferred' });
-      addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.context`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
+      if (includeContextTasks) addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.context`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
         responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: 'Escribe la forma japonesa de la palabra destacada en el contexto.', stimulus: firstExample.ja, payloadLoading: 'deferred' });
       if (kanji) {
         for (const [mode, suffix, stimulus] of [
@@ -476,7 +490,8 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
     for (const lesson of batch.lessons) {
       const entryRows = batch.entries.filter(entry => entry.lessonId === lesson.id);
       const patternRows = grammar.patterns.filter(pattern => pattern.lessonId === lesson.id);
-      if (entryRows.length && (entryRows.length < 5 || entryRows.length > 7)) throw new Error(`${lesson.id}: las lecciones léxicas requieren 5–7 entradas; recibió ${entryRows.length}.`);
+      const maxEntries = ['N3', 'N2', 'N1'].includes(batch.level) ? 10 : 8;
+      if (entryRows.length && (entryRows.length < 5 || entryRows.length > maxEntries)) throw new Error(`${lesson.id}: ${batch.level} admite 5–${maxEntries} entradas léxicas; recibió ${entryRows.length}.`);
       const itemIds = [...itemIdsByLesson.get(lesson.id)];
       const items = itemIds.map(sourceItem);
       if (items.some(item => !item)) throw new Error(`${lesson.id}: referencia a Item que no pudo resolverse.`);

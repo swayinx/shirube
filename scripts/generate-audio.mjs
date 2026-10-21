@@ -21,18 +21,19 @@ async function jsonFiles(dir) {
   catch (error) { if (error.code === 'ENOENT') return []; throw error; }
 }
 
-function addReference(groups, { audioRef, transcript, itemId, level, domainId, location, voiceId }) {
+function addReference(groups, { audioRef, transcript, itemId, level, domainId, location, voiceId, uses = audioUses }) {
   if (!audioRef) return;
   if (!/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(audioRef)) throw new Error(`${location}: audioRef inválido: ${audioRef}`);
   if (typeof transcript !== 'string' || !kanaOnly.test(transcript)) throw new Error(`${location}: reading debe contener solo kana y puntuación japonesa: ${JSON.stringify(transcript)}`);
   if (!/^[A-Z][A-Z0-9]*$/.test(level)) throw new Error(`${location}: level inválido: ${level}`);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(domainId)) throw new Error(`${location}: domainId no es seguro como directorio: ${domainId}`);
-  const current = groups.get(audioRef) ?? { audioRef, transcript, levels: new Set(), itemIds: new Set(), domainIds: new Set(), voiceIds: new Set(), locations: [] };
+  const current = groups.get(audioRef) ?? { audioRef, transcript, levels: new Set(), itemIds: new Set(), domainIds: new Set(), voiceIds: new Set(), uses: new Set(), locations: [] };
   if (current.transcript !== transcript) throw new Error(`${audioRef}: se declaró con transcripciones distintas (${current.transcript} / ${transcript})`);
   current.levels.add(level);
   current.itemIds.add(itemId);
   current.domainIds.add(domainId);
   if (voiceId) current.voiceIds.add(String(voiceId));
+  for (const use of uses) current.uses.add(use);
   current.locations.push(location);
   groups.set(audioRef, current);
 }
@@ -43,9 +44,10 @@ async function discoverReferences() {
     const batch = await readJson(file);
     for (const [entryIndex, entry] of (batch.entries ?? []).entries()) {
       const base = `src/content/lexicon/${path.basename(file)}`;
-      addReference(groups, { audioRef: entry.audioRef, transcript: entry.reading, itemId: entry.id, level: batch.level, domainId: batch.domainId, location: `${base}#/entries/${entryIndex}/audioRef` });
+      const uses = entry.listeningMode === 'resource-only' ? ['teaching-audio'] : audioUses;
+      addReference(groups, { audioRef: entry.audioRef, transcript: entry.reading, itemId: entry.id, level: batch.level, domainId: batch.domainId, uses, location: `${base}#/entries/${entryIndex}/audioRef` });
       for (const [exampleIndex, example] of (entry.examples ?? []).entries()) {
-        addReference(groups, { audioRef: example.audioRef, transcript: example.reading, itemId: entry.id, level: batch.level, domainId: batch.domainId, location: `${base}#/entries/${entryIndex}/examples/${exampleIndex}/audioRef` });
+        addReference(groups, { audioRef: example.audioRef, transcript: example.reading, itemId: entry.id, level: batch.level, domainId: batch.domainId, uses, location: `${base}#/entries/${entryIndex}/examples/${exampleIndex}/audioRef` });
       }
     }
   }
@@ -112,6 +114,7 @@ async function discoverReferences() {
     })(),
     domainIds: [...reference.domainIds].sort(),
     voiceIds: [...reference.voiceIds].sort(),
+    uses: [...reference.uses].sort(),
     locations: [...new Set(reference.locations)].sort(),
   })).sort((left, right) => left.audioRef.localeCompare(right.audioRef));
 }
@@ -136,7 +139,7 @@ function plannedResource(reference) {
     kind: 'audio',
     status: 'planned',
     itemIds: reference.itemIds,
-    uses: audioUses,
+    uses: reference.uses,
     language: 'ja',
     transcript: reference.transcript,
     system: 'kana',
@@ -145,6 +148,7 @@ function plannedResource(reference) {
       statement: 'Comprender de forma auditiva el contenido asociado a esta pregunta.',
     },
     source: { proposal: reference.locations.join(' | ') },
+    plannedReason: `Pendiente de síntesis para ${reference.audioRef}; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.`,
     license: null,
     intendedUse: 'Audio generado pendiente de revisión técnica, didáctica y de pronunciación.',
     reviews: {
@@ -173,13 +177,14 @@ function reconcilePlanned(catalog, references) {
     const before = JSON.stringify(resource);
     resource.itemIds = [...new Set([...(resource.itemIds ?? []), ...reference.itemIds, ...reference.additionalItemIds])].sort();
     if (resource.status === 'planned') {
-      resource.uses = [...new Set([...(resource.uses ?? []), ...audioUses])];
+      resource.uses = [...new Set(reference.uses)];
       resource.language ??= 'ja';
       resource.transcript ??= reference.transcript;
       resource.system ??= 'kana';
       resource.objective ??= plannedResource(reference).objective;
       resource.source ??= {};
       resource.source.proposal = reference.locations.join(' | ');
+      resource.plannedReason ??= plannedResource(reference).plannedReason;
       resource.license ??= null;
       resource.reviews ??= plannedResource(reference).reviews;
       resource.intendedUse ??= 'Audio generado pendiente de revisión técnica, didáctica y de pronunciación.';
@@ -282,7 +287,7 @@ function setGeneratedMetadata(resource, reference, voice, generated) {
   resource.file = generated.file;
   resource.mimeType = 'audio/ogg';
   resource.sha256 = sha256(generated.bytes);
-  resource.uses = [...new Set([...(resource.uses ?? []), ...audioUses])];
+  resource.uses = [...new Set(reference.uses)];
   resource.language = 'ja';
   resource.transcript = reference.transcript;
   resource.system = 'kana';
@@ -316,6 +321,7 @@ async function checkState(references, catalog, voiceCatalog) {
   validateVoiceCatalog(voiceCatalog);
   const errors = [];
   const byId = new Map(catalog.resources.map(resource => [resource.id, resource]));
+  const referencesByAudioRef = new Map(references.map(reference => [reference.audioRef, reference]));
   for (const reference of references) {
     const media = byId.get(reference.audioRef);
     if (!media) { errors.push(`${reference.audioRef}: falta medio declarado en media-catalog.json`); continue; }
@@ -324,12 +330,14 @@ async function checkState(references, catalog, voiceCatalog) {
     const expectedObjective = plannedResource(reference).objective;
     if (media.objective?.id !== expectedObjective.id) errors.push(`${reference.audioRef}: objective no coincide con el primer itemId asociado`);
     for (const itemId of [...reference.itemIds, ...reference.additionalItemIds]) if (!media.itemIds?.includes(itemId)) errors.push(`${reference.audioRef}: falta asociación itemId ${itemId}`);
+    for (const use of reference.uses) if (!media.uses?.includes(use)) errors.push(`${reference.audioRef}: falta uso ${use}`);
   }
   let available = 0;
   let planned = 0;
   for (const media of catalog.resources.filter(resource => resource.kind === 'audio')) {
     if (media.status === 'planned') {
       planned++;
+      if (typeof media.plannedReason !== 'string' || !media.plannedReason.trim()) errors.push(`${media.id}: planned requiere un motivo específico por clip`);
       if (media.file || media.mimeType || media.sha256 || media.production) errors.push(`${media.id}: planned no puede declarar archivo, MIME, hash o producción realizada`);
       continue;
     }
@@ -349,7 +357,8 @@ async function checkState(references, catalog, voiceCatalog) {
       if (media.source?.licenseUrl !== media.license?.url) errors.push(`${media.id}: licenseUrl y URL de licencia deben coincidir`);
       const voice = voiceCatalog.voices.find(candidate => candidate.id === media.production.voiceId);
       if (!voice || media.production.engine !== voiceCatalog.engine.id || media.source?.speaker !== voice.credit || media.source?.creator !== voice.creator || media.source?.licenseUrl !== voice.license.url || media.license?.id !== voice.license.id || media.license?.name !== voice.license.name || media.license?.redistribution !== voice.license.redistribution) errors.push(`${media.id}: metadatos no coinciden con el catálogo de voz y términos aplicables`);
-      if (!media.uses?.includes('listening-practice-unverified') || !media.uses?.includes('listening-model')) errors.push(`${media.id}: el medio sintetizado debe declarar sus usos de audio y escucha`);
+      const referencedUses = referencesByAudioRef.get(media.id)?.uses ?? [];
+      if (referencedUses.some(use => !media.uses?.includes(use))) errors.push(`${media.id}: el medio sintetizado debe declarar todos sus usos referenciados`);
       for (const [key, scope] of [
         ['asset', 'Ogg/Opus, tamaño, MIME y SHA-256 verificados.'],
         ['didactic', 'Correspondencia transcript/itemId/objetivo verificada contra src/content.'],
@@ -400,8 +409,14 @@ async function main() {
   }
   const engine = await engineInfo();
   if (!engine) {
-    if (changed) await saveCatalog(catalog);
-    console.log(`VOICEVOX no responde en ${engineUrl}; ${pending.length} referencias quedan registradas como planned. Pendiente ARGON-OPT-10.`);
+    const checkedAt = new Date().toISOString();
+    const pendingIds = new Set(pending.map(reference => reference.audioRef));
+    for (const media of catalog.resources) {
+      if (media.kind !== 'audio' || media.status !== 'planned' || (!pendingIds.has(media.id) && media.plannedReason)) continue;
+      media.plannedReason = `VOICEVOX local en ${engineUrl} no respondió en ${checkedAt}; ${media.id} permanece sin archivo reproducible.`;
+    }
+    await saveCatalog(catalog);
+    console.log(`VOICEVOX no responde en ${engineUrl}; ${pending.length} referencias quedan registradas como planned con motivo individual. Pendiente ARGON-OPT-10.`);
     return;
   }
   const ffmpegCheck = spawnSync(ffmpeg, ['-hide_banner', '-encoders'], { encoding: 'utf8', maxBuffer: 8 * 1024 * 1024 });

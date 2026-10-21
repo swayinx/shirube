@@ -102,6 +102,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d09.g2.08.haku",
+      "form": "履く",
+      "reading": "はく",
+      "meaning": "ponerse ropa de piernas o calzado",
+      "meanings": [
+        "ponerse ropa de piernas o calzado"
+      ],
+      "forms": [
+        "はく"
+      ],
+      "context": "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1607260 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d09.ku-gu-su-iku",
       "form": "Verbos en く・ぐ・す y excepción 行く",
       "reading": "およいで",
@@ -723,6 +742,36 @@
       "acceptedAnswers": [
         "Presto el libro."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.g2.08.haku.meaning.isolated",
+      "itemId": "word.n5.d09.g2.08.haku",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.08.haku.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 履く.",
+      "stimulus": "履く",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.g2.08.haku.form.gloss",
+      "itemId": "word.n5.d09.g2.08.haku",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.g2.08.haku.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "ponerse ropa de piernas o calzado",
       "payloadLoading": "deferred"
     },
     {
@@ -1468,6 +1517,52 @@
       }
     },
     {
+      "id": "obj.word.n5.d09.g2.08.haku.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.g2.08.haku",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d09.g2.08.haku."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d09.g2.08.haku."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.g2.08.haku.written-form-production",
+      "itemId": "word.n5.d09.g2.08.haku",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.g2.08.haku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 履く antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d09.ku-gu-su-iku.written-structure-retrieval",
       "itemId": "pat.n5.d09.ku-gu-su-iku",
       "unitId": "ud.n5.d09.te-form",
@@ -1591,7 +1686,8 @@
           "Fuente declarada para 話す; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 返す; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 押す; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 貸す; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 貸す; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 履く; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1673,11 +1769,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
-          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos."
+          "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
+          "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d09.osu",
-          "word.n5.d09.kasu"
+          "word.n5.d09.kasu",
+          "word.n5.d09.g2.08.haku"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d09.osu.lexical-meaning-retrieval",
@@ -1685,7 +1783,9 @@
           "obj.word.n5.d09.osu.listening-comprehension",
           "obj.word.n5.d09.kasu.lexical-meaning-retrieval",
           "obj.word.n5.d09.kasu.written-form-production",
-          "obj.word.n5.d09.kasu.listening-comprehension"
+          "obj.word.n5.d09.kasu.listening-comprehension",
+          "obj.word.n5.d09.g2.08.haku.lexical-meaning-retrieval",
+          "obj.word.n5.d09.g2.08.haku.written-form-production"
         ],
         "examples": [
           {
@@ -1708,6 +1808,15 @@
               "本",
               "を",
               "貸します。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d09.g2.08.haku.1",
+            "itemId": "word.n5.d09.g2.08.haku",
+            "context": "はきます。",
+            "note": "Forma cortés no pasada de ponerse ropa de piernas o calzado.",
+            "segments": [
+              "はきます。"
             ]
           }
         ]

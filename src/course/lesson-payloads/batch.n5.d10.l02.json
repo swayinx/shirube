@@ -102,6 +102,22 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d10.g2.02.sakkaa",
+      "form": "サッカー",
+      "reading": "サッカー",
+      "meaning": "fútbol",
+      "meanings": [
+        "fútbol"
+      ],
+      "context": "Término cotidiano del tema gustos, preferencias, deseos y habilidades; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:2859258 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d10.likes-dislikes",
       "form": "Preferencias: N が 好きです／嫌いです",
       "reading": "おんがくがすきです",
@@ -739,6 +755,36 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n5.d10.g2.02.sakkaa.meaning.isolated",
+      "itemId": "word.n5.d10.g2.02.sakkaa",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.02.sakkaa.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de サッカー.",
+      "stimulus": "サッカー",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.02.sakkaa.form.gloss",
+      "itemId": "word.n5.d10.g2.02.sakkaa",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.02.sakkaa.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "fútbol",
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "drill.pat.n5.d10.likes-dislikes.guided",
       "itemId": "pat.n5.d10.likes-dislikes",
       "kind": "short-answer",
@@ -844,6 +890,52 @@
       "acceptedAnswers": [
         "No me gusta el pescado."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d10.reading.01.1",
+      "itemId": "pat.n5.d10.likes-dislikes",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d10.likes-dislikes.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué le gusta? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "わたしはうたがすきです。まいにちおんがくをききます。ときどきピアノをひきます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "わたしはうたがすきです。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: わたしはうたがすきです。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d10.reading.01",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n5.d10.reading.01.2",
+      "itemId": "pat.n5.d10.likes-dislikes",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n5.d10.likes-dislikes.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué dos actividades musicales hace? Responde en japonés y usa el texto como evidencia.",
+      "stimulus": "わたしはうたがすきです。まいにちおんがくをききます。ときどきピアノをひきます。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "まいにちおんがくをきいて、ときどきピアノをひきます。",
+      "selfCheckCriteria": [
+        "Responde con el dato pertinente: まいにちおんがくをきいて、ときどきピアノをひきます。",
+        "Incluye una información que aparece en el pasaje.",
+        "No añade datos que el pasaje no afirma."
+      ],
+      "textRef": "text.n5.d10.reading.01",
       "payloadLoading": "deferred"
     },
     {
@@ -1577,6 +1669,64 @@
       }
     },
     {
+      "id": "obj.word.n5.d10.g2.02.sakkaa.lexical-meaning-retrieval",
+      "itemId": "word.n5.d10.g2.02.sakkaa",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.sa antes de word.n5.d10.g2.02.sakkaa."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ka antes de word.n5.d10.g2.02.sakkaa."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n5.d10.g2.02.sakkaa."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d10.g2.02.sakkaa."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d10.g2.02.sakkaa.written-form-production",
+      "itemId": "word.n5.d10.g2.02.sakkaa",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d10.g2.02.sakkaa.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de サッカー antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d10.likes-dislikes.written-structure-retrieval",
       "itemId": "pat.n5.d10.likes-dislikes",
       "unitId": "ud.n5.d10.likes-skills",
@@ -1672,6 +1822,26 @@
       "review": {
         "status": "draft",
         "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d10.likes-dislikes.inferential-comprehension",
+      "itemId": "pat.n5.d10.likes-dislikes",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d10.likes-dislikes.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Preferencias: N が 好きです／嫌いです antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
       }
     },
     {
@@ -1824,7 +1994,8 @@
           "Fuente declarada para 嫌い; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 大好き; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 大事; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 少し; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 少し; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para サッカー; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1910,11 +2081,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
-          "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT."
+          "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
+          "Término cotidiano del tema gustos, preferencias, deseos y habilidades; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d10.daiji",
-          "word.n5.d10.sukoshi"
+          "word.n5.d10.sukoshi",
+          "word.n5.d10.g2.02.sakkaa"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d10.daiji.lexical-meaning-retrieval",
@@ -1922,7 +2095,9 @@
           "obj.word.n5.d10.daiji.listening-comprehension",
           "obj.word.n5.d10.sukoshi.lexical-meaning-retrieval",
           "obj.word.n5.d10.sukoshi.written-form-production",
-          "obj.word.n5.d10.sukoshi.listening-comprehension"
+          "obj.word.n5.d10.sukoshi.listening-comprehension",
+          "obj.word.n5.d10.g2.02.sakkaa.lexical-meaning-retrieval",
+          "obj.word.n5.d10.g2.02.sakkaa.written-form-production"
         ],
         "examples": [
           {
@@ -1948,6 +2123,16 @@
               "を",
               "読みます。"
             ]
+          },
+          {
+            "id": "ex.word.n5.d10.g2.02.sakkaa.1",
+            "itemId": "word.n5.d10.g2.02.sakkaa",
+            "context": "サッカーです。",
+            "note": "Es fútbol.",
+            "segments": [
+              "サッカー",
+              "です。"
+            ]
           }
         ]
       },
@@ -1964,7 +2149,8 @@
           "pat.n5.d10.likes-dislikes"
         ],
         "introducedObjectiveIds": [
-          "obj.pat.n5.d10.likes-dislikes.written-structure-retrieval"
+          "obj.pat.n5.d10.likes-dislikes.written-structure-retrieval",
+          "obj.pat.n5.d10.likes-dislikes.inferential-comprehension"
         ],
         "examples": [
           {

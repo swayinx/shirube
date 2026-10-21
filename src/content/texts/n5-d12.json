@@ -1,6 +1,7 @@
 {
   "schema": 1,
   "domainId": "d12-comparacion-lectura-integrada",
+  "batchId": "d12-comparacion-lectura-integrada",
   "level": "N5",
   "passages": [
     {
@@ -8,10 +9,23 @@
       "kind": "reading",
       "lessonId": "batch.n5.d12.l10",
       "itemId": "pat.n5.d12.integrated-reading-listening",
-      "editorialIds": ["N5.26.1", "N5.26.2"],
+      "genre": "indicaciones breves",
+      "editorialIds": [
+        "N5.26.1",
+        "N5.26.2"
+      ],
       "body": "駅前の案内所で地図をもらいます。東口から入って、右へ行きます。交番は駅の右側です。",
-      "source": { "author": "Shirube", "reference": "temario-02-n5-n4.md#N5-26", "accessedAt": "2026-10-20" },
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20"
+      },
       "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Pasaje original y referencias contrastados; falta revisión lingüística humana."
+      },
       "tasks": [
         {
           "id": "text.task.n5.d12.station-route.inference",
@@ -46,37 +60,137 @@
       "kind": "listening",
       "lessonId": "batch.n5.d12.l10",
       "itemId": "pat.n5.d12.integrated-reading-listening",
-      "editorialIds": ["N5.20.1", "N5.26.3"],
+      "genre": "intercambio en una estación",
+      "editorialIds": [
+        "N5.20.1",
+        "N5.26.3"
+      ],
       "turns": [
         {
-          "audioRef": "audio.n5.d12.example.pattern.integrated-reading-listening.3",
+          "speaker": "Persona viajera",
+          "audioRef": "audio.n5.d12.text.directions.question-south",
           "voiceId": "13",
-          "audioText": "えーきたぐちとみなみぐちはどちらがちかいですか。びーみなみぐちのほうがちかいです。",
-          "transcript": "A：北口と南口は、どちらが近いですか。B：南口のほうが近いです。"
+          "audioText": "きたぐちとみなみぐちはどちらがちかいですか。",
+          "transcript": "北口と南口はどちらが近いですか。"
         },
         {
-          "audioRef": "audio.n5.d12.example.pattern.integrated-reading-listening.4",
+          "speaker": "Personal de estación",
+          "audioRef": "audio.n5.d12.text.directions.answer-south",
           "voiceId": "2",
-          "audioText": "えーみぎとひだりはおなじですか。びーいいえちがいます。",
-          "transcript": "A：右と左は同じですか。B：いいえ、違います。"
+          "audioText": "みなみぐちのほうがちかいです。",
+          "transcript": "南口のほうが近いです。"
+        },
+        {
+          "speaker": "Persona viajera",
+          "audioRef": "audio.n5.d12.text.directions.question-sides",
+          "voiceId": "13",
+          "audioText": "みぎとひだりはおなじですか。",
+          "transcript": "右と左は同じですか。"
+        },
+        {
+          "speaker": "Personal de estación",
+          "audioRef": "audio.n5.d12.text.directions.answer-different",
+          "voiceId": "2",
+          "audioText": "いいえ、ちがいます。",
+          "transcript": "いいえ、違います。"
         }
       ],
-      "source": { "author": "Shirube", "reference": "temario-02-n5-n4.md#N5-20", "accessedAt": "2026-10-20" },
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-20",
+        "accessedAt": "2026-10-20"
+      },
       "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Diálogo original separado por interlocutor; falta revisión lingüística y de audio humana."
+      },
       "tasks": [
         {
           "id": "text.task.n5.d12.directions-dialogue.south-exit",
           "kind": "short-answer",
           "mode": "independent",
           "prompt": "Escucha el pasaje y escribe qué salida queda más cerca.",
-          "acceptedAnswers": ["La salida sur", "La salida del sur", "南口"]
+          "acceptedAnswers": [
+            "La salida sur",
+            "La salida del sur",
+            "南口"
+          ]
         },
         {
           "id": "text.task.n5.d12.directions-dialogue.different-sides",
           "kind": "short-answer",
           "mode": "independent",
           "prompt": "Escucha el pasaje y responde si la derecha y la izquierda son iguales.",
-          "acceptedAnswers": ["No, son distintas", "No son iguales", "いいえ、違います"]
+          "acceptedAnswers": [
+            "No, son distintas",
+            "No son iguales",
+            "いいえ、違います"
+          ]
+        },
+        {
+          "id": "text.task.n5.d12.directions-dialogue.which-exit",
+          "kind": "short-answer",
+          "mode": "independent",
+          "prompt": "Escucha el pasaje y escribe cuál de las dos salidas queda más cerca.",
+          "acceptedAnswers": [
+            "La salida sur",
+            "南口"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text.n5.d12.reading.01",
+      "kind": "reading",
+      "lessonId": "batch.n5.d12.l04",
+      "itemId": "pat.n5.d12.yori",
+      "genre": "comparación de rutas",
+      "editorialIds": [
+        "N5.26.6",
+        "N5.27.2",
+        "N5.27.3",
+        "N5.27.4"
+      ],
+      "body": "ちかてつとばすがあります。どちらがはやいですか。ちかてつのほうがはやいです。",
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+      },
+      "tasks": [
+        {
+          "id": "text.task.n5.d12.reading.01.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué dos transportes compara? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "ちかてつとばすがあります。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: ちかてつとばすがあります。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        },
+        {
+          "id": "text.task.n5.d12.reading.01.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Cuál es más rápido? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "ちかてつのほうがはやいです。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: ちかてつのほうがはやいです。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
         }
       ]
     }

@@ -86,6 +86,38 @@
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
       },
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.g2.02.sarada",
+      "form": "サラダ",
+      "reading": "サラダ",
+      "meaning": "ensalada",
+      "meanings": [
+        "ensalada"
+      ],
+      "context": "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1057850 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d01.g2.09.sukaato",
+      "form": "スカート",
+      "reading": "スカート",
+      "meaning": "falda",
+      "meanings": [
+        "falda"
+      ],
+      "context": "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1067470 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
     }
   ],
   "tasks": [
@@ -644,6 +676,66 @@
         "Es tenis."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.02.sarada.meaning.isolated",
+      "itemId": "word.n5.d01.g2.02.sarada",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.02.sarada.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de サラダ.",
+      "stimulus": "サラダ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.02.sarada.form.gloss",
+      "itemId": "word.n5.d01.g2.02.sarada",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.02.sarada.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "ensalada",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.09.sukaato.meaning.isolated",
+      "itemId": "word.n5.d01.g2.09.sukaato",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.09.sukaato.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de スカート.",
+      "stimulus": "スカート",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.09.sukaato.form.gloss",
+      "itemId": "word.n5.d01.g2.09.sukaato",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.09.sukaato.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "falda",
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1012,6 +1104,116 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.02.sarada.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.g2.02.sarada",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.sa antes de word.n5.d01.g2.02.sarada."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ra antes de word.n5.d01.g2.02.sarada."
+        },
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.da antes de word.n5.d01.g2.02.sarada."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.02.sarada.written-form-production",
+      "itemId": "word.n5.d01.g2.02.sarada",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.g2.02.sarada.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de サラダ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.09.sukaato.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.g2.09.sukaato",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.su antes de word.n5.d01.g2.09.sukaato."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ka antes de word.n5.d01.g2.09.sukaato."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.to antes de word.n5.d01.g2.09.sukaato."
+        },
+        {
+          "objectiveId": "obj.word.f07.kohi.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kohi antes de word.n5.d01.g2.09.sukaato."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.g2.09.sukaato.written-form-production",
+      "itemId": "word.n5.d01.g2.09.sukaato",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.g2.09.sukaato.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de スカート antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1031,7 +1233,9 @@
           "Fuente declarada para マンガ; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para ピアノ; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para ペット; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para テニス; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para テニス; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para サラダ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para スカート; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1043,12 +1247,14 @@
         "paragraphs": [
           "actividad de cantar con música grabada y letra en pantalla.",
           "Palabra de origen japonés usada para cómics publicados en ese estilo.",
-          "instrumento musical de teclado."
+          "instrumento musical de teclado.",
+          "animal que vive con una persona como compañía."
         ],
         "itemIds": [
           "word.n5.d01.karaoke",
           "word.n5.d01.manga",
-          "word.n5.d01.piano"
+          "word.n5.d01.piano",
+          "word.n5.d01.petto"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d01.karaoke.lexical-meaning-retrieval",
@@ -1059,7 +1265,10 @@
           "obj.word.n5.d01.manga.listening-comprehension",
           "obj.word.n5.d01.piano.lexical-meaning-retrieval",
           "obj.word.n5.d01.piano.written-form-production",
-          "obj.word.n5.d01.piano.listening-comprehension"
+          "obj.word.n5.d01.piano.listening-comprehension",
+          "obj.word.n5.d01.petto.lexical-meaning-retrieval",
+          "obj.word.n5.d01.petto.written-form-production",
+          "obj.word.n5.d01.petto.listening-comprehension"
         ],
         "examples": [
           {
@@ -1091,30 +1300,7 @@
               "ピアノ",
               "です。"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d01.l05.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "animal que vive con una persona como compañía.",
-          "deporte que se juega con raqueta y pelota."
-        ],
-        "itemIds": [
-          "word.n5.d01.petto",
-          "word.n5.d01.tenisu"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d01.petto.lexical-meaning-retrieval",
-          "obj.word.n5.d01.petto.written-form-production",
-          "obj.word.n5.d01.petto.listening-comprehension",
-          "obj.word.n5.d01.tenisu.lexical-meaning-retrieval",
-          "obj.word.n5.d01.tenisu.written-form-production",
-          "obj.word.n5.d01.tenisu.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d01.petto.1",
             "itemId": "word.n5.d01.petto",
@@ -1124,7 +1310,33 @@
               "ペット",
               "です。"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d01.l05.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "deporte que se juega con raqueta y pelota.",
+          "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema katakana en uso real: ciudad, hogar, ocio y comunicación; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d01.tenisu",
+          "word.n5.d01.g2.02.sarada",
+          "word.n5.d01.g2.09.sukaato"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d01.tenisu.lexical-meaning-retrieval",
+          "obj.word.n5.d01.tenisu.written-form-production",
+          "obj.word.n5.d01.tenisu.listening-comprehension",
+          "obj.word.n5.d01.g2.02.sarada.lexical-meaning-retrieval",
+          "obj.word.n5.d01.g2.02.sarada.written-form-production",
+          "obj.word.n5.d01.g2.09.sukaato.lexical-meaning-retrieval",
+          "obj.word.n5.d01.g2.09.sukaato.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d01.tenisu.1",
             "itemId": "word.n5.d01.tenisu",
@@ -1132,6 +1344,26 @@
             "note": "Es tenis.",
             "segments": [
               "テニス",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.g2.02.sarada.1",
+            "itemId": "word.n5.d01.g2.02.sarada",
+            "context": "サラダです。",
+            "note": "Es ensalada.",
+            "segments": [
+              "サラダ",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d01.g2.09.sukaato.1",
+            "itemId": "word.n5.d01.g2.09.sukaato",
+            "context": "スカートです。",
+            "note": "Es falda.",
+            "segments": [
+              "スカート",
               "です。"
             ]
           }

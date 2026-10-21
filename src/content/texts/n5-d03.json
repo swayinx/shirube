@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "domainId": "d03-entorno-familia-personas",
+  "batchId": "d03-entorno-familia-personas",
+  "level": "N5",
+  "passages": [
+    {
+      "id": "text.n5.d03.reading.01",
+      "kind": "reading",
+      "lessonId": "batch.n5.d03.l01",
+      "itemId": "pat.n5.d03.identity-questions",
+      "genre": "nota familiar",
+      "editorialIds": [
+        "N5.26.2",
+        "N5.03.3"
+      ],
+      "body": "おとうさんとおかあさんはうちにいます。おにいさんはがっこうにいます。いもうとはへやにいます。",
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+      },
+      "tasks": [
+        {
+          "id": "text.task.n5.d03.reading.01.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Quiénes están en casa? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "おとうさんとおかあさんはうちにいます。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: おとうさんとおかあさんはうちにいます。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        },
+        {
+          "id": "text.task.n5.d03.reading.01.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Dónde están los otros dos familiares? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "おにいさんはがっこうにいて、いもうとはへやにいます。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: おにいさんはがっこうにいて、いもうとはへやにいます。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text.n5.d03.reading.02",
+      "kind": "reading",
+      "lessonId": "batch.n5.d03.l06",
+      "itemId": "pat.n5.d03.nominal-identity",
+      "genre": "presentación personal",
+      "editorialIds": [
+        "N5.26.2",
+        "N5.03.3"
+      ],
+      "body": "わたしのかぞくはごにんです。おじいさんとおばあさんもいっしょです。みんなでごはんをたべます。",
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-02-n5-n4.md#N5-26",
+        "accessedAt": "2026-10-20"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Lectura original vinculada a contenidos de la unidad; falta revisión lingüística humana."
+      },
+      "tasks": [
+        {
+          "id": "text.task.n5.d03.reading.02.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Cuántas personas hay? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "わたしのかぞくはごにんです。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: わたしのかぞくはごにんです。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        },
+        {
+          "id": "text.task.n5.d03.reading.02.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Quiénes acompañan a la persona? Responde en japonés y usa el texto como evidencia.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "おじいさんとおばあさんもいっしょにごはんをたべます。",
+          "selfCheckCriteria": [
+            "Responde con el dato pertinente: おじいさんとおばあさんもいっしょにごはんをたべます。",
+            "Incluye una información que aparece en el pasaje.",
+            "No añade datos que el pasaje no afirma."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -102,6 +102,44 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d08.g2.01.sakura",
+      "form": "桜",
+      "reading": "さくら",
+      "meaning": "cerezo; flor de cerezo",
+      "meanings": [
+        "cerezo; flor de cerezo"
+      ],
+      "forms": [
+        "さくら"
+      ],
+      "context": "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1593710 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d08.g2.08.inaka",
+      "form": "田舎",
+      "reading": "いなか",
+      "meaning": "campo; zona rural",
+      "meanings": [
+        "campo; zona rural"
+      ],
+      "forms": [
+        "いなか"
+      ],
+      "context": "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1442750 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d08.weather-desu-past",
       "form": "Tiempo atmosférico + です／でした",
       "reading": "きょうははれです",
@@ -682,6 +720,66 @@
       "acceptedAnswers": [
         "Es la luz del sol."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.g2.01.sakura.meaning.isolated",
+      "itemId": "word.n5.d08.g2.01.sakura",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d08.g2.01.sakura.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 桜.",
+      "stimulus": "桜",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.g2.01.sakura.form.gloss",
+      "itemId": "word.n5.d08.g2.01.sakura",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d08.g2.01.sakura.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cerezo; flor de cerezo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.g2.08.inaka.meaning.isolated",
+      "itemId": "word.n5.d08.g2.08.inaka",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d08.g2.08.inaka.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 田舎.",
+      "stimulus": "田舎",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d08.g2.08.inaka.form.gloss",
+      "itemId": "word.n5.d08.g2.08.inaka",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d08.g2.08.inaka.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "campo; zona rural",
       "payloadLoading": "deferred"
     },
     {
@@ -1455,6 +1553,110 @@
       }
     },
     {
+      "id": "obj.word.n5.d08.g2.01.sakura.lexical-meaning-retrieval",
+      "itemId": "word.n5.d08.g2.01.sakura",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d08.g2.01.sakura."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d08.g2.01.sakura."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n5.d08.g2.01.sakura."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d08.g2.01.sakura.written-form-production",
+      "itemId": "word.n5.d08.g2.01.sakura",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d08.g2.01.sakura.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 桜 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d08.g2.08.inaka.lexical-meaning-retrieval",
+      "itemId": "word.n5.d08.g2.08.inaka",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d08.g2.08.inaka."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n5.d08.g2.08.inaka."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d08.g2.08.inaka."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d08.g2.08.inaka.written-form-production",
+      "itemId": "word.n5.d08.g2.08.inaka",
+      "unitId": "ud.n5.d08.coordination-nature",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d08.g2.08.inaka.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 田舎 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d08.weather-desu-past.written-structure-retrieval",
       "itemId": "pat.n5.d08.weather-desu-past",
       "unitId": "ud.n5.d08.coordination-nature",
@@ -1810,7 +2012,9 @@
           "Fuente declarada para 曇り; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 雷; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 霧; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 光; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 光; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 桜; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 田舎; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1832,12 +2036,14 @@
         "paragraphs": [
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico."
         ],
         "itemIds": [
           "word.n5.d08.hare",
           "word.n5.d08.kumori",
-          "word.n5.d08.kaminari"
+          "word.n5.d08.kaminari",
+          "word.n5.d08.kiri"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d08.hare.lexical-meaning-retrieval",
@@ -1848,7 +2054,10 @@
           "obj.word.n5.d08.kumori.listening-comprehension",
           "obj.word.n5.d08.kaminari.lexical-meaning-retrieval",
           "obj.word.n5.d08.kaminari.written-form-production",
-          "obj.word.n5.d08.kaminari.listening-comprehension"
+          "obj.word.n5.d08.kaminari.listening-comprehension",
+          "obj.word.n5.d08.kiri.lexical-meaning-retrieval",
+          "obj.word.n5.d08.kiri.written-form-production",
+          "obj.word.n5.d08.kiri.listening-comprehension"
         ],
         "examples": [
           {
@@ -1886,30 +2095,7 @@
               "多い",
               "です。"
             ]
-          }
-        ]
-      },
-      {
-        "id": "teach.batch.n5.d08.l06.lexicon.2",
-        "kind": "application",
-        "title": "Aplica las palabras en contexto",
-        "paragraphs": [
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico."
-        ],
-        "itemIds": [
-          "word.n5.d08.kiri",
-          "word.n5.d08.hikari"
-        ],
-        "introducedObjectiveIds": [
-          "obj.word.n5.d08.kiri.lexical-meaning-retrieval",
-          "obj.word.n5.d08.kiri.written-form-production",
-          "obj.word.n5.d08.kiri.listening-comprehension",
-          "obj.word.n5.d08.hikari.lexical-meaning-retrieval",
-          "obj.word.n5.d08.hikari.written-form-production",
-          "obj.word.n5.d08.hikari.listening-comprehension"
-        ],
-        "examples": [
+          },
           {
             "id": "ex.word.n5.d08.kiri.1",
             "itemId": "word.n5.d08.kiri",
@@ -1922,7 +2108,33 @@
               "が",
               "あります。"
             ]
-          },
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d08.l06.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado.",
+          "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado."
+        ],
+        "itemIds": [
+          "word.n5.d08.hikari",
+          "word.n5.d08.g2.01.sakura",
+          "word.n5.d08.g2.08.inaka"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d08.hikari.lexical-meaning-retrieval",
+          "obj.word.n5.d08.hikari.written-form-production",
+          "obj.word.n5.d08.hikari.listening-comprehension",
+          "obj.word.n5.d08.g2.01.sakura.lexical-meaning-retrieval",
+          "obj.word.n5.d08.g2.01.sakura.written-form-production",
+          "obj.word.n5.d08.g2.08.inaka.lexical-meaning-retrieval",
+          "obj.word.n5.d08.g2.08.inaka.written-form-production"
+        ],
+        "examples": [
           {
             "id": "ex.word.n5.d08.hikari.1",
             "itemId": "word.n5.d08.hikari",
@@ -1932,6 +2144,26 @@
               "太陽",
               "の",
               "光",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d08.g2.01.sakura.1",
+            "itemId": "word.n5.d08.g2.01.sakura",
+            "context": "桜です。",
+            "note": "Es cerezo; flor de cerezo.",
+            "segments": [
+              "桜",
+              "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d08.g2.08.inaka.1",
+            "itemId": "word.n5.d08.g2.08.inaka",
+            "context": "田舎です。",
+            "note": "Es campo; zona rural.",
+            "segments": [
+              "田舎",
               "です。"
             ]
           }

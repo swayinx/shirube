@@ -102,6 +102,25 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "word.n5.d11.g2.04.kangaeru",
+      "form": "考える",
+      "reading": "かんがえる",
+      "meaning": "pensar",
+      "meanings": [
+        "pensar"
+      ],
+      "forms": [
+        "かんがえる"
+      ],
+      "context": "Término cotidiano del tema invitaciones, propuestas y razones; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1281020 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "pat.n5.d11.schedule-time-place",
       "form": "Acordar hora o lugar: 〜は何時／どこがいいですか",
       "reading": "にちようびはなんじがいいですか",
@@ -669,6 +688,36 @@
       "acceptedAnswers": [
         "El lugar del evento está cerca de la estación."
       ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d11.g2.04.kangaeru.meaning.isolated",
+      "itemId": "word.n5.d11.g2.04.kangaeru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d11.g2.04.kangaeru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 考える.",
+      "stimulus": "考える",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d11.g2.04.kangaeru.form.gloss",
+      "itemId": "word.n5.d11.g2.04.kangaeru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d11.g2.04.kangaeru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "pensar",
       "payloadLoading": "deferred"
     },
     {
@@ -1466,6 +1515,70 @@
       }
     },
     {
+      "id": "obj.word.n5.d11.g2.04.kangaeru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d11.g2.04.kangaeru",
+      "unitId": "ud.n5.d11.invites-reasons",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d11.g2.04.kangaeru."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d11.g2.04.kangaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n5.d11.g2.04.kangaeru."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d11.g2.04.kangaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d11.g2.04.kangaeru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d11.g2.04.kangaeru.written-form-production",
+      "itemId": "word.n5.d11.g2.04.kangaeru",
+      "unitId": "ud.n5.d11.invites-reasons",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d11.g2.04.kangaeru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 考える antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d11.schedule-time-place.written-structure-retrieval",
       "itemId": "pat.n5.d11.schedule-time-place",
       "unitId": "ud.n5.d11.invites-reasons",
@@ -1655,7 +1768,8 @@
           "Fuente declarada para 近所; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 喫茶店; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 町; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 会場; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 会場; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 考える; la tabla mantiene pendiente la aprobación lingüística."
         ]
       },
       {
@@ -1744,11 +1858,13 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT.",
-          "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT."
+          "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT.",
+          "Término cotidiano del tema invitaciones, propuestas y razones; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d11.machi",
-          "word.n5.d11.kaijou"
+          "word.n5.d11.kaijou",
+          "word.n5.d11.g2.04.kangaeru"
         ],
         "introducedObjectiveIds": [
           "obj.word.n5.d11.machi.lexical-meaning-retrieval",
@@ -1756,7 +1872,9 @@
           "obj.word.n5.d11.machi.listening-comprehension",
           "obj.word.n5.d11.kaijou.lexical-meaning-retrieval",
           "obj.word.n5.d11.kaijou.written-form-production",
-          "obj.word.n5.d11.kaijou.listening-comprehension"
+          "obj.word.n5.d11.kaijou.listening-comprehension",
+          "obj.word.n5.d11.g2.04.kangaeru.lexical-meaning-retrieval",
+          "obj.word.n5.d11.g2.04.kangaeru.written-form-production"
         ],
         "examples": [
           {
@@ -1784,6 +1902,15 @@
               "の",
               "近く",
               "です。"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d11.g2.04.kangaeru.1",
+            "itemId": "word.n5.d11.g2.04.kangaeru",
+            "context": "かんがえます。",
+            "note": "Forma cortés no pasada de pensar.",
+            "segments": [
+              "かんがえます。"
             ]
           }
         ]
