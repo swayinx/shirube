@@ -15,16 +15,17 @@
       "pattern": "Vてから: acciones antes de seguir una ruta",
       "reading": "てから",
       "functionEs": "Ordena una acción previa y la acción que comienza después, por ejemplo, subir a un medio antes de llegar al destino.",
-      "structure": "Vてから + acción posterior. La forma て conecta las acciones y から marca el punto desde el que continúa la secuencia.",
+      "structure": "Vてから + acción posterior. Recupera la forma て y usa から para marcar que la segunda acción comienza una vez terminada la primera.",
       "level": "N4",
       "prerequisiteIds": [
-        "pat.n4.d04.te-kara-sequence"
+        "pat.n4.d04.te-kara-sequence",
+        "pat.n5.d09.action-sequence"
       ],
       "explanationEs": [
         "La acción con てから ocurre primero.",
         "La segunda parte indica qué hace la persona a continuación."
       ],
-      "contrastNoteEs": "Se usa para ordenar acciones concretas del recorrido; no expresa por sí solo un horario ni una causa.",
+      "contrastNoteEs": "La secuencia Vて para enlazar acciones se introduce en N5; aquí Vてから marca que la primera acción termina antes de iniciar el siguiente tramo. No expresa por sí solo horario ni causa.",
       "examples": [
         {
           "id": "ex.pat.n4.d08.te-kara-route.1",
@@ -52,16 +53,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué hace primero la persona?",
-          "stimulus": "駅前でバスに乗ってから、海岸へ行きます。",
+          "prompt": "Forma la oración con Vてから: toma el autobús frente a la estación y luego va a la costa.",
+          "stimulus": "駅前でバスに乗る → てから / 海岸へ行く",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Sube al autobús frente a la estación.",
-            "Se sube al autobús en la estación."
+            "えきまえでばすにのってからかいがんへいきます"
           ]
         },
         {
@@ -70,16 +70,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Adónde va después de subir al autobús?",
-          "stimulus": "駅前でバスに乗ってから、海岸へ行きます。",
+          "prompt": "Forma la oración con Vてから: revisa el pronóstico y después pregunta al empleado.",
+          "stimulus": "天気予報を見る → てから / 駅員に聞く",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "A la costa.",
-            "Va a la costa."
+            "てんきよほうをみてからえきいんにききます"
           ]
         },
         {
@@ -88,16 +87,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué consultó antes de ir al andén?",
-          "stimulus": "天気予報を見てから、ホームへ向かいました。",
+          "prompt": "Forma la oración con Vてから: compra el boleto y luego toma el tren expreso.",
+          "stimulus": "切符を買う → てから / 急行に乗る",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "El pronóstico del tiempo.",
-            "Consultó el pronóstico del tiempo."
+            "きっぷをかってからきゅうこうにのります"
           ]
         }
       ],
@@ -161,15 +159,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-      "prompt": "Forma la oración con Vる前に usando los bloques.",
-      "stimulus": "出発する / 前に / 天気予報を見る",
+          "prompt": "Forma la oración con Vる前に usando los bloques.",
+          "stimulus": "出発する / 前に / 天気予報を見る",
           "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-        "しゅっぱつするまえにてんきよほうをみます"
+            "しゅっぱつするまえにてんきよほうをみます"
           ]
         },
         {
@@ -178,15 +176,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-      "prompt": "Forma la oración con Vた後で. Cambia 着く a la forma た.",
-      "stimulus": "空港に着く / 後で / 駅前で休みました",
+          "prompt": "Forma la oración con Vた後で. Cambia 着く a la forma た.",
+          "stimulus": "空港に着く / 後で / 駅前で休みました",
           "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-        "くうこうについたあとでえきまえでやすみました"
+            "くうこうについたあとでえきまえでやすみました"
           ]
         },
         {
@@ -195,15 +193,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-      "prompt": "Forma la oración con Nの前に usando los bloques.",
-      "stimulus": "旅行 / の / 前に / 天気予報を確認しました",
+          "prompt": "Forma la oración con Nの前に usando los bloques.",
+          "stimulus": "旅行 / の / 前に / 天気予報を確認しました",
           "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-        "りょこうのまえにてんきよほうをかくにんしました"
+            "りょこうのまえにてんきよほうをかくにんしました"
           ]
         }
       ],
@@ -266,15 +264,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-      "prompt": "Forma una oración con ～ながら: caminar y mirar el paisaje.",
-      "stimulus": "歩く + ながら / 景色を見る（過去）",
+          "prompt": "Forma una oración con ～ながら: caminar y mirar el paisaje.",
+          "stimulus": "歩く + ながら / 景色を見る（過去）",
           "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-        "あるきながらけしきをみました"
+            "あるきながらけしきをみました"
           ]
         },
         {
@@ -283,15 +281,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-      "prompt": "Forma una oración con ～ながら: preguntar al empleado y mirar el mapa.",
-      "stimulus": "駅員に聞く + ながら / 地図を見る（過去）",
+          "prompt": "Forma una oración con ～ながら: preguntar al empleado y mirar el mapa.",
+          "stimulus": "駅員に聞く + ながら / 地図を見る（過去）",
           "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-        "えきいんにききながらちずをみました"
+            "えきいんにききながらちずをみました"
           ]
         },
         {
@@ -300,15 +298,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-      "prompt": "Forma una oración con ～ながら: escuchar música mientras caminas.",
-      "stimulus": "音楽を聞く + ながら / 歩く（ます形）",
+          "prompt": "Forma una oración con ～ながら: escuchar música mientras caminas.",
+          "stimulus": "音楽を聞く + ながら / 歩く（ます形）",
           "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-        "おんがくをききながらあるきます"
+            "おんがくをききながらあるきます"
           ]
         }
       ],
@@ -371,16 +369,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué resultado inesperado ocurrió?",
-          "stimulus": "急行に乗り過ごしてしまいました。",
+          "prompt": "Expresa en japonés que, sin querer, te pasaste de la parada del tren expreso.",
+          "stimulus": "急行に乗り過ごす → てしまう（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Se pasó de su parada en el tren rápido.",
-            "Se pasó de estación."
+            "きゅうこうにのりすごしてしまいました"
           ]
         },
         {
@@ -389,16 +386,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Por qué no se jugó el partido?",
-          "stimulus": "雨が強くなって、試合が中止になってしまいました。",
+          "prompt": "Expresa que la lluvia se intensificó y el partido terminó cancelado.",
+          "stimulus": "雨が強くなる / 試合が中止になる → てしまう（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Porque la lluvia se intensificó.",
-            "La lluvia se hizo fuerte."
+            "あめがつよくなってしあいがちゅうしになってしまいました"
           ]
         },
         {
@@ -407,16 +403,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué comunica しまいました en esta situación?",
-          "stimulus": "急行に乗り過ごしてしまいました。",
+          "prompt": "Expresa que perdiste el boleto y te lamentas por ello.",
+          "stimulus": "切符をなくす → てしまう（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Que ocurrió un resultado no deseado.",
-            "Que se pasó de la parada y lo lamenta."
+            "きっぷをなくしてしまいました"
           ]
         }
       ],
@@ -479,16 +474,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué deja preparado antes del viaje?",
-          "stimulus": "旅行の前に、天気予報を見ておきます。",
+          "prompt": "Di que revisarás el pronóstico antes del viaje como preparación.",
+          "stimulus": "旅行の前に / 天気予報を見る → ておく（ます）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Revisa el pronóstico del tiempo.",
-            "Consulta el pronóstico."
+            "りょこうのまえにてんきよほうをみておきます"
           ]
         },
         {
@@ -497,16 +491,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué investigó la persona por adelantado?",
-          "stimulus": "駅前で乗り物を調べておきました。",
+          "prompt": "Di que investigaste los medios de transporte antes de salir.",
+          "stimulus": "出発の前に / 乗り物を調べる → ておく（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Los medios de transporte.",
-            "Cómo llegar usando los medios de transporte."
+            "しゅっぱつのまえにのりものをしらべておきました"
           ]
         },
         {
@@ -515,16 +508,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Para qué revisa el pronóstico antes del viaje?",
-          "stimulus": "旅行の前に、天気予報を見ておきます。",
+          "prompt": "Di que comprarás el boleto antes de ir a la estación.",
+          "stimulus": "駅へ行く前に / 切符を買う → ておく（ます）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Para prepararse para el viaje.",
-            "Para planificar la salida según el tiempo."
+            "えきへいくまえにきっぷをかっておきます"
           ]
         }
       ],
@@ -594,16 +586,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué causó el cambio de plan?",
-          "stimulus": "風が強くなったので、西口で休みました。",
+          "prompt": "Forma una oración con ので para explicar el cambio de plan: hizo mucho viento y descansamos en la salida oeste.",
+          "stimulus": "風が強くなる（過去）→ ので / 西口で休む（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "El viento se intensificó.",
-            "Hacía mucho viento."
+            "かぜがつよくなったのでにしぐちでやすみました"
           ]
         },
         {
@@ -612,16 +603,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Dónde descansó la persona después del cambio?",
-          "stimulus": "風が強くなったので、西口で休みました。",
+          "prompt": "Explica con ので que dejamos de ir al lago porque llovió.",
+          "stimulus": "雨が降る（過去）→ ので / 湖へ行くのをやめる（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "En la salida oeste.",
-            "Descansó en la salida oeste."
+            "あめがふったのでみずうみへいくのをやめました"
           ]
         },
         {
@@ -630,16 +620,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Cómo regresó la persona hasta la estación?",
-          "stimulus": "帰りは駅前まで歩きました。",
+          "prompt": "Combina las acciones con ながら: mirar el paisaje mientras caminas hasta la estación.",
+          "stimulus": "景色を見る + ながら / 駅前まで歩く（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Caminó hasta el frente de la estación.",
-            "A pie."
+            "けしきをみながらえきまえまであるきました"
           ]
         }
       ],

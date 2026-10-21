@@ -117,10 +117,17 @@
         "N4.25.1",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "着",
+          "role": "recognition",
+          "readingInWord": "つ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.tsu",
-        "kana.ku"
+        "kana.ku",
+        "word.n5.d07.tsuku"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: llegar; alcanzar.",
@@ -179,12 +186,13 @@
       "examples": [
         {
           "id": "ex.word.n4.d08.02.1",
-          "ja": "駅員にホームについて聞きました。",
-          "reading": "えきいんにホームについてききました。",
+          "ja": "ホームに上がる前に、切符をもう一度見ました。",
+          "reading": "ホームにあがるまえに、きっぷをもういちどみました。",
           "segments": [
-            "駅員にホームについて聞きました。"
+            "ホーム",
+            "に上がる前に、切符をもう一度見ました。"
           ],
-          "es": "Pregunté al personal de la estación sobre andén; plataforma."
+          "es": "Antes de subir al andén, volví a revisar el boleto."
         }
       ],
       "source": {
@@ -219,23 +227,36 @@
         "N4.25.1",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "駅",
+          "role": "recognition",
+          "readingInWord": "えき"
+        },
+        {
+          "char": "前",
+          "role": "recognition",
+          "readingInWord": "まえ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.e",
         "kana.ki",
-        "kana.ma"
+        "kana.ma",
+        "word.n5.d12.ekimae"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: frente a la estación.",
       "examples": [
         {
           "id": "ex.word.n4.d08.03.1",
-          "ja": "駅員に駅前について聞きました。",
-          "reading": "えきいんにえきまえについてききました。",
+          "ja": "駅前の店で、旅行用のかばんを買いました。",
+          "reading": "えきまえのみせで、りょこうようのかばんをかいました。",
           "segments": [
-            "駅員に駅前について聞きました。"
+            "駅前",
+            "の店で、旅行用のかばんを買いました。"
           ],
-          "es": "Pregunté al personal de la estación sobre frente a la estación."
+          "es": "Compré una maleta para el viaje en una tienda frente a la estación."
         }
       ],
       "source": {
@@ -271,7 +292,18 @@
         "N4.25.1",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "汽",
+          "role": "recognition",
+          "readingInWord": "き"
+        },
+        {
+          "char": "車",
+          "role": "recognition",
+          "readingInWord": "しゃ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ki",
         "kana.sha"
@@ -281,12 +313,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d08.04.1",
-          "ja": "駅員に汽車について聞きました。",
-          "reading": "えきいんにきしゃについてききました。",
+          "ja": "田舎の駅から汽車に乗って、町へ行きました。",
+          "reading": "いなかのえきからきしゃにのって、まちへいきました。",
           "segments": [
-            "駅員に汽車について聞きました。"
+            "田舎の駅から",
+            "汽車",
+            "に乗って、町へ行きました。"
           ],
-          "es": "Pregunté al personal de la estación sobre tren; ferrocarril."
+          "es": "Tomé el tren de vapor desde la estación rural y fui al pueblo."
         }
       ],
       "source": {
@@ -321,23 +355,36 @@
         "N4.25.1",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "急",
+          "role": "recognition",
+          "readingInWord": "きゅう"
+        },
+        {
+          "char": "行",
+          "role": "recognition",
+          "readingInWord": "こう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.kyu",
         "kana.u",
-        "kana.ko"
+        "kana.ko",
+        "word.n5.d07.g2.03.kyuukou"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: tren expreso.",
       "examples": [
         {
           "id": "ex.word.n4.d08.05.1",
-          "ja": "駅員に急行について聞きました。",
-          "reading": "えきいんにきゅうこうについてききました。",
+          "ja": "急行に乗ると、次の駅まで早く着きます。",
+          "reading": "きゅうこうにのると、つぎのえきまではやくつきます。",
           "segments": [
-            "駅員に急行について聞きました。"
+            "急行",
+            "に乗ると、次の駅まで早く着きます。"
           ],
-          "es": "Pregunté al personal de la estación sobre tren expreso."
+          "es": "Si toma el tren expreso, llegará pronto a la siguiente estación."
         }
       ],
       "source": {
@@ -372,7 +419,18 @@
         "N4.25.1",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "特",
+          "role": "recognition",
+          "readingInWord": "とっ"
+        },
+        {
+          "char": "急",
+          "role": "recognition",
+          "readingInWord": "きゅう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.to",
         "kana.kyu",
@@ -384,12 +442,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d08.06.1",
-          "ja": "駅員に特急について聞きました。",
-          "reading": "えきいんにとっきゅうについてききました。",
+          "ja": "大阪まで特急で行くと、昼前に着きます。",
+          "reading": "おおさかまでとっきゅうでいくと、ひるまえにつきます。",
           "segments": [
-            "駅員に特急について聞きました。"
+            "大阪まで",
+            "特急",
+            "で行くと、昼前に着きます。"
           ],
-          "es": "Pregunté al personal de la estación sobre tren limitado exprés."
+          "es": "Si vamos en el tren limitado a Osaka, llegaremos antes del mediodía."
         }
       ],
       "source": {
@@ -424,24 +484,37 @@
         "N4.25.1",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "北",
+          "role": "recognition",
+          "readingInWord": "きた"
+        },
+        {
+          "char": "口",
+          "role": "recognition",
+          "readingInWord": "ぐち"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ki",
         "kana.ta",
         "kana.gu",
-        "kana.chi"
+        "kana.chi",
+        "word.n5.d12.kitaguchi"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: salida norte.",
       "examples": [
         {
           "id": "ex.word.n4.d08.07.1",
-          "ja": "駅員に北口について聞きました。",
-          "reading": "えきいんにきたぐちについてききました。",
+          "ja": "北口で友達と会ってから、会場へ行きました。",
+          "reading": "きたぐちでともだちとあってから、かいじょうへいきました。",
           "segments": [
-            "駅員に北口について聞きました。"
+            "北口",
+            "で友達と会ってから、会場へ行きました。"
           ],
-          "es": "Pregunté al personal de la estación sobre salida norte."
+          "es": "Me reuní con un amigo en la salida norte y luego fuimos al lugar del evento."
         }
       ],
       "source": {
@@ -465,7 +538,7 @@
       "lessonId": "batch.n4.d08.l02",
       "lemma": "南口",
       "reading": "みなみぐち",
-      "romaji": "min'amiguchi",
+      "romaji": "minamiguchi",
       "meaningEs": "salida sur",
       "acceptedMeaningsEs": [
         "salida sur"
@@ -477,24 +550,37 @@
         "N4.25.6",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "南",
+          "role": "recognition",
+          "readingInWord": "みなみ"
+        },
+        {
+          "char": "口",
+          "role": "recognition",
+          "readingInWord": "ぐち"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.mi",
         "kana.na",
         "kana.gu",
-        "kana.chi"
+        "kana.chi",
+        "word.n5.d12.minamiguchi"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: salida sur.",
       "examples": [
         {
           "id": "ex.word.n4.d08.08.1",
-          "ja": "駅員に南口について聞きました。",
-          "reading": "えきいんにみなみぐちについてききました。",
+          "ja": "南口を出ると、右側に病院があります。",
+          "reading": "みなみぐちをでると、みぎがわにびょういんがあります。",
           "segments": [
-            "駅員に南口について聞きました。"
+            "南口",
+            "を出ると、右側に病院があります。"
           ],
-          "es": "Pregunté al personal de la estación sobre salida sur."
+          "es": "Al salir por la salida sur, hay un hospital a la derecha."
         }
       ],
       "source": {
@@ -531,11 +617,18 @@
         "N4.25.6",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "近",
+          "role": "recognition",
+          "readingInWord": "ちか"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.chi",
         "kana.ka",
-        "kana.i"
+        "kana.i",
+        "word.n5.d04.chikai"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: cercano; próximo.",
@@ -584,23 +677,37 @@
         "N4.25.6",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "途",
+          "role": "recognition",
+          "readingInWord": "と"
+        },
+        {
+          "char": "中",
+          "role": "recognition",
+          "readingInWord": "ちゅう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.to",
         "kana.chu",
-        "kana.u"
+        "kana.u",
+        "word.n5.d07.tochuu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: en el camino; a mitad de camino.",
       "examples": [
         {
           "id": "ex.word.n4.d08.10.1",
-          "ja": "駅員に途中について聞きました。",
-          "reading": "えきいんにとちゅうについてききました。",
+          "ja": "駅へ行く途中で、雨が降り始めました。",
+          "reading": "えきへいくとちゅうで、あめがふりはじめました。",
           "segments": [
-            "駅員に途中について聞きました。"
+            "駅へ行く",
+            "途中",
+            "で、雨が降り始めました。"
           ],
-          "es": "Pregunté al personal de la estación sobre en el camino; a mitad de camino."
+          "es": "Empezó a llover cuando iba camino a la estación."
         }
       ],
       "source": {
@@ -636,7 +743,13 @@
         "N4.25.6",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "向",
+          "role": "recognition",
+          "readingInWord": "む"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.mu",
         "kana.ka",
@@ -689,7 +802,13 @@
         "N4.25.6",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "戻",
+          "role": "recognition",
+          "readingInWord": "もど"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.mo",
         "kana.do",
@@ -741,22 +860,31 @@
         "N4.25.6",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "風",
+          "role": "recognition",
+          "readingInWord": "かぜ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
-        "kana.ze"
+        "kana.ze",
+        "word.n5.d08.kaze"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: viento.",
       "examples": [
         {
           "id": "ex.word.n4.d08.13.1",
-          "ja": "駅員に風について聞きました。",
-          "reading": "えきいんにかぜについてききました。",
+          "ja": "海岸は風が強かったので、森の近くで休みました。",
+          "reading": "かいがんはかぜがつよかったので、もりのちかくでやすみました。",
           "segments": [
-            "駅員に風について聞きました。"
+            "海岸は",
+            "風",
+            "が強かったので、森の近くで休みました。"
           ],
-          "es": "Pregunté al personal de la estación sobre viento."
+          "es": "Como hacía mucho viento en la costa, descansé cerca del bosque."
         }
       ],
       "source": {
@@ -792,24 +920,38 @@
         "N4.25.6",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "駅",
+          "role": "recognition",
+          "readingInWord": "えき"
+        },
+        {
+          "char": "員",
+          "role": "recognition",
+          "readingInWord": "いん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.e",
         "kana.ki",
         "kana.i",
-        "kana.n"
+        "kana.n",
+        "word.n5.d12.ekiin"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: personal de estación.",
       "examples": [
         {
           "id": "ex.word.n4.d08.14.1",
-          "ja": "駅員に駅員について聞きました。",
-          "reading": "えきいんにえきいんについてききました。",
+          "ja": "わからないことを駅員に聞いて、切符を買いました。",
+          "reading": "わからないことをえきいんにきいて、きっぷをかいました。",
           "segments": [
-            "駅員に駅員について聞きました。"
+            "わからないことを",
+            "駅員",
+            "に聞いて、切符を買いました。"
           ],
-          "es": "Pregunté al personal de la estación sobre personal de estación."
+          "es": "Le pregunté al empleado de la estación algo que no entendía y compré un boleto."
         }
       ],
       "source": {
@@ -846,23 +988,37 @@
         "N4.25.2",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "景",
+          "role": "recognition",
+          "readingInWord": "け"
+        },
+        {
+          "char": "色",
+          "role": "recognition",
+          "readingInWord": "しき"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ke",
         "kana.shi",
-        "kana.ki"
+        "kana.ki",
+        "word.n5.d08.keshiki"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: paisaje; vista.",
       "examples": [
         {
           "id": "ex.word.n4.d08.15.1",
-          "ja": "駅員に景色について聞きました。",
-          "reading": "えきいんにけしきについてききました。",
+          "ja": "山の上から見た景色がとてもきれいでした。",
+          "reading": "やまのうえからみたけしきがとてもきれいでした。",
           "segments": [
-            "駅員に景色について聞きました。"
+            "山の上から見た",
+            "景色",
+            "がとてもきれいでした。"
           ],
-          "es": "Pregunté al personal de la estación sobre paisaje; vista."
+          "es": "El paisaje que vi desde la cima de la montaña era muy bonito."
         }
       ],
       "source": {
@@ -886,7 +1042,7 @@
       "lessonId": "batch.n4.d08.l03",
       "lemma": "田舎",
       "reading": "いなか",
-      "romaji": "in'aka",
+      "romaji": "inaka",
       "meaningEs": "campo; zona rural",
       "acceptedMeaningsEs": [
         "campo",
@@ -899,23 +1055,37 @@
         "N4.25.2",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "田",
+          "role": "recognition",
+          "readingInWord": "いな"
+        },
+        {
+          "char": "舎",
+          "role": "recognition",
+          "readingInWord": "か"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.i",
         "kana.na",
-        "kana.ka"
+        "kana.ka",
+        "word.n5.d08.g2.08.inaka"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: campo; zona rural.",
       "examples": [
         {
           "id": "ex.word.n4.d08.16.1",
-          "ja": "駅員に田舎について聞きました。",
-          "reading": "えきいんにいなかについてききました。",
+          "ja": "夏休みに田舎へ帰って、祖父母に会いました。",
+          "reading": "なつやすみにいなかへかえって、そふぼにあいました。",
           "segments": [
-            "駅員に田舎について聞きました。"
+            "夏休みに",
+            "田舎",
+            "へ帰って、祖父母に会いました。"
           ],
-          "es": "Pregunté al personal de la estación sobre campo; zona rural."
+          "es": "Durante las vacaciones de verano volví al campo y vi a mis abuelos."
         }
       ],
       "source": {
@@ -951,23 +1121,36 @@
         "N4.25.2",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "空",
+          "role": "recognition",
+          "readingInWord": "くう"
+        },
+        {
+          "char": "港",
+          "role": "recognition",
+          "readingInWord": "こう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ku",
         "kana.u",
-        "kana.ko"
+        "kana.ko",
+        "word.n5.d07.kuukou"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: aeropuerto.",
       "examples": [
         {
           "id": "ex.word.n4.d08.17.1",
-          "ja": "駅員に空港について聞きました。",
-          "reading": "えきいんにくうこうについてききました。",
+          "ja": "空港に着いたら、家族に電話しました。",
+          "reading": "くうこうについたら、かぞくにでんわしました。",
           "segments": [
-            "駅員に空港について聞きました。"
+            "空港",
+            "に着いたら、家族に電話しました。"
           ],
-          "es": "Pregunté al personal de la estación sobre aeropuerto."
+          "es": "Cuando llegué al aeropuerto, llamé a mi familia."
         }
       ],
       "source": {
@@ -1003,10 +1186,17 @@
         "N4.25.2",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "開",
+          "role": "recognition",
+          "readingInWord": "あ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.a",
-        "kana.ku"
+        "kana.ku",
+        "word.n5.d09.aku"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: abrirse.",
@@ -1055,7 +1245,18 @@
         "N4.25.2",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "始",
+          "role": "recognition",
+          "readingInWord": "し"
+        },
+        {
+          "char": "発",
+          "role": "recognition",
+          "readingInWord": "はつ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.shi",
         "kana.ha",
@@ -1066,12 +1267,13 @@
       "examples": [
         {
           "id": "ex.word.n4.d08.19.1",
-          "ja": "駅員に始発について聞きました。",
-          "reading": "えきいんにしはつについてききました。",
+          "ja": "始発に乗るため、朝早く駅へ行きました。",
+          "reading": "しはつにのるため、あさはやくえきへいきました。",
           "segments": [
-            "駅員に始発について聞きました。"
+            "始発",
+            "に乗るため、朝早く駅へ行きました。"
           ],
-          "es": "Pregunté al personal de la estación sobre primer tren; primer servicio."
+          "es": "Fui temprano a la estación para tomar el primer tren."
         }
       ],
       "source": {
@@ -1108,23 +1310,36 @@
         "N4.25.2",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "歩",
+          "role": "recognition",
+          "readingInWord": "ほ"
+        },
+        {
+          "char": "道",
+          "role": "recognition",
+          "readingInWord": "どう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ho",
         "kana.do",
-        "kana.u"
+        "kana.u",
+        "word.n5.d07.g2.02.hodou"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: acera; vereda.",
       "examples": [
         {
           "id": "ex.word.n4.d08.20.1",
-          "ja": "駅員に歩道について聞きました。",
-          "reading": "えきいんにほどうについてききました。",
+          "ja": "歩道を歩くときは、自転車に気をつけてください。",
+          "reading": "ほどうをあるくときは、じてんしゃにきをつけてください。",
           "segments": [
-            "駅員に歩道について聞きました。"
+            "歩道",
+            "を歩くときは、自転車に気をつけてください。"
           ],
-          "es": "Pregunté al personal de la estación sobre acera; vereda."
+          "es": "Cuando camine por la acera, tenga cuidado con las bicicletas."
         }
       ],
       "source": {
@@ -1161,12 +1376,24 @@
         "N4.25.2",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "大",
+          "role": "recognition",
+          "readingInWord": "たい"
+        },
+        {
+          "char": "切",
+          "role": "recognition",
+          "readingInWord": "せつ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ta",
         "kana.i",
         "kana.se",
-        "kana.tsu"
+        "kana.tsu",
+        "word.n5.d04.taisetsu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: importante; valioso.",
@@ -1215,23 +1442,37 @@
         "N4.25.5",
         "N4.26.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "試",
+          "role": "recognition",
+          "readingInWord": "し"
+        },
+        {
+          "char": "合",
+          "role": "recognition",
+          "readingInWord": "あい"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.shi",
         "kana.a",
-        "kana.i"
+        "kana.i",
+        "word.n5.d10.shiai"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: partido; competencia deportiva.",
       "examples": [
         {
           "id": "ex.word.n4.d08.22.1",
-          "ja": "駅員に試合について聞きました。",
-          "reading": "えきいんにしあいについてききました。",
+          "ja": "雨で試合が中止になり、選手は帰りました。",
+          "reading": "あめでしあいがちゅうしになり、せんしゅはかえりました。",
           "segments": [
-            "駅員に試合について聞きました。"
+            "雨で",
+            "試合",
+            "が中止になり、選手は帰りました。"
           ],
-          "es": "Pregunté al personal de la estación sobre partido; competencia deportiva."
+          "es": "El partido se canceló por la lluvia y los jugadores regresaron."
         }
       ],
       "source": {
@@ -1336,7 +1577,28 @@
         "N4.25.5",
         "N4.26.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "天",
+          "role": "recognition",
+          "readingInWord": "てん"
+        },
+        {
+          "char": "気",
+          "role": "recognition",
+          "readingInWord": "き"
+        },
+        {
+          "char": "予",
+          "role": "recognition",
+          "readingInWord": "よ"
+        },
+        {
+          "char": "報",
+          "role": "recognition",
+          "readingInWord": "ほう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.te",
         "kana.n",
@@ -1350,12 +1612,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d08.24.1",
-          "ja": "駅員に天気予報について聞きました。",
-          "reading": "えきいんにてんきよほうについてききました。",
+          "ja": "出発の前に、天気予報を確認します。",
+          "reading": "しゅっぱつのまえに、てんきよほうをかくにんします。",
           "segments": [
-            "駅員に天気予報について聞きました。"
+            "出発の前に、",
+            "天気予報",
+            "を確認します。"
           ],
-          "es": "Pregunté al personal de la estación sobre pronóstico del tiempo."
+          "es": "Reviso el pronóstico del tiempo antes de salir."
         }
       ],
       "source": {
@@ -1391,22 +1655,31 @@
         "N4.25.5",
         "N4.26.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "雲",
+          "role": "recognition",
+          "readingInWord": "くも"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ku",
-        "kana.mo"
+        "kana.mo",
+        "word.n5.d08.kumo"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: nube.",
       "examples": [
         {
           "id": "ex.word.n4.d08.25.1",
-          "ja": "駅員に雲について聞きました。",
-          "reading": "えきいんにくもについてききました。",
+          "ja": "空に白い雲が出て、風も少し吹いています。",
+          "reading": "そらにしろいくもがでて、かぜもすこしふいています。",
           "segments": [
-            "駅員に雲について聞きました。"
+            "空に白い",
+            "雲",
+            "が出て、風も少し吹いています。"
           ],
-          "es": "Pregunté al personal de la estación sobre nube."
+          "es": "Hay nubes blancas en el cielo y también sopla un poco de viento."
         }
       ],
       "source": {
@@ -1443,7 +1716,23 @@
         "N4.25.5",
         "N4.26.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "出",
+          "role": "recognition",
+          "readingInWord": "で"
+        },
+        {
+          "char": "入",
+          "role": "recognition",
+          "readingInWord": "いり"
+        },
+        {
+          "char": "口",
+          "role": "recognition",
+          "readingInWord": "ぐち"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.de",
         "kana.i",
@@ -1456,12 +1745,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d08.26.1",
-          "ja": "駅員に出入口について聞きました。",
-          "reading": "えきいんにでいりぐちについてききました。",
+          "ja": "建物の出入口に、休みの日のお知らせがあります。",
+          "reading": "たてもののでいりぐちに、やすみのひのおしらせがあります。",
           "segments": [
-            "駅員に出入口について聞きました。"
+            "建物の",
+            "出入口",
+            "に、休みの日のお知らせがあります。"
           ],
-          "es": "Pregunté al personal de la estación sobre entrada y salida; acceso."
+          "es": "En el acceso del edificio hay un aviso con los días de descanso."
         }
       ],
       "source": {
@@ -1498,12 +1789,24 @@
         "N4.25.5",
         "N4.26.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "有",
+          "role": "recognition",
+          "readingInWord": "ゆう"
+        },
+        {
+          "char": "名",
+          "role": "recognition",
+          "readingInWord": "めい"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.yu",
         "kana.u",
         "kana.me",
-        "kana.i"
+        "kana.i",
+        "word.n5.d04.yuumei"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: famoso; conocido.",
@@ -1551,22 +1854,31 @@
         "N4.25.5",
         "N4.26.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "海",
+          "role": "recognition",
+          "readingInWord": "うみ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.u",
-        "kana.mi"
+        "kana.mi",
+        "word.n5.d08.umi"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: mar.",
       "examples": [
         {
           "id": "ex.word.n4.d08.28.1",
-          "ja": "駅員に海について聞きました。",
-          "reading": "えきいんにうみについてききました。",
+          "ja": "夏に家族と海へ行って、泳ぎました。",
+          "reading": "なつにかぞくとうみへいって、およぎました。",
           "segments": [
-            "駅員に海について聞きました。"
+            "夏に家族と",
+            "海",
+            "へ行って、泳ぎました。"
           ],
-          "es": "Pregunté al personal de la estación sobre mar."
+          "es": "En verano fui al mar con mi familia y nadé."
         }
       ],
       "source": {
@@ -1601,23 +1913,32 @@
         "N4.25.5",
         "N4.26.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "湖",
+          "role": "recognition",
+          "readingInWord": "みずうみ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.mi",
         "kana.zu",
-        "kana.u"
+        "kana.u",
+        "word.n5.d08.mizuumi"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: lago.",
       "examples": [
         {
           "id": "ex.word.n4.d08.29.1",
-          "ja": "駅員に湖について聞きました。",
-          "reading": "えきいんにみずうみについてききました。",
+          "ja": "朝、湖の近くを歩いて、鳥を見ました。",
+          "reading": "あさ、みずうみのちかくをあるいて、とりをみました。",
           "segments": [
-            "駅員に湖について聞きました。"
+            "朝、",
+            "湖",
+            "の近くを歩いて、鳥を見ました。"
           ],
-          "es": "Pregunté al personal de la estación sobre lago."
+          "es": "Por la mañana caminé cerca del lago y vi pájaros."
         }
       ],
       "source": {
@@ -1652,22 +1973,30 @@
         "N4.25.5",
         "N4.26.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "森",
+          "role": "recognition",
+          "readingInWord": "もり"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.mo",
-        "kana.ri"
+        "kana.ri",
+        "word.n5.d08.mori"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: bosque.",
       "examples": [
         {
           "id": "ex.word.n4.d08.30.1",
-          "ja": "駅員に森について聞きました。",
-          "reading": "えきいんにもりについてききました。",
+          "ja": "森の中は暗かったので、早く道へ戻りました。",
+          "reading": "もりのなかはくらかったので、はやくみちへもどりました。",
           "segments": [
-            "駅員に森について聞きました。"
+            "森",
+            "の中は暗かったので、早く道へ戻りました。"
           ],
-          "es": "Pregunté al personal de la estación sobre bosque."
+          "es": "Como estaba oscuro dentro del bosque, regresé pronto al camino."
         }
       ],
       "source": {
@@ -1702,7 +2031,18 @@
         "N4.25.5",
         "N4.26.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "空",
+          "role": "recognition",
+          "readingInWord": "くう"
+        },
+        {
+          "char": "気",
+          "role": "recognition",
+          "readingInWord": "き"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ku",
         "kana.u",
@@ -1713,12 +2053,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d08.31.1",
-          "ja": "駅員に空気について聞きました。",
-          "reading": "えきいんにくうきについてききました。",
+          "ja": "窓を開けると、部屋の空気がきれいになりました。",
+          "reading": "まどをあけると、へやのくうきがきれいになりました。",
           "segments": [
-            "駅員に空気について聞きました。"
+            "窓を開けると、部屋の",
+            "空気",
+            "がきれいになりました。"
           ],
-          "es": "Pregunté al personal de la estación sobre aire."
+          "es": "Al abrir la ventana, el aire de la habitación se volvió fresco."
         }
       ],
       "source": {
@@ -1754,22 +2096,31 @@
         "N4.25.5",
         "N4.26.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "草",
+          "role": "recognition",
+          "readingInWord": "くさ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ku",
-        "kana.sa"
+        "kana.sa",
+        "word.n5.d08.kusa"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: hierba; césped.",
       "examples": [
         {
           "id": "ex.word.n4.d08.32.1",
-          "ja": "駅員に草について聞きました。",
-          "reading": "えきいんにくさについてききました。",
+          "ja": "雨の後、公園の草が緑できれいでした。",
+          "reading": "あめのあと、こうえんのくさがみどりできれいでした。",
           "segments": [
-            "駅員に草について聞きました。"
+            "雨の後、公園の",
+            "草",
+            "が緑できれいでした。"
           ],
-          "es": "Pregunté al personal de la estación sobre hierba; césped."
+          "es": "Después de la lluvia, la hierba del parque estaba verde y bonita."
         }
       ],
       "source": {
@@ -1805,24 +2156,38 @@
         "N4.25.5",
         "N4.26.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "海",
+          "role": "recognition",
+          "readingInWord": "かい"
+        },
+        {
+          "char": "岸",
+          "role": "recognition",
+          "readingInWord": "がん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
         "kana.i",
         "kana.ga",
-        "kana.n"
+        "kana.n",
+        "word.n5.d08.g2.04.kaigan"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: costa; playa.",
       "examples": [
         {
           "id": "ex.word.n4.d08.33.1",
-          "ja": "駅員に海岸について聞きました。",
-          "reading": "えきいんにかいがんについてききました。",
+          "ja": "夕方の海岸を歩いて、夕日を見ました。",
+          "reading": "ゆうがたのかいがんをあるいて、ゆうひをみました。",
           "segments": [
-            "駅員に海岸について聞きました。"
+            "夕方の",
+            "海岸",
+            "を歩いて、夕日を見ました。"
           ],
-          "es": "Pregunté al personal de la estación sobre costa; playa."
+          "es": "Caminé por la costa al atardecer y vi el sol ponerse."
         }
       ],
       "source": {
@@ -1857,23 +2222,37 @@
         "N4.25.5",
         "N4.26.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "写",
+          "role": "recognition",
+          "readingInWord": "しゃ"
+        },
+        {
+          "char": "真",
+          "role": "recognition",
+          "readingInWord": "しん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.sha",
         "kana.shi",
-        "kana.n"
+        "kana.n",
+        "word.n5.d03.shashin"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: fotografía.",
       "examples": [
         {
           "id": "ex.word.n4.d08.34.1",
-          "ja": "駅員に写真について聞きました。",
-          "reading": "えきいんにしゃしんについてききました。",
+          "ja": "旅行の写真を見ながら、友達と話しました。",
+          "reading": "りょこうのしゃしんをみながら、ともだちとはなしました。",
           "segments": [
-            "駅員に写真について聞きました。"
+            "旅行の",
+            "写真",
+            "を見ながら、友達と話しました。"
           ],
-          "es": "Pregunté al personal de la estación sobre fotografía."
+          "es": "Hablé con un amigo mientras mirábamos las fotos del viaje."
         }
       ],
       "source": {
@@ -2012,12 +2391,24 @@
         "N4.25.5",
         "N4.26.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "毎",
+          "role": "recognition",
+          "readingInWord": "まい"
+        },
+        {
+          "char": "朝",
+          "role": "recognition",
+          "readingInWord": "あさ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ma",
         "kana.i",
         "kana.a",
-        "kana.sa"
+        "kana.sa",
+        "word.n5.d06.g2.01.maiasa"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: cada mañana.",
@@ -2065,14 +2456,31 @@
         "N4.25.5",
         "N4.26.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "一",
+          "role": "recognition",
+          "readingInWord": "いっ"
+        },
+        {
+          "char": "週",
+          "role": "recognition",
+          "readingInWord": "しゅう"
+        },
+        {
+          "char": "間",
+          "role": "recognition",
+          "readingInWord": "かん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.i",
         "kana.shu",
         "kana.u",
         "kana.ka",
         "kana.n",
-        "word.f07.kitte"
+        "word.f07.kitte",
+        "word.n5.d06.isshuukan"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: una semana.",
@@ -2121,23 +2529,32 @@
         "N4.25.5",
         "N4.26.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "近",
+          "role": "recognition",
+          "readingInWord": "ちか"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.chi",
         "kana.ka",
-        "kana.ku"
+        "kana.ku",
+        "word.n5.d02.chikaku"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: cerca; proximidad.",
       "examples": [
         {
           "id": "ex.word.n4.d08.39.1",
-          "ja": "駅員に近くについて聞きました。",
-          "reading": "えきいんにちかくについてききました。",
+          "ja": "駅の近くに本屋があるので、帰りに寄ります。",
+          "reading": "えきのちかくにほんやがあるので、かえりによります。",
           "segments": [
-            "駅員に近くについて聞きました。"
+            "駅の",
+            "近く",
+            "に本屋があるので、帰りに寄ります。"
           ],
-          "es": "Pregunté al personal de la estación sobre cerca; proximidad."
+          "es": "Como hay una librería cerca de la estación, pasaré por ahí al volver."
         }
       ],
       "source": {
@@ -2161,7 +2578,7 @@
       "lessonId": "batch.n4.d08.l06",
       "lemma": "どんな",
       "reading": "どんな",
-      "romaji": "donn'a",
+      "romaji": "donna",
       "meaningEs": "qué tipo de; cómo",
       "acceptedMeaningsEs": [
         "qué tipo de",
@@ -2281,7 +2698,7 @@
       "lessonId": "batch.n4.d08.l06",
       "lemma": "西口",
       "reading": "にしぐち",
-      "romaji": "n'ishiguchi",
+      "romaji": "nishiguchi",
       "meaningEs": "salida oeste",
       "acceptedMeaningsEs": [
         "salida oeste"
@@ -2293,24 +2710,37 @@
         "N4.25.5",
         "N4.26.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "西",
+          "role": "recognition",
+          "readingInWord": "にし"
+        },
+        {
+          "char": "口",
+          "role": "recognition",
+          "readingInWord": "ぐち"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ni",
         "kana.shi",
         "kana.gu",
-        "kana.chi"
+        "kana.chi",
+        "word.n5.d12.nishiguchi"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: salida oeste.",
       "examples": [
         {
           "id": "ex.word.n4.d08.42.1",
-          "ja": "駅員に西口について聞きました。",
-          "reading": "えきいんににしぐちについてききました。",
+          "ja": "西口から出ると、バスの乗り場があります。",
+          "reading": "にしぐちからでると、ばすののりばがあります。",
           "segments": [
-            "駅員に西口について聞きました。"
+            "西口",
+            "から出ると、バスの乗り場があります。"
           ],
-          "es": "Pregunté al personal de la estación sobre salida oeste."
+          "es": "Al salir por la salida oeste, encontrará la parada de autobús."
         }
       ],
       "source": {
@@ -2345,25 +2775,39 @@
         "N4.25.3",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "東",
+          "role": "recognition",
+          "readingInWord": "ひがし"
+        },
+        {
+          "char": "口",
+          "role": "recognition",
+          "readingInWord": "ぐち"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.hi",
         "kana.ga",
         "kana.shi",
         "kana.gu",
-        "kana.chi"
+        "kana.chi",
+        "word.n5.d12.higashiguchi"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: salida este.",
       "examples": [
         {
           "id": "ex.word.n4.d08.43.1",
-          "ja": "駅員に東口について聞きました。",
-          "reading": "えきいんにひがしぐちについてききました。",
+          "ja": "友達は東口で待っていると言いました。",
+          "reading": "ともだちはひがしぐちでまっているといいました。",
           "segments": [
-            "駅員に東口について聞きました。"
+            "友達は",
+            "東口",
+            "で待っていると言いました。"
           ],
-          "es": "Pregunté al personal de la estación sobre salida este."
+          "es": "Mi amigo dijo que esperaría en la salida este."
         }
       ],
       "source": {
@@ -2398,22 +2842,31 @@
         "N4.25.3",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "島",
+          "role": "recognition",
+          "readingInWord": "しま"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.shi",
-        "kana.ma"
+        "kana.ma",
+        "word.n5.d08.shima"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: isla.",
       "examples": [
         {
           "id": "ex.word.n4.d08.44.1",
-          "ja": "駅員に島について聞きました。",
-          "reading": "えきいんにしまについてききました。",
+          "ja": "小さな島まで船で行って、海辺を歩きました。",
+          "reading": "ちいさなしままでふねでいって、うみべをあるきました。",
           "segments": [
-            "駅員に島について聞きました。"
+            "小さな",
+            "島",
+            "まで船で行って、海辺を歩きました。"
           ],
-          "es": "Pregunté al personal de la estación sobre isla."
+          "es": "Fuimos en barco hasta una isla pequeña y caminamos por la orilla."
         }
       ],
       "source": {
@@ -2448,7 +2901,18 @@
         "N4.25.3",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "発",
+          "role": "recognition",
+          "readingInWord": "はっ"
+        },
+        {
+          "char": "車",
+          "role": "recognition",
+          "readingInWord": "しゃ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ha",
         "kana.sha",
@@ -2459,12 +2923,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d08.45.1",
-          "ja": "駅員に発車について聞きました。",
-          "reading": "えきいんにはっしゃについてききました。",
+          "ja": "電車の発車まで時間があるので、駅の店で休みました。",
+          "reading": "でんしゃのはっしゃまでじかんがあるので、えきのみせでやすみました。",
           "segments": [
-            "駅員に発車について聞きました。"
+            "電車の",
+            "発車",
+            "まで時間があるので、駅の店で休みました。"
           ],
-          "es": "Pregunté al personal de la estación sobre salida de un vehículo."
+          "es": "Como faltaba tiempo para que saliera el tren, descansé en una tienda de la estación."
         }
       ],
       "source": {
@@ -2500,7 +2966,18 @@
         "N4.25.3",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "通",
+          "role": "recognition",
+          "readingInWord": "つう"
+        },
+        {
+          "char": "学",
+          "role": "recognition",
+          "readingInWord": "がく"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.tsu",
         "kana.u",
@@ -2512,12 +2989,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d08.46.1",
-          "ja": "駅員に通学について聞きました。",
-          "reading": "えきいんにつうがくについてききました。",
+          "ja": "姉は毎朝、バスで学校に通学しています。",
+          "reading": "あねはまいあさ、ばすでがっこうにつうがくしています。",
           "segments": [
-            "駅員に通学について聞きました。"
+            "姉は毎朝、バスで学校に",
+            "通学",
+            "しています。"
           ],
-          "es": "Pregunté al personal de la estación sobre ir a la escuela; trayecto escolar."
+          "es": "Mi hermana mayor va a la escuela en autobús todas las mañanas."
         }
       ],
       "source": {
@@ -2552,24 +3031,37 @@
         "N4.25.3",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "毎",
+          "role": "recognition",
+          "readingInWord": "まい"
+        },
+        {
+          "char": "週",
+          "role": "recognition",
+          "readingInWord": "しゅう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ma",
         "kana.i",
         "kana.shu",
-        "kana.u"
+        "kana.u",
+        "word.n5.d06.maishuu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: cada semana.",
       "examples": [
         {
           "id": "ex.word.n4.d08.47.1",
-          "ja": "駅員に毎週について聞きました。",
-          "reading": "えきいんにまいしゅうについてききました。",
+          "ja": "毎週日曜日に、家族で川の近くを歩きます。",
+          "reading": "まいしゅうにちようびに、かぞくでかわのちかくをあるきます。",
           "segments": [
-            "駅員に毎週について聞きました。"
+            "毎週",
+            "日曜日に、家族で川の近くを歩きます。"
           ],
-          "es": "Pregunté al personal de la estación sobre cada semana."
+          "es": "Todos los domingos caminamos en familia cerca del río."
         }
       ],
       "source": {
@@ -2593,7 +3085,7 @@
       "lessonId": "batch.n4.d08.l07",
       "lemma": "別に",
       "reading": "べつに",
-      "romaji": "betsun'i",
+      "romaji": "betsuni",
       "meaningEs": "en particular; especialmente (en negación: no especialmente)",
       "acceptedMeaningsEs": [
         "en particular",
@@ -2605,7 +3097,13 @@
         "N4.25.3",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "別",
+          "role": "recognition",
+          "readingInWord": "べつ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.be",
         "kana.tsu",
@@ -2657,7 +3155,18 @@
         "N4.25.3",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "日",
+          "role": "recognition",
+          "readingInWord": "ひ"
+        },
+        {
+          "char": "帰",
+          "role": "recognition",
+          "readingInWord": "がえ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.hi",
         "kana.ga",
@@ -2711,7 +3220,13 @@
         "N4.25.6",
         "N4.26.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "帰",
+          "role": "recognition",
+          "readingInWord": "かえ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
         "kana.e",
@@ -2764,7 +3279,13 @@
         "N4.25.6",
         "N4.26.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "続",
+          "role": "recognition",
+          "readingInWord": "つづ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.tsu",
         "kana.du",
@@ -2817,11 +3338,18 @@
         "N4.25.6",
         "N4.26.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "通",
+          "role": "recognition",
+          "readingInWord": "とお"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.to",
         "kana.o",
-        "kana.ru"
+        "kana.ru",
+        "word.n5.d07.tooru"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: pasar; atravesar.",
@@ -2870,7 +3398,13 @@
         "N4.25.6",
         "N4.26.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "通",
+          "role": "recognition",
+          "readingInWord": "つう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.tsu",
         "kana.u",
@@ -2924,7 +3458,13 @@
         "N4.25.6",
         "N4.26.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "過",
+          "role": "recognition",
+          "readingInWord": "す"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.su",
         "kana.gi",
@@ -2977,7 +3517,13 @@
         "N4.25.6",
         "N4.26.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "寄",
+          "role": "recognition",
+          "readingInWord": "よ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.yo",
         "kana.ru"
@@ -3028,7 +3574,13 @@
         "N4.25.6",
         "N4.26.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "上",
+          "role": "recognition",
+          "readingInWord": "あ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.a",
         "kana.ga",
@@ -3081,7 +3633,13 @@
         "N4.25.6",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "回",
+          "role": "recognition",
+          "readingInWord": "まわ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ma",
         "kana.wa",
@@ -3133,11 +3691,18 @@
         "N4.25.6",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "歩",
+          "role": "recognition",
+          "readingInWord": "ある"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.a",
         "kana.ru",
-        "kana.ku"
+        "kana.ku",
+        "word.n5.d07.aruku"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: caminar.",
@@ -3186,7 +3751,18 @@
         "N4.25.6",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "前",
+          "role": "recognition",
+          "readingInWord": "ぜん"
+        },
+        {
+          "char": "方",
+          "role": "recognition",
+          "readingInWord": "ぽう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ze",
         "kana.n",
@@ -3198,12 +3774,13 @@
       "examples": [
         {
           "id": "ex.word.n4.d08.59.1",
-          "ja": "駅員に前方について聞きました。",
-          "reading": "えきいんにぜんぽうについてききました。",
+          "ja": "前方に駅が見えるので、次の道を右に曲がります。",
+          "reading": "ぜんぽうにえきがみえるので、つぎのみちをみぎにまがります。",
           "segments": [
-            "駅員に前方について聞きました。"
+            "前方",
+            "に駅が見えるので、次の道を右に曲がります。"
           ],
-          "es": "Pregunté al personal de la estación sobre parte delantera; adelante."
+          "es": "Como se ve la estación adelante, doblamos a la derecha en la próxima calle."
         }
       ],
       "source": {
@@ -3240,7 +3817,18 @@
         "N4.25.6",
         "N4.26.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "後",
+          "role": "recognition",
+          "readingInWord": "こう"
+        },
+        {
+          "char": "方",
+          "role": "recognition",
+          "readingInWord": "ほう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ko",
         "kana.u",
@@ -3251,12 +3839,13 @@
       "examples": [
         {
           "id": "ex.word.n4.d08.60.1",
-          "ja": "駅員に後方について聞きました。",
-          "reading": "えきいんにこうほうについてききました。",
+          "ja": "後方の席は空いていたので、そちらに座りました。",
+          "reading": "こうほうのせきはあいていたので、そちらにすわりました。",
           "segments": [
-            "駅員に後方について聞きました。"
+            "後方",
+            "の席は空いていたので、そちらに座りました。"
           ],
-          "es": "Pregunté al personal de la estación sobre parte trasera; atrás."
+          "es": "Como los asientos de atrás estaban libres, me senté allí."
         }
       ],
       "source": {
@@ -3297,7 +3886,8 @@
       "prerequisiteItemIds": [
         "kana.zu",
         "kana.to",
-        "word.f07.kitte"
+        "word.f07.kitte",
+        "word.n5.d12.g2.02.zutto"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: todo el tiempo; continuamente.",
@@ -3352,7 +3942,8 @@
       "prerequisiteItemIds": [
         "kana.mo",
         "kana.to",
-        "word.f07.kitte"
+        "word.f07.kitte",
+        "word.n5.d12.motto"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: más; aún más.",

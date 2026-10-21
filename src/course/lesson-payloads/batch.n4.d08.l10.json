@@ -28,15 +28,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d08.change-through-routine.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué causó el cambio de plan?",
-      "stimulus": "風が強くなったので、西口で休みました。",
+      "prompt": "Forma una oración con ので para explicar el cambio de plan: hizo mucho viento y descansamos en la salida oeste.",
+      "stimulus": "風が強くなる（過去）→ ので / 西口で休む（過去）",
       "acceptedAnswers": [
-        "El viento se intensificó.",
-        "Hacía mucho viento."
+        "かぜがつよくなったのでにしぐちでやすみました"
       ],
       "payloadLoading": "deferred"
     },
@@ -47,15 +46,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d08.change-through-routine.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Dónde descansó la persona después del cambio?",
-      "stimulus": "風が強くなったので、西口で休みました。",
+      "prompt": "Explica con ので que dejamos de ir al lago porque llovió.",
+      "stimulus": "雨が降る（過去）→ ので / 湖へ行くのをやめる（過去）",
       "acceptedAnswers": [
-        "En la salida oeste.",
-        "Descansó en la salida oeste."
+        "あめがふったのでみずうみへいくのをやめました"
       ],
       "payloadLoading": "deferred"
     },
@@ -66,15 +64,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d08.change-through-routine.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Cómo regresó la persona hasta la estación?",
-      "stimulus": "帰りは駅前まで歩きました。",
+      "prompt": "Combina las acciones con ながら: mirar el paisaje mientras caminas hasta la estación.",
+      "stimulus": "景色を見る + ながら / 駅前まで歩く（過去）",
       "acceptedAnswers": [
-        "Caminó hasta el frente de la estación.",
-        "A pie."
+        "けしきをみながらえきまえまであるきました"
       ],
       "payloadLoading": "deferred"
     },
