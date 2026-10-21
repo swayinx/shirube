@@ -28,7 +28,7 @@ el problema visual dependía del estado compartido de todas las respuestas redir
 | Clasificar presentación | `beginner-input.ts`: `FeedbackVisualResult`, `feedbackForAttempt()` | Describe el tipo visual; no introduce valores de color. `recognized` distingue significado válido al pedir otra destreza. |
 | Renderizar | `beginner-practice.tsx`: `BeginnerPractice` | Usa la clase `result-*`, título e icono. No decide colores ni reinterpreta el resultado. |
 | Pintar estados | `inicio-cero.css`: `.practice-feedback.result-*` | Consume tokens de estado. Cambiar su apariencia no cambia `outcome`, ayuda, corrección ni porcentajes. |
-| Guardia | `scripts/check-themes.mjs`; `npm run check:themes` | Esquema, IDs/defaults, contraste y detección de literales en autoría de `src/` y `prototipo-ui/`. `npm run build:ui` la ejecuta antes de tipos/build. |
+| Guardia | `scripts/check-themes.mjs`; `npm run check:themes` | Esquema, IDs/defaults, contraste y detección de literales en autoría de `src/` y `prototipo-ui/`. Los hex usan longitudes CSS válidas (3/4/6/8), así metadatos de fuente como IDs JMdict de siete dígitos no se confunden con colores. `npm run build:ui` ejecuta la guardia antes de tipos/build. |
 
 Los campos `theme` de perfiles existentes no se migran ni reemplazan. El default
 base sigue siendo Papel; la UI elegida usa Matcha. No se modifica ningún intento
@@ -72,7 +72,7 @@ Revisa CSS, TS/TSX, JS/JSX, JSON y HTML de autoría. Excluye exactamente
 `src/themes/` (paletas), `src/generated/` (derivados), `prototipo-ui/vendor/`
 (distribución intacta) y `prototipo-ui/assets/` (arte original procedenciado).
 No permite saltarse la regla colocando colores en otra carpeta llamada themes.
-Detecta hex, funciones de color crudo y nombres comunes. Es un control estático,
+Detecta hex CSS de 3/4/6/8 dígitos, funciones de color crudo y nombres comunes. Es un control estático,
 no un parser CSS exhaustivo ni garantía de ausencia de toda constante de negocio.
 Los medios originales y CSS externo mantienen sus colores propios.
 

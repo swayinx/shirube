@@ -32,7 +32,7 @@ const walk = async dir => (await Promise.all((await readdir(dir,{withFileTypes:t
 const authored=[...await walk('src'),...await walk('prototipo-ui')].filter(f=>/\.(css|tsx?|jsx?|json|html)$/.test(f));
 for (const file of authored) {
   const source=await readFile(file,'utf8');
-  assert(!/#(?:[0-9a-f]{3,8})\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklch|oklab)\(/i.test(source), `Color literal fuera del tema: ${file}`);
+  assert(!/#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})\b|\b(?:rgba?|hsla?|hwb|lab|lch|oklch|oklab)\(/i.test(source), `Color literal fuera del tema: ${file}`);
   assert(!/(?:color|background|fill|stroke)\s*:\s*(?:white|black|red|blue|green|yellow|orange|purple|pink|gray|grey|rebeccapurple)\b/i.test(source), `Color nombrado fuera del tema: ${file}`);
 }
 console.log(`${ids.size} temas descubiertos; ${authored.length} archivos de autoría revisados en src/ y prototipo-ui/. Sin colores literales detectados.`);
