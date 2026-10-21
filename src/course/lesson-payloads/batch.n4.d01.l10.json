@@ -1,0 +1,848 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d01.l10",
+  "lessonContent": {
+    "intro": "Relaciona las palabras de avisos integrados con situaciones cotidianas.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d01.obligation",
+      "form": "Vなければならない／Vなきゃ",
+      "reading": "どうしないけいければならない",
+      "meaning": "Expresa una acción necesaria; la forma contraída es informal.",
+      "context": "El contexto y el interlocutor guían el registro.",
+      "source": "temario-02-n5-n4.md#N4-03",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d01.obligation.guided",
+      "itemId": "pat.n4.d01.obligation",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d01.obligation.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Di que debes llegar a tiempo a la reunión.",
+      "stimulus": "Di que debes llegar a tiempo a la reunión.",
+      "acceptedAnswers": [
+        "かいぎにまにあわなければならない"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d01.obligation.independent.1",
+      "itemId": "pat.n4.d01.obligation",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d01.obligation.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe otra frase que use obligación y forma contraída.",
+      "stimulus": "Forma una frase original: obligación y forma contraída.",
+      "acceptedAnswers": [
+        "ひなんのじゅんびをしなければならない"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d01.obligation.independent.2",
+      "itemId": "pat.n4.d01.obligation",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d01.obligation.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Forma una frase original con el patrón Vなければならない／Vなきゃ.",
+      "stimulus": "Forma una frase original: obligación y forma contraída.",
+      "acceptedAnswers": [
+        "かいぎにまにあわなければならない"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d01.obligation.listening.example.ex.pat.n4.d01.obligation.1",
+      "itemId": "pat.n4.d01.obligation",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d01.obligation.listening-comprehension",
+      "audioRef": "audio.n4.d01.example.pattern.obligation.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Hay que dejar listos los preparativos antes de mañana."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d01.obligation.listening.example.ex.pat.n4.d01.obligation.2",
+      "itemId": "pat.n4.d01.obligation",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d01.obligation.listening-comprehension",
+      "audioRef": "audio.n4.d01.example.pattern.obligation.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Debemos llegar a tiempo a la reunión."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d01.house-notice.1",
+      "itemId": "pat.n4.d01.obligation",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d01.obligation.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué se debe hacer con los residuos y cómo debe ser el horario nocturno?",
+      "stimulus": "おしらせです。 ごみは きめられた日に だしてください。 よるは しずかに してください。 きけんな ものを おかないでください。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "ごみは きめられた日に だします。 よるは しずかに します。",
+      "selfCheckCriteria": [
+        "Identifica el día establecido.",
+        "Indica la instrucción sobre la noche.",
+        "No añade una regla que el aviso no menciona."
+      ],
+      "textRef": "text.n4.d01.house-notice",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d01.house-notice.2",
+      "itemId": "pat.n4.d01.obligation",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d01.obligation.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué objetos no deben dejarse?",
+      "stimulus": "おしらせです。 ごみは きめられた日に だしてください。 よるは しずかに してください。 きけんな ものを おかないでください。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "きけんな ものを おかないでください。",
+      "selfCheckCriteria": [
+        "Señala que se trata de objetos peligrosos.",
+        "Expresa la instrucción negativa.",
+        "La respuesta coincide con el aviso."
+      ],
+      "textRef": "text.n4.d01.house-notice",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d01.appliance-repair.1",
+      "itemId": "pat.n4.d01.obligation",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d01.obligation.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué dos servicios o equipos se revisarán?",
+      "stimulus": "きょう、かいぎしつで かでんの こしょうを しらべます。 すいどうの みずも かくにんします。 なおるまで、このすいっちは つかわないでください。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "かでんの こしょうと すいどうのみずを しらべます。",
+      "selfCheckCriteria": [
+        "Nombra el equipo con avería.",
+        "Incluye la revisión del agua.",
+        "No inventa un plazo distinto."
+      ],
+      "textRef": "text.n4.d01.appliance-repair",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d01.appliance-repair.2",
+      "itemId": "pat.n4.d01.obligation",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d01.obligation.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué instrucción rige hasta la reparación?",
+      "stimulus": "きょう、かいぎしつで かでんの こしょうを しらべます。 すいどうの みずも かくにんします。 なおるまで、このすいっちは つかわないでください。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "なおるまで、このすいっちは つかわないでください。",
+      "selfCheckCriteria": [
+        "Indica que no se use el interruptor.",
+        "Conserva el límite temporal.",
+        "Separa revisión de permiso."
+      ],
+      "textRef": "text.n4.d01.appliance-repair",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d01.earthquake-preparation.1",
+      "itemId": "pat.n4.d01.obligation",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d01.obligation.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué acciones se hacen antes de evacuar?",
+      "stimulus": "じしんの ときは、あわてずに そとへ にげます。 ひなんの まえに、ひもとを かくにんします。 ひつような どうぐを じゅんびします。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "ひもとを かくにんして、ひつような どうぐを じゅんびします。",
+      "selfCheckCriteria": [
+        "Menciona la revisión del origen del fuego.",
+        "Incluye la preparación de herramientas necesarias.",
+        "No añade acciones ausentes."
+      ],
+      "textRef": "text.n4.d01.earthquake-preparation",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d01.earthquake-preparation.2",
+      "itemId": "pat.n4.d01.obligation",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d01.obligation.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿A dónde se va durante un sismo?",
+      "stimulus": "じしんの ときは、あわてずに そとへ にげます。 ひなんの まえに、ひもとを かくにんします。 ひつような どうぐを じゅんびします。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "そとへ にげます。",
+      "selfCheckCriteria": [
+        "Indica el exterior como destino.",
+        "Relaciona la acción con el sismo.",
+        "Responde con información del pasaje."
+      ],
+      "textRef": "text.n4.d01.earthquake-preparation",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d01.repair-dialogue.1",
+      "itemId": "pat.n4.d01.obligation",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d01.obligation.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué se averió?",
+      "acceptedAnswers": [
+        "el enchufe"
+      ],
+      "textRef": "text.n4.d01.repair-dialogue",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d01.repair-dialogue.2",
+      "itemId": "pat.n4.d01.obligation",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d01.obligation.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Hasta cuándo se debe evitar usarlo?",
+      "acceptedAnswers": [
+        "hasta que lo reparen",
+        "hasta la reparación"
+      ],
+      "textRef": "text.n4.d01.repair-dialogue",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d01.repair-dialogue.3",
+      "itemId": "pat.n4.d01.obligation",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d01.obligation.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué alternativa propone el encargado?",
+      "acceptedAnswers": [
+        "encender la luz eléctrica",
+        "usar la lámpara"
+      ],
+      "textRef": "text.n4.d01.repair-dialogue",
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d01.obligation.written-structure-retrieval",
+      "itemId": "pat.n4.d01.obligation",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d01.anzen.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.anzen antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kiken.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kiken antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.chuui.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.chuui antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kisoku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kisoku antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.ruuru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.ruuru antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.anshin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.anshin antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.buji.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.buji antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.hi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.hi antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kaji.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kaji antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.himoto.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.himoto antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.nigeru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.nigeru antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.jishin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.jishin antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.yuuji.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.yuuji antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kaji-14.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kaji-14 antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kaden.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kaden antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kakei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kakei antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kaoku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kaoku antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kajin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kajin antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.rusu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.rusu antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.ikka.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.ikka antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.isshitsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.isshitsu antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.jishitsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.jishitsu antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kuukan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kuukan antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kaigishitsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kaigishitsu antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kenkyuushitsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kenkyuushitsu antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.shokudou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.shokudou antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.okugai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.okugai antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.yagai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.yagai antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.jika.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.jika antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.byoushitsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.byoushitsu antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.suidou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.suidou antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.suidousui.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.suidousui antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.yu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.yu antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.denryoku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.denryoku antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.dendou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.dendou antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.danbou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.danbou antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.reibou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.reibou antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kitchin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kitchin antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.konsento.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.konsento antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.suitchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.suitchi antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.katazukeru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.katazukeru antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.suteru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.suteru antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.hirou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.hirou antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.yogoreru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.yogoreru antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kowasu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kowasu antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kowareru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kowareru antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.naosu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.naosu antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.naoru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.naoru antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kawaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kawaku antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.ochiru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.ochiru antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.shiyou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.shiyou antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.koshou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.koshou antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.dougu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.dougu antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.funbetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.funbetsu antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.junbi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.junbi antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kyuuyou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kyuuyou antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.shusseki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.shusseki antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.kaigi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.kaigi antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.maniau.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.maniau antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.suishitsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.suishitsu antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.dentou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.dentou antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.word.n4.d01.yousui.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d01.yousui antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.kana.ke.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ke antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.re antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de pat.n4.d01.obligation."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de pat.n4.d01.obligation."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d01.obligation.inferential-comprehension",
+      "itemId": "pat.n4.d01.obligation",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d01.obligation.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Vなければならない／Vなきゃ antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d01.obligation.listening-comprehension",
+      "itemId": "pat.n4.d01.obligation",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d01.obligation.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de Vなければならない／Vなきゃ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d01.l10",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.26fbad2db39e",
+        "title": "temario-02-n5-n4.md#N4-03",
+        "url": "temario-02-n5-n4.md#N4-03",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d01.obligation; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d01.l10.grammar.pat.n4.d01.obligation",
+        "kind": "explanation",
+        "title": "Vなければならない／Vなきゃ",
+        "paragraphs": [
+          "El contexto y el interlocutor guían el registro.",
+          "La frase debe mantener la forma y el sentido que pide la consigna.",
+          "なきゃ es coloquial; no se usa como equivalente formal."
+        ],
+        "itemIds": [
+          "pat.n4.d01.obligation"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d01.obligation.written-structure-retrieval",
+          "obj.pat.n4.d01.obligation.inferential-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d01.obligation.1",
+            "itemId": "pat.n4.d01.obligation",
+            "context": "あしたまでにじゅんびしなければならない",
+            "note": "Hay que dejar listos los preparativos antes de mañana.",
+            "segments": [
+              "あしたまでにじゅんびしなければならない"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d01.obligation.2",
+            "itemId": "pat.n4.d01.obligation",
+            "context": "かいぎにまにあわなければならない",
+            "note": "Debemos llegar a tiempo a la reunión.",
+            "segments": [
+              "かいぎにまにあわなければならない"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
