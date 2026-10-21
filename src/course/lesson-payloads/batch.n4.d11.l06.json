@@ -85,7 +85,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d12.sekai",
+      "id": "word.n4.d11.40",
       "form": "世界",
       "reading": "せかい",
       "meaning": "mundo",
@@ -95,8 +95,8 @@
       "forms": [
         "せかい"
       ],
-      "context": "El mundo como conjunto de países y personas.",
-      "source": "JMdict:1373860 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Conjunto de países y lugares de la Tierra.",
+      "source": "Candidato N4 OpenJLPT v0.3.0/JMdict NG #1373860; etiquetas ichi1, news1, nf01; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -663,6 +663,135 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d11.40.meaning.guided",
+      "itemId": "word.n4.d11.40",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d11.40.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 世界 y escribe su significado.",
+      "stimulus": "世界",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.40.meaning.isolated",
+      "itemId": "word.n4.d11.40",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.40.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 世界.",
+      "stimulus": "世界",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.40.meaning.context",
+      "itemId": "word.n4.d11.40",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.40.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "世界の国について、小説を読みました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.40.form.gloss",
+      "itemId": "word.n4.d11.40",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.40.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "mundo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.40.form.context",
+      "itemId": "word.n4.d11.40",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.40.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "世界の国について、小説を読みました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.40.reading.guided",
+      "itemId": "word.n4.d11.40",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d11.40.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "世界",
+      "acceptedAnswers": [
+        "せかい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.40.reading.isolated",
+      "itemId": "word.n4.d11.40",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.40.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "世界",
+      "acceptedAnswers": [
+        "せかい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.40.reading.context",
+      "itemId": "word.n4.d11.40",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.40.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "世界の国について、小説を読みました。",
+      "acceptedAnswers": [
+        "せかい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d11.41.meaning.guided",
       "itemId": "word.n4.d11.41",
       "kind": "meaning",
@@ -1223,6 +1352,102 @@
       }
     },
     {
+      "id": "obj.word.n4.d11.40.lexical-meaning-retrieval",
+      "itemId": "word.n4.d11.40",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n4.d11.40."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d11.40."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d11.40."
+        },
+        {
+          "objectiveId": "obj.word.n5.d12.sekai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d12.sekai antes de word.n4.d11.40."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d11.40.written-form-production",
+      "itemId": "word.n4.d11.40",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d11.40.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 世界 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d11.40.kana-structure-retrieval",
+      "itemId": "word.n4.d11.40",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n4.d11.40."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d11.40."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d11.40."
+        },
+        {
+          "objectiveId": "obj.word.n5.d12.sekai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d12.sekai antes de word.n4.d11.40."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d11.41.lexical-meaning-retrieval",
       "itemId": "word.n4.d11.41",
       "unitId": "ud.n4.d11.habito-deseo-continuidad",
@@ -1500,11 +1725,14 @@
           "Persona que tiene un hijo o una hija."
         ],
         "itemIds": [
-          "word.n5.d12.sekai",
+          "word.n4.d11.40",
           "word.n4.d11.41",
           "word.n4.d11.42"
         ],
         "introducedObjectiveIds": [
+          "obj.word.n4.d11.40.lexical-meaning-retrieval",
+          "obj.word.n4.d11.40.written-form-production",
+          "obj.word.n4.d11.40.kana-structure-retrieval",
           "obj.word.n4.d11.41.lexical-meaning-retrieval",
           "obj.word.n4.d11.41.written-form-production",
           "obj.word.n4.d11.41.kana-structure-retrieval",
@@ -1515,7 +1743,7 @@
         "examples": [
           {
             "id": "ex.word.n4.d11.40.1",
-            "itemId": "word.n5.d12.sekai",
+            "itemId": "word.n4.d11.40",
             "context": "世界の国について、小説を読みました。",
             "note": "Leí una novela sobre países del mundo.",
             "segments": [

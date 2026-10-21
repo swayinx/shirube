@@ -27,19 +27,20 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d12.23",
+      "id": "word.n5.d10.koukou",
       "form": "高校",
       "reading": "こうこう",
-      "meaning": "secundaria superior; bachillerato",
+      "meaning": "escuela secundaria superior",
       "meanings": [
+        "escuela secundaria superior",
         "secundaria superior",
         "bachillerato"
       ],
       "forms": [
         "こうこう"
       ],
-      "context": "Institución educativa japonesa para estudiantes adolescentes.",
-      "source": "Candidato N4 OpenJLPT v0.3.0/JMdict NG #1283500; etiquetas ichi1, news1, nf01; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
+      "source": "JMdict:1283500 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -288,135 +289,6 @@
       "stimulus": "講堂で、音楽のイベントがありました。",
       "acceptedAnswers": [
         "こうどう"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d12.23.meaning.guided",
-      "itemId": "word.n4.d12.23",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d12.23.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 高校 y escribe su significado.",
-      "stimulus": "高校",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d12.23.meaning.isolated",
-      "itemId": "word.n4.d12.23",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d12.23.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 高校.",
-      "stimulus": "高校",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d12.23.meaning.context",
-      "itemId": "word.n4.d12.23",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d12.23.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "姉は、高校の先生です。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d12.23.form.gloss",
-      "itemId": "word.n4.d12.23",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d12.23.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "secundaria superior; bachillerato",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d12.23.form.context",
-      "itemId": "word.n4.d12.23",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d12.23.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "姉は、高校の先生です。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d12.23.reading.guided",
-      "itemId": "word.n4.d12.23",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d12.23.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "高校",
-      "acceptedAnswers": [
-        "こうこう"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d12.23.reading.isolated",
-      "itemId": "word.n4.d12.23",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d12.23.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "高校",
-      "acceptedAnswers": [
-        "こうこう"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d12.23.reading.context",
-      "itemId": "word.n4.d12.23",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d12.23.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "姉は、高校の先生です。",
-      "acceptedAnswers": [
-        "こうこう"
       ],
       "payloadLoading": "deferred"
     },
@@ -1077,90 +949,6 @@
       }
     },
     {
-      "id": "obj.word.n4.d12.23.lexical-meaning-retrieval",
-      "itemId": "word.n4.d12.23",
-      "unitId": "ud.n4.d12.deferencia-integracion",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ko.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ko antes de word.n4.d12.23."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d12.23."
-        },
-        {
-          "objectiveId": "obj.word.n5.d10.koukou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d10.koukou antes de word.n4.d12.23."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d12.23.written-form-production",
-      "itemId": "word.n4.d12.23",
-      "unitId": "ud.n4.d12.deferencia-integracion",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d12.23.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 高校 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d12.23.kana-structure-retrieval",
-      "itemId": "word.n4.d12.23",
-      "unitId": "ud.n4.d12.deferencia-integracion",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ko.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ko antes de word.n4.d12.23."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d12.23."
-        },
-        {
-          "objectiveId": "obj.word.n5.d10.koukou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d10.koukou antes de word.n4.d12.23."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
       "id": "obj.word.n4.d12.25.lexical-meaning-retrieval",
       "itemId": "word.n4.d12.25",
       "unitId": "ud.n4.d12.deferencia-integracion",
@@ -1664,7 +1452,7 @@
         ],
         "itemIds": [
           "word.n4.d12.22",
-          "word.n4.d12.23",
+          "word.n5.d10.koukou",
           "word.n5.d10.koukousei",
           "word.n4.d12.25"
         ],
@@ -1672,9 +1460,6 @@
           "obj.word.n4.d12.22.lexical-meaning-retrieval",
           "obj.word.n4.d12.22.written-form-production",
           "obj.word.n4.d12.22.kana-structure-retrieval",
-          "obj.word.n4.d12.23.lexical-meaning-retrieval",
-          "obj.word.n4.d12.23.written-form-production",
-          "obj.word.n4.d12.23.kana-structure-retrieval",
           "obj.word.n4.d12.25.lexical-meaning-retrieval",
           "obj.word.n4.d12.25.written-form-production",
           "obj.word.n4.d12.25.kana-structure-retrieval"
@@ -1692,7 +1477,7 @@
           },
           {
             "id": "ex.word.n4.d12.23.1",
-            "itemId": "word.n4.d12.23",
+            "itemId": "word.n5.d10.koukou",
             "context": "姉は、高校の先生です。",
             "note": "Mi hermana mayor es profesora de secundaria superior.",
             "segments": [

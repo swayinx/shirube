@@ -46,7 +46,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d10.shousetsu",
+      "id": "word.n4.d11.03",
       "form": "小説",
       "reading": "しょうせつ",
       "meaning": "novela",
@@ -56,8 +56,8 @@
       "forms": [
         "しょうせつ"
       ],
-      "context": "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
-      "source": "JMdict:1348430 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Relato de ficción publicado como libro.",
+      "source": "Candidato N4 OpenJLPT v0.3.0/JMdict NG #1348430; etiquetas ichi1, news1, nf03; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -401,6 +401,135 @@
       "stimulus": "週末は柔道を習っています。",
       "acceptedAnswers": [
         "じゅうどう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.03.meaning.guided",
+      "itemId": "word.n4.d11.03",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d11.03.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 小説 y escribe su significado.",
+      "stimulus": "小説",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.03.meaning.isolated",
+      "itemId": "word.n4.d11.03",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.03.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 小説.",
+      "stimulus": "小説",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.03.meaning.context",
+      "itemId": "word.n4.d11.03",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.03.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "寝る前に、短い小説を読みます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.03.form.gloss",
+      "itemId": "word.n4.d11.03",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.03.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "novela",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.03.form.context",
+      "itemId": "word.n4.d11.03",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.03.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "寝る前に、短い小説を読みます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.03.reading.guided",
+      "itemId": "word.n4.d11.03",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d11.03.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "小説",
+      "acceptedAnswers": [
+        "しょうせつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.03.reading.isolated",
+      "itemId": "word.n4.d11.03",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.03.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "小説",
+      "acceptedAnswers": [
+        "しょうせつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.03.reading.context",
+      "itemId": "word.n4.d11.03",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.03.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "寝る前に、短い小説を読みます。",
+      "acceptedAnswers": [
+        "しょうせつ"
       ],
       "payloadLoading": "deferred"
     },
@@ -1091,6 +1220,114 @@
       }
     },
     {
+      "id": "obj.word.n4.d11.03.lexical-meaning-retrieval",
+      "itemId": "word.n4.d11.03",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n4.d11.03."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d11.03."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n4.d11.03."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n4.d11.03."
+        },
+        {
+          "objectiveId": "obj.word.n5.d10.shousetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d10.shousetsu antes de word.n4.d11.03."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d11.03.written-form-production",
+      "itemId": "word.n4.d11.03",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d11.03.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 小説 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d11.03.kana-structure-retrieval",
+      "itemId": "word.n4.d11.03",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n4.d11.03."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d11.03."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.se antes de word.n4.d11.03."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n4.d11.03."
+        },
+        {
+          "objectiveId": "obj.word.n5.d10.shousetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d10.shousetsu antes de word.n4.d11.03."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d11.04.lexical-meaning-retrieval",
       "itemId": "word.n4.d11.04",
       "unitId": "ud.n4.d11.habito-deseo-continuidad",
@@ -1476,7 +1713,7 @@
         "itemIds": [
           "word.n4.d11.01",
           "word.n4.d11.02",
-          "word.n5.d10.shousetsu",
+          "word.n4.d11.03",
           "word.n4.d11.04"
         ],
         "introducedObjectiveIds": [
@@ -1486,6 +1723,9 @@
           "obj.word.n4.d11.02.lexical-meaning-retrieval",
           "obj.word.n4.d11.02.written-form-production",
           "obj.word.n4.d11.02.kana-structure-retrieval",
+          "obj.word.n4.d11.03.lexical-meaning-retrieval",
+          "obj.word.n4.d11.03.written-form-production",
+          "obj.word.n4.d11.03.kana-structure-retrieval",
           "obj.word.n4.d11.04.lexical-meaning-retrieval",
           "obj.word.n4.d11.04.written-form-production",
           "obj.word.n4.d11.04.kana-structure-retrieval"
@@ -1515,7 +1755,7 @@
           },
           {
             "id": "ex.word.n4.d11.03.1",
-            "itemId": "word.n5.d10.shousetsu",
+            "itemId": "word.n4.d11.03",
             "context": "寝る前に、短い小説を読みます。",
             "note": "Leo una novela corta antes de dormir.",
             "segments": [
