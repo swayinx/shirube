@@ -131,7 +131,13 @@
       "editorialIds": [
         "N4.27.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "変",
+          "role": "recognition",
+          "readingInWord": "へん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.he",
         "kana.n"
@@ -141,10 +147,12 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.01.1",
-          "ja": "かれはへんなことをいいました。",
+          "ja": "彼は変なことを言いました。",
           "reading": "かれはへんなことをいいました。",
           "segments": [
-            "かれはへんなことをいいました。"
+            "彼は",
+            "変",
+            "なことを言いました。"
           ],
           "es": "Dijo algo extraño."
         }
@@ -181,23 +189,31 @@
       "editorialIds": [
         "N4.27.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "新",
+          "role": "recognition",
+          "readingInWord": "あたら"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.a",
         "kana.ta",
         "kana.ra",
         "kana.shi",
-        "kana.i"
+        "kana.i",
+        "word.n5.d04.atarashii"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: nuevo; reciente.",
       "examples": [
         {
           "id": "ex.word.n4.d09.02.1",
-          "ja": "あたらしいほんをかいました。",
+          "ja": "新しい本を買いました。",
           "reading": "あたらしいほんをかいました。",
           "segments": [
-            "あたらしいほんをかいました。"
+            "新しい",
+            "本を買いました。"
           ],
           "es": "Compré un libro nuevo."
         }
@@ -234,7 +250,18 @@
       "editorialIds": [
         "N4.27.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "十",
+          "role": "recognition",
+          "readingInWord": "じゅう"
+        },
+        {
+          "char": "分",
+          "role": "recognition",
+          "readingInWord": "ぶん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ju",
         "kana.u",
@@ -246,10 +273,12 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.03.1",
-          "ja": "じかんはじゅうぶんあります。",
+          "ja": "時間は十分あります。",
           "reading": "じかんはじゅうぶんあります。",
           "segments": [
-            "じかんはじゅうぶんあります。"
+            "時間は",
+            "十分",
+            "あります。"
           ],
           "es": "Hay tiempo suficiente."
         }
@@ -297,10 +326,12 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.04.1",
-          "ja": "へやがすっかりきれいになりました。",
+          "ja": "部屋がすっかりきれいになりました。",
           "reading": "へやがすっかりきれいになりました。",
           "segments": [
-            "へやがすっかりきれいになりました。"
+            "部屋が",
+            "すっかり",
+            "きれいになりました。"
           ],
           "es": "La habitación quedó completamente limpia."
         }
@@ -341,17 +372,20 @@
       "prerequisiteItemIds": [
         "kana.cha",
         "kana.n",
-        "kana.to"
+        "kana.to",
+        "word.n5.d06.mainichi"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: bien; como corresponde.",
       "examples": [
         {
           "id": "ex.word.n4.d09.05.1",
-          "ja": "まいにちちゃんとやすみます。",
+          "ja": "毎日ちゃんと休みます。",
           "reading": "まいにちちゃんとやすみます。",
           "segments": [
-            "まいにちちゃんとやすみます。"
+            "毎日",
+            "ちゃんと",
+            "休みます。"
           ],
           "es": "Descanso bien todos los días."
         }
@@ -400,10 +434,12 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.06.1",
-          "ja": "よていをきちんとかきました。",
+          "ja": "予定をきちんと書きました。",
           "reading": "よていをきちんとかきました。",
           "segments": [
-            "よていをきちんとかきました。"
+            "予定を",
+            "きちんと",
+            "書きました。"
           ],
           "es": "Anoté el plan con orden."
         }
@@ -452,10 +488,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.07.1",
-          "ja": "うっかりやくそくをわすれました。",
+          "ja": "うっかり約束を忘れました。",
           "reading": "うっかりやくそくをわすれました。",
           "segments": [
-            "うっかりやくそくをわすれました。"
+            "うっかり",
+            "約束を忘れました。"
           ],
           "es": "Olvidé la cita por descuido."
         }
@@ -492,21 +529,29 @@
       "editorialIds": [
         "N4.27.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "起",
+          "role": "recognition",
+          "readingInWord": "お"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.o",
         "kana.ki",
-        "kana.ru"
+        "kana.ru",
+        "word.n5.d04.okiru"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: levantarse; ocurrir.",
       "examples": [
         {
           "id": "ex.word.n4.d09.08.1",
-          "ja": "まいあさろくじにおきます。",
+          "ja": "毎朝六時に起きます。",
           "reading": "まいあさろくじにおきます。",
           "segments": [
-            "まいあさろくじにおきます。"
+            "毎朝六時に",
+            "起きます。"
           ],
           "es": "Me levanto a las seis cada mañana."
         }
@@ -543,7 +588,13 @@
       "editorialIds": [
         "N4.27.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "起",
+          "role": "recognition",
+          "readingInWord": "お"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.o",
         "kana.ko",
@@ -554,10 +605,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.09.1",
-          "ja": "ともだちがわたしをおこしました。",
+          "ja": "友達が私を起こしました。",
           "reading": "ともだちがわたしをおこしました。",
           "segments": [
-            "ともだちがわたしをおこしました。"
+            "友達が私を",
+            "起こしました。"
           ],
           "es": "Mi amigo me despertó."
         }
@@ -594,7 +646,13 @@
       "editorialIds": [
         "N4.27.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "動",
+          "role": "recognition",
+          "readingInWord": "うご"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.u",
         "kana.go",
@@ -605,10 +663,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.10.1",
-          "ja": "このとけいはまだうごきます。",
+          "ja": "この時計はまだ動きます。",
           "reading": "このとけいはまだうごきます。",
           "segments": [
-            "このとけいはまだうごきます。"
+            "この時計はまだ",
+            "動きます。"
           ],
           "es": "Este reloj todavía funciona."
         }
@@ -645,7 +704,13 @@
       "editorialIds": [
         "N4.27.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "止",
+          "role": "recognition",
+          "readingInWord": "と"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.to",
         "kana.me",
@@ -656,10 +721,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.11.1",
-          "ja": "つかわないときはきかいをとめます。",
+          "ja": "使わないときは機械を止めます。",
           "reading": "つかわないときはきかいをとめます。",
           "segments": [
-            "つかわないときはきかいをとめます。"
+            "使わないときは機械を",
+            "止めます。"
           ],
           "es": "Cuando no la uso, detengo la máquina."
         }
@@ -696,7 +762,13 @@
       "editorialIds": [
         "N4.27.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "付",
+          "role": "recognition",
+          "readingInWord": "つ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.tsu",
         "kana.ku"
@@ -706,10 +778,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.12.1",
-          "ja": "くつにどろがついています。",
+          "ja": "靴に泥が付いています。",
           "reading": "くつにどろがついています。",
           "segments": [
-            "くつにどろがついています。"
+            "靴に泥が",
+            "付いています。"
           ],
           "es": "Hay barro pegado a los zapatos."
         }
@@ -746,7 +819,13 @@
       "editorialIds": [
         "N4.27.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "揺",
+          "role": "recognition",
+          "readingInWord": "ゆ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.yu",
         "kana.re",
@@ -757,10 +836,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.13.1",
-          "ja": "じしんでまどがゆれました。",
+          "ja": "地震で窓が揺れました。",
           "reading": "じしんでまどがゆれました。",
           "segments": [
-            "じしんでまどがゆれました。"
+            "地震で窓が",
+            "揺れました。"
           ],
           "es": "La ventana tembló por el terremoto."
         }
@@ -807,10 +887,12 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.14.1",
-          "ja": "あまいものをみると、ついかいます。",
+          "ja": "甘い物を見ると、つい買います。",
           "reading": "あまいものをみると、ついかいます。",
           "segments": [
-            "あまいものをみると、ついかいます。"
+            "甘い物を見ると、",
+            "つい",
+            "買います。"
           ],
           "es": "Cuando veo dulces, los compro sin querer."
         }
@@ -865,10 +947,10 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.15.1",
-          "ja": "コップがゆかに落ちて割れました。",
+          "ja": "コップが床に落ちて割れました。",
           "reading": "コップがゆかにおちてわれました。",
           "segments": [
-            "コップがゆかに落ちて",
+            "コップが床に落ちて",
             "割れました。"
           ],
           "es": "El vaso cayó al suelo y se rompió."
@@ -906,7 +988,13 @@
       "editorialIds": [
         "N4.27.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "折",
+          "role": "recognition",
+          "readingInWord": "お"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.o",
         "kana.ru"
@@ -916,10 +1004,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.16.1",
-          "ja": "かみをはんぶんにおります。",
+          "ja": "紙を半分に折ります。",
           "reading": "かみをはんぶんにおります。",
           "segments": [
-            "かみをはんぶんにおります。"
+            "紙を半分に",
+            "折ります。"
           ],
           "es": "Doblo el papel por la mitad."
         }
@@ -956,7 +1045,13 @@
       "editorialIds": [
         "N4.27.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "折",
+          "role": "recognition",
+          "readingInWord": "お"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.o",
         "kana.re",
@@ -967,10 +1062,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.17.1",
-          "ja": "ふるいえんぴつがおれました。",
+          "ja": "古い鉛筆が折れました。",
           "reading": "ふるいえんぴつがおれました。",
           "segments": [
-            "ふるいえんぴつがおれました。"
+            "古い鉛筆が",
+            "折れました。"
           ],
           "es": "El lápiz viejo se quebró."
         }
@@ -1007,7 +1103,13 @@
       "editorialIds": [
         "N4.27.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "残",
+          "role": "recognition",
+          "readingInWord": "のこ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.no",
         "kana.ko",
@@ -1018,10 +1120,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.18.1",
-          "ja": "かいぎのあとでじかんがすこしのこりました。",
+          "ja": "会議の後で時間が少し残りました。",
           "reading": "かいぎのあとでじかんがすこしのこりました。",
           "segments": [
-            "かいぎのあとでじかんがすこしのこりました。"
+            "会議の後で時間が少し",
+            "残りました。"
           ],
           "es": "Después de la reunión quedó algo de tiempo."
         }
@@ -1058,7 +1161,13 @@
       "editorialIds": [
         "N4.27.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "足",
+          "role": "recognition",
+          "readingInWord": "た"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ta",
         "kana.su"
@@ -1068,10 +1177,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.19.1",
-          "ja": "たりないみずをすこしたしました。",
-          "reading": "たりないみずをすこしたしました。",
+          "ja": "スープに塩を少し足しました。",
+          "reading": "スープにしおをすこしたしました。",
           "segments": [
-            "たりないみずをすこしたしました。"
+            "スープに塩を少し",
+            "足しました。"
           ],
           "es": "Añadí un poco de agua que faltaba."
         }
@@ -1108,7 +1218,13 @@
       "editorialIds": [
         "N4.27.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "足",
+          "role": "recognition",
+          "readingInWord": "た"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ta",
         "kana.ri",
@@ -1119,10 +1235,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.20.1",
-          "ja": "このおかねでたりますか。",
+          "ja": "このお金で足りますか。",
           "reading": "このおかねでたりますか。",
           "segments": [
-            "このおかねでたりますか。"
+            "このお金で",
+            "足りますか。"
           ],
           "es": "¿Alcanza este dinero?"
         }
@@ -1159,20 +1276,28 @@
       "editorialIds": [
         "N4.27.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "多",
+          "role": "recognition",
+          "readingInWord": "おお"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.o",
-        "kana.i"
+        "kana.i",
+        "word.n5.d04.ooi"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: mucho; numeroso.",
       "examples": [
         {
           "id": "ex.word.n4.d09.21.1",
-          "ja": "このまちはみせがおおいです。",
+          "ja": "この町は店が多いです。",
           "reading": "このまちはみせがおおいです。",
           "segments": [
-            "このまちはみせがおおいです。"
+            "この町は店が",
+            "多いです。"
           ],
           "es": "En este barrio hay muchas tiendas."
         }
@@ -1209,22 +1334,37 @@
       "editorialIds": [
         "N4.27.8"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "勉",
+          "role": "recognition",
+          "readingInWord": "べん"
+        },
+        {
+          "char": "強",
+          "role": "recognition",
+          "readingInWord": "きょう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.be",
         "kana.n",
         "kana.kyo",
-        "kana.u"
+        "kana.u",
+        "word.n5.d06.benkyou",
+        "word.n5.d06.mainichi"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: estudio; estudiar.",
       "examples": [
         {
           "id": "ex.word.n4.d09.22.1",
-          "ja": "まいにちべんきょうすることはたいせつです。",
+          "ja": "毎日勉強することは大切です。",
           "reading": "まいにちべんきょうすることはたいせつです。",
           "segments": [
-            "まいにちべんきょうすることはたいせつです。"
+            "毎日",
+            "勉強",
+            "することは大切です。"
           ],
           "es": "Estudiar todos los días es importante."
         }
@@ -1261,21 +1401,35 @@
       "editorialIds": [
         "N4.27.8"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "運",
+          "role": "recognition",
+          "readingInWord": "うん"
+        },
+        {
+          "char": "動",
+          "role": "recognition",
+          "readingInWord": "どう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.u",
         "kana.n",
-        "kana.do"
+        "kana.do",
+        "word.n5.d10.undou"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: ejercicio; hacer ejercicio.",
       "examples": [
         {
           "id": "ex.word.n4.d09.23.1",
-          "ja": "あさうんどうするのがすきです。",
-          "reading": "あさうんどうするのがすきです。",
+          "ja": "朝、運動するのが好きです。",
+          "reading": "あさ、うんどうするのがすきです。",
           "segments": [
-            "あさうんどうするのがすきです。"
+            "朝、",
+            "運動",
+            "するのが好きです。"
           ],
           "es": "Me gusta hacer ejercicio por la mañana."
         }
@@ -1312,21 +1466,35 @@
       "editorialIds": [
         "N4.27.8"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "会",
+          "role": "recognition",
+          "readingInWord": "かい"
+        },
+        {
+          "char": "話",
+          "role": "recognition",
+          "readingInWord": "わ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
         "kana.i",
-        "kana.wa"
+        "kana.wa",
+        "word.n5.d11.kaiwa"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: conversación; conversar.",
       "examples": [
         {
           "id": "ex.word.n4.d09.24.1",
-          "ja": "にほんごでかいわするのはたのしいです。",
+          "ja": "日本語で会話するのは楽しいです。",
           "reading": "にほんごでかいわするのはたのしいです。",
           "segments": [
-            "にほんごでかいわするのはたのしいです。"
+            "日本語で",
+            "会話",
+            "するのは楽しいです。"
           ],
           "es": "Conversar en japonés es divertido."
         }
@@ -1363,7 +1531,13 @@
       "editorialIds": [
         "N4.27.8"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "夢",
+          "role": "recognition",
+          "readingInWord": "ゆめ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.yu",
         "kana.me"
@@ -1373,10 +1547,12 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.25.1",
-          "ja": "わたしのゆめはにほんへいくことです。",
+          "ja": "私の夢は日本へ行くことです。",
           "reading": "わたしのゆめはにほんへいくことです。",
           "segments": [
-            "わたしのゆめはにほんへいくことです。"
+            "私の",
+            "夢",
+            "は日本へ行くことです。"
           ],
           "es": "Mi sueño es ir a Japón."
         }
@@ -1412,21 +1588,35 @@
       "editorialIds": [
         "N4.27.8"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "興",
+          "role": "recognition",
+          "readingInWord": "きょう"
+        },
+        {
+          "char": "味",
+          "role": "recognition",
+          "readingInWord": "み"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.kyo",
         "kana.u",
-        "kana.mi"
+        "kana.mi",
+        "word.n5.d10.kyoumi"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: interés.",
       "examples": [
         {
           "id": "ex.word.n4.d09.26.1",
-          "ja": "わたしはにほんのおんがくにきょうみがあります。",
+          "ja": "私は日本の音楽に興味があります。",
           "reading": "わたしはにほんのおんがくにきょうみがあります。",
           "segments": [
-            "わたしはにほんのおんがくにきょうみがあります。"
+            "私は日本の音楽に",
+            "興味",
+            "があります。"
           ],
           "es": "Me interesa la música japonesa."
         }
@@ -1463,23 +1653,31 @@
       "editorialIds": [
         "N4.27.8"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "考",
+          "role": "recognition",
+          "readingInWord": "かんが"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
         "kana.n",
         "kana.ga",
         "kana.e",
-        "kana.ru"
+        "kana.ru",
+        "word.n5.d11.g2.04.kangaeru"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: pensar; considerar.",
       "examples": [
         {
           "id": "ex.word.n4.d09.27.1",
-          "ja": "つぎのやすみに何をするかかんがえています。",
-          "reading": "つぎのやすみに何をするかかんがえています。",
+          "ja": "次の休みに、何をするか考えています。",
+          "reading": "つぎのやすみに、なにをするかかんがえています。",
           "segments": [
-            "つぎのやすみに何をするかかんがえています。"
+            "次の休みに、何をするか",
+            "考えています。"
           ],
           "es": "Estoy pensando qué haré en las próximas vacaciones."
         }
@@ -1516,21 +1714,35 @@
       "editorialIds": [
         "N4.27.8"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "気",
+          "role": "recognition",
+          "readingInWord": "き"
+        },
+        {
+          "char": "持",
+          "role": "recognition",
+          "readingInWord": "も"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ki",
         "kana.mo",
-        "kana.chi"
+        "kana.chi",
+        "word.n5.d11.kimochi"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: sentimiento; sensación.",
       "examples": [
         {
           "id": "ex.word.n4.d09.28.1",
-          "ja": "ともだちのきもちをかんがえました。",
+          "ja": "友達の気持ちを考えました。",
           "reading": "ともだちのきもちをかんがえました。",
           "segments": [
-            "ともだちのきもちをかんがえました。"
+            "友達の",
+            "気持ち",
+            "を考えました。"
           ],
           "es": "Pensé en los sentimientos de mi amigo."
         }
@@ -1567,21 +1779,35 @@
       "editorialIds": [
         "N4.28.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "簡",
+          "role": "recognition",
+          "readingInWord": "かん"
+        },
+        {
+          "char": "単",
+          "role": "recognition",
+          "readingInWord": "たん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
         "kana.n",
-        "kana.ta"
+        "kana.ta",
+        "word.n5.d04.kantan"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: fácil; sencillo.",
       "examples": [
         {
           "id": "ex.word.n4.d09.29.1",
-          "ja": "このもんだいはかんたんにこたえられます。",
+          "ja": "この問題は簡単に答えられます。",
           "reading": "このもんだいはかんたんにこたえられます。",
           "segments": [
-            "このもんだいはかんたんにこたえられます。"
+            "この問題は",
+            "簡単",
+            "に答えられます。"
           ],
           "es": "Esta pregunta se puede responder fácilmente."
         }
@@ -1618,20 +1844,34 @@
       "editorialIds": [
         "N4.28.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "無",
+          "role": "recognition",
+          "readingInWord": "む"
+        },
+        {
+          "char": "理",
+          "role": "recognition",
+          "readingInWord": "り"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.mu",
-        "kana.ri"
+        "kana.ri",
+        "word.n5.d11.muri"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: imposible; excesivo.",
       "examples": [
         {
           "id": "ex.word.n4.d09.30.1",
-          "ja": "きょうはむりをしないでください。",
+          "ja": "今日は無理をしないでください。",
           "reading": "きょうはむりをしないでください。",
           "segments": [
-            "きょうはむりをしないでください。"
+            "今日は",
+            "無理",
+            "をしないでください。"
           ],
           "es": "Hoy no te esfuerces demasiado."
         }
@@ -1668,21 +1908,35 @@
       "editorialIds": [
         "N4.28.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "大",
+          "role": "recognition",
+          "readingInWord": "だい"
+        },
+        {
+          "char": "事",
+          "role": "recognition",
+          "readingInWord": "じ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.da",
         "kana.i",
-        "kana.ji"
+        "kana.ji",
+        "word.n5.d10.daiji"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: importante; valioso.",
       "examples": [
         {
           "id": "ex.word.n4.d09.31.1",
-          "ja": "よくやすむこともだいじです。",
+          "ja": "よく休むことも大事です。",
           "reading": "よくやすむこともだいじです。",
           "segments": [
-            "よくやすむこともだいじです。"
+            "よく休むことも",
+            "大事",
+            "です。"
           ],
           "es": "También es importante descansar bien."
         }
@@ -1719,21 +1973,35 @@
       "editorialIds": [
         "N4.28.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "上",
+          "role": "recognition",
+          "readingInWord": "じょう"
+        },
+        {
+          "char": "手",
+          "role": "recognition",
+          "readingInWord": "ず"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.jo",
         "kana.u",
-        "kana.zu"
+        "kana.zu",
+        "word.n5.d10.jouzu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: hábil; bueno en algo.",
       "examples": [
         {
           "id": "ex.word.n4.d09.32.1",
-          "ja": "あねはうたがじょうずです。",
+          "ja": "姉は歌が上手です。",
           "reading": "あねはうたがじょうずです。",
           "segments": [
-            "あねはうたがじょうずです。"
+            "姉は歌が",
+            "上手",
+            "です。"
           ],
           "es": "Mi hermana canta bien."
         }
@@ -1770,20 +2038,34 @@
       "editorialIds": [
         "N4.28.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "下",
+          "role": "recognition",
+          "readingInWord": "へ"
+        },
+        {
+          "char": "手",
+          "role": "recognition",
+          "readingInWord": "た"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.he",
-        "kana.ta"
+        "kana.ta",
+        "word.n5.d10.heta"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: poco hábil; malo en algo.",
       "examples": [
         {
           "id": "ex.word.n4.d09.33.1",
-          "ja": "わたしはえをかくのがへたです。",
+          "ja": "私は絵を描くのが下手です。",
           "reading": "わたしはえをかくのがへたです。",
           "segments": [
-            "わたしはえをかくのがへたです。"
+            "私は絵を描くのが",
+            "下手",
+            "です。"
           ],
           "es": "No se me da bien dibujar."
         }
@@ -1819,22 +2101,30 @@
       "editorialIds": [
         "N4.28.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "比",
+          "role": "recognition",
+          "readingInWord": "くら"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ku",
         "kana.ra",
         "kana.be",
-        "kana.ru"
+        "kana.ru",
+        "word.n5.d12.kuraberu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: comparar.",
       "examples": [
         {
           "id": "ex.word.n4.d09.34.1",
-          "ja": "ふたつのほうほうをくらべました。",
+          "ja": "二つの方法を比べました。",
           "reading": "ふたつのほうほうをくらべました。",
           "segments": [
-            "ふたつのほうほうをくらべました。"
+            "二つの方法を",
+            "比べました。"
           ],
           "es": "Comparé dos métodos."
         }
@@ -1871,21 +2161,30 @@
       "editorialIds": [
         "N4.28.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "同",
+          "role": "recognition",
+          "readingInWord": "おな"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.o",
         "kana.na",
-        "kana.ji"
+        "kana.ji",
+        "word.n5.d12.onaji"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: igual; mismo.",
       "examples": [
         {
           "id": "ex.word.n4.d09.35.1",
-          "ja": "ふたりはおなじゆめをもっています。",
+          "ja": "二人は同じ夢を持っています。",
           "reading": "ふたりはおなじゆめをもっています。",
           "segments": [
-            "ふたりはおなじゆめをもっています。"
+            "二人は",
+            "同じ",
+            "夢を持っています。"
           ],
           "es": "Las dos personas tienen el mismo sueño."
         }
@@ -1922,21 +2221,29 @@
       "editorialIds": [
         "N4.28.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "確",
+          "role": "recognition",
+          "readingInWord": "たし"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ta",
         "kana.shi",
-        "kana.ka"
+        "kana.ka",
+        "word.n5.d11.tashika"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: cierto; si no recuerdo mal.",
       "examples": [
         {
           "id": "ex.word.n4.d09.36.1",
-          "ja": "たしか、みせはしちじにしまります。",
+          "ja": "確か、店は七時に閉まります。",
           "reading": "たしか、みせはしちじにしまります。",
           "segments": [
-            "たしか、みせはしちじにしまります。"
+            "確か、",
+            "店は七時に閉まります。"
           ],
           "es": "Si no recuerdo mal, la tienda cierra a las siete."
         }
@@ -2038,21 +2345,29 @@
       "editorialIds": [
         "N4.28.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "決",
+          "role": "recognition",
+          "readingInWord": "き"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ki",
         "kana.ma",
-        "kana.ru"
+        "kana.ru",
+        "word.n5.d11.kimaru"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: decidirse; quedar fijado.",
       "examples": [
         {
           "id": "ex.word.n4.d09.38.1",
-          "ja": "かいぎのひはらいしゅうにきまりました。",
+          "ja": "会議の日は来週に決まりました。",
           "reading": "かいぎのひはらいしゅうにきまりました。",
           "segments": [
-            "かいぎのひはらいしゅうにきまりました。"
+            "会議の日は来週に",
+            "決まりました。"
           ],
           "es": "La fecha de la reunión quedó fijada para la próxima semana."
         }
@@ -2089,21 +2404,29 @@
       "editorialIds": [
         "N4.28.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "決",
+          "role": "recognition",
+          "readingInWord": "き"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ki",
         "kana.me",
-        "kana.ru"
+        "kana.ru",
+        "word.n5.d11.kimeru"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: decidir; fijar.",
       "examples": [
         {
           "id": "ex.word.n4.d09.39.1",
-          "ja": "まだじかんをきめていません。",
+          "ja": "まだ時間を決めていません。",
           "reading": "まだじかんをきめていません。",
           "segments": [
-            "まだじかんをきめていません。"
+            "まだ時間を",
+            "決めていません。"
           ],
           "es": "Todavía no he decidido la hora."
         }
@@ -2140,22 +2463,30 @@
       "editorialIds": [
         "N4.28.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "集",
+          "role": "recognition",
+          "readingInWord": "あつ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.a",
         "kana.tsu",
         "kana.ma",
-        "kana.ru"
+        "kana.ru",
+        "word.n5.d11.g2.03.atsumaru"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: reunirse; juntarse.",
       "examples": [
         {
           "id": "ex.word.n4.d09.40.1",
-          "ja": "ともだちはえきのまえにあつまりました。",
+          "ja": "友達は駅の前に集まりました。",
           "reading": "ともだちはえきのまえにあつまりました。",
           "segments": [
-            "ともだちはえきのまえにあつまりました。"
+            "友達は駅の前に",
+            "集まりました。"
           ],
           "es": "Mis amigos se reunieron frente a la estación."
         }
@@ -2192,7 +2523,13 @@
       "editorialIds": [
         "N4.28.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "集",
+          "role": "recognition",
+          "readingInWord": "あつ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.a",
         "kana.tsu",
@@ -2204,10 +2541,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.41.1",
-          "ja": "りょこうのしゃしんをあつめています。",
+          "ja": "旅行の写真を集めています。",
           "reading": "りょこうのしゃしんをあつめています。",
           "segments": [
-            "りょこうのしゃしんをあつめています。"
+            "旅行の写真を",
+            "集めています。"
           ],
           "es": "Estoy reuniendo fotos del viaje."
         }
@@ -2243,23 +2581,36 @@
       "editorialIds": [
         "N4.28.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "乗",
+          "role": "recognition",
+          "readingInWord": "のり"
+        },
+        {
+          "char": "換",
+          "role": "recognition",
+          "readingInWord": "か"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.no",
         "kana.ri",
         "kana.ka",
         "kana.e",
-        "kana.ru"
+        "kana.ru",
+        "word.n5.d07.norikaeru"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: hacer transbordo.",
       "examples": [
         {
           "id": "ex.word.n4.d09.42.1",
-          "ja": "つぎのえきででんしゃをのりかえます。",
+          "ja": "次の駅で電車を乗り換えます。",
           "reading": "つぎのえきででんしゃをのりかえます。",
           "segments": [
-            "つぎのえきででんしゃをのりかえます。"
+            "次の駅で電車を",
+            "乗り換えます。"
           ],
           "es": "Haré transbordo en la próxima estación."
         }
@@ -2296,21 +2647,29 @@
       "editorialIds": [
         "N4.29.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "運",
+          "role": "recognition",
+          "readingInWord": "はこ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ha",
         "kana.ko",
-        "kana.bu"
+        "kana.bu",
+        "word.n5.d11.hakobu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: llevar; transportar.",
       "examples": [
         {
           "id": "ex.word.n4.d09.43.1",
-          "ja": "はこをへやまではこびました。",
+          "ja": "箱を部屋まで運びました。",
           "reading": "はこをへやまではこびました。",
           "segments": [
-            "はこをへやまではこびました。"
+            "箱を部屋まで",
+            "運びました。"
           ],
           "es": "Llevé la caja hasta la habitación."
         }
@@ -2347,7 +2706,13 @@
       "editorialIds": [
         "N4.29.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "親",
+          "role": "recognition",
+          "readingInWord": "した"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.shi",
         "kana.ta",
@@ -2358,10 +2723,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.44.1",
-          "ja": "したしいともだちにそうだんしました。",
+          "ja": "親しい友達に相談しました。",
           "reading": "したしいともだちにそうだんしました。",
           "segments": [
-            "したしいともだちにそうだんしました。"
+            "親しい",
+            "友達に相談しました。"
           ],
           "es": "Consulté a un amigo cercano."
         }
@@ -2398,7 +2764,13 @@
       "editorialIds": [
         "N4.29.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "別",
+          "role": "recognition",
+          "readingInWord": "わか"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.wa",
         "kana.ka",
@@ -2410,10 +2782,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.45.1",
-          "ja": "えきでともだちとわかれました。",
+          "ja": "駅で友達と別れました。",
           "reading": "えきでともだちとわかれました。",
           "segments": [
-            "えきでともだちとわかれました。"
+            "駅で友達と",
+            "別れました。"
           ],
           "es": "Me despedí de mi amigo en la estación."
         }
@@ -2449,7 +2822,28 @@
       "editorialIds": [
         "N4.29.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "一",
+          "role": "recognition",
+          "readingInWord": "いっ"
+        },
+        {
+          "char": "生",
+          "role": "recognition",
+          "readingInWord": "しょう"
+        },
+        {
+          "char": "懸",
+          "role": "recognition",
+          "readingInWord": "けん"
+        },
+        {
+          "char": "命",
+          "role": "recognition",
+          "readingInWord": "めい"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.i",
         "kana.sho",
@@ -2464,10 +2858,12 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.46.1",
-          "ja": "いもうとはいっしょうけんめいべんきょうしています。",
+          "ja": "妹は一生懸命勉強しています。",
           "reading": "いもうとはいっしょうけんめいべんきょうしています。",
           "segments": [
-            "いもうとはいっしょうけんめいべんきょうしています。"
+            "妹は",
+            "一生懸命",
+            "勉強しています。"
           ],
           "es": "Mi hermana menor estudia con mucho empeño."
         }
@@ -2576,10 +2972,12 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.48.1",
-          "ja": "しあいにまけてがっかりしました。",
-          "reading": "しあいにまけてがっかりしました。",
+          "ja": "試合に負けて、がっかりしました。",
+          "reading": "しあいにまけて、がっかりしました。",
           "segments": [
-            "しあいにまけてがっかりしました。"
+            "試合に負けて、",
+            "がっかり",
+            "しました。"
           ],
           "es": "Me desanimé al perder el partido."
         }
@@ -2615,7 +3013,13 @@
       "editorialIds": [
         "N4.29.2"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "楽",
+          "role": "recognition",
+          "readingInWord": "たの"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ta",
         "kana.no",
@@ -2627,10 +3031,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.49.1",
-          "ja": "ともだちとはなすじかんをたのしみました。",
+          "ja": "友達と話す時間を楽しみました。",
           "reading": "ともだちとはなすじかんをたのしみました。",
           "segments": [
-            "ともだちとはなすじかんをたのしみました。"
+            "友達と話す時間を",
+            "楽しみました。"
           ],
           "es": "Disfruté del tiempo conversando con mis amigos."
         }
@@ -2667,21 +3072,30 @@
       "editorialIds": [
         "N4.30.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "怖",
+          "role": "recognition",
+          "readingInWord": "こわ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ko",
         "kana.wa",
-        "kana.i"
+        "kana.i",
+        "word.n5.d04.g2.06.kowai"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: dar miedo; temible.",
       "examples": [
         {
           "id": "ex.word.n4.d09.50.1",
-          "ja": "くらいみちをひとりであるくのはこわいです。",
+          "ja": "暗い道を一人で歩くのは怖いです。",
           "reading": "くらいみちをひとりであるくのはこわいです。",
           "segments": [
-            "くらいみちをひとりであるくのはこわいです。"
+            "暗い道を一人で歩くのは",
+            "怖い",
+            "です。"
           ],
           "es": "Da miedo caminar solo por una calle oscura."
         }
@@ -2718,7 +3132,13 @@
       "editorialIds": [
         "N4.30.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "寂",
+          "role": "recognition",
+          "readingInWord": "さび"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.sa",
         "kana.bi",
@@ -2730,10 +3150,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.51.1",
-          "ja": "ともだちがかえってさびしくなりました。",
+          "ja": "友達が帰って寂しくなりました。",
           "reading": "ともだちがかえってさびしくなりました。",
           "segments": [
-            "ともだちがかえってさびしくなりました。"
+            "友達が帰って",
+            "寂しくなりました。"
           ],
           "es": "Me sentí solo cuando mi amigo se fue."
         }
@@ -2769,22 +3190,30 @@
       "editorialIds": [
         "N4.30.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "悲",
+          "role": "recognition",
+          "readingInWord": "かな"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ka",
         "kana.na",
         "kana.shi",
-        "kana.i"
+        "kana.i",
+        "word.n5.d04.kanashii"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: triste.",
       "examples": [
         {
           "id": "ex.word.n4.d09.52.1",
-          "ja": "そのはなしをきいてかなしくなりました。",
+          "ja": "その話を聞いて悲しくなりました。",
           "reading": "そのはなしをきいてかなしくなりました。",
           "segments": [
-            "そのはなしをきいてかなしくなりました。"
+            "その話を聞いて",
+            "悲しくなりました。"
           ],
           "es": "Me puse triste al oír esa historia."
         }
@@ -2821,7 +3250,13 @@
       "editorialIds": [
         "N4.30.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "怒",
+          "role": "recognition",
+          "readingInWord": "おこ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.o",
         "kana.ko",
@@ -2832,10 +3267,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.53.1",
-          "ja": "やくそくをわすれて、ははがおこりました。",
+          "ja": "約束を忘れて、母が怒りました。",
           "reading": "やくそくをわすれて、ははがおこりました。",
           "segments": [
-            "やくそくをわすれて、ははがおこりました。"
+            "約束を忘れて、母が",
+            "怒りました。"
           ],
           "es": "Mi madre se enojó porque olvidé la cita."
         }
@@ -2871,7 +3307,13 @@
       "editorialIds": [
         "N4.30.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "驚",
+          "role": "recognition",
+          "readingInWord": "おどろ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.o",
         "kana.do",
@@ -2883,10 +3325,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.54.1",
-          "ja": "ともだちのはなしにおどろきました。",
+          "ja": "友達の話に驚きました。",
           "reading": "ともだちのはなしにおどろきました。",
           "segments": [
-            "ともだちのはなしにおどろきました。"
+            "友達の話に",
+            "驚きました。"
           ],
           "es": "Me sorprendió lo que contó mi amigo."
         }
@@ -2923,7 +3366,13 @@
       "editorialIds": [
         "N4.30.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "恥",
+          "role": "recognition",
+          "readingInWord": "は"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ha",
         "kana.zu",
@@ -2936,10 +3385,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.55.1",
-          "ja": "みんなのまえでまちがえてはずかしかったです。",
+          "ja": "みんなの前で間違えて恥ずかしかったです。",
           "reading": "みんなのまえでまちがえてはずかしかったです。",
           "segments": [
-            "みんなのまえでまちがえてはずかしかったです。"
+            "みんなの前で間違えて",
+            "恥ずかしかったです。"
           ],
           "es": "Me dio vergüenza equivocarme delante de todos."
         }
@@ -2976,7 +3426,18 @@
       "editorialIds": [
         "N4.30.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "心",
+          "role": "recognition",
+          "readingInWord": "こころ"
+        },
+        {
+          "char": "強",
+          "role": "recognition",
+          "readingInWord": "づよ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ko",
         "kana.ro",
@@ -2989,10 +3450,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.56.1",
-          "ja": "ともだちがいっしょにきてくれてこころづよかったです。",
+          "ja": "友達が一緒に来てくれて心強かったです。",
           "reading": "ともだちがいっしょにきてくれてこころづよかったです。",
           "segments": [
-            "ともだちがいっしょにきてくれてこころづよかったです。"
+            "友達が一緒に来てくれて",
+            "心強かったです。"
           ],
           "es": "Me sentí respaldado porque mi amigo vino conmigo."
         }
@@ -3029,21 +3491,35 @@
       "editorialIds": [
         "N4.30.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "元",
+          "role": "recognition",
+          "readingInWord": "げん"
+        },
+        {
+          "char": "気",
+          "role": "recognition",
+          "readingInWord": "き"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ge",
         "kana.n",
-        "kana.ki"
+        "kana.ki",
+        "word.n5.d04.genki"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: con energía; saludable.",
       "examples": [
         {
           "id": "ex.word.n4.d09.57.1",
-          "ja": "よくやすんで、げんきになりました。",
+          "ja": "よく休んで、元気になりました。",
           "reading": "よくやすんで、げんきになりました。",
           "segments": [
-            "よくやすんで、げんきになりました。"
+            "よく休んで、",
+            "元気",
+            "になりました。"
           ],
           "es": "Descansé bien y recuperé la energía."
         }
@@ -3080,21 +3556,35 @@
       "editorialIds": [
         "N4.30.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "残",
+          "role": "recognition",
+          "readingInWord": "ざん"
+        },
+        {
+          "char": "念",
+          "role": "recognition",
+          "readingInWord": "ねん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.za",
         "kana.n",
-        "kana.ne"
+        "kana.ne",
+        "word.n5.d11.zannen"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: lamentable; qué pena.",
       "examples": [
         {
           "id": "ex.word.n4.d09.58.1",
-          "ja": "きょうはあえなくてざんねんです。",
+          "ja": "今日は会えなくて残念です。",
           "reading": "きょうはあえなくてざんねんです。",
           "segments": [
-            "きょうはあえなくてざんねんです。"
+            "今日は会えなくて",
+            "残念",
+            "です。"
           ],
           "es": "Qué pena que hoy no podamos vernos."
         }
@@ -3131,20 +3621,29 @@
       "editorialIds": [
         "N4.30.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "別",
+          "role": "recognition",
+          "readingInWord": "べつ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.be",
-        "kana.tsu"
+        "kana.tsu",
+        "word.n5.d12.g2.05.betsubetsu"
       ],
       "registerBand": "consenso-registros",
       "contextNoteEs": "Uso cotidiano: por separado; cada uno.",
       "examples": [
         {
           "id": "ex.word.n4.d09.59.1",
-          "ja": "かえりはべつべつにかえりました。",
+          "ja": "帰りは別々に帰りました。",
           "reading": "かえりはべつべつにかえりました。",
           "segments": [
-            "かえりはべつべつにかえりました。"
+            "帰りは",
+            "別々",
+            "に帰りました。"
           ],
           "es": "De vuelta, cada uno regresó por su lado."
         }
@@ -3181,7 +3680,18 @@
       "editorialIds": [
         "N4.30.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "動",
+          "role": "recognition",
+          "readingInWord": "どう"
+        },
+        {
+          "char": "作",
+          "role": "recognition",
+          "readingInWord": "さ"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.do",
         "kana.u",
@@ -3192,10 +3702,12 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.60.1",
-          "ja": "このとけいはどうさがすこしおそいです。",
+          "ja": "この時計は動作が少し遅いです。",
           "reading": "このとけいはどうさがすこしおそいです。",
           "segments": [
-            "このとけいはどうさがすこしおそいです。"
+            "この時計は",
+            "動作",
+            "が少し遅いです。"
           ],
           "es": "Este reloj funciona un poco lento."
         }
@@ -3231,7 +3743,13 @@
       "editorialIds": [
         "N4.30.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "泣",
+          "role": "recognition",
+          "readingInWord": "な"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.na",
         "kana.ku"
@@ -3241,10 +3759,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.61.1",
-          "ja": "えいがをみて、いもうとがなきました。",
+          "ja": "映画を見て、妹が泣きました。",
           "reading": "えいがをみて、いもうとがなきました。",
           "segments": [
-            "えいがをみて、いもうとがなきました。"
+            "映画を見て、妹が",
+            "泣きました。"
           ],
           "es": "Mi hermana menor lloró al ver la película."
         }
@@ -3281,7 +3800,13 @@
       "editorialIds": [
         "N4.30.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "笑",
+          "role": "recognition",
+          "readingInWord": "わら"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.wa",
         "kana.ra",
@@ -3292,10 +3817,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d09.62.1",
-          "ja": "ともだちはわたしのはなしをきいてわらいました。",
+          "ja": "友達は私の話を聞いて笑いました。",
           "reading": "ともだちはわたしのはなしをきいてわらいました。",
           "segments": [
-            "ともだちはわたしのはなしをきいてわらいました。"
+            "友達は私の話を聞いて",
+            "笑いました。"
           ],
           "es": "Mi amigo se rio al escuchar mi historia."
         }

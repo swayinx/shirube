@@ -16,29 +16,40 @@
       "structure": "adjetivo-i sin い + くなる; adjetivo-na o sustantivo + に なる.",
       "level": "N4",
       "prerequisiteIds": [
-        "word.n4.d09.02"
+        "pat.n5.d04.i-present",
+        "pat.n5.d04.na-predicate",
+        "word.n5.d02.heya",
+        "word.n5.d04.kirei",
+        "word.n5.d03.tomodachi",
+        "word.n5.d04.genki",
+        "word.n5.d04.ooi",
+        "word.n5.d04.g2.06.kowai"
       ],
       "explanationEs": [
         "El cambio puede ser gradual o resultado de una situación.",
         "El tiempo y el sujeto aparecen según el contexto."
       ],
-      "contrastNoteEs": "No describe una acción deliberada de otra persona; para causar el cambio se usa ～くする／～にする.",
+      "contrastNoteEs": "En N5 se predica con adjetivos い y な; aquí なる marca que el estado cambia por sí mismo. Para presentar una causa deliberada se usa ～くする／～にする.",
       "examples": [
         {
           "id": "ex.pat.n4.d09.state-change.1",
-          "ja": "へやがきれいになりました。",
+          "ja": "部屋がきれいになりました。",
           "reading": "へやがきれいになりました。",
           "segments": [
-            "へやがきれいになりました。"
+            "部屋が",
+            "きれいに",
+            "なりました。"
           ],
           "es": "La habitación se puso limpia."
         },
         {
           "id": "ex.pat.n4.d09.state-change.2",
-          "ja": "あたたかくなりました。",
-          "reading": "あたたかくなりました。",
+          "ja": "友達は怖くなりました。",
+          "reading": "ともだちはこわくなりました。",
           "segments": [
-            "あたたかくなりました。"
+            "友達は",
+            "怖く",
+            "なりました。"
           ],
           "es": "Se puso templado."
         }
@@ -50,15 +61,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué cambio expresa la oración?",
-          "stimulus": "へやがきれいになりました。",
+          "prompt": "Forma el cambio con ～になる en pasado.",
+          "stimulus": "友達 / 元気 / に なる（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "La habitación se puso limpia."
+            "ともだちはげんきになりました"
           ]
         },
         {
@@ -67,16 +78,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Cómo cambió el tiempo?",
-          "stimulus": "あたたかくなりました。",
+          "prompt": "Forma el cambio con ～くなる en pasado.",
+          "stimulus": "店 / 多い / く なる（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Se puso templado.",
-            "Se volvió cálido."
+            "みせがおおくなりました"
           ]
         },
         {
@@ -85,15 +95,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Completa en español: きれいになりました",
-          "stimulus": "へやがきれいになりました。",
+          "prompt": "Forma el cambio con ～くなる en pasado.",
+          "stimulus": "友達 / 怖い / く なる（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "La habitación quedó limpia."
+            "ともだちはこわくなりました"
           ]
         }
       ],
@@ -122,14 +132,20 @@
       "structure": "adjetivo-i sin い + くする; adjetivo-na o sustantivo + にする. Raíz verbal o adjetivo + すぎる.",
       "level": "N4",
       "prerequisiteIds": [
-        "word.n4.d09.01",
-        "word.n4.d09.03"
+        "pat.n4.d09.state-change",
+        "pat.n5.d04.adverbialization",
+        "word.n5.d02.heya",
+        "word.n5.d04.kirei",
+        "word.n5.d05.shio",
+        "word.n5.d09.ireru",
+        "word.n5.d09.mado",
+        "word.n5.d04.ookii"
       ],
       "explanationEs": [
         "する señala que alguien provoca el cambio.",
         "すぎる puede expresar exceso o una acción que pasó del límite conveniente."
       ],
-      "contrastNoteEs": "なる expresa que el estado cambia; する presenta una causa o decisión.",
+      "contrastNoteEs": "なる presenta un cambio de estado; する indica que alguien causa ese cambio. A diferencia de la adverbialización N5 ～く／～に + verbo, ～くする／～にする cambia el estado de algo. ～すぎる expresa exceso.",
       "examples": [
         {
           "id": "ex.pat.n4.d09.make-and-degree.1",
@@ -157,7 +173,7 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe en japonés usando にする en pasado.",
+          "prompt": "Escribe la oración con ～にする en pasado.",
           "stimulus": "部屋 / きれい / にする（過去）",
           "responseSpec": {
             "language": "ja",
@@ -174,7 +190,7 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe en japonés usando すぎる en pasado.",
+          "prompt": "Escribe la oración con ～すぎる en pasado.",
           "stimulus": "塩を入れる / すぎる（過去）",
           "responseSpec": {
             "language": "ja",
@@ -191,15 +207,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe en japonés usando くする en pasado.",
-          "stimulus": "音を大きくする（過去）",
+          "prompt": "Escribe la oración con ～くする en pasado.",
+          "stimulus": "窓を大きくする（過去）",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "おとをおおきくしました"
+            "まどをおおきくしました"
           ]
         }
       ],
@@ -228,39 +244,50 @@
       "structure": "raíz de ます + やすい／にくい; forma て + みる.",
       "level": "N4",
       "prerequisiteIds": [
-        "word.n4.d09.08",
-        "word.n4.d09.09"
+        "pat.n5.d09.action-sequence",
+        "pat.n5.d09.ku-gu-su-iku",
+        "word.n5.d02.hon",
+        "word.n5.d02.mise",
+        "word.n5.d06.yomu",
+        "word.n5.d07.iku",
+        "word.n5.d10.kotoba",
+        "word.n4.d09.02"
       ],
       "explanationEs": [
         "やすい y にくい se adhieren a la raíz verbal.",
         "てみる presenta una acción como prueba o intento."
       ],
-      "contrastNoteEs": "やすい／にくい evalúa la facilidad; てみる expresa probar a hacer algo.",
+      "contrastNoteEs": "～やすい／～にくい valora la facilidad de una acción; N5 て enlaza acciones. ～てみる usa esa forma て para expresar que se prueba a hacer algo.",
       "examples": [
         {
           "id": "ex.pat.n4.d09.ease-and-try.1",
-          "ja": "このほんはよみやすいです。",
+          "ja": "この本は読みやすいです。",
           "reading": "このほんはよみやすいです。",
           "segments": [
-            "このほんはよみやすいです。"
+            "この本は",
+            "読みやすい",
+            "です。"
           ],
           "es": "Este libro es fácil de leer."
         },
         {
           "id": "ex.pat.n4.d09.ease-and-try.2",
-          "ja": "あたらしいみせにいってみます。",
+          "ja": "新しい店に行ってみます。",
           "reading": "あたらしいみせにいってみます。",
           "segments": [
-            "あたらしいみせにいってみます。"
+            "新しい店に",
+            "行ってみます。"
           ],
           "es": "Voy a probar ir a una tienda nueva."
         },
         {
           "id": "ex.pat.n4.d09.ease-and-try.3",
-          "ja": "このことばはよみにくいです。",
+          "ja": "この言葉は読みにくいです。",
           "reading": "このことばはよみにくいです。",
           "segments": [
-            "このことばはよみにくいです。"
+            "この言葉は",
+            "読みにくい",
+            "です。"
           ],
           "es": "Esta palabra es difícil de leer."
         }
@@ -272,15 +299,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué tan fácil resulta leer el libro?",
-          "stimulus": "このほんはよみやすいです。",
+          "prompt": "Forma Vます + やすい.",
+          "stimulus": "この本 / 読む → やすい",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Es fácil de leer."
+            "このほんはよみやすいです"
           ]
         },
         {
@@ -289,16 +316,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué probará la persona?",
-          "stimulus": "あたらしいみせにいってみます。",
+          "prompt": "Forma てみる para expresar que lo intentas.",
+          "stimulus": "新しい店に行く → てみる（ます）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Ir a una tienda nueva.",
-            "Probará ir a una tienda nueva."
+            "あたらしいみせにいってみます"
           ]
         },
         {
@@ -307,16 +333,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿La oración habla de facilidad o de un intento?",
-          "stimulus": "あたらしいみせにいってみます。",
+          "prompt": "Forma Vます + にくい.",
+          "stimulus": "この言葉 / 読む → にくい",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "De un intento.",
-            "De probar algo."
+            "このことばはよみにくいです"
           ]
         }
       ],
@@ -346,39 +371,47 @@
       "structure": "sujeto + verbo intransitivo; objeto + を + verbo transitivo. Forma て + いる／おく／しまう.",
       "level": "N4",
       "prerequisiteIds": [
-        "word.n4.d09.08",
-        "word.n4.d09.14"
+        "pat.n5.d09.ongoing-action",
+        "pat.n5.d09.action-sequence",
+        "word.n5.d09.mado",
+        "word.n5.d09.aku",
+        "word.n5.d09.shimeru",
+        "word.n5.d09.denki",
+        "word.n5.d09.kesu"
       ],
       "explanationEs": [
         "El par transitivo/intransitivo distingue causar un cambio de que ocurra.",
         "ておく prepara algo; てしまう completa una acción o marca un resultado no deseado."
       ],
-      "contrastNoteEs": "El estado con ている puede describir el resultado de un cambio, no solo una acción en curso.",
+      "contrastNoteEs": "N5 presenta ている principalmente como una acción en curso. En N4, ている también expresa el estado que queda tras un cambio; ておく marca preparación y てしまう una acción completada o no deseada.",
       "examples": [
         {
           "id": "ex.pat.n4.d09.result-and-preparation.1",
-          "ja": "まどがあいています。",
+          "ja": "窓が開いています。",
           "reading": "まどがあいています。",
           "segments": [
-            "まどがあいています。"
+            "窓が",
+            "開いています。"
           ],
           "es": "La ventana está abierta."
         },
         {
           "id": "ex.pat.n4.d09.result-and-preparation.2",
-          "ja": "まどをあけておきます。",
-          "reading": "まどをあけておきます。",
+          "ja": "旅行の前に窓を閉めておきます。",
+          "reading": "りょこうのまえにまどをしめておきます。",
           "segments": [
-            "まどをあけておきます。"
+            "旅行の前に",
+            "窓を閉めておきます。"
           ],
           "es": "Dejaré la ventana abierta de antemano."
         },
         {
           "id": "ex.pat.n4.d09.result-and-preparation.3",
-          "ja": "でんきをけしてしまいました。",
+          "ja": "電気を消してしまいました。",
           "reading": "でんきをけしてしまいました。",
           "segments": [
-            "でんきをけしてしまいました。"
+            "電気を",
+            "消してしまいました。"
           ],
           "es": "Apagué la luz sin querer."
         }
@@ -390,15 +423,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué estado tiene la ventana?",
-          "stimulus": "まどがあいています。",
+          "prompt": "Expresa el estado que quedó después del cambio.",
+          "stimulus": "窓が開く → ている（結果の状態）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Está abierta."
+            "まどがあいています"
           ]
         },
         {
@@ -407,16 +440,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué deja preparado la persona?",
-          "stimulus": "まどをしめておきます。",
+          "prompt": "Di que cerrarás la ventana de antemano.",
+          "stimulus": "旅行の前に / 窓を閉める → ておく（ます）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Deja la ventana cerrada.",
-            "Cierra la ventana por adelantado."
+            "りょこうのまえにまどをしめておきます"
           ]
         },
         {
@@ -425,15 +457,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿La ventana se abrió sola o alguien la va a cerrar?",
-          "stimulus": "まどをしめておきます。",
+          "prompt": "Expresa que apagaste la luz sin querer.",
+          "stimulus": "電気を消す → てしまう（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Alguien la va a cerrar."
+            "でんきをけしてしまいました"
           ]
         }
       ],
@@ -467,7 +499,12 @@
       "level": "N4",
       "prerequisiteIds": [
         "word.n4.d09.22",
-        "word.n4.d09.23"
+        "word.n4.d09.23",
+        "word.n4.d09.31",
+        "word.n5.d03.tomodachi",
+        "word.n5.d09.hanasu",
+        "word.n5.d04.taisetsu",
+        "word.n5.d06.mainichi"
       ],
       "explanationEs": [
         "こと presenta una acción o hecho como concepto.",
@@ -477,19 +514,23 @@
       "examples": [
         {
           "id": "ex.pat.n4.d09.nominalization.1",
-          "ja": "まいにちべんきょうすることはたいせつです。",
+          "ja": "毎日勉強することは大切です。",
           "reading": "まいにちべんきょうすることはたいせつです。",
           "segments": [
-            "まいにちべんきょうすることはたいせつです。"
+            "毎日",
+            "勉強することは",
+            "大切です。"
           ],
           "es": "Estudiar todos los días es importante."
         },
         {
           "id": "ex.pat.n4.d09.nominalization.2",
-          "ja": "ともだちと話すのがすきです。",
+          "ja": "友達と話すのが好きです。",
           "reading": "ともだちとはなすのがすきです。",
           "segments": [
-            "ともだちと話すのがすきです。"
+            "友達と",
+            "話すのが",
+            "好きです。"
           ],
           "es": "Me gusta conversar con mis amigos."
         }
@@ -501,15 +542,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué actividad se considera importante?",
-          "stimulus": "まいにちべんきょうすることはたいせつです。",
+          "prompt": "Forma una oración con ことは.",
+          "stimulus": "毎日勉強する / ことは大切だ",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Estudiar todos los días."
+            "まいにちべんきょうすることはたいせつです"
           ]
         },
         {
@@ -518,15 +559,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué le gusta hacer?",
-          "stimulus": "ともだちとはなすのがすきです。",
+          "prompt": "Forma una oración con のが.",
+          "stimulus": "友達と話す / のが好きだ",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Conversar con sus amigos."
+            "ともだちとはなすのがすきです"
           ]
         },
         {
@@ -535,16 +576,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué convierte こと en tema?",
-          "stimulus": "まいにちべんきょうすることはたいせつです。",
+          "prompt": "Forma una oración con のは.",
+          "stimulus": "毎日運動する / のは大事だ",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Estudiar todos los días.",
-            "La actividad de estudiar todos los días."
+            "まいにちうんどうするのはだいじです"
           ]
         }
       ],
@@ -690,8 +730,12 @@
       "structure": "interrogativo + か: algo/alguien; interrogativo + も con negación: nada/nadie; interrogativo + でも: cualquiera.",
       "level": "N4",
       "prerequisiteIds": [
-        "word.n4.d09.39",
-        "word.n4.d09.61"
+        "word.n5.d03.nani",
+        "word.n5.d03.dare-kanji",
+        "word.n5.d06.kinou",
+        "word.n5.d06.kiku",
+        "word.n5.d07.kuru",
+        "word.n5.d10.wakaru"
       ],
       "explanationEs": [
         "El significado cambia al combinarse con negación o afirmación.",
@@ -701,30 +745,35 @@
       "examples": [
         {
           "id": "ex.pat.n4.d09.indefinites-listening.1",
-          "ja": "なにかききたいことがありますか。",
+          "ja": "何か聞きたいことがありますか。",
           "reading": "なにかききたいことがありますか。",
           "segments": [
-            "なにかききたいことがありますか。"
+            "何か",
+            "聞きたいことがありますか。"
           ],
           "es": "¿Hay algo que quieras preguntar?",
           "audioRef": "audio.n4.d09.example.pattern.indefinites.1"
         },
         {
           "id": "ex.pat.n4.d09.indefinites-listening.2",
-          "ja": "わからないことはなんでもきいてください。",
+          "ja": "分からないことは何でも聞いてください。",
           "reading": "わからないことはなんでもきいてください。",
           "segments": [
-            "わからないことはなんでもきいてください。"
+            "分からないことは",
+            "何でも",
+            "聞いてください。"
           ],
           "es": "Pregunta cualquier cosa que no entiendas.",
           "audioRef": "audio.n4.d09.example.pattern.indefinites.2"
         },
         {
           "id": "ex.pat.n4.d09.indefinites-listening.3",
-          "ja": "きのうはだれもきませんでした。",
+          "ja": "昨日は誰も来ませんでした。",
           "reading": "きのうはだれもきませんでした。",
           "segments": [
-            "きのうはだれもきませんでした。"
+            "昨日は",
+            "誰も",
+            "来ませんでした。"
           ],
           "es": "Ayer no vino nadie.",
           "audioRef": "audio.n4.d09.example.pattern.indefinites.3"
@@ -737,15 +786,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué pregunta el hablante?",
-          "stimulus": "なにかききたいことがありますか。",
+          "prompt": "Forma una pregunta con 何か.",
+          "stimulus": "何か / 聞きたいこと / ありますか",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Si hay algo que quieras preguntar."
+            "なにかききたいことがありますか"
           ]
         },
         {
@@ -754,15 +803,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué invita a hacer?",
-          "stimulus": "わからないことはなんでもきいてください。",
+          "prompt": "Usa 何でも para invitar a preguntar.",
+          "stimulus": "分からないことは / 何でも / 聞いてください",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Preguntar cualquier cosa que no entiendas."
+            "わからないことはなんでもきいてください"
           ]
         },
         {
@@ -771,15 +820,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Quién fue ayer?",
-          "stimulus": "きのうはだれもきませんでした。",
+          "prompt": "Expresa una negación total con 誰も.",
+          "stimulus": "昨日 / 誰も / 来ない（過去・否定）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Nadie."
+            "きのうはだれもきませんでした"
           ]
         }
       ],
