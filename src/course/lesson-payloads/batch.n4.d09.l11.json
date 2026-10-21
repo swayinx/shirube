@@ -28,14 +28,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d09.indefinites-listening.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué pregunta el hablante?",
-      "stimulus": "なにかききたいことがありますか。",
+      "prompt": "Forma una pregunta con 何か.",
+      "stimulus": "何か / 聞きたいこと / ありますか",
       "acceptedAnswers": [
-        "Si hay algo que quieras preguntar."
+        "なにかききたいことがありますか"
       ],
       "payloadLoading": "deferred"
     },
@@ -46,14 +46,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d09.indefinites-listening.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué invita a hacer?",
-      "stimulus": "わからないことはなんでもきいてください。",
+      "prompt": "Usa 何でも para invitar a preguntar.",
+      "stimulus": "分からないことは / 何でも / 聞いてください",
       "acceptedAnswers": [
-        "Preguntar cualquier cosa que no entiendas."
+        "わからないことはなんでもきいてください"
       ],
       "payloadLoading": "deferred"
     },
@@ -64,14 +64,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d09.indefinites-listening.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Quién fue ayer?",
-      "stimulus": "きのうはだれもきませんでした。",
+      "prompt": "Expresa una negación total con 誰も.",
+      "stimulus": "昨日 / 誰も / 来ない（過去・否定）",
       "acceptedAnswers": [
-        "Nadie."
+        "きのうはだれもきませんでした"
       ],
       "payloadLoading": "deferred"
     },
@@ -140,16 +140,40 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.word.n4.d09.39.lexical-meaning-retrieval",
+          "objectiveId": "obj.word.n5.d03.nani.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d09.39 antes de pat.n4.d09.indefinites-listening."
+          "reason": "Recuperar word.n5.d03.nani antes de pat.n4.d09.indefinites-listening."
         },
         {
-          "objectiveId": "obj.word.n4.d09.61.lexical-meaning-retrieval",
+          "objectiveId": "obj.word.n5.d03.dare-kanji.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d09.61 antes de pat.n4.d09.indefinites-listening."
+          "reason": "Recuperar word.n5.d03.dare-kanji antes de pat.n4.d09.indefinites-listening."
+        },
+        {
+          "objectiveId": "obj.word.n5.d06.kinou.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.kinou antes de pat.n4.d09.indefinites-listening."
+        },
+        {
+          "objectiveId": "obj.word.n5.d06.kiku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.kiku antes de pat.n4.d09.indefinites-listening."
+        },
+        {
+          "objectiveId": "obj.word.n5.d07.kuru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.kuru antes de pat.n4.d09.indefinites-listening."
+        },
+        {
+          "objectiveId": "obj.word.n5.d10.wakaru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d10.wakaru antes de pat.n4.d09.indefinites-listening."
         }
       ],
       "review": {
@@ -215,28 +239,33 @@
           {
             "id": "ex.pat.n4.d09.indefinites-listening.1",
             "itemId": "pat.n4.d09.indefinites-listening",
-            "context": "なにかききたいことがありますか。",
+            "context": "何か聞きたいことがありますか。",
             "note": "¿Hay algo que quieras preguntar?",
             "segments": [
-              "なにかききたいことがありますか。"
+              "何か",
+              "聞きたいことがありますか。"
             ]
           },
           {
             "id": "ex.pat.n4.d09.indefinites-listening.2",
             "itemId": "pat.n4.d09.indefinites-listening",
-            "context": "わからないことはなんでもきいてください。",
+            "context": "分からないことは何でも聞いてください。",
             "note": "Pregunta cualquier cosa que no entiendas.",
             "segments": [
-              "わからないことはなんでもきいてください。"
+              "分からないことは",
+              "何でも",
+              "聞いてください。"
             ]
           },
           {
             "id": "ex.pat.n4.d09.indefinites-listening.3",
             "itemId": "pat.n4.d09.indefinites-listening",
-            "context": "きのうはだれもきませんでした。",
+            "context": "昨日は誰も来ませんでした。",
             "note": "Ayer no vino nadie.",
             "segments": [
-              "きのうはだれもきませんでした。"
+              "昨日は",
+              "誰も",
+              "来ませんでした。"
             ]
           }
         ]

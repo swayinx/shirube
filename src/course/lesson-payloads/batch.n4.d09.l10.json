@@ -28,14 +28,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d09.nominalization.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué actividad se considera importante?",
-      "stimulus": "まいにちべんきょうすることはたいせつです。",
+      "prompt": "Forma una oración con ことは.",
+      "stimulus": "毎日勉強する / ことは大切だ",
       "acceptedAnswers": [
-        "Estudiar todos los días."
+        "まいにちべんきょうすることはたいせつです"
       ],
       "payloadLoading": "deferred"
     },
@@ -46,14 +46,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d09.nominalization.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué le gusta hacer?",
-      "stimulus": "ともだちとはなすのがすきです。",
+      "prompt": "Forma una oración con のが.",
+      "stimulus": "友達と話す / のが好きだ",
       "acceptedAnswers": [
-        "Conversar con sus amigos."
+        "ともだちとはなすのがすきです"
       ],
       "payloadLoading": "deferred"
     },
@@ -64,15 +64,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d09.nominalization.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué convierte こと en tema?",
-      "stimulus": "まいにちべんきょうすることはたいせつです。",
+      "prompt": "Forma una oración con のは.",
+      "stimulus": "毎日運動する / のは大事だ",
       "acceptedAnswers": [
-        "Estudiar todos los días.",
-        "La actividad de estudiar todos los días."
+        "まいにちうんどうするのはだいじです"
       ],
       "payloadLoading": "deferred"
     },
@@ -88,12 +87,12 @@
         "input": "keyboard"
       },
       "prompt": "Responde en japonés: ¿Qué hábito nuevo empezó y qué dejó preparado la noche anterior?",
-      "stimulus": "春から生活を変えようと思い、毎朝少し早く起きることにしました。早く起きるのは簡単ではありませんが、夜につぎの日の準備をしておくと、少し楽です。初めは、何時に出ればいいか分かりませんでした。友だちに聞くと、駅まで歩く時間を考えたほうがいいと言われました。最近は、朝に運動するのが好きになり、気持ちも元気になりました。週末は、何か新しいことをしてみたいです。",
+      "stimulus": "春から生活を変えようと思い、毎朝少し早く起きることにしました。早く起きるのは簡単ではありませんが、夜に次の日の準備をしておくと、少し楽です。初めは、何時に出ればいいか分かりませんでした。友だちに聞くと、駅まで歩く時間を考えたほうがいいと言われました。最近は、朝に運動するのが好きになり、気持ちも元気になりました。週末は、何か新しいことをしてみたいです。",
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "毎朝少し早く起きることにし、夜につぎの日の準備をしておきました。",
+      "modelAnswer": "毎朝少し早く起きることにし、夜に次の日の準備をしておきました。",
       "selfCheckCriteria": [
         "毎朝少し早く起きることにしたと述べる。",
-        "夜につぎの日の準備をしたと述べる。",
+        "夜に次の日の準備をしたと述べる。",
         "その準備で朝が少し楽になると説明する。"
       ],
       "textRef": "text.n4.d09.routine-change",
@@ -111,7 +110,7 @@
         "input": "keyboard"
       },
       "prompt": "Responde en japonés: ¿Qué dato no sabía al principio y qué actividad llegó a disfrutar?",
-      "stimulus": "春から生活を変えようと思い、毎朝少し早く起きることにしました。早く起きるのは簡単ではありませんが、夜につぎの日の準備をしておくと、少し楽です。初めは、何時に出ればいいか分かりませんでした。友だちに聞くと、駅まで歩く時間を考えたほうがいいと言われました。最近は、朝に運動するのが好きになり、気持ちも元気になりました。週末は、何か新しいことをしてみたいです。",
+      "stimulus": "春から生活を変えようと思い、毎朝少し早く起きることにしました。早く起きるのは簡単ではありませんが、夜に次の日の準備をしておくと、少し楽です。初めは、何時に出ればいいか分かりませんでした。友だちに聞くと、駅まで歩く時間を考えたほうがいいと言われました。最近は、朝に運動するのが好きになり、気持ちも元気になりました。週末は、何か新しいことをしてみたいです。",
       "rubricRef": "rubric.inferential-reading.v1",
       "modelAnswer": "初めは何時に出ればいいか分からず、最近は朝に運動するのが好きになりました。",
       "selfCheckCriteria": [
@@ -143,6 +142,36 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar word.n4.d09.23 antes de pat.n4.d09.nominalization."
+        },
+        {
+          "objectiveId": "obj.word.n4.d09.31.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d09.31 antes de pat.n4.d09.nominalization."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.tomodachi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.tomodachi antes de pat.n4.d09.nominalization."
+        },
+        {
+          "objectiveId": "obj.word.n5.d09.hanasu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d09.hanasu antes de pat.n4.d09.nominalization."
+        },
+        {
+          "objectiveId": "obj.word.n5.d04.taisetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d04.taisetsu antes de pat.n4.d09.nominalization."
+        },
+        {
+          "objectiveId": "obj.word.n5.d06.mainichi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.mainichi antes de pat.n4.d09.nominalization."
         }
       ],
       "review": {
@@ -209,19 +238,23 @@
           {
             "id": "ex.pat.n4.d09.nominalization.1",
             "itemId": "pat.n4.d09.nominalization",
-            "context": "まいにちべんきょうすることはたいせつです。",
+            "context": "毎日勉強することは大切です。",
             "note": "Estudiar todos los días es importante.",
             "segments": [
-              "まいにちべんきょうすることはたいせつです。"
+              "毎日",
+              "勉強することは",
+              "大切です。"
             ]
           },
           {
             "id": "ex.pat.n4.d09.nominalization.2",
             "itemId": "pat.n4.d09.nominalization",
-            "context": "ともだちと話すのがすきです。",
+            "context": "友達と話すのが好きです。",
             "note": "Me gusta conversar con mis amigos.",
             "segments": [
-              "ともだちと話すのがすきです。"
+              "友達と",
+              "話すのが",
+              "好きです。"
             ]
           }
         ]
