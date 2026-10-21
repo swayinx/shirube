@@ -193,7 +193,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "「安全」という言葉を練習します。",
+      "stimulus": "夜道では、安全のために明るい道を歩きます。",
       "payloadLoading": "deferred"
     },
     {
@@ -223,7 +223,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "「安全」という言葉を練習します。",
+      "stimulus": "夜道では、安全のために明るい道を歩きます。",
       "payloadLoading": "deferred"
     },
     {
@@ -268,7 +268,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "「危険」という言葉を練習します。",
+      "stimulus": "この道は車が多いので、子どもには危険です。",
       "payloadLoading": "deferred"
     },
     {
@@ -298,7 +298,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "「危険」という言葉を練習します。",
+      "stimulus": "この道は車が多いので、子どもには危険です。",
       "payloadLoading": "deferred"
     },
     {
@@ -343,7 +343,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "注意について話します。",
+      "stimulus": "足元に注意して、ゆっくり歩いてください。",
       "payloadLoading": "deferred"
     },
     {
@@ -373,7 +373,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "注意について話します。",
+      "stimulus": "足元に注意して、ゆっくり歩いてください。",
       "payloadLoading": "deferred"
     },
     {
@@ -418,7 +418,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "規則について話します。",
+      "stimulus": "この規則を、みんなで守っています。",
       "payloadLoading": "deferred"
     },
     {
@@ -448,7 +448,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "規則について話します。",
+      "stimulus": "この規則を、みんなで守っています。",
       "payloadLoading": "deferred"
     },
     {
@@ -493,7 +493,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "ルールについて話します。",
+      "stimulus": "ゲームを始める前に、ルールを読みます。",
       "payloadLoading": "deferred"
     },
     {
@@ -523,7 +523,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "ルールについて話します。",
+      "stimulus": "ゲームを始める前に、ルールを読みます。",
       "payloadLoading": "deferred"
     },
     {
@@ -568,7 +568,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "「安心」という言葉を練習します。",
+      "stimulus": "母から連絡が来て、安心しました。",
       "payloadLoading": "deferred"
     },
     {
@@ -598,7 +598,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "「安心」という言葉を練習します。",
+      "stimulus": "母から連絡が来て、安心しました。",
       "payloadLoading": "deferred"
     },
     {
@@ -913,6 +913,12 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ku antes de word.n4.d01.kisoku."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.kono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.kono antes de word.n4.d01.kisoku."
         }
       ],
       "review": {
@@ -1264,41 +1270,45 @@
           {
             "id": "ex.word.n4.d01.anzen.1",
             "itemId": "word.n4.d01.anzen",
-            "context": "「安全」という言葉を練習します。",
-            "note": "Practico la expresión «seguridad».",
+            "context": "夜道では、安全のために明るい道を歩きます。",
+            "note": "Por seguridad, camino por calles iluminadas de noche.",
             "segments": [
+              "夜道では、",
               "安全",
-              "「」という言葉を練習します。"
+              "のために明るい道を歩きます。"
             ]
           },
           {
             "id": "ex.word.n4.d01.kiken.1",
             "itemId": "word.n4.d01.kiken",
-            "context": "「危険」という言葉を練習します。",
-            "note": "Practico la expresión «peligro».",
+            "context": "この道は車が多いので、子どもには危険です。",
+            "note": "Esta calle es peligrosa para los niños porque pasan muchos autos.",
             "segments": [
+              "この道は車が多いので、子どもには",
               "危険",
-              "「」という言葉を練習します。"
+              "です。"
             ]
           },
           {
             "id": "ex.word.n4.d01.chuui.1",
             "itemId": "word.n4.d01.chuui",
-            "context": "注意について話します。",
-            "note": "Hablamos sobre «atención y cuidado».",
+            "context": "足元に注意して、ゆっくり歩いてください。",
+            "note": "Tenga cuidado por donde pisa y camine despacio.",
             "segments": [
+              "足元に",
               "注意",
-              "について話します。"
+              "して、ゆっくり歩いてください。"
             ]
           },
           {
             "id": "ex.word.n4.d01.kisoku.1",
             "itemId": "word.n4.d01.kisoku",
-            "context": "規則について話します。",
-            "note": "Hablamos sobre «norma».",
+            "context": "この規則を、みんなで守っています。",
+            "note": "Todos cumplimos esta norma.",
             "segments": [
+              "この",
               "規則",
-              "について話します。"
+              "を、みんなで守っています。"
             ]
           }
         ]
@@ -1329,21 +1339,23 @@
           {
             "id": "ex.word.n4.d01.ruuru.1",
             "itemId": "word.n4.d01.ruuru",
-            "context": "ルールについて話します。",
-            "note": "Hablamos sobre «regla».",
+            "context": "ゲームを始める前に、ルールを読みます。",
+            "note": "Leo las reglas antes de empezar el juego.",
             "segments": [
+              "ゲームを始める前に、",
               "ルール",
-              "について話します。"
+              "を読みます。"
             ]
           },
           {
             "id": "ex.word.n4.d01.anshin.1",
             "itemId": "word.n4.d01.anshin",
-            "context": "「安心」という言葉を練習します。",
-            "note": "Practico la expresión «tranquilidad».",
+            "context": "母から連絡が来て、安心しました。",
+            "note": "Me quedé tranquilo al recibir noticias de mi madre.",
             "segments": [
+              "母から連絡が来て、",
               "安心",
-              "「」という言葉を練習します。"
+              "しました。"
             ]
           },
           {

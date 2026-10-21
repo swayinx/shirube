@@ -197,7 +197,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "休業について話します。",
+      "stimulus": "この店は月曜日に休業します。",
       "payloadLoading": "deferred"
     },
     {
@@ -227,7 +227,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "休業について話します。",
+      "stimulus": "この店は月曜日に休業します。",
       "payloadLoading": "deferred"
     },
     {
@@ -272,7 +272,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "通うについて話します。",
+      "stimulus": "姉は毎週、駅前の教室に通っています。",
       "payloadLoading": "deferred"
     },
     {
@@ -302,7 +302,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "通うについて話します。",
+      "stimulus": "姉は毎週、駅前の教室に通っています。",
       "payloadLoading": "deferred"
     },
     {
@@ -347,7 +347,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "進むについて話します。",
+      "stimulus": "話し合いのあとで、計画が少し進みました。",
       "payloadLoading": "deferred"
     },
     {
@@ -377,7 +377,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "進むについて話します。",
+      "stimulus": "話し合いのあとで、計画が少し進みました。",
       "payloadLoading": "deferred"
     },
     {
@@ -422,7 +422,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "続けるについて話します。",
+      "stimulus": "毎日、日本語の勉強を続けています。",
       "payloadLoading": "deferred"
     },
     {
@@ -452,7 +452,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "続けるについて話します。",
+      "stimulus": "毎日、日本語の勉強を続けています。",
       "payloadLoading": "deferred"
     },
     {
@@ -497,7 +497,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "始めるについて話します。",
+      "stimulus": "新しい仕事を、来月から始めます。",
       "payloadLoading": "deferred"
     },
     {
@@ -527,7 +527,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "始めるについて話します。",
+      "stimulus": "新しい仕事を、来月から始めます。",
       "payloadLoading": "deferred"
     },
     {
@@ -572,7 +572,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "変わるについて話します。",
+      "stimulus": "季節が変わると、町の景色も変わります。",
       "payloadLoading": "deferred"
     },
     {
@@ -602,7 +602,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "変わるについて話します。",
+      "stimulus": "季節が変わると、町の景色も変わります。",
       "payloadLoading": "deferred"
     },
     {
@@ -1588,41 +1588,45 @@
           {
             "id": "ex.word.n4.d02.kyuugyou.1",
             "itemId": "word.n4.d02.kyuugyou",
-            "context": "休業について話します。",
-            "note": "Hablamos sobre «cierre temporal».",
+            "context": "この店は月曜日に休業します。",
+            "note": "Esta tienda cierra los lunes.",
             "segments": [
+              "この店は月曜日に",
               "休業",
-              "について話します。"
+              "します。"
             ]
           },
           {
             "id": "ex.word.n4.d02.kayou.1",
             "itemId": "word.n4.d02.kayou",
-            "context": "通うについて話します。",
-            "note": "Hablamos sobre «asistir con regularidad».",
+            "context": "姉は毎週、駅前の教室に通っています。",
+            "note": "Mi hermana mayor asiste cada semana a una clase frente a la estación.",
             "segments": [
-              "通う",
-              "について話します。"
+              "姉は毎週、駅前の教室に",
+              "通",
+              "っています。"
             ]
           },
           {
             "id": "ex.word.n4.d02.susumu.1",
             "itemId": "word.n4.d02.susumu",
-            "context": "進むについて話します。",
-            "note": "Hablamos sobre «avanzar».",
+            "context": "話し合いのあとで、計画が少し進みました。",
+            "note": "Después de conversar, el plan avanzó un poco.",
             "segments": [
-              "進む",
-              "について話します。"
+              "話し合いのあとで、計画が少し",
+              "進",
+              "みました。"
             ]
           },
           {
             "id": "ex.word.n4.d02.tsuzukeru.1",
             "itemId": "word.n4.d02.tsuzukeru",
-            "context": "続けるについて話します。",
-            "note": "Hablamos sobre «continuar».",
+            "context": "毎日、日本語の勉強を続けています。",
+            "note": "Sigo estudiando japonés todos los días.",
             "segments": [
-              "続ける",
-              "について話します。"
+              "毎日、日本語の勉強を",
+              "続け",
+              "ています。"
             ]
           }
         ]
@@ -1654,21 +1658,23 @@
           {
             "id": "ex.word.n4.d02.hajimeru.1",
             "itemId": "word.n4.d02.hajimeru",
-            "context": "始めるについて話します。",
-            "note": "Hablamos sobre «empezar».",
+            "context": "新しい仕事を、来月から始めます。",
+            "note": "Empezaré un trabajo nuevo el próximo mes.",
             "segments": [
-              "始める",
-              "について話します。"
+              "新しい仕事を、来月から",
+              "始め",
+              "ます。"
             ]
           },
           {
             "id": "ex.word.n4.d02.kawaru.1",
             "itemId": "word.n4.d02.kawaru",
-            "context": "変わるについて話します。",
-            "note": "Hablamos sobre «cambiar».",
+            "context": "季節が変わると、町の景色も変わります。",
+            "note": "Cuando cambian las estaciones, también cambia el paisaje del pueblo.",
             "segments": [
+              "季節が",
               "変わる",
-              "について話します。"
+              "と、町の景色も変わります。"
             ]
           },
           {
