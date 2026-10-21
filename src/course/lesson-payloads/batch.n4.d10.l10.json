@@ -1,0 +1,268 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d10.l10",
+  "lessonContent": {
+    "intro": "Explica qué plan eligió la persona y por qué.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d10.purpose",
+      "form": "～ために／～ように／～のに: propósito y función",
+      "reading": "ために・ように・のに",
+      "meaning": "Explica una meta voluntaria, un resultado buscado o la función de una herramienta.",
+      "context": "Verbo diccionario + ために; forma potencial/negativa o no volitiva + ように; verbo diccionario + のに para uso o función.",
+      "source": "temario-02-n5-n4.md#N4-33",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d10.purpose.guided",
+      "itemId": "pat.n4.d10.purpose",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d10.purpose.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Para qué repasa a diario?",
+      "stimulus": "試験に合格するために、毎日復習しています。",
+      "acceptedAnswers": [
+        "Para aprobar el examen."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d10.purpose.independent.1",
+      "itemId": "pat.n4.d10.purpose",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d10.purpose.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Por qué se sentó adelante?",
+      "stimulus": "字がよく見えるように、前の席に座りました。",
+      "acceptedAnswers": [
+        "Para poder ver bien las letras.",
+        "Para ver mejor."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d10.purpose.independent.2",
+      "itemId": "pat.n4.d10.purpose",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d10.purpose.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué función cumple el diccionario?",
+      "stimulus": "この辞典は言葉を調べるのに使います。",
+      "acceptedAnswers": [
+        "Se usa para consultar palabras.",
+        "Sirve para buscar palabras."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d10.plan-de-estudio.1",
+      "itemId": "pat.n4.d10.purpose",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d10.purpose.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué dejó sobre el escritorio y para qué?",
+      "stimulus": "らいげつのしけんにごうかくするために、まいにちすこしずつべんきょうしています。わからないことばをすぐにしらべられるように、じてんをつくえのうえにおきました。よるは、ねるまえにそのひのノートをよみます。ノートには、むずかしかったことと、もういちどれんしゅうしたいことばをかいてあります。ともだちといっしょにべんきょうすると、わからないところもききやすいし、あたらしいれいもおしえてもらえます。しけんがおわったあとで、みんなでこうえんへいくよていです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "Dejó el diccionario sobre el escritorio para poder consultar enseguida las palabras que no entiende.",
+      "selfCheckCriteria": [
+        "Menciona el diccionario.",
+        "Indica que está sobre el escritorio.",
+        "Relaciona su ubicación con consultar palabras desconocidas."
+      ],
+      "textRef": "text.n4.d10.plan-de-estudio",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d10.plan-de-estudio.2",
+      "itemId": "pat.n4.d10.purpose",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d10.purpose.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué ventajas encuentra al estudiar con sus amistades y qué harán después del examen?",
+      "stimulus": "らいげつのしけんにごうかくするために、まいにちすこしずつべんきょうしています。わからないことばをすぐにしらべられるように、じてんをつくえのうえにおきました。よるは、ねるまえにそのひのノートをよみます。ノートには、むずかしかったことと、もういちどれんしゅうしたいことばをかいてあります。ともだちといっしょにべんきょうすると、わからないところもききやすいし、あたらしいれいもおしえてもらえます。しけんがおわったあとで、みんなでこうえんへいくよていです。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "Puede preguntar con facilidad lo que no entiende y recibir ejemplos nuevos; después planean ir al parque.",
+      "selfCheckCriteria": [
+        "Menciona que puede preguntar sus dudas.",
+        "Incluye los ejemplos nuevos.",
+        "Indica que irán al parque cuando termine el examen."
+      ],
+      "textRef": "text.n4.d10.plan-de-estudio",
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d10.purpose.written-structure-retrieval",
+      "itemId": "pat.n4.d10.purpose",
+      "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d10.29.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d10.29 antes de pat.n4.d10.purpose."
+        },
+        {
+          "objectiveId": "obj.word.n4.d10.30.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d10.30 antes de pat.n4.d10.purpose."
+        },
+        {
+          "objectiveId": "obj.word.n4.d10.34.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d10.34 antes de pat.n4.d10.purpose."
+        },
+        {
+          "objectiveId": "obj.word.n4.d10.35.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d10.35 antes de pat.n4.d10.purpose."
+        },
+        {
+          "objectiveId": "obj.word.n4.d10.37.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d10.37 antes de pat.n4.d10.purpose."
+        },
+        {
+          "objectiveId": "obj.word.n4.d10.41.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d10.41 antes de pat.n4.d10.purpose."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d10.purpose.inferential-comprehension",
+      "itemId": "pat.n4.d10.purpose",
+      "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d10.purpose.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar ～ために／～ように／～のに: propósito y función antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d10.l10",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.4fa4da2ba3e0",
+        "title": "temario-02-n5-n4.md#N4-33",
+        "url": "temario-02-n5-n4.md#N4-33",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d10.purpose; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d10.l10.grammar.pat.n4.d10.purpose",
+        "kind": "explanation",
+        "title": "～ために／～ように／～のに: propósito y función",
+        "paragraphs": [
+          "ために suele enlazar una acción controlada con una meta del mismo agente.",
+          "ように favorece metas de capacidad, posibilidad o resultado que no se controla de manera directa.",
+          "のに puede indicar el uso o la función de algo y no debe confundirse con la concesión de N4.34.",
+          "El sujeto, el grado de control y el tipo de resultado ayudan a elegir entre ために y ように."
+        ],
+        "itemIds": [
+          "pat.n4.d10.purpose"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d10.purpose.written-structure-retrieval",
+          "obj.pat.n4.d10.purpose.inferential-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d10.purpose.1",
+            "itemId": "pat.n4.d10.purpose",
+            "context": "試験に合格するために、毎日復習しています。",
+            "note": "Repaso a diario para aprobar el examen.",
+            "segments": [
+              "試験に合格するために、",
+              "毎日復習しています。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d10.purpose.2",
+            "itemId": "pat.n4.d10.purpose",
+            "context": "字がよく見えるように、前の席に座りました。",
+            "note": "Me senté adelante para poder ver bien las letras.",
+            "segments": [
+              "字がよく見えるように、",
+              "前の席に座りました。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d10.purpose.3",
+            "itemId": "pat.n4.d10.purpose",
+            "context": "この辞典は言葉を調べるのに使います。",
+            "note": "Este diccionario se usa para consultar palabras.",
+            "segments": [
+              "この辞典は言葉を調べるのに使います。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

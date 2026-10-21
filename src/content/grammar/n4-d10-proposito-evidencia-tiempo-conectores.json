@@ -1,0 +1,181 @@
+{
+  "schema": 1,
+  "domainId": "n4-d10-proposito-evidencia-tiempo-conectores",
+  "level": "N4",
+  "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
+  "patterns": [
+    {
+      "id": "pat.n4.d10.hearsay",
+      "lessonId": "batch.n4.d10.l01",
+      "editorialIds": ["N4.31.1"],
+      "pattern": "～そうだ: información transmitida",
+      "reading": "そうだ",
+      "functionEs": "Presenta información que el hablante recibió de otra persona o fuente.",
+      "structure": "Forma llana + そうだ. Con sustantivos y adjetivos な, se conserva la forma llana correspondiente.",
+      "level": "N4",
+      "prerequisiteIds": ["pat.n4.d05.reported-speech"],
+      "explanationEs": ["La oración atribuye la información a una fuente, aunque no siempre la nombre.", "Se distingue de ～そうだ de apariencia, que modifica la forma verbal o adjetival."],
+      "contrastNoteEs": "El marcador そうだ de rumor no lleva la forma de apariencia: あめがふるそうだ informa lo oído; あめがふりそうだ indica aspecto inminente.",
+      "examples": [
+        {"id":"ex.pat.n4.d10.hearsay.1","ja":"あしたは雨が降るそうです。","reading":"あしたはあめがふるそうです。","segments":["あしたは雨が降るそうです。"],"es":"Dicen que mañana lloverá."},
+        {"id":"ex.pat.n4.d10.hearsay.2","ja":"先生は今夜は来ないそうです。","reading":"せんせいはこんやはこないそうです。","segments":["先生は今夜は来ないそうです。"],"es":"Me dijeron que el profesor no vendrá esta noche."}
+      ],
+      "drills": [
+        {"id":"drill.pat.n4.d10.hearsay.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué información recibió el hablante?","stimulus":"あしたはあめがふるそうです。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Que mañana lloverá."]},
+        {"id":"drill.pat.n4.d10.hearsay.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué le dijeron sobre la visita del profesor?","stimulus":"先生は今夜は来ないそうです。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Que el profesor no vendrá esta noche.","El profesor no viene esta noche."]},
+        {"id":"drill.pat.n4.d10.hearsay.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿La oración informa de un indicio visual o de algo oído?","stimulus":"先生は今夜は来ないそうです。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["De algo oído.","De información recibida."]}
+      ],
+      "source":{"reference":"temario-02-n5-n4.md#N4-31","accessedAt":"2026-10-20","author":"Shirube"},
+      "license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Explicación y ejemplos pendientes de revisión lingüística humana."}
+    },
+    {
+      "id": "pat.n4.d10.inference-listening",
+      "lessonId": "batch.n4.d10.l11",
+      "editorialIds": ["N4.31.2","N4.31.3","N4.31.6","N4.31.7"],
+      "pattern": "～らしい／～ようだ／～みたいだ: indicios y semejanza",
+      "reading": "らしい・ようだ・みたいだ",
+      "functionEs": "Interpreta una conclusión a partir de indicios y reconoce semejanzas, separándolas de información transmitida.",
+      "structure": "Forma llana + らしい／ようだ／みたいだ; sustantivo + のようだ o みたいだ. Nのように + predicado expresa modo.",
+      "level": "N4",
+      "prerequisiteIds": ["word.n4.d10.03","word.n4.d10.04","word.n4.d10.08","word.n4.d10.22"],
+      "explanationEs": ["らしい puede expresar una conclusión basada en indicios o una propiedad típica.", "ようだ y みたいだ comparan o infieren; みたいだ suele ser más conversacional.", "Nのような + sustantivo y Nのように + predicado expresan semejanza o manera."],
+      "contrastNoteEs": "En escucha, identifica primero si la conclusión se basa en indicios (らしい／ようだ) o si se atribuye a una fuente (そうだ).",
+      "examples": [
+        {"id":"ex.pat.n4.d10.inference-listening.1","ja":"外で音がしました。だれか来たらしいです。","reading":"そとでおとがしました。だれかきたらしいです。","segments":["外で音がしました。","だれか来たらしいです。"],"es":"Se oyó un sonido afuera. Parece que llegó alguien.","audioRef":"audio.n4.d10.example.pattern.inference-listening.1"},
+        {"id":"ex.pat.n4.d10.inference-listening.2","ja":"道がぬれています。夜に雨が降ったようです。","reading":"みちがぬれています。よるにあめがふったようです。","segments":["道がぬれています。","夜に雨が降ったようです。"],"es":"El camino está mojado. Parece que llovió por la noche.","audioRef":"audio.n4.d10.example.pattern.inference-listening.2"},
+        {"id":"ex.pat.n4.d10.inference-listening.3","ja":"今日は春のような暖かさです。","reading":"きょうははるのようなあたたかさです。","segments":["今日は春のような暖かさです。"],"es":"Hoy hace un calor parecido al de la primavera.","audioRef":"audio.n4.d10.example.pattern.inference-listening.3"},
+        {"id":"ex.pat.n4.d10.inference-listening.4","ja":"あの人は先生みたいです。","reading":"あのひとはせんせいみたいです。","segments":["あの人は先生みたいです。"],"es":"Esa persona parece ser docente.","audioRef":"audio.n4.d10.example.pattern.inference-listening.4"}
+      ],
+      "drills": [
+        {"id":"drill.pat.n4.d10.inference-listening.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué indicio lleva a la conclusión?","stimulus":"外で音がしました。だれか来たらしいです。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Se oyó un sonido afuera.","El sonido afuera."]},
+        {"id":"drill.pat.n4.d10.inference-listening.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué pasó probablemente durante la noche?","stimulus":"道がぬれています。夜に雨が降ったようです。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Probablemente llovió.","Parece que llovió por la noche."]},
+        {"id":"drill.pat.n4.d10.inference-listening.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿La persona afirma conocer el oficio o lo infiere por su aspecto?","stimulus":"あの人は先生みたいです。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Lo infiere; parece docente.","Lo infiere por lo que observa."]}
+      ],
+      "source":{"reference":"temario-02-n5-n4.md#N4-31","accessedAt":"2026-10-20","author":"Shirube"},
+      "license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Contraste, lectura y ejemplos de audio pendientes de revisión lingüística humana."}
+    },
+    {
+      "id": "pat.n4.d10.probability-expectation",
+      "lessonId": "batch.n4.d10.l02",
+      "editorialIds": ["N4.31.4","N4.31.5"],
+      "pattern": "～かもしれない／～はずだ: posibilidad y expectativa",
+      "reading": "かもしれない・はずだ",
+      "functionEs": "Expresa posibilidad o una expectativa fundada en razones conocidas.",
+      "structure": "Forma llana + かもしれない; forma llana + はずだ／はずがない. Sustantivo/adjetivo な + な + はずだ.",
+      "level": "N4",
+      "prerequisiteIds": ["pat.n4.d05.probability"],
+      "explanationEs": ["かもしれない deja abierta la posibilidad.", "はずだ presenta una expectativa apoyada por información previa; はずがない expresa que algo resulta incompatible con ella."],
+      "contrastNoteEs": "No presentes はず como una certeza universal: marca la expectativa razonada del hablante.",
+      "examples": [
+        {"id":"ex.pat.n4.d10.probability-expectation.1","ja":"今夜は雪になるかもしれません。","reading":"こんやはゆきになるかもしれません。","segments":["今夜は雪になるかもしれません。"],"es":"Puede que esta noche nieve."},
+        {"id":"ex.pat.n4.d10.probability-expectation.2","ja":"田中さんはもう家に着いたはずです。","reading":"たなかさんはもういえについたはずです。","segments":["田中さんはもう家に着いたはずです。"],"es":"Tanaka ya debería haber llegado a casa."}
+      ],
+      "drills": [
+        {"id":"drill.pat.n4.d10.probability-expectation.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué grado de certeza expresa la primera oración?","stimulus":"今夜は雪になるかもしれません。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Es posible, pero no seguro, que nieve.","Una posibilidad."]},
+        {"id":"drill.pat.n4.d10.probability-expectation.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué espera el hablante sobre Tanaka?","stimulus":"田中さんはもう家に着いたはずです。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Que ya llegó a casa.","Espera que Tanaka ya haya llegado a casa."]},
+        {"id":"drill.pat.n4.d10.probability-expectation.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Cuál forma comunica una posibilidad abierta?","stimulus":"今夜は雪になるかもしれません。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["かもしれません.","～かもしれない."]}
+      ],
+      "source":{"reference":"temario-02-n5-n4.md#N4-31","accessedAt":"2026-10-20","author":"Shirube"},
+      "license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Explicación y ejemplos pendientes de revisión lingüística humana."}
+    },
+    {
+      "id": "pat.n4.d10.relative-time",
+      "lessonId": "batch.n4.d10.l03",
+      "editorialIds": ["N4.32.1","N4.32.2","N4.32.3"],
+      "pattern": "～とき／～間・～間に／～うちに",
+      "reading": "とき・あいだ・あいだに・うちに",
+      "functionEs": "Sitúa una acción en un momento, durante un intervalo o dentro de una oportunidad limitada.",
+      "structure": "Forma llana + とき; periodo + の間; forma llana + 間／間に／うちに.",
+      "level": "N4",
+      "prerequisiteIds": ["word.n4.d10.15","word.n4.d10.16","word.n4.d10.19","word.n4.d10.20"],
+      "explanationEs": ["La forma verbal antes de とき ayuda a ubicar la acción respecto del momento de referencia.", "間 describe un intervalo; 間に coloca un hecho dentro de él.", "うちに destaca una oportunidad que puede desaparecer o un estado que aún se mantiene."],
+      "contrastNoteEs": "No intercambies 間 y 間に sin revisar si se describe continuidad durante todo el periodo o un evento dentro de él.",
+      "examples": [
+        {"id":"ex.pat.n4.d10.relative-time.1","ja":"子どものとき、この公園でよく遊びました。","reading":"こどものとき、このこうえんでよくあそびました。","segments":["子どものとき、","この公園でよく遊びました。"],"es":"Cuando era niño, jugaba a menudo en este parque."},
+        {"id":"ex.pat.n4.d10.relative-time.2","ja":"昼休みの間に、辞典を探しました。","reading":"ひるやすみのあいだに、じてんをさがしました。","segments":["昼休みの間に、","辞典を探しました。"],"es":"Busqué el diccionario durante el descanso del mediodía."}
+      ],
+      "drills": [
+        {"id":"drill.pat.n4.d10.relative-time.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Cuándo jugaba en el parque?","stimulus":"子どものとき、この公園でよく遊びました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Cuando era niño."]},
+        {"id":"drill.pat.n4.d10.relative-time.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué hizo durante el descanso?","stimulus":"昼休みの間に、辞典を探しました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Buscó el diccionario.","Buscó un diccionario."]},
+        {"id":"drill.pat.n4.d10.relative-time.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿La búsqueda duró necesariamente todo el descanso?","stimulus":"昼休みの間に、辞典を探しました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["No. Ocurrió dentro de ese intervalo.","No; se sitúa dentro del descanso."]}
+      ],
+      "source":{"reference":"temario-02-n5-n4.md#N4-32","accessedAt":"2026-10-20","author":"Shirube"},
+      "license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Explicación y ejemplos pendientes de revisión lingüística humana."}
+    },
+    {
+      "id": "pat.n4.d10.event-phase",
+      "lessonId": "batch.n4.d10.l04",
+      "editorialIds": ["N4.32.4","N4.32.5","N4.32.6","N4.32.7","N4.32.8"],
+      "pattern": "～ところ／～たばかり／～前に・～後で・～まで",
+      "reading": "ところ・たばかり・まえに・あとで・まで",
+      "functionEs": "Expresa la fase de una acción, su recencia, su relación con otra acción y un límite temporal.",
+      "structure": "Diccionario + ところ / 前に; ている + ところ; た + ところ / ばかり / 後で; cláusula + まで／までに.",
+      "level": "N4",
+      "prerequisiteIds": ["word.n4.d10.22","word.n4.d10.23","word.n4.d10.24","word.n4.d10.27","word.n4.d10.28"],
+      "explanationEs": ["ところ ubica una acción justo antes, durante o después de realizarse según la forma verbal.", "たばかり expresa recencia desde la perspectiva del hablante.", "前に／後で ordenan dos acciones; まで marca un límite y までに un plazo."],
+      "contrastNoteEs": "La recencia de たばかり es subjetiva y no equivale a una cantidad fija de minutos u horas.",
+      "examples": [
+        {"id":"ex.pat.n4.d10.event-phase.1","ja":"今、雨が降り始めたところです。","reading":"いま、あめがふりはじめたところです。","segments":["今、","雨が降り始めたところです。"],"es":"Justo ahora empezó a llover."},
+        {"id":"ex.pat.n4.d10.event-phase.2","ja":"夕立がやんだ後で、家に帰りました。","reading":"ゆうだちがやんだあとで、いえにかえりました。","segments":["夕立がやんだ後で、","家に帰りました。"],"es":"Después de que terminó el chaparrón, volví a casa."}
+      ],
+      "drills": [
+        {"id":"drill.pat.n4.d10.event-phase.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿En qué fase está la lluvia?","stimulus":"今、雨が降り始めたところです。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Acaba de empezar.","Justo ahora empezó a llover."]},
+        {"id":"drill.pat.n4.d10.event-phase.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué hizo después de que terminó el chaparrón?","stimulus":"夕立がやんだ後で、家に帰りました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Volvió a casa.","Regresó a casa."]},
+        {"id":"drill.pat.n4.d10.event-phase.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿La oración dice que volvió antes o después del chaparrón?","stimulus":"夕立がやんだ後で、家に帰りました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Después.","Después de que terminó."]}
+      ],
+      "source":{"reference":"temario-02-n5-n4.md#N4-32","accessedAt":"2026-10-20","author":"Shirube"},
+      "license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Explicación y ejemplos pendientes de revisión lingüística humana."}
+    },
+    {
+      "id": "pat.n4.d10.purpose",
+      "lessonId": "batch.n4.d10.l10",
+      "editorialIds": ["N4.33.1","N4.33.2","N4.33.3","N4.33.4","N4.33.5","N4.33.6"],
+      "pattern": "～ために／～ように／～のに: propósito y función",
+      "reading": "ために・ように・のに",
+      "functionEs": "Explica una meta voluntaria, un resultado buscado o la función de una herramienta.",
+      "structure": "Verbo diccionario + ために; forma potencial/negativa o no volitiva + ように; verbo diccionario + のに para uso o función.",
+      "level": "N4",
+      "prerequisiteIds": ["word.n4.d10.29","word.n4.d10.30","word.n4.d10.34","word.n4.d10.35","word.n4.d10.37","word.n4.d10.41"],
+      "explanationEs": ["ために suele enlazar una acción controlada con una meta del mismo agente.", "ように favorece metas de capacidad, posibilidad o resultado que no se controla de manera directa.", "のに puede indicar el uso o la función de algo y no debe confundirse con la concesión de N4.34."],
+      "contrastNoteEs": "El sujeto, el grado de control y el tipo de resultado ayudan a elegir entre ために y ように.",
+      "examples": [
+        {"id":"ex.pat.n4.d10.purpose.1","ja":"試験に合格するために、毎日復習しています。","reading":"しけんにごうかくするために、まいにちふくしゅうしています。","segments":["試験に合格するために、","毎日復習しています。"],"es":"Repaso a diario para aprobar el examen."},
+        {"id":"ex.pat.n4.d10.purpose.2","ja":"字がよく見えるように、前の席に座りました。","reading":"じがよくみえるように、まえのせきにすわりました。","segments":["字がよく見えるように、","前の席に座りました。"],"es":"Me senté adelante para poder ver bien las letras."},
+        {"id":"ex.pat.n4.d10.purpose.3","ja":"この辞典は言葉を調べるのに使います。","reading":"このじてんはことばをしらべるのにつかいます。","segments":["この辞典は言葉を調べるのに使います。"],"es":"Este diccionario se usa para consultar palabras."}
+      ],
+      "drills": [
+        {"id":"drill.pat.n4.d10.purpose.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Para qué repasa a diario?","stimulus":"試験に合格するために、毎日復習しています。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Para aprobar el examen."]},
+        {"id":"drill.pat.n4.d10.purpose.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Por qué se sentó adelante?","stimulus":"字がよく見えるように、前の席に座りました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Para poder ver bien las letras.","Para ver mejor."]},
+        {"id":"drill.pat.n4.d10.purpose.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué función cumple el diccionario?","stimulus":"この辞典は言葉を調べるのに使います。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Se usa para consultar palabras.","Sirve para buscar palabras."]}
+      ],
+      "source":{"reference":"temario-02-n5-n4.md#N4-33","accessedAt":"2026-10-20","author":"Shirube"},
+      "license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Explicación, lectura y ejemplos pendientes de revisión lingüística humana."}
+    },
+    {
+      "id": "pat.n4.d10.connections",
+      "lessonId": "batch.n4.d10.l09",
+      "editorialIds": ["N4.34.1","N4.34.2","N4.34.3","N4.34.4","N4.34.5","N4.34.6"],
+      "pattern": "～し／～ながら／～のに／～ても: conectar ideas",
+      "reading": "し・ながら・のに・ても",
+      "functionEs": "Enumera razones, conecta acciones simultáneas y expresa contraste o concesión.",
+      "structure": "Cláusula + し; raíz verbal + ながら; forma llana + のに; forma て/forma く + ても o sustantivo + でも.",
+      "level": "N4",
+      "prerequisiteIds": ["word.n4.d10.50","word.n4.d10.51","word.n4.d10.53","word.n4.d10.57","word.n4.d10.60"],
+      "explanationEs": ["し presenta una razón o atributo dentro de una lista abierta.", "ながら conecta dos acciones simultáneas del mismo sujeto.", "のに contrasta un resultado inesperado; ても introduce una condición que no impide el resultado."],
+      "contrastNoteEs": "Separa のに concesivo de のに final que indica uso o función en N4.33.",
+      "examples": [
+        {"id":"ex.pat.n4.d10.connections.1","ja":"この店は安いし、駅にも近いです。","reading":"このみせはやすいし、えきにもちかいです。","segments":["この店は安いし、","駅にも近いです。"],"es":"Esta tienda es barata y además está cerca de la estación."},
+        {"id":"ex.pat.n4.d10.connections.2","ja":"音楽を聞きながら、数学を勉強しました。","reading":"おんがくをききながら、すうがくをべんきょうしました。","segments":["音楽を聞きながら、","数学を勉強しました。"],"es":"Estudié matemáticas mientras escuchaba música."},
+        {"id":"ex.pat.n4.d10.connections.3","ja":"急いだのに、バスに間に合いませんでした。","reading":"いそいだのに、ばすにまにあいませんでした。","segments":["急いだのに、","バスに間に合いませんでした。"],"es":"Aunque me apuré, no alcancé el autobús."},
+        {"id":"ex.pat.n4.d10.connections.4","ja":"雨が降っても、試合をします。","reading":"あめがふっても、しあいをします。","segments":["雨が降っても、","試合をします。"],"es":"Aunque llueva, jugaremos el partido."}
+      ],
+      "drills": [
+        {"id":"drill.pat.n4.d10.connections.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué dos características se mencionan de la tienda?","stimulus":"この店は安いし、駅にも近いです。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Es barata y está cerca de la estación."]},
+        {"id":"drill.pat.n4.d10.connections.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué hacía mientras estudiaba matemáticas?","stimulus":"音楽を聞きながら、数学を勉強しました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Escuchaba música."]},
+        {"id":"drill.pat.n4.d10.connections.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Alcanzó el autobús?","stimulus":"急いだのに、バスに間に合いませんでした。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["No.","No lo alcanzó."]}
+      ],
+      "source":{"reference":"temario-02-n5-n4.md#N4-34","accessedAt":"2026-10-20","author":"Shirube"},
+      "license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Explicación y ejemplos pendientes de revisión lingüística humana."}
+    }
+  ]
+}
