@@ -7,7 +7,7 @@
   },
   "items": [
     {
-      "id": "word.n5.d08.mizuumi",
+      "id": "word.n4.d08.29",
       "form": "湖",
       "reading": "みずうみ",
       "meaning": "lago",
@@ -17,8 +17,8 @@
       "forms": [
         "みずうみ"
       ],
-      "context": "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-      "source": "JMdict:1267280 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: lago.",
+      "source": "Candidato N4 JMdict NG/OpenJLPT #1267280; etiquetas ichi1,news1,nf08; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -26,7 +26,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d08.mori",
+      "id": "word.n4.d08.30",
       "form": "森",
       "reading": "もり",
       "meaning": "bosque",
@@ -36,8 +36,8 @@
       "forms": [
         "もり"
       ],
-      "context": "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-      "source": "JMdict:1362490 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: bosque.",
+      "source": "Candidato N4 JMdict NG/OpenJLPT #1362490; etiquetas ichi1,news1,nf02; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -104,19 +104,18 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d03.shashin",
+      "id": "word.n4.d08.34",
       "form": "写真",
       "reading": "しゃしん",
-      "meaning": "foto",
+      "meaning": "fotografía",
       "meanings": [
-        "foto",
         "fotografía"
       ],
       "forms": [
         "しゃしん"
       ],
-      "context": "Sentido JMdict seleccionado para este dominio funcional; pendiente de revisión lingüística humana.",
-      "source": "JMdict:1321900 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: fotografía.",
+      "source": "Candidato N4 JMdict NG/OpenJLPT #1321900; etiquetas ichi1,news1,nf01; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -155,6 +154,264 @@
     }
   ],
   "tasks": [
+    {
+      "id": "content.word.n4.d08.29.meaning.guided",
+      "itemId": "word.n4.d08.29",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d08.29.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 湖 y escribe su significado.",
+      "stimulus": "湖",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.29.meaning.isolated",
+      "itemId": "word.n4.d08.29",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.29.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 湖.",
+      "stimulus": "湖",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.29.meaning.context",
+      "itemId": "word.n4.d08.29",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.29.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "朝、湖の近くを歩いて、鳥を見ました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.29.form.gloss",
+      "itemId": "word.n4.d08.29",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.29.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "lago",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.29.form.context",
+      "itemId": "word.n4.d08.29",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.29.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "朝、湖の近くを歩いて、鳥を見ました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.29.reading.guided",
+      "itemId": "word.n4.d08.29",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d08.29.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "湖",
+      "acceptedAnswers": [
+        "みずうみ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.29.reading.isolated",
+      "itemId": "word.n4.d08.29",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.29.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "湖",
+      "acceptedAnswers": [
+        "みずうみ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.29.reading.context",
+      "itemId": "word.n4.d08.29",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.29.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "朝、湖の近くを歩いて、鳥を見ました。",
+      "acceptedAnswers": [
+        "みずうみ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.30.meaning.guided",
+      "itemId": "word.n4.d08.30",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d08.30.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 森 y escribe su significado.",
+      "stimulus": "森",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.30.meaning.isolated",
+      "itemId": "word.n4.d08.30",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.30.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 森.",
+      "stimulus": "森",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.30.meaning.context",
+      "itemId": "word.n4.d08.30",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.30.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "森の中は暗かったので、早く道へ戻りました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.30.form.gloss",
+      "itemId": "word.n4.d08.30",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.30.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "bosque",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.30.form.context",
+      "itemId": "word.n4.d08.30",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.30.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "森の中は暗かったので、早く道へ戻りました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.30.reading.guided",
+      "itemId": "word.n4.d08.30",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d08.30.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "森",
+      "acceptedAnswers": [
+        "もり"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.30.reading.isolated",
+      "itemId": "word.n4.d08.30",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.30.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "森",
+      "acceptedAnswers": [
+        "もり"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.30.reading.context",
+      "itemId": "word.n4.d08.30",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.30.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "森の中は暗かったので、早く道へ戻りました。",
+      "acceptedAnswers": [
+        "もり"
+      ],
+      "payloadLoading": "deferred"
+    },
     {
       "id": "content.word.n4.d08.31.meaning.guided",
       "itemId": "word.n4.d08.31",
@@ -543,6 +800,135 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d08.34.meaning.guided",
+      "itemId": "word.n4.d08.34",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d08.34.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 写真 y escribe su significado.",
+      "stimulus": "写真",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.34.meaning.isolated",
+      "itemId": "word.n4.d08.34",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.34.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 写真.",
+      "stimulus": "写真",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.34.meaning.context",
+      "itemId": "word.n4.d08.34",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.34.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "旅行の写真を見ながら、友達と話しました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.34.form.gloss",
+      "itemId": "word.n4.d08.34",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.34.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "fotografía",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.34.form.context",
+      "itemId": "word.n4.d08.34",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.34.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "旅行の写真を見ながら、友達と話しました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.34.reading.guided",
+      "itemId": "word.n4.d08.34",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d08.34.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "写真",
+      "acceptedAnswers": [
+        "しゃしん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.34.reading.isolated",
+      "itemId": "word.n4.d08.34",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.34.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "写真",
+      "acceptedAnswers": [
+        "しゃしん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.34.reading.context",
+      "itemId": "word.n4.d08.34",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.34.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "旅行の写真を見ながら、友達と話しました。",
+      "acceptedAnswers": [
+        "しゃしん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d08.35.meaning.guided",
       "itemId": "word.n4.d08.35",
       "kind": "meaning",
@@ -673,6 +1059,186 @@
     }
   ],
   "objectives": [
+    {
+      "id": "obj.word.n4.d08.29.lexical-meaning-retrieval",
+      "itemId": "word.n4.d08.29",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n4.d08.29."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zu antes de word.n4.d08.29."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d08.29."
+        },
+        {
+          "objectiveId": "obj.word.n5.d08.mizuumi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d08.mizuumi antes de word.n4.d08.29."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.29.written-form-production",
+      "itemId": "word.n4.d08.29",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d08.29.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 湖 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.29.kana-structure-retrieval",
+      "itemId": "word.n4.d08.29",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n4.d08.29."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zu antes de word.n4.d08.29."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d08.29."
+        },
+        {
+          "objectiveId": "obj.word.n5.d08.mizuumi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d08.mizuumi antes de word.n4.d08.29."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.30.lexical-meaning-retrieval",
+      "itemId": "word.n4.d08.30",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n4.d08.30."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n4.d08.30."
+        },
+        {
+          "objectiveId": "obj.word.n5.d08.mori.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d08.mori antes de word.n4.d08.30."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.30.written-form-production",
+      "itemId": "word.n4.d08.30",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d08.30.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 森 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.30.kana-structure-retrieval",
+      "itemId": "word.n4.d08.30",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n4.d08.30."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n4.d08.30."
+        },
+        {
+          "objectiveId": "obj.word.n5.d08.mori.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d08.mori antes de word.n4.d08.30."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
     {
       "id": "obj.word.n4.d08.31.lexical-meaning-retrieval",
       "itemId": "word.n4.d08.31",
@@ -950,6 +1516,102 @@
       }
     },
     {
+      "id": "obj.word.n4.d08.34.lexical-meaning-retrieval",
+      "itemId": "word.n4.d08.34",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sha antes de word.n4.d08.34."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d08.34."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d08.34."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.shashin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.shashin antes de word.n4.d08.34."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.34.written-form-production",
+      "itemId": "word.n4.d08.34",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d08.34.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 写真 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.34.kana-structure-retrieval",
+      "itemId": "word.n4.d08.34",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sha antes de word.n4.d08.34."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d08.34."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d08.34."
+        },
+        {
+          "objectiveId": "obj.word.n5.d03.shashin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d03.shashin antes de word.n4.d08.34."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d08.35.lexical-meaning-retrieval",
       "itemId": "word.n4.d08.35",
       "unitId": "ud.n4.d08-integracion-entorno",
@@ -1060,12 +1722,18 @@
           "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: hierba; césped."
         ],
         "itemIds": [
-          "word.n5.d08.mizuumi",
-          "word.n5.d08.mori",
+          "word.n4.d08.29",
+          "word.n4.d08.30",
           "word.n4.d08.31",
           "word.n4.d08.32"
         ],
         "introducedObjectiveIds": [
+          "obj.word.n4.d08.29.lexical-meaning-retrieval",
+          "obj.word.n4.d08.29.written-form-production",
+          "obj.word.n4.d08.29.kana-structure-retrieval",
+          "obj.word.n4.d08.30.lexical-meaning-retrieval",
+          "obj.word.n4.d08.30.written-form-production",
+          "obj.word.n4.d08.30.kana-structure-retrieval",
           "obj.word.n4.d08.31.lexical-meaning-retrieval",
           "obj.word.n4.d08.31.written-form-production",
           "obj.word.n4.d08.31.kana-structure-retrieval",
@@ -1076,7 +1744,7 @@
         "examples": [
           {
             "id": "ex.word.n4.d08.29.1",
-            "itemId": "word.n5.d08.mizuumi",
+            "itemId": "word.n4.d08.29",
             "context": "朝、湖の近くを歩いて、鳥を見ました。",
             "note": "Por la mañana caminé cerca del lago y vi pájaros.",
             "segments": [
@@ -1087,7 +1755,7 @@
           },
           {
             "id": "ex.word.n4.d08.30.1",
-            "itemId": "word.n5.d08.mori",
+            "itemId": "word.n4.d08.30",
             "context": "森の中は暗かったので、早く道へ戻りました。",
             "note": "Como estaba oscuro dentro del bosque, regresé pronto al camino.",
             "segments": [
@@ -1130,13 +1798,16 @@
         ],
         "itemIds": [
           "word.n4.d08.33",
-          "word.n5.d03.shashin",
+          "word.n4.d08.34",
           "word.n4.d08.35"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d08.33.lexical-meaning-retrieval",
           "obj.word.n4.d08.33.written-form-production",
           "obj.word.n4.d08.33.kana-structure-retrieval",
+          "obj.word.n4.d08.34.lexical-meaning-retrieval",
+          "obj.word.n4.d08.34.written-form-production",
+          "obj.word.n4.d08.34.kana-structure-retrieval",
           "obj.word.n4.d08.35.lexical-meaning-retrieval",
           "obj.word.n4.d08.35.written-form-production"
         ],
@@ -1154,7 +1825,7 @@
           },
           {
             "id": "ex.word.n4.d08.34.1",
-            "itemId": "word.n5.d03.shashin",
+            "itemId": "word.n4.d08.34",
             "context": "旅行の写真を見ながら、友達と話しました。",
             "note": "Hablé con un amigo mientras mirábamos las fotos del viaje.",
             "segments": [

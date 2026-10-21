@@ -27,7 +27,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d04.atarashii",
+      "id": "word.n4.d09.02",
       "form": "新しい",
       "reading": "あたらしい",
       "meaning": "nuevo; reciente",
@@ -38,8 +38,8 @@
       "forms": [
         "あたらしい"
       ],
-      "context": "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
-      "source": "JMdict:1361490 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Uso cotidiano: nuevo; reciente.",
+      "source": "Candidato N4 JMdict NG/OpenJLPT #1361490; etiquetas ichi1, news1, nf08; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -274,6 +274,135 @@
       "stimulus": "彼は変なことを言いました。",
       "acceptedAnswers": [
         "へん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.02.meaning.guided",
+      "itemId": "word.n4.d09.02",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d09.02.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 新しい y escribe su significado.",
+      "stimulus": "新しい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.02.meaning.isolated",
+      "itemId": "word.n4.d09.02",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.02.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 新しい.",
+      "stimulus": "新しい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.02.meaning.context",
+      "itemId": "word.n4.d09.02",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.02.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "新しい本を買いました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.02.form.gloss",
+      "itemId": "word.n4.d09.02",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.02.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "nuevo; reciente",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.02.form.context",
+      "itemId": "word.n4.d09.02",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.02.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "新しい本を買いました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.02.reading.guided",
+      "itemId": "word.n4.d09.02",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d09.02.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "新しい",
+      "acceptedAnswers": [
+        "あたらしい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.02.reading.isolated",
+      "itemId": "word.n4.d09.02",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.02.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "新しい",
+      "acceptedAnswers": [
+        "あたらしい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.02.reading.context",
+      "itemId": "word.n4.d09.02",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.02.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "新しい本を買いました。",
+      "acceptedAnswers": [
+        "あたらしい"
       ],
       "payloadLoading": "deferred"
     },
@@ -836,6 +965,126 @@
       }
     },
     {
+      "id": "obj.word.n4.d09.02.lexical-meaning-retrieval",
+      "itemId": "word.n4.d09.02",
+      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n4.d09.02."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d09.02."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n4.d09.02."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d09.02."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d09.02."
+        },
+        {
+          "objectiveId": "obj.word.n5.d04.atarashii.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d04.atarashii antes de word.n4.d09.02."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d09.02.written-form-production",
+      "itemId": "word.n4.d09.02",
+      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d09.02.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 新しい antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d09.02.kana-structure-retrieval",
+      "itemId": "word.n4.d09.02",
+      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n4.d09.02."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d09.02."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n4.d09.02."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d09.02."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d09.02."
+        },
+        {
+          "objectiveId": "obj.word.n5.d04.atarashii.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d04.atarashii antes de word.n4.d09.02."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d09.03.lexical-meaning-retrieval",
       "itemId": "word.n4.d09.03",
       "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
@@ -1271,7 +1520,7 @@
         ],
         "itemIds": [
           "word.n4.d09.01",
-          "word.n5.d04.atarashii",
+          "word.n4.d09.02",
           "word.n4.d09.03",
           "word.n4.d09.04"
         ],
@@ -1279,6 +1528,9 @@
           "obj.word.n4.d09.01.lexical-meaning-retrieval",
           "obj.word.n4.d09.01.written-form-production",
           "obj.word.n4.d09.01.kana-structure-retrieval",
+          "obj.word.n4.d09.02.lexical-meaning-retrieval",
+          "obj.word.n4.d09.02.written-form-production",
+          "obj.word.n4.d09.02.kana-structure-retrieval",
           "obj.word.n4.d09.03.lexical-meaning-retrieval",
           "obj.word.n4.d09.03.written-form-production",
           "obj.word.n4.d09.03.kana-structure-retrieval",
@@ -1299,7 +1551,7 @@
           },
           {
             "id": "ex.word.n4.d09.02.1",
-            "itemId": "word.n5.d04.atarashii",
+            "itemId": "word.n4.d09.02",
             "context": "新しい本を買いました。",
             "note": "Compré un libro nuevo.",
             "segments": [

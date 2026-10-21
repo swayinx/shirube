@@ -68,7 +68,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d08.kumo",
+      "id": "word.n4.d08.25",
       "form": "雲",
       "reading": "くも",
       "meaning": "nube",
@@ -78,8 +78,8 @@
       "forms": [
         "くも"
       ],
-      "context": "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-      "source": "JMdict:1173100 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: nube.",
+      "source": "Candidato N4 JMdict NG/OpenJLPT #1173100; etiquetas ichi1,news1,nf06; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -107,7 +107,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d04.yuumei",
+      "id": "word.n4.d08.27",
       "form": "有名",
       "reading": "ゆうめい",
       "meaning": "famoso; conocido",
@@ -118,8 +118,8 @@
       "forms": [
         "ゆうめい"
       ],
-      "context": "Adjetivo な de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
-      "source": "JMdict:1541620 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: famoso; conocido.",
+      "source": "Candidato N4 JMdict NG/OpenJLPT #1541620; etiquetas ichi1,news1,nf03; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -127,7 +127,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d08.umi",
+      "id": "word.n4.d08.28",
       "form": "海",
       "reading": "うみ",
       "meaning": "mar",
@@ -137,8 +137,8 @@
       "forms": [
         "うみ"
       ],
-      "context": "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-      "source": "JMdict:1201190 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: mar.",
+      "source": "Candidato N4 JMdict NG/OpenJLPT #1201190; etiquetas ichi1,news1,nf02; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -548,6 +548,135 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d08.25.meaning.guided",
+      "itemId": "word.n4.d08.25",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d08.25.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 雲 y escribe su significado.",
+      "stimulus": "雲",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.25.meaning.isolated",
+      "itemId": "word.n4.d08.25",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.25.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 雲.",
+      "stimulus": "雲",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.25.meaning.context",
+      "itemId": "word.n4.d08.25",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.25.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "空に白い雲が出て、風も少し吹いています。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.25.form.gloss",
+      "itemId": "word.n4.d08.25",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.25.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "nube",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.25.form.context",
+      "itemId": "word.n4.d08.25",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.25.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "空に白い雲が出て、風も少し吹いています。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.25.reading.guided",
+      "itemId": "word.n4.d08.25",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d08.25.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "雲",
+      "acceptedAnswers": [
+        "くも"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.25.reading.isolated",
+      "itemId": "word.n4.d08.25",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.25.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "雲",
+      "acceptedAnswers": [
+        "くも"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.25.reading.context",
+      "itemId": "word.n4.d08.25",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.25.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "空に白い雲が出て、風も少し吹いています。",
+      "acceptedAnswers": [
+        "くも"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d08.26.meaning.guided",
       "itemId": "word.n4.d08.26",
       "kind": "meaning",
@@ -673,6 +802,264 @@
       "stimulus": "建物の出入口に、休みの日のお知らせがあります。",
       "acceptedAnswers": [
         "でいりぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.27.meaning.guided",
+      "itemId": "word.n4.d08.27",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d08.27.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 有名 y escribe su significado.",
+      "stimulus": "有名",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.27.meaning.isolated",
+      "itemId": "word.n4.d08.27",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.27.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 有名.",
+      "stimulus": "有名",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.27.meaning.context",
+      "itemId": "word.n4.d08.27",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.27.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "この町は海岸の景色で有名です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.27.form.gloss",
+      "itemId": "word.n4.d08.27",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.27.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "famoso; conocido",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.27.form.context",
+      "itemId": "word.n4.d08.27",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.27.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "この町は海岸の景色で有名です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.27.reading.guided",
+      "itemId": "word.n4.d08.27",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d08.27.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "有名",
+      "acceptedAnswers": [
+        "ゆうめい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.27.reading.isolated",
+      "itemId": "word.n4.d08.27",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.27.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "有名",
+      "acceptedAnswers": [
+        "ゆうめい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.27.reading.context",
+      "itemId": "word.n4.d08.27",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.27.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "この町は海岸の景色で有名です。",
+      "acceptedAnswers": [
+        "ゆうめい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.28.meaning.guided",
+      "itemId": "word.n4.d08.28",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d08.28.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 海 y escribe su significado.",
+      "stimulus": "海",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.28.meaning.isolated",
+      "itemId": "word.n4.d08.28",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.28.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 海.",
+      "stimulus": "海",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.28.meaning.context",
+      "itemId": "word.n4.d08.28",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.28.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "夏に家族と海へ行って、泳ぎました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.28.form.gloss",
+      "itemId": "word.n4.d08.28",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.28.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "mar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.28.form.context",
+      "itemId": "word.n4.d08.28",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.28.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "夏に家族と海へ行って、泳ぎました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.28.reading.guided",
+      "itemId": "word.n4.d08.28",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d08.28.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "海",
+      "acceptedAnswers": [
+        "うみ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.28.reading.isolated",
+      "itemId": "word.n4.d08.28",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.28.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "海",
+      "acceptedAnswers": [
+        "うみ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.28.reading.context",
+      "itemId": "word.n4.d08.28",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d08.28.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "夏に家族と海へ行って、泳ぎました。",
+      "acceptedAnswers": [
+        "うみ"
       ],
       "payloadLoading": "deferred"
     },
@@ -1045,6 +1432,90 @@
       }
     },
     {
+      "id": "obj.word.n4.d08.25.lexical-meaning-retrieval",
+      "itemId": "word.n4.d08.25",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n4.d08.25."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n4.d08.25."
+        },
+        {
+          "objectiveId": "obj.word.n5.d08.kumo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d08.kumo antes de word.n4.d08.25."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.25.written-form-production",
+      "itemId": "word.n4.d08.25",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d08.25.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 雲 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.25.kana-structure-retrieval",
+      "itemId": "word.n4.d08.25",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n4.d08.25."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n4.d08.25."
+        },
+        {
+          "objectiveId": "obj.word.n5.d08.kumo.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d08.kumo antes de word.n4.d08.25."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d08.26.lexical-meaning-retrieval",
       "itemId": "word.n4.d08.26",
       "unitId": "ud.n4.d08-integracion-entorno",
@@ -1153,6 +1624,198 @@
       }
     },
     {
+      "id": "obj.word.n4.d08.27.lexical-meaning-retrieval",
+      "itemId": "word.n4.d08.27",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.yu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yu antes de word.n4.d08.27."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d08.27."
+        },
+        {
+          "objectiveId": "obj.kana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.me antes de word.n4.d08.27."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d08.27."
+        },
+        {
+          "objectiveId": "obj.word.n5.d04.yuumei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d04.yuumei antes de word.n4.d08.27."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.27.written-form-production",
+      "itemId": "word.n4.d08.27",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d08.27.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 有名 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.27.kana-structure-retrieval",
+      "itemId": "word.n4.d08.27",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.yu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yu antes de word.n4.d08.27."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d08.27."
+        },
+        {
+          "objectiveId": "obj.kana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.me antes de word.n4.d08.27."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d08.27."
+        },
+        {
+          "objectiveId": "obj.word.n5.d04.yuumei.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d04.yuumei antes de word.n4.d08.27."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.28.lexical-meaning-retrieval",
+      "itemId": "word.n4.d08.28",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d08.28."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n4.d08.28."
+        },
+        {
+          "objectiveId": "obj.word.n5.d08.umi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d08.umi antes de word.n4.d08.28."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.28.written-form-production",
+      "itemId": "word.n4.d08.28",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d08.28.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 海 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d08.28.kana-structure-retrieval",
+      "itemId": "word.n4.d08.28",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d08.28."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n4.d08.28."
+        },
+        {
+          "objectiveId": "obj.word.n5.d08.umi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d08.umi antes de word.n4.d08.28."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.pat.n4.d08.before-after.written-structure-retrieval",
       "itemId": "pat.n4.d08.before-after",
       "unitId": "ud.n4.d08-integracion-entorno",
@@ -1220,7 +1883,7 @@
           "word.n4.d08.22",
           "word.n4.d08.23",
           "word.n4.d08.24",
-          "word.n5.d08.kumo"
+          "word.n4.d08.25"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d08.22.lexical-meaning-retrieval",
@@ -1231,7 +1894,10 @@
           "obj.word.n4.d08.23.kana-structure-retrieval",
           "obj.word.n4.d08.24.lexical-meaning-retrieval",
           "obj.word.n4.d08.24.written-form-production",
-          "obj.word.n4.d08.24.kana-structure-retrieval"
+          "obj.word.n4.d08.24.kana-structure-retrieval",
+          "obj.word.n4.d08.25.lexical-meaning-retrieval",
+          "obj.word.n4.d08.25.written-form-production",
+          "obj.word.n4.d08.25.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1269,7 +1935,7 @@
           },
           {
             "id": "ex.word.n4.d08.25.1",
-            "itemId": "word.n5.d08.kumo",
+            "itemId": "word.n4.d08.25",
             "context": "空に白い雲が出て、風も少し吹いています。",
             "note": "Hay nubes blancas en el cielo y también sopla un poco de viento.",
             "segments": [
@@ -1291,13 +1957,19 @@
         ],
         "itemIds": [
           "word.n4.d08.26",
-          "word.n5.d04.yuumei",
-          "word.n5.d08.umi"
+          "word.n4.d08.27",
+          "word.n4.d08.28"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d08.26.lexical-meaning-retrieval",
           "obj.word.n4.d08.26.written-form-production",
-          "obj.word.n4.d08.26.kana-structure-retrieval"
+          "obj.word.n4.d08.26.kana-structure-retrieval",
+          "obj.word.n4.d08.27.lexical-meaning-retrieval",
+          "obj.word.n4.d08.27.written-form-production",
+          "obj.word.n4.d08.27.kana-structure-retrieval",
+          "obj.word.n4.d08.28.lexical-meaning-retrieval",
+          "obj.word.n4.d08.28.written-form-production",
+          "obj.word.n4.d08.28.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1313,7 +1985,7 @@
           },
           {
             "id": "ex.word.n4.d08.27.1",
-            "itemId": "word.n5.d04.yuumei",
+            "itemId": "word.n4.d08.27",
             "context": "この町は海岸の景色で有名です。",
             "note": "Este pueblo es conocido por el paisaje de su costa.",
             "segments": [
@@ -1322,7 +1994,7 @@
           },
           {
             "id": "ex.word.n4.d08.28.1",
-            "itemId": "word.n5.d08.umi",
+            "itemId": "word.n4.d08.28",
             "context": "夏に家族と海へ行って、泳ぎました。",
             "note": "En verano fui al mar con mi familia y nadé.",
             "segments": [
