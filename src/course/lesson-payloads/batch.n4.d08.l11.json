@@ -1,0 +1,242 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d08.l11",
+  "lessonContent": {
+    "intro": "Responde por escrito en español a una indicación escuchada.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d08.listening-route",
+      "form": "Comprensión auditiva: salida, recorrido y destino",
+      "reading": "ひがしぐち かいがん つぎのえき ほくぐち",
+      "meaning": "Recupera por escrito en español la salida, el trayecto o el destino a partir de indicaciones orales breves.",
+      "context": "Escucha el lugar de salida, los puntos de referencia y la dirección; responde después de oír el mensaje completo.",
+      "source": "temario-02-n5-n4.md#N4-25",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d08.listening-route.guided",
+      "itemId": "pat.n4.d08.listening-route",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d08.listening-route.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe por cuál salida debe ir la persona.",
+      "stimulus": "東口から出る",
+      "acceptedAnswers": [
+        "ひがしぐちからでてください。"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d08.listening-route.independent.1",
+      "itemId": "pat.n4.d08.listening-route",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d08.listening-route.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe a dónde llega este autobús.",
+      "stimulus": "このバスは海岸を通って、空港に着きます。",
+      "acceptedAnswers": [
+        "くうこうにつきます。",
+        "くうこうです。"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d08.listening-route.independent.2",
+      "itemId": "pat.n4.d08.listening-route",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d08.listening-route.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe a cuál salida debe dirigirse después de bajar.",
+      "stimulus": "次の駅前で降りてから、北口へ向かってください。",
+      "acceptedAnswers": [
+        "きたぐちへむかってください。",
+        "きたぐちです。"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d08.listening-route.listening.example.ex.pat.n4.d08.listening-route.1",
+      "itemId": "pat.n4.d08.listening-route",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d08.listening-route.listening-comprehension",
+      "audioRef": "audio.n4.d08.example.pattern.listening-route.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Salga por la salida este y pase cerca de la costa."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d08.listening-route.listening.example.ex.pat.n4.d08.listening-route.2",
+      "itemId": "pat.n4.d08.listening-route",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d08.listening-route.listening-comprehension",
+      "audioRef": "audio.n4.d08.example.pattern.listening-route.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Este autobús pasa por la costa y llega al aeropuerto."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d08.listening-route.listening.example.ex.pat.n4.d08.listening-route.3",
+      "itemId": "pat.n4.d08.listening-route",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d08.listening-route.listening-comprehension",
+      "audioRef": "audio.n4.d08.example.pattern.listening-route.3",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Baje frente a la siguiente estación y luego diríjase a la salida norte."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d08.listening-route.written-structure-retrieval",
+      "itemId": "pat.n4.d08.listening-route",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d08.change-through-routine.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d08.change-through-routine antes de pat.n4.d08.listening-route."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d08.listening-route.listening-comprehension",
+      "itemId": "pat.n4.d08.listening-route",
+      "unitId": "ud.n4.d08-integracion-entorno",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d08.listening-route.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de Comprensión auditiva: salida, recorrido y destino antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d08.l11",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.24b5a5cb5e97",
+        "title": "temario-02-n5-n4.md#N4-25",
+        "url": "temario-02-n5-n4.md#N4-25",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d08.listening-route; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d08.l11.grammar.pat.n4.d08.listening-route",
+        "kind": "explanation",
+        "title": "Comprensión auditiva: salida, recorrido y destino",
+        "paragraphs": [
+          "Distingue nombres de salidas y lugares mencionados en el mensaje.",
+          "Relaciona la dirección con el destino indicado.",
+          "Cada tarea usa un audioRef independiente; la transcripción permanece oculta hasta enviar la respuesta."
+        ],
+        "itemIds": [
+          "pat.n4.d08.listening-route"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d08.listening-route.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d08.listening-route.1",
+            "itemId": "pat.n4.d08.listening-route",
+            "context": "東口から出て、海岸の近くを通ってください。",
+            "note": "Salga por la salida este y pase cerca de la costa.",
+            "segments": [
+              "東口から出て、海岸の近くを通ってください。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d08.listening-route.2",
+            "itemId": "pat.n4.d08.listening-route",
+            "context": "このバスは海岸を通って、空港に着きます。",
+            "note": "Este autobús pasa por la costa y llega al aeropuerto.",
+            "segments": [
+              "このバスは海岸を通って、空港に着きます。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d08.listening-route.3",
+            "itemId": "pat.n4.d08.listening-route",
+            "context": "次の駅前で降りてから、北口へ向かってください。",
+            "note": "Baje frente a la siguiente estación y luego diríjase a la salida norte.",
+            "segments": [
+              "次の駅前で降りてから、北口へ向かってください。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
