@@ -23,4 +23,4 @@ Ordena lo cotidiano antes del discurso analítico y respeta los prerrequisitos d
 | D17 `n3-d17-deberes-argumento` · .40–.42 | obligación, perspectiva y conectores | T17.5; T18.5–8; T20.4 |
 | D18 `n3-d18-integracion-retorica` · .43–.45 | recurrencia, contraste y evaluación | T17.6–8; T20.4, .6 |
 
-**Puerta previa:** `docs/plan-maestro/auditoria-n4.md` (2026-10-21) registró 55/70 errores graves (78,6 %), sobre el 5 % permitido por §4.4. Ya se corrigió la muestra de D01–D04; faltan D05–D12 y repetir la muestra antes de producir N3. `bitacora-uso.md` no existe.
+**Puerta previa:** `docs/plan-maestro/auditoria-n4.md` (2026-10-21) registró 55/70 errores graves (78,6 %), sobre el 5 % permitido por §4.4. Las filas muestreadas D01–D12 están corregidas y validadas; persisten causas sistémicas en datos N4 fuera de la muestra. Resolverlas y repetir R-CONTENIDO hasta ≤5 % antes de producir N3. [`bitacora-uso.md`](bitacora-uso.md) existe vacía, sin observaciones reales registradas.
