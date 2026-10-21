@@ -47,7 +47,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d08.17",
+      "id": "word.n5.d07.kuukou",
       "form": "空港",
       "reading": "くうこう",
       "meaning": "aeropuerto",
@@ -57,8 +57,8 @@
       "forms": [
         "くうこう"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: aeropuerto.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1245570; etiquetas ichi1,news1,nf01; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Instalación de salida y llegada de vuelos.",
+      "source": "JMdict:1245570 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -125,7 +125,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d08.21",
+      "id": "word.n5.d04.taisetsu",
       "form": "大切",
       "reading": "たいせつ",
       "meaning": "importante; valioso",
@@ -136,8 +136,8 @@
       "forms": [
         "たいせつ"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: importante; valioso.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1414340; etiquetas ichi1,news1,nf02; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Adjetivo な de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+      "source": "JMdict:1414340 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -401,135 +401,6 @@
       "stimulus": "夏休みに田舎へ帰って、祖父母に会いました。",
       "acceptedAnswers": [
         "いなか"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.17.meaning.guided",
-      "itemId": "word.n4.d08.17",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.17.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 空港 y escribe su significado.",
-      "stimulus": "空港",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.17.meaning.isolated",
-      "itemId": "word.n4.d08.17",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.17.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 空港.",
-      "stimulus": "空港",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.17.meaning.context",
-      "itemId": "word.n4.d08.17",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.17.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "空港に着いたら、家族に電話しました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.17.form.gloss",
-      "itemId": "word.n4.d08.17",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.17.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "aeropuerto",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.17.form.context",
-      "itemId": "word.n4.d08.17",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.17.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "空港に着いたら、家族に電話しました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.17.reading.guided",
-      "itemId": "word.n4.d08.17",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.17.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "空港",
-      "acceptedAnswers": [
-        "くうこう"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.17.reading.isolated",
-      "itemId": "word.n4.d08.17",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.17.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "空港",
-      "acceptedAnswers": [
-        "くうこう"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.17.reading.context",
-      "itemId": "word.n4.d08.17",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.17.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "空港に着いたら、家族に電話しました。",
-      "acceptedAnswers": [
-        "くうこう"
       ],
       "payloadLoading": "deferred"
     },
@@ -919,135 +790,6 @@
         "ほどう"
       ],
       "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.21.meaning.guided",
-      "itemId": "word.n4.d08.21",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.21.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 大切 y escribe su significado.",
-      "stimulus": "大切",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.21.meaning.isolated",
-      "itemId": "word.n4.d08.21",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.21.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 大切.",
-      "stimulus": "大切",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.21.meaning.context",
-      "itemId": "word.n4.d08.21",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.21.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "旅行では時間を守ることが大切です。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.21.form.gloss",
-      "itemId": "word.n4.d08.21",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.21.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "importante; valioso",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.21.form.context",
-      "itemId": "word.n4.d08.21",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.21.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "旅行では時間を守ることが大切です。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.21.reading.guided",
-      "itemId": "word.n4.d08.21",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.21.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "大切",
-      "acceptedAnswers": [
-        "たいせつ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.21.reading.isolated",
-      "itemId": "word.n4.d08.21",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.21.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "大切",
-      "acceptedAnswers": [
-        "たいせつ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.21.reading.context",
-      "itemId": "word.n4.d08.21",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.21.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "旅行では時間を守ることが大切です。",
-      "acceptedAnswers": [
-        "たいせつ"
-      ],
-      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1236,102 +978,6 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar word.n5.d08.g2.08.inaka antes de word.n4.d08.16."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.17.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.17",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ku.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ku antes de word.n4.d08.17."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d08.17."
-        },
-        {
-          "objectiveId": "obj.kana.ko.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ko antes de word.n4.d08.17."
-        },
-        {
-          "objectiveId": "obj.word.n5.d07.kuukou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d07.kuukou antes de word.n4.d08.17."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.17.written-form-production",
-      "itemId": "word.n4.d08.17",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.17.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 空港 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.17.kana-structure-retrieval",
-      "itemId": "word.n4.d08.17",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ku.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ku antes de word.n4.d08.17."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d08.17."
-        },
-        {
-          "objectiveId": "obj.kana.ko.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ko antes de word.n4.d08.17."
-        },
-        {
-          "objectiveId": "obj.word.n5.d07.kuukou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d07.kuukou antes de word.n4.d08.17."
         }
       ],
       "review": {
@@ -1602,114 +1248,6 @@
         "status": "draft",
         "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
-    },
-    {
-      "id": "obj.word.n4.d08.21.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.21",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ta.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ta antes de word.n4.d08.21."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de word.n4.d08.21."
-        },
-        {
-          "objectiveId": "obj.kana.se.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.se antes de word.n4.d08.21."
-        },
-        {
-          "objectiveId": "obj.kana.tsu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.tsu antes de word.n4.d08.21."
-        },
-        {
-          "objectiveId": "obj.word.n5.d04.taisetsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d04.taisetsu antes de word.n4.d08.21."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.21.written-form-production",
-      "itemId": "word.n4.d08.21",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.21.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 大切 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.21.kana-structure-retrieval",
-      "itemId": "word.n4.d08.21",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ta.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ta antes de word.n4.d08.21."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de word.n4.d08.21."
-        },
-        {
-          "objectiveId": "obj.kana.se.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.se antes de word.n4.d08.21."
-        },
-        {
-          "objectiveId": "obj.kana.tsu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.tsu antes de word.n4.d08.21."
-        },
-        {
-          "objectiveId": "obj.word.n5.d04.taisetsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d04.taisetsu antes de word.n4.d08.21."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
     }
   ],
   "teachingPlan": {
@@ -1749,7 +1287,7 @@
         "itemIds": [
           "word.n4.d08.15",
           "word.n4.d08.16",
-          "word.n4.d08.17",
+          "word.n5.d07.kuukou",
           "word.n4.d08.18"
         ],
         "introducedObjectiveIds": [
@@ -1759,9 +1297,6 @@
           "obj.word.n4.d08.16.lexical-meaning-retrieval",
           "obj.word.n4.d08.16.written-form-production",
           "obj.word.n4.d08.16.kana-structure-retrieval",
-          "obj.word.n4.d08.17.lexical-meaning-retrieval",
-          "obj.word.n4.d08.17.written-form-production",
-          "obj.word.n4.d08.17.kana-structure-retrieval",
           "obj.word.n4.d08.18.lexical-meaning-retrieval",
           "obj.word.n4.d08.18.written-form-production",
           "obj.word.n4.d08.18.kana-structure-retrieval"
@@ -1791,7 +1326,7 @@
           },
           {
             "id": "ex.word.n4.d08.17.1",
-            "itemId": "word.n4.d08.17",
+            "itemId": "word.n5.d07.kuukou",
             "context": "空港に着いたら、家族に電話しました。",
             "note": "Cuando llegué al aeropuerto, llamé a mi familia.",
             "segments": [
@@ -1822,7 +1357,7 @@
         "itemIds": [
           "word.n4.d08.19",
           "word.n4.d08.20",
-          "word.n4.d08.21"
+          "word.n5.d04.taisetsu"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d08.19.lexical-meaning-retrieval",
@@ -1830,10 +1365,7 @@
           "obj.word.n4.d08.19.kana-structure-retrieval",
           "obj.word.n4.d08.20.lexical-meaning-retrieval",
           "obj.word.n4.d08.20.written-form-production",
-          "obj.word.n4.d08.20.kana-structure-retrieval",
-          "obj.word.n4.d08.21.lexical-meaning-retrieval",
-          "obj.word.n4.d08.21.written-form-production",
-          "obj.word.n4.d08.21.kana-structure-retrieval"
+          "obj.word.n4.d08.20.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1858,7 +1390,7 @@
           },
           {
             "id": "ex.word.n4.d08.21.1",
-            "itemId": "word.n4.d08.21",
+            "itemId": "word.n5.d04.taisetsu",
             "context": "旅行では時間を守ることが大切です。",
             "note": "En un viaje es importante respetar el horario.",
             "segments": [

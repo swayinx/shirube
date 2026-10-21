@@ -44,7 +44,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d08.03",
+      "id": "word.n5.d12.ekimae",
       "form": "駅前",
       "reading": "えきまえ",
       "meaning": "frente a la estación",
@@ -54,8 +54,8 @@
       "forms": [
         "えきまえ"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: frente a la estación.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1175170; etiquetas ichi1,news1,nf06; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Zona situada delante de una estación.",
+      "source": "JMdict:1175170 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -83,7 +83,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d08.05",
+      "id": "word.n5.d07.g2.03.kyuukou",
       "form": "急行",
       "reading": "きゅうこう",
       "meaning": "tren expreso",
@@ -93,8 +93,8 @@
       "forms": [
         "きゅうこう"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: tren expreso.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1228690; etiquetas ichi1,news1,nf20; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Término cotidiano del tema desplazamientos, estaciones y compañía; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1228690 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -121,7 +121,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d08.07",
+      "id": "word.n5.d12.kitaguchi",
       "form": "北口",
       "reading": "きたぐち",
       "meaning": "salida norte",
@@ -131,8 +131,8 @@
       "forms": [
         "きたぐち"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: salida norte.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1520970; etiquetas news1,nf23; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Entrada o salida situada en el lado norte de un edificio o estación.",
+      "source": "JMdict:1520970 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -346,135 +346,6 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "content.word.n4.d08.03.meaning.guided",
-      "itemId": "word.n4.d08.03",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.03.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 駅前 y escribe su significado.",
-      "stimulus": "駅前",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.03.meaning.isolated",
-      "itemId": "word.n4.d08.03",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.03.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 駅前.",
-      "stimulus": "駅前",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.03.meaning.context",
-      "itemId": "word.n4.d08.03",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.03.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "駅前の店で、旅行用のかばんを買いました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.03.form.gloss",
-      "itemId": "word.n4.d08.03",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.03.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "frente a la estación",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.03.form.context",
-      "itemId": "word.n4.d08.03",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.03.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "駅前の店で、旅行用のかばんを買いました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.03.reading.guided",
-      "itemId": "word.n4.d08.03",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.03.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "駅前",
-      "acceptedAnswers": [
-        "えきまえ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.03.reading.isolated",
-      "itemId": "word.n4.d08.03",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.03.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "駅前",
-      "acceptedAnswers": [
-        "えきまえ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.03.reading.context",
-      "itemId": "word.n4.d08.03",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.03.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "駅前の店で、旅行用のかばんを買いました。",
-      "acceptedAnswers": [
-        "えきまえ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
       "id": "content.word.n4.d08.04.meaning.guided",
       "itemId": "word.n4.d08.04",
       "kind": "meaning",
@@ -604,135 +475,6 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "content.word.n4.d08.05.meaning.guided",
-      "itemId": "word.n4.d08.05",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.05.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 急行 y escribe su significado.",
-      "stimulus": "急行",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.05.meaning.isolated",
-      "itemId": "word.n4.d08.05",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.05.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 急行.",
-      "stimulus": "急行",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.05.meaning.context",
-      "itemId": "word.n4.d08.05",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.05.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "急行に乗ると、次の駅まで早く着きます。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.05.form.gloss",
-      "itemId": "word.n4.d08.05",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.05.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "tren expreso",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.05.form.context",
-      "itemId": "word.n4.d08.05",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.05.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "急行に乗ると、次の駅まで早く着きます。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.05.reading.guided",
-      "itemId": "word.n4.d08.05",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.05.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "急行",
-      "acceptedAnswers": [
-        "きゅうこう"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.05.reading.isolated",
-      "itemId": "word.n4.d08.05",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.05.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "急行",
-      "acceptedAnswers": [
-        "きゅうこう"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.05.reading.context",
-      "itemId": "word.n4.d08.05",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.05.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "急行に乗ると、次の駅まで早く着きます。",
-      "acceptedAnswers": [
-        "きゅうこう"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
       "id": "content.word.n4.d08.06.meaning.guided",
       "itemId": "word.n4.d08.06",
       "kind": "meaning",
@@ -858,135 +600,6 @@
       "stimulus": "大阪まで特急で行くと、昼前に着きます。",
       "acceptedAnswers": [
         "とっきゅう"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.07.meaning.guided",
-      "itemId": "word.n4.d08.07",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.07.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 北口 y escribe su significado.",
-      "stimulus": "北口",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.07.meaning.isolated",
-      "itemId": "word.n4.d08.07",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.07.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 北口.",
-      "stimulus": "北口",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.07.meaning.context",
-      "itemId": "word.n4.d08.07",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.07.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "北口で友達と会ってから、会場へ行きました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.07.form.gloss",
-      "itemId": "word.n4.d08.07",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.07.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "salida norte",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.07.form.context",
-      "itemId": "word.n4.d08.07",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.07.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "北口で友達と会ってから、会場へ行きました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.07.reading.guided",
-      "itemId": "word.n4.d08.07",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.07.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "北口",
-      "acceptedAnswers": [
-        "きたぐち"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.07.reading.isolated",
-      "itemId": "word.n4.d08.07",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.07.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "北口",
-      "acceptedAnswers": [
-        "きたぐち"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.07.reading.context",
-      "itemId": "word.n4.d08.07",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.07.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "北口で友達と会ってから、会場へ行きました。",
-      "acceptedAnswers": [
-        "きたぐち"
       ],
       "payloadLoading": "deferred"
     }
@@ -1129,102 +742,6 @@
       }
     },
     {
-      "id": "obj.word.n4.d08.03.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.03",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.e.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.e antes de word.n4.d08.03."
-        },
-        {
-          "objectiveId": "obj.kana.ki.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ki antes de word.n4.d08.03."
-        },
-        {
-          "objectiveId": "obj.kana.ma.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ma antes de word.n4.d08.03."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.ekimae.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.ekimae antes de word.n4.d08.03."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.03.written-form-production",
-      "itemId": "word.n4.d08.03",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.03.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 駅前 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.03.kana-structure-retrieval",
-      "itemId": "word.n4.d08.03",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.e.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.e antes de word.n4.d08.03."
-        },
-        {
-          "objectiveId": "obj.kana.ki.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ki antes de word.n4.d08.03."
-        },
-        {
-          "objectiveId": "obj.kana.ma.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ma antes de word.n4.d08.03."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.ekimae.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.ekimae antes de word.n4.d08.03."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
       "id": "obj.word.n4.d08.04.lexical-meaning-retrieval",
       "itemId": "word.n4.d08.04",
       "unitId": "ud.n4.d08-integracion-entorno",
@@ -1289,102 +806,6 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.sha antes de word.n4.d08.04."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.05.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.05",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.kyu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.kyu antes de word.n4.d08.05."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d08.05."
-        },
-        {
-          "objectiveId": "obj.kana.ko.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ko antes de word.n4.d08.05."
-        },
-        {
-          "objectiveId": "obj.word.n5.d07.g2.03.kyuukou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d07.g2.03.kyuukou antes de word.n4.d08.05."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.05.written-form-production",
-      "itemId": "word.n4.d08.05",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.05.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 急行 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.05.kana-structure-retrieval",
-      "itemId": "word.n4.d08.05",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.kyu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.kyu antes de word.n4.d08.05."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d08.05."
-        },
-        {
-          "objectiveId": "obj.kana.ko.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ko antes de word.n4.d08.05."
-        },
-        {
-          "objectiveId": "obj.word.n5.d07.g2.03.kyuukou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d07.g2.03.kyuukou antes de word.n4.d08.05."
         }
       ],
       "review": {
@@ -1487,114 +908,6 @@
         "status": "draft",
         "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
-    },
-    {
-      "id": "obj.word.n4.d08.07.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.07",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ki.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ki antes de word.n4.d08.07."
-        },
-        {
-          "objectiveId": "obj.kana.ta.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ta antes de word.n4.d08.07."
-        },
-        {
-          "objectiveId": "obj.kana.gu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.gu antes de word.n4.d08.07."
-        },
-        {
-          "objectiveId": "obj.kana.chi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.chi antes de word.n4.d08.07."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.kitaguchi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.kitaguchi antes de word.n4.d08.07."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.07.written-form-production",
-      "itemId": "word.n4.d08.07",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.07.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 北口 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.07.kana-structure-retrieval",
-      "itemId": "word.n4.d08.07",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ki.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ki antes de word.n4.d08.07."
-        },
-        {
-          "objectiveId": "obj.kana.ta.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ta antes de word.n4.d08.07."
-        },
-        {
-          "objectiveId": "obj.kana.gu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.gu antes de word.n4.d08.07."
-        },
-        {
-          "objectiveId": "obj.kana.chi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.chi antes de word.n4.d08.07."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.kitaguchi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.kitaguchi antes de word.n4.d08.07."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
     }
   ],
   "teachingPlan": {
@@ -1634,7 +947,7 @@
         "itemIds": [
           "word.n4.d08.01",
           "word.n4.d08.02",
-          "word.n4.d08.03",
+          "word.n5.d12.ekimae",
           "word.n4.d08.04"
         ],
         "introducedObjectiveIds": [
@@ -1643,9 +956,6 @@
           "obj.word.n4.d08.01.kana-structure-retrieval",
           "obj.word.n4.d08.02.lexical-meaning-retrieval",
           "obj.word.n4.d08.02.written-form-production",
-          "obj.word.n4.d08.03.lexical-meaning-retrieval",
-          "obj.word.n4.d08.03.written-form-production",
-          "obj.word.n4.d08.03.kana-structure-retrieval",
           "obj.word.n4.d08.04.lexical-meaning-retrieval",
           "obj.word.n4.d08.04.written-form-production",
           "obj.word.n4.d08.04.kana-structure-retrieval"
@@ -1672,7 +982,7 @@
           },
           {
             "id": "ex.word.n4.d08.03.1",
-            "itemId": "word.n4.d08.03",
+            "itemId": "word.n5.d12.ekimae",
             "context": "駅前の店で、旅行用のかばんを買いました。",
             "note": "Compré una maleta para el viaje en una tienda frente a la estación.",
             "segments": [
@@ -1703,25 +1013,19 @@
           "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: salida norte."
         ],
         "itemIds": [
-          "word.n4.d08.05",
+          "word.n5.d07.g2.03.kyuukou",
           "word.n4.d08.06",
-          "word.n4.d08.07"
+          "word.n5.d12.kitaguchi"
         ],
         "introducedObjectiveIds": [
-          "obj.word.n4.d08.05.lexical-meaning-retrieval",
-          "obj.word.n4.d08.05.written-form-production",
-          "obj.word.n4.d08.05.kana-structure-retrieval",
           "obj.word.n4.d08.06.lexical-meaning-retrieval",
           "obj.word.n4.d08.06.written-form-production",
-          "obj.word.n4.d08.06.kana-structure-retrieval",
-          "obj.word.n4.d08.07.lexical-meaning-retrieval",
-          "obj.word.n4.d08.07.written-form-production",
-          "obj.word.n4.d08.07.kana-structure-retrieval"
+          "obj.word.n4.d08.06.kana-structure-retrieval"
         ],
         "examples": [
           {
             "id": "ex.word.n4.d08.05.1",
-            "itemId": "word.n4.d08.05",
+            "itemId": "word.n5.d07.g2.03.kyuukou",
             "context": "急行に乗ると、次の駅まで早く着きます。",
             "note": "Si toma el tren expreso, llegará pronto a la siguiente estación.",
             "segments": [
@@ -1742,7 +1046,7 @@
           },
           {
             "id": "ex.word.n4.d08.07.1",
-            "itemId": "word.n4.d08.07",
+            "itemId": "word.n5.d12.kitaguchi",
             "context": "北口で友達と会ってから、会場へ行きました。",
             "note": "Me reuní con un amigo en la salida norte y luego fuimos al lugar del evento.",
             "segments": [

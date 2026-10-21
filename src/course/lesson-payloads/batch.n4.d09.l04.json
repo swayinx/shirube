@@ -7,10 +7,10 @@
   },
   "items": [
     {
-      "id": "word.n4.d09.22",
+      "id": "word.n5.d06.benkyou",
       "form": "勉強",
       "reading": "べんきょう",
-      "meaning": "estudio; estudiar",
+      "meaning": "estudio; estudiar (con する)",
       "meanings": [
         "estudio",
         "estudiar"
@@ -18,8 +18,8 @@
       "forms": [
         "べんきょう"
       ],
-      "context": "Uso cotidiano: estudio; estudiar.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1512670; etiquetas ichi1, news1, nf03; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Sustantivo que se combina con する para expresar estudiar; no se introduce aquí un paradigma verbal nuevo.",
+      "source": "JMdict:1512670 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -87,7 +87,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d09.26",
+      "id": "word.n5.d10.kyoumi",
       "form": "興味",
       "reading": "きょうみ",
       "meaning": "interés",
@@ -97,8 +97,8 @@
       "forms": [
         "きょうみ"
       ],
-      "context": "Uso cotidiano: interés.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1238410; etiquetas ichi1, news1, nf04; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
+      "source": "JMdict:1238410 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -160,135 +160,6 @@
     }
   ],
   "tasks": [
-    {
-      "id": "content.word.n4.d09.22.meaning.guided",
-      "itemId": "word.n4.d09.22",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d09.22.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 勉強 y escribe su significado.",
-      "stimulus": "勉強",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d09.22.meaning.isolated",
-      "itemId": "word.n4.d09.22",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d09.22.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 勉強.",
-      "stimulus": "勉強",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d09.22.meaning.context",
-      "itemId": "word.n4.d09.22",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d09.22.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "毎日勉強することは大切です。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d09.22.form.gloss",
-      "itemId": "word.n4.d09.22",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d09.22.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "estudio; estudiar",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d09.22.form.context",
-      "itemId": "word.n4.d09.22",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d09.22.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "毎日勉強することは大切です。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d09.22.reading.guided",
-      "itemId": "word.n4.d09.22",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d09.22.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "勉強",
-      "acceptedAnswers": [
-        "べんきょう"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d09.22.reading.isolated",
-      "itemId": "word.n4.d09.22",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d09.22.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "勉強",
-      "acceptedAnswers": [
-        "べんきょう"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d09.22.reading.context",
-      "itemId": "word.n4.d09.22",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d09.22.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "毎日勉強することは大切です。",
-      "acceptedAnswers": [
-        "べんきょう"
-      ],
-      "payloadLoading": "deferred"
-    },
     {
       "id": "content.word.n4.d09.23.meaning.guided",
       "itemId": "word.n4.d09.23",
@@ -677,135 +548,6 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "content.word.n4.d09.26.meaning.guided",
-      "itemId": "word.n4.d09.26",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d09.26.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 興味 y escribe su significado.",
-      "stimulus": "興味",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d09.26.meaning.isolated",
-      "itemId": "word.n4.d09.26",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d09.26.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 興味.",
-      "stimulus": "興味",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d09.26.meaning.context",
-      "itemId": "word.n4.d09.26",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d09.26.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "私は日本の音楽に興味があります。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d09.26.form.gloss",
-      "itemId": "word.n4.d09.26",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d09.26.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "interés",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d09.26.form.context",
-      "itemId": "word.n4.d09.26",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d09.26.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "私は日本の音楽に興味があります。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d09.26.reading.guided",
-      "itemId": "word.n4.d09.26",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d09.26.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "興味",
-      "acceptedAnswers": [
-        "きょうみ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d09.26.reading.isolated",
-      "itemId": "word.n4.d09.26",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d09.26.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "興味",
-      "acceptedAnswers": [
-        "きょうみ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d09.26.reading.context",
-      "itemId": "word.n4.d09.26",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d09.26.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "私は日本の音楽に興味があります。",
-      "acceptedAnswers": [
-        "きょうみ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
       "id": "content.word.n4.d09.27.meaning.guided",
       "itemId": "word.n4.d09.27",
       "kind": "meaning",
@@ -1120,126 +862,6 @@
   ],
   "objectives": [
     {
-      "id": "obj.word.n4.d09.22.lexical-meaning-retrieval",
-      "itemId": "word.n4.d09.22",
-      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.be.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.be antes de word.n4.d09.22."
-        },
-        {
-          "objectiveId": "obj.kana.n.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.n antes de word.n4.d09.22."
-        },
-        {
-          "objectiveId": "obj.kana.kyo.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.kyo antes de word.n4.d09.22."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d09.22."
-        },
-        {
-          "objectiveId": "obj.word.n5.d06.benkyou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d06.benkyou antes de word.n4.d09.22."
-        },
-        {
-          "objectiveId": "obj.word.n5.d06.mainichi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d06.mainichi antes de word.n4.d09.22."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d09.22.written-form-production",
-      "itemId": "word.n4.d09.22",
-      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d09.22.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 勉強 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d09.22.kana-structure-retrieval",
-      "itemId": "word.n4.d09.22",
-      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.be.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.be antes de word.n4.d09.22."
-        },
-        {
-          "objectiveId": "obj.kana.n.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.n antes de word.n4.d09.22."
-        },
-        {
-          "objectiveId": "obj.kana.kyo.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.kyo antes de word.n4.d09.22."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d09.22."
-        },
-        {
-          "objectiveId": "obj.word.n5.d06.benkyou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d06.benkyou antes de word.n4.d09.22."
-        },
-        {
-          "objectiveId": "obj.word.n5.d06.mainichi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d06.mainichi antes de word.n4.d09.22."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
       "id": "obj.word.n4.d09.23.lexical-meaning-retrieval",
       "itemId": "word.n4.d09.23",
       "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
@@ -1496,102 +1118,6 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.me antes de word.n4.d09.25."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d09.26.lexical-meaning-retrieval",
-      "itemId": "word.n4.d09.26",
-      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.kyo.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.kyo antes de word.n4.d09.26."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d09.26."
-        },
-        {
-          "objectiveId": "obj.kana.mi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.mi antes de word.n4.d09.26."
-        },
-        {
-          "objectiveId": "obj.word.n5.d10.kyoumi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d10.kyoumi antes de word.n4.d09.26."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d09.26.written-form-production",
-      "itemId": "word.n4.d09.26",
-      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d09.26.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 興味 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d09.26.kana-structure-retrieval",
-      "itemId": "word.n4.d09.26",
-      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.kyo.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.kyo antes de word.n4.d09.26."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d09.26."
-        },
-        {
-          "objectiveId": "obj.kana.mi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.mi antes de word.n4.d09.26."
-        },
-        {
-          "objectiveId": "obj.word.n5.d10.kyoumi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d10.kyoumi antes de word.n4.d09.26."
         }
       ],
       "review": {
@@ -1916,15 +1442,12 @@
           "Uso cotidiano: sueño; aspiración."
         ],
         "itemIds": [
-          "word.n4.d09.22",
+          "word.n5.d06.benkyou",
           "word.n4.d09.23",
           "word.n4.d09.24",
           "word.n4.d09.25"
         ],
         "introducedObjectiveIds": [
-          "obj.word.n4.d09.22.lexical-meaning-retrieval",
-          "obj.word.n4.d09.22.written-form-production",
-          "obj.word.n4.d09.22.kana-structure-retrieval",
           "obj.word.n4.d09.23.lexical-meaning-retrieval",
           "obj.word.n4.d09.23.written-form-production",
           "obj.word.n4.d09.23.kana-structure-retrieval",
@@ -1938,7 +1461,7 @@
         "examples": [
           {
             "id": "ex.word.n4.d09.22.1",
-            "itemId": "word.n4.d09.22",
+            "itemId": "word.n5.d06.benkyou",
             "context": "毎日勉強することは大切です。",
             "note": "Estudiar todos los días es importante.",
             "segments": [
@@ -1992,14 +1515,11 @@
           "Uso cotidiano: sentimiento; sensación."
         ],
         "itemIds": [
-          "word.n4.d09.26",
+          "word.n5.d10.kyoumi",
           "word.n4.d09.27",
           "word.n4.d09.28"
         ],
         "introducedObjectiveIds": [
-          "obj.word.n4.d09.26.lexical-meaning-retrieval",
-          "obj.word.n4.d09.26.written-form-production",
-          "obj.word.n4.d09.26.kana-structure-retrieval",
           "obj.word.n4.d09.27.lexical-meaning-retrieval",
           "obj.word.n4.d09.27.written-form-production",
           "obj.word.n4.d09.27.kana-structure-retrieval",
@@ -2010,7 +1530,7 @@
         "examples": [
           {
             "id": "ex.word.n4.d09.26.1",
-            "itemId": "word.n4.d09.26",
+            "itemId": "word.n5.d10.kyoumi",
             "context": "私は日本の音楽に興味があります。",
             "note": "Me interesa la música japonesa.",
             "segments": [

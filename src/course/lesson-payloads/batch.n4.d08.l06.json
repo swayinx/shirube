@@ -24,7 +24,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d08.37",
+      "id": "word.n5.d06.g2.01.maiasa",
       "form": "毎朝",
       "reading": "まいあさ",
       "meaning": "cada mañana",
@@ -34,8 +34,8 @@
       "forms": [
         "まいあさ"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: cada mañana.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1524700; etiquetas ichi1,news1,nf11; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Término cotidiano del tema rutina diaria, calendario y horarios; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1524700 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -43,18 +43,19 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d08.38",
+      "id": "word.n5.d06.isshuukan",
       "form": "一週間",
       "reading": "いっしゅうかん",
-      "meaning": "una semana",
+      "meaning": "una semana; periodo de siete días",
       "meanings": [
-        "una semana"
+        "una semana",
+        "periodo de siete días"
       ],
       "forms": [
         "いっしゅうかん"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: una semana.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1163270; etiquetas news1,nf05; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Periodo de siete días; se distingue de la frecuencia 毎週, que significa cada semana.",
+      "source": "JMdict:1163270 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -120,7 +121,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d08.42",
+      "id": "word.n5.d12.nishiguchi",
       "form": "西口",
       "reading": "にしぐち",
       "meaning": "salida oeste",
@@ -130,8 +131,8 @@
       "forms": [
         "にしぐち"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: salida oeste.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1380950; etiquetas news1,nf12; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Entrada o salida situada en el lado oeste de un edificio o estación.",
+      "source": "JMdict:1380950 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -226,264 +227,6 @@
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
       "stimulus": "そろそろ駅へ向かいましょう。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.37.meaning.guided",
-      "itemId": "word.n4.d08.37",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.37.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 毎朝 y escribe su significado.",
-      "stimulus": "毎朝",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.37.meaning.isolated",
-      "itemId": "word.n4.d08.37",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.37.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 毎朝.",
-      "stimulus": "毎朝",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.37.meaning.context",
-      "itemId": "word.n4.d08.37",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.37.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "毎朝、駅まで歩いています。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.37.form.gloss",
-      "itemId": "word.n4.d08.37",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.37.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "cada mañana",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.37.form.context",
-      "itemId": "word.n4.d08.37",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.37.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "毎朝、駅まで歩いています。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.37.reading.guided",
-      "itemId": "word.n4.d08.37",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.37.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "毎朝",
-      "acceptedAnswers": [
-        "まいあさ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.37.reading.isolated",
-      "itemId": "word.n4.d08.37",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.37.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "毎朝",
-      "acceptedAnswers": [
-        "まいあさ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.37.reading.context",
-      "itemId": "word.n4.d08.37",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.37.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "毎朝、駅まで歩いています。",
-      "acceptedAnswers": [
-        "まいあさ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.38.meaning.guided",
-      "itemId": "word.n4.d08.38",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.38.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 一週間 y escribe su significado.",
-      "stimulus": "一週間",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.38.meaning.isolated",
-      "itemId": "word.n4.d08.38",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.38.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 一週間.",
-      "stimulus": "一週間",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.38.meaning.context",
-      "itemId": "word.n4.d08.38",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.38.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "一週間、田舎にいました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.38.form.gloss",
-      "itemId": "word.n4.d08.38",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.38.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "una semana",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.38.form.context",
-      "itemId": "word.n4.d08.38",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.38.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "一週間、田舎にいました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.38.reading.guided",
-      "itemId": "word.n4.d08.38",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.38.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "一週間",
-      "acceptedAnswers": [
-        "いっしゅうかん"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.38.reading.isolated",
-      "itemId": "word.n4.d08.38",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.38.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "一週間",
-      "acceptedAnswers": [
-        "いっしゅうかん"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.38.reading.context",
-      "itemId": "word.n4.d08.38",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.38.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "一週間、田舎にいました。",
-      "acceptedAnswers": [
-        "いっしゅうかん"
-      ],
       "payloadLoading": "deferred"
     },
     {
@@ -820,135 +563,6 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "content.word.n4.d08.42.meaning.guided",
-      "itemId": "word.n4.d08.42",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.42.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 西口 y escribe su significado.",
-      "stimulus": "西口",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.42.meaning.isolated",
-      "itemId": "word.n4.d08.42",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.42.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 西口.",
-      "stimulus": "西口",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.42.meaning.context",
-      "itemId": "word.n4.d08.42",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.42.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "西口から出ると、バスの乗り場があります。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.42.form.gloss",
-      "itemId": "word.n4.d08.42",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.42.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "salida oeste",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.42.form.context",
-      "itemId": "word.n4.d08.42",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.42.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "西口から出ると、バスの乗り場があります。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.42.reading.guided",
-      "itemId": "word.n4.d08.42",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.42.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "西口",
-      "acceptedAnswers": [
-        "にしぐち"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.42.reading.isolated",
-      "itemId": "word.n4.d08.42",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.42.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "西口",
-      "acceptedAnswers": [
-        "にしぐち"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.42.reading.context",
-      "itemId": "word.n4.d08.42",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.42.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "西口から出ると、バスの乗り場があります。",
-      "acceptedAnswers": [
-        "にしぐち"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
       "id": "drill.pat.n4.d08.te-oku.guided",
       "itemId": "pat.n4.d08.te-oku",
       "kind": "short-answer",
@@ -1048,246 +662,6 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.37.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.37",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ma.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ma antes de word.n4.d08.37."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de word.n4.d08.37."
-        },
-        {
-          "objectiveId": "obj.kana.a.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.a antes de word.n4.d08.37."
-        },
-        {
-          "objectiveId": "obj.kana.sa.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.sa antes de word.n4.d08.37."
-        },
-        {
-          "objectiveId": "obj.word.n5.d06.g2.01.maiasa.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d06.g2.01.maiasa antes de word.n4.d08.37."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.37.written-form-production",
-      "itemId": "word.n4.d08.37",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.37.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 毎朝 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.37.kana-structure-retrieval",
-      "itemId": "word.n4.d08.37",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ma.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ma antes de word.n4.d08.37."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de word.n4.d08.37."
-        },
-        {
-          "objectiveId": "obj.kana.a.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.a antes de word.n4.d08.37."
-        },
-        {
-          "objectiveId": "obj.kana.sa.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.sa antes de word.n4.d08.37."
-        },
-        {
-          "objectiveId": "obj.word.n5.d06.g2.01.maiasa.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d06.g2.01.maiasa antes de word.n4.d08.37."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.38.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.38",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de word.n4.d08.38."
-        },
-        {
-          "objectiveId": "obj.kana.shu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.shu antes de word.n4.d08.38."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d08.38."
-        },
-        {
-          "objectiveId": "obj.kana.ka.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ka antes de word.n4.d08.38."
-        },
-        {
-          "objectiveId": "obj.kana.n.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.n antes de word.n4.d08.38."
-        },
-        {
-          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.f07.kitte antes de word.n4.d08.38."
-        },
-        {
-          "objectiveId": "obj.word.n5.d06.isshuukan.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d06.isshuukan antes de word.n4.d08.38."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.38.written-form-production",
-      "itemId": "word.n4.d08.38",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.38.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 一週間 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.38.kana-structure-retrieval",
-      "itemId": "word.n4.d08.38",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de word.n4.d08.38."
-        },
-        {
-          "objectiveId": "obj.kana.shu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.shu antes de word.n4.d08.38."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d08.38."
-        },
-        {
-          "objectiveId": "obj.kana.ka.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ka antes de word.n4.d08.38."
-        },
-        {
-          "objectiveId": "obj.kana.n.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.n antes de word.n4.d08.38."
-        },
-        {
-          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.f07.kitte antes de word.n4.d08.38."
-        },
-        {
-          "objectiveId": "obj.word.n5.d06.isshuukan.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d06.isshuukan antes de word.n4.d08.38."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1523,114 +897,6 @@
       }
     },
     {
-      "id": "obj.word.n4.d08.42.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.42",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ni.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ni antes de word.n4.d08.42."
-        },
-        {
-          "objectiveId": "obj.kana.shi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.shi antes de word.n4.d08.42."
-        },
-        {
-          "objectiveId": "obj.kana.gu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.gu antes de word.n4.d08.42."
-        },
-        {
-          "objectiveId": "obj.kana.chi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.chi antes de word.n4.d08.42."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.nishiguchi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.nishiguchi antes de word.n4.d08.42."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.42.written-form-production",
-      "itemId": "word.n4.d08.42",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.42.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 西口 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.42.kana-structure-retrieval",
-      "itemId": "word.n4.d08.42",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ni.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ni antes de word.n4.d08.42."
-        },
-        {
-          "objectiveId": "obj.kana.shi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.shi antes de word.n4.d08.42."
-        },
-        {
-          "objectiveId": "obj.kana.gu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.gu antes de word.n4.d08.42."
-        },
-        {
-          "objectiveId": "obj.kana.chi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.chi antes de word.n4.d08.42."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.nishiguchi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.nishiguchi antes de word.n4.d08.42."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
       "id": "obj.pat.n4.d08.te-oku.written-structure-retrieval",
       "itemId": "pat.n4.d08.te-oku",
       "unitId": "ud.n4.d08-integracion-entorno",
@@ -1696,19 +962,13 @@
         ],
         "itemIds": [
           "word.n4.d08.36",
-          "word.n4.d08.37",
-          "word.n4.d08.38",
+          "word.n5.d06.g2.01.maiasa",
+          "word.n5.d06.isshuukan",
           "word.n4.d08.39"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d08.36.lexical-meaning-retrieval",
           "obj.word.n4.d08.36.written-form-production",
-          "obj.word.n4.d08.37.lexical-meaning-retrieval",
-          "obj.word.n4.d08.37.written-form-production",
-          "obj.word.n4.d08.37.kana-structure-retrieval",
-          "obj.word.n4.d08.38.lexical-meaning-retrieval",
-          "obj.word.n4.d08.38.written-form-production",
-          "obj.word.n4.d08.38.kana-structure-retrieval",
           "obj.word.n4.d08.39.lexical-meaning-retrieval",
           "obj.word.n4.d08.39.written-form-production",
           "obj.word.n4.d08.39.kana-structure-retrieval"
@@ -1725,7 +985,7 @@
           },
           {
             "id": "ex.word.n4.d08.37.1",
-            "itemId": "word.n4.d08.37",
+            "itemId": "word.n5.d06.g2.01.maiasa",
             "context": "毎朝、駅まで歩いています。",
             "note": "Cada mañana camino hasta la estación.",
             "segments": [
@@ -1734,7 +994,7 @@
           },
           {
             "id": "ex.word.n4.d08.38.1",
-            "itemId": "word.n4.d08.38",
+            "itemId": "word.n5.d06.isshuukan",
             "context": "一週間、田舎にいました。",
             "note": "Estuve una semana en el campo.",
             "segments": [
@@ -1766,17 +1026,14 @@
         "itemIds": [
           "word.n4.d08.40",
           "word.n4.d08.41",
-          "word.n4.d08.42"
+          "word.n5.d12.nishiguchi"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d08.40.lexical-meaning-retrieval",
           "obj.word.n4.d08.40.written-form-production",
           "obj.word.n4.d08.41.lexical-meaning-retrieval",
           "obj.word.n4.d08.41.written-form-production",
-          "obj.word.n4.d08.41.kana-structure-retrieval",
-          "obj.word.n4.d08.42.lexical-meaning-retrieval",
-          "obj.word.n4.d08.42.written-form-production",
-          "obj.word.n4.d08.42.kana-structure-retrieval"
+          "obj.word.n4.d08.41.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1801,7 +1058,7 @@
           },
           {
             "id": "ex.word.n4.d08.42.1",
-            "itemId": "word.n4.d08.42",
+            "itemId": "word.n5.d12.nishiguchi",
             "context": "西口から出ると、バスの乗り場があります。",
             "note": "Al salir por la salida oeste, encontrará la parada de autobús.",
             "segments": [

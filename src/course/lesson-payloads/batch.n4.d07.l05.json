@@ -125,18 +125,19 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d07.35",
+      "id": "word.n5.d03.shigoto",
       "form": "仕事",
       "reading": "しごと",
       "meaning": "trabajo",
       "meanings": [
-        "trabajo"
+        "trabajo",
+        "empleo"
       ],
       "forms": [
         "しごと"
       ],
-      "context": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: trabajo.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1304970; etiquetas ichi1,news1,nf01; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Sentido JMdict seleccionado para este dominio funcional; pendiente de revisión lingüística humana.",
+      "source": "JMdict:1304970 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -933,135 +934,6 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "content.word.n4.d07.35.meaning.guided",
-      "itemId": "word.n4.d07.35",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d07.35.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 仕事 y escribe su significado.",
-      "stimulus": "仕事",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.35.meaning.isolated",
-      "itemId": "word.n4.d07.35",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.35.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 仕事.",
-      "stimulus": "仕事",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.35.meaning.context",
-      "itemId": "word.n4.d07.35",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.35.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "父は仕事が終わってから、家に電話しました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.35.form.gloss",
-      "itemId": "word.n4.d07.35",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.35.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "trabajo",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.35.form.context",
-      "itemId": "word.n4.d07.35",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.35.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "父は仕事が終わってから、家に電話しました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.35.reading.guided",
-      "itemId": "word.n4.d07.35",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d07.35.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "仕事",
-      "acceptedAnswers": [
-        "しごと"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.35.reading.isolated",
-      "itemId": "word.n4.d07.35",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.35.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "仕事",
-      "acceptedAnswers": [
-        "しごと"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.35.reading.context",
-      "itemId": "word.n4.d07.35",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.35.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "父は仕事が終わってから、家に電話しました。",
-      "acceptedAnswers": [
-        "しごと"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
       "id": "drill.pat.n4.d07.benefactive-receiving.guided",
       "itemId": "pat.n4.d07.benefactive-receiving",
       "kind": "short-answer",
@@ -1694,102 +1566,6 @@
       }
     },
     {
-      "id": "obj.word.n4.d07.35.lexical-meaning-retrieval",
-      "itemId": "word.n4.d07.35",
-      "unitId": "ud.n4.d07.servicios-trato",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.shi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.shi antes de word.n4.d07.35."
-        },
-        {
-          "objectiveId": "obj.kana.go.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.go antes de word.n4.d07.35."
-        },
-        {
-          "objectiveId": "obj.kana.to.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.to antes de word.n4.d07.35."
-        },
-        {
-          "objectiveId": "obj.word.n5.d03.shigoto.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d03.shigoto antes de word.n4.d07.35."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d07.35.written-form-production",
-      "itemId": "word.n4.d07.35",
-      "unitId": "ud.n4.d07.servicios-trato",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d07.35.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 仕事 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d07.35.kana-structure-retrieval",
-      "itemId": "word.n4.d07.35",
-      "unitId": "ud.n4.d07.servicios-trato",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.shi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.shi antes de word.n4.d07.35."
-        },
-        {
-          "objectiveId": "obj.kana.go.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.go antes de word.n4.d07.35."
-        },
-        {
-          "objectiveId": "obj.kana.to.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.to antes de word.n4.d07.35."
-        },
-        {
-          "objectiveId": "obj.word.n5.d03.shigoto.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d03.shigoto antes de word.n4.d07.35."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
       "id": "obj.pat.n4.d07.benefactive-receiving.written-structure-retrieval",
       "itemId": "pat.n4.d07.benefactive-receiving",
       "unitId": "ud.n4.d07.servicios-trato",
@@ -1926,7 +1702,7 @@
         "itemIds": [
           "word.n4.d07.33",
           "word.n4.d07.34",
-          "word.n4.d07.35"
+          "word.n5.d03.shigoto"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d07.33.lexical-meaning-retrieval",
@@ -1934,10 +1710,7 @@
           "obj.word.n4.d07.33.kana-structure-retrieval",
           "obj.word.n4.d07.34.lexical-meaning-retrieval",
           "obj.word.n4.d07.34.written-form-production",
-          "obj.word.n4.d07.34.kana-structure-retrieval",
-          "obj.word.n4.d07.35.lexical-meaning-retrieval",
-          "obj.word.n4.d07.35.written-form-production",
-          "obj.word.n4.d07.35.kana-structure-retrieval"
+          "obj.word.n4.d07.34.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1964,7 +1737,7 @@
           },
           {
             "id": "ex.word.n4.d07.35.1",
-            "itemId": "word.n4.d07.35",
+            "itemId": "word.n5.d03.shigoto",
             "context": "父は仕事が終わってから、家に電話しました。",
             "note": "Mi padre llamó a casa después de terminar el trabajo.",
             "segments": [
