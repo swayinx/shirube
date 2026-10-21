@@ -1,0 +1,248 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d11.l10",
+  "lessonContent": {
+    "intro": "Identifica qué hábito comenzó y cómo logró mantenerlo.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d11.habit-change",
+      "form": "～ようにする／～ようになる／～ことにしている: hábitos y cambio",
+      "reading": "ようにする・ようになる・ことにしている",
+      "meaning": "Describe el esfuerzo por mantener una conducta, un cambio que se vuelve posible o habitual y una rutina decidida.",
+      "context": "V diccionario/negativo + ようにする; V diccionario/negativo + ようになる para cambio; V diccionario + ことにしている para una regla personal mantenida.",
+      "source": "temario-02-n5-n4.md#N4-38",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d11.habit-change.guided",
+      "itemId": "pat.n4.d11.habit-change",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d11.habit-change.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué procura hacer antes de dormir?",
+      "stimulus": "寝る前に日記を書くようにしています。",
+      "acceptedAnswers": [
+        "Escribir en su diario."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d11.habit-change.independent.1",
+      "itemId": "pat.n4.d11.habit-change",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d11.habit-change.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué rutina decidió mantener los fines de semana?",
+      "stimulus": "週末は家族と泳ぐことにしています。",
+      "acceptedAnswers": [
+        "Nadar con su familia.",
+        "Ha decidido nadar con su familia."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d11.habit-change.independent.2",
+      "itemId": "pat.n4.d11.habit-change",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d11.habit-change.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué capacidad adquirió la persona?",
+      "stimulus": "一人で眠れるようになりました。",
+      "acceptedAnswers": [
+        "Poder dormir solo.",
+        "Aprendió a dormir solo."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d11.habito-de-lectura-y-descanso.1",
+      "itemId": "pat.n4.d11.habit-change",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d11.habit-change.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué hábito empezó a hacer antes de dormir y qué le ayudó a mantenerlo?",
+      "stimulus": "さいきん、しごとのあとにとてもねむくなります。そこで、よるおそくまでしょうせつをよむのをやめて、まいにちねるまえににっきをかくようにしました。はじめはわすれることもありましたが、ふとんのとなりににっきをおいてから、まいばんかきつづけています。しゅうまつは、かぞくとすいえいをすることにしています。むすこも、じゅうどうをならいはじめました。さいきんはいっしょにうんどうするようになり、よくねむれるようになりました。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "Empezó a escribir en su diario antes de dormir. Dejarlo junto al futón le ayudó a continuar cada noche.",
+      "selfCheckCriteria": [
+        "Menciona que escribe en su diario antes de dormir.",
+        "Indica que deja el diario junto al futón.",
+        "Explica que esa preparación ayuda a mantener la rutina."
+      ],
+      "textRef": "text.n4.d11.habito-de-lectura-y-descanso",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d11.habito-de-lectura-y-descanso.2",
+      "itemId": "pat.n4.d11.habit-change",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d11.habit-change.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué dos cambios recientes comparte la familia y cuál parece ser el resultado?",
+      "stimulus": "さいきん、しごとのあとにとてもねむくなります。そこで、よるおそくまでしょうせつをよむのをやめて、まいにちねるまえににっきをかくようにしました。はじめはわすれることもありましたが、ふとんのとなりににっきをおいてから、まいばんかきつづけています。しゅうまつは、かぞくとすいえいをすることにしています。むすこも、じゅうどうをならいはじめました。さいきんはいっしょにうんどうするようになり、よくねむれるようになりました。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "El hijo empezó a aprender judo y ahora hacen ejercicio juntos; la persona dice que ha llegado a dormir bien.",
+      "selfCheckCriteria": [
+        "Menciona el inicio de las clases de judo del hijo.",
+        "Indica que ahora hacen ejercicio juntos.",
+        "Relaciona la rutina nueva con poder dormir mejor."
+      ],
+      "textRef": "text.n4.d11.habito-de-lectura-y-descanso",
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d11.habit-change.written-structure-retrieval",
+      "itemId": "pat.n4.d11.habit-change",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d11.57.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d11.57 antes de pat.n4.d11.habit-change."
+        },
+        {
+          "objectiveId": "obj.word.n4.d11.60.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d11.60 antes de pat.n4.d11.habit-change."
+        },
+        {
+          "objectiveId": "obj.word.n4.d11.62.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d11.62 antes de pat.n4.d11.habit-change."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d11.habit-change.inferential-comprehension",
+      "itemId": "pat.n4.d11.habit-change",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d11.habit-change.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar ～ようにする／～ようになる／～ことにしている: hábitos y cambio antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d11.l10",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.52d1aacdfe43",
+        "title": "temario-02-n5-n4.md#N4-38",
+        "url": "temario-02-n5-n4.md#N4-38",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d11.habit-change; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d11.l10.grammar.pat.n4.d11.habit-change",
+        "kind": "explanation",
+        "title": "～ようにする／～ようになる／～ことにしている: hábitos y cambio",
+        "paragraphs": [
+          "ようにする enfoca el esfuerzo o la decisión de seguir una conducta.",
+          "ようになる presenta el resultado gradual o una capacidad adquirida.",
+          "ことにしている describe una decisión que la persona mantiene como hábito.",
+          "Distingue el esfuerzo deliberado, el cambio de capacidad o estado y una regla personal que se sostiene en el tiempo."
+        ],
+        "itemIds": [
+          "pat.n4.d11.habit-change"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d11.habit-change.written-structure-retrieval",
+          "obj.pat.n4.d11.habit-change.inferential-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d11.habit-change.1",
+            "itemId": "pat.n4.d11.habit-change",
+            "context": "寝る前に日記を書くようにしています。",
+            "note": "Procuro escribir en mi diario antes de dormir.",
+            "segments": [
+              "寝る前に日記を書くようにしています。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d11.habit-change.2",
+            "itemId": "pat.n4.d11.habit-change",
+            "context": "週末は家族と泳ぐことにしています。",
+            "note": "He decidido nadar con mi familia los fines de semana.",
+            "segments": [
+              "週末は家族と泳ぐことにしています。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d11.habit-change.3",
+            "itemId": "pat.n4.d11.habit-change",
+            "context": "一人で眠れるようになりました。",
+            "note": "Llegué a poder dormir solo.",
+            "segments": [
+              "一人で眠れるようになりました。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
