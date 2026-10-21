@@ -590,6 +590,35 @@ precede a los cambios; G3 necesita una muestra Argon nueva ≤5 %, resolver el
 bloqueo de escritura de `消しゴム`, completar la muestra de navegador y pasar los
 builds de cierre antes de G4.
 
+## Disposición de aliases N5 a N4 en D07-D09 tras reauditoría (2026-10-21)
+
+Se revisaron las coincidencias exactas de forma y lectura según D1. La fila
+`word.n4.d08.61` (`ずっと`) ahora declara como canónico
+`word.n5.d12.g2.02.zutto`: forma, lectura, sentido aceptado y fuente JMdict
+coinciden; no aporta kanji ni audio propios. La generación dejó de proyectarla
+como ítem N4 duplicado.
+
+Conteo global reproducido desde las tablas: 148 filas N4 coinciden con N5 por
+forma y lectura; 65 ya son aliases. De las 83 restantes, 81 aportan al menos
+un objetivo N4 de reconocimiento de kanji ausente del canónico N5, por lo que
+se conservan como ítems propios con su prerrequisito N5. Solo quedan por revisar
+por sentido `word.n4.d11.33` (`子`) y `word.n4.d12.23` (`高校`), ambos fuera de
+este tramo. En D07–D09, las otras 58 coincidencias sin alias añaden objetivo de
+reconocimiento y permanecen separadas.
+
+La fila fuente y sus proyecciones se regeneraron. Pasan los validadores de
+D07–D09, `check:content-batches`, `check:texts`, `check:n4`, `check:media` y la
+simulación sintética F→N4 con snapshot F/N5: 351 lecciones, 11.520 respuestas
+cerradas correctas, 96 abiertas sin calificación automática, 66 omisiones de
+audio `planned` con motivo y 0 bloqueos sin motivo. El conteo de `metrics.mjs`
+permanece en +595 lemas N4 nuevos frente a +750; el alias retira un ítem
+duplicado, no un lema nuevo.
+
+Esta disposición no cierra G3: la reauditoría posterior a remediación debe
+quedar en ≤5 %, siguen pendientes las 15 lecturas ambiguas de D01–D03, la
+escritura mixta de `消しゴム` y la revisión de sentido de los dos pares D11/D12.
+La muestra final en navegador y `npm run build` también siguen pendientes.
+
 ## Remediación G3 N4 D10-D12 (2026-10-21)
 
 **Finalidad y contrato.** Se aplicaron los hallazgos pendientes de la muestra

@@ -86,16 +86,15 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d08.61",
+      "id": "word.n5.d12.g2.02.zutto",
       "form": "ずっと",
       "reading": "ずっと",
-      "meaning": "todo el tiempo; continuamente",
+      "meaning": "mucho más; continuamente",
       "meanings": [
-        "todo el tiempo",
-        "continuamente"
+        "mucho más; continuamente"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: todo el tiempo; continuamente.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1006380; etiquetas ichi1,spec1; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Término cotidiano del tema comparación, direcciones y lectura integrada; ejemplo limitado al sentido indicado.",
+      "source": "JMdict:1006380 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -507,81 +506,6 @@
         "こうほう"
       ],
       "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.61.meaning.guided",
-      "itemId": "word.n4.d08.61",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.61.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa ずっと y escribe su significado.",
-      "stimulus": "ずっと",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.61.meaning.isolated",
-      "itemId": "word.n4.d08.61",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.61.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de ずっと.",
-      "stimulus": "ずっと",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.61.meaning.context",
-      "itemId": "word.n4.d08.61",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.61.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "駅から海岸までずっと歩きました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.61.form.gloss",
-      "itemId": "word.n4.d08.61",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.61.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "todo el tiempo; continuamente",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.61.form.context",
-      "itemId": "word.n4.d08.61",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.61.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "駅から海岸までずっと歩きました。",
-      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -848,64 +772,6 @@
         "status": "draft",
         "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
-    },
-    {
-      "id": "obj.word.n4.d08.61.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.61",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.zu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.zu antes de word.n4.d08.61."
-        },
-        {
-          "objectiveId": "obj.kana.to.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.to antes de word.n4.d08.61."
-        },
-        {
-          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.f07.kitte antes de word.n4.d08.61."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.g2.02.zutto antes de word.n4.d08.61."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.61.written-form-production",
-      "itemId": "word.n4.d08.61",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.61.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de ずっと antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
     }
   ],
   "teachingPlan": {
@@ -995,15 +861,13 @@
         ],
         "itemIds": [
           "word.n4.d08.60",
-          "word.n4.d08.61",
+          "word.n5.d12.g2.02.zutto",
           "word.n5.d12.motto"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d08.60.lexical-meaning-retrieval",
           "obj.word.n4.d08.60.written-form-production",
-          "obj.word.n4.d08.60.kana-structure-retrieval",
-          "obj.word.n4.d08.61.lexical-meaning-retrieval",
-          "obj.word.n4.d08.61.written-form-production"
+          "obj.word.n4.d08.60.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1018,7 +882,7 @@
           },
           {
             "id": "ex.word.n4.d08.61.1",
-            "itemId": "word.n4.d08.61",
+            "itemId": "word.n5.d12.g2.02.zutto",
             "context": "駅から海岸までずっと歩きました。",
             "note": "Caminé todo el camino desde la estación hasta la costa.",
             "segments": [
