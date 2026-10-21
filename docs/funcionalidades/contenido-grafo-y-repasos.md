@@ -590,6 +590,62 @@ precede a los cambios; G3 necesita una muestra Argon nueva ≤5 %, resolver el
 bloqueo de escritura de `消しゴム`, completar la muestra de navegador y pasar los
 builds de cierre antes de G4.
 
+## Remediación G3 N4 D10-D12 (2026-10-21)
+
+**Finalidad y contrato.** Se aplicaron los hallazgos pendientes de la muestra
+Argon y se reutilizaron 11 ítems N5 con forma, lectura y sentido coincidentes:
+`word.n4.d10.16`→`word.n5.d11.konya`,
+`word.n4.d10.32`→`word.n5.d10.suugaku`,
+`word.n4.d10.38`→`word.n5.d02.g2.03.hikidashi`,
+`word.n4.d10.59`→`word.n5.d08.g2.07.suna`,
+`word.n4.d11.03`→`word.n5.d10.shousetsu`,
+`word.n4.d11.11`→`word.n5.d08.hoshi`,
+`word.n4.d11.23`→`word.n5.d04.nigai`,
+`word.n4.d11.40`→`word.n5.d12.sekai`,
+`word.n4.d11.45`→`word.n5.d10.suiei`,
+`word.n4.d12.24`→`word.n5.d10.koukousei` y
+`word.n4.d12.52`→`word.n5.d05.kome`. El proyector usa el objetivo canónico; los IDs
+editoriales y las filas originales permanecen estables.
+
+**Fuentes y consumidores.** Cambiaron las tablas léxicas y gramaticales de
+D10–D12; las tablas `texts` no tenían hallazgos en este tramo. Se actualizaron
+los prerrequisitos de gramática que apuntaban a aliases. G20 ahora ejemplifica
+`とき`, `間`, `間に` y `うちに`; sus drills usan una sola cláusula y tiempo
+pasado alineado. El nuevo ejemplo `毎日` declara el prerrequisito N5
+`word.n5.d06.mainichi`. G23 usa una concesión honorífica coherente con el
+dominio, y L35 acepta cuatro traducciones usuales de `高等学校`. G22 ya tenía
+la forma correcta `ふえつづけました` en las tablas vigentes y no requirió
+cambio. No se añade código ni se migran eventos, IDs ni Session v1.
+
+**Generación y evidencia.** Se ejecutaron `generate:content-batches`, los tres
+`validate-content-batches --domain`, metadatos N4, textos, payloads, audio,
+enseñanza y shards. Pasan `check:content-batches`, `check:texts`, `check:n4`,
+`check:n4-catalog-metadata`, `check:lesson-payloads`/shards,
+`check:teaching`, `check:teaching-flow`, `check:teaching-index`,
+`check:global-course` y `check:media`. La cobertura global sigue en 1.444/1.444
+IDs editoriales + 160/160 IDs T, sin referencias rotas ni ciclos. `metrics.mjs`
+registra 1.345 lemas globales, 679 ítems canónicos N4, 100 patrones y 24
+lecturas + 9 escuchas. El simulador F→N4 completó 351 lecciones, 11.525
+respuestas cerradas y 96 respuestas abiertas sin calificación; omitió 66 tareas
+por audio `planned` con motivo y no encontró bloqueos. El snapshot previo de F/N5
+valida Session v1 con 217 lecciones completadas.
+
+`npm run build:ui` pasó. La vista previa del navegador mostró cinco lecciones de
+D10–D12 (tiempo relativo; acción continua; servicio y formas humildes; lectura y
+escucha integradas), con gates visibles y sin enviar respuestas; la última
+inspección no registró errores de consola ni red. Vite sí avisó sobre chunks
+grandes e import dinámico ineficaz.
+
+**Límites y siguiente paso.** De los 148 pares de forma/lectura N4–N5, 64 ya
+tienen alias exacto y 84 requieren disposición por sentido. El neto nuevo N4
+sigue en +595 frente a +750 (−20,7 %), desvío explicado por el solapamiento.
+La muestra Argon de 10/70 graves (14,3 %) es anterior a estas correcciones: se
+debe repetir R-CONTENIDO y llegar a ≤5 % antes de G4. Siguen el bloqueo de
+escritura mixta de `消しゴム` y las 15 filas de kanji incompletas D01–D03. Falta
+`npm run build` de cierre G3. VOICEVOX no responde; los 297 recursos de audio
+están `planned` con motivo. Contenido estructural `validado`, revisión humana
+`draft`.
+
 ## Diseño recomendado para Shirube
 
 Separar cuatro capas relacionadas por IDs, sin deducir una de otra:

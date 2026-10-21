@@ -1070,10 +1070,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe que el profesor te permitió mirar el cuadro usando ～させてくれました.",
-      "stimulus": "先生が私に絵を見させてくれる（過去）",
+      "prompt": "Escribe que el profesor te permitió examinar la obra usando ～させてくださいました.",
+      "stimulus": "先生は私に作品を調べさせてくださる（過去・丁寧）",
       "acceptedAnswers": [
-        "せんせいがわたしにえをみさせてくれました"
+        "せんせいはわたしにさくひんをしらべさせてくださいました"
       ],
       "payloadLoading": "deferred"
     },
@@ -1107,7 +1107,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe que el personal te permitió tomar una foto usando ～させてくれました.",
-      "stimulus": "係の人がここで写真を撮る / させてくれた（過去）",
+      "stimulus": "係の人がここで写真を撮る / させてくれる（過去・丁寧）",
       "acceptedAnswers": [
         "かかりのひとがここでしゃしんをとらせてくれました"
       ],
@@ -1936,10 +1936,12 @@
           {
             "id": "ex.pat.n4.d12.permission-received.1",
             "itemId": "pat.n4.d12.permission-received",
-            "context": "先生が私に絵を見させてくれました。",
-            "note": "El profesor me permitió ver el dibujo.",
+            "context": "先生は私に作品を調べさせてくださいました。",
+            "note": "El profesor me permitió examinar la obra.",
             "segments": [
-              "先生が私に絵を見させてくれました。"
+              "先生は私に",
+              "作品を",
+              "調べさせてくださいました。"
             ]
           },
           {
