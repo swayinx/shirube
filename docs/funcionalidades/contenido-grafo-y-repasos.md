@@ -59,6 +59,32 @@ ineficaz. VOICEVOX local no responde;
 la bitácora de uso no existe y no hay revisión humana, muestra de navegador N4 ni
 uso real. Siguiente tramo: D04–D06; no se cierra G3 hasta cumplir su salida.
 
+## Tramo G3 N4 D04–D06 (2026-10-20)
+
+Las tablas [D04](../../src/content/lexicon/n4-d04-conexion-relato-comparacion.json),
+[D05](../../src/content/lexicon/n4-d05-condicion-consejo.json) y
+[D06](../../src/content/lexicon/n4-d06-voces-instrucciones.json), con sus pares
+de gramática, textos y filas de `curriculum-disposition.json`, añaden 62 lemas
+del pool, 8 patrones y 3 lecturas/1 escucha por dominio; 17, 23 y 23 IDs
+editoriales respectivamente quedan `partial-in-demo`. La escucha usa 4 objetivos
+independientes por dominio (2 tareas de texto y 2 de ejemplos con `audioRef`).
+Se preserva el esquema y se anexan IDs; no cambia la sesión ni migra evidencia.
+
+**Flujo y evidencia (2026-10-20).** `validate-content-batches.mjs --domain`
+pasó para D06; los generadores de contenido, audio, payloads, textos, enseñanza
+y shards terminaron. `metrics.mjs`: N4 372 lemas, 58 patrones, 18/9 pasajes
+lectura/escucha, 68/7 lecciones curriculares/repaso y 54 audios `planned`.
+El inventario tiene 169/169 caracteres candidatos presentes en formas; el
+simulador sintético F→N4 recorrió 285 lecciones, omitió 45 tareas por clips con
+motivo y tuvo 0 bloqueos sin motivo. `build:ui` pasa; Vite avisa de chunks
+grandes y un import dinámico ineficaz. Se ajustaron dos guardias compartidas:
+`catalog.ts` acepta `mixed`, válido en el contrato, y `check-themes.mjs` solo
+considera longitudes hex CSS válidas, preservando IDs JMdict numéricos.
+No se hizo recorrido de navegador ni revisión humana; los 54 clips siguen
+`planned`, `bitacora-uso.md` no existe y el build raíz se reserva para el cierre
+G3. Siguiente: D07–D09. [Alcance](../plan-maestro/alcance-n4.md) ·
+[estado](../estado-actual.md).
+
 ## Contratos compartidos G1.2 (2026-10-20)
 
 `src/content/curriculum-disposition.json` declara una disposición por cada ID

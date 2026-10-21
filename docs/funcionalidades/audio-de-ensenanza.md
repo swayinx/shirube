@@ -21,6 +21,17 @@ aportan 24 referencias de turno. `generate:audio` registró los 36 medios como
 verificar archivo/hash/créditos por referencia y mantener pendiente la revisión de
 pronunciación humana.
 
+## Referencias N4 G3 D04–D06 (2026-10-20)
+
+Cada dominio declara dos ejemplos con `audioRef` y un diálogo de cuatro turnos:
+18 recursos nuevos, todos `planned` con motivo porque VOICEVOX local no responde.
+Se distribuyen en `src/content/grammar/n4-d04-*` a `n4-d06-*` y
+`src/content/texts/n4-d04-*` a `n4-d06-*`; `generate:audio` y `check:media`
+mantienen el contrato existente. D01–D06 suman 54 clips N4 pendientes; no hay
+clips N4 disponibles/publicables ni revisión de pronunciación. La simulación
+puede omitir las tareas solo con el motivo individual registrado. Siguiente:
+D07–D09, manteniendo el presupuesto total de 60 objetivos de escucha.
+
 ## Lote presente y atribución
 
 Los cinco ficheros vienen de grabaciones de pronunciación japonesa del proyecto Lingua Libre en Wikimedia Commons. La ficha individual declara kana transcrito, fecha, hablante/registrador y licencia. Los cuatro clips de Fukujinzuke usan CC BY 4.0; el clip de い de フィリピン人 tiene CC0. No se cambió ni recodificó el audio. Los hash se calcularon sobre el archivo incorporado; en あ・う・え・お coinciden con el SHA-256 estructurado en Commons.
