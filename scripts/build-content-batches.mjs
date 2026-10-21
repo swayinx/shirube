@@ -421,6 +421,10 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       introducedByLesson.get(entry.lessonId).push(meaning.id, form.id, ...(kanji ? [kanji.id] : []), ...(listening ? [listening.id] : []));
       const formSystem = formSystemForReading(entry);
       const firstExample = entry.examples[0];
+      const hidesTarget = Boolean(entry.lemma && firstExample.ja.includes(entry.lemma));
+      const formContextStimulus = hidesTarget
+        ? firstExample.ja.split(entry.lemma).join('＿＿')
+        : firstExample.ja;
       const includeContextTasks = entry.practiceDepth !== 'compact';
       if (includeContextTasks) addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.guided`, itemId, kind: 'meaning', mode: 'guided', objectiveId: meaning.id,
         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Observa ${entry.lemma} y escribe su significado.`, stimulus: entry.lemma, payloadLoading: 'deferred' });
@@ -431,7 +435,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.gloss`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
         responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: 'Escribe la forma japonesa correspondiente al significado.', stimulus: entry.meaningEs, payloadLoading: 'deferred' });
       if (includeContextTasks) addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.context`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
-        responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: 'Escribe la forma japonesa de la palabra destacada en el contexto.', stimulus: firstExample.ja, payloadLoading: 'deferred' });
+        responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: 'Escribe en japonés la forma de diccionario que corresponde al contexto.', stimulus: formContextStimulus, ...(hidesTarget ? { evidenceRevision: 2 } : {}), payloadLoading: 'deferred' });
       if (kanji) {
         for (const [mode, suffix, stimulus] of [
           ['guided', 'guided', entry.lemma],
@@ -460,7 +464,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       const objectiveId = objectiveForPattern.get(pattern.id);
       introducedByLesson.get(pattern.lessonId).push(objectiveId);
       for (const drill of pattern.drills) addTask({ lessonId: pattern.lessonId, id: drill.id, itemId, kind: 'short-answer', mode: drill.mode, objectiveId,
-        responseSpec: drill.responseSpec, prompt: drill.prompt, stimulus: drill.stimulus, acceptedAnswers: drill.acceptedAnswers, payloadLoading: 'deferred' });
+        responseSpec: drill.responseSpec, prompt: drill.prompt, stimulus: drill.stimulus, acceptedAnswers: drill.acceptedAnswers, ...(drill.evidenceRevision !== undefined ? { evidenceRevision: drill.evidenceRevision } : {}), payloadLoading: 'deferred' });
       const listeningObjectiveId = listeningObjectiveForPattern.get(pattern.id);
       if (listeningObjectiveId) for (const audioTask of audioTasksForPattern(pattern)) addTask({
         lessonId: pattern.lessonId,
@@ -670,6 +674,10 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
   const coffeeListening = generated.objectives.find(objective => objective.id === 'obj.word.fixture.5.listening-comprehension');
   assert.equal(coffeeListening.modality, 'listening');
   assert(generated.lessons[0].tasks.some(task => task.objectiveId === coffeeListening.id && task.audioRef === 'audio.fixture.coffee'));
+  const hiddenFormContext = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.1.form.context');
+  assert.equal(hiddenFormContext.stimulus, '＿＿', 'la producción contextual no muestra el lema que se acepta como respuesta.');
+  assert.equal(hiddenFormContext.mode, 'independent', 'la tarea contextual conserva su oportunidad independiente.');
+  assert.equal(hiddenFormContext.evidenceRevision, 2, 'el estímulo revisado separa intentos históricos de la nueva atribución.');
   const mixedScriptItem = generated.items.find(item => item.id === 'word.fixture.6');
   assert(mixedScriptItem.forms.includes('けしごむ'), 'la lectura kana debe quedar aceptada para una forma con grafía mixta.');
   const mixedScriptTask = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.6.form.gloss');

@@ -28,14 +28,27 @@ try {
     return { lesson, task };
   };
   let id = 0;
-  const attempt = ({ lesson, task }, { outcome = 'correct', answer = 'respuesta', assisted = false, correction = false, at = '2026-01-01T00:00:00.000Z', round = 1 } = {}) => ({
+  const attempt = ({ lesson, task }, { outcome = 'correct', answer = 'respuesta', assisted = false, correction = false, at = '2026-01-01T00:00:00.000Z', round = 1, evidenceRevision = task.evidenceRevision } = {}) => ({
     id: `synthetic-${++id}`, at, lessonId: lesson.id, taskId: task.id, itemId: task.itemId,
     kind: task.kind, mode: task.mode, answer, outcome, assisted, correction, round,
+    ...(evidenceRevision !== undefined ? { evidenceRevision } : {}),
   });
   const sessionWith = (...attempts) => ({ ...empty, attempts });
   const readVowelGuided = taskAt('demo.vowels', task => task.itemId === 'kana.a' && task.mode === 'guided');
   const readVowel = taskAt('demo.vowels', task => task.itemId === 'kana.a' && task.mode === 'independent');
   const readReviewVowel = taskAt('demo.review-vowels', task => task.itemId === 'kana.a');
+
+  const versionedContextTask = catalog.lessons.flatMap(lesson => lesson.tasks.map(task => ({ lesson, task })))
+    .find(value => value.task.evidenceRevision === 2);
+  assert.ok(versionedContextTask, 'hay una tarea con una revisión nueva de evidencia.');
+  const versionedRows = evidenceForObjectives([versionedContextTask.task.objectiveId], sessionWith(
+    attempt(versionedContextTask, { evidenceRevision: 1 }),
+    attempt(versionedContextTask, { evidenceRevision: 2 }),
+  ));
+  const versionedObjective = versionedRows.flatMap(row => row.objectives).find(row => row.objectiveId === versionedContextTask.task.objectiveId);
+  assert.equal(versionedObjective.helped, 1, 'el intento previo se conserva como práctica con apoyo al cambiar la evidencia.');
+  assert.equal(versionedObjective.total, 1, 'solo la revisión vigente entra en el denominador independiente.');
+  assert.equal(versionedObjective.correct, 1);
 
   const helped = evidenceForUnit(unit.id, sessionWith(attempt(readVowelGuided)));
   const helpedRow = helped.rows.find(row => row.dimension === 'kana-decoding');

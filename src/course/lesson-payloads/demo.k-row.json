@@ -267,11 +267,14 @@
     "steps": [
       {
         "id": "k-row.pattern",
+        "legacyStepIds": [
+          "k-row.contrast"
+        ],
         "kind": "explanation",
-        "title": "La consonante K se combina con cada vocal",
+        "title": "La fila K: ka, ki, ku, ke, ko",
         "paragraphs": [
-          "Esta parte presenta cinco signos de la familia K. Observa qué cambia entre sus lecturas y qué patrón comparten; usa la tabla como modelo y después mira cada signo por separado.",
-          "El alcance de esta actividad es か・き・く・け・こ. No incluye さ行 ni pretende completar F.03.2."
+          "En か・き・く・け・こ, el signo conserva k y la vocal final indica la lectura: ka, ki, ku, ke, ko. Cada combinación tiene su propio kana.",
+          "Alcance: solo esta fila; no incluye さ行 ni cubre F.03.2 completo. La respuesta escrita evalúa lectura visual, no pronunciación, escucha, escritura manual ni habilidad general con el teclado."
         ],
         "itemIds": [
           "kana.ka",
@@ -286,70 +289,6 @@
           "obj.kana.ku.kana-decoding",
           "obj.kana.ke.kana-decoding",
           "obj.kana.ko.kana-decoding"
-        ],
-        "examples": [
-          {
-            "id": "example.kana.ka.k-row-pattern",
-            "itemId": "kana.ka",
-            "context": "Empareja cada signo de la familia K con su lectura."
-          },
-          {
-            "id": "example.kana.ki.k-row-pattern",
-            "itemId": "kana.ki",
-            "context": "Empareja cada signo de la familia K con su lectura."
-          },
-          {
-            "id": "example.kana.ku.k-row-pattern",
-            "itemId": "kana.ku",
-            "context": "Empareja cada signo de la familia K con su lectura."
-          },
-          {
-            "id": "example.kana.ke.k-row-pattern",
-            "itemId": "kana.ke",
-            "context": "Empareja cada signo de la familia K con su lectura."
-          },
-          {
-            "id": "example.kana.ko.k-row-pattern",
-            "itemId": "kana.ko",
-            "context": "Empareja cada signo de la familia K con su lectura."
-          }
-        ]
-      },
-      {
-        "id": "k-row.contrast",
-        "kind": "contrast",
-        "title": "Conserva la vocal de cada signo",
-        "paragraphs": [
-          "El patrón común no hace que todos los signos se lean igual. Atiende a la vocal escrita después de k: cambiar el signo cambia la lectura.",
-          "La respuesta escrita evalúa lectura visual en esta muestra; no acredita pronunciación, escucha, escritura manual ni habilidad general con el teclado."
-        ],
-        "itemIds": [
-          "kana.ka",
-          "kana.ki",
-          "kana.ku",
-          "kana.ke",
-          "kana.ko"
-        ],
-        "introducedObjectiveIds": [
-          "obj.kana.ka.kana-decoding",
-          "obj.kana.ki.kana-decoding",
-          "obj.kana.ku.kana-decoding",
-          "obj.kana.ke.kana-decoding",
-          "obj.kana.ko.kana-decoding"
-        ],
-        "examples": [
-          {
-            "id": "example.kana.ki.k-row-ki-ka",
-            "itemId": "kana.ki",
-            "context": "Compara el signo ki con ka.",
-            "note": "No respondas ka solo porque ambos pertenecen a la familia K."
-          },
-          {
-            "id": "example.kana.ko.k-row-ko-ku",
-            "itemId": "kana.ko",
-            "context": "Compara ko con ku.",
-            "note": "La última vocal de la lectura cambia."
-          }
         ]
       }
     ]

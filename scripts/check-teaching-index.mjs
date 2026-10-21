@@ -26,14 +26,14 @@ try {
       assert.ok(compact, `El índice ligero conserva gates para ${lesson.id}`);
       assert.ok(compact.publicationIssues.some(issue => /revisión aprobada/u.test(issue)), `La proyección diferida conserva el bloqueo draft para ${lesson.id}`);
       if (full) {
-        assert.deepEqual(compact.steps, full.steps.map(({ id, introducedObjectiveIds }) => ({ id, introducedObjectiveIds })));
+        assert.deepEqual(compact.steps, full.steps.map(({ id, introducedObjectiveIds, legacyStepIds }) => ({ id, introducedObjectiveIds, ...(legacyStepIds ? { legacyStepIds } : {}) })));
         assert.deepEqual(compact.review, full.review);
       }
       continue;
     }
     assert.equal(Boolean(compact), Boolean(full), `Presencia de plan distinta para ${lesson.id}`);
     if (full && compact) {
-      assert.deepEqual(compact.steps, full.steps.map(({ id, introducedObjectiveIds }) => ({ id, introducedObjectiveIds })));
+      assert.deepEqual(compact.steps, full.steps.map(({ id, introducedObjectiveIds, legacyStepIds }) => ({ id, introducedObjectiveIds, ...(legacyStepIds ? { legacyStepIds } : {}) })));
       assert.deepEqual(compact.review, full.review);
       assert.equal(compact.publicationReady, teaching.teachingPublicationIssues(lesson.id).length === 0);
     }

@@ -8,6 +8,11 @@ try {
   const original=engine.freshSession();const originalText=JSON.stringify(original);
   const review=catalog.lessons.find(lesson=>lesson.id==='demo.review-vowels');
   const selected=[review.tasks[3].id,review.tasks[1].id];
+  const direct=engine.beginLessonPractice(engine.openLesson(original,review.id,{reviewTaskIds:selected}));
+  assert.equal(direct.phase,'practice','Entrar a un grupo abre directamente su primera pregunta.');
+  assert.equal(direct.attempts.length,0,'Abrir el repaso no inventa intentos.');
+  assert.equal(direct.presentations.length,0,'El repaso no agrega una presentación curricular.');
+  assert.deepEqual(engine.activeLesson(direct).tasks.map(task=>task.id),selected,'El acceso directo conserva el grupo elegido.');
   let s=engine.openLesson(original,review.id,{reviewTaskIds:selected});
   assert.deepEqual(engine.activeLesson(s).tasks.map(task=>task.id),selected);
   assert.notEqual(s.reviewTaskIds,selected,'La cola guarda una copia estable.');

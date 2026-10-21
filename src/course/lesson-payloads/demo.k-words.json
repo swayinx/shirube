@@ -430,11 +430,16 @@
     "steps": [
       {
         "id": "k-words.reading",
+        "legacyStepIds": [
+          "k-words.production",
+          "k-words.meaning",
+          "k-words.contrast"
+        ],
         "kind": "model",
-        "title": "Combina signos ya presentados",
+        "title": "Tres palabras con kana conocidos",
         "paragraphs": [
-          "Sigue cada signo de la palabra y usa la lectura de sus componentes conocidos. La aplicación usa vocales y parte de la familia K; no hace falta terminar el capítulo ni completar la fila S.",
-          "La lectura kana de la palabra es independiente de saber leer la grafía kanji que podría representarla."
+          "Lee cada forma junto con su lectura y significado. Son datos distintos que puedes consultar a la vez; no hace falta saber leer el kanji que puede representar la palabra.",
+          "La escritura se practica en hiragana con teclado, no a mano. Los sentidos y contextos siguen en borrador, pendientes de revisión léxica."
         ],
         "itemIds": [
           "word.kao",
@@ -443,117 +448,14 @@
         ],
         "introducedObjectiveIds": [
           "obj.word.kao.kana-decoding",
-          "obj.word.koe.kana-decoding",
-          "obj.word.ike.kana-decoding"
-        ],
-        "examples": [
-          {
-            "id": "example.word.kao.k-word-reading",
-            "itemId": "word.kao",
-            "context": "Lee la palabra recorriendo los signos que la componen."
-          },
-          {
-            "id": "example.word.koe.k-word-reading",
-            "itemId": "word.koe",
-            "context": "Lee la palabra recorriendo los signos que la componen."
-          },
-          {
-            "id": "example.word.ike.k-word-reading",
-            "itemId": "word.ike",
-            "context": "Lee la palabra recorriendo los signos que la componen."
-          }
-        ]
-      },
-      {
-        "id": "k-words.production",
-        "kind": "application",
-        "title": "Escribe la forma en hiragana",
-        "paragraphs": [
-          "Parte de la lectura del modelo para producir la palabra completa en hiragana. La tarea observa forma escrita con teclado; no mide trazo ni lectura del kanji de referencia.",
-          "Después compara la secuencia con el modelo para localizar qué signo cambió."
-        ],
-        "itemIds": [
-          "word.kao",
-          "word.koe",
-          "word.ike"
-        ],
-        "introducedObjectiveIds": [
           "obj.word.kao.written-form-production",
-          "obj.word.koe.written-form-production",
-          "obj.word.ike.written-form-production"
-        ],
-        "examples": [
-          {
-            "id": "example.word.kao.k-word-production-kao",
-            "itemId": "word.kao",
-            "context": "Escribe la forma kana correspondiente a la lectura de la ficha."
-          },
-          {
-            "id": "example.word.koe.k-word-production-koe",
-            "itemId": "word.koe",
-            "context": "Compara ambos signos de la forma al terminar."
-          }
-        ]
-      },
-      {
-        "id": "k-words.meaning",
-        "kind": "explanation",
-        "title": "Relaciona cada palabra con su sentido",
-        "paragraphs": [
-          "Lee el sentido candidato y su contexto antes de intentar recuperarlo. No deduzcas el significado únicamente a partir de que puedes leer los kana.",
-          "Las notas de contexto y traducciones de estas tres palabras siguen pendientes de revisión léxica humana."
-        ],
-        "itemIds": [
-          "word.kao",
-          "word.koe",
-          "word.ike"
-        ],
-        "introducedObjectiveIds": [
           "obj.word.kao.lexical-meaning-retrieval",
+          "obj.word.koe.kana-decoding",
+          "obj.word.koe.written-form-production",
           "obj.word.koe.lexical-meaning-retrieval",
+          "obj.word.ike.kana-decoding",
+          "obj.word.ike.written-form-production",
           "obj.word.ike.lexical-meaning-retrieval"
-        ],
-        "examples": [
-          {
-            "id": "example.word.kao.k-word-meaning",
-            "itemId": "word.kao",
-            "context": "La entrada presenta el sentido candidato de la parte del cuerpo que llamamos cara o rostro.",
-            "note": "Traducción/contexto candidatos; verificar antes de publicar."
-          },
-          {
-            "id": "example.word.koe.k-word-meaning",
-            "itemId": "word.koe",
-            "context": "La ficha trabaja el lexema escrito con el sentido candidato voz; no pide reconocer ni escuchar un audio.",
-            "note": "Traducción/contexto candidatos; verificar antes de publicar."
-          },
-          {
-            "id": "example.word.ike.k-word-meaning",
-            "itemId": "word.ike",
-            "context": "La ficha trabaja el sentido candidato estanque solo mediante texto; no requiere localizar un objeto en una imagen.",
-            "note": "Traducción/contexto candidatos; verificar antes de publicar."
-          }
-        ]
-      },
-      {
-        "id": "k-words.contrast",
-        "kind": "contrast",
-        "title": "Separar forma, lectura y sentido",
-        "paragraphs": [
-          "Forma en kana, lectura escrita y significado son datos relacionados, pero no intercambiables. Un acierto escribiendo desde el sentido no acredita lectura visual, y descifrar kana no acredita conocimiento del kanji."
-        ],
-        "itemIds": [
-          "word.kao",
-          "word.koe",
-          "word.ike"
-        ],
-        "introducedObjectiveIds": [],
-        "examples": [
-          {
-            "id": "example.word.ike.k-word-lexical-contrast",
-            "itemId": "word.ike",
-            "context": "Compara la forma en hiragana, su lectura y el significado de la ficha.",
-            "note": "La respuesta usa hiragana; no se pide producir 池."
-          }
         ]
       }
     ]

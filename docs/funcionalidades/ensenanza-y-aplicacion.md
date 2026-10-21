@@ -416,6 +416,48 @@ son IDs editoriales, no inventario/corte oficial JLPT. Revisión lingüística h
 portadas únicas, derechos/fuentes, multimedia y publicación siguen pendientes; N5
 global permanece abierto.
 
+## Vista compacta de Fila K y entrada directa a Repasos (2026-10-21)
+
+**Contrato y finalidad:** las demostraciones `demo.k-row` y `demo.k-words` se
+presentan en un único paso cada una. El primer paso conserva juntos los cinco
+signos y sus objetivos; el segundo conserva las tres palabras, lectura,
+significado y objetivos de forma/lectura/significado. No se repiten ejemplos ni
+tarjetas de contexto en la pantalla inicial; fuentes, modalidades y recorrido
+quedan en el desplegable de detalles. La proyección muestra el significado desde
+los objetivos del mismo paso.
+
+**Compatibilidad:** los IDs antiguos de introducción se declaran como alias en
+el plan de enseñanza. `decodeSession`, la reanudación de checkpoint y la
+validación de presentación los interpretan como el paso compacto actual; los
+IDs históricos, intentos, presentaciones y Session v1 se preservan. El generador
+lleva estos alias al índice runtime y los payloads diferidos.
+
+**Repasos y foco:** la acción primaria del Hub recibe foco al entrar, incluso en
+estado vacío. Elegir un grupo inicia directamente su `reviewTaskIds`, sin la
+pantalla intermedia de introducción. Al abrir práctica y cambiar de pregunta,
+`inicio-cero.tsx` enfoca el campo disponible; el resultado enfoca su acción
+primaria. El foco espera si el contenido diferido aún no montó el campo o si
+este está deshabilitado.
+
+**Archivos y modificación:** planes en `src/course/teaching.ts`; aliases en el
+índice generado por `scripts/generate-teaching-runtime.mjs`; migración en
+`src/course/session.ts`; vista en `prototipo-ui/study-introduction.tsx`; inicio
+de grupos y foco en `prototipo-ui/inicio-cero.tsx`/`review-hub.tsx`; campo en
+`prototipo-ui/beginner-practice.tsx`. Para modificarlo, cambiar la fuente,
+regenerar índice/shards/payloads con los generadores existentes y ampliar las
+guardias `check-course-teaching.mjs`, `check-teaching-flow.mjs` y
+`check-review-session.mjs`.
+
+**Comprobaciones y límites:** las guardias verifican el paso único, objetivos
+conservados y migración de cursores/presentaciones legacy. En preview Chromium
+aislado a 1280×800, `demo.k-row` mostró cinco formas y la acción principal; su
+altura de documento fue 800 px. `demo.k-words` mostró las tres formas, lecturas,
+significados y acción en el mismo viewport, también con 800 px de documento.
+Repasos vacío enfocó «Continuar recorrido»; con cinco preguntas sintéticas,
+«Practicar disponibles» abrió la primera pregunta y enfocó su campo. El estado
+de QA no es aprendizaje real. La ficha no afirma comprobación móvil, IME físico
+ni revisión lingüística humana.
+
 ### Guardia editorial transversal de puntuación (2026-10-18)
 
 `scripts/check-course-teaching.mjs` revisa párrafos de planes reales para evitar

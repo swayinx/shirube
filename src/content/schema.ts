@@ -50,6 +50,7 @@ export type LexiconBatch = {
 export type GrammarDrill = {
   id: string;
   mode: 'guided' | 'independent';
+  evidenceRevision?: number;
   kind: 'short-answer';
   modality: 'written-production';
   dimension: 'written-structure-retrieval';
@@ -395,6 +396,7 @@ function checkGrammarBatch(value: unknown, file: string, issues: ContentIssue[])
           continue;
         }
         requiredText(drill.id, file, `${p}.id`, issues);
+        if (drill.evidenceRevision !== undefined && (typeof drill.evidenceRevision !== 'number' || !Number.isSafeInteger(drill.evidenceRevision) || drill.evidenceRevision < 1)) issue(issues, file, `${p}.evidenceRevision`, 'debe ser un entero positivo');
         if (drill.mode === 'guided') guided++;
         else if (drill.mode === 'independent') independent++;
         else issue(issues, file, `${p}.mode`, 'debe ser guided o independent');

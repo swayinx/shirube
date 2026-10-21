@@ -5,12 +5,13 @@ import type { TeachingStep } from './teaching';
 import type { TeachingIndexStep } from './teaching-index';
 export { catalogVersion };
 export type { PendingLatinBuffer };
-export type Attempt = {id:string;at:string;lessonId:string;taskId:string;itemId:string;objectiveId?:string;kind:Task['kind'];mode:Task['mode'];answer:string;outcome:'correct'|'wrong'|'omitted'|'redirected'|'submitted-for-review';assisted:boolean;correction:boolean;round:number;diagnosis?:'near-form'|'target-mismatch';recognizedKind?:Task['kind'];evaluationVersion?:string};
+export type Attempt = {id:string;at:string;lessonId:string;taskId:string;itemId:string;objectiveId?:string;kind:Task['kind'];mode:Task['mode'];answer:string;outcome:'correct'|'wrong'|'omitted'|'redirected'|'submitted-for-review';assisted:boolean;correction:boolean;round:number;diagnosis?:'near-form'|'target-mismatch';recognizedKind?:Task['kind'];evaluationVersion?:string;evidenceRevision?:number};
 type TeachingCursor = {introStepId?:string;viewedTeachingStepIds?:string[]};
 type ReviewCursor = {reviewTaskIds?:string[]};
 export type Presentation = { id:string;at:string;lessonId:string;objectiveIds:string[];source:'lesson-introduction';teachingStepIds?:string[] };
 export type ActivityCheckpoint = TeachingCursor & ReviewCursor & {lessonId:string;phase:'intro'|'practice';taskIndex:number;answer:string;pendingLatin?:PendingLatinBuffer;helpUsed:boolean;correctionUsed:boolean;feedback:Attempt['outcome']|null;round:number};
 export type Session = TeachingCursor & ReviewCursor & {version:1;started:boolean;lessonIndex:number;phase:'intro'|'practice'|'complete';taskIndex:number;answer:string;pendingLatin?:PendingLatinBuffer;helpUsed:boolean;correctionUsed:boolean;feedback:Attempt['outcome']|null;completed:string[];attempts:Attempt[];round:number;presentations?:Presentation[];pausedActivities?:ActivityCheckpoint[]};
+type TeachingCursorPlan = { steps: Array<Pick<TeachingStep, 'id'|'introducedObjectiveIds'> | TeachingIndexStep> };
 export type EvaluatedSessionAttempt = { attempt:Attempt;index:number;outcome:Attempt['outcome'] };
 type AttemptVersion={length:number;parent?:AttemptVersion};
 const attemptVersions=new WeakMap<readonly Attempt[],AttemptVersion>();
@@ -66,6 +67,20 @@ export function activeAttempt(s:Session):Attempt|undefined {
   }
   return attempt?.taskId===lesson.tasks[s.taskIndex].id?attempt:undefined;
 }
+function canonicalTeachingStepId(plan:TeachingCursorPlan|undefined,id:string) {
+  return plan?.steps.find(step=>step.id===id||('legacyStepIds' in step&&step.legacyStepIds?.includes(id)))?.id??id;
+}
+function migrateTeachingCursor<T extends TeachingCursor>(lessonId:string,cursor:T):T {
+  const plan=teachingForLesson(lessonId);
+  if(!plan)return cursor;
+  const introStepId=cursor.introStepId===undefined?undefined:canonicalTeachingStepId(plan,cursor.introStepId);
+  const originalViewed=cursor.viewedTeachingStepIds;
+  const viewed=originalViewed?.map(id=>canonicalTeachingStepId(plan,id));
+  const viewedTeachingStepIds=originalViewed===undefined?undefined:new Set(originalViewed).size===originalViewed.length?[...new Set(viewed??[])]:viewed;
+  const sameIntro=introStepId===cursor.introStepId;
+  const sameViewed=viewedTeachingStepIds===undefined||viewedTeachingStepIds.length===cursor.viewedTeachingStepIds?.length&&viewedTeachingStepIds.every((id,index)=>id===cursor.viewedTeachingStepIds?.[index]);
+  return sameIntro&&sameViewed?cursor:{...cursor,introStepId,viewedTeachingStepIds};
+}
 /** Cambia de actividad sin borrar su borrador. Los intentos/eventos siguen siendo globales e inmutables. */
 export function openLesson(s:Session,lessonId:string,options:{taskIndex?:number;reviewTaskIds?:string[]}={}):Session {
   const lessonIndex=lessonIndexById.get(lessonId);
@@ -75,7 +90,8 @@ export function openLesson(s:Session,lessonId:string,options:{taskIndex?:number;
   if(!Number.isSafeInteger(taskIndex)||!selectedTasks[taskIndex])throw new RangeError('Pregunta desconocida.');
   if(s.started&&lessonIndex===s.lessonIndex&&s.phase!=='complete')return s;
   const saved=s.pausedActivities??[];
-  const target=saved.find(checkpoint=>checkpoint.lessonId===lessonId);
+  const savedTarget=saved.find(checkpoint=>checkpoint.lessonId===lessonId);
+  const target=savedTarget&&migrateTeachingCursor(lessonId,savedTarget);
   let pausedActivities=saved.filter(checkpoint=>checkpoint.lessonId!==lessonId&&checkpoint.lessonId!==lessons[s.lessonIndex].id);
   if(s.started&&s.phase!=='complete') {
     const {phase,taskIndex,answer,pendingLatin,helpUsed,correctionUsed,feedback,round,introStepId,viewedTeachingStepIds,reviewTaskIds}=s;
@@ -87,7 +103,6 @@ export function openLesson(s:Session,lessonId:string,options:{taskIndex?:number;
     : {...s,started:true,lessonIndex,phase:'intro',taskIndex,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null,round,introStepId:undefined,viewedTeachingStepIds:undefined,reviewTaskIds:options.reviewTaskIds?[...options.reviewTaskIds]:undefined,pausedActivities};
 }
 /** Confirma el paso mostrado; navegar una explicación no es responder una tarea. */
-type TeachingCursorPlan = { steps: Array<Pick<TeachingStep, 'id'|'introducedObjectiveIds'> | TeachingIndexStep> };
 export function advanceTeaching(s:Session,verifiedPlan?:TeachingCursorPlan):Session {
   if(s.phase!=='intro')return s;
   const plan=verifiedPlan??teachingForLesson(lessons[s.lessonIndex].id);
@@ -142,7 +157,7 @@ export function recordAnswer(s:Session,omitted=false,itemOverride?:Item,taskOver
   const mismatch=!omitted&&q.kind==='reading'&&!correct&&matchesMeaning(item,s.answer);
   const outcome=omitted?'omitted':q.kind==='open-response'?'submitted-for-review':correct?'correct':mismatch?'redirected':'wrong';
   if(!omitted&&!s.answer.trim())return s;
-  const attempt:Attempt={id:crypto.randomUUID(),at:new Date().toISOString(),lessonId:lesson.id,taskId:q.id,itemId:q.itemId,objectiveId:q.objectiveId,kind:q.kind,mode:q.mode,answer:s.answer,outcome,assisted:q.mode==='guided'||s.helpUsed||s.correctionUsed,correction:s.correctionUsed,round:s.round,...(q.kind==='open-response'?{}:{evaluationVersion:q.kind==='short-answer'?'declared-answer-v1':'typed-target-v2'}),...(mismatch?{diagnosis:'target-mismatch' as const,recognizedKind:'meaning' as const}:!omitted&&outcome==='wrong'&&isNearForm(s.answer,expected,q.kind)?{diagnosis:'near-form' as const}:{})};
+  const attempt:Attempt={id:crypto.randomUUID(),at:new Date().toISOString(),lessonId:lesson.id,taskId:q.id,itemId:q.itemId,objectiveId:q.objectiveId,kind:q.kind,mode:q.mode,answer:s.answer,outcome,assisted:q.mode==='guided'||s.helpUsed||s.correctionUsed,correction:s.correctionUsed,round:s.round,...(q.kind==='open-response'?{}:{evaluationVersion:q.kind==='short-answer'?'declared-answer-v1':'typed-target-v2'}),...(q.evidenceRevision!==undefined?{evidenceRevision:q.evidenceRevision}:{}),...(mismatch?{diagnosis:'target-mismatch' as const,recognizedKind:'meaning' as const}:!omitted&&outcome==='wrong'&&isNearForm(s.answer,expected,q.kind)?{diagnosis:'near-form' as const}:{})};
   return {...s,feedback:outcome,attempts:appendAttempt(s.attempts,attempt)};
 }
 export function nextTask(s:Session):Session {
@@ -191,7 +206,8 @@ const isTask = (lessonId: unknown, taskId: unknown, itemId: unknown, kind: unkno
 /** Valida un valor externo sin normalizarlo ni reescribir eventos anteriores. Lanza TypeError si el contrato v1 no es válido. */
 export function decodeSession(value: unknown): Session {
   if (!record(value)) throw new TypeError('Invalid demo state');
-  const s = value;
+  const initialLesson=Number.isInteger(value.lessonIndex)?lessons[value.lessonIndex as number]:undefined;
+  const s=initialLesson?migrateTeachingCursor(initialLesson.id,value as unknown as Session):value;
   const lesson = Number.isInteger(s.lessonIndex) ? lessons[s.lessonIndex as number] : undefined;
   const activeTask = lesson && Number.isInteger(s.taskIndex) ? tasksForLesson(lesson,s.reviewTaskIds)[s.taskIndex as number] : undefined;
   if (s.version !== 1 || typeof s.started !== 'boolean' || !lesson ||
@@ -234,6 +250,7 @@ export function decodeSession(value: unknown): Session {
         (event.diagnosis !== undefined && event.diagnosis !== 'near-form' && event.diagnosis !== 'target-mismatch') ||
         (event.recognizedKind !== undefined && !taskKinds.includes(event.recognizedKind as Task['kind'])) ||
         (event.evaluationVersion !== undefined && typeof event.evaluationVersion !== 'string') ||
+        (event.evidenceRevision !== undefined && (!Number.isSafeInteger(event.evidenceRevision) || (event.evidenceRevision as number) < 1)) ||
         (event.objectiveId !== undefined && typeof event.objectiveId !== 'string')) {
       throw new TypeError('Invalid demo state');
     }
@@ -254,8 +271,8 @@ export function decodeSession(value: unknown): Session {
       if(presentation.teachingStepIds!==undefined) {
         const plan=teachingForLesson(presentedLesson.id);
         if(!plan||!Array.isArray(presentation.teachingStepIds)||presentation.teachingStepIds.length===0||new Set(presentation.teachingStepIds).size!==presentation.teachingStepIds.length||
-          !presentation.teachingStepIds.every(id=>typeof id==='string'&&plan.steps.some(step=>step.id===id)))throw new TypeError('Invalid teaching presentation');
-        const confirmedStepIds=presentation.teachingStepIds;
+          !presentation.teachingStepIds.every(id=>typeof id==='string'&&plan.steps.some(step=>step.id===id||step.legacyStepIds?.includes(id))))throw new TypeError('Invalid teaching presentation');
+        const confirmedStepIds=presentation.teachingStepIds.map(id=>canonicalTeachingStepId(plan,id));
         const covered=new Set(plan.steps.filter(step=>confirmedStepIds.includes(step.id)).flatMap(step=>step.introducedObjectiveIds));
         if(presentation.objectiveIds.length!==covered.size||!presentation.objectiveIds.every(id=>covered.has(id)))throw new TypeError('Invalid teaching coverage');
       }
@@ -284,7 +301,7 @@ export function decodeSession(value: unknown): Session {
       pausedIds.add(checkpoint.lessonId);
     }
   }
-  const session=value as Session;
+  const session=s as Session;
   registerAttemptRoot(session.attempts);
   return session;
 }
