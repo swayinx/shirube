@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d07.l11",
+  "lessonContent": {
+    "intro": "Escucha las palabras clave y explica en español qué debe hacer la persona.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d07.listening-counter-service",
+      "form": "Escucha de una petición y una respuesta en un mostrador",
+      "reading": "しょるい じゅうしょ まどぐち あんない",
+      "meaning": "Recupera una solicitud cortés y la acción que se realiza en un servicio.",
+      "context": "Escucha quién hace la petición, qué dato o acción menciona y qué respuesta ofrece el personal.",
+      "source": "temario-02-n5-n4.md#N4-24",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d07.listening-counter-service.guided",
+      "itemId": "pat.n4.d07.listening-counter-service",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d07.listening-counter-service.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la acción que pide el personal.",
+      "stimulus": "この書類に住所を書く",
+      "acceptedAnswers": [
+        "このしょるいにじゅうしょをかいてください。"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d07.listening-counter-service.independent.1",
+      "itemId": "pat.n4.d07.listening-counter-service",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d07.listening-counter-service.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Pide cortésmente que confirmen la hora de la cita.",
+      "stimulus": "予約の時間 / 確認する",
+      "acceptedAnswers": [
+        "よやくのじかんをかくにんしていただけませんか。"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d07.listening-counter-service.independent.2",
+      "itemId": "pat.n4.d07.listening-counter-service",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d07.listening-counter-service.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe dónde debe esperar la persona.",
+      "stimulus": "受付 / 少し待つ",
+      "acceptedAnswers": [
+        "うけつけですこしおまちください。"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d07.listening-counter-service.listening.example.ex.pat.n4.d07.listening-counter-service.1",
+      "itemId": "pat.n4.d07.listening-counter-service",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d07.listening-counter-service.listening-comprehension",
+      "audioRef": "audio.n4.d07.example.pattern.listening-counter.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "¿Podría escribir su dirección en este formulario?"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d07.listening-counter-service.listening.example.ex.pat.n4.d07.listening-counter-service.2",
+      "itemId": "pat.n4.d07.listening-counter-service",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d07.listening-counter-service.listening-comprehension",
+      "audioRef": "audio.n4.d07.example.pattern.listening-counter.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Le orientaré; espere un momento en recepción, por favor."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d07.listening-counter-service.listening.example.ex.pat.n4.d07.listening-counter-service.3",
+      "itemId": "pat.n4.d07.listening-counter-service",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d07.listening-counter-service.listening-comprehension",
+      "audioRef": "audio.n4.d07.example.pattern.listening-counter.3",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Escriba su nombre en el formulario."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d07.listening-counter-service.written-structure-retrieval",
+      "itemId": "pat.n4.d07.listening-counter-service",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d07.integrated-reading-service.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d07.integrated-reading-service antes de pat.n4.d07.listening-counter-service."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d07.listening-counter-service.listening-comprehension",
+      "itemId": "pat.n4.d07.listening-counter-service",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d07.listening-counter-service.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de Escucha de una petición y una respuesta en un mostrador antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d07.l11",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.70003ee5a1b7",
+        "title": "temario-02-n5-n4.md#N4-24",
+        "url": "temario-02-n5-n4.md#N4-24",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d07.listening-counter-service; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d07.l11.grammar.pat.n4.d07.listening-counter-service",
+        "kind": "explanation",
+        "title": "Escucha de una petición y una respuesta en un mostrador",
+        "paragraphs": [
+          "La petición puede usar una forma deferente; identifica primero la acción solicitada.",
+          "La respuesta del personal aclara dónde o cuándo se completa la gestión.",
+          "Cada tarea se responde por escrito desde el audio; la transcripción no se muestra antes de enviar."
+        ],
+        "itemIds": [
+          "pat.n4.d07.listening-counter-service"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d07.listening-counter-service.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d07.listening-counter-service.1",
+            "itemId": "pat.n4.d07.listening-counter-service",
+            "context": "こちらの書類に住所を書いていただけませんか。",
+            "note": "¿Podría escribir su dirección en este formulario?",
+            "segments": [
+              "こちらの書類に住所を書いていただけませんか。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d07.listening-counter-service.2",
+            "itemId": "pat.n4.d07.listening-counter-service",
+            "context": "ご案内しますので、受付で少しお待ちください。",
+            "note": "Le orientaré; espere un momento en recepción, por favor.",
+            "segments": [
+              "ご案内しますので、受付で少しお待ちください。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d07.listening-counter-service.3",
+            "itemId": "pat.n4.d07.listening-counter-service",
+            "context": "申込書に名前を書いてください。",
+            "note": "Escriba su nombre en el formulario.",
+            "segments": [
+              "申込書に名前を書いてください。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

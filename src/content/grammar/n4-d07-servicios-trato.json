@@ -1,0 +1,780 @@
+{
+  "schema": 1,
+  "domainId": "n4-d07-servicios-trato",
+  "level": "N4",
+  "unitId": "ud.n4.d07.servicios-trato",
+  "patterns": [
+    {
+      "id": "pat.n4.d07.honorific-verbs",
+      "lessonId": "batch.n4.d07.l02",
+      "editorialIds": [
+        "N4.21.3",
+        "N4.21.6"
+      ],
+      "pattern": "Verbos honoríficos frecuentes: いらっしゃる・おっしゃる・なさる",
+      "reading": "いらっしゃる おっしゃる なさる",
+      "functionEs": "Permite reconocer que el hablante eleva la acción de la persona referida en una interacción de servicio.",
+      "structure": "Se reconocen por el sujeto y el contexto; este lote no exige producir un paradigma honorífico completo.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d03.giving-receiving"
+      ],
+      "explanationEs": [
+        "Relaciona el verbo con quien realiza la acción, no con quien habla.",
+        "Reconoce las fórmulas frecuentes en atención sin inferir jerarquías fuera de la situación."
+      ],
+      "contrastNoteEs": "Reconocimiento funcional N4; el uso productivo sistemático y la elección contextual amplia se amplían desde N3.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d07.honorific-verbs.1",
+          "ja": "先生はもういらっしゃいました。",
+          "reading": "せんせいはもういらっしゃいました。",
+          "segments": [
+            "先生はもういらっしゃいました。"
+          ],
+          "es": "El profesor ya llegó."
+        },
+        {
+          "id": "ex.pat.n4.d07.honorific-verbs.2",
+          "ja": "店長は何とおっしゃいましたか。",
+          "reading": "てんちょうはなんとおっしゃいましたか。",
+          "segments": [
+            "店長は何とおっしゃいましたか。"
+          ],
+          "es": "¿Qué dijo el encargado?"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d07.honorific-verbs.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Quién llegó ya, según la primera oración?",
+          "stimulus": "先生が来ました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "El profesor.",
+            "El profesor ya llegó."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d07.honorific-verbs.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Explica en español a quién se refiere el verbo honorífico de esta oración.",
+          "stimulus": "部長はもういらっしゃいました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Al jefe de departamento.",
+            "A la persona mencionada con respeto."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d07.honorific-verbs.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué información solicita la segunda oración?",
+          "stimulus": "店長は何とおっしゃいましたか。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Qué dijo el encargado.",
+            "Lo que dijo el encargado."
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-21",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y alcance de registro pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n4.d07.humble-verbs",
+      "lessonId": "batch.n4.d07.l03",
+      "editorialIds": [
+        "N4.21.4",
+        "N4.21.5"
+      ],
+      "pattern": "Verbos humildes frecuentes: 申す・伺う・いただく",
+      "reading": "もうす うかがう いただく",
+      "functionEs": "Permite reconocer formas humildes con las que el hablante habla de sus propias acciones ante otra persona.",
+      "structure": "申す corresponde a 言う; 伺う puede expresar preguntar o visitar; いただく aparece en fórmulas de recibir o comer/beber.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d03.receiving"
+      ],
+      "explanationEs": [
+        "La forma humilde describe la acción del hablante o de su grupo en una interacción.",
+        "El contexto aclara si 伺う se refiere a una consulta o una visita."
+      ],
+      "contrastNoteEs": "Se trabajan el reconocimiento y algunas fórmulas fijas; no se pide escoger libremente todo el registro social.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d07.humble-verbs.1",
+          "ja": "山田と申します。",
+          "reading": "やまだともうします。",
+          "segments": [
+            "山田と申します。"
+          ],
+          "es": "Me llamo Yamada."
+        },
+        {
+          "id": "ex.pat.n4.d07.humble-verbs.2",
+          "ja": "明日、病院に伺います。",
+          "reading": "あした、びょういんにうかがいます。",
+          "segments": [
+            "明日、病院に伺います。"
+          ],
+          "es": "Mañana iré al hospital."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d07.humble-verbs.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Cómo se presenta el hablante?",
+          "stimulus": "山田と申します。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Dice que se llama Yamada.",
+            "Se presenta como Yamada."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d07.humble-verbs.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Quién irá al hospital mañana?",
+          "stimulus": "明日、病院に伺います。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "El hablante.",
+            "La persona que habla."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d07.humble-verbs.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Explica en español qué expresa 申す en esta presentación.",
+          "stimulus": "山田と申します。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Una presentación humilde del propio hablante.",
+            "El hablante dice su nombre con humildad."
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-21",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y alcance de registro pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n4.d07.benefactive-receiving",
+      "lessonId": "batch.n4.d07.l05",
+      "editorialIds": [
+        "N4.22.1",
+        "N4.22.2",
+        "N4.22.3"
+      ],
+      "pattern": "Vてくれる／Vてもらう: favor desde la perspectiva de quien lo recibe",
+      "reading": "てくれる てもらう",
+      "functionEs": "Expresa que alguien realiza una acción favorable para el hablante o que el hablante recibe ese favor.",
+      "structure": "Agente が + receptor に + Vてくれる; receptor は + agente に + Vてもらう. Se mantiene quién recibe el beneficio.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d03.te-kureru-morau"
+      ],
+      "explanationEs": [
+        "Con てくれる se destaca a quien hace el favor.",
+        "Con てもらう se destaca a quien lo recibe y, a menudo, pidió la acción."
+      ],
+      "contrastNoteEs": "Continúa el patrón N4 de dar/recibir; la relación social limita ofrecer favores no solicitados a superiores o desconocidos.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d07.benefactive-receiving.1",
+          "ja": "同僚が書類を見てくれました。",
+          "reading": "どうりょうがしょるいをみてくれました。",
+          "segments": [
+            "同僚が書類を見てくれました。"
+          ],
+          "es": "Un compañero revisó los documentos por mí."
+        },
+        {
+          "id": "ex.pat.n4.d07.benefactive-receiving.2",
+          "ja": "係の人に駅まで案内してもらいました。",
+          "reading": "かかりのひとにえきまであんないしてもらいました。",
+          "segments": [
+            "係の人に駅まで案内してもらいました。"
+          ],
+          "es": "Recibí ayuda de un empleado que me orientó hasta la estación."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d07.benefactive-receiving.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que el compañero revisó los documentos por mí.",
+          "stimulus": "同僚 / 書類を見る",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "どうりょうがしょるいをみてくれました。"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d07.benefactive-receiving.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que recibí ayuda para completar el formulario.",
+          "stimulus": "係の人 / 申込書を書く / 私",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かかりのひとにもうしこみしょをかいてもらいました。"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d07.benefactive-receiving.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que mi familia me avisó del cambio de horario.",
+          "stimulus": "家族 / 時間の変更を知らせる",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かぞくがじかんのへんこうをしらせてくれました。"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-22",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y alcance de registro pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n4.d07.honorific-benefactive",
+      "lessonId": "batch.n4.d07.l06",
+      "editorialIds": [
+        "N4.22.3",
+        "N4.22.4",
+        "N4.22.5"
+      ],
+      "pattern": "Vてくださる／Vていただく: favor en una relación de trato",
+      "reading": "てくださる ていただく",
+      "functionEs": "Reconoce una acción favorable expresada con deferencia hacia quien la realiza o hacia quien la recibe.",
+      "structure": "Vてくださる eleva a quien hace el favor; Vていただく expresa que el hablante recibe el favor. さしあげる se reconoce como forma de dar hacia otra persona.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d07.benefactive-receiving"
+      ],
+      "explanationEs": [
+        "Estas formas aparecen en agradecimientos, solicitudes y atención de servicios.",
+        "Una petición deferente puede ser adecuada con un desconocido; ofrecer un favor no solicitado a un superior puede resultar impropio."
+      ],
+      "contrastNoteEs": "Introducción y reconocimiento N4; la jerarquía relacional y la conjugación productiva completa se amplían desde N3.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d07.honorific-benefactive.1",
+          "ja": "受付の方が住所を確認してくださいました。",
+          "reading": "うけつけのかたがじゅうしょをかくにんしてくださいました。",
+          "segments": [
+            "受付の方が住所を確認してくださいました。"
+          ],
+          "es": "La persona de recepción tuvo la amabilidad de confirmar la dirección."
+        },
+        {
+          "id": "ex.pat.n4.d07.honorific-benefactive.2",
+          "ja": "係の方に駅まで案内していただきました。",
+          "reading": "かかりのかたにえきまであんないしていただきました。",
+          "segments": [
+            "係の方に駅まで案内していただきました。"
+          ],
+          "es": "Recibí la atención de una persona que me orientó hasta la estación."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d07.honorific-benefactive.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Quién realizó la acción favorable en la primera oración?",
+          "stimulus": "受付の方が住所を確認してくださいました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "La persona de recepción.",
+            "El personal de recepción."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d07.honorific-benefactive.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe una petición cortés para que confirmen la hora de la cita.",
+          "stimulus": "予約の時間を確認する / ていただく",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "よやくのじかんをかくにんしていただけませんか。"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d07.honorific-benefactive.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Explica quién recibe el favor en la segunda oración.",
+          "stimulus": "係の方に駅まで案内していただきました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "El hablante.",
+            "La persona que habla recibió ayuda."
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-22",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y alcance de registro pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n4.d07.honorific-constructions",
+      "lessonId": "batch.n4.d07.l07",
+      "editorialIds": [
+        "N4.21.5",
+        "N4.22.5",
+        "N4.21.6"
+      ],
+      "pattern": "お／ご～になる・する: reconocimiento de construcciones frecuentes",
+      "reading": "お ご になる する",
+      "functionEs": "Reconoce construcciones honoríficas y humildes frecuentes en avisos y atención al público.",
+      "structure": "お + raíz verbal + になる expresa respeto; お／ご + raíz + する puede expresar la acción propia con deferencia. El lote no exige producirlas libremente.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d07.honorific-verbs",
+        "pat.n4.d07.humble-verbs"
+      ],
+      "explanationEs": [
+        "Compara la persona a quien se atribuye la acción con quien habla.",
+        "Algunas combinaciones son fijas o irregulares; se aprenden por expresiones frecuentes."
+      ],
+      "contrastNoteEs": "Introducción de formas frecuentes N4. La selección libre de registro y el paradigma productivo se reservan para ampliación N3+.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d07.honorific-constructions.1",
+          "ja": "先生はもうお帰りになりました。",
+          "reading": "せんせいはもうおかえりになりました。",
+          "segments": [
+            "先生はもうお帰りになりました。"
+          ],
+          "es": "El profesor ya regresó."
+        },
+        {
+          "id": "ex.pat.n4.d07.honorific-constructions.2",
+          "ja": "後ほどこちらからご連絡します。",
+          "reading": "のちほどこちらからごれんらくします。",
+          "segments": [
+            "後ほどこちらからご連絡します。"
+          ],
+          "es": "Nos comunicaremos con usted más tarde."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d07.honorific-constructions.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿De quién habla la primera oración?",
+          "stimulus": "先生はもうお帰りになりました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Del profesor.",
+            "La persona mencionada con respeto."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d07.honorific-constructions.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Quién se comunicará más tarde, según la segunda oración?",
+          "stimulus": "後ほどこちらからご連絡します。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Quien habla o su organización.",
+            "La persona que ofrece el servicio."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d07.honorific-constructions.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Explica en español qué registro expresa ご連絡します en esta situación.",
+          "stimulus": "後ほどこちらからご連絡します。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Una forma humilde de hablar de la acción propia.",
+            "Deferencia de quien ofrece el servicio."
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-21",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y alcance de registro pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n4.d07.integrated-reading-service",
+      "lessonId": "batch.n4.d07.l10",
+      "editorialIds": [
+        "N4.21.2",
+        "N4.21.5",
+        "N4.23.4",
+        "N4.24.2",
+        "N4.24.5"
+      ],
+      "pattern": "Lectura funcional de una gestión y sus fórmulas de trato",
+      "reading": "うけつけ しょるい じゅうしょ てつづき",
+      "functionEs": "Integra información escrita, vocabulario de servicio y fórmulas de trato para reconstruir una gestión cotidiana.",
+      "structure": "Localiza la solicitud, los datos requeridos y la respuesta; usa las fórmulas para identificar el rol de cada persona.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d07.honorific-constructions",
+        "pat.n4.d07.honorific-benefactive"
+      ],
+      "explanationEs": [
+        "El propósito de una gestión se reconstruye uniendo la petición y la confirmación.",
+        "El registro ayuda a identificar quién presta el servicio y quién lo recibe."
+      ],
+      "contrastNoteEs": "La lectura comprueba información concreta del texto; no certifica conocimiento profesional ni dominio productivo del keigo.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d07.integrated-reading-service.1",
+          "ja": "受付で住所を確認し、必要な書類を出しました。",
+          "reading": "うけつけでじゅうしょをかくにんし、ひつようなしょるいをだしました。",
+          "segments": [
+            "受付で住所を確認し、必要な書類を出しました。"
+          ],
+          "es": "Confirmé la dirección en recepción y entregué los documentos necesarios."
+        },
+        {
+          "id": "ex.pat.n4.d07.integrated-reading-service.2",
+          "ja": "係の方が手続きを説明してくださいました。",
+          "reading": "かかりのかたがてつづきをせつめいしてくださいました。",
+          "segments": [
+            "係の方が手続きを説明してくださいました。"
+          ],
+          "es": "El empleado tuvo la amabilidad de explicar el trámite."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d07.integrated-reading-service.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué documentos entregó la persona?",
+          "stimulus": "必要な書類を出しました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "Los documentos necesarios.",
+            "La documentación requerida."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d07.integrated-reading-service.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "¿Qué explicó el empleado?",
+          "stimulus": "係の方が手続きを説明してくださいました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "El trámite.",
+            "El procedimiento."
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d07.integrated-reading-service.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Explica qué dato se confirmó antes de entregar los documentos.",
+          "stimulus": "受付で住所を確認し、必要な書類を出しました。",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "La dirección.",
+            "El domicilio."
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-24",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y alcance de registro pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n4.d07.listening-counter-service",
+      "lessonId": "batch.n4.d07.l11",
+      "editorialIds": [
+        "N4.21.1",
+        "N4.22.2",
+        "N4.23.4",
+        "N4.24.1",
+        "N4.24.6"
+      ],
+      "pattern": "Escucha de una petición y una respuesta en un mostrador",
+      "reading": "しょるい じゅうしょ まどぐち あんない",
+      "functionEs": "Recupera una solicitud cortés y la acción que se realiza en un servicio.",
+      "structure": "Escucha quién hace la petición, qué dato o acción menciona y qué respuesta ofrece el personal.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d07.integrated-reading-service"
+      ],
+      "explanationEs": [
+        "La petición puede usar una forma deferente; identifica primero la acción solicitada.",
+        "La respuesta del personal aclara dónde o cuándo se completa la gestión."
+      ],
+      "contrastNoteEs": "Cada tarea se responde por escrito desde el audio; la transcripción no se muestra antes de enviar.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d07.listening-counter-service.1",
+          "ja": "こちらの書類に住所を書いていただけませんか。",
+          "reading": "こちらのしょるいにじゅうしょをかいていただけませんか。",
+          "segments": [
+            "こちらの書類に住所を書いていただけませんか。"
+          ],
+          "es": "¿Podría escribir su dirección en este formulario?",
+          "audioRef": "audio.n4.d07.example.pattern.listening-counter.1"
+        },
+        {
+          "id": "ex.pat.n4.d07.listening-counter-service.2",
+          "ja": "ご案内しますので、受付で少しお待ちください。",
+          "reading": "ごあんないしますので、うけつけですこしおまちください。",
+          "segments": [
+            "ご案内しますので、受付で少しお待ちください。"
+          ],
+          "es": "Le orientaré; espere un momento en recepción, por favor.",
+          "audioRef": "audio.n4.d07.example.pattern.listening-counter.2"
+        },
+        {
+          "id": "ex.pat.n4.d07.listening-counter-service.3",
+          "ja": "申込書に名前を書いてください。",
+          "reading": "もうしこみしょになまえをかいてください。",
+          "segments": [
+            "申込書に名前を書いてください。"
+          ],
+          "es": "Escriba su nombre en el formulario.",
+          "audioRef": "audio.n4.d07.example.pattern.listening-counter.3"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d07.listening-counter-service.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe la acción que pide el personal.",
+          "stimulus": "この書類に住所を書く",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このしょるいにじゅうしょをかいてください。"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d07.listening-counter-service.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pide cortésmente que confirmen la hora de la cita.",
+          "stimulus": "予約の時間 / 確認する",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "よやくのじかんをかくにんしていただけませんか。"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d07.listening-counter-service.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe dónde debe esperar la persona.",
+          "stimulus": "受付 / 少し待つ",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "うけつけですこしおまちください。"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-24",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y alcance de registro pendientes de revisión lingüística y didáctica humana."
+      }
+    }
+  ]
+}
