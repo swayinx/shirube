@@ -12,6 +12,10 @@ const levelOption = process.argv.indexOf('--level');
 const requestedLevel = levelOption < 0 ? undefined : process.argv[levelOption + 1];
 if (levelOption >= 0 && (!requestedLevel || !levels.includes(requestedLevel))) throw new Error('--level requiere F, N5, N4, N3, N2 o N1.');
 const maxLevelIndex = requestedLevel === undefined ? levels.length - 1 : levels.indexOf(requestedLevel);
+const levelIndexFor = lesson => {
+  const match = /^(F|N[1-5])\./u.exec(lesson.reference);
+  return match ? levels.indexOf(match[1]) : -1;
+};
 
 try {
   const [catalog, eligibility, sessionApi, payloadApi, teachingIndex, media, texts] = await Promise.all([
@@ -26,18 +30,17 @@ try {
   const lessonById = new Map(catalog.lessons.map(lesson => [lesson.id, lesson]));
   const route = catalog.learningPathLessonIds
     .map(id => lessonById.get(id))
-    .filter(lesson => {
-      if (!lesson || lesson.review) return false;
-      const match = /^(F|N[1-5])\./u.exec(lesson.reference);
-      return match !== null && levels.indexOf(match[1]) <= maxLevelIndex;
-    });
+    .filter(lesson => lesson && !lesson.review && levelIndexFor(lesson) >= 0 && levelIndexFor(lesson) <= maxLevelIndex);
   assert.ok(route.length > 0, `${requestedLevel ? `F–${requestedLevel}` : 'All published levels'} preview route is empty.`);
+  const previousRoute = requestedLevel ? route.filter(lesson => levelIndexFor(lesson) < maxLevelIndex) : [];
+  const requestedRoute = requestedLevel ? route.filter(lesson => levelIndexFor(lesson) === maxLevelIndex) : [];
 
   const access = { access: 'preview' };
   let state = sessionApi.freshSession();
   let taskCount = 0;
   let openResponseCount = 0;
   let skippedPlannedAudioCount = 0;
+  let priorSnapshot;
   const remaining = new Set(route.map(lesson => lesson.id));
   const plannedAudioHold = (task, result) => {
     if (result.missingPrerequisites.length) return false;
@@ -54,6 +57,20 @@ try {
     return result.eligible || plannedAudioHold(task, result);
   });
   while (remaining.size) {
+    if (!priorSnapshot && previousRoute.length && requestedRoute.length && previousRoute.every(lesson => !remaining.has(lesson.id))) {
+      assert.ok(previousRoute.every(lesson => state.completed.includes(lesson.id)), `El snapshot previo a ${requestedLevel} solo se crea tras completar todos sus niveles anteriores.`);
+      assert.equal(state.phase, 'complete', `El snapshot previo a ${requestedLevel} debe partir del cierre de una lección.`);
+      const snapshot = sessionApi.decodeSession(structuredClone(state));
+      assert.ok(previousRoute.every(lesson => snapshot.completed.includes(lesson.id)), `El snapshot previo a ${requestedLevel} conserva las lecciones completadas.`);
+      const snapshotIntroductions = new Set(eligibility.learningFacts(snapshot).introduced.map(fact => fact.objectiveId));
+      const previousObjectiveIds = new Set(previousRoute.flatMap(lesson => lesson.introducedObjectiveIds));
+      assert.ok([...previousObjectiveIds].every(id => snapshotIntroductions.has(id)), `El snapshot previo a ${requestedLevel} conserva los objetivos presentados.`);
+      state = snapshot;
+      priorSnapshot = {
+        levels: levels.filter(level => previousRoute.some(lesson => levels[levelIndexFor(lesson)] === level)),
+        lessons: previousRoute.length,
+      };
+    }
     const lesson = route.find(candidate => remaining.has(candidate.id) && canSimulateLesson(candidate, state, access));
     if (!lesson) {
       const blocked = route.find(candidate => remaining.has(candidate.id));
@@ -117,8 +134,12 @@ try {
     assert.equal(state.phase, 'complete', `${lesson.id} did not complete after its tasks.`);
     assert.ok(state.completed.includes(lesson.id), `${lesson.id} was not recorded as completed.`);
   }
+  if (previousRoute.length && requestedRoute.length) assert.ok(priorSnapshot, `No se construyó el snapshot sintético previo a ${requestedLevel}.`);
 
-  process.stdout.write(`Fixture sintético; F–${requestedLevel ?? 'N1'} preview: ${route.length} lecciones, ${taskCount - openResponseCount} respuestas cerradas correctas, ${openResponseCount} respuestas abiertas enviadas sin calificación automática, ${skippedPlannedAudioCount} tareas omitidas porque cada clip sigue planned con motivo individual, 0 bloqueos sin motivo. No representa uso ni revisión humana.\n`);
+  const snapshotSummary = priorSnapshot
+    ? ` Snapshot sintético antes de ${requestedLevel}: niveles ${priorSnapshot.levels.join(', ')} completados, ${priorSnapshot.lessons} lecciones, Session v1 validada.`
+    : '';
+  process.stdout.write(`Fixture sintético; F–${requestedLevel ?? 'N1'} preview: ${route.length} lecciones, ${taskCount - openResponseCount} respuestas cerradas correctas, ${openResponseCount} respuestas abiertas enviadas sin calificación automática, ${skippedPlannedAudioCount} tareas omitidas porque cada clip sigue planned con motivo individual, 0 bloqueos sin motivo.${snapshotSummary} No representa uso ni revisión humana.\n`);
 } finally {
   await server.close();
 }
