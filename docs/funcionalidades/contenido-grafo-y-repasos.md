@@ -441,6 +441,32 @@ y no hay revisión humana. `build:ui`, muestra de navegador N4 y build raíz se
 reservan para el cierre G3; las portadas continúan pendientes para G8. Sigue
 D09. [Alcance N4](../plan-maestro/alcance-n4.md) · [estado](../estado-actual.md).
 
+### Lote G3 N4 D09: cambios, nominalización y referencias indefinidas (2026-10-20)
+
+Las tablas [léxica](../../src/content/lexicon/n4-d09-cambio-nominalizacion-preguntas.json),
+[gramatical](../../src/content/grammar/n4-d09-cambio-nominalizacion-preguntas.json)
+y de [textos](../../src/content/texts/n4-d09-cambio-nominalizacion-preguntas.json)
+contienen 62/62 lemas distintos del pool N4, 7 patrones, una lectura y tres
+referencias auditivas independientes. N4.27.1–N4.30.7 (27 IDs) enlazan la unidad
+como `partial-in-demo`. Las formas de los lemas exponen 61 kanji distintos, 26
+nuevos frente a D01–D08; esto no acredita dominio.
+
+**Contrato y consumidores.** Se mantienen `schema: 1`, IDs estables, procedencia
+JMdict/licencia CC-BY-SA-4.0 y ejemplos originales; tablas `validado`, revisión
+humana `draft`. Las tablas generan 11 payloads, runtime de texto, planes,
+tareas auditivas, medios y shards para catálogo, elegibilidad, UI y simulador.
+No cambia Session v1 ni se migran intentos.
+
+**Modificación y comprobaciones.** Se editaron las tres tablas y 27 disposiciones;
+se generaron sus proyecciones y se volvió a generar `teaching-runtime` tras
+`generate:audio`. Pasaron `validate-content-batches --domain`, `metrics`,
+`check:global-course`, `generate:audio --check`, `check:n4-catalog-metadata`,
+`build:ui` y el simulador sintético F→N4 (318 lecciones, 0 bloqueos sin motivo).
+Chromium mostró las cinco primeras lecciones con el gate de borrador y
+prerrequisitos intacto, sin registrar respuestas. VOICEVOX no responde: los
+tres clips D09 siguen `planned`; revisión humana pendiente. G3 continúa abierto;
+sigue D10. [Alcance N4](../plan-maestro/alcance-n4.md) · [estado](../estado-actual.md).
+
 ## Diseño recomendado para Shirube
 
 Separar cuatro capas relacionadas por IDs, sin deducir una de otra:

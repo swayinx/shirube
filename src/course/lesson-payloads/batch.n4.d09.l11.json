@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d09.l11",
+  "lessonContent": {
+    "intro": "Responde por escrito en español a tres oraciones escuchadas sin ver su transcripción.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d09.indefinites-listening",
+      "form": "Indefinidos con か／も／でも",
+      "reading": "なにか・なにも・だれでも",
+      "meaning": "Expresa referencias indefinidas y su alcance según la partícula y la polaridad.",
+      "context": "interrogativo + か: algo/alguien; interrogativo + も con negación: nada/nadie; interrogativo + でも: cualquiera.",
+      "source": "temario-02-n5-n4.md#N4-27",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d09.indefinites-listening.guided",
+      "itemId": "pat.n4.d09.indefinites-listening",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d09.indefinites-listening.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué pregunta el hablante?",
+      "stimulus": "なにかききたいことがありますか。",
+      "acceptedAnswers": [
+        "Si hay algo que quieras preguntar."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d09.indefinites-listening.independent.1",
+      "itemId": "pat.n4.d09.indefinites-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d09.indefinites-listening.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué invita a hacer?",
+      "stimulus": "わからないことはなんでもきいてください。",
+      "acceptedAnswers": [
+        "Preguntar cualquier cosa que no entiendas."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d09.indefinites-listening.independent.2",
+      "itemId": "pat.n4.d09.indefinites-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d09.indefinites-listening.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Quién fue ayer?",
+      "stimulus": "きのうはだれもきませんでした。",
+      "acceptedAnswers": [
+        "Nadie."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d09.indefinites-listening.listening.example.ex.pat.n4.d09.indefinites-listening.1",
+      "itemId": "pat.n4.d09.indefinites-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d09.indefinites-listening.listening-comprehension",
+      "audioRef": "audio.n4.d09.example.pattern.indefinites.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "¿Hay algo que quieras preguntar?"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d09.indefinites-listening.listening.example.ex.pat.n4.d09.indefinites-listening.2",
+      "itemId": "pat.n4.d09.indefinites-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d09.indefinites-listening.listening-comprehension",
+      "audioRef": "audio.n4.d09.example.pattern.indefinites.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Pregunta cualquier cosa que no entiendas."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d09.indefinites-listening.listening.example.ex.pat.n4.d09.indefinites-listening.3",
+      "itemId": "pat.n4.d09.indefinites-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d09.indefinites-listening.listening-comprehension",
+      "audioRef": "audio.n4.d09.example.pattern.indefinites.3",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Ayer no vino nadie."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d09.indefinites-listening.written-structure-retrieval",
+      "itemId": "pat.n4.d09.indefinites-listening",
+      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d09.39.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d09.39 antes de pat.n4.d09.indefinites-listening."
+        },
+        {
+          "objectiveId": "obj.word.n4.d09.61.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d09.61 antes de pat.n4.d09.indefinites-listening."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d09.indefinites-listening.listening-comprehension",
+      "itemId": "pat.n4.d09.indefinites-listening",
+      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d09.indefinites-listening.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de Indefinidos con か／も／でも antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d09.l11",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.7babf619db7e",
+        "title": "temario-02-n5-n4.md#N4-27",
+        "url": "temario-02-n5-n4.md#N4-27",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d09.indefinites-listening; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d09.l11.grammar.pat.n4.d09.indefinites-listening",
+        "kind": "explanation",
+        "title": "Indefinidos con か／も／でも",
+        "paragraphs": [
+          "El significado cambia al combinarse con negación o afirmación.",
+          "でも puede expresar una opción abierta en una afirmación.",
+          "も no significa siempre lo mismo: la polaridad de la oración determina su lectura."
+        ],
+        "itemIds": [
+          "pat.n4.d09.indefinites-listening"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d09.indefinites-listening.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d09.indefinites-listening.1",
+            "itemId": "pat.n4.d09.indefinites-listening",
+            "context": "なにかききたいことがありますか。",
+            "note": "¿Hay algo que quieras preguntar?",
+            "segments": [
+              "なにかききたいことがありますか。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d09.indefinites-listening.2",
+            "itemId": "pat.n4.d09.indefinites-listening",
+            "context": "わからないことはなんでもきいてください。",
+            "note": "Pregunta cualquier cosa que no entiendas.",
+            "segments": [
+              "わからないことはなんでもきいてください。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d09.indefinites-listening.3",
+            "itemId": "pat.n4.d09.indefinites-listening",
+            "context": "きのうはだれもきませんでした。",
+            "note": "Ayer no vino nadie.",
+            "segments": [
+              "きのうはだれもきませんでした。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
