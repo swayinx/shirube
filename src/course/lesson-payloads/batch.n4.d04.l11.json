@@ -1,0 +1,253 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d04.l11",
+  "lessonContent": {
+    "intro": "Escucha primero las opciones y después recupera el criterio de elección.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d04.choice-listening",
+      "form": "AとBとどちらが好きですか／Bのほうが好きだと思います",
+      "reading": "えーとびーとどちらがすきですか びーのほうがすきだとおもいます",
+      "meaning": "Pregunta cuál de dos opciones se prefiere y permite justificar la opinión.",
+      "context": "AとBとどちら／どっちが + valoración; responder con la opción + のほうが y, si procede, ～と思います.",
+      "source": "temario-02-n5-n4.md#N4-12",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d04.choice-listening.guided",
+      "itemId": "pat.n4.d04.choice-listening",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d04.choice-listening.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Pregunta cuál de dos tipos de pintura prefiere la otra persona.",
+      "stimulus": "西洋の絵 / 東洋の絵",
+      "acceptedAnswers": [
+        "せいようととうようのえとどちらがすきですか"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d04.choice-listening.independent.1",
+      "itemId": "pat.n4.d04.choice-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d04.choice-listening.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Responde que prefieres la pintura oriental y explica que es tu opinión.",
+      "stimulus": "東洋の絵 + 好き + と思います",
+      "acceptedAnswers": [
+        "とうようのえのほうがすきだとおもいます"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d04.choice-listening.independent.2",
+      "itemId": "pat.n4.d04.choice-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d04.choice-listening.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe una pregunta informal que compare dos ciudades.",
+      "stimulus": "東京 / 京都 / どっち",
+      "acceptedAnswers": [
+        "とうきょうときょうととどっちがすき"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d04.choice-listening.listening.example.ex.pat.n4.d04.choice-listening.1",
+      "itemId": "pat.n4.d04.choice-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d04.choice-listening.listening-comprehension",
+      "audioRef": "audio.n4.d04.example.pattern.choice-listening.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "¿Qué pinturas te gustan más, las occidentales o las orientales?"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d04.choice-listening.listening.example.ex.pat.n4.d04.choice-listening.2",
+      "itemId": "pat.n4.d04.choice-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d04.choice-listening.listening-comprehension",
+      "audioRef": "audio.n4.d04.example.pattern.choice-listening.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Creo que prefiero las pinturas orientales."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d04.painting-choice.1",
+      "itemId": "pat.n4.d04.choice-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d04.choice-listening.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué tipo de pintura prefiere el guía?",
+      "acceptedAnswers": [
+        "la pintura oriental",
+        "pintura oriental"
+      ],
+      "textRef": "text.n4.d04.painting-choice",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d04.painting-choice.2",
+      "itemId": "pat.n4.d04.choice-listening",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d04.choice-listening.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué razón da para su preferencia?",
+      "acceptedAnswers": [
+        "los colores son bonitos y especiales",
+        "porque los colores son bonitos y especiales"
+      ],
+      "textRef": "text.n4.d04.painting-choice",
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d04.choice-listening.written-structure-retrieval",
+      "itemId": "pat.n4.d04.choice-listening",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d04.comparison.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d04.comparison antes de pat.n4.d04.choice-listening."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d04.choice-listening.listening-comprehension",
+      "itemId": "pat.n4.d04.choice-listening",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d04.choice-listening.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de AとBとどちらが好きですか／Bのほうが好きだと思います antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d04.l11",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.92a8a3cd0579",
+        "title": "temario-02-n5-n4.md#N4-12",
+        "url": "temario-02-n5-n4.md#N4-12",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d04.choice-listening; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d04.l11.grammar.pat.n4.d04.choice-listening",
+        "kind": "explanation",
+        "title": "AとBとどちらが好きですか／Bのほうが好きだと思います",
+        "paragraphs": [
+          "どちら es adecuado en un intercambio cortés; どっち es más informal.",
+          "La respuesta puede nombrar la opción y explicar el criterio con と思います.",
+          "La pregunta compara dos opciones; para tres o más opciones se usa el superlativo o se cambia la estructura."
+        ],
+        "itemIds": [
+          "pat.n4.d04.choice-listening"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d04.choice-listening.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d04.choice-listening.1",
+            "itemId": "pat.n4.d04.choice-listening",
+            "context": "西洋の絵と東洋の絵と、どちらが好きですか。",
+            "note": "¿Qué pinturas te gustan más, las occidentales o las orientales?",
+            "segments": [
+              "西洋の絵と東洋の絵と",
+              "どちらが好きですか。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d04.choice-listening.2",
+            "itemId": "pat.n4.d04.choice-listening",
+            "context": "私は東洋の絵のほうが好きだと思います。",
+            "note": "Creo que prefiero las pinturas orientales.",
+            "segments": [
+              "私は",
+              "東洋の絵のほうが好きだと思います。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

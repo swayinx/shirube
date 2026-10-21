@@ -1,0 +1,328 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d04.l10",
+  "lessonContent": {
+    "intro": "Lee cada pasaje y explica qué dato sustenta tu respuesta.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d04.relative-reading",
+      "form": "cláusula relativa + sustantivo + predicado principal",
+      "reading": "めいしをせつめいするぶん",
+      "meaning": "Recupera el referente omitido y distingue la cláusula descriptiva del predicado principal.",
+      "context": "La cláusula relativa precede al sustantivo; su sujeto puede marcarse con が y el predicado principal queda después del sustantivo.",
+      "source": "temario-02-n5-n4.md#N4-11",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d04.relative-reading.guided",
+      "itemId": "pat.n4.d04.relative-reading",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d04.relative-reading.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Identifica el referente de la cláusula relativa.",
+      "stimulus": "公園で見た小鳥は、港の近くにいました。",
+      "acceptedAnswers": [
+        "ことり",
+        "小鳥"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d04.relative-reading.independent.1",
+      "itemId": "pat.n4.d04.relative-reading",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d04.relative-reading.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe qué escribió el autor.",
+      "stimulus": "作者が書いた物語",
+      "acceptedAnswers": [
+        "ものがたり",
+        "un relato",
+        "una historia"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d04.relative-reading.independent.2",
+      "itemId": "pat.n4.d04.relative-reading",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d04.relative-reading.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Señala qué parte afirma dónde estaba el pajarito.",
+      "stimulus": "公園で見た小鳥は、港の近くにいました。",
+      "acceptedAnswers": [
+        "みなとのちかくにいました",
+        "cerca del puerto"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d04.story-bird.1",
+      "itemId": "pat.n4.d04.relative-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d04.relative-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Dónde estaba el pajarito que vio la persona?",
+      "stimulus": "こうえんで見た小鳥は、港の近くにいました。作者が書いた物語にも、小鳥が出てきます。短い話ですが、主人公の言葉ははっきりしています。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "港の近くにいました。",
+      "selfCheckCriteria": [
+        "Indica que estaba cerca del puerto.",
+        "Identifica al pajarito como referente.",
+        "No confunde el lugar con el parque."
+      ],
+      "textRef": "text.n4.d04.story-bird",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d04.story-bird.2",
+      "itemId": "pat.n4.d04.relative-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d04.relative-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué tienen en común el paseo y el relato del autor?",
+      "stimulus": "こうえんで見た小鳥は、港の近くにいました。作者が書いた物語にも、小鳥が出てきます。短い話ですが、主人公の言葉ははっきりしています。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "どちらにも小鳥が出てきます。",
+      "selfCheckCriteria": [
+        "Relaciona el paseo con el relato.",
+        "Menciona al pajarito como elemento común.",
+        "No atribuye al autor el paseo de la persona."
+      ],
+      "textRef": "text.n4.d04.story-bird",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d04.program-opinion.1",
+      "itemId": "pat.n4.d04.relative-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d04.relative-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué dos temas presenta el programa?",
+      "stimulus": "この番組は、町の文化をしょうかいします。それに、作者が話した習慣も説明します。説明は少し複雑ですが、例があるので、内容がよくわかります。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "町の文化と、作者が話した習慣です。",
+      "selfCheckCriteria": [
+        "Menciona la cultura de la ciudad.",
+        "Menciona la costumbre explicada por el autor.",
+        "No confunde los temas con el formato del programa."
+      ],
+      "textRef": "text.n4.d04.program-opinion",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d04.program-opinion.2",
+      "itemId": "pat.n4.d04.relative-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d04.relative-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Por qué se entiende bien el contenido aunque la explicación sea compleja?",
+      "stimulus": "この番組は、町の文化をしょうかいします。それに、作者が話した習慣も説明します。説明は少し複雑ですが、例があるので、内容がよくわかります。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "例があるからです。",
+      "selfCheckCriteria": [
+        "Señala que hay ejemplos.",
+        "Relaciona los ejemplos con la comprensión.",
+        "No afirma que la explicación sea sencilla."
+      ],
+      "textRef": "text.n4.d04.program-opinion",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d04.city-choice.1",
+      "itemId": "pat.n4.d04.relative-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d04.relative-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué ciudad es más grande?",
+      "stimulus": "東京と京都を比べると、東京のほうが大きいです。京都は東京より静かで、町の中心に古い建物が多いです。どちらも特別な町ですが、旅行の目的によって選び方が変わります。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "東京のほうが大きいです。",
+      "selfCheckCriteria": [
+        "Elige Tokio.",
+        "Usa el criterio del tamaño.",
+        "No confunde tamaño con tranquilidad."
+      ],
+      "textRef": "text.n4.d04.city-choice",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d04.city-choice.2",
+      "itemId": "pat.n4.d04.relative-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d04.relative-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué puede cambiar la forma de elegir una ciudad?",
+      "stimulus": "東京と京都を比べると、東京のほうが大きいです。京都は東京より静かで、町の中心に古い建物が多いです。どちらも特別な町ですが、旅行の目的によって選び方が変わります。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "旅行の目的です。",
+      "selfCheckCriteria": [
+        "Menciona el propósito del viaje.",
+        "Lo relaciona con la elección.",
+        "No afirma que una ciudad sea siempre mejor."
+      ],
+      "textRef": "text.n4.d04.city-choice",
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d04.relative-reading.written-structure-retrieval",
+      "itemId": "pat.n4.d04.relative-reading",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d04.relative-modifier.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d04.relative-modifier antes de pat.n4.d04.relative-reading."
+        },
+        {
+          "objectiveId": "obj.pat.n4.d04.adjective-link.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d04.adjective-link antes de pat.n4.d04.relative-reading."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d04.relative-reading.inferential-comprehension",
+      "itemId": "pat.n4.d04.relative-reading",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d04.relative-reading.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar cláusula relativa + sustantivo + predicado principal antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d04.l10",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.e0292c60ce31",
+        "title": "temario-02-n5-n4.md#N4-11",
+        "url": "temario-02-n5-n4.md#N4-11",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d04.relative-reading; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d04.l10.grammar.pat.n4.d04.relative-reading",
+        "kind": "explanation",
+        "title": "cláusula relativa + sustantivo + predicado principal",
+        "paragraphs": [
+          "Dentro de una relativa, が puede marcar el sujeto subordinado aunque la oración principal use は.",
+          "El referente omitido se recupera del sustantivo modificado y del contexto; el predicado final pertenece a la oración principal.",
+          "Una pausa o un predicado final no se atribuyen automáticamente a la relativa: identifica primero su sustantivo núcleo."
+        ],
+        "itemIds": [
+          "pat.n4.d04.relative-reading"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d04.relative-reading.written-structure-retrieval",
+          "obj.pat.n4.d04.relative-reading.inferential-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d04.relative-reading.1",
+            "itemId": "pat.n4.d04.relative-reading",
+            "context": "公園で見た小鳥は、港の近くにいました。",
+            "note": "El pajarito que vi en el parque estaba cerca del puerto.",
+            "segments": [
+              "公園で見た小鳥は",
+              "港の近くにいました。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d04.relative-reading.2",
+            "itemId": "pat.n4.d04.relative-reading",
+            "context": "作者が書いた物語は、特別な題名です。",
+            "note": "El relato que escribió el autor tiene un título especial.",
+            "segments": [
+              "作者が書いた物語は",
+              "特別な題名です。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}
