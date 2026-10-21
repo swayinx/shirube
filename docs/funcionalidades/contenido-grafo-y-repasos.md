@@ -675,6 +675,52 @@ escritura mixta de `消しゴム` y las 15 filas de kanji incompletas D01–D03.
 están `planned` con motivo. Contenido estructural `validado`, revisión humana
 `draft`.
 
+## Restauración de objetivos N4 ocultos por aliases D10-D12 (2026-10-21)
+
+Una comprobación de las salidas de `build-content-batches.mjs` comparó los
+objetivos `recognition` de cada fila N4 con los de su canónico N5. El proyector
+omite ítem y objetivos de toda fila con `reusesCanonicalItemId`; por tanto, una
+coincidencia de lema/lectura no es alias válido si la fila N4 añade reconocimiento
+de kanji.
+
+Se encontraron 58 aliases con objetivo de kanji N4 ausente del canónico: D07=21,
+D08=22, D09=6, D10=4 y D11=5. En este tramo se restauraron como ítems propios los
+nueve de D10–D11, conservando sus prerrequisitos canónicos N5. Tres patrones
+gramaticales ahora exigen el objetivo N4 pertinente:
+`pat.n4.d10.relative-time`→`word.n4.d10.16`,
+`pat.n4.d11.action-phase`→`word.n4.d11.03` y
+`pat.n4.d11.directional-change-listening`→`word.n4.d11.45`. Los 49 aliases
+restantes de D07–D09 siguen ocultando objetivos, aunque las 49 filas ya declaran
+el prerrequisito N5 y pueden restaurarse desde sus tablas sin inferir lecturas:
+
+- D07: `word.n4.d07.05`, `.08`, `.10`, `.11`, `.12`, `.17`, `.20`, `.21`,
+  `.22`, `.24`, `.25`, `.27`, `.35`, `.38`, `.46`, `.49`, `.52`, `.58`, `.59`,
+  `.60`, `.61`.
+- D08: `word.n4.d08.03`, `.05`, `.07`, `.08`, `.09`, `.13`, `.14`, `.17`,
+  `.21`, `.25`, `.27`, `.28`, `.29`, `.30`, `.34`, `.37`, `.38`, `.42`, `.43`,
+  `.44`, `.47`, `.58`.
+- D09: `word.n4.d09.02`, `.22`, `.26`, `.29`, `.34`, `.52`.
+
+Los aliases de `子` (`word.n4.d11.33`) y `高校` (`word.n4.d12.23`) sí se
+conservan: las lecturas/objetivos de kanji coinciden con el canónico y sus
+traducciones aceptadas N4 se añadieron a las respuestas N5
+`word.n5.d03.ko`/`word.n5.d10.koukou`. Los dos aliases seguros D08
+`word.n4.d08.61` (`ずっと`) y `.62` (`もっと`) aún requieren transferir sus
+respuestas aceptadas al canónico; además, el POS de `word.n5.d12.g2.02.zutto`
+figura como `noun`, aunque su entrada JMdict `1006380` lo marca `&adv;`.
+`word.n4.d07.05` y `.27` también tienen diferencias de respuestas aceptadas,
+pero al restaurarlos como ítems propios estas respuestas permanecen en N4.
+
+La generación proyecta ahora 1.541 ítems, 4.431 objetivos y 246 lecciones;
+`metrics.mjs` registra 1.345 lemas globales y 685 lemas únicos N4. Validan los
+dominios D10–D12; pasan `check:content-batches`, `check:texts`, `check:n4`,
+`check:media` y `npm run build:ui` (con avisos de chunks grandes e import
+dinámico ineficaz). Simulación F→N4 con snapshot F/N5: 351 lecciones, 11.576
+respuestas cerradas, 96 abiertas sin calificación, 66 omisiones de audio
+`planned` con motivo y 0 bloqueos sin motivo. El snapshot previo valida Session
+v1 con 217 lecciones. `npm run build`, la muestra final de navegador y una nueva
+R-CONTENIDO ≤5 % siguen pendientes; no se abre G4.
+
 ## Diseño recomendado para Shirube
 
 Separar cuatro capas relacionadas por IDs, sin deducir una de otra:

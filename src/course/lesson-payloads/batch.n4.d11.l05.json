@@ -86,20 +86,21 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d11.33",
+      "id": "word.n5.d03.ko",
       "form": "子",
       "reading": "こ",
-      "meaning": "niño; niña; hijo",
+      "meaning": "niño o hijo",
       "meanings": [
         "niño",
         "niña",
-        "hijo"
+        "hijo",
+        "hija"
       ],
       "forms": [
         "こ"
       ],
-      "context": "Persona joven o descendiente, según el contexto.",
-      "source": "Candidato N4 OpenJLPT v0.3.0/JMdict NG #1307770; etiquetas ichi1, news1, nf01; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Sustantivo breve para un niño o hijo; 子供 aparece también en el curso.",
+      "source": "JMdict:1307770 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -672,135 +673,6 @@
       "stimulus": "妻は、週末に友達と出かけます。",
       "acceptedAnswers": [
         "つま"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d11.33.meaning.guided",
-      "itemId": "word.n4.d11.33",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d11.33.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 子 y escribe su significado.",
-      "stimulus": "子",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d11.33.meaning.isolated",
-      "itemId": "word.n4.d11.33",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d11.33.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 子.",
-      "stimulus": "子",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d11.33.meaning.context",
-      "itemId": "word.n4.d11.33",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d11.33.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "その子は、すぐに眠りました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d11.33.form.gloss",
-      "itemId": "word.n4.d11.33",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d11.33.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "niño; niña; hijo",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d11.33.form.context",
-      "itemId": "word.n4.d11.33",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d11.33.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "その子は、すぐに眠りました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d11.33.reading.guided",
-      "itemId": "word.n4.d11.33",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d11.33.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "子",
-      "acceptedAnswers": [
-        "こ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d11.33.reading.isolated",
-      "itemId": "word.n4.d11.33",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d11.33.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "子",
-      "acceptedAnswers": [
-        "こ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d11.33.reading.context",
-      "itemId": "word.n4.d11.33",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d11.33.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "その子は、すぐに眠りました。",
-      "acceptedAnswers": [
-        "こ"
       ],
       "payloadLoading": "deferred"
     },
@@ -1455,90 +1327,6 @@
       }
     },
     {
-      "id": "obj.word.n4.d11.33.lexical-meaning-retrieval",
-      "itemId": "word.n4.d11.33",
-      "unitId": "ud.n4.d11.habito-deseo-continuidad",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ko.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ko antes de word.n4.d11.33."
-        },
-        {
-          "objectiveId": "obj.word.n5.d03.ko.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d03.ko antes de word.n4.d11.33."
-        },
-        {
-          "objectiveId": "obj.word.n5.d02.sono.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d02.sono antes de word.n4.d11.33."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d11.33.written-form-production",
-      "itemId": "word.n4.d11.33",
-      "unitId": "ud.n4.d11.habito-deseo-continuidad",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d11.33.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 子 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d11.33.kana-structure-retrieval",
-      "itemId": "word.n4.d11.33",
-      "unitId": "ud.n4.d11.habito-deseo-continuidad",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ko.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ko antes de word.n4.d11.33."
-        },
-        {
-          "objectiveId": "obj.word.n5.d03.ko.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d03.ko antes de word.n4.d11.33."
-        },
-        {
-          "objectiveId": "obj.word.n5.d02.sono.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d02.sono antes de word.n4.d11.33."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
       "id": "obj.word.n4.d11.34.lexical-meaning-retrieval",
       "itemId": "word.n4.d11.34",
       "unitId": "ud.n4.d11.habito-deseo-continuidad",
@@ -1820,14 +1608,11 @@
           "Parte que crece desde el tronco o tallo de una planta."
         ],
         "itemIds": [
-          "word.n4.d11.33",
+          "word.n5.d03.ko",
           "word.n4.d11.34",
           "word.n4.d11.35"
         ],
         "introducedObjectiveIds": [
-          "obj.word.n4.d11.33.lexical-meaning-retrieval",
-          "obj.word.n4.d11.33.written-form-production",
-          "obj.word.n4.d11.33.kana-structure-retrieval",
           "obj.word.n4.d11.34.lexical-meaning-retrieval",
           "obj.word.n4.d11.34.written-form-production",
           "obj.word.n4.d11.34.kana-structure-retrieval",
@@ -1838,7 +1623,7 @@
         "examples": [
           {
             "id": "ex.word.n4.d11.33.1",
-            "itemId": "word.n4.d11.33",
+            "itemId": "word.n5.d03.ko",
             "context": "その子は、すぐに眠りました。",
             "note": "Ese niño se durmió enseguida.",
             "segments": [

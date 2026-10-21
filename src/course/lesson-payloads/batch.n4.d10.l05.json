@@ -69,7 +69,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d10.suugaku",
+      "id": "word.n4.d10.32",
       "form": "数学",
       "reading": "すうがく",
       "meaning": "matemáticas",
@@ -79,8 +79,8 @@
       "forms": [
         "すうがく"
       ],
-      "context": "Vocabulario de intereses, preferencias, estudio y actividades cotidianas; nivel asignado por ubicación curricular, no por una lista oficial JLPT.",
-      "source": "JMdict:1372980 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Asignatura y campo que permite calcular y comparar cantidades.",
+      "source": "Candidato N4 OpenJLPT v0.3.0/JMdict NG #1372980; etiquetas ichi1, news1, nf09; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -532,6 +532,135 @@
       "stimulus": "新しい発明を考えています。",
       "acceptedAnswers": [
         "はつめい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d10.32.meaning.guided",
+      "itemId": "word.n4.d10.32",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d10.32.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 数学 y escribe su significado.",
+      "stimulus": "数学",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d10.32.meaning.isolated",
+      "itemId": "word.n4.d10.32",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d10.32.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 数学.",
+      "stimulus": "数学",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d10.32.meaning.context",
+      "itemId": "word.n4.d10.32",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d10.32.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "数学の宿題を終わらせてから、休みます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d10.32.form.gloss",
+      "itemId": "word.n4.d10.32",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d10.32.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "matemáticas",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d10.32.form.context",
+      "itemId": "word.n4.d10.32",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d10.32.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "数学の宿題を終わらせてから、休みます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d10.32.reading.guided",
+      "itemId": "word.n4.d10.32",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d10.32.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "数学",
+      "acceptedAnswers": [
+        "すうがく"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d10.32.reading.isolated",
+      "itemId": "word.n4.d10.32",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d10.32.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "数学",
+      "acceptedAnswers": [
+        "すうがく"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d10.32.reading.context",
+      "itemId": "word.n4.d10.32",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d10.32.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "数学の宿題を終わらせてから、休みます。",
+      "acceptedAnswers": [
+        "すうがく"
       ],
       "payloadLoading": "deferred"
     },
@@ -1189,6 +1318,114 @@
       }
     },
     {
+      "id": "obj.word.n4.d10.32.lexical-meaning-retrieval",
+      "itemId": "word.n4.d10.32",
+      "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n4.d10.32."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d10.32."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n4.d10.32."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n4.d10.32."
+        },
+        {
+          "objectiveId": "obj.word.n5.d10.suugaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d10.suugaku antes de word.n4.d10.32."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d10.32.written-form-production",
+      "itemId": "word.n4.d10.32",
+      "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d10.32.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 数学 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d10.32.kana-structure-retrieval",
+      "itemId": "word.n4.d10.32",
+      "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n4.d10.32."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d10.32."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n4.d10.32."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n4.d10.32."
+        },
+        {
+          "objectiveId": "obj.word.n5.d10.suugaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d10.suugaku antes de word.n4.d10.32."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d10.33.lexical-meaning-retrieval",
       "itemId": "word.n4.d10.33",
       "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
@@ -1475,7 +1712,7 @@
           "word.n4.d10.29",
           "word.n4.d10.30",
           "word.n4.d10.31",
-          "word.n5.d10.suugaku"
+          "word.n4.d10.32"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d10.29.lexical-meaning-retrieval",
@@ -1486,7 +1723,10 @@
           "obj.word.n4.d10.30.kana-structure-retrieval",
           "obj.word.n4.d10.31.lexical-meaning-retrieval",
           "obj.word.n4.d10.31.written-form-production",
-          "obj.word.n4.d10.31.kana-structure-retrieval"
+          "obj.word.n4.d10.31.kana-structure-retrieval",
+          "obj.word.n4.d10.32.lexical-meaning-retrieval",
+          "obj.word.n4.d10.32.written-form-production",
+          "obj.word.n4.d10.32.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1524,7 +1764,7 @@
           },
           {
             "id": "ex.word.n4.d10.32.1",
-            "itemId": "word.n5.d10.suugaku",
+            "itemId": "word.n4.d10.32",
             "context": "数学の宿題を終わらせてから、休みます。",
             "note": "Descanso después de terminar la tarea de matemáticas.",
             "segments": [

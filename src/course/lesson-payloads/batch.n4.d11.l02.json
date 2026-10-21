@@ -66,7 +66,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d08.hoshi",
+      "id": "word.n4.d11.11",
       "form": "星",
       "reading": "ほし",
       "meaning": "estrella",
@@ -76,8 +76,8 @@
       "forms": [
         "ほし"
       ],
-      "context": "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-      "source": "JMdict:1376310 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Cuerpo celeste visible como punto luminoso en el cielo nocturno.",
+      "source": "Candidato N4 OpenJLPT v0.3.0/JMdict NG #1376310; etiquetas ichi1, news1, nf05; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -542,6 +542,135 @@
       "stimulus": "スーパーで食料品を買いました。",
       "acceptedAnswers": [
         "しょくりょうひん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.11.meaning.guided",
+      "itemId": "word.n4.d11.11",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d11.11.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 星 y escribe su significado.",
+      "stimulus": "星",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.11.meaning.isolated",
+      "itemId": "word.n4.d11.11",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.11.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 星.",
+      "stimulus": "星",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.11.meaning.context",
+      "itemId": "word.n4.d11.11",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.11.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "夜は、星がきれいに見えます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.11.form.gloss",
+      "itemId": "word.n4.d11.11",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.11.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "estrella",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.11.form.context",
+      "itemId": "word.n4.d11.11",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.11.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "夜は、星がきれいに見えます。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.11.reading.guided",
+      "itemId": "word.n4.d11.11",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d11.11.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "星",
+      "acceptedAnswers": [
+        "ほし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.11.reading.isolated",
+      "itemId": "word.n4.d11.11",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.11.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "星",
+      "acceptedAnswers": [
+        "ほし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.11.reading.context",
+      "itemId": "word.n4.d11.11",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.11.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "夜は、星がきれいに見えます。",
+      "acceptedAnswers": [
+        "ほし"
       ],
       "payloadLoading": "deferred"
     },
@@ -1289,6 +1418,90 @@
       }
     },
     {
+      "id": "obj.word.n4.d11.11.lexical-meaning-retrieval",
+      "itemId": "word.n4.d11.11",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de word.n4.d11.11."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d11.11."
+        },
+        {
+          "objectiveId": "obj.word.n5.d08.hoshi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d08.hoshi antes de word.n4.d11.11."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d11.11.written-form-production",
+      "itemId": "word.n4.d11.11",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d11.11.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 星 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d11.11.kana-structure-retrieval",
+      "itemId": "word.n4.d11.11",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de word.n4.d11.11."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d11.11."
+        },
+        {
+          "objectiveId": "obj.word.n5.d08.hoshi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d08.hoshi antes de word.n4.d11.11."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d11.12.lexical-meaning-retrieval",
       "itemId": "word.n4.d11.12",
       "unitId": "ud.n4.d11.habito-deseo-continuidad",
@@ -1596,7 +1809,7 @@
           "word.n4.d11.08",
           "word.n4.d11.09",
           "word.n4.d11.10",
-          "word.n5.d08.hoshi"
+          "word.n4.d11.11"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d11.08.lexical-meaning-retrieval",
@@ -1607,7 +1820,10 @@
           "obj.word.n4.d11.09.kana-structure-retrieval",
           "obj.word.n4.d11.10.lexical-meaning-retrieval",
           "obj.word.n4.d11.10.written-form-production",
-          "obj.word.n4.d11.10.kana-structure-retrieval"
+          "obj.word.n4.d11.10.kana-structure-retrieval",
+          "obj.word.n4.d11.11.lexical-meaning-retrieval",
+          "obj.word.n4.d11.11.written-form-production",
+          "obj.word.n4.d11.11.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1644,7 +1860,7 @@
           },
           {
             "id": "ex.word.n4.d11.11.1",
-            "itemId": "word.n5.d08.hoshi",
+            "itemId": "word.n4.d11.11",
             "context": "夜は、星がきれいに見えます。",
             "note": "Por la noche se ven bien las estrellas.",
             "segments": [
