@@ -240,7 +240,10 @@
       "reading": "さいしょ",
       "meaning": "principio",
       "meanings": [
-        "principio"
+        "principio",
+        "al principio",
+        "primero",
+        "comienzo"
       ],
       "forms": [
         "さいしょ"
@@ -786,8 +789,9 @@
       "id": "word.n4.d02.kaeru",
       "form": "変える",
       "reading": "かえる",
-      "meaning": "modificar",
+      "meaning": "cambiar; modificar",
       "meanings": [
+        "cambiar",
         "modificar"
       ],
       "forms": [
@@ -1130,7 +1134,10 @@
       "reading": "たいかい",
       "meaning": "torneo",
       "meanings": [
-        "torneo"
+        "torneo",
+        "campeonato",
+        "certamen",
+        "concurso"
       ],
       "forms": [
         "たいかい"
@@ -1222,10 +1229,10 @@
     },
     {
       "id": "pat.n4.d02.want-to",
-      "form": "Vたい",
+      "form": "Vたい／Vたがる",
       "reading": "どうしますけいたい",
-      "meaning": "Expresa lo que el hablante quiere hacer.",
-      "context": "La forma verbal se construye sobre la base ます.",
+      "meaning": "Distingue el deseo del hablante del deseo observado en otra persona.",
+      "context": "Base ます + たい expresa el deseo propio; たがる presenta el deseo visible de otra persona.",
       "source": "temario-02-n5-n4.md#N4-05",
       "review": {
         "status": "draft",
@@ -1236,7 +1243,7 @@
     {
       "id": "pat.n4.d02.intention-tsumori",
       "form": "Vつもりだ",
-      "reading": "どうしじしょけいないつもり",
+      "reading": "どうし じしょけい ないけい つもりだ",
       "meaning": "Expresa una intención actual.",
       "context": "Puede afirmarse o negarse según la forma anterior.",
       "source": "temario-02-n5-n4.md#N4-05",
@@ -1737,6 +1744,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "principio",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.obj.word.n4.d02.saisho.kana-structure-retrieval",
+      "itemId": "word.n4.d02.saisho",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d02.saisho.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "最初",
+      "acceptedAnswers": [
+        "さいしょ"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -2624,7 +2649,25 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "modificar",
+      "stimulus": "cambiar; modificar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.obj.word.n4.d02.kaeru.kana-structure-retrieval",
+      "itemId": "word.n4.d02.kaeru",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d02.kaeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "変える",
+      "acceptedAnswers": [
+        "かえる"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -3222,6 +3265,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d02.taikai.kana-structure-retrieval",
+      "itemId": "word.n4.d02.taikai",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d02.taikai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "大会",
+      "acceptedAnswers": [
+        "たいかい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d02.gyouji.lexical-meaning-retrieval",
       "itemId": "word.n4.d02.gyouji",
       "kind": "meaning",
@@ -3364,10 +3425,12 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Di que quieres visitar la escuela secundaria.",
-      "stimulus": "Di que quieres visitar la escuela secundaria.",
+      "prompt": "Escribe en hiragana que quieres visitar una escuela secundaria.",
+      "stimulus": "中学校を訪ねる / たい",
       "acceptedAnswers": [
-        "ちゅうがっこうをたずねたいです"
+        "ちゅうがっこうをたずねたいです",
+        "ちゅうがっこうへいきたいです",
+        "ちゅうがっこうにいきたいです"
       ],
       "payloadLoading": "deferred"
     },
@@ -4255,6 +4318,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d02.saisho.kana-structure-retrieval",
+      "itemId": "word.n4.d02.saisho",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n4.d02.saisho."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d02.saisho."
+        },
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n4.d02.saisho."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -5906,6 +6001,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d02.kaeru.kana-structure-retrieval",
+      "itemId": "word.n4.d02.kaeru",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d02.kaeru."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n4.d02.kaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d02.kaeru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d02.omou.lexical-meaning-retrieval",
       "itemId": "word.n4.d02.omou",
       "unitId": "ud.n4.d02.experiencia-planes",
@@ -6941,6 +7068,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d02.taikai.kana-structure-retrieval",
+      "itemId": "word.n4.d02.taikai",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d02.taikai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d02.taikai."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d02.taikai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {

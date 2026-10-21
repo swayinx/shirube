@@ -17778,9 +17778,11 @@
       "id": "word.n4.d01.kenkyuushitsu",
       "form": "研究室",
       "reading": "けんきゅうしつ",
-      "meaning": "laboratorio",
+      "meaning": "seminario de investigación; laboratorio",
       "meanings": [
-        "laboratorio"
+        "seminario de investigación",
+        "laboratorio",
+        "despacho de investigación"
       ],
       "forms": [
         "けんきゅうしつ"
@@ -18113,7 +18115,8 @@
       "reading": "ひろう",
       "meaning": "recoger",
       "meanings": [
-        "recoger"
+        "recoger",
+        "recolectar"
       ],
       "forms": [
         "ひろう"
@@ -18851,7 +18854,10 @@
       "reading": "さいしょ",
       "meaning": "principio",
       "meanings": [
-        "principio"
+        "principio",
+        "al principio",
+        "primero",
+        "comienzo"
       ],
       "forms": [
         "さいしょ"
@@ -19397,8 +19403,9 @@
       "id": "word.n4.d02.kaeru",
       "form": "変える",
       "reading": "かえる",
-      "meaning": "modificar",
+      "meaning": "cambiar; modificar",
       "meanings": [
+        "cambiar",
         "modificar"
       ],
       "forms": [
@@ -19741,7 +19748,10 @@
       "reading": "たいかい",
       "meaning": "torneo",
       "meanings": [
-        "torneo"
+        "torneo",
+        "campeonato",
+        "certamen",
+        "concurso"
       ],
       "forms": [
         "たいかい"
@@ -19833,10 +19843,10 @@
     },
     {
       "id": "pat.n4.d02.want-to",
-      "form": "Vたい",
+      "form": "Vたい／Vたがる",
       "reading": "どうしますけいたい",
-      "meaning": "Expresa lo que el hablante quiere hacer.",
-      "context": "La forma verbal se construye sobre la base ます.",
+      "meaning": "Distingue el deseo del hablante del deseo observado en otra persona.",
+      "context": "Base ます + たい expresa el deseo propio; たがる presenta el deseo visible de otra persona.",
       "source": "temario-02-n5-n4.md#N4-05",
       "review": {
         "status": "draft",
@@ -19847,7 +19857,7 @@
     {
       "id": "pat.n4.d02.intention-tsumori",
       "form": "Vつもりだ",
-      "reading": "どうしじしょけいないつもり",
+      "reading": "どうし じしょけい ないけい つもりだ",
       "meaning": "Expresa una intención actual.",
       "context": "Puede afirmarse o negarse según la forma anterior.",
       "source": "temario-02-n5-n4.md#N4-05",
@@ -20609,7 +20619,10 @@
       "reading": "りよう",
       "meaning": "uso",
       "meanings": [
-        "uso"
+        "uso",
+        "utilización",
+        "utilizar",
+        "usar"
       ],
       "forms": [
         "りよう"
@@ -20894,12 +20907,14 @@
       "reading": "たずねる",
       "meaning": "preguntar",
       "meanings": [
-        "preguntar"
+        "preguntar",
+        "indagar",
+        "consultar"
       ],
       "forms": [
         "たずねる"
       ],
-      "context": "Término de habilidades, apoyo y trabajo; ejemplo provisional original, sujeto a revisión lingüística.",
+      "context": "Significa preguntar; se distingue de 訪ねる, que significa visitar.",
       "source": "Candidato JMdict NG/OpenJLPT 1369940 (openjlpt; etiquetas ichi1,news2,nf27); seleccionado mediante scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -21178,7 +21193,7 @@
     {
       "id": "pat.n4.d03.n-desu",
       "form": "V/い-adj/な-adj/N + んです／～んですか",
-      "reading": "どうしけいようしめいしんですんですか",
+      "reading": "んです んですか",
       "meaning": "Añade una explicación contextual o pregunta por ella.",
       "context": "La forma anterior cambia con la clase de palabra; la pregunta conserva んですか.",
       "source": "temario-02-n5-n4.md#N4-09",
@@ -64000,7 +64015,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "laboratorio",
+      "stimulus": "seminario de investigación; laboratorio",
       "payloadLoading": "deferred"
     },
     {
@@ -64595,6 +64610,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "recoger",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.all.obj.word.n4.d01.hirou.kana-structure-retrieval",
+      "itemId": "word.n4.d01.hirou",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d01.hirou.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "拾う",
+      "acceptedAnswers": [
+        "ひろう"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -65235,6 +65268,7 @@
       "prompt": "Escribe: recoge el objeto y luego ordénalo.",
       "stimulus": "Escribe: recoge el objeto y luego ordénalo.",
       "acceptedAnswers": [
+        "それをひろってかたづけます",
         "それをひろって、かたづけます"
       ],
       "payloadLoading": "deferred"
@@ -65771,6 +65805,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "principio",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.all.obj.word.n4.d02.saisho.kana-structure-retrieval",
+      "itemId": "word.n4.d02.saisho",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d02.saisho.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "最初",
+      "acceptedAnswers": [
+        "さいしょ"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -66658,7 +66710,25 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "modificar",
+      "stimulus": "cambiar; modificar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.all.obj.word.n4.d02.kaeru.kana-structure-retrieval",
+      "itemId": "word.n4.d02.kaeru",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d02.kaeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "変える",
+      "acceptedAnswers": [
+        "かえる"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -67256,6 +67326,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.all.obj.word.n4.d02.taikai.kana-structure-retrieval",
+      "itemId": "word.n4.d02.taikai",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d02.taikai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "大会",
+      "acceptedAnswers": [
+        "たいかい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.all.obj.word.n4.d02.gyouji.lexical-meaning-retrieval",
       "itemId": "word.n4.d02.gyouji",
       "kind": "meaning",
@@ -67398,10 +67486,12 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Di que quieres visitar la escuela secundaria.",
-      "stimulus": "Di que quieres visitar la escuela secundaria.",
+      "prompt": "Escribe en hiragana que quieres visitar una escuela secundaria.",
+      "stimulus": "中学校を訪ねる / たい",
       "acceptedAnswers": [
-        "ちゅうがっこうをたずねたいです"
+        "ちゅうがっこうをたずねたいです",
+        "ちゅうがっこうへいきたいです",
+        "ちゅうがっこうにいきたいです"
       ],
       "payloadLoading": "deferred"
     },
@@ -68660,6 +68750,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.all.obj.word.n4.d03.riyou.kana-structure-retrieval",
+      "itemId": "word.n4.d03.riyou",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d03.riyou.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "利用",
+      "acceptedAnswers": [
+        "りよう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.all.obj.word.n4.d03.koudou.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.koudou",
       "kind": "meaning",
@@ -69110,6 +69218,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.all.obj.word.n4.d03.tazuneru.kana-structure-retrieval",
+      "itemId": "word.n4.d03.tazuneru",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "尋ねる",
+      "acceptedAnswers": [
+        "たずねる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.all.obj.word.n4.d03.mochisaru.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.mochisaru",
       "kind": "meaning",
@@ -69197,6 +69323,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "alivio",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.all.obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
+      "itemId": "word.n4.d03.hitoanshin",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "一安心",
+      "acceptedAnswers": [
+        "ひとあんしん"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -69492,10 +69636,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Di que llevarás las pertenencias a tu compañera.",
-      "stimulus": "Di que llevarás las pertenencias a tu compañera.",
+      "prompt": "Escribe en hiragana: llevaré los documentos a una amistad.",
+      "stimulus": "友だちに資料を届ける / てあげる",
       "acceptedAnswers": [
-        "どうりょうにもちものをもってかえってあげます"
+        "ともだちにしりょうをとどけてあげます"
       ],
       "payloadLoading": "deferred"
     },
@@ -69528,10 +69672,12 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Pregunta por qué la persona está inquieta.",
-      "stimulus": "Pregunta por qué la persona está inquieta.",
+      "prompt": "Escribe en hiragana: pregunta por qué la persona está inquieta.",
+      "stimulus": "どうして / 不安だ / んですか",
       "acceptedAnswers": [
-        "どうしてふあんなんですか"
+        "どうしてふあんなんですか",
+        "なぜふあんなんですか",
+        "どうしてしんぱいなんですか"
       ],
       "payloadLoading": "deferred"
     },
@@ -70067,6 +70213,24 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "caso; situación",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.all.obj.word.n4.d04.baai.kana-structure-retrieval",
+      "itemId": "word.n4.d04.baai",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d04.baai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "場合",
+      "acceptedAnswers": [
+        "ばあい"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -70730,6 +70894,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.all.obj.word.n4.d04.machigaeru.kana-structure-retrieval",
+      "itemId": "word.n4.d04.machigaeru",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d04.machigaeru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "間違える",
+      "acceptedAnswers": [
+        "まちがえる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.all.obj.word.n4.d04.shiraberu.lexical-meaning-retrieval",
       "itemId": "word.n4.d04.shiraberu",
       "kind": "meaning",
@@ -71210,6 +71392,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.all.obj.word.n4.d04.okujo.kana-structure-retrieval",
+      "itemId": "word.n4.d04.okujo",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d04.okujo.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "屋上",
+      "acceptedAnswers": [
+        "おくじょう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.all.obj.word.n4.d04.irikuchi.lexical-meaning-retrieval",
       "itemId": "word.n4.d04.irikuchi",
       "kind": "meaning",
@@ -71514,10 +71714,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe que primero lees y luego escribes una impresión.",
-      "stimulus": "本を読む → 感想を書く",
+      "prompt": "Escribe en hiragana: primero leo un libro y después vuelvo a casa.",
+      "stimulus": "本を読む → 帰る",
       "acceptedAnswers": [
-        "ほんをよんでからかんそうをかきます"
+        "ほんをよんでからかえります"
       ],
       "payloadLoading": "deferred"
     },
@@ -168954,6 +169154,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d01.hirou.kana-structure-retrieval",
+      "itemId": "word.n4.d01.hirou",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n4.d01.hirou."
+        },
+        {
+          "objectiveId": "obj.kana.ro.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ro antes de word.n4.d01.hirou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d01.hirou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d01.yogoreru.lexical-meaning-retrieval",
       "itemId": "word.n4.d01.yogoreru",
       "unitId": "ud.n4.d01.normas-peticiones",
@@ -170472,214 +170704,10 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.word.n4.d01.anzen.lexical-meaning-retrieval",
-          "modality": "reading",
+          "objectiveId": "obj.pat.n5.d09.action-sequence.written-structure-retrieval",
+          "modality": "written-production",
           "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.anzen antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kiken.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kiken antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.chuui.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.chuui antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kisoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kisoku antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.ruuru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.ruuru antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.anshin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.anshin antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.buji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.buji antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.hi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.hi antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaji antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.himoto.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.himoto antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.nigeru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.nigeru antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jishin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.jishin antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yuuji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yuuji antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaji-14.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaji-14 antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaden.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaden antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kakei.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kakei antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaoku antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kajin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kajin antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.rusu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.rusu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.ikka.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.ikka antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.isshitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.isshitsu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jishitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.jishitsu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kuukan.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.kuukan antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaigishitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.kaigishitsu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kenkyuushitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.kenkyuushitsu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.shokudou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.shokudou antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.okugai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.okugai antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yagai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.yagai antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.do.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.do antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.shi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.shi antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.no.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.no antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.te.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.te antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.ke.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ke antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de pat.n4.d01.te-sequence."
+          "reason": "Recuperar pat.n5.d09.action-sequence antes de pat.n4.d01.te-sequence."
         }
       ],
       "review": {
@@ -171680,292 +171708,10 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.word.n4.d01.anzen.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.anzen antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kiken.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kiken antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.chuui.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.chuui antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kisoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kisoku antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.ruuru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.ruuru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.anshin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.anshin antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.buji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.buji antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.hi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.hi antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaji antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.himoto.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.himoto antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.nigeru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.nigeru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jishin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.jishin antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yuuji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yuuji antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaji-14.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaji-14 antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaden.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaden antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kakei.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kakei antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaoku antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kajin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kajin antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.rusu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.rusu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.ikka.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.ikka antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.isshitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.isshitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jishitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.jishitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kuukan.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kuukan antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaigishitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaigishitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kenkyuushitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kenkyuushitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.shokudou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.shokudou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.okugai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.okugai antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yagai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yagai antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jika.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.jika antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.byoushitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.byoushitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.suidou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.suidou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.suidousui.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.suidousui antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.denryoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.denryoku antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.dendou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.dendou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.danbou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.danbou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.reibou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.reibou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kitchin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kitchin antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.konsento.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.konsento antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.suitchi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.suitchi antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.katazukeru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.katazukeru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.suteru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.suteru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.hirou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.hirou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yogoreru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yogoreru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kowasu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kowasu antes de pat.n4.d01.teiru-state."
-        },
-        {
           "objectiveId": "obj.word.n4.d01.kowareru.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar word.n4.d01.kowareru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.naosu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.naosu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.naoru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.naoru antes de pat.n4.d01.teiru-state."
         },
         {
           "objectiveId": "obj.word.n4.d01.kawaku.lexical-meaning-retrieval",
@@ -171974,88 +171720,22 @@
           "reason": "Recuperar word.n4.d01.kawaku antes de pat.n4.d01.teiru-state."
         },
         {
-          "objectiveId": "obj.word.n4.d01.ochiru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.ochiru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.shiyou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.shiyou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.koshou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.koshou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.dougu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.dougu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.funbetsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.funbetsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.junbi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.junbi antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kyuuyou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.kyuuyou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.do.kana-decoding",
+          "objectiveId": "obj.word.n4.d01.suidou.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.do antes de pat.n4.d01.teiru-state."
+          "reason": "Recuperar word.n4.d01.suidou antes de pat.n4.d01.teiru-state."
         },
         {
-          "objectiveId": "obj.kana.u.kana-decoding",
+          "objectiveId": "obj.word.n4.d01.naoru.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de pat.n4.d01.teiru-state."
+          "reason": "Recuperar word.n4.d01.naoru antes de pat.n4.d01.teiru-state."
         },
         {
-          "objectiveId": "obj.kana.shi.kana-decoding",
+          "objectiveId": "obj.word.n4.d01.danbou.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.shi antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.te.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.te antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.ke.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ke antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.ru.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ru antes de pat.n4.d01.teiru-state."
+          "reason": "Recuperar word.n4.d01.danbou antes de pat.n4.d01.teiru-state."
         }
       ],
       "review": {
@@ -173720,6 +173400,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d02.saisho.kana-structure-retrieval",
+      "itemId": "word.n4.d02.saisho",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n4.d02.saisho."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d02.saisho."
+        },
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n4.d02.saisho."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d02.saikin.lexical-meaning-retrieval",
       "itemId": "word.n4.d02.saikin",
       "unitId": "ud.n4.d02.experiencia-planes",
@@ -175368,6 +175080,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d02.kaeru.kana-structure-retrieval",
+      "itemId": "word.n4.d02.kaeru",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d02.kaeru."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n4.d02.kaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d02.kaeru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d02.omou.lexical-meaning-retrieval",
       "itemId": "word.n4.d02.omou",
       "unitId": "ud.n4.d02.experiencia-planes",
@@ -176403,6 +176147,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d02.taikai.kana-structure-retrieval",
+      "itemId": "word.n4.d02.taikai",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d02.taikai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d02.taikai."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d02.taikai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -181568,6 +181344,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d03.riyou.kana-structure-retrieval",
+      "itemId": "word.n4.d03.riyou",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n4.d03.riyou."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n4.d03.riyou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d03.riyou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d03.koudou.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.koudou",
       "unitId": "ud.n4.d03.capacidad-favores-razones",
@@ -182414,6 +182222,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
+      "itemId": "word.n4.d03.tazuneru",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d03.tazuneru."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zu antes de word.n4.d03.tazuneru."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de word.n4.d03.tazuneru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d03.tazuneru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d03.mochisaru.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.mochisaru",
       "unitId": "ud.n4.d03.capacidad-favores-razones",
@@ -182597,6 +182443,50 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
+      "itemId": "word.n4.d03.hitoanshin",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d03.hitoanshin."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -186696,6 +186586,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d04.baai.kana-structure-retrieval",
+      "itemId": "word.n4.d04.baai",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n4.d04.baai."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n4.d04.baai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d04.baai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d04.seisan.lexical-meaning-retrieval",
       "itemId": "word.n4.d04.seisan",
       "unitId": "ud.n4.d04.conexion-relato-comparacion",
@@ -187894,6 +187816,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d04.machigaeru.kana-structure-retrieval",
+      "itemId": "word.n4.d04.machigaeru",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n4.d04.machigaeru."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n4.d04.machigaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n4.d04.machigaeru."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n4.d04.machigaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d04.machigaeru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d04.shiraberu.lexical-meaning-retrieval",
       "itemId": "word.n4.d04.shiraberu",
       "unitId": "ud.n4.d04.conexion-relato-comparacion",
@@ -188786,6 +188752,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d04.okujo.kana-structure-retrieval",
+      "itemId": "word.n4.d04.okujo",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n4.d04.okujo."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n4.d04.okujo."
+        },
+        {
+          "objectiveId": "obj.kana.jo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.jo antes de word.n4.d04.okujo."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d04.okujo."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d04.irikuchi.lexical-meaning-retrieval",
       "itemId": "word.n4.d04.irikuchi",
       "unitId": "ud.n4.d04.conexion-relato-comparacion",
@@ -189267,7 +189271,14 @@
       "modality": "written-production",
       "dimension": "written-structure-retrieval",
       "status": "draft",
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d09.action-sequence.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n5.d09.action-sequence antes de pat.n4.d04.te-kara-sequence."
+        }
+      ],
       "review": {
         "status": "draft",
         "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."

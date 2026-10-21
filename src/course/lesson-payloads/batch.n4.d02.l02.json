@@ -107,7 +107,10 @@
       "reading": "さいしょ",
       "meaning": "principio",
       "meanings": [
-        "principio"
+        "principio",
+        "al principio",
+        "primero",
+        "comienzo"
       ],
       "forms": [
         "さいしょ"
@@ -605,6 +608,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d02.saisho.reading.guided",
+      "itemId": "word.n4.d02.saisho",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d02.saisho.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "最初",
+      "acceptedAnswers": [
+        "さいしょ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d02.saisho.reading.isolated",
+      "itemId": "word.n4.d02.saisho",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d02.saisho.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "最初",
+      "acceptedAnswers": [
+        "さいしょ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d02.saisho.reading.context",
+      "itemId": "word.n4.d02.saisho",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d02.saisho.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "最初に計画を読みます。",
+      "acceptedAnswers": [
+        "さいしょ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d02.saikin.meaning.guided",
       "itemId": "word.n4.d02.saikin",
       "kind": "meaning",
@@ -1060,6 +1117,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d02.saisho.kana-structure-retrieval",
+      "itemId": "word.n4.d02.saisho",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n4.d02.saisho."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d02.saisho."
+        },
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n4.d02.saisho."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d02.saikin.lexical-meaning-retrieval",
       "itemId": "word.n4.d02.saikin",
       "unitId": "ud.n4.d02.experiencia-planes",
@@ -1391,6 +1480,7 @@
           "obj.word.n4.d02.keikaku.written-form-production",
           "obj.word.n4.d02.saisho.lexical-meaning-retrieval",
           "obj.word.n4.d02.saisho.written-form-production",
+          "obj.word.n4.d02.saisho.kana-structure-retrieval",
           "obj.word.n4.d02.saikin.lexical-meaning-retrieval",
           "obj.word.n4.d02.saikin.written-form-production"
         ],

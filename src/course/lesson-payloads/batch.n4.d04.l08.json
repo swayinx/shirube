@@ -487,7 +487,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "屋上から東京の景色を見ました。",
+      "stimulus": "屋上で友だちと話しました。",
       "payloadLoading": "deferred"
     },
     {
@@ -517,7 +517,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "屋上から東京の景色を見ました。",
+      "stimulus": "屋上で友だちと話しました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.okujo.reading.guided",
+      "itemId": "word.n4.d04.okujo",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d04.okujo.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "屋上",
+      "acceptedAnswers": [
+        "おくじょう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.okujo.reading.isolated",
+      "itemId": "word.n4.d04.okujo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.okujo.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "屋上",
+      "acceptedAnswers": [
+        "おくじょう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.okujo.reading.context",
+      "itemId": "word.n4.d04.okujo",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.okujo.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "屋上で友だちと話しました。",
+      "acceptedAnswers": [
+        "おくじょう"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -939,6 +993,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d04.okujo.kana-structure-retrieval",
+      "itemId": "word.n4.d04.okujo",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n4.d04.okujo."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n4.d04.okujo."
+        },
+        {
+          "objectiveId": "obj.kana.jo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.jo antes de word.n4.d04.okujo."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d04.okujo."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d04.irikuchi.lexical-meaning-retrieval",
       "itemId": "word.n4.d04.irikuchi",
       "unitId": "ud.n4.d04.conexion-relato-comparacion",
@@ -1159,6 +1251,7 @@
         "introducedObjectiveIds": [
           "obj.word.n4.d04.okujo.lexical-meaning-retrieval",
           "obj.word.n4.d04.okujo.written-form-production",
+          "obj.word.n4.d04.okujo.kana-structure-retrieval",
           "obj.word.n4.d04.irikuchi.lexical-meaning-retrieval",
           "obj.word.n4.d04.irikuchi.written-form-production",
           "obj.word.n4.d04.aida.lexical-meaning-retrieval",
@@ -1168,11 +1261,11 @@
           {
             "id": "ex.word.n4.d04.okujo.1",
             "itemId": "word.n4.d04.okujo",
-            "context": "屋上から東京の景色を見ました。",
-            "note": "Vi el paisaje de Tokio desde la azotea.",
+            "context": "屋上で友だちと話しました。",
+            "note": "Hablé con una amistad en la azotea.",
             "segments": [
-              "屋上から",
-              "東京の景色を見ました。"
+              "屋上で",
+              "友だちと話しました。"
             ]
           },
           {

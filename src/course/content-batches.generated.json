@@ -14408,9 +14408,11 @@
       "id": "word.n4.d01.kenkyuushitsu",
       "form": "研究室",
       "reading": "けんきゅうしつ",
-      "meaning": "laboratorio",
+      "meaning": "seminario de investigación; laboratorio",
       "meanings": [
-        "laboratorio"
+        "seminario de investigación",
+        "laboratorio",
+        "despacho de investigación"
       ],
       "forms": [
         "けんきゅうしつ"
@@ -14743,7 +14745,8 @@
       "reading": "ひろう",
       "meaning": "recoger",
       "meanings": [
-        "recoger"
+        "recoger",
+        "recolectar"
       ],
       "forms": [
         "ひろう"
@@ -15481,7 +15484,10 @@
       "reading": "さいしょ",
       "meaning": "principio",
       "meanings": [
-        "principio"
+        "principio",
+        "al principio",
+        "primero",
+        "comienzo"
       ],
       "forms": [
         "さいしょ"
@@ -16027,8 +16033,9 @@
       "id": "word.n4.d02.kaeru",
       "form": "変える",
       "reading": "かえる",
-      "meaning": "modificar",
+      "meaning": "cambiar; modificar",
       "meanings": [
+        "cambiar",
         "modificar"
       ],
       "forms": [
@@ -16371,7 +16378,10 @@
       "reading": "たいかい",
       "meaning": "torneo",
       "meanings": [
-        "torneo"
+        "torneo",
+        "campeonato",
+        "certamen",
+        "concurso"
       ],
       "forms": [
         "たいかい"
@@ -16463,10 +16473,10 @@
     },
     {
       "id": "pat.n4.d02.want-to",
-      "form": "Vたい",
+      "form": "Vたい／Vたがる",
       "reading": "どうしますけいたい",
-      "meaning": "Expresa lo que el hablante quiere hacer.",
-      "context": "La forma verbal se construye sobre la base ます.",
+      "meaning": "Distingue el deseo del hablante del deseo observado en otra persona.",
+      "context": "Base ます + たい expresa el deseo propio; たがる presenta el deseo visible de otra persona.",
       "source": "temario-02-n5-n4.md#N4-05",
       "review": {
         "status": "draft",
@@ -16477,7 +16487,7 @@
     {
       "id": "pat.n4.d02.intention-tsumori",
       "form": "Vつもりだ",
-      "reading": "どうしじしょけいないつもり",
+      "reading": "どうし じしょけい ないけい つもりだ",
       "meaning": "Expresa una intención actual.",
       "context": "Puede afirmarse o negarse según la forma anterior.",
       "source": "temario-02-n5-n4.md#N4-05",
@@ -17239,7 +17249,10 @@
       "reading": "りよう",
       "meaning": "uso",
       "meanings": [
-        "uso"
+        "uso",
+        "utilización",
+        "utilizar",
+        "usar"
       ],
       "forms": [
         "りよう"
@@ -17524,12 +17537,14 @@
       "reading": "たずねる",
       "meaning": "preguntar",
       "meanings": [
-        "preguntar"
+        "preguntar",
+        "indagar",
+        "consultar"
       ],
       "forms": [
         "たずねる"
       ],
-      "context": "Término de habilidades, apoyo y trabajo; ejemplo provisional original, sujeto a revisión lingüística.",
+      "context": "Significa preguntar; se distingue de 訪ねる, que significa visitar.",
       "source": "Candidato JMdict NG/OpenJLPT 1369940 (openjlpt; etiquetas ichi1,news2,nf27); seleccionado mediante scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -17808,7 +17823,7 @@
     {
       "id": "pat.n4.d03.n-desu",
       "form": "V/い-adj/な-adj/N + んです／～んですか",
-      "reading": "どうしけいようしめいしんですんですか",
+      "reading": "んです んですか",
       "meaning": "Añade una explicación contextual o pregunta por ella.",
       "context": "La forma anterior cambia con la clase de palabra; la pregunta conserva んですか.",
       "source": "temario-02-n5-n4.md#N4-09",
@@ -112284,6 +112299,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d01.hirou.kana-structure-retrieval",
+      "itemId": "word.n4.d01.hirou",
+      "unitId": "ud.n4.d01.normas-peticiones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n4.d01.hirou."
+        },
+        {
+          "objectiveId": "obj.kana.ro.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ro antes de word.n4.d01.hirou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d01.hirou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d01.yogoreru.lexical-meaning-retrieval",
       "itemId": "word.n4.d01.yogoreru",
       "unitId": "ud.n4.d01.normas-peticiones",
@@ -113802,214 +113849,10 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.word.n4.d01.anzen.lexical-meaning-retrieval",
-          "modality": "reading",
+          "objectiveId": "obj.pat.n5.d09.action-sequence.written-structure-retrieval",
+          "modality": "written-production",
           "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.anzen antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kiken.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kiken antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.chuui.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.chuui antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kisoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kisoku antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.ruuru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.ruuru antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.anshin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.anshin antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.buji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.buji antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.hi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.hi antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaji antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.himoto.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.himoto antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.nigeru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.nigeru antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jishin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.jishin antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yuuji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yuuji antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaji-14.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaji-14 antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaden.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaden antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kakei.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kakei antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaoku antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kajin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kajin antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.rusu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.rusu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.ikka.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.ikka antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.isshitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.isshitsu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jishitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.jishitsu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kuukan.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.kuukan antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaigishitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.kaigishitsu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kenkyuushitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.kenkyuushitsu antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.shokudou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.shokudou antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.okugai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.okugai antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yagai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.yagai antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.do.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.do antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.shi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.shi antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.no.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.no antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.te.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.te antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.ke.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ke antes de pat.n4.d01.te-sequence."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de pat.n4.d01.te-sequence."
+          "reason": "Recuperar pat.n5.d09.action-sequence antes de pat.n4.d01.te-sequence."
         }
       ],
       "review": {
@@ -115010,292 +114853,10 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.word.n4.d01.anzen.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.anzen antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kiken.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kiken antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.chuui.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.chuui antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kisoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kisoku antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.ruuru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.ruuru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.anshin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.anshin antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.buji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.buji antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.hi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.hi antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaji antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.himoto.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.himoto antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.nigeru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.nigeru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jishin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.jishin antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yuuji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yuuji antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaji-14.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaji-14 antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaden.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaden antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kakei.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kakei antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaoku antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kajin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kajin antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.rusu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.rusu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.ikka.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.ikka antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.isshitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.isshitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jishitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.jishitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kuukan.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kuukan antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaigishitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaigishitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kenkyuushitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kenkyuushitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.shokudou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.shokudou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.okugai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.okugai antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yagai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yagai antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jika.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.jika antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.byoushitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.byoushitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.suidou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.suidou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.suidousui.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.suidousui antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.denryoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.denryoku antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.dendou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.dendou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.danbou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.danbou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.reibou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.reibou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kitchin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kitchin antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.konsento.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.konsento antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.suitchi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.suitchi antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.katazukeru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.katazukeru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.suteru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.suteru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.hirou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.hirou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yogoreru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yogoreru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kowasu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kowasu antes de pat.n4.d01.teiru-state."
-        },
-        {
           "objectiveId": "obj.word.n4.d01.kowareru.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar word.n4.d01.kowareru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.naosu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.naosu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.naoru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.naoru antes de pat.n4.d01.teiru-state."
         },
         {
           "objectiveId": "obj.word.n4.d01.kawaku.lexical-meaning-retrieval",
@@ -115304,88 +114865,22 @@
           "reason": "Recuperar word.n4.d01.kawaku antes de pat.n4.d01.teiru-state."
         },
         {
-          "objectiveId": "obj.word.n4.d01.ochiru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.ochiru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.shiyou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.shiyou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.koshou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.koshou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.dougu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.dougu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.funbetsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.funbetsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.junbi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.junbi antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kyuuyou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.kyuuyou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.do.kana-decoding",
+          "objectiveId": "obj.word.n4.d01.suidou.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.do antes de pat.n4.d01.teiru-state."
+          "reason": "Recuperar word.n4.d01.suidou antes de pat.n4.d01.teiru-state."
         },
         {
-          "objectiveId": "obj.kana.u.kana-decoding",
+          "objectiveId": "obj.word.n4.d01.naoru.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de pat.n4.d01.teiru-state."
+          "reason": "Recuperar word.n4.d01.naoru antes de pat.n4.d01.teiru-state."
         },
         {
-          "objectiveId": "obj.kana.shi.kana-decoding",
+          "objectiveId": "obj.word.n4.d01.danbou.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.shi antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.te.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.te antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.ke.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ke antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.ru.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ru antes de pat.n4.d01.teiru-state."
+          "reason": "Recuperar word.n4.d01.danbou antes de pat.n4.d01.teiru-state."
         }
       ],
       "review": {
@@ -117110,6 +116605,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d02.saisho.kana-structure-retrieval",
+      "itemId": "word.n4.d02.saisho",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n4.d02.saisho."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d02.saisho."
+        },
+        {
+          "objectiveId": "obj.kana.sho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sho antes de word.n4.d02.saisho."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d02.saikin.lexical-meaning-retrieval",
       "itemId": "word.n4.d02.saikin",
       "unitId": "ud.n4.d02.experiencia-planes",
@@ -118758,6 +118285,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d02.kaeru.kana-structure-retrieval",
+      "itemId": "word.n4.d02.kaeru",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d02.kaeru."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n4.d02.kaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d02.kaeru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d02.omou.lexical-meaning-retrieval",
       "itemId": "word.n4.d02.omou",
       "unitId": "ud.n4.d02.experiencia-planes",
@@ -119793,6 +119352,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d02.taikai.kana-structure-retrieval",
+      "itemId": "word.n4.d02.taikai",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d02.taikai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d02.taikai."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d02.taikai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -125018,6 +124609,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d03.riyou.kana-structure-retrieval",
+      "itemId": "word.n4.d03.riyou",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n4.d03.riyou."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n4.d03.riyou."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d03.riyou."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d03.koudou.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.koudou",
       "unitId": "ud.n4.d03.capacidad-favores-razones",
@@ -125864,6 +125487,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
+      "itemId": "word.n4.d03.tazuneru",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d03.tazuneru."
+        },
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zu antes de word.n4.d03.tazuneru."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de word.n4.d03.tazuneru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d03.tazuneru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d03.mochisaru.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.mochisaru",
       "unitId": "ud.n4.d03.capacidad-favores-razones",
@@ -126047,6 +125708,50 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
+      "itemId": "word.n4.d03.hitoanshin",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.hi antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d03.hitoanshin."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d03.hitoanshin."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -130206,6 +129911,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d04.baai.kana-structure-retrieval",
+      "itemId": "word.n4.d04.baai",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n4.d04.baai."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n4.d04.baai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d04.baai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d04.seisan.lexical-meaning-retrieval",
       "itemId": "word.n4.d04.seisan",
       "unitId": "ud.n4.d04.conexion-relato-comparacion",
@@ -131404,6 +131141,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d04.machigaeru.kana-structure-retrieval",
+      "itemId": "word.n4.d04.machigaeru",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n4.d04.machigaeru."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n4.d04.machigaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n4.d04.machigaeru."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n4.d04.machigaeru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d04.machigaeru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d04.shiraberu.lexical-meaning-retrieval",
       "itemId": "word.n4.d04.shiraberu",
       "unitId": "ud.n4.d04.conexion-relato-comparacion",
@@ -132296,6 +132077,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d04.okujo.kana-structure-retrieval",
+      "itemId": "word.n4.d04.okujo",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n4.d04.okujo."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n4.d04.okujo."
+        },
+        {
+          "objectiveId": "obj.kana.jo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.jo antes de word.n4.d04.okujo."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d04.okujo."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d04.irikuchi.lexical-meaning-retrieval",
       "itemId": "word.n4.d04.irikuchi",
       "unitId": "ud.n4.d04.conexion-relato-comparacion",
@@ -132777,7 +132596,14 @@
       "modality": "written-production",
       "dimension": "written-structure-retrieval",
       "status": "draft",
-      "prerequisites": [],
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d09.action-sequence.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n5.d09.action-sequence antes de pat.n4.d04.te-kara-sequence."
+        }
+      ],
       "review": {
         "status": "draft",
         "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
@@ -267823,9 +267649,11 @@
           "id": "word.n4.d01.kenkyuushitsu",
           "form": "研究室",
           "reading": "けんきゅうしつ",
-          "meaning": "laboratorio",
+          "meaning": "seminario de investigación; laboratorio",
           "meanings": [
-            "laboratorio"
+            "seminario de investigación",
+            "laboratorio",
+            "despacho de investigación"
           ],
           "forms": [
             "けんきゅうしつ"
@@ -268177,7 +268005,7 @@
             "input": "keyboard"
           },
           "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-          "stimulus": "研究室について話します。",
+          "stimulus": "先生のきょかをもらってから、研究室に入ってください。",
           "payloadLoading": "deferred"
         },
         {
@@ -268192,7 +268020,7 @@
             "input": "keyboard"
           },
           "prompt": "Escribe la forma japonesa correspondiente al significado.",
-          "stimulus": "laboratorio",
+          "stimulus": "seminario de investigación; laboratorio",
           "payloadLoading": "deferred"
         },
         {
@@ -268207,7 +268035,7 @@
             "input": "keyboard"
           },
           "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-          "stimulus": "研究室について話します。",
+          "stimulus": "先生のきょかをもらってから、研究室に入ってください。",
           "payloadLoading": "deferred"
         },
         {
@@ -268258,7 +268086,7 @@
             "input": "keyboard"
           },
           "prompt": "Escribe en hiragana la lectura de la palabra.",
-          "stimulus": "研究室について話します。",
+          "stimulus": "先生のきょかをもらってから、研究室に入ってください。",
           "acceptedAnswers": [
             "けんきゅうしつ"
           ],
@@ -268557,6 +268385,7 @@
           "prompt": "Escribe: recoge el objeto y luego ordénalo.",
           "stimulus": "Escribe: recoge el objeto y luego ordénalo.",
           "acceptedAnswers": [
+            "それをひろってかたづけます",
             "それをひろって、かたづけます"
           ],
           "payloadLoading": "deferred"
@@ -268572,9 +268401,10 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Escribe otra frase que use secuencia de acciones con て.",
-          "stimulus": "Forma una frase original: secuencia de acciones con て.",
+          "prompt": "Conecta estas acciones con la forma て.",
+          "stimulus": "水道を確認する → 設備を使う",
           "acceptedAnswers": [
+            "すいどうをかくにんしてせつびをつかいます",
             "すいどうをかくにんして、せつびをつかいます"
           ],
           "payloadLoading": "deferred"
@@ -268590,9 +268420,10 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Forma una frase original con el patrón Vて、V.",
-          "stimulus": "Forma una frase original: secuencia de acciones con て.",
+          "prompt": "Conecta estas acciones con la forma て.",
+          "stimulus": "水を止める → 水道を確認する",
           "acceptedAnswers": [
+            "みずをとめてすいどうをかくにんします",
             "みずをとめて、すいどうをかくにんします"
           ],
           "payloadLoading": "deferred"
@@ -269770,7 +269601,7 @@
             "input": "keyboard"
           },
           "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-          "stimulus": "キッチンについて話します。",
+          "stimulus": "キッチンの水道がこわれているので、使わないでください。",
           "payloadLoading": "deferred"
         },
         {
@@ -269800,7 +269631,7 @@
             "input": "keyboard"
           },
           "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-          "stimulus": "キッチンについて話します。",
+          "stimulus": "キッチンの水道がこわれているので、使わないでください。",
           "payloadLoading": "deferred"
         },
         {
@@ -270171,6 +270002,7 @@
       "introducedObjectiveIds": [
         "obj.word.n4.d01.hirou.lexical-meaning-retrieval",
         "obj.word.n4.d01.hirou.written-form-production",
+        "obj.word.n4.d01.hirou.kana-structure-retrieval",
         "obj.word.n4.d01.yogoreru.lexical-meaning-retrieval",
         "obj.word.n4.d01.yogoreru.written-form-production",
         "obj.word.n4.d01.kowasu.lexical-meaning-retrieval",
@@ -270193,7 +270025,8 @@
           "reading": "ひろう",
           "meaning": "recoger",
           "meanings": [
-            "recoger"
+            "recoger",
+            "recolectar"
           ],
           "forms": [
             "ひろう"
@@ -270377,7 +270210,7 @@
             "input": "keyboard"
           },
           "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-          "stimulus": "拾うについて話します。",
+          "stimulus": "道におちているごみを拾って、ごみ箱にすてました。",
           "payloadLoading": "deferred"
         },
         {
@@ -270407,7 +270240,61 @@
             "input": "keyboard"
           },
           "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-          "stimulus": "拾うについて話します。",
+          "stimulus": "道におちているごみを拾って、ごみ箱にすてました。",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d01.hirou.reading.guided",
+          "itemId": "word.n4.d01.hirou",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n4.d01.hirou.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "拾う",
+          "acceptedAnswers": [
+            "ひろう"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d01.hirou.reading.isolated",
+          "itemId": "word.n4.d01.hirou",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d01.hirou.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "拾う",
+          "acceptedAnswers": [
+            "ひろう"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d01.hirou.reading.context",
+          "itemId": "word.n4.d01.hirou",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d01.hirou.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "道におちているごみを拾って、ごみ箱にすてました。",
+          "acceptedAnswers": [
+            "ひろう"
+          ],
           "payloadLoading": "deferred"
         },
         {
@@ -271646,8 +271533,8 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Escribe otra frase que use acción en curso o estado resultante.",
-          "stimulus": "Forma una frase original: acción en curso o estado resultante.",
+          "prompt": "Completa en hiragana: 水道が直る / ている",
+          "stimulus": "水道が直る / ている",
           "acceptedAnswers": [
             "すいどうがなおっています"
           ],
@@ -271664,10 +271551,10 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Forma una frase original con el patrón Vている.",
-          "stimulus": "Forma una frase original: acción en curso o estado resultante.",
+          "prompt": "Completa en hiragana: 床が乾く / ている",
+          "stimulus": "床が乾く / ている",
           "acceptedAnswers": [
-            "みずがかわいています"
+            "ゆかがかわいています"
           ],
           "payloadLoading": "deferred"
         }
@@ -272397,10 +272284,10 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué se debe hacer con los residuos y cómo debe ser el horario nocturno?",
-          "stimulus": "おしらせです。 ごみは きめられた日に だしてください。 よるは しずかに してください。 きけんな ものを おかないでください。",
+          "prompt": "Responde en japonés: ¿qué se debe hacer con los residuos y cómo debe ser el horario nocturno?",
+          "stimulus": "お知らせです。ごみは決められた日に出してください。夜は静かにしてください。危険なものを置かないでください。",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "ごみは きめられた日に だします。 よるは しずかに します。",
+          "modelAnswer": "ごみは決められた日に出します。夜は静かにします。",
           "selfCheckCriteria": [
             "Identifica el día establecido.",
             "Indica la instrucción sobre la noche.",
@@ -272420,10 +272307,10 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué objetos no deben dejarse?",
-          "stimulus": "おしらせです。 ごみは きめられた日に だしてください。 よるは しずかに してください。 きけんな ものを おかないでください。",
+          "prompt": "Responde en japonés: ¿qué objetos no deben dejarse?",
+          "stimulus": "お知らせです。ごみは決められた日に出してください。夜は静かにしてください。危険なものを置かないでください。",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "きけんな ものを おかないでください。",
+          "modelAnswer": "危険なものを置かないでください。",
           "selfCheckCriteria": [
             "Señala que se trata de objetos peligrosos.",
             "Expresa la instrucción negativa.",
@@ -273630,6 +273517,7 @@
         "obj.word.n4.d02.keikaku.written-form-production",
         "obj.word.n4.d02.saisho.lexical-meaning-retrieval",
         "obj.word.n4.d02.saisho.written-form-production",
+        "obj.word.n4.d02.saisho.kana-structure-retrieval",
         "obj.word.n4.d02.saikin.lexical-meaning-retrieval",
         "obj.word.n4.d02.saikin.written-form-production",
         "obj.pat.n4.d02.experience-negative.written-structure-retrieval"
@@ -273737,7 +273625,10 @@
           "reading": "さいしょ",
           "meaning": "principio",
           "meanings": [
-            "principio"
+            "principio",
+            "al principio",
+            "primero",
+            "comienzo"
           ],
           "forms": [
             "さいしょ"
@@ -274232,6 +274123,60 @@
           },
           "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
           "stimulus": "最初に計画を読みます。",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d02.saisho.reading.guided",
+          "itemId": "word.n4.d02.saisho",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n4.d02.saisho.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "最初",
+          "acceptedAnswers": [
+            "さいしょ"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d02.saisho.reading.isolated",
+          "itemId": "word.n4.d02.saisho",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d02.saisho.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "最初",
+          "acceptedAnswers": [
+            "さいしょ"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d02.saisho.reading.context",
+          "itemId": "word.n4.d02.saisho",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d02.saisho.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "最初に計画を読みます。",
+          "acceptedAnswers": [
+            "さいしょ"
+          ],
           "payloadLoading": "deferred"
         },
         {
@@ -275340,10 +275285,10 @@
         },
         {
           "id": "pat.n4.d02.want-to",
-          "form": "Vたい",
+          "form": "Vたい／Vたがる",
           "reading": "どうしますけいたい",
-          "meaning": "Expresa lo que el hablante quiere hacer.",
-          "context": "La forma verbal se construye sobre la base ます.",
+          "meaning": "Distingue el deseo del hablante del deseo observado en otra persona.",
+          "context": "Base ます + たい expresa el deseo propio; たがる presenta el deseo visible de otra persona.",
           "source": "temario-02-n5-n4.md#N4-05",
           "review": {
             "status": "draft",
@@ -275889,10 +275834,12 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Di que quieres visitar la escuela secundaria.",
-          "stimulus": "Di que quieres visitar la escuela secundaria.",
+          "prompt": "Escribe en hiragana que quieres visitar una escuela secundaria.",
+          "stimulus": "中学校を訪ねる / たい",
           "acceptedAnswers": [
-            "ちゅうがっこうをたずねたいです"
+            "ちゅうがっこうをたずねたいです",
+            "ちゅうがっこうへいきたいです",
+            "ちゅうがっこうにいきたいです"
           ],
           "payloadLoading": "deferred"
         },
@@ -275907,8 +275854,8 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Escribe otra frase que use deseo del hablante.",
-          "stimulus": "Forma una frase original: deseo del hablante.",
+          "prompt": "Escribe en hiragana: quiero participar en el próximo torneo.",
+          "stimulus": "次の大会に出る / たい",
           "acceptedAnswers": [
             "つぎのたいかいにでたいです"
           ],
@@ -275925,10 +275872,10 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Forma una frase original con el patrón Vたい.",
-          "stimulus": "Forma una frase original: deseo del hablante.",
+          "prompt": "Escribe en hiragana: mi amigo parece querer ver una obra nueva.",
+          "stimulus": "友だちは新しい作品を見る / たがる",
           "acceptedAnswers": [
-            "あたらしいさくひんをみたいです"
+            "ともだちはあたらしいさくひんをみたがっています"
           ],
           "payloadLoading": "deferred"
         }
@@ -276095,7 +276042,7 @@
         {
           "id": "pat.n4.d02.intention-tsumori",
           "form": "Vつもりだ",
-          "reading": "どうしじしょけいないつもり",
+          "reading": "どうし じしょけい ないけい つもりだ",
           "meaning": "Expresa una intención actual.",
           "context": "Puede afirmarse o negarse según la forma anterior.",
           "source": "temario-02-n5-n4.md#N4-05",
@@ -276661,10 +276608,10 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Escribe otra frase que use intención prevista.",
-          "stimulus": "Forma una frase original: intención prevista.",
+          "prompt": "Escribe en hiragana que no piensas participar en el torneo.",
+          "stimulus": "大会に出ない / つもりです",
           "acceptedAnswers": [
-            "こんてすとにでないつもりです"
+            "たいかいにでないつもりです"
           ],
           "payloadLoading": "deferred"
         },
@@ -276679,8 +276626,8 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Forma una frase original con el patrón Vつもりだ.",
-          "stimulus": "Forma una frase original: intención prevista.",
+          "prompt": "Escribe en hiragana que piensas cambiar este plan.",
+          "stimulus": "この計画は変える / つもりです",
           "acceptedAnswers": [
             "このけいかくはかえるつもりです"
           ],
@@ -276712,6 +276659,7 @@
         "obj.word.n4.d02.kawaru.written-form-production",
         "obj.word.n4.d02.kaeru.lexical-meaning-retrieval",
         "obj.word.n4.d02.kaeru.written-form-production",
+        "obj.word.n4.d02.kaeru.kana-structure-retrieval",
         "obj.pat.n4.d02.plan-yotei.written-structure-retrieval"
       ],
       "coverTone": "application",
@@ -276834,8 +276782,9 @@
           "id": "word.n4.d02.kaeru",
           "form": "変える",
           "reading": "かえる",
-          "meaning": "modificar",
+          "meaning": "cambiar; modificar",
           "meanings": [
+            "cambiar",
             "modificar"
           ],
           "forms": [
@@ -277356,7 +277305,7 @@
             "input": "keyboard"
           },
           "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-          "stimulus": "変えるについて話します。",
+          "stimulus": "雨なので、来週の旅行の予定を変えることにしました。",
           "payloadLoading": "deferred"
         },
         {
@@ -277371,7 +277320,7 @@
             "input": "keyboard"
           },
           "prompt": "Escribe la forma japonesa correspondiente al significado.",
-          "stimulus": "modificar",
+          "stimulus": "cambiar; modificar",
           "payloadLoading": "deferred"
         },
         {
@@ -277386,7 +277335,61 @@
             "input": "keyboard"
           },
           "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-          "stimulus": "変えるについて話します。",
+          "stimulus": "雨なので、来週の旅行の予定を変えることにしました。",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d02.kaeru.reading.guided",
+          "itemId": "word.n4.d02.kaeru",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n4.d02.kaeru.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "変える",
+          "acceptedAnswers": [
+            "かえる"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d02.kaeru.reading.isolated",
+          "itemId": "word.n4.d02.kaeru",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d02.kaeru.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "変える",
+          "acceptedAnswers": [
+            "かえる"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d02.kaeru.reading.context",
+          "itemId": "word.n4.d02.kaeru",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d02.kaeru.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "雨なので、来週の旅行の予定を変えることにしました。",
+          "acceptedAnswers": [
+            "かえる"
+          ],
           "payloadLoading": "deferred"
         },
         {
@@ -279142,6 +279145,7 @@
         "obj.word.n4.d02.douri.written-form-production",
         "obj.word.n4.d02.taikai.lexical-meaning-retrieval",
         "obj.word.n4.d02.taikai.written-form-production",
+        "obj.word.n4.d02.taikai.kana-structure-retrieval",
         "obj.word.n4.d02.gyouji.lexical-meaning-retrieval",
         "obj.word.n4.d02.gyouji.written-form-production",
         "obj.word.n4.d02.hassoku.lexical-meaning-retrieval",
@@ -279213,7 +279217,10 @@
           "reading": "たいかい",
           "meaning": "torneo",
           "meanings": [
-            "torneo"
+            "torneo",
+            "campeonato",
+            "certamen",
+            "concurso"
           ],
           "forms": [
             "たいかい"
@@ -279533,7 +279540,7 @@
             "input": "keyboard"
           },
           "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-          "stimulus": "大会に出場します。",
+          "stimulus": "来月のスピーチ大会に出るつもりです。",
           "payloadLoading": "deferred"
         },
         {
@@ -279563,7 +279570,61 @@
             "input": "keyboard"
           },
           "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-          "stimulus": "大会に出場します。",
+          "stimulus": "来月のスピーチ大会に出るつもりです。",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d02.taikai.reading.guided",
+          "itemId": "word.n4.d02.taikai",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n4.d02.taikai.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "大会",
+          "acceptedAnswers": [
+            "たいかい"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d02.taikai.reading.isolated",
+          "itemId": "word.n4.d02.taikai",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d02.taikai.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "大会",
+          "acceptedAnswers": [
+            "たいかい"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d02.taikai.reading.context",
+          "itemId": "word.n4.d02.taikai",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d02.taikai.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "来月のスピーチ大会に出るつもりです。",
+          "acceptedAnswers": [
+            "たいかい"
+          ],
           "payloadLoading": "deferred"
         },
         {
@@ -279949,10 +280010,10 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué hará el próximo año?",
-          "stimulus": "にゅうがくしてから、がくしゅうを つづけています。 らいねんは だいがくいんで けんきゅうする よていです。 しけんの じゅんびを はじめることにしました。",
+          "prompt": "Responde en japonés: ¿qué hará el próximo año?",
+          "stimulus": "入学してから、学習を続けています。来年は大学院で研究する予定です。試験の準備を始めることにしました。",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "だいがくいんで けんきゅうする よていです。",
+          "modelAnswer": "大学院で研究する予定です。",
           "selfCheckCriteria": [
             "Indica el lugar de estudio.",
             "Menciona la investigación.",
@@ -279972,10 +280033,10 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué decisión tomó ahora?",
-          "stimulus": "にゅうがくしてから、がくしゅうを つづけています。 らいねんは だいがくいんで けんきゅうする よていです。 しけんの じゅんびを はじめることにしました。",
+          "prompt": "Responde en japonés: ¿qué decisión tomó ahora?",
+          "stimulus": "入学してから、学習を続けています。来年は大学院で研究する予定です。試験の準備を始めることにしました。",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "しけんの じゅんびを はじめることにしました。",
+          "modelAnswer": "試験の準備を始めることにしました。",
           "selfCheckCriteria": [
             "Nombra la preparación del examen.",
             "Expresa una decisión propia.",
@@ -280219,7 +280280,10 @@
           },
           "prompt": "¿Qué actividad se cambió de fecha?",
           "acceptedAnswers": [
-            "la proyección de la obra"
+            "la proyección de la obra",
+            "la proyección",
+            "proyección",
+            "ver la obra"
           ],
           "textRef": "text.n4.d02.plan-change",
           "payloadLoading": "deferred"
@@ -280237,7 +280301,11 @@
           },
           "prompt": "¿Para cuándo quedó?",
           "acceptedAnswers": [
-            "para la próxima semana"
+            "para la próxima semana",
+            "la próxima semana",
+            "próxima semana",
+            "la semana que viene",
+            "para la semana que viene"
           ],
           "textRef": "text.n4.d02.plan-change",
           "payloadLoading": "deferred"
@@ -284091,10 +284159,10 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Di que llevarás las pertenencias a tu compañera.",
-          "stimulus": "Di que llevarás las pertenencias a tu compañera.",
+          "prompt": "Escribe en hiragana: llevaré los documentos a una amistad.",
+          "stimulus": "友だちに資料を届ける / てあげる",
           "acceptedAnswers": [
-            "どうりょうにもちものをもってかえってあげます"
+            "ともだちにしりょうをとどけてあげます"
           ],
           "payloadLoading": "deferred"
         },
@@ -284109,10 +284177,11 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Escribe otra frase que use favor que uno hace.",
-          "stimulus": "Forma una frase original: favor que uno hace.",
+          "prompt": "Escribe en hiragana: ayudaré a una amistad con la tarea.",
+          "stimulus": "友だちの作業を手伝う / てあげる",
           "acceptedAnswers": [
-            "ともだちにれんらくをつたえてあげます"
+            "ともだちのさぎょうをてつだってあげます",
+            "ともだちのしごとをてつだってあげます"
           ],
           "payloadLoading": "deferred"
         },
@@ -284127,10 +284196,10 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Forma una frase original con el patrón Vてあげる.",
-          "stimulus": "Forma una frase original: favor que uno hace.",
+          "prompt": "Escribe en hiragana: llevaré los documentos a un compañero menor.",
+          "stimulus": "後輩に資料を届ける / てあげる",
           "acceptedAnswers": [
-            "せんせいにしりょうをとどけてあげます"
+            "こうはいにしりょうをとどけてあげます"
           ],
           "payloadLoading": "deferred"
         }
@@ -284150,6 +284219,7 @@
         "obj.word.n4.d03.teire.written-form-production",
         "obj.word.n4.d03.riyou.lexical-meaning-retrieval",
         "obj.word.n4.d03.riyou.written-form-production",
+        "obj.word.n4.d03.riyou.kana-structure-retrieval",
         "obj.word.n4.d03.koudou.lexical-meaning-retrieval",
         "obj.word.n4.d03.koudou.written-form-production",
         "obj.word.n4.d03.chikara.lexical-meaning-retrieval",
@@ -284189,7 +284259,10 @@
           "reading": "りよう",
           "meaning": "uso",
           "meanings": [
-            "uso"
+            "uso",
+            "utilización",
+            "utilizar",
+            "usar"
           ],
           "forms": [
             "りよう"
@@ -284429,7 +284502,7 @@
             "input": "keyboard"
           },
           "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-          "stimulus": "利用について話します。",
+          "stimulus": "毎日、図書館を利用してべんきょうしています。",
           "payloadLoading": "deferred"
         },
         {
@@ -284459,7 +284532,61 @@
             "input": "keyboard"
           },
           "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-          "stimulus": "利用について話します。",
+          "stimulus": "毎日、図書館を利用してべんきょうしています。",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d03.riyou.reading.guided",
+          "itemId": "word.n4.d03.riyou",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n4.d03.riyou.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "利用",
+          "acceptedAnswers": [
+            "りよう"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d03.riyou.reading.isolated",
+          "itemId": "word.n4.d03.riyou",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d03.riyou.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "利用",
+          "acceptedAnswers": [
+            "りよう"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d03.riyou.reading.context",
+          "itemId": "word.n4.d03.riyou",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d03.riyou.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "毎日、図書館を利用してべんきょうしています。",
+          "acceptedAnswers": [
+            "りよう"
+          ],
           "payloadLoading": "deferred"
         },
         {
@@ -285057,7 +285184,7 @@
         {
           "id": "pat.n4.d03.n-desu",
           "form": "V/い-adj/な-adj/N + んです／～んですか",
-          "reading": "どうしけいようしめいしんですんですか",
+          "reading": "んです んですか",
           "meaning": "Añade una explicación contextual o pregunta por ella.",
           "context": "La forma anterior cambia con la clase de palabra; la pregunta conserva んですか.",
           "source": "temario-02-n5-n4.md#N4-09",
@@ -285605,10 +285732,12 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Pregunta por qué la persona está inquieta.",
-          "stimulus": "Pregunta por qué la persona está inquieta.",
+          "prompt": "Escribe en hiragana: pregunta por qué la persona está inquieta.",
+          "stimulus": "どうして / 不安だ / んですか",
           "acceptedAnswers": [
-            "どうしてふあんなんですか"
+            "どうしてふあんなんですか",
+            "なぜふあんなんですか",
+            "どうしてしんぱいなんですか"
           ],
           "payloadLoading": "deferred"
         },
@@ -285623,8 +285752,8 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Escribe otra frase que use explicación contextual y pregunta.",
-          "stimulus": "Forma una frase original: explicación contextual y pregunta.",
+          "prompt": "Escribe en hiragana: pregunta si hay alguna razón.",
+          "stimulus": "何か理由がある / んですか",
           "acceptedAnswers": [
             "なにかりゆうがあるんですか"
           ],
@@ -285641,8 +285770,8 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Forma una frase original con el patrón V/い-adj/な-adj/N + んです／～んですか.",
-          "stimulus": "Forma una frase original: explicación contextual y pregunta.",
+          "prompt": "Escribe en hiragana: pregunta por qué la persona tiene problemas.",
+          "stimulus": "どうして / 困っている / んですか",
           "acceptedAnswers": [
             "どうしてこまっているんですか"
           ],
@@ -285666,12 +285795,14 @@
         "obj.word.n4.d03.yakunitatsu.written-form-production",
         "obj.word.n4.d03.tazuneru.lexical-meaning-retrieval",
         "obj.word.n4.d03.tazuneru.written-form-production",
+        "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
         "obj.word.n4.d03.mochisaru.lexical-meaning-retrieval",
         "obj.word.n4.d03.mochisaru.written-form-production",
         "obj.word.n4.d03.naraigoto.lexical-meaning-retrieval",
         "obj.word.n4.d03.naraigoto.written-form-production",
         "obj.word.n4.d03.hitoanshin.lexical-meaning-retrieval",
         "obj.word.n4.d03.hitoanshin.written-form-production",
+        "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
         "obj.word.n4.d03.kashidasu.lexical-meaning-retrieval",
         "obj.word.n4.d03.kashidasu.written-form-production",
         "obj.pat.n4.d03.kara-reason.written-structure-retrieval"
@@ -285722,12 +285853,14 @@
           "reading": "たずねる",
           "meaning": "preguntar",
           "meanings": [
-            "preguntar"
+            "preguntar",
+            "indagar",
+            "consultar"
           ],
           "forms": [
             "たずねる"
           ],
-          "context": "Término de habilidades, apoyo y trabajo; ejemplo provisional original, sujeto a revisión lingüística.",
+          "context": "Significa preguntar; se distingue de 訪ねる, que significa visitar.",
           "source": "Candidato JMdict NG/OpenJLPT 1369940 (openjlpt; etiquetas ichi1,news2,nf27); seleccionado mediante scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
           "review": {
             "status": "draft",
@@ -286018,7 +286151,7 @@
             "input": "keyboard"
           },
           "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-          "stimulus": "尋ねるについて話します。",
+          "stimulus": "道がわからなかったので、駅員に尋ねました。",
           "payloadLoading": "deferred"
         },
         {
@@ -286048,7 +286181,61 @@
             "input": "keyboard"
           },
           "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-          "stimulus": "尋ねるについて話します。",
+          "stimulus": "道がわからなかったので、駅員に尋ねました。",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d03.tazuneru.reading.guided",
+          "itemId": "word.n4.d03.tazuneru",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "尋ねる",
+          "acceptedAnswers": [
+            "たずねる"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d03.tazuneru.reading.isolated",
+          "itemId": "word.n4.d03.tazuneru",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "尋ねる",
+          "acceptedAnswers": [
+            "たずねる"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d03.tazuneru.reading.context",
+          "itemId": "word.n4.d03.tazuneru",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "道がわからなかったので、駅員に尋ねました。",
+          "acceptedAnswers": [
+            "たずねる"
+          ],
           "payloadLoading": "deferred"
         },
         {
@@ -286243,7 +286430,7 @@
             "input": "keyboard"
           },
           "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-          "stimulus": "一安心について話します。",
+          "stimulus": "ぶじに試験がおわって、一安心しました。",
           "payloadLoading": "deferred"
         },
         {
@@ -286273,7 +286460,61 @@
             "input": "keyboard"
           },
           "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-          "stimulus": "一安心について話します。",
+          "stimulus": "ぶじに試験がおわって、一安心しました。",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d03.hitoanshin.reading.guided",
+          "itemId": "word.n4.d03.hitoanshin",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "一安心",
+          "acceptedAnswers": [
+            "ひとあんしん"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d03.hitoanshin.reading.isolated",
+          "itemId": "word.n4.d03.hitoanshin",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "一安心",
+          "acceptedAnswers": [
+            "ひとあんしん"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d03.hitoanshin.reading.context",
+          "itemId": "word.n4.d03.hitoanshin",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "ぶじに試験がおわって、一安心しました。",
+          "acceptedAnswers": [
+            "ひとあんしん"
+          ],
           "payloadLoading": "deferred"
         },
         {
@@ -287223,10 +287464,10 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Por qué llegará tarde?",
-          "stimulus": "きょうは しごとが おおいので、かいぎに おくれます。 どうりょうが さぎょうを てつだってくれることになりました。 あとで りゆうを せつめいします。",
+          "prompt": "Responde en japonés: ¿por qué llegará tarde?",
+          "stimulus": "今日は仕事が多いので、会議に遅れます。どうりょうが作業を手伝ってくれることになりました。あとで理由を説明します。",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "しごとが おおいので、おくれます。",
+          "modelAnswer": "仕事が多いので、会議に遅れます。",
           "selfCheckCriteria": [
             "Recupera la cantidad de trabajo como causa.",
             "Indica el retraso.",
@@ -287246,10 +287487,10 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué apoyo se acordó?",
-          "stimulus": "きょうは しごとが おおいので、かいぎに おくれます。 どうりょうが さぎょうを てつだってくれることになりました。 あとで りゆうを せつめいします。",
+          "prompt": "Responde en japonés: ¿qué apoyo se acordó?",
+          "stimulus": "今日は仕事が多いので、会議に遅れます。どうりょうが作業を手伝ってくれることになりました。あとで理由を説明します。",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "どうりょうが さぎょうを てつだってくれます。",
+          "modelAnswer": "どうりょうが作業を手伝ってくれることになりました。",
           "selfCheckCriteria": [
             "Identifica a la persona que ayuda.",
             "Menciona la tarea.",
@@ -289007,6 +289248,7 @@
         "obj.word.n4.d04.ika.written-form-production",
         "obj.word.n4.d04.baai.lexical-meaning-retrieval",
         "obj.word.n4.d04.baai.written-form-production",
+        "obj.word.n4.d04.baai.kana-structure-retrieval",
         "obj.word.n4.d04.seisan.lexical-meaning-retrieval",
         "obj.word.n4.d04.seisan.written-form-production",
         "obj.word.n4.d04.bangumi.lexical-meaning-retrieval",
@@ -289322,6 +289564,60 @@
           },
           "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
           "stimulus": "その場合は、入り口で待ちます。",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d04.baai.reading.guided",
+          "itemId": "word.n4.d04.baai",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n4.d04.baai.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "場合",
+          "acceptedAnswers": [
+            "ばあい"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d04.baai.reading.isolated",
+          "itemId": "word.n4.d04.baai",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d04.baai.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "場合",
+          "acceptedAnswers": [
+            "ばあい"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d04.baai.reading.context",
+          "itemId": "word.n4.d04.baai",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d04.baai.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "その場合は、入り口で待ちます。",
+          "acceptedAnswers": [
+            "ばあい"
+          ],
           "payloadLoading": "deferred"
         },
         {
@@ -289747,9 +290043,9 @@
             "input": "keyboard"
           },
           "prompt": "Continúa la secuencia: abre la puerta y después entra.",
-          "stimulus": "ドアを開けます。中に入ります。",
+          "stimulus": "窓を開けます。風が入ります。",
           "acceptedAnswers": [
-            "どあをあけますそしてなかにはいります"
+            "まどをあけますそしてかぜがはいります"
           ],
           "payloadLoading": "deferred"
         }
@@ -290467,10 +290763,10 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Escribe que primero lees y luego escribes una impresión.",
-          "stimulus": "本を読む → 感想を書く",
+          "prompt": "Escribe en hiragana: primero leo un libro y después vuelvo a casa.",
+          "stimulus": "本を読む → 帰る",
           "acceptedAnswers": [
-            "ほんをよんでからかんそうをかきます"
+            "ほんをよんでからかえります"
           ],
           "payloadLoading": "deferred"
         },
@@ -290485,10 +290781,10 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Indica que consultarás el mapa antes de salir.",
-          "stimulus": "地図を調べる → 出発する",
+          "prompt": "Escribe en hiragana: después de ir a la estación, veo a una amistad.",
+          "stimulus": "駅へ行く → 友だちに会う",
           "acceptedAnswers": [
-            "ちずをしらべてからしゅっぱつします"
+            "えきへいってからともだちにあいます"
           ],
           "payloadLoading": "deferred"
         },
@@ -290503,10 +290799,10 @@
             "system": "hiragana",
             "input": "keyboard"
           },
-          "prompt": "Ordena las dos acciones con Vてから.",
-          "stimulus": "食事をする → 散歩する",
+          "prompt": "Ordena en japonés: después de comer, doy un paseo.",
+          "stimulus": "ごはんを食べる → 散歩する",
           "acceptedAnswers": [
-            "しょくじをしてからさんぽします"
+            "ごはんをたべてからさんぽします"
           ],
           "payloadLoading": "deferred"
         }
@@ -291290,6 +291586,7 @@
         "obj.word.n4.d04.fueru.written-form-production",
         "obj.word.n4.d04.machigaeru.lexical-meaning-retrieval",
         "obj.word.n4.d04.machigaeru.written-form-production",
+        "obj.word.n4.d04.machigaeru.kana-structure-retrieval",
         "obj.word.n4.d04.shiraberu.lexical-meaning-retrieval",
         "obj.word.n4.d04.shiraberu.written-form-production",
         "obj.word.n4.d04.sukunakutomo.lexical-meaning-retrieval",
@@ -291666,6 +291963,60 @@
           },
           "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
           "stimulus": "地図の道を間違えました。",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d04.machigaeru.reading.guided",
+          "itemId": "word.n4.d04.machigaeru",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n4.d04.machigaeru.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "間違える",
+          "acceptedAnswers": [
+            "まちがえる"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d04.machigaeru.reading.isolated",
+          "itemId": "word.n4.d04.machigaeru",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d04.machigaeru.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "間違える",
+          "acceptedAnswers": [
+            "まちがえる"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d04.machigaeru.reading.context",
+          "itemId": "word.n4.d04.machigaeru",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d04.machigaeru.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "地図の道を間違えました。",
+          "acceptedAnswers": [
+            "まちがえる"
+          ],
           "payloadLoading": "deferred"
         },
         {
@@ -292683,6 +293034,7 @@
         "obj.word.n4.d04.saka.written-form-production",
         "obj.word.n4.d04.okujo.lexical-meaning-retrieval",
         "obj.word.n4.d04.okujo.written-form-production",
+        "obj.word.n4.d04.okujo.kana-structure-retrieval",
         "obj.word.n4.d04.irikuchi.lexical-meaning-retrieval",
         "obj.word.n4.d04.irikuchi.written-form-production",
         "obj.word.n4.d04.aida.lexical-meaning-retrieval",
@@ -293171,7 +293523,7 @@
             "input": "keyboard"
           },
           "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-          "stimulus": "屋上から東京の景色を見ました。",
+          "stimulus": "屋上で友だちと話しました。",
           "payloadLoading": "deferred"
         },
         {
@@ -293201,7 +293553,61 @@
             "input": "keyboard"
           },
           "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-          "stimulus": "屋上から東京の景色を見ました。",
+          "stimulus": "屋上で友だちと話しました。",
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d04.okujo.reading.guided",
+          "itemId": "word.n4.d04.okujo",
+          "kind": "short-answer",
+          "mode": "guided",
+          "objectiveId": "obj.word.n4.d04.okujo.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "屋上",
+          "acceptedAnswers": [
+            "おくじょう"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d04.okujo.reading.isolated",
+          "itemId": "word.n4.d04.okujo",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d04.okujo.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "屋上",
+          "acceptedAnswers": [
+            "おくじょう"
+          ],
+          "payloadLoading": "deferred"
+        },
+        {
+          "id": "content.word.n4.d04.okujo.reading.context",
+          "itemId": "word.n4.d04.okujo",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.n4.d04.okujo.kana-structure-retrieval",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en hiragana la lectura de la palabra.",
+          "stimulus": "屋上で友だちと話しました。",
+          "acceptedAnswers": [
+            "おくじょう"
+          ],
           "payloadLoading": "deferred"
         },
         {
@@ -294120,7 +294526,7 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Dónde estaba el pajarito que vio la persona?",
+          "prompt": "Responde en japonés: ¿dónde estaba el pajarito que vio la persona?",
           "stimulus": "こうえんで見た小鳥は、港の近くにいました。作者が書いた物語にも、小鳥が出てきます。短い話ですが、主人公の言葉ははっきりしています。",
           "rubricRef": "rubric.inferential-reading.v1",
           "modelAnswer": "港の近くにいました。",
@@ -294143,7 +294549,7 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué tienen en común el paseo y el relato del autor?",
+          "prompt": "Responde en japonés: ¿qué tienen en común el paseo y el relato del autor?",
           "stimulus": "こうえんで見た小鳥は、港の近くにいました。作者が書いた物語にも、小鳥が出てきます。短い話ですが、主人公の言葉ははっきりしています。",
           "rubricRef": "rubric.inferential-reading.v1",
           "modelAnswer": "どちらにも小鳥が出てきます。",
@@ -294212,7 +294618,7 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué ciudad es más grande?",
+          "prompt": "Responde en japonés: ¿qué ciudad es más grande?",
           "stimulus": "東京と京都を比べると、東京のほうが大きいです。京都は東京より静かで、町の中心に古い建物が多いです。どちらも特別な町ですが、旅行の目的によって選び方が変わります。",
           "rubricRef": "rubric.inferential-reading.v1",
           "modelAnswer": "東京のほうが大きいです。",
@@ -294235,7 +294641,7 @@
             "system": "free-text",
             "input": "keyboard"
           },
-          "prompt": "¿Qué puede cambiar la forma de elegir una ciudad?",
+          "prompt": "Responde en japonés: ¿qué puede cambiar la forma de elegir una ciudad?",
           "stimulus": "東京と京都を比べると、東京のほうが大きいです。京都は東京より静かで、町の中心に古い建物が多いです。どちらも特別な町ですが、旅行の目的によって選び方が変わります。",
           "rubricRef": "rubric.inferential-reading.v1",
           "modelAnswer": "旅行の目的です。",
@@ -354579,6 +354985,7 @@
         "obj.word.n4.d01.suteru.written-form-production",
         "obj.word.n4.d01.hirou.lexical-meaning-retrieval",
         "obj.word.n4.d01.hirou.written-form-production",
+        "obj.word.n4.d01.hirou.kana-structure-retrieval",
         "obj.word.n4.d01.yogoreru.lexical-meaning-retrieval",
         "obj.word.n4.d01.yogoreru.written-form-production",
         "obj.word.n4.d01.kowasu.lexical-meaning-retrieval",
@@ -354924,6 +355331,7 @@
         "obj.word.n4.d02.keikaku.written-form-production",
         "obj.word.n4.d02.saisho.lexical-meaning-retrieval",
         "obj.word.n4.d02.saisho.written-form-production",
+        "obj.word.n4.d02.saisho.kana-structure-retrieval",
         "obj.word.n4.d02.saikin.lexical-meaning-retrieval",
         "obj.word.n4.d02.saikin.written-form-production",
         "obj.word.n4.d02.saigo.lexical-meaning-retrieval",
@@ -354983,6 +355391,7 @@
         "obj.word.n4.d02.kawaru.written-form-production",
         "obj.word.n4.d02.kaeru.lexical-meaning-retrieval",
         "obj.word.n4.d02.kaeru.written-form-production",
+        "obj.word.n4.d02.kaeru.kana-structure-retrieval",
         "obj.word.n4.d02.omou.lexical-meaning-retrieval",
         "obj.word.n4.d02.omou.written-form-production",
         "obj.word.n4.d02.narau.lexical-meaning-retrieval",
@@ -355022,6 +355431,7 @@
         "obj.word.n4.d02.douri.written-form-production",
         "obj.word.n4.d02.taikai.lexical-meaning-retrieval",
         "obj.word.n4.d02.taikai.written-form-production",
+        "obj.word.n4.d02.taikai.kana-structure-retrieval",
         "obj.word.n4.d02.gyouji.lexical-meaning-retrieval",
         "obj.word.n4.d02.gyouji.written-form-production",
         "obj.word.n4.d02.hassoku.lexical-meaning-retrieval",
@@ -355386,6 +355796,7 @@
         "obj.word.n4.d03.teire.written-form-production",
         "obj.word.n4.d03.riyou.lexical-meaning-retrieval",
         "obj.word.n4.d03.riyou.written-form-production",
+        "obj.word.n4.d03.riyou.kana-structure-retrieval",
         "obj.word.n4.d03.koudou.lexical-meaning-retrieval",
         "obj.word.n4.d03.koudou.written-form-production",
         "obj.word.n4.d03.chikara.lexical-meaning-retrieval",
@@ -355416,12 +355827,14 @@
         "obj.word.n4.d03.yakunitatsu.written-form-production",
         "obj.word.n4.d03.tazuneru.lexical-meaning-retrieval",
         "obj.word.n4.d03.tazuneru.written-form-production",
+        "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
         "obj.word.n4.d03.mochisaru.lexical-meaning-retrieval",
         "obj.word.n4.d03.mochisaru.written-form-production",
         "obj.word.n4.d03.naraigoto.lexical-meaning-retrieval",
         "obj.word.n4.d03.naraigoto.written-form-production",
         "obj.word.n4.d03.hitoanshin.lexical-meaning-retrieval",
         "obj.word.n4.d03.hitoanshin.written-form-production",
+        "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
         "obj.word.n4.d03.kashidasu.lexical-meaning-retrieval",
         "obj.word.n4.d03.kashidasu.written-form-production",
         "obj.word.n4.d03.kyouin.lexical-meaning-retrieval",
@@ -355794,6 +356207,7 @@
         "obj.word.n4.d04.ika.written-form-production",
         "obj.word.n4.d04.baai.lexical-meaning-retrieval",
         "obj.word.n4.d04.baai.written-form-production",
+        "obj.word.n4.d04.baai.kana-structure-retrieval",
         "obj.word.n4.d04.seisan.lexical-meaning-retrieval",
         "obj.word.n4.d04.seisan.written-form-production",
         "obj.word.n4.d04.bangumi.lexical-meaning-retrieval",
@@ -355838,6 +356252,7 @@
         "obj.word.n4.d04.fueru.written-form-production",
         "obj.word.n4.d04.machigaeru.lexical-meaning-retrieval",
         "obj.word.n4.d04.machigaeru.written-form-production",
+        "obj.word.n4.d04.machigaeru.kana-structure-retrieval",
         "obj.word.n4.d04.shiraberu.lexical-meaning-retrieval",
         "obj.word.n4.d04.shiraberu.written-form-production",
         "obj.word.n4.d04.sukunakutomo.lexical-meaning-retrieval",
@@ -355870,6 +356285,7 @@
         "obj.word.n4.d04.saka.written-form-production",
         "obj.word.n4.d04.okujo.lexical-meaning-retrieval",
         "obj.word.n4.d04.okujo.written-form-production",
+        "obj.word.n4.d04.okujo.kana-structure-retrieval",
         "obj.word.n4.d04.irikuchi.lexical-meaning-retrieval",
         "obj.word.n4.d04.irikuchi.written-form-production",
         "obj.word.n4.d04.aida.lexical-meaning-retrieval",
@@ -380750,11 +381166,11 @@
             {
               "id": "ex.word.n4.d01.kenkyuushitsu.1",
               "itemId": "word.n4.d01.kenkyuushitsu",
-              "context": "研究室について話します。",
-              "note": "Hablamos sobre «laboratorio».",
+              "context": "先生のきょかをもらってから、研究室に入ってください。",
+              "note": "Por favor, entre al laboratorio después de recibir el permiso del profesor.",
               "segments": [
-                "研究室",
-                "について話します。"
+                "先生のきょかをもらってから、",
+                "研究室に入ってください。"
               ]
             }
           ]
@@ -381132,11 +381548,12 @@
             {
               "id": "ex.word.n4.d01.kitchin.1",
               "itemId": "word.n4.d01.kitchin",
-              "context": "キッチンについて話します。",
-              "note": "Hablamos sobre «cocina».",
+              "context": "キッチンの水道がこわれているので、使わないでください。",
+              "note": "Como el grifo de la cocina está averiado, por favor no lo use.",
               "segments": [
-                "キッチン",
-                "について話します。"
+                "キッチンの",
+                "水道がこわれているので、",
+                "使わないでください。"
               ]
             },
             {
@@ -381296,6 +381713,7 @@
           "introducedObjectiveIds": [
             "obj.word.n4.d01.hirou.lexical-meaning-retrieval",
             "obj.word.n4.d01.hirou.written-form-production",
+            "obj.word.n4.d01.hirou.kana-structure-retrieval",
             "obj.word.n4.d01.yogoreru.lexical-meaning-retrieval",
             "obj.word.n4.d01.yogoreru.written-form-production",
             "obj.word.n4.d01.kowasu.lexical-meaning-retrieval",
@@ -381307,11 +381725,12 @@
             {
               "id": "ex.word.n4.d01.hirou.1",
               "itemId": "word.n4.d01.hirou",
-              "context": "拾うについて話します。",
-              "note": "Hablamos sobre «recoger».",
+              "context": "道におちているごみを拾って、ごみ箱にすてました。",
+              "note": "Recogí la basura caída en la calle y la tiré a la papelera.",
               "segments": [
-                "拾う",
-                "について話します。"
+                "道におちているごみを",
+                "拾って、",
+                "ごみ箱にすてました。"
               ]
             },
             {
@@ -381624,10 +382043,11 @@
             {
               "id": "ex.pat.n4.d01.teiru-state.2",
               "itemId": "pat.n4.d01.teiru-state",
-              "context": "みずがかわいています",
-              "note": "El agua se ha secado.",
+              "context": "ゆかがかわいています",
+              "note": "El suelo se ha secado.",
               "segments": [
-                "みずがかわいています"
+                "ゆかが",
+                "かわいています"
               ]
             }
           ]
@@ -382200,6 +382620,7 @@
             "obj.word.n4.d02.keikaku.written-form-production",
             "obj.word.n4.d02.saisho.lexical-meaning-retrieval",
             "obj.word.n4.d02.saisho.written-form-production",
+            "obj.word.n4.d02.saisho.kana-structure-retrieval",
             "obj.word.n4.d02.saikin.lexical-meaning-retrieval",
             "obj.word.n4.d02.saikin.written-form-production"
           ],
@@ -382630,11 +383051,11 @@
         {
           "id": "teach.batch.n4.d02.l04.grammar.pat.n4.d02.want-to",
           "kind": "explanation",
-          "title": "Vたい",
+          "title": "Vたい／Vたがる",
           "paragraphs": [
-            "La forma verbal se construye sobre la base ます.",
-            "La frase debe mantener la forma y el sentido que pide la consigna.",
-            "No atribuyas el deseo de otra persona sin marcarlo."
+            "Usa ～たい para expresar el deseo propio.",
+            "Usa ～たがる para describir el deseo que manifiesta otra persona.",
+            "～たい suele referirse al deseo del hablante; ～たがる atribuye una tendencia observable a otra persona."
           ],
           "itemIds": [
             "pat.n4.d02.want-to"
@@ -382655,10 +383076,12 @@
             {
               "id": "ex.pat.n4.d02.want-to.2",
               "itemId": "pat.n4.d02.want-to",
-              "context": "あたらしいさくひんをみたいです",
-              "note": "Quiero ver una obra nueva.",
+              "context": "弟は新しい作品を見たがっています。",
+              "note": "Mi hermano menor parece querer ver una obra nueva.",
               "segments": [
-                "あたらしいさくひんをみたいです"
+                "弟は",
+                "新しい作品を",
+                "見たがっています。"
               ]
             }
           ]
@@ -382982,7 +383405,8 @@
             "obj.word.n4.d02.kawaru.lexical-meaning-retrieval",
             "obj.word.n4.d02.kawaru.written-form-production",
             "obj.word.n4.d02.kaeru.lexical-meaning-retrieval",
-            "obj.word.n4.d02.kaeru.written-form-production"
+            "obj.word.n4.d02.kaeru.written-form-production",
+            "obj.word.n4.d02.kaeru.kana-structure-retrieval"
           ],
           "examples": [
             {
@@ -383008,11 +383432,12 @@
             {
               "id": "ex.word.n4.d02.kaeru.1",
               "itemId": "word.n4.d02.kaeru",
-              "context": "変えるについて話します。",
-              "note": "Hablamos sobre «modificar».",
+              "context": "雨なので、来週の旅行の予定を変えることにしました。",
+              "note": "Como llueve, decidí cambiar el plan del viaje de la próxima semana.",
               "segments": [
+                "雨なので、来週の旅行の予定を",
                 "変える",
-                "について話します。"
+                "ことにしました。"
               ]
             }
           ]
@@ -383543,6 +383968,7 @@
           "introducedObjectiveIds": [
             "obj.word.n4.d02.taikai.lexical-meaning-retrieval",
             "obj.word.n4.d02.taikai.written-form-production",
+            "obj.word.n4.d02.taikai.kana-structure-retrieval",
             "obj.word.n4.d02.gyouji.lexical-meaning-retrieval",
             "obj.word.n4.d02.gyouji.written-form-production",
             "obj.word.n4.d02.hassoku.lexical-meaning-retrieval",
@@ -383553,11 +383979,11 @@
             {
               "id": "ex.word.n4.d02.taikai.1",
               "itemId": "word.n4.d02.taikai",
-              "context": "大会に出場します。",
-              "note": "Participo en el torneo.",
+              "context": "来月のスピーチ大会に出るつもりです。",
+              "note": "Pienso participar en el concurso de discursos del mes que viene.",
               "segments": [
-                "大会",
-                "に出場します。"
+                "来月のスピーチ",
+                "大会に出るつもりです。"
               ]
             },
             {
@@ -384643,7 +385069,7 @@
           "paragraphs": [
             "El destinatario se marca con に cuando se explicita.",
             "La frase debe mantener la forma y el sentido que pide la consigna.",
-            "Puede sonar presuntuoso si se usa sin atender a la relación."
+            "～てあげる presenta una acción beneficiosa para un igual o alguien cercano; hacia una persona superior puede sonar presuntuoso. En ese caso, usa una forma respetuosa como お届けする."
           ],
           "itemIds": [
             "pat.n4.d03.te-ageru"
@@ -384664,10 +385090,11 @@
             {
               "id": "ex.pat.n4.d03.te-ageru.2",
               "itemId": "pat.n4.d03.te-ageru",
-              "context": "せんせいにしりょうをとどけてあげます",
-              "note": "Le llevaré el material al profesor.",
+              "context": "後輩に資料を届けてあげます。",
+              "note": "Le llevaré los documentos a un compañero menor.",
               "segments": [
-                "せんせいにしりょうをとどけてあげます"
+                "後輩に資料を",
+                "届けてあげます。"
               ]
             }
           ]
@@ -384728,6 +385155,7 @@
             "obj.word.n4.d03.teire.written-form-production",
             "obj.word.n4.d03.riyou.lexical-meaning-retrieval",
             "obj.word.n4.d03.riyou.written-form-production",
+            "obj.word.n4.d03.riyou.kana-structure-retrieval",
             "obj.word.n4.d03.koudou.lexical-meaning-retrieval",
             "obj.word.n4.d03.koudou.written-form-production",
             "obj.word.n4.d03.chikara.lexical-meaning-retrieval",
@@ -384747,11 +385175,12 @@
             {
               "id": "ex.word.n4.d03.riyou.1",
               "itemId": "word.n4.d03.riyou",
-              "context": "利用について話します。",
-              "note": "Hablamos sobre «uso».",
+              "context": "毎日、図書館を利用してべんきょうしています。",
+              "note": "Todos los días utilizo la biblioteca para estudiar.",
               "segments": [
+                "毎日、図書館を",
                 "利用",
-                "について話します。"
+                "してべんきょうしています。"
               ]
             },
             {
@@ -385104,7 +385533,7 @@
           "paragraphs": [
             "Término de habilidades, apoyo y trabajo; ejemplo provisional original, sujeto a revisión lingüística.",
             "Término de habilidades, apoyo y trabajo; ejemplo provisional original, sujeto a revisión lingüística.",
-            "Término de habilidades, apoyo y trabajo; ejemplo provisional original, sujeto a revisión lingüística.",
+            "Significa preguntar; se distingue de 訪ねる, que significa visitar.",
             "Término de habilidades, apoyo y trabajo; ejemplo provisional original, sujeto a revisión lingüística."
           ],
           "itemIds": [
@@ -385120,6 +385549,7 @@
             "obj.word.n4.d03.yakunitatsu.written-form-production",
             "obj.word.n4.d03.tazuneru.lexical-meaning-retrieval",
             "obj.word.n4.d03.tazuneru.written-form-production",
+            "obj.word.n4.d03.tazuneru.kana-structure-retrieval",
             "obj.word.n4.d03.mochisaru.lexical-meaning-retrieval",
             "obj.word.n4.d03.mochisaru.written-form-production"
           ],
@@ -385147,11 +385577,11 @@
             {
               "id": "ex.word.n4.d03.tazuneru.1",
               "itemId": "word.n4.d03.tazuneru",
-              "context": "尋ねるについて話します。",
-              "note": "Hablamos sobre «preguntar».",
+              "context": "道がわからなかったので、駅員に尋ねました。",
+              "note": "Como no sabía el camino, le pregunté al empleado de la estación.",
               "segments": [
-                "尋ねる",
-                "について話します。"
+                "道がわからなかったので、駅員に",
+                "尋ねました。"
               ]
             },
             {
@@ -385185,6 +385615,7 @@
             "obj.word.n4.d03.naraigoto.written-form-production",
             "obj.word.n4.d03.hitoanshin.lexical-meaning-retrieval",
             "obj.word.n4.d03.hitoanshin.written-form-production",
+            "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
             "obj.word.n4.d03.kashidasu.lexical-meaning-retrieval",
             "obj.word.n4.d03.kashidasu.written-form-production"
           ],
@@ -385202,11 +385633,12 @@
             {
               "id": "ex.word.n4.d03.hitoanshin.1",
               "itemId": "word.n4.d03.hitoanshin",
-              "context": "一安心について話します。",
-              "note": "Hablamos sobre «alivio».",
+              "context": "ぶじに試験がおわって、一安心しました。",
+              "note": "El examen terminó sin contratiempos y sentí un alivio.",
               "segments": [
+                "ぶじに試験がおわって、",
                 "一安心",
-                "について話します。"
+                "しました。"
               ]
             },
             {
@@ -385955,6 +386387,7 @@
             "obj.word.n4.d04.ika.written-form-production",
             "obj.word.n4.d04.baai.lexical-meaning-retrieval",
             "obj.word.n4.d04.baai.written-form-production",
+            "obj.word.n4.d04.baai.kana-structure-retrieval",
             "obj.word.n4.d04.seisan.lexical-meaning-retrieval",
             "obj.word.n4.d04.seisan.written-form-production",
             "obj.word.n4.d04.bangumi.lexical-meaning-retrieval",
@@ -386274,21 +386707,21 @@
             {
               "id": "ex.pat.n4.d04.te-kara-sequence.1",
               "itemId": "pat.n4.d04.te-kara-sequence",
-              "context": "本を読んでから、感想を書きます。",
-              "note": "Después de leer el libro, escribo mi impresión.",
+              "context": "本を読んでから、帰ります。",
+              "note": "Después de leer un libro, vuelvo a casa.",
               "segments": [
-                "本を読んでから",
-                "感想を書きます。"
+                "本を読んでから、",
+                "帰ります。"
               ]
             },
             {
               "id": "ex.pat.n4.d04.te-kara-sequence.2",
               "itemId": "pat.n4.d04.te-kara-sequence",
-              "context": "地図を調べてから、出発します。",
-              "note": "Después de consultar el mapa, salgo.",
+              "context": "駅へ行ってから、友だちに会います。",
+              "note": "Después de ir a la estación, me encuentro con una amistad.",
               "segments": [
-                "地図を調べてから",
-                "出発します。"
+                "駅へ行ってから、",
+                "友だちに会います。"
               ]
             }
           ]
@@ -386539,6 +386972,7 @@
             "obj.word.n4.d04.fueru.written-form-production",
             "obj.word.n4.d04.machigaeru.lexical-meaning-retrieval",
             "obj.word.n4.d04.machigaeru.written-form-production",
+            "obj.word.n4.d04.machigaeru.kana-structure-retrieval",
             "obj.word.n4.d04.shiraberu.lexical-meaning-retrieval",
             "obj.word.n4.d04.shiraberu.written-form-production"
           ],
@@ -386902,6 +387336,7 @@
           "introducedObjectiveIds": [
             "obj.word.n4.d04.okujo.lexical-meaning-retrieval",
             "obj.word.n4.d04.okujo.written-form-production",
+            "obj.word.n4.d04.okujo.kana-structure-retrieval",
             "obj.word.n4.d04.irikuchi.lexical-meaning-retrieval",
             "obj.word.n4.d04.irikuchi.written-form-production",
             "obj.word.n4.d04.aida.lexical-meaning-retrieval",
@@ -386911,11 +387346,11 @@
             {
               "id": "ex.word.n4.d04.okujo.1",
               "itemId": "word.n4.d04.okujo",
-              "context": "屋上から東京の景色を見ました。",
-              "note": "Vi el paisaje de Tokio desde la azotea.",
+              "context": "屋上で友だちと話しました。",
+              "note": "Hablé con una amistad en la azotea.",
               "segments": [
-                "屋上から",
-                "東京の景色を見ました。"
+                "屋上で",
+                "友だちと話しました。"
               ]
             },
             {

@@ -2138,7 +2138,10 @@
       "romaji": "riyou",
       "meaningEs": "uso",
       "acceptedMeaningsEs": [
-        "uso"
+        "uso",
+        "utilización",
+        "utilizar",
+        "usar"
       ],
       "pos": "&n;,&vs;,&vt;",
       "level": "N4",
@@ -2147,9 +2150,14 @@
       ],
       "kanji": [
         {
+          "char": "利",
+          "role": "recognition",
+          "readingInWord": "り"
+        },
+        {
           "char": "用",
-          "role": "exposure",
-          "readingInWord": "りよう"
+          "role": "recognition",
+          "readingInWord": "よう"
         }
       ],
       "prerequisiteItemIds": [
@@ -2162,13 +2170,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d03.riyou.1",
-          "ja": "利用について話します。",
-          "reading": "りようについてはなします",
+          "ja": "毎日、図書館を利用してべんきょうしています。",
+          "reading": "まいにちとしょかんをりようしてべんきょうしています",
           "segments": [
+            "毎日、図書館を",
             "利用",
-            "について話します。"
+            "してべんきょうしています。"
           ],
-          "es": "Hablamos sobre «uso»."
+          "es": "Todos los días utilizo la biblioteca para estudiar."
         }
       ],
       "source": {
@@ -3020,14 +3029,22 @@
       "romaji": "tazuneru",
       "meaningEs": "preguntar",
       "acceptedMeaningsEs": [
-        "preguntar"
+        "preguntar",
+        "indagar",
+        "consultar"
       ],
       "pos": "&v1;,&vt;",
       "level": "N4",
       "editorialIds": [
         "N4.08.3"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "尋",
+          "role": "recognition",
+          "readingInWord": "たず"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.ta",
         "kana.zu",
@@ -3035,17 +3052,17 @@
         "kana.ru"
       ],
       "registerBand": "consenso-registros",
-      "contextNoteEs": "Término de habilidades, apoyo y trabajo; ejemplo provisional original, sujeto a revisión lingüística.",
+      "contextNoteEs": "Significa preguntar; se distingue de 訪ねる, que significa visitar.",
       "examples": [
         {
           "id": "ex.word.n4.d03.tazuneru.1",
-          "ja": "尋ねるについて話します。",
-          "reading": "たずねるについてはなします",
+          "ja": "道がわからなかったので、駅員に尋ねました。",
+          "reading": "みちがわからなかったのでえきいんにたずねました",
           "segments": [
-            "尋ねる",
-            "について話します。"
+            "道がわからなかったので、駅員に",
+            "尋ねました。"
           ],
-          "es": "Hablamos sobre «preguntar»."
+          "es": "Como no sabía el camino, le pregunté al empleado de la estación."
         }
       ],
       "source": {
@@ -3208,14 +3225,19 @@
       ],
       "kanji": [
         {
+          "char": "一",
+          "role": "recognition",
+          "readingInWord": "ひと"
+        },
+        {
           "char": "安",
-          "role": "exposure",
-          "readingInWord": "ひとあんしん"
+          "role": "recognition",
+          "readingInWord": "あん"
         },
         {
           "char": "心",
-          "role": "exposure",
-          "readingInWord": "ひとあんしん"
+          "role": "recognition",
+          "readingInWord": "しん"
         }
       ],
       "prerequisiteItemIds": [
@@ -3230,13 +3252,14 @@
       "examples": [
         {
           "id": "ex.word.n4.d03.hitoanshin.1",
-          "ja": "一安心について話します。",
-          "reading": "ひとあんしんについてはなします",
+          "ja": "ぶじに試験がおわって、一安心しました。",
+          "reading": "ぶじにしけんがおわってひとあんしんしました",
           "segments": [
+            "ぶじに試験がおわって、",
             "一安心",
-            "について話します。"
+            "しました。"
           ],
-          "es": "Hablamos sobre «alivio»."
+          "es": "El examen terminó sin contratiempos y sentí un alivio."
         }
       ],
       "source": {

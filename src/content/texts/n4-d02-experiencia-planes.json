@@ -74,15 +74,15 @@
         "status": "draft",
         "note": "Pasaje original y preguntas estructurados; revisión lingüística/didáctica y auditiva humana pendiente."
       },
-      "body": "にゅうがくしてから、がくしゅうを つづけています。 らいねんは だいがくいんで けんきゅうする よていです。 しけんの じゅんびを はじめることにしました。",
+      "body": "入学してから、学習を続けています。来年は大学院で研究する予定です。試験の準備を始めることにしました。",
       "tasks": [
         {
           "id": "text.task.n4.d02.school-choice.1",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "¿Qué hará el próximo año?",
+          "prompt": "Responde en japonés: ¿qué hará el próximo año?",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "だいがくいんで けんきゅうする よていです。",
+          "modelAnswer": "大学院で研究する予定です。",
           "selfCheckCriteria": [
             "Indica el lugar de estudio.",
             "Menciona la investigación.",
@@ -93,9 +93,9 @@
           "id": "text.task.n4.d02.school-choice.2",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "¿Qué decisión tomó ahora?",
+          "prompt": "Responde en japonés: ¿qué decisión tomó ahora?",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "しけんの じゅんびを はじめることにしました。",
+          "modelAnswer": "試験の準備を始めることにしました。",
           "selfCheckCriteria": [
             "Nombra la preparación del examen.",
             "Expresa una decisión propia.",
@@ -292,7 +292,10 @@
           "mode": "independent",
           "prompt": "¿Qué actividad se cambió de fecha?",
           "acceptedAnswers": [
-            "la proyección de la obra"
+            "la proyección de la obra",
+            "la proyección",
+            "proyección",
+            "ver la obra"
           ]
         },
         {
@@ -301,7 +304,11 @@
           "mode": "independent",
           "prompt": "¿Para cuándo quedó?",
           "acceptedAnswers": [
-            "para la próxima semana"
+            "para la próxima semana",
+            "la próxima semana",
+            "próxima semana",
+            "la semana que viene",
+            "para la semana que viene"
           ]
         }
       ]

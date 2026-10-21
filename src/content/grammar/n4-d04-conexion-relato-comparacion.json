@@ -299,14 +299,14 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Continúa la secuencia: abre la puerta y después entra.",
-          "stimulus": "ドアを開けます。中に入ります。",
+          "stimulus": "窓を開けます。風が入ります。",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "どあをあけますそしてなかにはいります"
+            "まどをあけますそしてかぜがはいります"
           ]
         }
       ],
@@ -333,7 +333,9 @@
       "functionEs": "Marca que una acción ocurre después de completar la acción anterior.",
       "structure": "Verbo en forma て + から + acción posterior.",
       "level": "N4",
-      "prerequisiteIds": [],
+      "prerequisiteIds": [
+        "pat.n5.d09.action-sequence"
+      ],
       "explanationEs": [
         "La acción en forma て se completa antes de la acción que sigue a から.",
         "Puede describir orden temporal y, según el contexto, una condición previa."
@@ -342,23 +344,23 @@
       "examples": [
         {
           "id": "ex.pat.n4.d04.te-kara-sequence.1",
-          "ja": "本を読んでから、感想を書きます。",
-          "reading": "ほんをよんでからかんそうをかきます",
+          "ja": "本を読んでから、帰ります。",
+          "reading": "ほんをよんでからかえります",
           "segments": [
-            "本を読んでから",
-            "感想を書きます。"
+            "本を読んでから、",
+            "帰ります。"
           ],
-          "es": "Después de leer el libro, escribo mi impresión."
+          "es": "Después de leer un libro, vuelvo a casa."
         },
         {
           "id": "ex.pat.n4.d04.te-kara-sequence.2",
-          "ja": "地図を調べてから、出発します。",
-          "reading": "ちずをしらべてからしゅっぱつします",
+          "ja": "駅へ行ってから、友だちに会います。",
+          "reading": "えきへいってからともだちにあいます",
           "segments": [
-            "地図を調べてから",
-            "出発します。"
+            "駅へ行ってから、",
+            "友だちに会います。"
           ],
-          "es": "Después de consultar el mapa, salgo."
+          "es": "Después de ir a la estación, me encuentro con una amistad."
         }
       ],
       "drills": [
@@ -368,15 +370,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe que primero lees y luego escribes una impresión.",
-          "stimulus": "本を読む → 感想を書く",
+          "prompt": "Escribe en hiragana: primero leo un libro y después vuelvo a casa.",
+          "stimulus": "本を読む → 帰る",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "ほんをよんでからかんそうをかきます"
+            "ほんをよんでからかえります"
           ]
         },
         {
@@ -385,15 +387,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Indica que consultarás el mapa antes de salir.",
-          "stimulus": "地図を調べる → 出発する",
+          "prompt": "Escribe en hiragana: después de ir a la estación, veo a una amistad.",
+          "stimulus": "駅へ行く → 友だちに会う",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "ちずをしらべてからしゅっぱつします"
+            "えきへいってからともだちにあいます"
           ]
         },
         {
@@ -402,15 +404,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Ordena las dos acciones con Vてから.",
-          "stimulus": "食事をする → 散歩する",
+          "prompt": "Ordena en japonés: después de comer, doy un paseo.",
+          "stimulus": "ごはんを食べる → 散歩する",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "しょくじをしてからさんぽします"
+            "ごはんをたべてからさんぽします"
           ]
         }
       ],

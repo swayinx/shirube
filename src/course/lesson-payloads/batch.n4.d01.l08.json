@@ -708,8 +708,8 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe otra frase que use acción en curso o estado resultante.",
-      "stimulus": "Forma una frase original: acción en curso o estado resultante.",
+      "prompt": "Completa en hiragana: 水道が直る / ている",
+      "stimulus": "水道が直る / ている",
       "acceptedAnswers": [
         "すいどうがなおっています"
       ],
@@ -726,10 +726,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Forma una frase original con el patrón Vている.",
-      "stimulus": "Forma una frase original: acción en curso o estado resultante.",
+      "prompt": "Completa en hiragana: 床が乾く / ている",
+      "stimulus": "床が乾く / ている",
       "acceptedAnswers": [
-        "みずがかわいています"
+        "ゆかがかわいています"
       ],
       "payloadLoading": "deferred"
     }
@@ -1114,292 +1114,10 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.word.n4.d01.anzen.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.anzen antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kiken.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kiken antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.chuui.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.chuui antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kisoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kisoku antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.ruuru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.ruuru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.anshin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.anshin antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.buji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.buji antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.hi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.hi antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaji antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.himoto.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.himoto antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.nigeru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.nigeru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jishin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.jishin antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yuuji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yuuji antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaji-14.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaji-14 antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaden.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaden antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kakei.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kakei antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaoku antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kajin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kajin antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.rusu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.rusu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.ikka.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.ikka antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.isshitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.isshitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jishitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.jishitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kuukan.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kuukan antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kaigishitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kaigishitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kenkyuushitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kenkyuushitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.shokudou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.shokudou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.okugai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.okugai antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yagai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yagai antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.jika.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.jika antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.byoushitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.byoushitsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.suidou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.suidou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.suidousui.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.suidousui antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.denryoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.denryoku antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.dendou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.dendou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.danbou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.danbou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.reibou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.reibou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kitchin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kitchin antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.konsento.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.konsento antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.suitchi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.suitchi antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.katazukeru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.katazukeru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.suteru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.suteru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.hirou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.hirou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.yogoreru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.yogoreru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kowasu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.kowasu antes de pat.n4.d01.teiru-state."
-        },
-        {
           "objectiveId": "obj.word.n4.d01.kowareru.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar word.n4.d01.kowareru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.naosu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.naosu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.naoru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n4.d01.naoru antes de pat.n4.d01.teiru-state."
         },
         {
           "objectiveId": "obj.word.n4.d01.kawaku.lexical-meaning-retrieval",
@@ -1408,88 +1126,22 @@
           "reason": "Recuperar word.n4.d01.kawaku antes de pat.n4.d01.teiru-state."
         },
         {
-          "objectiveId": "obj.word.n4.d01.ochiru.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.ochiru antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.shiyou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.shiyou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.koshou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.koshou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.dougu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.dougu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.funbetsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.funbetsu antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.junbi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.junbi antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.word.n4.d01.kyuuyou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d01.kyuuyou antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.do.kana-decoding",
+          "objectiveId": "obj.word.n4.d01.suidou.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.do antes de pat.n4.d01.teiru-state."
+          "reason": "Recuperar word.n4.d01.suidou antes de pat.n4.d01.teiru-state."
         },
         {
-          "objectiveId": "obj.kana.u.kana-decoding",
+          "objectiveId": "obj.word.n4.d01.naoru.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de pat.n4.d01.teiru-state."
+          "reason": "Recuperar word.n4.d01.naoru antes de pat.n4.d01.teiru-state."
         },
         {
-          "objectiveId": "obj.kana.shi.kana-decoding",
+          "objectiveId": "obj.word.n4.d01.danbou.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.shi antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.te.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.te antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.ke.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ke antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de pat.n4.d01.teiru-state."
-        },
-        {
-          "objectiveId": "obj.kana.ru.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ru antes de pat.n4.d01.teiru-state."
+          "reason": "Recuperar word.n4.d01.danbou antes de pat.n4.d01.teiru-state."
         }
       ],
       "review": {
@@ -1683,10 +1335,11 @@
           {
             "id": "ex.pat.n4.d01.teiru-state.2",
             "itemId": "pat.n4.d01.teiru-state",
-            "context": "みずがかわいています",
-            "note": "El agua se ha secado.",
+            "context": "ゆかがかわいています",
+            "note": "El suelo se ha secado.",
             "segments": [
-              "みずがかわいています"
+              "ゆかが",
+              "かわいています"
             ]
           }
         ]

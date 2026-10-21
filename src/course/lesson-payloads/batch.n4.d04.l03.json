@@ -310,6 +310,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d04.baai.reading.guided",
+      "itemId": "word.n4.d04.baai",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d04.baai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "場合",
+      "acceptedAnswers": [
+        "ばあい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.baai.reading.isolated",
+      "itemId": "word.n4.d04.baai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.baai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "場合",
+      "acceptedAnswers": [
+        "ばあい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d04.baai.reading.context",
+      "itemId": "word.n4.d04.baai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d04.baai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "その場合は、入り口で待ちます。",
+      "acceptedAnswers": [
+        "ばあい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d04.seisan.meaning.guided",
       "itemId": "word.n4.d04.seisan",
       "kind": "meaning",
@@ -732,9 +786,9 @@
         "input": "keyboard"
       },
       "prompt": "Continúa la secuencia: abre la puerta y después entra.",
-      "stimulus": "ドアを開けます。中に入ります。",
+      "stimulus": "窓を開けます。風が入ります。",
       "acceptedAnswers": [
-        "どあをあけますそしてなかにはいります"
+        "まどをあけますそしてかぜがはいります"
       ],
       "payloadLoading": "deferred"
     }
@@ -836,6 +890,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d04.baai.kana-structure-retrieval",
+      "itemId": "word.n4.d04.baai",
+      "unitId": "ud.n4.d04.conexion-relato-comparacion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n4.d04.baai."
+        },
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.a antes de word.n4.d04.baai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d04.baai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1185,6 +1271,7 @@
           "obj.word.n4.d04.ika.written-form-production",
           "obj.word.n4.d04.baai.lexical-meaning-retrieval",
           "obj.word.n4.d04.baai.written-form-production",
+          "obj.word.n4.d04.baai.kana-structure-retrieval",
           "obj.word.n4.d04.seisan.lexical-meaning-retrieval",
           "obj.word.n4.d04.seisan.written-form-production",
           "obj.word.n4.d04.bangumi.lexical-meaning-retrieval",
