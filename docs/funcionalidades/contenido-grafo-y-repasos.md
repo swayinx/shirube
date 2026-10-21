@@ -503,13 +503,59 @@ estable y no confundirlos con lecciones generadas D01.
 simulador conserva la ruta F→N4; antes de N4 exige que F/N5 estén completados,
 clona el estado sintético, lo valida con `decodeSession` y comprueba que conserva
 lecciones y objetivos presentados. Continúa N4 desde ese snapshot Session v1.
-La salida informa niveles y lecciones incluidos. La corrida actual: 351 lecciones,
-9.949 respuestas cerradas correctas, 96 abiertas sin calificación, 66 omisiones
+La salida informa niveles y lecciones incluidos. La corrida inicial de cierre G3:
+351 lecciones, 9.949 respuestas cerradas correctas, 96 abiertas sin calificación, 66 omisiones
 de audio con motivo y 0 bloqueos sin motivo; el snapshot previo contiene 217
 lecciones F/N5. La fixture es efímera, no un perfil ni uso real; Session v1 y
 datos previos no cambian. `ejecucion-sim-snapshot.md` registra contrato y
 comprobaciones. Límites: 75 refs N4 de audio `planned`, revisión humana y 185
 portadas para G8. [Alcance](../plan-maestro/alcance-n4.md) · [estado](../estado-actual.md).
+
+## Remediación G3 N4 D01–D03: lecturas de kanji (2026-10-21)
+
+**Finalidad y contrato.** Se completó `kanji[]` por carácter en 147 entradas de
+las tablas léxicas D01–D03. Cada carácter Han del lema recibe `role:
+"recognition"` y su lectura dentro de esa palabra. En 82 filas, el inventario
+local contiene la palabra y lectura exactas en las candidatas de cada kanji; en
+otras 65, la lectura de la entrada se segmenta de una única forma usando las
+lecturas *on*/*kun* del inventario. Filas ambiguas o sin segmentación quedan
+pendientes, sin completar por conjetura.
+
+**Fuentes, datos y consumidores.** Las entradas dueñas son
+`src/content/lexicon/n4-d01-normas-peticiones.json`,
+`n4-d02-experiencia-planes.json` y
+`n4-d03-capacidad-favores-razones.json`; la referencia de lectura por carácter
+es `docs/material/kanji/inventario.json`. El generador proyecta las anotaciones
+en objetivos de lectura de kanji y tareas de recuperación, que consumen los
+payloads, shards y simulador. No cambian IDs de fila ni la Session v1, y no se
+migran intentos o evidencia guardada.
+
+**Cómo modificarlo y evidencia.** Editar primero las tablas fuente; luego correr
+`npm run generate:content-batches`, validar cada dominio con
+`node scripts/validate-content-batches.mjs --domain {DOMINIO}` y regenerar
+metadatos, textos, payloads, audio, enseñanza y shards. En esta remediación el
+proyector pasó de 4.449 a 4.586 objetivos; los tres validadores de dominio,
+`check:content-batches`, `check:texts`, `check:n4`, `check:global-course`,
+`check:media` y la simulación sintética F→N4 pasan. El simulador recorrió 351
+lecciones, 11.989 respuestas cerradas correctas, 96 abiertas sin calificación,
+66 tareas de audio `planned` omitidas con motivo y 0 bloqueos sin motivo.
+
+**Límites y siguiente paso.** En D01–D03 quedan 15/180 filas sin anotación
+completa (14 sin `recognition`, una parcial), 19 caracteres omitidos de sus
+lemas y 9 lecturas completas en entradas multikanji; esas filas requieren una
+fuente o revisión lingüística que confirme su segmentación: `word.n4.d01.ikka`,
+`word.n4.d01.isshitsu`, `word.n4.d01.katazukeru`,
+`word.n4.d01.shusseki`, `word.n4.d02.shougakkou`,
+`word.n4.d02.chuugakkou`, `word.n4.d02.shippai`,
+`word.n4.d02.dekigoto`, `word.n4.d02.douri`, `word.n4.d02.hassoku`,
+`word.n4.d03.ningenmi`, `word.n4.d03.kotae`, `word.n4.d03.hakken`,
+`word.n4.d03.naraigoto` y `word.n4.d03.kokochi`. La muestra Argon
+10/70 graves (14,3 %) corresponde al corte previo; hay que repetir R-CONTENIDO
+y alcanzar ≤5 % para cerrar G3 y abrir G4. También siguen pendientes el alias
+N5→N4 y su desviación de presupuesto, el bloqueo de escritura de `消しゴム`, la
+muestra de navegador y los builds de cierre. Revisión humana sigue `draft`.
+
+La función implementada sigue siendo la del [pipeline G3](#cierre-g3-n4-d10-d12-2026-10-21); esta nota registra la remediación y sus límites.
 
 ## Diseño recomendado para Shirube
 
