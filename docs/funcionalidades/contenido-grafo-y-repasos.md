@@ -551,11 +551,44 @@ fuente o revisión lingüística que confirme su segmentación: `word.n4.d01.ikk
 `word.n4.d03.ningenmi`, `word.n4.d03.kotae`, `word.n4.d03.hakken`,
 `word.n4.d03.naraigoto` y `word.n4.d03.kokochi`. La muestra Argon
 10/70 graves (14,3 %) corresponde al corte previo; hay que repetir R-CONTENIDO
-y alcanzar ≤5 % para cerrar G3 y abrir G4. También siguen pendientes el alias
-N5→N4 y su desviación de presupuesto, el bloqueo de escritura de `消しゴム`, la
+y alcanzar ≤5 % para cerrar G3 y abrir G4. También siguen pendientes la disposición
+de aliases N5→N4 y su desviación de presupuesto, el bloqueo de escritura de `消しゴム`, la
 muestra de navegador y los builds de cierre. Revisión humana sigue `draft`.
 
 La función implementada sigue siendo la del [pipeline G3](#cierre-g3-n4-d10-d12-2026-10-21); esta nota registra la remediación y sus límites.
+
+## Reutilización canónica N5 en N4 D07-D10 (2026-10-21)
+
+**Finalidad y criterio.** Se declararon 47 entradas N4 como aliases de ítems N5
+cuando forma y lectura coinciden y cada significado aceptado en N4 ya está
+contenido entre los significados del ítem canónico. Todas las filas tenían el
+ID canónico en sus prerrequisitos y carecían de audio propio; no se eliminan
+sentidos nuevos ni objetivos de escucha.
+
+**Fuentes y consumidores.** Las tablas léxicas de D07–D09 declaran
+`reusesCanonicalItemId` hacia `word.n5.*`. Las tablas de gramática D09 y léxico
+D10 reemplazaron tres referencias de prerrequisito a esos IDs N4 por sus IDs N5
+canónicos. `build-content-batches.mjs` proyecta el objetivo existente y no crea
+un segundo ítem/objetivos para esos 47 pares; no cambia sus IDs editoriales ni
+datos Session v1.
+
+**Ejecución y evidencia.** Se modificaron tablas de D07–D10, se generó con
+`npm run generate:content-batches`, se validaron individualmente los cuatro
+dominios y se regeneraron metadatos, textos, payloads, audio, enseñanza y shards.
+Pasaron `check:content-batches`, `check:texts`, `check:n4`,
+`check:global-course`, `check:media` y la simulación F→N4: 351 lecciones,
+11.613 respuestas cerradas, 96 abiertas sin calificación, 66 omisiones de audio
+`planned` con motivo y 0 bloqueos sin motivo. La proyección quedó en 1.546
+ítems, 4.445 objetivos y 246 lecciones; el catálogo contiene 690 ítems N4.
+
+**Límites y siguiente paso.** Entre 148 pares de forma/lectura N4–N5, 47
+aliases nuevos se aplicaron en este tramo; 11 equivalencias exactas restantes
+pertenecen a D10–D12. Los otros pares requieren disposición por sentido. El
+neto de lemas nuevos sigue en +595 frente a +750 (−20,7 %), explicado por ese
+solapamiento, con disposición editorial pendiente. La reauditoría 10/70 (14,3 %)
+precede a los cambios; G3 necesita una muestra Argon nueva ≤5 %, resolver el
+bloqueo de escritura de `消しゴム`, completar la muestra de navegador y pasar los
+builds de cierre antes de G4.
 
 ## Diseño recomendado para Shirube
 

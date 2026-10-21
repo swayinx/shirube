@@ -65,7 +65,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d07.46",
+      "id": "word.n5.d07.chizu",
       "form": "地図",
       "reading": "ちず",
       "meaning": "mapa",
@@ -75,8 +75,8 @@
       "forms": [
         "ちず"
       ],
-      "context": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: mapa.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1421290; etiquetas ichi1,news1,nf05; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Representación gráfica de un lugar o una zona.",
+      "source": "JMdict:1421290 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -121,18 +121,19 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d07.49",
+      "id": "word.n5.d02.kyoushitsu",
       "form": "教室",
       "reading": "きょうしつ",
       "meaning": "aula",
       "meanings": [
-        "aula"
+        "aula",
+        "salón de clase"
       ],
       "forms": [
         "きょうしつ"
       ],
-      "context": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: aula.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1237150; etiquetas ichi1,news1,nf03; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Nombra un aula o salón de clase.",
+      "source": "JMdict:1237150 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -284,135 +285,6 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "content.word.n4.d07.46.meaning.guided",
-      "itemId": "word.n4.d07.46",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d07.46.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 地図 y escribe su significado.",
-      "stimulus": "地図",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.46.meaning.isolated",
-      "itemId": "word.n4.d07.46",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.46.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 地図.",
-      "stimulus": "地図",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.46.meaning.context",
-      "itemId": "word.n4.d07.46",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.46.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "初めての町なので、地図を見ながら歩きました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.46.form.gloss",
-      "itemId": "word.n4.d07.46",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.46.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "mapa",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.46.form.context",
-      "itemId": "word.n4.d07.46",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.46.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "初めての町なので、地図を見ながら歩きました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.46.reading.guided",
-      "itemId": "word.n4.d07.46",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d07.46.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "地図",
-      "acceptedAnswers": [
-        "ちず"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.46.reading.isolated",
-      "itemId": "word.n4.d07.46",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.46.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "地図",
-      "acceptedAnswers": [
-        "ちず"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.46.reading.context",
-      "itemId": "word.n4.d07.46",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.46.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "初めての町なので、地図を見ながら歩きました。",
-      "acceptedAnswers": [
-        "ちず"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
       "id": "content.word.n4.d07.48.meaning.guided",
       "itemId": "word.n4.d07.48",
       "kind": "meaning",
@@ -538,135 +410,6 @@
       "stimulus": "昼休みに図書室で本を読みます。",
       "acceptedAnswers": [
         "としょしつ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.49.meaning.guided",
-      "itemId": "word.n4.d07.49",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d07.49.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 教室 y escribe su significado.",
-      "stimulus": "教室",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.49.meaning.isolated",
-      "itemId": "word.n4.d07.49",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.49.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 教室.",
-      "stimulus": "教室",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.49.meaning.context",
-      "itemId": "word.n4.d07.49",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.49.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "教室の後ろに、忘れ物が置いてありました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.49.form.gloss",
-      "itemId": "word.n4.d07.49",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.49.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "aula",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.49.form.context",
-      "itemId": "word.n4.d07.49",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.49.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "教室の後ろに、忘れ物が置いてありました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.49.reading.guided",
-      "itemId": "word.n4.d07.49",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d07.49.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "教室",
-      "acceptedAnswers": [
-        "きょうしつ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.49.reading.isolated",
-      "itemId": "word.n4.d07.49",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.49.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "教室",
-      "acceptedAnswers": [
-        "きょうしつ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d07.49.reading.context",
-      "itemId": "word.n4.d07.49",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d07.49.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "教室の後ろに、忘れ物が置いてありました。",
-      "acceptedAnswers": [
-        "きょうしつ"
       ],
       "payloadLoading": "deferred"
     },
@@ -825,90 +568,6 @@
       }
     },
     {
-      "id": "obj.word.n4.d07.46.lexical-meaning-retrieval",
-      "itemId": "word.n4.d07.46",
-      "unitId": "ud.n4.d07.servicios-trato",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.chi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.chi antes de word.n4.d07.46."
-        },
-        {
-          "objectiveId": "obj.kana.zu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.zu antes de word.n4.d07.46."
-        },
-        {
-          "objectiveId": "obj.word.n5.d07.chizu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d07.chizu antes de word.n4.d07.46."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d07.46.written-form-production",
-      "itemId": "word.n4.d07.46",
-      "unitId": "ud.n4.d07.servicios-trato",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d07.46.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 地図 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d07.46.kana-structure-retrieval",
-      "itemId": "word.n4.d07.46",
-      "unitId": "ud.n4.d07.servicios-trato",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.chi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.chi antes de word.n4.d07.46."
-        },
-        {
-          "objectiveId": "obj.kana.zu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.zu antes de word.n4.d07.46."
-        },
-        {
-          "objectiveId": "obj.word.n5.d07.chizu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d07.chizu antes de word.n4.d07.46."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
       "id": "obj.word.n4.d07.48.lexical-meaning-retrieval",
       "itemId": "word.n4.d07.48",
       "unitId": "ud.n4.d07.servicios-trato",
@@ -1005,114 +664,6 @@
       }
     },
     {
-      "id": "obj.word.n4.d07.49.lexical-meaning-retrieval",
-      "itemId": "word.n4.d07.49",
-      "unitId": "ud.n4.d07.servicios-trato",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.kyo.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.kyo antes de word.n4.d07.49."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d07.49."
-        },
-        {
-          "objectiveId": "obj.kana.shi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.shi antes de word.n4.d07.49."
-        },
-        {
-          "objectiveId": "obj.kana.tsu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.tsu antes de word.n4.d07.49."
-        },
-        {
-          "objectiveId": "obj.word.n5.d02.kyoushitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d02.kyoushitsu antes de word.n4.d07.49."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d07.49.written-form-production",
-      "itemId": "word.n4.d07.49",
-      "unitId": "ud.n4.d07.servicios-trato",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d07.49.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 教室 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d07.49.kana-structure-retrieval",
-      "itemId": "word.n4.d07.49",
-      "unitId": "ud.n4.d07.servicios-trato",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.kyo.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.kyo antes de word.n4.d07.49."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d07.49."
-        },
-        {
-          "objectiveId": "obj.kana.shi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.shi antes de word.n4.d07.49."
-        },
-        {
-          "objectiveId": "obj.kana.tsu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.tsu antes de word.n4.d07.49."
-        },
-        {
-          "objectiveId": "obj.word.n5.d02.kyoushitsu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d02.kyoushitsu antes de word.n4.d07.49."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
       "id": "obj.pat.n4.d07.honorific-constructions.written-structure-retrieval",
       "itemId": "pat.n4.d07.honorific-constructions",
       "unitId": "ud.n4.d07.servicios-trato",
@@ -1186,15 +737,12 @@
           "word.n5.d05.kau",
           "word.n5.d05.uru",
           "word.n4.d07.45",
-          "word.n4.d07.46"
+          "word.n5.d07.chizu"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d07.45.lexical-meaning-retrieval",
           "obj.word.n4.d07.45.written-form-production",
-          "obj.word.n4.d07.45.kana-structure-retrieval",
-          "obj.word.n4.d07.46.lexical-meaning-retrieval",
-          "obj.word.n4.d07.46.written-form-production",
-          "obj.word.n4.d07.46.kana-structure-retrieval"
+          "obj.word.n4.d07.45.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1228,7 +776,7 @@
           },
           {
             "id": "ex.word.n4.d07.46.1",
-            "itemId": "word.n4.d07.46",
+            "itemId": "word.n5.d07.chizu",
             "context": "初めての町なので、地図を見ながら歩きました。",
             "note": "Como era la primera vez que visitaba la ciudad, caminé mirando el mapa.",
             "segments": [
@@ -1251,15 +799,12 @@
         "itemIds": [
           "word.n5.d01.basu",
           "word.n4.d07.48",
-          "word.n4.d07.49"
+          "word.n5.d02.kyoushitsu"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d07.48.lexical-meaning-retrieval",
           "obj.word.n4.d07.48.written-form-production",
-          "obj.word.n4.d07.48.kana-structure-retrieval",
-          "obj.word.n4.d07.49.lexical-meaning-retrieval",
-          "obj.word.n4.d07.49.written-form-production",
-          "obj.word.n4.d07.49.kana-structure-retrieval"
+          "obj.word.n4.d07.48.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1286,7 +831,7 @@
           },
           {
             "id": "ex.word.n4.d07.49.1",
-            "itemId": "word.n4.d07.49",
+            "itemId": "word.n5.d02.kyoushitsu",
             "context": "教室の後ろに、忘れ物が置いてありました。",
             "note": "Habían dejado un objeto olvidado en la parte de atrás del aula.",
             "segments": [

@@ -7,7 +7,7 @@
   },
   "items": [
     {
-      "id": "word.n4.d08.08",
+      "id": "word.n5.d12.minamiguchi",
       "form": "南口",
       "reading": "みなみぐち",
       "meaning": "salida sur",
@@ -17,8 +17,8 @@
       "forms": [
         "みなみぐち"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: salida sur.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1460280; etiquetas news1,nf21; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Entrada o salida situada en el lado sur de un edificio o estación.",
+      "source": "JMdict:1460280 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -26,7 +26,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d08.09",
+      "id": "word.n5.d04.chikai",
       "form": "近い",
       "reading": "ちかい",
       "meaning": "cercano; próximo",
@@ -37,8 +37,8 @@
       "forms": [
         "ちかい"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: cercano; próximo.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1242130; etiquetas ichi1,news1,nf20; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+      "source": "JMdict:1242130 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -105,7 +105,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d08.13",
+      "id": "word.n5.d08.kaze",
       "form": "風",
       "reading": "かぜ",
       "meaning": "viento",
@@ -115,8 +115,8 @@
       "forms": [
         "かぜ"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: viento.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1499720; etiquetas ichi1; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+      "source": "JMdict:1499720 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -124,18 +124,19 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d08.14",
+      "id": "word.n5.d12.ekiin",
       "form": "駅員",
       "reading": "えきいん",
       "meaning": "personal de estación",
       "meanings": [
-        "personal de estación"
+        "personal de estación",
+        "empleado de estación"
       ],
       "forms": [
         "えきいん"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: personal de estación.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1175150; etiquetas ichi1,news1,nf18; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Persona que trabaja en una estación; para pedir ayuda, se usa に.",
+      "source": "JMdict:1175150 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -157,264 +158,6 @@
     }
   ],
   "tasks": [
-    {
-      "id": "content.word.n4.d08.08.meaning.guided",
-      "itemId": "word.n4.d08.08",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.08.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 南口 y escribe su significado.",
-      "stimulus": "南口",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.08.meaning.isolated",
-      "itemId": "word.n4.d08.08",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.08.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 南口.",
-      "stimulus": "南口",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.08.meaning.context",
-      "itemId": "word.n4.d08.08",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.08.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "南口を出ると、右側に病院があります。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.08.form.gloss",
-      "itemId": "word.n4.d08.08",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.08.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "salida sur",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.08.form.context",
-      "itemId": "word.n4.d08.08",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.08.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "南口を出ると、右側に病院があります。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.08.reading.guided",
-      "itemId": "word.n4.d08.08",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.08.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "南口",
-      "acceptedAnswers": [
-        "みなみぐち"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.08.reading.isolated",
-      "itemId": "word.n4.d08.08",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.08.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "南口",
-      "acceptedAnswers": [
-        "みなみぐち"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.08.reading.context",
-      "itemId": "word.n4.d08.08",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.08.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "南口を出ると、右側に病院があります。",
-      "acceptedAnswers": [
-        "みなみぐち"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.09.meaning.guided",
-      "itemId": "word.n4.d08.09",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.09.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 近い y escribe su significado.",
-      "stimulus": "近い",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.09.meaning.isolated",
-      "itemId": "word.n4.d08.09",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.09.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 近い.",
-      "stimulus": "近い",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.09.meaning.context",
-      "itemId": "word.n4.d08.09",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.09.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "空港は駅から近いです。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.09.form.gloss",
-      "itemId": "word.n4.d08.09",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.09.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "cercano; próximo",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.09.form.context",
-      "itemId": "word.n4.d08.09",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.09.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "空港は駅から近いです。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.09.reading.guided",
-      "itemId": "word.n4.d08.09",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.09.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "近い",
-      "acceptedAnswers": [
-        "ちかい"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.09.reading.isolated",
-      "itemId": "word.n4.d08.09",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.09.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "近い",
-      "acceptedAnswers": [
-        "ちかい"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.09.reading.context",
-      "itemId": "word.n4.d08.09",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.09.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "空港は駅から近いです。",
-      "acceptedAnswers": [
-        "ちかい"
-      ],
-      "payloadLoading": "deferred"
-    },
     {
       "id": "content.word.n4.d08.10.meaning.guided",
       "itemId": "word.n4.d08.10",
@@ -803,264 +546,6 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "content.word.n4.d08.13.meaning.guided",
-      "itemId": "word.n4.d08.13",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.13.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 風 y escribe su significado.",
-      "stimulus": "風",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.13.meaning.isolated",
-      "itemId": "word.n4.d08.13",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.13.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 風.",
-      "stimulus": "風",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.13.meaning.context",
-      "itemId": "word.n4.d08.13",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.13.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "海岸は風が強かったので、森の近くで休みました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.13.form.gloss",
-      "itemId": "word.n4.d08.13",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.13.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "viento",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.13.form.context",
-      "itemId": "word.n4.d08.13",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.13.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "海岸は風が強かったので、森の近くで休みました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.13.reading.guided",
-      "itemId": "word.n4.d08.13",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.13.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "風",
-      "acceptedAnswers": [
-        "かぜ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.13.reading.isolated",
-      "itemId": "word.n4.d08.13",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.13.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "風",
-      "acceptedAnswers": [
-        "かぜ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.13.reading.context",
-      "itemId": "word.n4.d08.13",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.13.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "海岸は風が強かったので、森の近くで休みました。",
-      "acceptedAnswers": [
-        "かぜ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.14.meaning.guided",
-      "itemId": "word.n4.d08.14",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.14.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 駅員 y escribe su significado.",
-      "stimulus": "駅員",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.14.meaning.isolated",
-      "itemId": "word.n4.d08.14",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.14.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 駅員.",
-      "stimulus": "駅員",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.14.meaning.context",
-      "itemId": "word.n4.d08.14",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.14.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "わからないことを駅員に聞いて、切符を買いました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.14.form.gloss",
-      "itemId": "word.n4.d08.14",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.14.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "personal de estación",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.14.form.context",
-      "itemId": "word.n4.d08.14",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.14.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "わからないことを駅員に聞いて、切符を買いました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.14.reading.guided",
-      "itemId": "word.n4.d08.14",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.14.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "駅員",
-      "acceptedAnswers": [
-        "えきいん"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.14.reading.isolated",
-      "itemId": "word.n4.d08.14",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.14.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "駅員",
-      "acceptedAnswers": [
-        "えきいん"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.14.reading.context",
-      "itemId": "word.n4.d08.14",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.14.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "わからないことを駅員に聞いて、切符を買いました。",
-      "acceptedAnswers": [
-        "えきいん"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
       "id": "drill.pat.n4.d08.te-kara-route.guided",
       "itemId": "pat.n4.d08.te-kara-route",
       "kind": "short-answer",
@@ -1116,210 +601,6 @@
     }
   ],
   "objectives": [
-    {
-      "id": "obj.word.n4.d08.08.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.08",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.mi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.mi antes de word.n4.d08.08."
-        },
-        {
-          "objectiveId": "obj.kana.na.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.na antes de word.n4.d08.08."
-        },
-        {
-          "objectiveId": "obj.kana.gu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.gu antes de word.n4.d08.08."
-        },
-        {
-          "objectiveId": "obj.kana.chi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.chi antes de word.n4.d08.08."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.minamiguchi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.minamiguchi antes de word.n4.d08.08."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.08.written-form-production",
-      "itemId": "word.n4.d08.08",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.08.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 南口 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.08.kana-structure-retrieval",
-      "itemId": "word.n4.d08.08",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.mi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.mi antes de word.n4.d08.08."
-        },
-        {
-          "objectiveId": "obj.kana.na.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.na antes de word.n4.d08.08."
-        },
-        {
-          "objectiveId": "obj.kana.gu.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.gu antes de word.n4.d08.08."
-        },
-        {
-          "objectiveId": "obj.kana.chi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.chi antes de word.n4.d08.08."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.minamiguchi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.minamiguchi antes de word.n4.d08.08."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.09.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.09",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.chi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.chi antes de word.n4.d08.09."
-        },
-        {
-          "objectiveId": "obj.kana.ka.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ka antes de word.n4.d08.09."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de word.n4.d08.09."
-        },
-        {
-          "objectiveId": "obj.word.n5.d04.chikai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d04.chikai antes de word.n4.d08.09."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.09.written-form-production",
-      "itemId": "word.n4.d08.09",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.09.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 近い antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.09.kana-structure-retrieval",
-      "itemId": "word.n4.d08.09",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.chi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.chi antes de word.n4.d08.09."
-        },
-        {
-          "objectiveId": "obj.kana.ka.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ka antes de word.n4.d08.09."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de word.n4.d08.09."
-        },
-        {
-          "objectiveId": "obj.word.n5.d04.chikai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d04.chikai antes de word.n4.d08.09."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
     {
       "id": "obj.word.n4.d08.10.lexical-meaning-retrieval",
       "itemId": "word.n4.d08.10",
@@ -1585,198 +866,6 @@
       }
     },
     {
-      "id": "obj.word.n4.d08.13.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.13",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ka.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ka antes de word.n4.d08.13."
-        },
-        {
-          "objectiveId": "obj.kana.ze.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ze antes de word.n4.d08.13."
-        },
-        {
-          "objectiveId": "obj.word.n5.d08.kaze.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d08.kaze antes de word.n4.d08.13."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.13.written-form-production",
-      "itemId": "word.n4.d08.13",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.13.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 風 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.13.kana-structure-retrieval",
-      "itemId": "word.n4.d08.13",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ka.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ka antes de word.n4.d08.13."
-        },
-        {
-          "objectiveId": "obj.kana.ze.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ze antes de word.n4.d08.13."
-        },
-        {
-          "objectiveId": "obj.word.n5.d08.kaze.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d08.kaze antes de word.n4.d08.13."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.14.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.14",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.e.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.e antes de word.n4.d08.14."
-        },
-        {
-          "objectiveId": "obj.kana.ki.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ki antes de word.n4.d08.14."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de word.n4.d08.14."
-        },
-        {
-          "objectiveId": "obj.kana.n.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.n antes de word.n4.d08.14."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.ekiin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.ekiin antes de word.n4.d08.14."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.14.written-form-production",
-      "itemId": "word.n4.d08.14",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.14.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 駅員 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.14.kana-structure-retrieval",
-      "itemId": "word.n4.d08.14",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.e.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.e antes de word.n4.d08.14."
-        },
-        {
-          "objectiveId": "obj.kana.ki.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ki antes de word.n4.d08.14."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de word.n4.d08.14."
-        },
-        {
-          "objectiveId": "obj.kana.n.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.n antes de word.n4.d08.14."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.ekiin.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.ekiin antes de word.n4.d08.14."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
       "id": "obj.pat.n4.d08.te-kara-route.written-structure-retrieval",
       "itemId": "pat.n4.d08.te-kara-route",
       "unitId": "ud.n4.d08-integracion-entorno",
@@ -1847,18 +936,12 @@
           "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: dirigirse hacia."
         ],
         "itemIds": [
-          "word.n4.d08.08",
-          "word.n4.d08.09",
+          "word.n5.d12.minamiguchi",
+          "word.n5.d04.chikai",
           "word.n4.d08.10",
           "word.n4.d08.11"
         ],
         "introducedObjectiveIds": [
-          "obj.word.n4.d08.08.lexical-meaning-retrieval",
-          "obj.word.n4.d08.08.written-form-production",
-          "obj.word.n4.d08.08.kana-structure-retrieval",
-          "obj.word.n4.d08.09.lexical-meaning-retrieval",
-          "obj.word.n4.d08.09.written-form-production",
-          "obj.word.n4.d08.09.kana-structure-retrieval",
           "obj.word.n4.d08.10.lexical-meaning-retrieval",
           "obj.word.n4.d08.10.written-form-production",
           "obj.word.n4.d08.10.kana-structure-retrieval",
@@ -1869,7 +952,7 @@
         "examples": [
           {
             "id": "ex.word.n4.d08.08.1",
-            "itemId": "word.n4.d08.08",
+            "itemId": "word.n5.d12.minamiguchi",
             "context": "南口を出ると、右側に病院があります。",
             "note": "Al salir por la salida sur, hay un hospital a la derecha.",
             "segments": [
@@ -1879,7 +962,7 @@
           },
           {
             "id": "ex.word.n4.d08.09.1",
-            "itemId": "word.n4.d08.09",
+            "itemId": "word.n5.d04.chikai",
             "context": "空港は駅から近いです。",
             "note": "El aeropuerto queda cerca de la estación.",
             "segments": [
@@ -1919,19 +1002,13 @@
         ],
         "itemIds": [
           "word.n4.d08.12",
-          "word.n4.d08.13",
-          "word.n4.d08.14"
+          "word.n5.d08.kaze",
+          "word.n5.d12.ekiin"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d08.12.lexical-meaning-retrieval",
           "obj.word.n4.d08.12.written-form-production",
-          "obj.word.n4.d08.12.kana-structure-retrieval",
-          "obj.word.n4.d08.13.lexical-meaning-retrieval",
-          "obj.word.n4.d08.13.written-form-production",
-          "obj.word.n4.d08.13.kana-structure-retrieval",
-          "obj.word.n4.d08.14.lexical-meaning-retrieval",
-          "obj.word.n4.d08.14.written-form-production",
-          "obj.word.n4.d08.14.kana-structure-retrieval"
+          "obj.word.n4.d08.12.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1945,7 +1022,7 @@
           },
           {
             "id": "ex.word.n4.d08.13.1",
-            "itemId": "word.n4.d08.13",
+            "itemId": "word.n5.d08.kaze",
             "context": "海岸は風が強かったので、森の近くで休みました。",
             "note": "Como hacía mucho viento en la costa, descansé cerca del bosque.",
             "segments": [
@@ -1956,7 +1033,7 @@
           },
           {
             "id": "ex.word.n4.d08.14.1",
-            "itemId": "word.n4.d08.14",
+            "itemId": "word.n5.d12.ekiin",
             "context": "わからないことを駅員に聞いて、切符を買いました。",
             "note": "Le pregunté al empleado de la estación algo que no entendía y compré un boleto.",
             "segments": [

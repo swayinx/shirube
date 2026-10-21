@@ -27,7 +27,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d08.58",
+      "id": "word.n5.d07.aruku",
       "form": "歩く",
       "reading": "あるく",
       "meaning": "caminar",
@@ -37,8 +37,8 @@
       "forms": [
         "あるく"
       ],
-      "context": "Vocabulario para integrar avisos, transporte, recorridos, clima y entorno: caminar.",
-      "source": "Candidato N4 JMdict NG/OpenJLPT #1514320; etiquetas ichi1; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Desplazarse a pie.",
+      "source": "JMdict:1514320 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -247,135 +247,6 @@
       "stimulus": "島を一周回りました。",
       "acceptedAnswers": [
         "まわる"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.58.meaning.guided",
-      "itemId": "word.n4.d08.58",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.58.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 歩く y escribe su significado.",
-      "stimulus": "歩く",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.58.meaning.isolated",
-      "itemId": "word.n4.d08.58",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.58.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 歩く.",
-      "stimulus": "歩く",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.58.meaning.context",
-      "itemId": "word.n4.d08.58",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.58.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "海岸を歩きました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.58.form.gloss",
-      "itemId": "word.n4.d08.58",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.58.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "caminar",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.58.form.context",
-      "itemId": "word.n4.d08.58",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.58.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "海岸を歩きました。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.58.reading.guided",
-      "itemId": "word.n4.d08.58",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d08.58.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "歩く",
-      "acceptedAnswers": [
-        "あるく"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.58.reading.isolated",
-      "itemId": "word.n4.d08.58",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.58.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "歩く",
-      "acceptedAnswers": [
-        "あるく"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d08.58.reading.context",
-      "itemId": "word.n4.d08.58",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d08.58.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "海岸を歩きました。",
-      "acceptedAnswers": [
-        "あるく"
       ],
       "payloadLoading": "deferred"
     },
@@ -799,102 +670,6 @@
       }
     },
     {
-      "id": "obj.word.n4.d08.58.lexical-meaning-retrieval",
-      "itemId": "word.n4.d08.58",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.a.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.a antes de word.n4.d08.58."
-        },
-        {
-          "objectiveId": "obj.kana.ru.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ru antes de word.n4.d08.58."
-        },
-        {
-          "objectiveId": "obj.kana.ku.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ku antes de word.n4.d08.58."
-        },
-        {
-          "objectiveId": "obj.word.n5.d07.aruku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d07.aruku antes de word.n4.d08.58."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.58.written-form-production",
-      "itemId": "word.n4.d08.58",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d08.58.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 歩く antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d08.58.kana-structure-retrieval",
-      "itemId": "word.n4.d08.58",
-      "unitId": "ud.n4.d08-integracion-entorno",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.a.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.a antes de word.n4.d08.58."
-        },
-        {
-          "objectiveId": "obj.kana.ru.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ru antes de word.n4.d08.58."
-        },
-        {
-          "objectiveId": "obj.kana.ku.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ku antes de word.n4.d08.58."
-        },
-        {
-          "objectiveId": "obj.word.n5.d07.aruku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d07.aruku antes de word.n4.d08.58."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
       "id": "obj.word.n4.d08.59.lexical-meaning-retrieval",
       "itemId": "word.n4.d08.59",
       "unitId": "ud.n4.d08-integracion-entorno",
@@ -1167,16 +942,13 @@
         ],
         "itemIds": [
           "word.n4.d08.57",
-          "word.n4.d08.58",
+          "word.n5.d07.aruku",
           "word.n4.d08.59"
         ],
         "introducedObjectiveIds": [
           "obj.word.n4.d08.57.lexical-meaning-retrieval",
           "obj.word.n4.d08.57.written-form-production",
           "obj.word.n4.d08.57.kana-structure-retrieval",
-          "obj.word.n4.d08.58.lexical-meaning-retrieval",
-          "obj.word.n4.d08.58.written-form-production",
-          "obj.word.n4.d08.58.kana-structure-retrieval",
           "obj.word.n4.d08.59.lexical-meaning-retrieval",
           "obj.word.n4.d08.59.written-form-production",
           "obj.word.n4.d08.59.kana-structure-retrieval"
@@ -1193,7 +965,7 @@
           },
           {
             "id": "ex.word.n4.d08.58.1",
-            "itemId": "word.n4.d08.58",
+            "itemId": "word.n5.d07.aruku",
             "context": "海岸を歩きました。",
             "note": "Caminé por la costa.",
             "segments": [
