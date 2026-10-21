@@ -467,6 +467,40 @@ prerrequisitos intacto, sin registrar respuestas. VOICEVOX no responde: los
 tres clips D09 siguen `planned`; revisión humana pendiente. G3 continúa abierto;
 sigue D10. [Alcance N4](../plan-maestro/alcance-n4.md) · [estado](../estado-actual.md).
 
+## Cierre G3 N4 D10-D12 (2026-10-21)
+
+**Contrato y fuentes.** Los dominios `n4-d10-proposito-evidencia-tiempo-conectores`,
+`n4-d11-habito-deseo-continuidad` y
+`n4-d12-deferencia-integracion` se editan en sus tablas dueñas de
+`src/content/lexicon/`, `src/content/grammar/` y `src/content/texts/`, junto
+con la disposición editorial por ID. Cada dominio aporta 62 lemas del pool,
+7 patrones, 11 lecciones, una lectura y cuatro tareas auditivas. Los kanji en
+formas son 79, 82 y 88 respectivamente; el nivel cierra con 744 lemas, 100
+patrones, 24 lecturas, 9 escuchas y 60 tareas auditivas independientes.
+
+**Generación y consumidores.** Los generadores producen lotes, textos,
+payloads/planes, índice y shards de nivel, que consumen el catálogo, el grafo de
+requisitos, la UI y el simulador. Para ampliar contenido, editar primero las
+tres tablas y las disposiciones manteniendo IDs estables; regenerar los artefactos
+con `npm run generate:content-batches`, `npm run generate:lesson-payloads`,
+`npm run generate:texts`, `npm run generate:audio`,
+`npm run generate:teaching-runtime` y `npm run generate:level-shards`; validar con
+`node scripts/validate-content-batches.mjs --domain {DOMINIO}` y simular el
+nivel con `node scripts/simulate-learner.mjs --level N4`. El cambio es
+append-only: no migra `Session v1` ni introduce eventos anteriores.
+
+**Evidencia y límites.** Los 244 IDs N4 tienen disposición: 242
+`partial-in-demo`, N4.03.6 y N4.07.6 `planned`; las formas contienen 169/169
+caracteres candidatos, sin que ello pruebe dominio. Tablas `validado`, revisión
+humana `draft`. La simulación F→N4 recorrió 351 lecciones, 9.949 respuestas
+cerradas correctas, 96 abiertas sin calificación y 66 tareas omitidas por audio
+`planned` con motivo; 0 bloqueos sin motivo. Chromium muestreó cinco lecciones
+D08-D12 sin respuestas; `npm run build:ui` y `npm run build` pasan. Se ajustó
+`check-course-teaching.mjs` para reconocer los dos IDs legacy N4 por su prefijo
+estable y no confundirlos con lecciones generadas D01. Pendientes: 75 refs N4
+de audio `planned`, revisión humana y 185 portadas para G8. Siguiente: G4 N3.
+[Alcance](../plan-maestro/alcance-n4.md) · [estado](../estado-actual.md).
+
 ## Diseño recomendado para Shirube
 
 Separar cuatro capas relacionadas por IDs, sin deducir una de otra:

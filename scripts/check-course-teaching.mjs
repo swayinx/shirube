@@ -66,9 +66,9 @@ try {
   assert.ok(n5Payloads.at(-1).items.every(item => item.form && item.reading) && n5Payloads.at(-1).tasks.every(task => task.prompt), 'El repaso N5 obtiene su contenido sin modelos de enseñanza.');
   assert.ok(n5PackageLessons.every(lesson => teaching.teachingPublicationIssues(lesson.id).some(issue => /revisión aprobada/u.test(issue))), 'Las nueve lecciones draft siguen bloqueadas para publicación por su revisión pendiente.');
   const deferredF12 = catalog.lessons.filter(lesson => lesson.reference.startsWith('F.12.') && lesson.payloadLoading === 'deferred');
-  const deferredN4 = catalog.lessons.filter(lesson => lesson.reference.startsWith('N4.01.') && lesson.payloadLoading === 'deferred');
-  assert.equal(deferredN4.length, 2, 'N4 conserva su cargador diferido.');
-  assert.ok(deferredN4.every(lesson => teaching.teachingPublicationIssues(lesson.id).some(issue => /revisión aprobada/u.test(issue))), 'El índice ligero conserva el gate draft de las lecciones N4 diferidas.');
+  const deferredLegacyN4 = catalog.lessons.filter(lesson => lesson.id.startsWith('lesson.n4sf.') && lesson.payloadLoading === 'deferred');
+  assert.deepEqual(deferredLegacyN4.map(lesson => lesson.id), ['lesson.n4sf.nonpast','lesson.n4sf.past'], 'Se conservan los dos IDs estables del cargador N4 legacy.');
+  assert.ok(deferredLegacyN4.every(lesson => teaching.teachingPublicationIssues(lesson.id).some(issue => /revisión aprobada/u.test(issue))), 'El índice ligero conserva el gate draft de las lecciones N4 legacy diferidas.');
   assert.equal(deferredF12.length, 3, 'F12 conserva su cargador diferido independiente.');
   assert.ok(deferredF12.every(lesson => teaching.teachingPublicationIssues(lesson.id).some(issue => /revisión aprobada/u.test(issue))), 'El índice ligero conserva el gate draft de las lecciones F12 diferidas.');
   const f12 = await server.ssrLoadModule('/src/course/f12-particles-batch.ts');
