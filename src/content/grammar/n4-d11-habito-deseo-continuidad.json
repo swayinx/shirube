@@ -5,140 +5,792 @@
   "unitId": "ud.n4.d11.habito-deseo-continuidad",
   "patterns": [
     {
-      "id":"pat.n4.d11.desire-object-listening","lessonId":"batch.n4.d11.l11","editorialIds":["N4.35.1","N4.35.3","N4.35.4","N4.35.6"],
-      "pattern":"～がほしい／～ほしがる: deseo propio y deseo observable","reading":"がほしい・ほしがる",
-      "functionEs":"Expresa el deseo de tener algo y distingue el autoinforme de la observación del deseo de otra persona.",
-      "structure":"Sujeto + objeto が + ほしい; para deseo observable de otra persona, objeto を + ほしがる.","level":"N4",
-      "prerequisiteIds":["word.n4.d11.01","word.n4.d11.43"],
-      "explanationEs":["ほしい expresa el deseo propio y se comporta como un adjetivo-i.","ほしがる presenta el deseo de otra persona a partir de lo que se observa; no equivale a conocer directamente su estado interno."],
-      "contrastNoteEs":"En escucha, distingue quién expresa el deseo y si habla de una preferencia propia o de otra persona.",
-      "examples":[
-        {"id":"ex.pat.n4.d11.desire-object-listening.1","ja":"私は新しいカメラがほしいです。","reading":"わたしはあたらしいかめらがほしいです。","segments":["私は新しいカメラがほしいです。"],"es":"Quiero una cámara nueva.","audioRef":"audio.n4.d11.example.pattern.desire-object-listening.1"},
-        {"id":"ex.pat.n4.d11.desire-object-listening.2","ja":"妹は着物をほしがっているようです。","reading":"いもうとはきものをほしがっているようです。","segments":["妹は着物をほしがっているようです。"],"es":"Parece que mi hermana menor quiere un kimono.","audioRef":"audio.n4.d11.example.pattern.desire-object-listening.2"}
+      "id": "pat.n4.d11.desire-object-listening",
+      "lessonId": "batch.n4.d11.l11",
+      "editorialIds": [
+        "N4.35.1",
+        "N4.35.3",
+        "N4.35.4",
+        "N4.35.6"
       ],
-      "drills":[
-        {"id":"drill.pat.n4.d11.desire-object-listening.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe el deseo propio en japonés usando がほしい.","stimulus":"わたし / 新しいカメラ / がほしいです","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["わたしはあたらしいかめらがほしいです"]},
-        {"id":"drill.pat.n4.d11.desire-object-listening.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe en japonés el deseo observado de otra persona usando をほしがる.","stimulus":"妹 / 着物 / をほしがっています","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["いもうとはきものをほしがっています"]},
-        {"id":"drill.pat.n4.d11.desire-object-listening.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Cambia el deseo propio a un deseo observado en otra persona.","stimulus":"わたしは新しいカメラがほしいです → 妹 / 着物 / をほしがる","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["いもうとはきものをほしがっています"]}
+      "pattern": "～がほしい／～ほしがる: deseo propio y deseo observable",
+      "reading": "がほしい・ほしがる",
+      "functionEs": "Expresa el deseo de tener algo y distingue el autoinforme de la observación del deseo de otra persona.",
+      "structure": "Sujeto + objeto が + ほしい; para deseo observable de otra persona, objeto を + ほしがる.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d11.01",
+        "word.n4.d11.43"
       ],
-      "source":{"reference":"temario-02-n5-n4.md#N4-35","accessedAt":"2026-10-20","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Contraste y ejemplos de audio pendientes de revisión lingüística humana."}
+      "explanationEs": [
+        "ほしい expresa el deseo propio y se comporta como un adjetivo-i.",
+        "ほしがる presenta el deseo de otra persona a partir de lo que se observa; no equivale a conocer directamente su estado interno."
+      ],
+      "contrastNoteEs": "En escucha, distingue quién expresa el deseo y si habla de una preferencia propia o de otra persona.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d11.desire-object-listening.1",
+          "ja": "私は新しいカメラがほしいです。",
+          "reading": "わたしはあたらしいかめらがほしいです。",
+          "segments": [
+            "私は新しいカメラがほしいです。"
+          ],
+          "es": "Quiero una cámara nueva.",
+          "audioRef": "audio.n4.d11.example.pattern.desire-object-listening.1"
+        },
+        {
+          "id": "ex.pat.n4.d11.desire-object-listening.2",
+          "ja": "妹は着物をほしがっているようです。",
+          "reading": "いもうとはきものをほしがっているようです。",
+          "segments": [
+            "妹は着物をほしがっているようです。"
+          ],
+          "es": "Parece que mi hermana menor quiere un kimono.",
+          "audioRef": "audio.n4.d11.example.pattern.desire-object-listening.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d11.desire-object-listening.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe el deseo propio en japonés usando がほしい.",
+          "stimulus": "わたし / 新しいカメラ / がほしいです",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "わたしはあたらしいかめらがほしいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d11.desire-object-listening.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe en japonés el deseo observado de otra persona usando をほしがる.",
+          "stimulus": "妹 / 着物 / をほしがっています",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いもうとはきものをほしがっています"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d11.desire-object-listening.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Cambia el deseo propio a un deseo observado en otra persona.",
+          "stimulus": "わたしは新しいカメラがほしいです → 妹 / 着物 / をほしがる",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いもうとはきものをほしがっています"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-35",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Contraste y ejemplos de audio pendientes de revisión lingüística humana."
+      }
     },
     {
-      "id":"pat.n4.d11.desire-action","lessonId":"batch.n4.d11.l02","editorialIds":["N4.35.2","N4.35.5"],
-      "pattern":"～たい／～たがる／～てほしい: deseo de actuar y petición","reading":"たい・たがる・てほしい",
-      "functionEs":"Expresa una acción que el hablante quiere realizar, un deseo observable de otra persona o una acción que se pide a alguien.",
-      "structure":"Raíz de forma ます + たい; para deseo observable de otra persona + たがる; Vて + ほしい para pedir que otra persona actúe.","level":"N4",
-      "prerequisiteIds":["word.n4.d11.01"],
-      "explanationEs":["たい expresa el deseo propio de hacer algo.","たがる describe el deseo que se observa en otra persona.","てほしい coloca la acción deseada en otra persona y puede funcionar como petición."],
-      "contrastNoteEs":"No uses たい como prueba automática del deseo de otra persona; distingue también deseo, invitación y petición directa.",
-      "examples":[
-        {"id":"ex.pat.n4.d11.desire-action.1","ja":"週末に柔道を習いたいです。","reading":"しゅうまつにじゅうどうをならいたいです。","segments":["週末に柔道を習いたいです。"],"es":"Quiero aprender judo los fines de semana."},
-        {"id":"ex.pat.n4.d11.desire-action.2","ja":"息子は動物園へ行きたがっています。","reading":"むすこはどうぶつえんへいきたがっています。","segments":["息子は動物園へ行きたがっています。"],"es":"Mi hijo parece querer ir al zoológico."},
-        {"id":"ex.pat.n4.d11.desire-action.3","ja":"友だちに日記を見てほしいです。","reading":"ともだちににっきをみてほしいです。","segments":["友だちに日記を見てほしいです。"],"es":"Quiero que mi amistad lea mi diario."}
+      "id": "pat.n4.d11.desire-action",
+      "lessonId": "batch.n4.d11.l02",
+      "editorialIds": [
+        "N4.35.2",
+        "N4.35.5"
       ],
-      "drills":[
-        {"id":"drill.pat.n4.d11.desire-action.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué quiere aprender el hablante?","stimulus":"週末に柔道を習いたいです。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Judo.","Quiere aprender judo."]},
-        {"id":"drill.pat.n4.d11.desire-action.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué parece querer hacer el hijo?","stimulus":"息子は動物園へ行きたがっています。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Ir al zoológico.","Parece que quiere ir al zoológico."]},
-        {"id":"drill.pat.n4.d11.desire-action.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué le pide a su amistad?","stimulus":"友だちに日記を見てほしいです。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Que lea su diario.","Le pide que mire su diario."]}
+      "pattern": "～たい／～たがる／～てほしい: deseo de actuar y petición",
+      "reading": "たい・たがる・てほしい",
+      "functionEs": "Expresa una acción que el hablante quiere realizar, un deseo observable de otra persona o una acción que se pide a alguien.",
+      "structure": "Raíz de forma ます + たい; para deseo observable de otra persona + たがる; Vて + ほしい para pedir que otra persona actúe.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d11.01"
       ],
-      "source":{"reference":"temario-02-n5-n4.md#N4-35","accessedAt":"2026-10-20","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Explicación, ejemplos y contraste pragmático pendientes de revisión humana."}
+      "explanationEs": [
+        "たい expresa el deseo propio de hacer algo.",
+        "たがる describe el deseo que se observa en otra persona.",
+        "てほしい coloca la acción deseada en otra persona y puede funcionar como petición."
+      ],
+      "contrastNoteEs": "No uses たい como prueba automática del deseo de otra persona; distingue también deseo, invitación y petición directa.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d11.desire-action.1",
+          "ja": "週末に柔道を習いたいです。",
+          "reading": "しゅうまつにじゅうどうをならいたいです。",
+          "segments": [
+            "週末に柔道を習いたいです。"
+          ],
+          "es": "Quiero aprender judo los fines de semana."
+        },
+        {
+          "id": "ex.pat.n4.d11.desire-action.2",
+          "ja": "息子は動物園へ行きたがっています。",
+          "reading": "むすこはどうぶつえんへいきたがっています。",
+          "segments": [
+            "息子は動物園へ行きたがっています。"
+          ],
+          "es": "Mi hijo parece querer ir al zoológico."
+        },
+        {
+          "id": "ex.pat.n4.d11.desire-action.3",
+          "ja": "友だちに日記を見てほしいです。",
+          "reading": "ともだちににっきをみてほしいです。",
+          "segments": [
+            "友だちに日記を見てほしいです。"
+          ],
+          "es": "Quiero que mi amistad lea mi diario."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d11.desire-action.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe qué quiere aprender el hablante con ～たいです.",
+          "stimulus": "週末に柔道を習う / たいです",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しゅうまつにじゅうどうをならいたいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d11.desire-action.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa con ～たがっています lo que parece querer hacer el hijo.",
+          "stimulus": "息子 / 動物園へ行く / たがっています",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "むすこはどうぶつえんへいきたがっています"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d11.desire-action.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Formula con ～てほしい lo que pide a su amistad.",
+          "stimulus": "友だちに日記を見る / てほしいです",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ともだちににっきをみてほしいです"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-35",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos y contraste pragmático pendientes de revisión humana."
+      }
     },
     {
-      "id":"pat.n4.d11.action-phase","lessonId":"batch.n4.d11.l03","editorialIds":["N4.36.1","N4.36.3","N4.36.4"],
-      "pattern":"～始める／～終わる／～終える: inicio y cierre de una acción","reading":"はじめる・おわる・おえる",
-      "functionEs":"Sitúa el comienzo o la finalización de una actividad y delimita el alcance de lo que se completa.",
-      "structure":"Raíz verbal de forma ます + 始める／終わる／終える. 始まる y 終わる también pueden aparecer como verbos independientes.","level":"N4",
-      "prerequisiteIds":["word.n4.d11.03"],
-      "explanationEs":["始める marca el comienzo de una acción.","終わる marca el cierre de una actividad; 終える suele destacar que un agente completa intencionalmente una tarea.","La forma de diccionario del verbo principal no se coloca directamente antes del auxiliar."],
-      "contrastNoteEs":"Distingue el verbo auxiliar unido a la raíz de 始まる／終わる usados sin una acción auxiliar.",
-      "examples":[
-        {"id":"ex.pat.n4.d11.action-phase.1","ja":"雨が降り始めました。","reading":"あめがふりはじめました。","segments":["雨が降り始めました。"],"es":"Empezó a llover."},
-        {"id":"ex.pat.n4.d11.action-phase.2","ja":"短い小説を読み終えました。","reading":"みじかいしょうせつをよみおえました。","segments":["短い小説を読み終えました。"],"es":"Terminé de leer una novela corta."},
-        {"id":"ex.pat.n4.d11.action-phase.3","ja":"昼ごはんを食べ終わりました。","reading":"ひるごはんをたべおわりました。","segments":["昼ごはんを食べ終わりました。"],"es":"Terminé de almorzar."}
+      "id": "pat.n4.d11.action-phase",
+      "lessonId": "batch.n4.d11.l03",
+      "editorialIds": [
+        "N4.36.1",
+        "N4.36.3",
+        "N4.36.4"
       ],
-      "drills":[
-        {"id":"drill.pat.n4.d11.action-phase.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe el comienzo de la acción en japonés.","stimulus":"雨が降る / 始める（過去）","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["あめがふりはじめました"]},
-        {"id":"drill.pat.n4.d11.action-phase.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe la acción completada en japonés usando 終える.","stimulus":"短い小説を読む / 終える（過去）","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["みじかいしょうせつをよみおえました"]},
-        {"id":"drill.pat.n4.d11.action-phase.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe la acción completada en japonés usando 終わる.","stimulus":"昼ごはんを食べる / 終わる（過去）","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["ひるごはんをたべおわりました"]}
+      "pattern": "～始める／～終わる／～終える: inicio y cierre de una acción",
+      "reading": "はじめる・おわる・おえる",
+      "functionEs": "Sitúa el comienzo o la finalización de una actividad y delimita el alcance de lo que se completa.",
+      "structure": "Raíz verbal de forma ます + 始める／終わる／終える. 始まる y 終わる también pueden aparecer como verbos independientes.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d11.03"
       ],
-      "source":{"reference":"temario-02-n5-n4.md#N4-36","accessedAt":"2026-10-20","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Explicación y ejemplos pendientes de revisión lingüística humana."}
+      "explanationEs": [
+        "始める marca el comienzo de una acción.",
+        "終わる marca el cierre de una actividad; 終える suele destacar que un agente completa intencionalmente una tarea.",
+        "La forma de diccionario del verbo principal no se coloca directamente antes del auxiliar."
+      ],
+      "contrastNoteEs": "Distingue el verbo auxiliar unido a la raíz de 始まる／終わる usados sin una acción auxiliar.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d11.action-phase.1",
+          "ja": "雨が降り始めました。",
+          "reading": "あめがふりはじめました。",
+          "segments": [
+            "雨が降り始めました。"
+          ],
+          "es": "Empezó a llover."
+        },
+        {
+          "id": "ex.pat.n4.d11.action-phase.2",
+          "ja": "短い小説を読み終えました。",
+          "reading": "みじかいしょうせつをよみおえました。",
+          "segments": [
+            "短い小説を読み終えました。"
+          ],
+          "es": "Terminé de leer una novela corta."
+        },
+        {
+          "id": "ex.pat.n4.d11.action-phase.3",
+          "ja": "昼ごはんを食べ終わりました。",
+          "reading": "ひるごはんをたべおわりました。",
+          "segments": [
+            "昼ごはんを食べ終わりました。"
+          ],
+          "es": "Terminé de almorzar."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d11.action-phase.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe el comienzo de la acción en japonés.",
+          "stimulus": "雨が降る / 始める（過去）",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "あめがふりはじめました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d11.action-phase.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe la acción completada en japonés usando 終える.",
+          "stimulus": "短い小説を読む / 終える（過去）",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みじかいしょうせつをよみおえました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d11.action-phase.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe la acción completada en japonés usando 終わる.",
+          "stimulus": "昼ごはんを食べる / 終わる（過去）",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ひるごはんをたべおわりました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-36",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y ejemplos pendientes de revisión lingüística humana."
+      }
     },
     {
-      "id":"pat.n4.d11.continuity","lessonId":"batch.n4.d11.l04","editorialIds":["N4.36.2","N4.36.5","N4.36.6"],
-      "pattern":"～続ける／～続く frente a ～ている","reading":"つづける・つづく・ている",
-      "functionEs":"Expresa que alguien mantiene una acción o que un acontecimiento continúa, y lo contrasta con una acción en curso.",
-      "structure":"Raíz verbal + 続ける para mantener una acción; 続く funciona como verbo independiente; Vている muestra estado o acción en curso.","level":"N4",
-      "prerequisiteIds":["pat.n4.d11.action-phase"],
-      "explanationEs":["続ける destaca que un agente conserva una acción durante un periodo.","続く presenta el acontecimiento o estado que permanece.","ている enfoca el proceso en curso y no necesariamente el esfuerzo por mantenerlo."],
-      "contrastNoteEs":"El sujeto y la transitividad aclaran si alguien mantiene la acción o si el acontecimiento simplemente sigue.",
-      "examples":[
-        {"id":"ex.pat.n4.d11.continuity.1","ja":"週末も柔道の練習を続けています。","reading":"しゅうまつもじゅうどうのれんしゅうをつづけています。","segments":["週末も柔道の練習を続けています。"],"es":"Sigo practicando judo también los fines de semana."},
-        {"id":"ex.pat.n4.d11.continuity.2","ja":"雨は夜まで続きました。","reading":"あめはよるまでつづきました。","segments":["雨は夜まで続きました。"],"es":"La lluvia continuó hasta la noche."}
+      "id": "pat.n4.d11.continuity",
+      "lessonId": "batch.n4.d11.l04",
+      "editorialIds": [
+        "N4.36.2",
+        "N4.36.5",
+        "N4.36.6"
       ],
-      "drills":[
-        {"id":"drill.pat.n4.d11.continuity.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué actividad sigue practicando la persona?","stimulus":"週末も柔道の練習を続けています。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Judo.","Sigue practicando judo."]},
-        {"id":"drill.pat.n4.d11.continuity.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Hasta qué momento continuó la lluvia?","stimulus":"雨は夜まで続きました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Hasta la noche."]},
-        {"id":"drill.pat.n4.d11.continuity.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿La segunda oración dice que una persona mantuvo la lluvia?","stimulus":"雨は夜まで続きました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["No; dice que la lluvia continuó.","No. El acontecimiento siguió."]}
+      "pattern": "～続ける／～続く frente a ～ている",
+      "reading": "つづける・つづく・ている",
+      "functionEs": "Expresa que alguien mantiene una acción o que un acontecimiento continúa, y lo contrasta con una acción en curso.",
+      "structure": "Raíz verbal + 続ける para mantener una acción; 続く funciona como verbo independiente; Vている muestra estado o acción en curso.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d11.action-phase"
       ],
-      "source":{"reference":"temario-02-n5-n4.md#N4-36","accessedAt":"2026-10-20","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Contraste aspectual pendiente de revisión lingüística humana."}
+      "explanationEs": [
+        "続ける destaca que un agente conserva una acción durante un periodo.",
+        "続く presenta el acontecimiento o estado que permanece.",
+        "ている enfoca el proceso en curso y no necesariamente el esfuerzo por mantenerlo."
+      ],
+      "contrastNoteEs": "El sujeto y la transitividad aclaran si alguien mantiene la acción o si el acontecimiento simplemente sigue.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d11.continuity.1",
+          "ja": "週末も柔道の練習を続けています。",
+          "reading": "しゅうまつもじゅうどうのれんしゅうをつづけています。",
+          "segments": [
+            "週末も柔道の練習を続けています。"
+          ],
+          "es": "Sigo practicando judo también los fines de semana."
+        },
+        {
+          "id": "ex.pat.n4.d11.continuity.2",
+          "ja": "雨は夜まで続きました。",
+          "reading": "あめはよるまでつづきました。",
+          "segments": [
+            "雨は夜まで続きました。"
+          ],
+          "es": "La lluvia continuó hasta la noche."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d11.continuity.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que la persona sigue practicando judo con ～続けています.",
+          "stimulus": "週末も柔道の練習を続ける / ている",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しゅうまつもじゅうどうのれんしゅうをつづけています"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d11.continuity.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que la lluvia continuó hasta la noche usando 続く.",
+          "stimulus": "雨は夜まで続く（過去）",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "あめはよるまでつづきました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d11.continuity.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Describe un cambio que se mantuvo durante muchos años usando 続く.",
+          "stimulus": "この町の人口は十年間増え続ける（過去）",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このまちのじんこうはじゅうねんかんふえつづきました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-36",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Contraste aspectual pendiente de revisión lingüística humana."
+      }
     },
     {
-      "id":"pat.n4.d11.prepared-state","lessonId":"batch.n4.d11.l05","editorialIds":["N4.37.1","N4.37.5"],
-      "pattern":"～てある／～ている: estado preparado y estado resultante","reading":"てある・ている",
-      "functionEs":"Describe un resultado preparado de forma intencional y lo distingue de un estado o acción en curso.",
-      "structure":"Verbo transitivo en forma て + ある suele presentar el resultado dispuesto intencionalmente; ている describe estados o procesos según el verbo.","level":"N4",
-      "prerequisiteIds":["word.n4.d11.22"],
-      "explanationEs":["てある enfoca el resultado que alguien dejó preparado y mantiene visible el objeto afectado.","ている describe un estado, una condición o una actividad en curso.","La forma sola no permite inferir siempre quién realizó la acción; el contexto aporta el agente."],
-      "contrastNoteEs":"Compara el estado del objeto y la intención de preparación; no traduzcas ambos patrones como una acción presente genérica.",
-      "examples":[
-        {"id":"ex.pat.n4.d11.prepared-state.1","ja":"鏡が壁に掛けてあります。","reading":"かがみがかべにかけてあります。","segments":["鏡が壁に掛けてあります。"],"es":"El espejo está colgado en la pared como preparación."},
-        {"id":"ex.pat.n4.d11.prepared-state.2","ja":"窓が開いています。","reading":"まどがあいています。","segments":["窓が開いています。"],"es":"La ventana está abierta."}
+      "id": "pat.n4.d11.prepared-state",
+      "lessonId": "batch.n4.d11.l05",
+      "editorialIds": [
+        "N4.37.1",
+        "N4.37.5"
       ],
-      "drills":[
-        {"id":"drill.pat.n4.d11.prepared-state.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Dónde está colgado el espejo?","stimulus":"鏡が壁に掛けてあります。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["En la pared."]},
-        {"id":"drill.pat.n4.d11.prepared-state.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué estado tiene la ventana?","stimulus":"窓が開いています。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Está abierta."]},
-        {"id":"drill.pat.n4.d11.prepared-state.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué forma presenta un resultado dispuesto intencionalmente?","stimulus":"鏡が壁に掛けてあります。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["てあります.","～てある."]}
+      "pattern": "～てある／～ている: estado preparado y estado resultante",
+      "reading": "てある・ている",
+      "functionEs": "Describe un resultado preparado de forma intencional y lo distingue de un estado o acción en curso.",
+      "structure": "Verbo transitivo en forma て + ある suele presentar el resultado dispuesto intencionalmente; ている describe estados o procesos según el verbo.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d11.22"
       ],
-      "source":{"reference":"temario-02-n5-n4.md#N4-37","accessedAt":"2026-10-20","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Explicación y contraste de estado pendiente de revisión humana."}
+      "explanationEs": [
+        "てある enfoca el resultado que alguien dejó preparado y mantiene visible el objeto afectado.",
+        "ている describe un estado, una condición o una actividad en curso.",
+        "La forma sola no permite inferir siempre quién realizó la acción; el contexto aporta el agente."
+      ],
+      "contrastNoteEs": "Compara el estado del objeto y la intención de preparación; no traduzcas ambos patrones como una acción presente genérica.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d11.prepared-state.1",
+          "ja": "鏡が壁に掛けてあります。",
+          "reading": "かがみがかべにかけてあります。",
+          "segments": [
+            "鏡が壁に掛けてあります。"
+          ],
+          "es": "El espejo está colgado en la pared como preparación."
+        },
+        {
+          "id": "ex.pat.n4.d11.prepared-state.2",
+          "ja": "窓が開いています。",
+          "reading": "まどがあいています。",
+          "segments": [
+            "窓が開いています。"
+          ],
+          "es": "La ventana está abierta."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d11.prepared-state.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa el resultado de colgar el espejo en la pared con ～てある.",
+          "stimulus": "鏡を壁に掛ける / てある",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かがみをかべにかけてあります"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d11.prepared-state.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Describe el estado de la ventana con ～ている.",
+          "stimulus": "窓が開く / ている",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "まどがあいています"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d11.prepared-state.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que alguien dejó el libro preparado sobre el escritorio con ～てある.",
+          "stimulus": "机の上に本を置く / てある",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "つくえのうえにほんがおいてあります"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-37",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y contraste de estado pendiente de revisión humana."
+      }
     },
     {
-      "id":"pat.n4.d11.directional-change-listening","lessonId":"batch.n4.d11.l11","editorialIds":["N4.37.2","N4.37.3","N4.37.4","N4.37.6"],
-      "pattern":"～てくる／～ていく: trayectoria y cambio desde el presente","reading":"てくる・ていく",
-      "functionEs":"Presenta una acción o un cambio que se acerca al presente, se desarrolla desde ahora hacia adelante o sigue una trayectoria.",
-      "structure":"Vて + くる enfoca movimiento hacia el hablante o un cambio que llega hasta el presente; Vて + いく enfoca movimiento desde el presente o un desarrollo hacia adelante.","level":"N4",
-      "prerequisiteIds":["word.n4.d11.19","word.n4.d11.45","word.n4.d11.49"],
-      "explanationEs":["てくる puede describir un movimiento hacia el hablante o un cambio acumulado hasta ahora.","ていく puede marcar desplazamiento desde el punto de referencia o continuidad hacia el futuro.","La lectura depende del verbo, el lugar de referencia y la perspectiva temporal."],
-      "contrastNoteEs":"En escucha, identifica el punto de referencia antes de decidir si la trayectoria se acerca, se aleja o continúa hacia el futuro.",
-      "examples":[
-        {"id":"ex.pat.n4.d11.directional-change-listening.1","ja":"この町では緑が多くなってきました。","reading":"このまちではみどりがおおくなってきました。","segments":["この町では緑が多くなってきました。"],"es":"En esta ciudad ha ido aumentando la vegetación.","audioRef":"audio.n4.d11.example.pattern.directional-change-listening.1"},
-        {"id":"ex.pat.n4.d11.directional-change-listening.2","ja":"これからも毎朝少しずつ歩いていきます。","reading":"これからもまいあさすこしずつあるいていきます。","segments":["これからも毎朝少しずつ歩いていきます。"],"es":"De ahora en adelante seguiré caminando un poco cada mañana.","audioRef":"audio.n4.d11.example.pattern.directional-change-listening.2"}
+      "id": "pat.n4.d11.directional-change-listening",
+      "lessonId": "batch.n4.d11.l11",
+      "editorialIds": [
+        "N4.37.2",
+        "N4.37.3",
+        "N4.37.4",
+        "N4.37.6"
       ],
-      "drills":[
-        {"id":"drill.pat.n4.d11.directional-change-listening.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué cambio ha ocurrido en la ciudad hasta ahora?","stimulus":"この町では緑が多くなってきました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Ha aumentado la vegetación.","Hay más vegetación que antes."]},
-        {"id":"drill.pat.n4.d11.directional-change-listening.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué seguirá haciendo la persona desde ahora?","stimulus":"これからも毎朝少しずつ歩いていきます。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Seguirá caminando un poco cada mañana.","Caminará cada mañana."]},
-        {"id":"drill.pat.n4.d11.directional-change-listening.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Cuál forma expresa un desarrollo que llega hasta el presente?","stimulus":"この町では緑が多くなってきました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["てきました.","～てくる."]}
+      "pattern": "～てくる／～ていく: trayectoria y cambio desde el presente",
+      "reading": "てくる・ていく",
+      "functionEs": "Presenta una acción o un cambio que se acerca al presente, se desarrolla desde ahora hacia adelante o sigue una trayectoria.",
+      "structure": "Vて + くる enfoca movimiento hacia el hablante o un cambio que llega hasta el presente; Vて + いく enfoca movimiento desde el presente o un desarrollo hacia adelante.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d11.19",
+        "word.n4.d11.45",
+        "word.n4.d11.49"
       ],
-      "source":{"reference":"temario-02-n5-n4.md#N4-37","accessedAt":"2026-10-20","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Explicación, ejemplos de audio y punto de referencia pendientes de revisión humana."}
+      "explanationEs": [
+        "てくる puede describir un movimiento hacia el hablante o un cambio acumulado hasta ahora.",
+        "ていく puede marcar desplazamiento desde el punto de referencia o continuidad hacia el futuro.",
+        "La lectura depende del verbo, el lugar de referencia y la perspectiva temporal."
+      ],
+      "contrastNoteEs": "En escucha, identifica el punto de referencia antes de decidir si la trayectoria se acerca, se aleja o continúa hacia el futuro.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d11.directional-change-listening.1",
+          "ja": "この町では緑が多くなってきました。",
+          "reading": "このまちではみどりがおおくなってきました。",
+          "segments": [
+            "この町では緑が多くなってきました。"
+          ],
+          "es": "En esta ciudad ha ido aumentando la vegetación.",
+          "audioRef": "audio.n4.d11.example.pattern.directional-change-listening.1"
+        },
+        {
+          "id": "ex.pat.n4.d11.directional-change-listening.2",
+          "ja": "これからも毎朝少しずつ歩いていきます。",
+          "reading": "これからもまいあさすこしずつあるいていきます。",
+          "segments": [
+            "これからも毎朝少しずつ歩いていきます。"
+          ],
+          "es": "De ahora en adelante seguiré caminando un poco cada mañana.",
+          "audioRef": "audio.n4.d11.example.pattern.directional-change-listening.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d11.directional-change-listening.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa el aumento de vegetación que ha ocurrido hasta ahora con ～てくる.",
+          "stimulus": "この町では緑が多くなる / てきました",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このまちではみどりがおおくなってきました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d11.directional-change-listening.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di qué seguirá haciendo la persona desde ahora usando ～ていく.",
+          "stimulus": "これからも毎朝少しずつ歩く / ていきます",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "これからもまいあさすこしずつあるいていきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d11.directional-change-listening.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa un cambio gradual que llega hasta el presente usando ～てくる.",
+          "stimulus": "この町は静かになる / てきました",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このまちはしずかになってきました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-37",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, ejemplos de audio y punto de referencia pendientes de revisión humana."
+      }
     },
     {
-      "id":"pat.n4.d11.habit-change","lessonId":"batch.n4.d11.l10","editorialIds":["N4.38.1","N4.38.2","N4.38.3","N4.38.4","N4.38.5","N4.38.6","N4.38.7"],
-      "pattern":"～ようにする／～ようになる／～ことにしている: hábitos y cambio","reading":"ようにする・ようになる・ことにしている",
-      "functionEs":"Describe el esfuerzo por mantener una conducta, un cambio que se vuelve posible o habitual y una rutina decidida.",
-      "structure":"V diccionario/negativo + ようにする; V diccionario/negativo + ようになる para cambio; V diccionario + ことにしている para una regla personal mantenida.","level":"N4",
-      "prerequisiteIds":["word.n4.d11.57","word.n4.d11.60","word.n4.d11.62"],
-      "explanationEs":["ようにする enfoca el esfuerzo o la decisión de seguir una conducta.","ようになる presenta el resultado gradual o una capacidad adquirida.","ことにしている describe una decisión que la persona mantiene como hábito."],
-      "contrastNoteEs":"Distingue el esfuerzo deliberado, el cambio de capacidad o estado y una regla personal que se sostiene en el tiempo.",
-      "examples":[
-        {"id":"ex.pat.n4.d11.habit-change.1","ja":"寝る前に日記を書くようにしています。","reading":"ねるまえににっきをかくようにしています。","segments":["寝る前に日記を書くようにしています。"],"es":"Procuro escribir en mi diario antes de dormir."},
-        {"id":"ex.pat.n4.d11.habit-change.2","ja":"週末は家族と泳ぐことにしています。","reading":"しゅうまつはかぞくとおよぐことにしています。","segments":["週末は家族と泳ぐことにしています。"],"es":"He decidido nadar con mi familia los fines de semana."},
-        {"id":"ex.pat.n4.d11.habit-change.3","ja":"一人で眠れるようになりました。","reading":"ひとりでねむれるようになりました。","segments":["一人で眠れるようになりました。"],"es":"Llegué a poder dormir solo."}
+      "id": "pat.n4.d11.habit-change",
+      "lessonId": "batch.n4.d11.l10",
+      "editorialIds": [
+        "N4.38.1",
+        "N4.38.2",
+        "N4.38.3",
+        "N4.38.4",
+        "N4.38.5",
+        "N4.38.6",
+        "N4.38.7"
       ],
-      "drills":[
-        {"id":"drill.pat.n4.d11.habit-change.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué procura hacer antes de dormir?","stimulus":"寝る前に日記を書くようにしています。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Escribir en su diario."]},
-        {"id":"drill.pat.n4.d11.habit-change.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué rutina decidió mantener los fines de semana?","stimulus":"週末は家族と泳ぐことにしています。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Nadar con su familia.","Ha decidido nadar con su familia."]},
-        {"id":"drill.pat.n4.d11.habit-change.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué capacidad adquirió la persona?","stimulus":"一人で眠れるようになりました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Poder dormir solo.","Aprendió a dormir solo."]}
+      "pattern": "～ようにする／～ようになる／～ことにしている: hábitos y cambio",
+      "reading": "ようにする・ようになる・ことにしている",
+      "functionEs": "Describe el esfuerzo por mantener una conducta, un cambio que se vuelve posible o habitual y una rutina decidida.",
+      "structure": "V diccionario/negativo + ようにする; V diccionario/negativo + ようになる para cambio; V diccionario + ことにしている para una regla personal mantenida.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d11.57",
+        "word.n4.d11.60",
+        "word.n4.d11.62"
       ],
-      "source":{"reference":"temario-02-n5-n4.md#N4-38","accessedAt":"2026-10-20","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Explicación, lectura y contrastes pendientes de revisión humana."}
+      "explanationEs": [
+        "ようにする enfoca el esfuerzo o la decisión de seguir una conducta.",
+        "ようになる presenta el resultado gradual o una capacidad adquirida.",
+        "ことにしている describe una decisión que la persona mantiene como hábito."
+      ],
+      "contrastNoteEs": "Distingue el esfuerzo deliberado, el cambio de capacidad o estado y una regla personal que se sostiene en el tiempo.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d11.habit-change.1",
+          "ja": "寝る前に日記を書くようにしています。",
+          "reading": "ねるまえににっきをかくようにしています。",
+          "segments": [
+            "寝る前に日記を書くようにしています。"
+          ],
+          "es": "Procuro escribir en mi diario antes de dormir."
+        },
+        {
+          "id": "ex.pat.n4.d11.habit-change.2",
+          "ja": "週末は家族と泳ぐことにしています。",
+          "reading": "しゅうまつはかぞくとおよぐことにしています。",
+          "segments": [
+            "週末は家族と泳ぐことにしています。"
+          ],
+          "es": "He decidido nadar con mi familia los fines de semana."
+        },
+        {
+          "id": "ex.pat.n4.d11.habit-change.3",
+          "ja": "一人で眠れるようになりました。",
+          "reading": "ひとりでねむれるようになりました。",
+          "segments": [
+            "一人で眠れるようになりました。"
+          ],
+          "es": "Llegué a poder dormir solo."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d11.habit-change.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa el hábito de escribir en el diario antes de dormir con ～ようにしています.",
+          "stimulus": "寝る前に日記を書く / ようにしています",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ねるまえににっきをかくようにしています"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d11.habit-change.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di qué decidió hacer la persona los fines de semana usando ～ことにしています.",
+          "stimulus": "週末は家族と泳ぐ / ことにしています",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しゅうまつはかぞくとおよぐことにしています"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d11.habit-change.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa la capacidad que la persona adquirió con ～ようになりました.",
+          "stimulus": "一人で眠る / ようになりました",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ひとりでねむれるようになりました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-38",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación, lectura y contrastes pendientes de revisión humana."
+      }
     }
   ]
 }
