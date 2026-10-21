@@ -48,13 +48,13 @@
     {
       "id": "word.n4.d07.59",
       "form": "入口",
-      "reading": "いりくち",
+      "reading": "いりぐち",
       "meaning": "entrada",
       "meanings": [
         "entrada"
       ],
       "forms": [
-        "いりくち"
+        "いりぐち"
       ],
       "context": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: entrada.",
       "source": "Candidato N4 JMdict NG/OpenJLPT #1582820; etiquetas ichi1,news1,nf05; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
@@ -166,7 +166,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "受付で用事について聞きました。",
+      "stimulus": "用事が終わったら、駅で友達に会います。",
       "payloadLoading": "deferred"
     },
     {
@@ -196,7 +196,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "受付で用事について聞きました。",
+      "stimulus": "用事が終わったら、駅で友達に会います。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.57.reading.guided",
+      "itemId": "word.n4.d07.57",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d07.57.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "用事",
+      "acceptedAnswers": [
+        "ようじ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.57.reading.isolated",
+      "itemId": "word.n4.d07.57",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.57.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "用事",
+      "acceptedAnswers": [
+        "ようじ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.57.reading.context",
+      "itemId": "word.n4.d07.57",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.57.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "用事が終わったら、駅で友達に会います。",
+      "acceptedAnswers": [
+        "ようじ"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -241,7 +295,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "受付で買い物について聞きました。",
+      "stimulus": "母と買い物に行き、食べ物を買いました。",
       "payloadLoading": "deferred"
     },
     {
@@ -271,7 +325,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "受付で買い物について聞きました。",
+      "stimulus": "母と買い物に行き、食べ物を買いました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.58.reading.guided",
+      "itemId": "word.n4.d07.58",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d07.58.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "買い物",
+      "acceptedAnswers": [
+        "かいもの"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.58.reading.isolated",
+      "itemId": "word.n4.d07.58",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.58.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "買い物",
+      "acceptedAnswers": [
+        "かいもの"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.58.reading.context",
+      "itemId": "word.n4.d07.58",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.58.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "母と買い物に行き、食べ物を買いました。",
+      "acceptedAnswers": [
+        "かいもの"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -316,7 +424,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "受付で入口について聞きました。",
+      "stimulus": "入口で名前を書いてから、中に入りました。",
       "payloadLoading": "deferred"
     },
     {
@@ -346,7 +454,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "受付で入口について聞きました。",
+      "stimulus": "入口で名前を書いてから、中に入りました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.59.reading.guided",
+      "itemId": "word.n4.d07.59",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d07.59.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "入口",
+      "acceptedAnswers": [
+        "いりぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.59.reading.isolated",
+      "itemId": "word.n4.d07.59",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.59.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "入口",
+      "acceptedAnswers": [
+        "いりぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.59.reading.context",
+      "itemId": "word.n4.d07.59",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.59.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "入口で名前を書いてから、中に入りました。",
+      "acceptedAnswers": [
+        "いりぐち"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -391,7 +553,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "受付で出口について聞きました。",
+      "stimulus": "出口の近くで、友達が待っています。",
       "payloadLoading": "deferred"
     },
     {
@@ -421,7 +583,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "受付で出口について聞きました。",
+      "stimulus": "出口の近くで、友達が待っています。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.60.reading.guided",
+      "itemId": "word.n4.d07.60",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d07.60.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "出口",
+      "acceptedAnswers": [
+        "でぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.60.reading.isolated",
+      "itemId": "word.n4.d07.60",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.60.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "出口",
+      "acceptedAnswers": [
+        "でぐち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.60.reading.context",
+      "itemId": "word.n4.d07.60",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.60.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "出口の近くで、友達が待っています。",
+      "acceptedAnswers": [
+        "でぐち"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -466,7 +682,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "受付で旅館について聞きました。",
+      "stimulus": "京都の旅館で、家族と一晩過ごしました。",
       "payloadLoading": "deferred"
     },
     {
@@ -496,7 +712,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "受付で旅館について聞きました。",
+      "stimulus": "京都の旅館で、家族と一晩過ごしました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.61.reading.guided",
+      "itemId": "word.n4.d07.61",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d07.61.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "旅館",
+      "acceptedAnswers": [
+        "りょかん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.61.reading.isolated",
+      "itemId": "word.n4.d07.61",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.61.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "旅館",
+      "acceptedAnswers": [
+        "りょかん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.61.reading.context",
+      "itemId": "word.n4.d07.61",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.61.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "京都の旅館で、家族と一晩過ごしました。",
+      "acceptedAnswers": [
+        "りょかん"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -541,7 +811,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "受付で出発について聞きました。",
+      "stimulus": "朝七時に駅を出発して、海へ向かいました。",
       "payloadLoading": "deferred"
     },
     {
@@ -571,7 +841,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "受付で出発について聞きました。",
+      "stimulus": "朝七時に駅を出発して、海へ向かいました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.62.reading.guided",
+      "itemId": "word.n4.d07.62",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d07.62.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "出発",
+      "acceptedAnswers": [
+        "しゅっぱつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.62.reading.isolated",
+      "itemId": "word.n4.d07.62",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.62.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "出発",
+      "acceptedAnswers": [
+        "しゅっぱつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.62.reading.context",
+      "itemId": "word.n4.d07.62",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.62.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "朝七時に駅を出発して、海へ向かいました。",
+      "acceptedAnswers": [
+        "しゅっぱつ"
+      ],
       "payloadLoading": "deferred"
     }
   ],
@@ -601,6 +925,12 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ji antes de word.n4.d07.57."
+        },
+        {
+          "objectiveId": "obj.word.n5.d11.youji.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d11.youji antes de word.n4.d07.57."
         }
       ],
       "review": {
@@ -626,6 +956,44 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d07.57.kana-structure-retrieval",
+      "itemId": "word.n4.d07.57",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n4.d07.57."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d07.57."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de word.n4.d07.57."
+        },
+        {
+          "objectiveId": "obj.word.n5.d11.youji.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d11.youji antes de word.n4.d07.57."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -659,6 +1027,12 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.no antes de word.n4.d07.58."
+        },
+        {
+          "objectiveId": "obj.word.n5.d05.kaimono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d05.kaimono antes de word.n4.d07.58."
         }
       ],
       "review": {
@@ -687,6 +1061,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d07.58.kana-structure-retrieval",
+      "itemId": "word.n4.d07.58",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d07.58."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d07.58."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n4.d07.58."
+        },
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n4.d07.58."
+        },
+        {
+          "objectiveId": "obj.word.n5.d05.kaimono.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d05.kaimono antes de word.n4.d07.58."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d07.59.lexical-meaning-retrieval",
       "itemId": "word.n4.d07.59",
       "unitId": "ud.n4.d07.servicios-trato",
@@ -707,16 +1125,22 @@
           "reason": "Recuperar kana.ri antes de word.n4.d07.59."
         },
         {
-          "objectiveId": "obj.kana.ku.kana-decoding",
+          "objectiveId": "obj.kana.gu.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.ku antes de word.n4.d07.59."
+          "reason": "Recuperar kana.gu antes de word.n4.d07.59."
         },
         {
           "objectiveId": "obj.kana.chi.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.chi antes de word.n4.d07.59."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.iriguchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.iriguchi antes de word.n4.d07.59."
         }
       ],
       "review": {
@@ -745,6 +1169,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d07.59.kana-structure-retrieval",
+      "itemId": "word.n4.d07.59",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d07.59."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ri antes de word.n4.d07.59."
+        },
+        {
+          "objectiveId": "obj.kana.gu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gu antes de word.n4.d07.59."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n4.d07.59."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.iriguchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.iriguchi antes de word.n4.d07.59."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d07.60.lexical-meaning-retrieval",
       "itemId": "word.n4.d07.60",
       "unitId": "ud.n4.d07.servicios-trato",
@@ -769,6 +1237,12 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.chi antes de word.n4.d07.60."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.deguchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.deguchi antes de word.n4.d07.60."
         }
       ],
       "review": {
@@ -797,6 +1271,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d07.60.kana-structure-retrieval",
+      "itemId": "word.n4.d07.60",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n4.d07.60."
+        },
+        {
+          "objectiveId": "obj.kana.gu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gu antes de word.n4.d07.60."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n4.d07.60."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.deguchi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.deguchi antes de word.n4.d07.60."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d07.61.lexical-meaning-retrieval",
       "itemId": "word.n4.d07.61",
       "unitId": "ud.n4.d07.servicios-trato",
@@ -821,6 +1333,12 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.n antes de word.n4.d07.61."
+        },
+        {
+          "objectiveId": "obj.word.n5.d11.ryokan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d11.ryokan antes de word.n4.d07.61."
         }
       ],
       "review": {
@@ -846,6 +1364,44 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d07.61.kana-structure-retrieval",
+      "itemId": "word.n4.d07.61",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ryo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ryo antes de word.n4.d07.61."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d07.61."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d07.61."
+        },
+        {
+          "objectiveId": "obj.word.n5.d11.ryokan.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d11.ryokan antes de word.n4.d07.61."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -879,6 +1435,12 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar word.f07.kitte antes de word.n4.d07.62."
+        },
+        {
+          "objectiveId": "obj.word.n5.d07.shuppatsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.shuppatsu antes de word.n4.d07.62."
         }
       ],
       "review": {
@@ -904,6 +1466,50 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d07.62.kana-structure-retrieval",
+      "itemId": "word.n4.d07.62",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shu antes de word.n4.d07.62."
+        },
+        {
+          "objectiveId": "obj.kana.pa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.pa antes de word.n4.d07.62."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n4.d07.62."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n4.d07.62."
+        },
+        {
+          "objectiveId": "obj.word.n5.d07.shuppatsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d07.shuppatsu antes de word.n4.d07.62."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     }
   ],
@@ -947,37 +1553,44 @@
         "introducedObjectiveIds": [
           "obj.word.n4.d07.57.lexical-meaning-retrieval",
           "obj.word.n4.d07.57.written-form-production",
+          "obj.word.n4.d07.57.kana-structure-retrieval",
           "obj.word.n4.d07.58.lexical-meaning-retrieval",
           "obj.word.n4.d07.58.written-form-production",
+          "obj.word.n4.d07.58.kana-structure-retrieval",
           "obj.word.n4.d07.59.lexical-meaning-retrieval",
-          "obj.word.n4.d07.59.written-form-production"
+          "obj.word.n4.d07.59.written-form-production",
+          "obj.word.n4.d07.59.kana-structure-retrieval"
         ],
         "examples": [
           {
             "id": "ex.word.n4.d07.57.1",
             "itemId": "word.n4.d07.57",
-            "context": "受付で用事について聞きました。",
-            "note": "Pregunté en recepción sobre asunto; recado.",
+            "context": "用事が終わったら、駅で友達に会います。",
+            "note": "Cuando termine el recado, me reuniré con un amigo en la estación.",
             "segments": [
-              "受付で用事について聞きました。"
+              "用事",
+              "が終わったら、駅で友達に会います。"
             ]
           },
           {
             "id": "ex.word.n4.d07.58.1",
             "itemId": "word.n4.d07.58",
-            "context": "受付で買い物について聞きました。",
-            "note": "Pregunté en recepción sobre compras.",
+            "context": "母と買い物に行き、食べ物を買いました。",
+            "note": "Fui de compras con mi madre y compré comida.",
             "segments": [
-              "受付で買い物について聞きました。"
+              "母と",
+              "買い物",
+              "に行き、食べ物を買いました。"
             ]
           },
           {
             "id": "ex.word.n4.d07.59.1",
             "itemId": "word.n4.d07.59",
-            "context": "受付で入口について聞きました。",
-            "note": "Pregunté en recepción sobre entrada.",
+            "context": "入口で名前を書いてから、中に入りました。",
+            "note": "Escribí mi nombre en la entrada y luego pasé.",
             "segments": [
-              "受付で入口について聞きました。"
+              "入口",
+              "で名前を書いてから、中に入りました。"
             ]
           }
         ]
@@ -999,37 +1612,45 @@
         "introducedObjectiveIds": [
           "obj.word.n4.d07.60.lexical-meaning-retrieval",
           "obj.word.n4.d07.60.written-form-production",
+          "obj.word.n4.d07.60.kana-structure-retrieval",
           "obj.word.n4.d07.61.lexical-meaning-retrieval",
           "obj.word.n4.d07.61.written-form-production",
+          "obj.word.n4.d07.61.kana-structure-retrieval",
           "obj.word.n4.d07.62.lexical-meaning-retrieval",
-          "obj.word.n4.d07.62.written-form-production"
+          "obj.word.n4.d07.62.written-form-production",
+          "obj.word.n4.d07.62.kana-structure-retrieval"
         ],
         "examples": [
           {
             "id": "ex.word.n4.d07.60.1",
             "itemId": "word.n4.d07.60",
-            "context": "受付で出口について聞きました。",
-            "note": "Pregunté en recepción sobre salida.",
+            "context": "出口の近くで、友達が待っています。",
+            "note": "Un amigo me espera cerca de la salida.",
             "segments": [
-              "受付で出口について聞きました。"
+              "出口",
+              "の近くで、友達が待っています。"
             ]
           },
           {
             "id": "ex.word.n4.d07.61.1",
             "itemId": "word.n4.d07.61",
-            "context": "受付で旅館について聞きました。",
-            "note": "Pregunté en recepción sobre posada japonesa.",
+            "context": "京都の旅館で、家族と一晩過ごしました。",
+            "note": "Pasé una noche con mi familia en una posada de Kioto.",
             "segments": [
-              "受付で旅館について聞きました。"
+              "京都の",
+              "旅館",
+              "で、家族と一晩過ごしました。"
             ]
           },
           {
             "id": "ex.word.n4.d07.62.1",
             "itemId": "word.n4.d07.62",
-            "context": "受付で出発について聞きました。",
-            "note": "Pregunté en recepción sobre salida; partida.",
+            "context": "朝七時に駅を出発して、海へ向かいました。",
+            "note": "Salí de la estación a las siete de la mañana y me dirigí al mar.",
             "segments": [
-              "受付で出発について聞きました。"
+              "朝七時に駅を",
+              "出発",
+              "して、海へ向かいました。"
             ]
           }
         ]

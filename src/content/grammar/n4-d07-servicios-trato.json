@@ -51,16 +51,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Quién llegó ya, según la primera oración?",
-          "stimulus": "先生が来ました。",
+          "prompt": "Reformula la oración usando いらっしゃる para la acción del profesor.",
+          "stimulus": "先生が来る → いらっしゃる（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "El profesor.",
-            "El profesor ya llegó."
+            "せんせいがいらっしゃいました"
           ]
         },
         {
@@ -69,16 +68,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Explica en español a quién se refiere el verbo honorífico de esta oración.",
-          "stimulus": "部長はもういらっしゃいました。",
+          "prompt": "Expresa que el jefe de departamento ya llegó usando いらっしゃる.",
+          "stimulus": "部長はもう来る → いらっしゃる（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Al jefe de departamento.",
-            "A la persona mencionada con respeto."
+            "ぶちょうはもういらっしゃいました"
           ]
         },
         {
@@ -87,16 +85,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué información solicita la segunda oración?",
-          "stimulus": "店長は何とおっしゃいましたか。",
+          "prompt": "Pregunta qué dijo el encargado usando おっしゃる.",
+          "stimulus": "店長は何と言う → おっしゃる（過去・質問）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Qué dijo el encargado.",
-            "Lo que dijo el encargado."
+            "てんちょうはなんとおっしゃいましたか"
           ]
         }
       ],
@@ -159,16 +156,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Cómo se presenta el hablante?",
-          "stimulus": "山田と申します。",
+          "prompt": "Escribe una presentación humilde con 申す.",
+          "stimulus": "山田と申す（現在）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Dice que se llama Yamada.",
-            "Se presenta como Yamada."
+            "やまだともうします"
           ]
         },
         {
@@ -177,16 +173,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Quién irá al hospital mañana?",
-          "stimulus": "明日、病院に伺います。",
+          "prompt": "Di humildemente que mañana irás al hospital usando 伺う.",
+          "stimulus": "明日、病院へ行く → 伺う",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "El hablante.",
-            "La persona que habla."
+            "あしたびょういんへうかがいます"
           ]
         },
         {
@@ -195,16 +190,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Explica en español qué expresa 申す en esta presentación.",
-          "stimulus": "山田と申します。",
+          "prompt": "Expresa humildemente que vas a almorzar usando いただく.",
+          "stimulus": "昼ご飯を食べる → いただく",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Una presentación humilde del propio hablante.",
-            "El hablante dice su nombre con humildad."
+            "ひるごはんをいただきます"
           ]
         }
       ],
@@ -374,16 +368,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Quién realizó la acción favorable en la primera oración?",
-          "stimulus": "受付の方が住所を確認してくださいました。",
+          "prompt": "Escribe que el personal de recepción confirmó la dirección por ti usando てくださる.",
+          "stimulus": "受付の方が住所を確認する → てくださる（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "La persona de recepción.",
-            "El personal de recepción."
+            "うけつけのかたがじゅうしょをかくにんしてくださいました"
           ]
         },
         {
@@ -392,15 +385,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe una petición cortés para que confirmen la hora de la cita.",
-          "stimulus": "予約の時間を確認する / ていただく",
+          "prompt": "Pide cortésmente que confirmen la hora de la cita usando ていただく.",
+          "stimulus": "予約の時間を確認する → ていただく（依頼）",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "よやくのじかんをかくにんしていただけませんか。"
+            "よやくのじかんをかくにんしていただけませんか"
           ]
         },
         {
@@ -409,16 +402,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Explica quién recibe el favor en la segunda oración.",
-          "stimulus": "係の方に駅まで案内していただきました。",
+          "prompt": "Expresa que recibiste ayuda para llegar a la estación usando ていただく.",
+          "stimulus": "係の方に駅まで案内してもらう → ていただく（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "El hablante.",
-            "La persona que habla recibió ayuda."
+            "かかりのかたにえきまであんないしていただきました"
           ]
         }
       ],
@@ -483,16 +475,16 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-      "prompt": "Expresa con お～になる que el profesor ya regresó.",
-      "stimulus": "先生はもう帰りました → お～になる",
+          "prompt": "Expresa con お～になる que el profesor ya regresó.",
+          "stimulus": "先生はもう帰りました → お～になる",
           "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-        "せんせいはもうおかえりになりました",
-        "おかえりになりました"
+            "せんせいはもうおかえりになりました",
+            "おかえりになりました"
           ]
         },
         {
@@ -501,16 +493,16 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-      "prompt": "Expresa con ご～する que nos comunicaremos con usted más tarde.",
-      "stimulus": "後ほどこちらから連絡します → ご～する",
+          "prompt": "Expresa con ご～する que nos comunicaremos con usted más tarde.",
+          "stimulus": "後ほどこちらから連絡します → ご～する",
           "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-        "のちほどこちらからごれんらくします",
-        "ごれんらくします"
+            "のちほどこちらからごれんらくします",
+            "ごれんらくします"
           ]
         },
         {
@@ -519,15 +511,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-      "prompt": "Escribe en kana la expresión humilde ご連絡します.",
+          "prompt": "Escribe en kana la expresión humilde ご連絡します.",
           "stimulus": "後ほどこちらからご連絡します。",
           "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-        "ごれんらくします"
+            "ごれんらくします"
           ]
         }
       ],
@@ -594,15 +586,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-      "prompt": "Escribe en japonés los términos que significan “documentos necesarios”.",
+          "prompt": "Escribe en japonés los términos que significan “documentos necesarios”.",
           "stimulus": "必要な書類を出しました。",
           "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-        "ひつようなしょるい"
+            "ひつようなしょるい"
           ]
         },
         {
@@ -611,15 +603,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-      "prompt": "Escribe en japonés la palabra que significa “trámite”.",
+          "prompt": "Escribe en japonés la palabra que significa “trámite”.",
           "stimulus": "係の方が手続きを説明してくださいました。",
           "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-        "てつづき"
+            "てつづき"
           ]
         },
         {
@@ -628,15 +620,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-      "prompt": "Escribe en japonés la palabra que significa “dirección o domicilio”.",
+          "prompt": "Escribe en japonés la palabra que significa “dirección o domicilio”.",
           "stimulus": "受付で住所を確認し、必要な書類を出しました。",
           "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-        "じゅうしょ"
+            "じゅうしょ"
           ]
         }
       ],
