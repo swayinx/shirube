@@ -72,12 +72,13 @@
       "examples":[
         {"id":"ex.pat.n4.d12.respectful-forms.1","ja":"先生は会場でお茶を召し上がりました。","reading":"せんせいはかいじょうでおちゃをめしあがりました。","segments":["先生は会場でお茶を召し上がりました。"],"es":"El profesor tomó té en el recinto."},
         {"id":"ex.pat.n4.d12.respectful-forms.2","ja":"あとで、こちらから連絡いたします。","reading":"あとで、こちらかられんらくいたします。","segments":["あとで、こちらから連絡いたします。"],"es":"Más tarde nos comunicaremos con usted."},
-        {"id":"ex.pat.n4.d12.respectful-forms.3","ja":"先生の作品を拝見しました。","reading":"せんせいのさくひんをはいけんしました。","segments":["先生の作品を拝見しました。"],"es":"Vi la obra del profesor."}
+        {"id":"ex.pat.n4.d12.respectful-forms.3","ja":"先生の作品を拝見しました。","reading":"せんせいのさくひんをはいけんしました。","segments":["先生の作品を拝見しました。"],"es":"Vi la obra del profesor."},
+        {"id":"ex.pat.n4.d12.respectful-forms.4","ja":"明日、十時にそちらへ参ります。","reading":"あした、じゅうじにそちらへまいります。","segments":["明日、十時にそちらへ参ります。"],"es":"Mañana iré allí a las diez."}
       ],
       "drills":[
-        {"id":"drill.pat.n4.d12.respectful-forms.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Quién tomó té?","stimulus":"先生は会場でお茶を召し上がりました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["El profesor."]},
-        {"id":"drill.pat.n4.d12.respectful-forms.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué hará quien habla más tarde?","stimulus":"あとで、こちらから連絡いたします。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Se comunicará con la otra persona.","Nos comunicaremos con usted."]},
-        {"id":"drill.pat.n4.d12.respectful-forms.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué forma humilde aparece en la última oración?","stimulus":"先生の作品を拝見しました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["拝見しました.","はいけんしました."]}
+        {"id":"drill.pat.n4.d12.respectful-forms.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe la acción honorífica en japonés.","stimulus":"先生 / 会場でお茶 / 召し上がる（過去）","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["せんせいはかいじょうでおちゃをめしあがりました"]},
+        {"id":"drill.pat.n4.d12.respectful-forms.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe en japonés la forma humilde de ir.","stimulus":"明日、十時にそちらへ参る","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["あしたじゅうじにそちらへまいります"]},
+        {"id":"drill.pat.n4.d12.respectful-forms.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe en japonés la forma humilde de 見る.","stimulus":"先生の作品 / 拝見する（過去）","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["せんせいのさくひんをはいけんしました"]}
       ],
       "source":{"reference":"temario-02-n5-n4.md#N4-39","accessedAt":"2026-10-21","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Formas y relación de respeto pendientes de revisión lingüística humana."}
     },
@@ -102,20 +103,21 @@
     },
     {
       "id":"pat.n4.d12.integrated-functions","lessonId":"batch.n4.d12.l10","editorialIds":["N4.40.1","N4.40.2","N4.40.3","N4.40.4","N4.40.5","N4.40.6","N4.40.7"],
-      "pattern":"Integración: experiencias, razones, permisos y respuestas","reading":"そうです・ので・ても・てから",
-      "functionEs":"Integra narración, explicación, petición, permiso, comparación y respuesta en una situación cotidiana.",
-      "structure":"Selecciona las formas según la función discursiva: relato, razón, cita, secuencia, posibilidad, petición o deferencia.","level":"N4",
+      "pattern":"Integración: razones, permisos y favores recibidos","reading":"ので・てもいい・ていただく",
+      "functionEs":"Integra razones, permiso y ayuda recibida en una interacción de servicio.",
+      "structure":"Usa ので para explicar una causa, てもいい para aceptar una acción y ていただく para agradecer una ayuda recibida.","level":"N4",
       "prerequisiteIds":["pat.n4.d12.polite-request","pat.n4.d12.causative-permission","pat.n4.d12.respectful-forms","word.n4.d12.60"],
-      "explanationEs":["Identifica primero qué quiere conseguir cada persona.","Relaciona la petición con la respuesta y el resultado observado.","La integración recupera formas ya presentadas y no añade una nueva regla aislada."],
+      "explanationEs":["Identifica primero qué quiere conseguir cada persona.","Distingue la causa que motiva la petición del permiso que recibe después.","ていただく presenta la guía recibida como una ayuda."],
       "contrastNoteEs":"Describe el sentido completo de la interacción; no conviertas cada forma respetuosa en una traducción literal independiente.",
       "examples":[
         {"id":"ex.pat.n4.d12.integrated-functions.1","ja":"会場の場所がわからなかったので、係の人に聞きました。","reading":"かいじょうのばしょがわからなかったので、かかりのひとにききました。","segments":["会場の場所がわからなかったので、","係の人に聞きました。"],"es":"Como no sabía dónde estaba el recinto, le pregunté al personal."},
-        {"id":"ex.pat.n4.d12.integrated-functions.2","ja":"写真を撮らせていただき、ありがとうございました。","reading":"しゃしんをとらせていただき、ありがとうございました。","segments":["写真を撮らせていただき、ありがとうございました。"],"es":"Gracias por permitirme tomar una foto."}
+        {"id":"ex.pat.n4.d12.integrated-functions.2","ja":"ここで写真を撮ってもいいと言われました。","reading":"ここでしゃしんをとってもいいといわれました。","segments":["ここで写真を撮ってもいいと","言われました。"],"es":"Me dijeron que podía tomar una foto aquí."},
+        {"id":"ex.pat.n4.d12.integrated-functions.3","ja":"会場の入口まで案内していただきました。","reading":"かいじょうのいりぐちまであんないしていただきました。","segments":["会場の入口まで","案内していただきました。"],"es":"Me acompañaron hasta la entrada del recinto."}
       ],
       "drills":[
-        {"id":"drill.pat.n4.d12.integrated-functions.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Por qué preguntó al personal?","stimulus":"会場の場所がわからなかったので、係の人に聞きました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Porque no sabía dónde estaba el recinto."]},
-        {"id":"drill.pat.n4.d12.integrated-functions.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué permiso recibió la persona?","stimulus":"写真を撮らせていただき、ありがとうございました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Le permitieron tomar una foto.","Pudo tomar una foto con permiso."]},
-        {"id":"drill.pat.n4.d12.integrated-functions.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué hizo antes de preguntar al personal?","stimulus":"会場の場所がわからなかったので、係の人に聞きました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["No sabía dónde estaba el recinto.","Desconocía la ubicación del recinto."]}
+        {"id":"drill.pat.n4.d12.integrated-functions.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe en japonés la causa y la acción.","stimulus":"会場の場所 / わからない / ので / 係の人に聞く（過去）","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["かいじょうのばしょがわからなかったのでかかりのひとにききました"]},
+        {"id":"drill.pat.n4.d12.integrated-functions.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe en japonés la respuesta de permiso con てもいい.","stimulus":"ここで写真を撮る / てもいいと言われた（過去）","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["ここでしゃしんをとってもいいといわれました"]},
+        {"id":"drill.pat.n4.d12.integrated-functions.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe en japonés la ayuda recibida con ていただく.","stimulus":"会場の入口まで / 案内する / ていただく（過去）","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["かいじょうのいりぐちまであんないしていただきました"]}
       ],
       "source":{"reference":"temario-02-n5-n4.md#N4-40","accessedAt":"2026-10-21","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Integración y ejemplos pendientes de revisión lingüística y didáctica humana."}
     },

@@ -688,14 +688,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d12.respectful-forms.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Quién tomó té?",
-      "stimulus": "先生は会場でお茶を召し上がりました。",
+      "prompt": "Escribe la acción honorífica en japonés.",
+      "stimulus": "先生 / 会場でお茶 / 召し上がる（過去）",
       "acceptedAnswers": [
-        "El profesor."
+        "せんせいはかいじょうでおちゃをめしあがりました"
       ],
       "payloadLoading": "deferred"
     },
@@ -706,15 +706,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d12.respectful-forms.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué hará quien habla más tarde?",
-      "stimulus": "あとで、こちらから連絡いたします。",
+      "prompt": "Escribe en japonés la forma humilde de ir.",
+      "stimulus": "明日、十時にそちらへ参る",
       "acceptedAnswers": [
-        "Se comunicará con la otra persona.",
-        "Nos comunicaremos con usted."
+        "あしたじゅうじにそちらへまいります"
       ],
       "payloadLoading": "deferred"
     },
@@ -725,15 +724,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d12.respectful-forms.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué forma humilde aparece en la última oración?",
-      "stimulus": "先生の作品を拝見しました。",
+      "prompt": "Escribe en japonés la forma humilde de 見る.",
+      "stimulus": "先生の作品 / 拝見する（過去）",
       "acceptedAnswers": [
-        "拝見しました.",
-        "はいけんしました."
+        "せんせいのさくひんをはいけんしました"
       ],
       "payloadLoading": "deferred"
     }
@@ -1358,6 +1356,15 @@
             "note": "Vi la obra del profesor.",
             "segments": [
               "先生の作品を拝見しました。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d12.respectful-forms.4",
+            "itemId": "pat.n4.d12.respectful-forms",
+            "context": "明日、十時にそちらへ参ります。",
+            "note": "Mañana iré allí a las diez.",
+            "segments": [
+              "明日、十時にそちらへ参ります。"
             ]
           }
         ]

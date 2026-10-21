@@ -12,7 +12,9 @@
       "reading": "われる",
       "meaning": "romperse; quebrarse",
       "meanings": [
-        "romperse; quebrarse"
+        "romperse",
+        "quebrarse",
+        "partirse"
       ],
       "forms": [
         "われる"
@@ -31,7 +33,8 @@
       "reading": "おる",
       "meaning": "doblar; romper algo",
       "meanings": [
-        "doblar; romper algo"
+        "doblar",
+        "romper algo"
       ],
       "forms": [
         "おる"
@@ -50,7 +53,8 @@
       "reading": "おれる",
       "meaning": "doblarse; romperse",
       "meanings": [
-        "doblarse; romperse"
+        "doblarse",
+        "romperse"
       ],
       "forms": [
         "おれる"
@@ -69,7 +73,8 @@
       "reading": "のこる",
       "meaning": "quedar; permanecer",
       "meanings": [
-        "quedar; permanecer"
+        "quedar",
+        "permanecer"
       ],
       "forms": [
         "のこる"
@@ -88,7 +93,8 @@
       "reading": "たす",
       "meaning": "añadir; sumar",
       "meanings": [
-        "añadir; sumar"
+        "añadir",
+        "sumar"
       ],
       "forms": [
         "たす"
@@ -107,7 +113,8 @@
       "reading": "たりる",
       "meaning": "bastar; ser suficiente",
       "meanings": [
-        "bastar; ser suficiente"
+        "bastar",
+        "ser suficiente"
       ],
       "forms": [
         "たりる"
@@ -126,7 +133,8 @@
       "reading": "おおい",
       "meaning": "mucho; numeroso",
       "meanings": [
-        "mucho; numeroso"
+        "mucho",
+        "numeroso"
       ],
       "forms": [
         "おおい"
@@ -196,7 +204,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "こっぷがゆかにおちてわれました。",
+      "stimulus": "コップがゆかに落ちて割れました。",
       "payloadLoading": "deferred"
     },
     {
@@ -226,7 +234,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "こっぷがゆかにおちてわれました。",
+      "stimulus": "コップがゆかに落ちて割れました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.15.reading.guided",
+      "itemId": "word.n4.d09.15",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d09.15.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "割れる",
+      "acceptedAnswers": [
+        "われる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.15.reading.isolated",
+      "itemId": "word.n4.d09.15",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.15.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "割れる",
+      "acceptedAnswers": [
+        "われる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.15.reading.context",
+      "itemId": "word.n4.d09.15",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.15.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "コップがゆかに落ちて割れました。",
+      "acceptedAnswers": [
+        "われる"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -790,6 +852,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d09.15.kana-structure-retrieval",
+      "itemId": "word.n4.d09.15",
+      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wa antes de word.n4.d09.15."
+        },
+        {
+          "objectiveId": "obj.kana.re.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.re antes de word.n4.d09.15."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n4.d09.15."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d09.16.lexical-meaning-retrieval",
       "itemId": "word.n4.d09.16",
       "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
@@ -1162,6 +1256,7 @@
         "introducedObjectiveIds": [
           "obj.word.n4.d09.15.lexical-meaning-retrieval",
           "obj.word.n4.d09.15.written-form-production",
+          "obj.word.n4.d09.15.kana-structure-retrieval",
           "obj.word.n4.d09.16.lexical-meaning-retrieval",
           "obj.word.n4.d09.16.written-form-production",
           "obj.word.n4.d09.17.lexical-meaning-retrieval",
@@ -1173,10 +1268,11 @@
           {
             "id": "ex.word.n4.d09.15.1",
             "itemId": "word.n4.d09.15",
-            "context": "こっぷがゆかにおちてわれました。",
+            "context": "コップがゆかに落ちて割れました。",
             "note": "El vaso cayó al suelo y se rompió.",
             "segments": [
-              "こっぷがゆかにおちてわれました。"
+              "コップがゆかに落ちて",
+              "割れました。"
             ]
           },
           {

@@ -41,15 +41,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d11.desire-object-listening.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Quién parece querer una muñeca?",
-      "stimulus": "息子は新しい人形をほしがっています。",
+      "prompt": "Escribe el deseo propio en japonés usando がほしい.",
+      "stimulus": "わたし / 新しいカメラ / がほしいです",
       "acceptedAnswers": [
-        "El hijo del hablante.",
-        "Su hijo."
+        "わたしはあたらしいかめらがほしいです"
       ],
       "payloadLoading": "deferred"
     },
@@ -60,15 +59,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d11.desire-object-listening.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué parece querer la hermana menor?",
-      "stimulus": "妹は着物をほしがっているようです。",
+      "prompt": "Escribe en japonés el deseo observado de otra persona usando をほしがる.",
+      "stimulus": "妹 / 着物 / をほしがっています",
       "acceptedAnswers": [
-        "Un kimono.",
-        "Parece querer un kimono."
+        "いもうとはきものをほしがっています"
       ],
       "payloadLoading": "deferred"
     },
@@ -79,15 +77,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d11.desire-object-listening.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿La segunda oración informa de un deseo propio o de una observación?",
-      "stimulus": "妹は着物をほしがっているようです。",
+      "prompt": "Cambia el deseo propio a un deseo observado en otra persona.",
+      "stimulus": "わたしは新しいカメラがほしいです → 妹 / 着物 / をほしがる",
       "acceptedAnswers": [
-        "De una observación sobre otra persona.",
-        "De lo que parece querer otra persona."
+        "いもうとはきものをほしがっています"
       ],
       "payloadLoading": "deferred"
     },
@@ -105,7 +102,7 @@
       },
       "prompt": "Escucha la oración y escribe su significado en español.",
       "acceptedAnswers": [
-        "Mi hijo parece querer una muñeca nueva."
+        "Quiero una cámara nueva."
       ],
       "payloadLoading": "deferred"
     },
@@ -367,10 +364,10 @@
           {
             "id": "ex.pat.n4.d11.desire-object-listening.1",
             "itemId": "pat.n4.d11.desire-object-listening",
-            "context": "息子は新しい人形をほしがっています。",
-            "note": "Mi hijo parece querer una muñeca nueva.",
+            "context": "私は新しいカメラがほしいです。",
+            "note": "Quiero una cámara nueva.",
             "segments": [
-              "息子は新しい人形をほしがっています。"
+              "私は新しいカメラがほしいです。"
             ]
           },
           {

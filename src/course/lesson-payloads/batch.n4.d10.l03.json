@@ -351,7 +351,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "さらいげつ、あたらしいがっこうがはじまります。",
+      "stimulus": "再来月、新しい学期が始まります。",
       "payloadLoading": "deferred"
     },
     {
@@ -381,7 +381,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "さらいげつ、あたらしいがっこうがはじまります。",
+      "stimulus": "再来月、新しい学期が始まります。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d10.17.reading.guided",
+      "itemId": "word.n4.d10.17",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d10.17.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "再来月",
+      "acceptedAnswers": [
+        "さらいげつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d10.17.reading.isolated",
+      "itemId": "word.n4.d10.17",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d10.17.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "再来月",
+      "acceptedAnswers": [
+        "さらいげつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d10.17.reading.context",
+      "itemId": "word.n4.d10.17",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d10.17.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "再来月、新しい学期が始まります。",
+      "acceptedAnswers": [
+        "さらいげつ"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -911,6 +965,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d10.17.kana-structure-retrieval",
+      "itemId": "word.n4.d10.17",
+      "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n4.d10.17."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n4.d10.17."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d10.17."
+        },
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n4.d10.17."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n4.d10.17."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d10.18.lexical-meaning-retrieval",
       "itemId": "word.n4.d10.18",
       "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
@@ -1231,6 +1329,7 @@
           "obj.word.n4.d10.16.written-form-production",
           "obj.word.n4.d10.17.lexical-meaning-retrieval",
           "obj.word.n4.d10.17.written-form-production",
+          "obj.word.n4.d10.17.kana-structure-retrieval",
           "obj.word.n4.d10.18.lexical-meaning-retrieval",
           "obj.word.n4.d10.18.written-form-production"
         ],
@@ -1256,10 +1355,11 @@
           {
             "id": "ex.word.n4.d10.17.1",
             "itemId": "word.n4.d10.17",
-            "context": "さらいげつ、あたらしいがっこうがはじまります。",
-            "note": "La nueva escuela empieza dentro de dos meses.",
+            "context": "再来月、新しい学期が始まります。",
+            "note": "Dentro de dos meses empieza el nuevo semestre.",
             "segments": [
-              "さらいげつ、あたらしいがっこうがはじまります。"
+              "再来月、",
+              "新しい学期が始まります。"
             ]
           },
           {

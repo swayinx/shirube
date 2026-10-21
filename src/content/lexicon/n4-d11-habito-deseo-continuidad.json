@@ -1944,14 +1944,21 @@
       "romaji": "tera",
       "meaningEs": "templo budista",
       "acceptedMeaningsEs": [
-        "templo budista"
+        "templo budista",
+        "templo"
       ],
       "pos": "noun",
       "level": "N4",
       "editorialIds": [
         "N4.37.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "寺",
+          "role": "recognition",
+          "readingInWord": "てら"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.te",
         "kana.ra"
@@ -1961,10 +1968,12 @@
       "examples": [
         {
           "id": "ex.word.n4.d11.37.1",
-          "ja": "ふるいてらで、しゃしんをとりました。",
-          "reading": "ふるいてらで、しゃしんをとりました。",
+          "ja": "古いお寺で、写真を撮りました。",
+          "reading": "ふるいおてらで、しゃしんをとりました。",
           "segments": [
-            "ふるいてらで、しゃしんをとりました。"
+            "古いお",
+            "寺",
+            "で、写真を撮りました。"
           ],
           "es": "Tomé una foto en un templo antiguo."
         }
@@ -2191,17 +2200,25 @@
       "lemma": "親",
       "reading": "おや",
       "romaji": "oya",
-      "meaningEs": "padre o madre;  progenitor",
+      "meaningEs": "padre o madre; progenitor",
       "acceptedMeaningsEs": [
+        "padres",
         "padre o madre",
-        "progenitor"
+        "progenitor",
+        "progenitores"
       ],
       "pos": "noun",
       "level": "N4",
       "editorialIds": [
         "N4.37.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "親",
+          "role": "recognition",
+          "readingInWord": "おや"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.o",
         "kana.ya"
@@ -2211,10 +2228,12 @@
       "examples": [
         {
           "id": "ex.word.n4.d11.42.1",
-          "ja": "こどものころ、おやとよくりょこうしました。",
+          "ja": "子どものころ、親とよく旅行しました。",
           "reading": "こどものころ、おやとよくりょこうしました。",
           "segments": [
-            "こどものころ、おやとよくりょこうしました。"
+            "子どものころ、",
+            "親",
+            "とよく旅行しました。"
           ],
           "es": "Cuando era niño, viajaba a menudo con mis padres."
         }
@@ -3099,7 +3118,7 @@
       "lemma": "布団",
       "reading": "ふとん",
       "romaji": "futon",
-      "meaningEs": "futón;  acolchado para dormir",
+      "meaningEs": "futón; acolchado para dormir",
       "acceptedMeaningsEs": [
         "futón",
         "acolchado para dormir"
@@ -3109,7 +3128,18 @@
       "editorialIds": [
         "N4.38.7"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "布",
+          "role": "recognition",
+          "readingInWord": "ふ"
+        },
+        {
+          "char": "団",
+          "role": "recognition",
+          "readingInWord": "とん"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.fu",
         "kana.to",
@@ -3120,10 +3150,12 @@
       "examples": [
         {
           "id": "ex.word.n4.d11.60.1",
-          "ja": "あさ、ふとんをたたんでから、でかけます。",
+          "ja": "朝、布団をたたんでから、出かけます。",
           "reading": "あさ、ふとんをたたんでから、でかけます。",
           "segments": [
-            "あさ、ふとんをたたんでから、でかけます。"
+            "朝、",
+            "布団",
+            "をたたんでから、出かけます。"
           ],
           "es": "Por la mañana doblo el futón antes de salir."
         }

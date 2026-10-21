@@ -8,10 +8,10 @@
   "items": [
     {
       "id": "pat.n4.d12.integrated-functions",
-      "form": "Integración: experiencias, razones, permisos y respuestas",
-      "reading": "そうです・ので・ても・てから",
-      "meaning": "Integra narración, explicación, petición, permiso, comparación y respuesta en una situación cotidiana.",
-      "context": "Selecciona las formas según la función discursiva: relato, razón, cita, secuencia, posibilidad, petición o deferencia.",
+      "form": "Integración: razones, permisos y favores recibidos",
+      "reading": "ので・てもいい・ていただく",
+      "meaning": "Integra razones, permiso y ayuda recibida en una interacción de servicio.",
+      "context": "Usa ので para explicar una causa, てもいい para aceptar una acción y ていただく para agradecer una ayuda recibida.",
       "source": "temario-02-n5-n4.md#N4-40",
       "review": {
         "status": "draft",
@@ -28,14 +28,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d12.integrated-functions.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Por qué preguntó al personal?",
-      "stimulus": "会場の場所がわからなかったので、係の人に聞きました。",
+      "prompt": "Escribe en japonés la causa y la acción.",
+      "stimulus": "会場の場所 / わからない / ので / 係の人に聞く（過去）",
       "acceptedAnswers": [
-        "Porque no sabía dónde estaba el recinto."
+        "かいじょうのばしょがわからなかったのでかかりのひとにききました"
       ],
       "payloadLoading": "deferred"
     },
@@ -46,15 +46,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d12.integrated-functions.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué permiso recibió la persona?",
-      "stimulus": "写真を撮らせていただき、ありがとうございました。",
+      "prompt": "Escribe en japonés la respuesta de permiso con てもいい.",
+      "stimulus": "ここで写真を撮る / てもいいと言われた（過去）",
       "acceptedAnswers": [
-        "Le permitieron tomar una foto.",
-        "Pudo tomar una foto con permiso."
+        "ここでしゃしんをとってもいいといわれました"
       ],
       "payloadLoading": "deferred"
     },
@@ -65,15 +64,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d12.integrated-functions.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué hizo antes de preguntar al personal?",
-      "stimulus": "会場の場所がわからなかったので、係の人に聞きました。",
+      "prompt": "Escribe en japonés la ayuda recibida con ていただく.",
+      "stimulus": "会場の入口まで / 案内する / ていただく（過去）",
       "acceptedAnswers": [
-        "No sabía dónde estaba el recinto.",
-        "Desconocía la ubicación del recinto."
+        "かいじょうのいりぐちまであんないしていただきました"
       ],
       "payloadLoading": "deferred"
     },
@@ -88,14 +86,14 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué pidió primero en la recepción y para qué usó el material?",
-      "stimulus": "まちのびじゅつかんへいくために、こうみんかんのうけつけでみちをききました。かかりのひとは、ていねいにせつめいしてくれました。わたしは「このしりょうをみせていただけませんか」とたずね、えのてんらんかいについてよみました。そのあと、「ここでしゃしんをとらせていただけますか」ときくと、しゃしんをとってもいいといわれました。かえりに、せんぱいへおみまいのはなをわたし、かいじょうのいりぐちまであんないしていただきました。",
+      "prompt": "Responde en japonés: ¿Qué pidió primero en la recepción y para qué usó el material?",
+      "stimulus": "町の美術館へ行くために、公民館の受付で道を聞きました。係の人は、丁寧に説明してくれました。私は「このしりょうを見せていただけませんか」と尋ね、絵のてんらん会について読みました。そのあと、「ここで写真をとらせていただけますか」と聞くと、写真をとってもいいと言われました。帰りに、先輩に絵のことを話し、会場の入口まで案内していただきました。",
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "Pidió que le mostraran el material y lo leyó para informarse sobre la exposición de pinturas.",
+      "modelAnswer": "最初にしりょうを見せてほしいと頼み、絵のてんらん会について読むために使いました。",
       "selfCheckCriteria": [
-        "Menciona que pidió ver el material.",
-        "Indica que lo leyó.",
-        "Relaciona la lectura con la exposición de pinturas."
+        "最初にしりょうを見せてほしいと頼んだと述べる。",
+        "しりょうを読んだと答える。",
+        "絵のてんらん会について知るためと説明する。"
       ],
       "textRef": "text.n4.d12.gestion-centro-cultural",
       "payloadLoading": "deferred"
@@ -111,14 +109,14 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué permiso pidió después y qué ayuda recibió al final?",
-      "stimulus": "まちのびじゅつかんへいくために、こうみんかんのうけつけでみちをききました。かかりのひとは、ていねいにせつめいしてくれました。わたしは「このしりょうをみせていただけませんか」とたずね、えのてんらんかいについてよみました。そのあと、「ここでしゃしんをとらせていただけますか」ときくと、しゃしんをとってもいいといわれました。かえりに、せんぱいへおみまいのはなをわたし、かいじょうのいりぐちまであんないしていただきました。",
+      "prompt": "Responde en japonés: ¿Qué permiso pidió después y qué ayuda recibió al final?",
+      "stimulus": "町の美術館へ行くために、公民館の受付で道を聞きました。係の人は、丁寧に説明してくれました。私は「このしりょうを見せていただけませんか」と尋ね、絵のてんらん会について読みました。そのあと、「ここで写真をとらせていただけますか」と聞くと、写真をとってもいいと言われました。帰りに、先輩に絵のことを話し、会場の入口まで案内していただきました。",
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "Pidió permiso para tomar una foto y se lo concedieron; al final recibió guía hasta la entrada del recinto.",
+      "modelAnswer": "写真をとってもいいか尋ね、その後きょかされました。最後に、会場の入口まで案内してもらいました。",
       "selfCheckCriteria": [
-        "Menciona que pidió permiso para tomar una foto.",
-        "Indica que recibió autorización.",
-        "Explica que lo acompañaron hasta la entrada."
+        "写真をとるきょかを求めたと述べる。",
+        "写真をとるきょかをもらったと答える。",
+        "会場の入口まで案内してもらったと説明する。"
       ],
       "textRef": "text.n4.d12.gestion-centro-cultural",
       "payloadLoading": "deferred"
@@ -175,7 +173,7 @@
           "objectiveId": "obj.pat.n4.d12.integrated-functions.written-structure-retrieval",
           "modality": "written-production",
           "relation": "introduced",
-          "reason": "Presentar Integración: experiencias, razones, permisos y respuestas antes de interpretar un pasaje asociado."
+          "reason": "Presentar Integración: razones, permisos y favores recibidos antes de interpretar un pasaje asociado."
         }
       ],
       "review": {
@@ -205,11 +203,11 @@
       {
         "id": "teach.batch.n4.d12.l10.grammar.pat.n4.d12.integrated-functions",
         "kind": "explanation",
-        "title": "Integración: experiencias, razones, permisos y respuestas",
+        "title": "Integración: razones, permisos y favores recibidos",
         "paragraphs": [
           "Identifica primero qué quiere conseguir cada persona.",
-          "Relaciona la petición con la respuesta y el resultado observado.",
-          "La integración recupera formas ya presentadas y no añade una nueva regla aislada.",
+          "Distingue la causa que motiva la petición del permiso que recibe después.",
+          "ていただく presenta la guía recibida como una ayuda.",
           "Describe el sentido completo de la interacción; no conviertas cada forma respetuosa en una traducción literal independiente."
         ],
         "itemIds": [
@@ -233,10 +231,21 @@
           {
             "id": "ex.pat.n4.d12.integrated-functions.2",
             "itemId": "pat.n4.d12.integrated-functions",
-            "context": "写真を撮らせていただき、ありがとうございました。",
-            "note": "Gracias por permitirme tomar una foto.",
+            "context": "ここで写真を撮ってもいいと言われました。",
+            "note": "Me dijeron que podía tomar una foto aquí.",
             "segments": [
-              "写真を撮らせていただき、ありがとうございました。"
+              "ここで写真を撮ってもいいと",
+              "言われました。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d12.integrated-functions.3",
+            "itemId": "pat.n4.d12.integrated-functions",
+            "context": "会場の入口まで案内していただきました。",
+            "note": "Me acompañaron hasta la entrada del recinto.",
+            "segments": [
+              "会場の入口まで",
+              "案内していただきました。"
             ]
           }
         ]

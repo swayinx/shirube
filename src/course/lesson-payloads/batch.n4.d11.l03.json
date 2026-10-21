@@ -691,15 +691,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d11.action-phase.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué acción acaba de comenzar?",
-      "stimulus": "雨が降り始めました。",
+      "prompt": "Escribe el comienzo de la acción en japonés.",
+      "stimulus": "雨が降る / 始める（過去）",
       "acceptedAnswers": [
-        "La lluvia.",
-        "Empezó a llover."
+        "あめがふりはじめました"
       ],
       "payloadLoading": "deferred"
     },
@@ -710,15 +709,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d11.action-phase.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué terminó de hacer la persona?",
-      "stimulus": "短い小説を読み終えました。",
+      "prompt": "Escribe la acción completada en japonés usando 終える.",
+      "stimulus": "短い小説を読む / 終える（過去）",
       "acceptedAnswers": [
-        "Terminó de leer una novela corta.",
-        "Leer una novela corta."
+        "みじかいしょうせつをよみおえました"
       ],
       "payloadLoading": "deferred"
     },
@@ -729,15 +727,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d11.action-phase.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿La primera oración marca un comienzo o un cierre?",
-      "stimulus": "雨が降り始めました。",
+      "prompt": "Escribe la acción completada en japonés usando 終わる.",
+      "stimulus": "昼ごはんを食べる / 終わる（過去）",
       "acceptedAnswers": [
-        "Un comienzo.",
-        "El comienzo de la lluvia."
+        "ひるごはんをたべおわりました"
       ],
       "payloadLoading": "deferred"
     }
@@ -1314,7 +1311,7 @@
         "title": "～始める／～終わる／～終える: inicio y cierre de una acción",
         "paragraphs": [
           "始める marca el comienzo de una acción.",
-          "終わる y 終える presentan el cierre; 終える destaca que alguien completa la actividad.",
+          "終わる marca el cierre de una actividad; 終える suele destacar que un agente completa intencionalmente una tarea.",
           "La forma de diccionario del verbo principal no se coloca directamente antes del auxiliar.",
           "Distingue el verbo auxiliar unido a la raíz de 始まる／終わる usados sin una acción auxiliar."
         ],
@@ -1341,6 +1338,15 @@
             "note": "Terminé de leer una novela corta.",
             "segments": [
               "短い小説を読み終えました。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d11.action-phase.3",
+            "itemId": "pat.n4.d11.action-phase",
+            "context": "昼ごはんを食べ終わりました。",
+            "note": "Terminé de almorzar.",
+            "segments": [
+              "昼ごはんを食べ終わりました。"
             ]
           }
         ]

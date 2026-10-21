@@ -12,7 +12,8 @@
       "reading": "おきる",
       "meaning": "levantarse; ocurrir",
       "meanings": [
-        "levantarse; ocurrir"
+        "levantarse",
+        "ocurrir"
       ],
       "forms": [
         "おきる"
@@ -31,7 +32,8 @@
       "reading": "おこす",
       "meaning": "despertar; provocar",
       "meanings": [
-        "despertar; provocar"
+        "despertar",
+        "provocar"
       ],
       "forms": [
         "おこす"
@@ -50,7 +52,8 @@
       "reading": "うごく",
       "meaning": "moverse; funcionar",
       "meanings": [
-        "moverse; funcionar"
+        "moverse",
+        "funcionar"
       ],
       "forms": [
         "うごく"
@@ -69,7 +72,8 @@
       "reading": "とめる",
       "meaning": "detener; parar algo",
       "meanings": [
-        "detener; parar algo"
+        "detener",
+        "parar algo"
       ],
       "forms": [
         "とめる"
@@ -88,7 +92,8 @@
       "reading": "つく",
       "meaning": "quedar adherido; encenderse",
       "meanings": [
-        "quedar adherido; encenderse"
+        "quedar adherido",
+        "encenderse"
       ],
       "forms": [
         "つく"
@@ -107,7 +112,8 @@
       "reading": "ゆれる",
       "meaning": "balancearse; temblar",
       "meanings": [
-        "balancearse; temblar"
+        "balancearse",
+        "temblar"
       ],
       "forms": [
         "ゆれる"
@@ -126,7 +132,8 @@
       "reading": "つい",
       "meaning": "sin querer; involuntariamente",
       "meanings": [
-        "sin querer; involuntariamente"
+        "sin querer",
+        "involuntariamente"
       ],
       "context": "Uso cotidiano: sin querer; involuntariamente.",
       "source": "Candidato N4 JMdict NG/OpenJLPT #1008030; etiquetas ichi1; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
@@ -683,14 +690,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d09.make-and-degree-change.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Quién provoca el cambio de estado?",
-      "stimulus": "へやをきれいにしました。",
+      "prompt": "Escribe en japonés usando にする en pasado.",
+      "stimulus": "部屋 / きれい / にする（過去）",
       "acceptedAnswers": [
-        "La persona dejó limpia la habitación."
+        "へやをきれいにしました"
       ],
       "payloadLoading": "deferred"
     },
@@ -701,15 +708,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d09.make-and-degree-change.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué hizo en exceso?",
-      "stimulus": "しおをいれすぎました。",
+      "prompt": "Escribe en japonés usando すぎる en pasado.",
+      "stimulus": "塩を入れる / すぎる（過去）",
       "acceptedAnswers": [
-        "Puso demasiada sal.",
-        "Añadió demasiada sal."
+        "しおをいれすぎました"
       ],
       "payloadLoading": "deferred"
     },
@@ -720,15 +726,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d09.make-and-degree-change.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿La habitación cambió sola o alguien la limpió?",
-      "stimulus": "へやをきれいにしました。",
+      "prompt": "Escribe en japonés usando くする en pasado.",
+      "stimulus": "音を大きくする（過去）",
       "acceptedAnswers": [
-        "Alguien la limpió.",
-        "Alguien la dejó limpia."
+        "おとをおおきくしました"
       ],
       "payloadLoading": "deferred"
     }
@@ -1282,19 +1287,19 @@
           {
             "id": "ex.pat.n4.d09.make-and-degree.1",
             "itemId": "pat.n4.d09.make-and-degree-change",
-            "context": "へやをきれいにしました。",
+            "context": "部屋をきれいにしました。",
             "note": "Dejé limpia la habitación.",
             "segments": [
-              "へやをきれいにしました。"
+              "部屋をきれいにしました。"
             ]
           },
           {
             "id": "ex.pat.n4.d09.make-and-degree.2",
             "itemId": "pat.n4.d09.make-and-degree-change",
-            "context": "しおをいれすぎました。",
+            "context": "塩を入れすぎました。",
             "note": "Puse demasiada sal.",
             "segments": [
-              "しおをいれすぎました。"
+              "塩を入れすぎました。"
             ]
           }
         ]
