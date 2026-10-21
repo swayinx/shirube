@@ -91,7 +91,9 @@
       "reading": "およぎかた",
       "meaning": "manera de nadar",
       "meanings": [
-        "manera de nadar"
+        "manera de nadar",
+        "forma de nadar",
+        "cómo nadar"
       ],
       "forms": [
         "およぎかた"
@@ -467,7 +469,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "せんせいが、ただしいおよぎかたをおしえてくれました。",
+      "stimulus": "先生が、正しい泳ぎ方を教えてくれました。",
       "payloadLoading": "deferred"
     },
     {
@@ -497,7 +499,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "せんせいが、ただしいおよぎかたをおしえてくれました。",
+      "stimulus": "先生が、正しい泳ぎ方を教えてくれました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.61.reading.guided",
+      "itemId": "word.n4.d12.61",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d12.61.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "泳ぎ方",
+      "acceptedAnswers": [
+        "およぎかた"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.61.reading.isolated",
+      "itemId": "word.n4.d12.61",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d12.61.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "泳ぎ方",
+      "acceptedAnswers": [
+        "およぎかた"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.61.reading.context",
+      "itemId": "word.n4.d12.61",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d12.61.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "先生が、正しい泳ぎ方を教えてくれました。",
+      "acceptedAnswers": [
+        "およぎかた"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -862,6 +918,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d12.61.kana-structure-retrieval",
+      "itemId": "word.n4.d12.61",
+      "unitId": "ud.n4.d12.deferencia-integracion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n4.d12.61."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n4.d12.61."
+        },
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gi antes de word.n4.d12.61."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d12.61."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d12.61."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d12.62.lexical-meaning-retrieval",
       "itemId": "word.n4.d12.62",
       "unitId": "ud.n4.d12.deferencia-integracion",
@@ -1008,6 +1108,7 @@
           "obj.word.n4.d12.60.written-form-production",
           "obj.word.n4.d12.61.lexical-meaning-retrieval",
           "obj.word.n4.d12.61.written-form-production",
+          "obj.word.n4.d12.61.kana-structure-retrieval",
           "obj.word.n4.d12.62.lexical-meaning-retrieval",
           "obj.word.n4.d12.62.written-form-production"
         ],
@@ -1024,10 +1125,12 @@
           {
             "id": "ex.word.n4.d12.61.1",
             "itemId": "word.n4.d12.61",
-            "context": "せんせいが、ただしいおよぎかたをおしえてくれました。",
+            "context": "先生が、正しい泳ぎ方を教えてくれました。",
             "note": "El profesor me enseñó la manera correcta de nadar.",
             "segments": [
-              "せんせいが、ただしいおよぎかたをおしえてくれました。"
+              "先生が、正しい",
+              "泳ぎ方",
+              "を教えてくれました。"
             ]
           },
           {

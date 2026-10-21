@@ -12,7 +12,8 @@
       "reading": "たしか",
       "meaning": "cierto; si no recuerdo mal",
       "meanings": [
-        "cierto; si no recuerdo mal"
+        "cierto",
+        "si no recuerdo mal"
       ],
       "forms": [
         "たしか"
@@ -31,7 +32,10 @@
       "reading": "たぶん",
       "meaning": "probablemente",
       "meanings": [
-        "probablemente"
+        "probablemente",
+        "quizás",
+        "tal vez",
+        "posiblemente"
       ],
       "forms": [
         "たぶん"
@@ -50,7 +54,8 @@
       "reading": "きまる",
       "meaning": "decidirse; quedar fijado",
       "meanings": [
-        "decidirse; quedar fijado"
+        "decidirse",
+        "quedar fijado"
       ],
       "forms": [
         "きまる"
@@ -69,7 +74,8 @@
       "reading": "きめる",
       "meaning": "decidir; fijar",
       "meanings": [
-        "decidir; fijar"
+        "decidir",
+        "fijar"
       ],
       "forms": [
         "きめる"
@@ -88,7 +94,8 @@
       "reading": "あつまる",
       "meaning": "reunirse; juntarse",
       "meanings": [
-        "reunirse; juntarse"
+        "reunirse",
+        "juntarse"
       ],
       "forms": [
         "あつまる"
@@ -107,7 +114,8 @@
       "reading": "あつめる",
       "meaning": "reunir; coleccionar",
       "meanings": [
-        "reunir; coleccionar"
+        "reunir",
+        "coleccionar"
       ],
       "forms": [
         "あつめる"
@@ -271,7 +279,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "たぶん、あしたはあめでしょう。",
+      "stimulus": "多分、明日は雨でしょう。",
       "payloadLoading": "deferred"
     },
     {
@@ -301,7 +309,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "たぶん、あしたはあめでしょう。",
+      "stimulus": "多分、明日は雨でしょう。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.37.reading.guided",
+      "itemId": "word.n4.d09.37",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d09.37.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "多分",
+      "acceptedAnswers": [
+        "たぶん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.37.reading.isolated",
+      "itemId": "word.n4.d09.37",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.37.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "多分",
+      "acceptedAnswers": [
+        "たぶん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.37.reading.context",
+      "itemId": "word.n4.d09.37",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.37.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "多分、明日は雨でしょう。",
+      "acceptedAnswers": [
+        "たぶん"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -686,14 +748,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d09.embedded-questions.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué dato todavía no conoce?",
-      "stimulus": "なんじにでるか、まだわかりません。",
+      "prompt": "Escribe la cláusula incrustada en japonés.",
+      "stimulus": "何時に出る / まだ分からない",
       "acceptedAnswers": [
-        "A qué hora saldrá."
+        "なんじにでるかまだわかりません"
       ],
       "payloadLoading": "deferred"
     },
@@ -704,14 +766,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d09.embedded-questions.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué quiere confirmar la persona?",
-      "stimulus": "あしたあめがふるかどうか、しっていますか。",
+      "prompt": "Escribe una pregunta con かどうか en japonés.",
+      "stimulus": "明日雨が降る / 知っているか",
       "acceptedAnswers": [
-        "Si mañana lloverá."
+        "あしたあめがふるかどうかしっていますか"
       ],
       "payloadLoading": "deferred"
     },
@@ -722,15 +784,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d09.embedded-questions.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿La primera oración ya contiene la respuesta?",
-      "stimulus": "なんじにでるか、まだわかりません。",
+      "prompt": "Escribe una pregunta indirecta en japonés.",
+      "stimulus": "明日雨が降る / 知っているか",
       "acceptedAnswers": [
-        "No.",
-        "No; dice que aún no lo sabe."
+        "あしたあめがふるかどうかしっていますか"
       ],
       "payloadLoading": "deferred"
     }
@@ -838,6 +899,38 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d09.37.kana-structure-retrieval",
+      "itemId": "word.n4.d09.37",
+      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d09.37."
+        },
+        {
+          "objectiveId": "obj.kana.bu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bu antes de word.n4.d09.37."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d09.37."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1205,6 +1298,7 @@
           "obj.word.n4.d09.36.written-form-production",
           "obj.word.n4.d09.37.lexical-meaning-retrieval",
           "obj.word.n4.d09.37.written-form-production",
+          "obj.word.n4.d09.37.kana-structure-retrieval",
           "obj.word.n4.d09.38.lexical-meaning-retrieval",
           "obj.word.n4.d09.38.written-form-production",
           "obj.word.n4.d09.39.lexical-meaning-retrieval",
@@ -1223,10 +1317,11 @@
           {
             "id": "ex.word.n4.d09.37.1",
             "itemId": "word.n4.d09.37",
-            "context": "たぶん、あしたはあめでしょう。",
+            "context": "多分、明日は雨でしょう。",
             "note": "Probablemente mañana llueva.",
             "segments": [
-              "たぶん、あしたはあめでしょう。"
+              "多分、",
+              "明日は雨でしょう。"
             ]
           },
           {
@@ -1320,19 +1415,21 @@
           {
             "id": "ex.pat.n4.d09.embedded-questions.1",
             "itemId": "pat.n4.d09.embedded-questions",
-            "context": "なんじにでるか、まだわかりません。",
+            "context": "何時に出るか、まだ分かりません。",
             "note": "Todavía no sé a qué hora saldré.",
             "segments": [
-              "なんじにでるか、まだわかりません。"
+              "何時に出るか、",
+              "まだ分かりません。"
             ]
           },
           {
             "id": "ex.pat.n4.d09.embedded-questions.2",
             "itemId": "pat.n4.d09.embedded-questions",
-            "context": "あしたあめがふるかどうか、しっていますか。",
+            "context": "明日雨が降るかどうか、知っていますか。",
             "note": "¿Sabes si mañana lloverá?",
             "segments": [
-              "あしたあめがふるかどうか、しっていますか。"
+              "明日雨が降るかどうか、",
+              "知っていますか。"
             ]
           }
         ]

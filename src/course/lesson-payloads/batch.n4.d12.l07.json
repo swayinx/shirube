@@ -111,7 +111,8 @@
       "reading": "おっと",
       "meaning": "esposo",
       "meanings": [
-        "esposo"
+        "esposo",
+        "marido"
       ],
       "forms": [
         "おっと"
@@ -126,18 +127,19 @@
     },
     {
       "id": "word.n4.d12.49",
-      "form": "真ん中",
-      "reading": "まんなか",
-      "meaning": "centro; parte central",
+      "form": "運動会",
+      "reading": "うんどうかい",
+      "meaning": "jornada deportiva escolar",
       "meanings": [
-        "centro",
-        "parte central"
+        "jornada deportiva escolar",
+        "día deportivo escolar",
+        "festival deportivo escolar"
       ],
       "forms": [
-        "まんなか"
+        "うんどうかい"
       ],
-      "context": "Punto o zona que queda a igual distancia de los extremos o lados.",
-      "source": "Candidato N4 OpenJLPT v0.3.0/JMdict NG #1604350; etiquetas ichi1, news1, nf08; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Jornada en la que una escuela o comunidad realiza competencias deportivas.",
+      "source": "Candidato N4 JMdict NG #1172940; etiquetas ichi1, news1, nf16; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -563,7 +565,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "おっとは、まいにちこうじょうへいきます。",
+      "stimulus": "夫は、毎日工場へ通っています。",
       "payloadLoading": "deferred"
     },
     {
@@ -593,7 +595,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "おっとは、まいにちこうじょうへいきます。",
+      "stimulus": "夫は、毎日工場へ通っています。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.48.reading.guided",
+      "itemId": "word.n4.d12.48",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d12.48.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "夫",
+      "acceptedAnswers": [
+        "おっと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.48.reading.isolated",
+      "itemId": "word.n4.d12.48",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d12.48.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "夫",
+      "acceptedAnswers": [
+        "おっと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.48.reading.context",
+      "itemId": "word.n4.d12.48",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d12.48.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "夫は、毎日工場へ通っています。",
+      "acceptedAnswers": [
+        "おっと"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -607,8 +663,8 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "Observa 真ん中 y escribe su significado.",
-      "stimulus": "真ん中",
+      "prompt": "Observa 運動会 y escribe su significado.",
+      "stimulus": "運動会",
       "payloadLoading": "deferred"
     },
     {
@@ -622,8 +678,8 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "Escribe el significado de 真ん中.",
-      "stimulus": "真ん中",
+      "prompt": "Escribe el significado de 運動会.",
+      "stimulus": "運動会",
       "payloadLoading": "deferred"
     },
     {
@@ -638,7 +694,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "まちのまんなかに、こうえんがあります。",
+      "stimulus": "学校の運動会で、写真を撮ってもいいですか。",
       "payloadLoading": "deferred"
     },
     {
@@ -653,7 +709,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "centro; parte central",
+      "stimulus": "jornada deportiva escolar",
       "payloadLoading": "deferred"
     },
     {
@@ -668,7 +724,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "まちのまんなかに、こうえんがあります。",
+      "stimulus": "学校の運動会で、写真を撮ってもいいですか。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.49.reading.guided",
+      "itemId": "word.n4.d12.49",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d12.49.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "運動会",
+      "acceptedAnswers": [
+        "うんどうかい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.49.reading.isolated",
+      "itemId": "word.n4.d12.49",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d12.49.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "運動会",
+      "acceptedAnswers": [
+        "うんどうかい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.49.reading.context",
+      "itemId": "word.n4.d12.49",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d12.49.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "学校の運動会で、写真を撮ってもいいですか。",
+      "acceptedAnswers": [
+        "うんどうかい"
+      ],
       "payloadLoading": "deferred"
     }
   ],
@@ -1016,6 +1126,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d12.48.kana-structure-retrieval",
+      "itemId": "word.n4.d12.48",
+      "unitId": "ud.n4.d12.deferencia-integracion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n4.d12.48."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n4.d12.48."
+        },
+        {
+          "objectiveId": "obj.pattern.f07.sokuon.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar pattern.f07.sokuon antes de word.n4.d12.48."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d12.49.lexical-meaning-retrieval",
       "itemId": "word.n4.d12.49",
       "unitId": "ud.n4.d12.deferencia-integracion",
@@ -1024,10 +1166,10 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.kana.ma.kana-decoding",
+          "objectiveId": "obj.kana.u.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.ma antes de word.n4.d12.49."
+          "reason": "Recuperar kana.u antes de word.n4.d12.49."
         },
         {
           "objectiveId": "obj.kana.n.kana-decoding",
@@ -1036,16 +1178,22 @@
           "reason": "Recuperar kana.n antes de word.n4.d12.49."
         },
         {
-          "objectiveId": "obj.kana.na.kana-decoding",
+          "objectiveId": "obj.kana.do.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.na antes de word.n4.d12.49."
+          "reason": "Recuperar kana.do antes de word.n4.d12.49."
         },
         {
           "objectiveId": "obj.kana.ka.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ka antes de word.n4.d12.49."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d12.49."
         }
       ],
       "review": {
@@ -1065,12 +1213,56 @@
           "objectiveId": "obj.word.n4.d12.49.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "introduced",
-          "reason": "Presentar el significado de 真ん中 antes de pedir su forma."
+          "reason": "Presentar el significado de 運動会 antes de pedir su forma."
         }
       ],
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d12.49.kana-structure-retrieval",
+      "itemId": "word.n4.d12.49",
+      "unitId": "ud.n4.d12.deferencia-integracion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d12.49."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d12.49."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n4.d12.49."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d12.49."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d12.49."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     }
   ],
@@ -1093,7 +1285,7 @@
           "Fuente declarada para 美しい; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 美術館; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 夫; la tabla mantiene pendiente la aprobación lingüística.",
-          "Fuente declarada para 真ん中; la tabla mantiene pendiente la aprobación lingüística."
+          "Fuente declarada para 運動会; la tabla mantiene pendiente la aprobación lingüística."
         ]
       }
     ],
@@ -1170,7 +1362,7 @@
         "paragraphs": [
           "Museo que reúne o exhibe obras artísticas.",
           "Hombre con quien una persona está casada, dicho desde la perspectiva de su pareja.",
-          "Punto o zona que queda a igual distancia de los extremos o lados."
+          "Jornada en la que una escuela o comunidad realiza competencias deportivas."
         ],
         "itemIds": [
           "word.n4.d12.47",
@@ -1182,8 +1374,10 @@
           "obj.word.n4.d12.47.written-form-production",
           "obj.word.n4.d12.48.lexical-meaning-retrieval",
           "obj.word.n4.d12.48.written-form-production",
+          "obj.word.n4.d12.48.kana-structure-retrieval",
           "obj.word.n4.d12.49.lexical-meaning-retrieval",
-          "obj.word.n4.d12.49.written-form-production"
+          "obj.word.n4.d12.49.written-form-production",
+          "obj.word.n4.d12.49.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1198,19 +1392,22 @@
           {
             "id": "ex.word.n4.d12.48.1",
             "itemId": "word.n4.d12.48",
-            "context": "おっとは、まいにちこうじょうへいきます。",
+            "context": "夫は、毎日工場へ通っています。",
             "note": "Mi esposo va a la fábrica todos los días.",
             "segments": [
-              "おっとは、まいにちこうじょうへいきます。"
+              "夫",
+              "は、毎日工場へ通っています。"
             ]
           },
           {
             "id": "ex.word.n4.d12.49.1",
             "itemId": "word.n4.d12.49",
-            "context": "まちのまんなかに、こうえんがあります。",
-            "note": "Hay un parque en el centro de la ciudad.",
+            "context": "学校の運動会で、写真を撮ってもいいですか。",
+            "note": "¿Puedo tomar fotos en la jornada deportiva de la escuela?",
             "segments": [
-              "まちのまんなかに、こうえんがあります。"
+              "学校の",
+              "運動会で、",
+              "写真を撮ってもいいですか。"
             ]
           }
         ]

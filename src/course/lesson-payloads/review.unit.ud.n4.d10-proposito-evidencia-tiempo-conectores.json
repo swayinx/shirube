@@ -611,17 +611,18 @@
     },
     {
       "id": "word.n4.d10.31",
-      "form": "科学",
-      "reading": "かがく",
-      "meaning": "ciencia",
+      "form": "発明",
+      "reading": "はつめい",
+      "meaning": "invención; invento",
       "meanings": [
-        "ciencia"
+        "invención",
+        "invento"
       ],
       "forms": [
-        "かがく"
+        "はつめい"
       ],
-      "context": "Campo de estudio y conjunto de métodos para investigar fenómenos.",
-      "source": "Candidato N4 OpenJLPT v0.3.0/JMdict NG #1192700; etiquetas ichi1, news1, nf02; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Idea o dispositivo creado por primera vez para resolver una necesidad.",
+      "source": "Candidato N4 JMdict NG #1477910; etiquetas ichi1, news1, nf16; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -1850,6 +1851,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d10.17.kana-structure-retrieval",
+      "itemId": "word.n4.d10.17",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d10.17.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "再来月",
+      "acceptedAnswers": [
+        "さらいげつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d10.18.lexical-meaning-retrieval",
       "itemId": "word.n4.d10.18",
       "kind": "meaning",
@@ -2250,8 +2269,8 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "Observa 科学 y escribe su significado.",
-      "stimulus": "科学",
+      "prompt": "Observa 発明 y escribe su significado.",
+      "stimulus": "発明",
       "payloadLoading": "deferred"
     },
     {
@@ -2266,7 +2285,25 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "ciencia",
+      "stimulus": "invención; invento",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.obj.word.n4.d10.31.kana-structure-retrieval",
+      "itemId": "word.n4.d10.31",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d10.31.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "発明",
+      "acceptedAnswers": [
+        "はつめい"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -2840,6 +2877,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d10.50.kana-structure-retrieval",
+      "itemId": "word.n4.d10.50",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d10.50.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "打つ",
+      "acceptedAnswers": [
+        "うつ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d10.51.lexical-meaning-retrieval",
       "itemId": "word.n4.d10.51",
       "kind": "meaning",
@@ -3206,14 +3261,14 @@
       "mode": "review",
       "objectiveId": "obj.pat.n4.d10.hearsay.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué información recibió el hablante?",
-      "stimulus": "あしたはあめがふるそうです。",
+      "prompt": "Escribe la información recibida con そうです.",
+      "stimulus": "あしたは雨が降る / そうです（伝聞）",
       "acceptedAnswers": [
-        "Que mañana lloverá."
+        "あしたはあめがふるそうです"
       ],
       "payloadLoading": "deferred"
     },
@@ -3243,15 +3298,14 @@
       "mode": "review",
       "objectiveId": "obj.pat.n4.d10.probability-expectation.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué grado de certeza expresa la primera oración?",
-      "stimulus": "今夜は雪になるかもしれません。",
+      "prompt": "Escribe una posibilidad con かもしれません.",
+      "stimulus": "今夜は雪になる / かもしれません",
       "acceptedAnswers": [
-        "Es posible, pero no seguro, que nieve.",
-        "Una posibilidad."
+        "こんやはゆきになるかもしれません"
       ],
       "payloadLoading": "deferred"
     },
@@ -4221,6 +4275,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d10.17.kana-structure-retrieval",
+      "itemId": "word.n4.d10.17",
+      "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n4.d10.17."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n4.d10.17."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d10.17."
+        },
+        {
+          "objectiveId": "obj.kana.ge.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ge antes de word.n4.d10.17."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n4.d10.17."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d10.18.lexical-meaning-retrieval",
       "itemId": "word.n4.d10.18",
       "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
@@ -4917,22 +5015,40 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.kana.ka.kana-decoding",
+          "objectiveId": "obj.kana.ha.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.ka antes de word.n4.d10.31."
+          "reason": "Recuperar kana.ha antes de word.n4.d10.31."
         },
         {
-          "objectiveId": "obj.kana.ga.kana-decoding",
+          "objectiveId": "obj.kana.tsu.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.ga antes de word.n4.d10.31."
+          "reason": "Recuperar kana.tsu antes de word.n4.d10.31."
         },
         {
-          "objectiveId": "obj.kana.ku.kana-decoding",
+          "objectiveId": "obj.kana.me.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.ku antes de word.n4.d10.31."
+          "reason": "Recuperar kana.me antes de word.n4.d10.31."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d10.31."
+        },
+        {
+          "objectiveId": "obj.word.n4.d09.02.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d09.02 antes de word.n4.d10.31."
+        },
+        {
+          "objectiveId": "obj.word.n4.d09.27.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d09.27 antes de word.n4.d10.31."
         }
       ],
       "review": {
@@ -4952,12 +5068,62 @@
           "objectiveId": "obj.word.n4.d10.31.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "introduced",
-          "reason": "Presentar el significado de 科学 antes de pedir su forma."
+          "reason": "Presentar el significado de 発明 antes de pedir su forma."
         }
       ],
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d10.31.kana-structure-retrieval",
+      "itemId": "word.n4.d10.31",
+      "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n4.d10.31."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n4.d10.31."
+        },
+        {
+          "objectiveId": "obj.kana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.me antes de word.n4.d10.31."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d10.31."
+        },
+        {
+          "objectiveId": "obj.word.n4.d09.02.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d09.02 antes de word.n4.d10.31."
+        },
+        {
+          "objectiveId": "obj.word.n4.d09.27.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d09.27 antes de word.n4.d10.31."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -5958,6 +6124,32 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d10.50.kana-structure-retrieval",
+      "itemId": "word.n4.d10.50",
+      "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d10.50."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.tsu antes de word.n4.d10.50."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {

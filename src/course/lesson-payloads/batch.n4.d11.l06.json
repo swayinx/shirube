@@ -31,7 +31,8 @@
       "reading": "てら",
       "meaning": "templo budista",
       "meanings": [
-        "templo budista"
+        "templo budista",
+        "templo"
       ],
       "forms": [
         "てら"
@@ -125,10 +126,12 @@
       "id": "word.n4.d11.42",
       "form": "親",
       "reading": "おや",
-      "meaning": "padre o madre;  progenitor",
+      "meaning": "padre o madre; progenitor",
       "meanings": [
+        "padres",
         "padre o madre",
-        "progenitor"
+        "progenitor",
+        "progenitores"
       ],
       "forms": [
         "おや"
@@ -260,7 +263,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "ふるいてらで、しゃしんをとりました。",
+      "stimulus": "古いお寺で、写真を撮りました。",
       "payloadLoading": "deferred"
     },
     {
@@ -290,7 +293,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "ふるいてらで、しゃしんをとりました。",
+      "stimulus": "古いお寺で、写真を撮りました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.37.reading.guided",
+      "itemId": "word.n4.d11.37",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d11.37.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "寺",
+      "acceptedAnswers": [
+        "てら"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.37.reading.isolated",
+      "itemId": "word.n4.d11.37",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.37.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "寺",
+      "acceptedAnswers": [
+        "てら"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.37.reading.context",
+      "itemId": "word.n4.d11.37",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.37.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "古いお寺で、写真を撮りました。",
+      "acceptedAnswers": [
+        "てら"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -635,7 +692,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "こどものころ、おやとよくりょこうしました。",
+      "stimulus": "子どものころ、親とよく旅行しました。",
       "payloadLoading": "deferred"
     },
     {
@@ -650,7 +707,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "padre o madre;  progenitor",
+      "stimulus": "padre o madre; progenitor",
       "payloadLoading": "deferred"
     },
     {
@@ -665,7 +722,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "こどものころ、おやとよくりょこうしました。",
+      "stimulus": "子どものころ、親とよく旅行しました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.42.reading.guided",
+      "itemId": "word.n4.d11.42",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d11.42.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "親",
+      "acceptedAnswers": [
+        "おや"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.42.reading.isolated",
+      "itemId": "word.n4.d11.42",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.42.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "親",
+      "acceptedAnswers": [
+        "おや"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.42.reading.context",
+      "itemId": "word.n4.d11.42",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d11.42.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "子どものころ、親とよく旅行しました。",
+      "acceptedAnswers": [
+        "おや"
+      ],
       "payloadLoading": "deferred"
     }
   ],
@@ -766,6 +877,32 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d11.37.kana-structure-retrieval",
+      "itemId": "word.n4.d11.37",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n4.d11.37."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n4.d11.37."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1015,6 +1152,32 @@
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n4.d11.42.kana-structure-retrieval",
+      "itemId": "word.n4.d11.42",
+      "unitId": "ud.n4.d11.habito-deseo-continuidad",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n4.d11.42."
+        },
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n4.d11.42."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1062,6 +1225,7 @@
           "obj.word.n4.d11.36.written-form-production",
           "obj.word.n4.d11.37.lexical-meaning-retrieval",
           "obj.word.n4.d11.37.written-form-production",
+          "obj.word.n4.d11.37.kana-structure-retrieval",
           "obj.word.n4.d11.38.lexical-meaning-retrieval",
           "obj.word.n4.d11.38.written-form-production",
           "obj.word.n4.d11.39.lexical-meaning-retrieval",
@@ -1080,10 +1244,12 @@
           {
             "id": "ex.word.n4.d11.37.1",
             "itemId": "word.n4.d11.37",
-            "context": "ふるいてらで、しゃしんをとりました。",
+            "context": "古いお寺で、写真を撮りました。",
             "note": "Tomé una foto en un templo antiguo.",
             "segments": [
-              "ふるいてらで、しゃしんをとりました。"
+              "古いお",
+              "寺",
+              "で、写真を撮りました。"
             ]
           },
           {
@@ -1126,7 +1292,8 @@
           "obj.word.n4.d11.41.lexical-meaning-retrieval",
           "obj.word.n4.d11.41.written-form-production",
           "obj.word.n4.d11.42.lexical-meaning-retrieval",
-          "obj.word.n4.d11.42.written-form-production"
+          "obj.word.n4.d11.42.written-form-production",
+          "obj.word.n4.d11.42.kana-structure-retrieval"
         ],
         "examples": [
           {
@@ -1150,10 +1317,12 @@
           {
             "id": "ex.word.n4.d11.42.1",
             "itemId": "word.n4.d11.42",
-            "context": "こどものころ、おやとよくりょこうしました。",
+            "context": "子どものころ、親とよく旅行しました。",
             "note": "Cuando era niño, viajaba a menudo con mis padres.",
             "segments": [
-              "こどものころ、おやとよくりょこうしました。"
+              "子どものころ、",
+              "親",
+              "とよく旅行しました。"
             ]
           }
         ]

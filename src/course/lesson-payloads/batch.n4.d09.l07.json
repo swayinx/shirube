@@ -12,7 +12,8 @@
       "reading": "はこぶ",
       "meaning": "llevar; transportar",
       "meanings": [
-        "llevar; transportar"
+        "llevar",
+        "transportar"
       ],
       "forms": [
         "はこぶ"
@@ -31,7 +32,8 @@
       "reading": "したしい",
       "meaning": "cercano; íntimo",
       "meanings": [
-        "cercano; íntimo"
+        "cercano",
+        "íntimo"
       ],
       "forms": [
         "したしい"
@@ -50,7 +52,8 @@
       "reading": "わかれる",
       "meaning": "separarse; despedirse",
       "meanings": [
-        "separarse; despedirse"
+        "separarse",
+        "despedirse"
       ],
       "forms": [
         "わかれる"
@@ -88,7 +91,9 @@
       "reading": "よろこぶ",
       "meaning": "alegrarse; estar contento",
       "meanings": [
-        "alegrarse; estar contento"
+        "alegrarse",
+        "estar contento",
+        "regocijarse"
       ],
       "forms": [
         "よろこぶ"
@@ -107,7 +112,8 @@
       "reading": "がっかり",
       "meaning": "decepcionado; desanimarse",
       "meanings": [
-        "decepcionado; desanimarse"
+        "decepcionado",
+        "desanimarse"
       ],
       "context": "Uso cotidiano: decepcionado; desanimarse.",
       "source": "Candidato N4 JMdict NG/OpenJLPT #1003170; etiquetas ichi1, spec1; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
@@ -480,7 +486,7 @@
         "input": "keyboard"
       },
       "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "ごうかくのしらせをきいてよろこびました。",
+      "stimulus": "合格の知らせを聞いて喜びました。",
       "payloadLoading": "deferred"
     },
     {
@@ -510,7 +516,61 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "ごうかくのしらせをきいてよろこびました。",
+      "stimulus": "合格の知らせを聞いて喜びました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.47.reading.guided",
+      "itemId": "word.n4.d09.47",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d09.47.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "喜ぶ",
+      "acceptedAnswers": [
+        "よろこぶ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.47.reading.isolated",
+      "itemId": "word.n4.d09.47",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.47.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "喜ぶ",
+      "acceptedAnswers": [
+        "よろこぶ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.47.reading.context",
+      "itemId": "word.n4.d09.47",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.47.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "合格の知らせを聞いて喜びました。",
+      "acceptedAnswers": [
+        "よろこぶ"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -962,6 +1022,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d09.47.kana-structure-retrieval",
+      "itemId": "word.n4.d09.47",
+      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n4.d09.47."
+        },
+        {
+          "objectiveId": "obj.kana.ro.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ro antes de word.n4.d09.47."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n4.d09.47."
+        },
+        {
+          "objectiveId": "obj.kana.bu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.bu antes de word.n4.d09.47."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d09.48.lexical-meaning-retrieval",
       "itemId": "word.n4.d09.48",
       "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
@@ -1184,6 +1282,7 @@
         "introducedObjectiveIds": [
           "obj.word.n4.d09.47.lexical-meaning-retrieval",
           "obj.word.n4.d09.47.written-form-production",
+          "obj.word.n4.d09.47.kana-structure-retrieval",
           "obj.word.n4.d09.48.lexical-meaning-retrieval",
           "obj.word.n4.d09.48.written-form-production",
           "obj.word.n4.d09.49.lexical-meaning-retrieval",
@@ -1193,10 +1292,11 @@
           {
             "id": "ex.word.n4.d09.47.1",
             "itemId": "word.n4.d09.47",
-            "context": "ごうかくのしらせをきいてよろこびました。",
+            "context": "合格の知らせを聞いて喜びました。",
             "note": "Se alegró al oír la noticia de que aprobó.",
             "segments": [
-              "ごうかくのしらせをきいてよろこびました。"
+              "合格の知らせを聞いて",
+              "喜びました。"
             ]
           },
           {

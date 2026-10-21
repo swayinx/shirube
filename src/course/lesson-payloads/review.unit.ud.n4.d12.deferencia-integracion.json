@@ -937,7 +937,8 @@
       "reading": "おっと",
       "meaning": "esposo",
       "meanings": [
-        "esposo"
+        "esposo",
+        "marido"
       ],
       "forms": [
         "おっと"
@@ -952,18 +953,19 @@
     },
     {
       "id": "word.n4.d12.49",
-      "form": "真ん中",
-      "reading": "まんなか",
-      "meaning": "centro; parte central",
+      "form": "運動会",
+      "reading": "うんどうかい",
+      "meaning": "jornada deportiva escolar",
       "meanings": [
-        "centro",
-        "parte central"
+        "jornada deportiva escolar",
+        "día deportivo escolar",
+        "festival deportivo escolar"
       ],
       "forms": [
-        "まんなか"
+        "うんどうかい"
       ],
-      "context": "Punto o zona que queda a igual distancia de los extremos o lados.",
-      "source": "Candidato N4 OpenJLPT v0.3.0/JMdict NG #1604350; etiquetas ichi1, news1, nf08; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Jornada en la que una escuela o comunidad realiza competencias deportivas.",
+      "source": "Candidato N4 JMdict NG #1172940; etiquetas ichi1, news1, nf16; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -1195,7 +1197,9 @@
       "reading": "およぎかた",
       "meaning": "manera de nadar",
       "meanings": [
-        "manera de nadar"
+        "manera de nadar",
+        "forma de nadar",
+        "cómo nadar"
       ],
       "forms": [
         "およぎかた"
@@ -1294,10 +1298,10 @@
     },
     {
       "id": "pat.n4.d12.integrated-functions",
-      "form": "Integración: experiencias, razones, permisos y respuestas",
-      "reading": "そうです・ので・ても・てから",
-      "meaning": "Integra narración, explicación, petición, permiso, comparación y respuesta en una situación cotidiana.",
-      "context": "Selecciona las formas según la función discursiva: relato, razón, cita, secuencia, posibilidad, petición o deferencia.",
+      "form": "Integración: razones, permisos y favores recibidos",
+      "reading": "ので・てもいい・ていただく",
+      "meaning": "Integra razones, permiso y ayuda recibida en una interacción de servicio.",
+      "context": "Usa ので para explicar una causa, てもいい para aceptar una acción y ていただく para agradecer una ayuda recibida.",
       "source": "temario-02-n5-n4.md#N4-40",
       "review": {
         "status": "draft",
@@ -2761,6 +2765,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d12.48.kana-structure-retrieval",
+      "itemId": "word.n4.d12.48",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d12.48.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "夫",
+      "acceptedAnswers": [
+        "おっと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d12.49.lexical-meaning-retrieval",
       "itemId": "word.n4.d12.49",
       "kind": "meaning",
@@ -2771,8 +2793,8 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "Observa 真ん中 y escribe su significado.",
-      "stimulus": "真ん中",
+      "prompt": "Observa 運動会 y escribe su significado.",
+      "stimulus": "運動会",
       "payloadLoading": "deferred"
     },
     {
@@ -2787,7 +2809,25 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "centro; parte central",
+      "stimulus": "jornada deportiva escolar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.obj.word.n4.d12.49.kana-structure-retrieval",
+      "itemId": "word.n4.d12.49",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d12.49.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "運動会",
+      "acceptedAnswers": [
+        "うんどうかい"
+      ],
       "payloadLoading": "deferred"
     },
     {
@@ -3151,6 +3191,24 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "review.obj.word.n4.d12.61.kana-structure-retrieval",
+      "itemId": "word.n4.d12.61",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n4.d12.61.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "泳ぎ方",
+      "acceptedAnswers": [
+        "およぎかた"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "review.obj.word.n4.d12.62.lexical-meaning-retrieval",
       "itemId": "word.n4.d12.62",
       "kind": "meaning",
@@ -3243,14 +3301,14 @@
       "mode": "review",
       "objectiveId": "obj.pat.n4.d12.respectful-forms.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Quién tomó té?",
-      "stimulus": "先生は会場でお茶を召し上がりました。",
+      "prompt": "Escribe la acción honorífica en japonés.",
+      "stimulus": "先生 / 会場でお茶 / 召し上がる（過去）",
       "acceptedAnswers": [
-        "El profesor."
+        "せんせいはかいじょうでおちゃをめしあがりました"
       ],
       "payloadLoading": "deferred"
     },
@@ -3280,14 +3338,14 @@
       "mode": "review",
       "objectiveId": "obj.pat.n4.d12.integrated-functions.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Por qué preguntó al personal?",
-      "stimulus": "会場の場所がわからなかったので、係の人に聞きました。",
+      "prompt": "Escribe en japonés la causa y la acción.",
+      "stimulus": "会場の場所 / わからない / ので / 係の人に聞く（過去）",
       "acceptedAnswers": [
-        "Porque no sabía dónde estaba el recinto."
+        "かいじょうのばしょがわからなかったのでかかりのひとにききました"
       ],
       "payloadLoading": "deferred"
     },
@@ -5952,6 +6010,38 @@
       }
     },
     {
+      "id": "obj.word.n4.d12.48.kana-structure-retrieval",
+      "itemId": "word.n4.d12.48",
+      "unitId": "ud.n4.d12.deferencia-integracion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n4.d12.48."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n4.d12.48."
+        },
+        {
+          "objectiveId": "obj.pattern.f07.sokuon.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar pattern.f07.sokuon antes de word.n4.d12.48."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d12.49.lexical-meaning-retrieval",
       "itemId": "word.n4.d12.49",
       "unitId": "ud.n4.d12.deferencia-integracion",
@@ -5960,10 +6050,10 @@
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.kana.ma.kana-decoding",
+          "objectiveId": "obj.kana.u.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.ma antes de word.n4.d12.49."
+          "reason": "Recuperar kana.u antes de word.n4.d12.49."
         },
         {
           "objectiveId": "obj.kana.n.kana-decoding",
@@ -5972,16 +6062,22 @@
           "reason": "Recuperar kana.n antes de word.n4.d12.49."
         },
         {
-          "objectiveId": "obj.kana.na.kana-decoding",
+          "objectiveId": "obj.kana.do.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.na antes de word.n4.d12.49."
+          "reason": "Recuperar kana.do antes de word.n4.d12.49."
         },
         {
           "objectiveId": "obj.kana.ka.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ka antes de word.n4.d12.49."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d12.49."
         }
       ],
       "review": {
@@ -6001,12 +6097,56 @@
           "objectiveId": "obj.word.n4.d12.49.lexical-meaning-retrieval",
           "modality": "reading",
           "relation": "introduced",
-          "reason": "Presentar el significado de 真ん中 antes de pedir su forma."
+          "reason": "Presentar el significado de 運動会 antes de pedir su forma."
         }
       ],
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d12.49.kana-structure-retrieval",
+      "itemId": "word.n4.d12.49",
+      "unitId": "ud.n4.d12.deferencia-integracion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n4.d12.49."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d12.49."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de word.n4.d12.49."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d12.49."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d12.49."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -6643,6 +6783,50 @@
       "review": {
         "status": "draft",
         "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d12.61.kana-structure-retrieval",
+      "itemId": "word.n4.d12.61",
+      "unitId": "ud.n4.d12.deferencia-integracion",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n4.d12.61."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n4.d12.61."
+        },
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gi antes de word.n4.d12.61."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d12.61."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n4.d12.61."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {

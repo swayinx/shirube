@@ -2516,14 +2516,21 @@
       "romaji": "otto",
       "meaningEs": "esposo",
       "acceptedMeaningsEs": [
-        "esposo"
+        "esposo",
+        "marido"
       ],
       "pos": "noun",
       "level": "N4",
       "editorialIds": [
         "N4.40.1"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "夫",
+          "role": "recognition",
+          "readingInWord": "おっと"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.o",
         "kana.to",
@@ -2534,10 +2541,11 @@
       "examples": [
         {
           "id": "ex.word.n4.d12.48.1",
-          "ja": "おっとは、まいにちこうじょうへいきます。",
-          "reading": "おっとは、まいにちこうじょうへいきます。",
+          "ja": "夫は、毎日工場へ通っています。",
+          "reading": "おっとは、まいにちこうじょうへかよっています。",
           "segments": [
-            "おっとは、まいにちこうじょうへいきます。"
+            "夫",
+            "は、毎日工場へ通っています。"
           ],
           "es": "Mi esposo va a la fábrica todos los días."
         }
@@ -2561,41 +2569,61 @@
     {
       "id": "word.n4.d12.49",
       "lessonId": "batch.n4.d12.l07",
-      "lemma": "真ん中",
-      "reading": "まんなか",
-      "romaji": "mannaka",
-      "meaningEs": "centro; parte central",
+      "lemma": "運動会",
+      "reading": "うんどうかい",
+      "romaji": "undoukai",
+      "meaningEs": "jornada deportiva escolar",
       "acceptedMeaningsEs": [
-        "centro",
-        "parte central"
+        "jornada deportiva escolar",
+        "día deportivo escolar",
+        "festival deportivo escolar"
       ],
       "pos": "noun",
       "level": "N4",
       "editorialIds": [
-        "N4.40.1"
+        "N4.40.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "運",
+          "role": "recognition",
+          "readingInWord": "うん"
+        },
+        {
+          "char": "動",
+          "role": "recognition",
+          "readingInWord": "どう"
+        },
+        {
+          "char": "会",
+          "role": "recognition",
+          "readingInWord": "かい"
+        }
+      ],
       "prerequisiteItemIds": [
-        "kana.ma",
+        "kana.u",
         "kana.n",
-        "kana.na",
-        "kana.ka"
+        "kana.do",
+        "kana.ka",
+        "kana.i"
       ],
       "registerBand": "consenso-registros",
-      "contextNoteEs": "Punto o zona que queda a igual distancia de los extremos o lados.",
+      "contextNoteEs": "Jornada en la que una escuela o comunidad realiza competencias deportivas.",
       "examples": [
         {
           "id": "ex.word.n4.d12.49.1",
-          "ja": "まちのまんなかに、こうえんがあります。",
-          "reading": "まちのまんなかに、こうえんがあります。",
+          "ja": "学校の運動会で、写真を撮ってもいいですか。",
+          "reading": "がっこうのうんどうかいで、しゃしんをとってもいいですか。",
           "segments": [
-            "まちのまんなかに、こうえんがあります。"
+            "学校の",
+            "運動会で、",
+            "写真を撮ってもいいですか。"
           ],
-          "es": "Hay un parque en el centro de la ciudad."
+          "es": "¿Puedo tomar fotos en la jornada deportiva de la escuela?"
         }
       ],
       "source": {
-        "lexicon": "Candidato N4 OpenJLPT v0.3.0/JMdict NG #1604350; etiquetas ichi1, news1, nf08; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos.",
+        "lexicon": "Candidato N4 JMdict NG #1172940; etiquetas ichi1, news1, nf16; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos.",
         "url": "https://www.edrdg.org/edrdg/licence.html",
         "accessedAt": "2026-10-21",
         "examplesAuthor": "Shirube"
@@ -3178,14 +3206,27 @@
       "romaji": "oyogikata",
       "meaningEs": "manera de nadar",
       "acceptedMeaningsEs": [
-        "manera de nadar"
+        "manera de nadar",
+        "forma de nadar",
+        "cómo nadar"
       ],
       "pos": "noun",
       "level": "N4",
       "editorialIds": [
         "N4.40.5"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "泳",
+          "role": "recognition",
+          "readingInWord": "およ"
+        },
+        {
+          "char": "方",
+          "role": "recognition",
+          "readingInWord": "かた"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.o",
         "kana.yo",
@@ -3198,10 +3239,12 @@
       "examples": [
         {
           "id": "ex.word.n4.d12.61.1",
-          "ja": "せんせいが、ただしいおよぎかたをおしえてくれました。",
+          "ja": "先生が、正しい泳ぎ方を教えてくれました。",
           "reading": "せんせいが、ただしいおよぎかたをおしえてくれました。",
           "segments": [
-            "せんせいが、ただしいおよぎかたをおしえてくれました。"
+            "先生が、正しい",
+            "泳ぎ方",
+            "を教えてくれました。"
           ],
           "es": "El profesor me enseñó la manera correcta de nadar."
         }

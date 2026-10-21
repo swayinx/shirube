@@ -133,19 +133,19 @@
       "examples": [
         {
           "id": "ex.pat.n4.d09.make-and-degree.1",
-          "ja": "へやをきれいにしました。",
+          "ja": "部屋をきれいにしました。",
           "reading": "へやをきれいにしました。",
           "segments": [
-            "へやをきれいにしました。"
+            "部屋をきれいにしました。"
           ],
           "es": "Dejé limpia la habitación."
         },
         {
           "id": "ex.pat.n4.d09.make-and-degree.2",
-          "ja": "しおをいれすぎました。",
+          "ja": "塩を入れすぎました。",
           "reading": "しおをいれすぎました。",
           "segments": [
-            "しおをいれすぎました。"
+            "塩を入れすぎました。"
           ],
           "es": "Puse demasiada sal."
         }
@@ -157,15 +157,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Quién provoca el cambio de estado?",
-          "stimulus": "へやをきれいにしました。",
+          "prompt": "Escribe en japonés usando にする en pasado.",
+          "stimulus": "部屋 / きれい / にする（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "La persona dejó limpia la habitación."
+            "へやをきれいにしました"
           ]
         },
         {
@@ -174,16 +174,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué hizo en exceso?",
-          "stimulus": "しおをいれすぎました。",
+          "prompt": "Escribe en japonés usando すぎる en pasado.",
+          "stimulus": "塩を入れる / すぎる（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Puso demasiada sal.",
-            "Añadió demasiada sal."
+            "しおをいれすぎました"
           ]
         },
         {
@@ -192,16 +191,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿La habitación cambió sola o alguien la limpió?",
-          "stimulus": "へやをきれいにしました。",
+          "prompt": "Escribe en japonés usando くする en pasado.",
+          "stimulus": "音を大きくする（過去）",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Alguien la limpió.",
-            "Alguien la dejó limpia."
+            "おとをおおきくしました"
           ]
         }
       ],
@@ -590,19 +588,21 @@
       "examples": [
         {
           "id": "ex.pat.n4.d09.embedded-questions.1",
-          "ja": "なんじにでるか、まだわかりません。",
+          "ja": "何時に出るか、まだ分かりません。",
           "reading": "なんじにでるか、まだわかりません。",
           "segments": [
-            "なんじにでるか、まだわかりません。"
+            "何時に出るか、",
+            "まだ分かりません。"
           ],
           "es": "Todavía no sé a qué hora saldré."
         },
         {
           "id": "ex.pat.n4.d09.embedded-questions.2",
-          "ja": "あしたあめがふるかどうか、しっていますか。",
+          "ja": "明日雨が降るかどうか、知っていますか。",
           "reading": "あしたあめがふるかどうか、しっていますか。",
           "segments": [
-            "あしたあめがふるかどうか、しっていますか。"
+            "明日雨が降るかどうか、",
+            "知っていますか。"
           ],
           "es": "¿Sabes si mañana lloverá?"
         }
@@ -614,15 +614,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué dato todavía no conoce?",
-          "stimulus": "なんじにでるか、まだわかりません。",
+          "prompt": "Escribe la cláusula incrustada en japonés.",
+          "stimulus": "何時に出る / まだ分からない",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "A qué hora saldrá."
+            "なんじにでるかまだわかりません"
           ]
         },
         {
@@ -631,15 +631,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿Qué quiere confirmar la persona?",
-          "stimulus": "あしたあめがふるかどうか、しっていますか。",
+          "prompt": "Escribe una pregunta con かどうか en japonés.",
+          "stimulus": "明日雨が降る / 知っているか",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "Si mañana lloverá."
+            "あしたあめがふるかどうかしっていますか"
           ]
         },
         {
@@ -648,16 +648,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "¿La primera oración ya contiene la respuesta?",
-          "stimulus": "なんじにでるか、まだわかりません。",
+          "prompt": "Escribe una pregunta indirecta en japonés.",
+          "stimulus": "明日雨が降る / 知っているか",
           "responseSpec": {
-            "language": "es",
-            "system": "free-text",
+            "language": "ja",
+            "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "No.",
-            "No; dice que aún no lo sabe."
+            "あしたあめがふるかどうかしっていますか"
           ]
         }
       ],

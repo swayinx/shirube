@@ -13,13 +13,13 @@
       "explanationEs":["ほしい expresa el deseo propio y se comporta como un adjetivo-i.","ほしがる presenta el deseo de otra persona a partir de lo que se observa; no equivale a conocer directamente su estado interno."],
       "contrastNoteEs":"En escucha, distingue quién expresa el deseo y si habla de una preferencia propia o de otra persona.",
       "examples":[
-        {"id":"ex.pat.n4.d11.desire-object-listening.1","ja":"息子は新しい人形をほしがっています。","reading":"むすこはあたらしいにんぎょうをほしがっています。","segments":["息子は新しい人形をほしがっています。"],"es":"Mi hijo parece querer una muñeca nueva.","audioRef":"audio.n4.d11.example.pattern.desire-object-listening.1"},
+        {"id":"ex.pat.n4.d11.desire-object-listening.1","ja":"私は新しいカメラがほしいです。","reading":"わたしはあたらしいかめらがほしいです。","segments":["私は新しいカメラがほしいです。"],"es":"Quiero una cámara nueva.","audioRef":"audio.n4.d11.example.pattern.desire-object-listening.1"},
         {"id":"ex.pat.n4.d11.desire-object-listening.2","ja":"妹は着物をほしがっているようです。","reading":"いもうとはきものをほしがっているようです。","segments":["妹は着物をほしがっているようです。"],"es":"Parece que mi hermana menor quiere un kimono.","audioRef":"audio.n4.d11.example.pattern.desire-object-listening.2"}
       ],
       "drills":[
-        {"id":"drill.pat.n4.d11.desire-object-listening.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Quién parece querer una muñeca?","stimulus":"息子は新しい人形をほしがっています。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["El hijo del hablante.","Su hijo."]},
-        {"id":"drill.pat.n4.d11.desire-object-listening.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué parece querer la hermana menor?","stimulus":"妹は着物をほしがっているようです。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Un kimono.","Parece querer un kimono."]},
-        {"id":"drill.pat.n4.d11.desire-object-listening.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿La segunda oración informa de un deseo propio o de una observación?","stimulus":"妹は着物をほしがっているようです。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["De una observación sobre otra persona.","De lo que parece querer otra persona."]}
+        {"id":"drill.pat.n4.d11.desire-object-listening.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe el deseo propio en japonés usando がほしい.","stimulus":"わたし / 新しいカメラ / がほしいです","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["わたしはあたらしいかめらがほしいです"]},
+        {"id":"drill.pat.n4.d11.desire-object-listening.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe en japonés el deseo observado de otra persona usando をほしがる.","stimulus":"妹 / 着物 / をほしがっています","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["いもうとはきものをほしがっています"]},
+        {"id":"drill.pat.n4.d11.desire-object-listening.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Cambia el deseo propio a un deseo observado en otra persona.","stimulus":"わたしは新しいカメラがほしいです → 妹 / 着物 / をほしがる","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["いもうとはきものをほしがっています"]}
       ],
       "source":{"reference":"temario-02-n5-n4.md#N4-35","accessedAt":"2026-10-20","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Contraste y ejemplos de audio pendientes de revisión lingüística humana."}
     },
@@ -49,16 +49,17 @@
       "functionEs":"Sitúa el comienzo o la finalización de una actividad y delimita el alcance de lo que se completa.",
       "structure":"Raíz verbal de forma ます + 始める／終わる／終える. 始まる y 終わる también pueden aparecer como verbos independientes.","level":"N4",
       "prerequisiteIds":["word.n4.d11.03"],
-      "explanationEs":["始める marca el comienzo de una acción.","終わる y 終える presentan el cierre; 終える destaca que alguien completa la actividad.","La forma de diccionario del verbo principal no se coloca directamente antes del auxiliar."],
+      "explanationEs":["始める marca el comienzo de una acción.","終わる marca el cierre de una actividad; 終える suele destacar que un agente completa intencionalmente una tarea.","La forma de diccionario del verbo principal no se coloca directamente antes del auxiliar."],
       "contrastNoteEs":"Distingue el verbo auxiliar unido a la raíz de 始まる／終わる usados sin una acción auxiliar.",
       "examples":[
         {"id":"ex.pat.n4.d11.action-phase.1","ja":"雨が降り始めました。","reading":"あめがふりはじめました。","segments":["雨が降り始めました。"],"es":"Empezó a llover."},
-        {"id":"ex.pat.n4.d11.action-phase.2","ja":"短い小説を読み終えました。","reading":"みじかいしょうせつをよみおえました。","segments":["短い小説を読み終えました。"],"es":"Terminé de leer una novela corta."}
+        {"id":"ex.pat.n4.d11.action-phase.2","ja":"短い小説を読み終えました。","reading":"みじかいしょうせつをよみおえました。","segments":["短い小説を読み終えました。"],"es":"Terminé de leer una novela corta."},
+        {"id":"ex.pat.n4.d11.action-phase.3","ja":"昼ごはんを食べ終わりました。","reading":"ひるごはんをたべおわりました。","segments":["昼ごはんを食べ終わりました。"],"es":"Terminé de almorzar."}
       ],
       "drills":[
-        {"id":"drill.pat.n4.d11.action-phase.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué acción acaba de comenzar?","stimulus":"雨が降り始めました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["La lluvia.","Empezó a llover."]},
-        {"id":"drill.pat.n4.d11.action-phase.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué terminó de hacer la persona?","stimulus":"短い小説を読み終えました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Terminó de leer una novela corta.","Leer una novela corta."]},
-        {"id":"drill.pat.n4.d11.action-phase.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿La primera oración marca un comienzo o un cierre?","stimulus":"雨が降り始めました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Un comienzo.","El comienzo de la lluvia."]}
+        {"id":"drill.pat.n4.d11.action-phase.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe el comienzo de la acción en japonés.","stimulus":"雨が降る / 始める（過去）","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["あめがふりはじめました"]},
+        {"id":"drill.pat.n4.d11.action-phase.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe la acción completada en japonés usando 終える.","stimulus":"短い小説を読む / 終える（過去）","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["みじかいしょうせつをよみおえました"]},
+        {"id":"drill.pat.n4.d11.action-phase.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"Escribe la acción completada en japonés usando 終わる.","stimulus":"昼ごはんを食べる / 終わる（過去）","responseSpec":{"language":"ja","system":"hiragana","input":"keyboard"},"acceptedAnswers":["ひるごはんをたべおわりました"]}
       ],
       "source":{"reference":"temario-02-n5-n4.md#N4-36","accessedAt":"2026-10-20","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Explicación y ejemplos pendientes de revisión lingüística humana."}
     },

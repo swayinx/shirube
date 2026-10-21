@@ -694,14 +694,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d10.hearsay.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué información recibió el hablante?",
-      "stimulus": "あしたはあめがふるそうです。",
+      "prompt": "Escribe la información recibida con そうです.",
+      "stimulus": "あしたは雨が降る / そうです（伝聞）",
       "acceptedAnswers": [
-        "Que mañana lloverá."
+        "あしたはあめがふるそうです"
       ],
       "payloadLoading": "deferred"
     },
@@ -712,15 +712,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d10.hearsay.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué le dijeron sobre la visita del profesor?",
-      "stimulus": "先生は今夜は来ないそうです。",
+      "prompt": "Escribe la información recibida con そうです.",
+      "stimulus": "先生は今夜は来ない / そうです（伝聞）",
       "acceptedAnswers": [
-        "Que el profesor no vendrá esta noche.",
-        "El profesor no viene esta noche."
+        "せんせいはこんやはこないそうです"
       ],
       "payloadLoading": "deferred"
     },
@@ -731,15 +730,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d10.hearsay.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿La oración informa de un indicio visual o de algo oído?",
-      "stimulus": "先生は今夜は来ないそうです。",
+      "prompt": "Escribe la información recibida con そうです.",
+      "stimulus": "この店は静かだ / そうです（伝聞）",
       "acceptedAnswers": [
-        "De algo oído.",
-        "De información recibida."
+        "このみせはしずかだそうです"
       ],
       "payloadLoading": "deferred"
     }

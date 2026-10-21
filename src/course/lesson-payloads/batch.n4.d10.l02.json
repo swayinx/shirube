@@ -696,15 +696,14 @@
       "mode": "guided",
       "objectiveId": "obj.pat.n4.d10.probability-expectation.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué grado de certeza expresa la primera oración?",
-      "stimulus": "今夜は雪になるかもしれません。",
+      "prompt": "Escribe una posibilidad con かもしれません.",
+      "stimulus": "今夜は雪になる / かもしれません",
       "acceptedAnswers": [
-        "Es posible, pero no seguro, que nieve.",
-        "Una posibilidad."
+        "こんやはゆきになるかもしれません"
       ],
       "payloadLoading": "deferred"
     },
@@ -715,15 +714,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d10.probability-expectation.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Qué espera el hablante sobre Tanaka?",
-      "stimulus": "田中さんはもう家に着いたはずです。",
+      "prompt": "Escribe la expectativa con はずです.",
+      "stimulus": "田中さんはもう家に着いた / はずです",
       "acceptedAnswers": [
-        "Que ya llegó a casa.",
-        "Espera que Tanaka ya haya llegado a casa."
+        "たなかさんはもういえについたはずです"
       ],
       "payloadLoading": "deferred"
     },
@@ -734,15 +732,14 @@
       "mode": "independent",
       "objectiveId": "obj.pat.n4.d10.probability-expectation.written-structure-retrieval",
       "responseSpec": {
-        "language": "es",
-        "system": "free-text",
+        "language": "ja",
+        "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "¿Cuál forma comunica una posibilidad abierta?",
-      "stimulus": "今夜は雪になるかもしれません。",
+      "prompt": "Escribe una posibilidad abierta con かもしれません.",
+      "stimulus": "あしたは忙しい / かもしれません",
       "acceptedAnswers": [
-        "かもしれません.",
-        "～かもしれない."
+        "あしたはいそがしいかもしれません"
       ],
       "payloadLoading": "deferred"
     }
