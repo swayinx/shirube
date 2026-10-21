@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d12.l10",
+  "lessonContent": {
+    "intro": "Identifica qué pidió la persona, qué permiso recibió y quién la ayudó.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d12.integrated-functions",
+      "form": "Integración: experiencias, razones, permisos y respuestas",
+      "reading": "そうです・ので・ても・てから",
+      "meaning": "Integra narración, explicación, petición, permiso, comparación y respuesta en una situación cotidiana.",
+      "context": "Selecciona las formas según la función discursiva: relato, razón, cita, secuencia, posibilidad, petición o deferencia.",
+      "source": "temario-02-n5-n4.md#N4-40",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d12.integrated-functions.guided",
+      "itemId": "pat.n4.d12.integrated-functions",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d12.integrated-functions.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Por qué preguntó al personal?",
+      "stimulus": "会場の場所がわからなかったので、係の人に聞きました。",
+      "acceptedAnswers": [
+        "Porque no sabía dónde estaba el recinto."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d12.integrated-functions.independent.1",
+      "itemId": "pat.n4.d12.integrated-functions",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d12.integrated-functions.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué permiso recibió la persona?",
+      "stimulus": "写真を撮らせていただき、ありがとうございました。",
+      "acceptedAnswers": [
+        "Le permitieron tomar una foto.",
+        "Pudo tomar una foto con permiso."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d12.integrated-functions.independent.2",
+      "itemId": "pat.n4.d12.integrated-functions",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d12.integrated-functions.written-structure-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué hizo antes de preguntar al personal?",
+      "stimulus": "会場の場所がわからなかったので、係の人に聞きました。",
+      "acceptedAnswers": [
+        "No sabía dónde estaba el recinto.",
+        "Desconocía la ubicación del recinto."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d12.gestion-centro-cultural.1",
+      "itemId": "pat.n4.d12.integrated-functions",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d12.integrated-functions.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué pidió primero en la recepción y para qué usó el material?",
+      "stimulus": "まちのびじゅつかんへいくために、こうみんかんのうけつけでみちをききました。かかりのひとは、ていねいにせつめいしてくれました。わたしは「このしりょうをみせていただけませんか」とたずね、えのてんらんかいについてよみました。そのあと、「ここでしゃしんをとらせていただけますか」ときくと、しゃしんをとってもいいといわれました。かえりに、せんぱいへおみまいのはなをわたし、かいじょうのいりぐちまであんないしていただきました。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "Pidió que le mostraran el material y lo leyó para informarse sobre la exposición de pinturas.",
+      "selfCheckCriteria": [
+        "Menciona que pidió ver el material.",
+        "Indica que lo leyó.",
+        "Relaciona la lectura con la exposición de pinturas."
+      ],
+      "textRef": "text.n4.d12.gestion-centro-cultural",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d12.gestion-centro-cultural.2",
+      "itemId": "pat.n4.d12.integrated-functions",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d12.integrated-functions.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué permiso pidió después y qué ayuda recibió al final?",
+      "stimulus": "まちのびじゅつかんへいくために、こうみんかんのうけつけでみちをききました。かかりのひとは、ていねいにせつめいしてくれました。わたしは「このしりょうをみせていただけませんか」とたずね、えのてんらんかいについてよみました。そのあと、「ここでしゃしんをとらせていただけますか」ときくと、しゃしんをとってもいいといわれました。かえりに、せんぱいへおみまいのはなをわたし、かいじょうのいりぐちまであんないしていただきました。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "Pidió permiso para tomar una foto y se lo concedieron; al final recibió guía hasta la entrada del recinto.",
+      "selfCheckCriteria": [
+        "Menciona que pidió permiso para tomar una foto.",
+        "Indica que recibió autorización.",
+        "Explica que lo acompañaron hasta la entrada."
+      ],
+      "textRef": "text.n4.d12.gestion-centro-cultural",
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d12.integrated-functions.written-structure-retrieval",
+      "itemId": "pat.n4.d12.integrated-functions",
+      "unitId": "ud.n4.d12.deferencia-integracion",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d12.polite-request.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d12.polite-request antes de pat.n4.d12.integrated-functions."
+        },
+        {
+          "objectiveId": "obj.pat.n4.d12.causative-permission.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d12.causative-permission antes de pat.n4.d12.integrated-functions."
+        },
+        {
+          "objectiveId": "obj.pat.n4.d12.respectful-forms.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d12.respectful-forms antes de pat.n4.d12.integrated-functions."
+        },
+        {
+          "objectiveId": "obj.word.n4.d12.60.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d12.60 antes de pat.n4.d12.integrated-functions."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d12.integrated-functions.inferential-comprehension",
+      "itemId": "pat.n4.d12.integrated-functions",
+      "unitId": "ud.n4.d12.deferencia-integracion",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d12.integrated-functions.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar Integración: experiencias, razones, permisos y respuestas antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d12.l10",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.cf22fbcf7161",
+        "title": "temario-02-n5-n4.md#N4-40",
+        "url": "temario-02-n5-n4.md#N4-40",
+        "accessedAt": "2026-10-21",
+        "claims": [
+          "Referencia declarada para pat.n4.d12.integrated-functions; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d12.l10.grammar.pat.n4.d12.integrated-functions",
+        "kind": "explanation",
+        "title": "Integración: experiencias, razones, permisos y respuestas",
+        "paragraphs": [
+          "Identifica primero qué quiere conseguir cada persona.",
+          "Relaciona la petición con la respuesta y el resultado observado.",
+          "La integración recupera formas ya presentadas y no añade una nueva regla aislada.",
+          "Describe el sentido completo de la interacción; no conviertas cada forma respetuosa en una traducción literal independiente."
+        ],
+        "itemIds": [
+          "pat.n4.d12.integrated-functions"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d12.integrated-functions.written-structure-retrieval",
+          "obj.pat.n4.d12.integrated-functions.inferential-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d12.integrated-functions.1",
+            "itemId": "pat.n4.d12.integrated-functions",
+            "context": "会場の場所がわからなかったので、係の人に聞きました。",
+            "note": "Como no sabía dónde estaba el recinto, le pregunté al personal.",
+            "segments": [
+              "会場の場所がわからなかったので、",
+              "係の人に聞きました。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d12.integrated-functions.2",
+            "itemId": "pat.n4.d12.integrated-functions",
+            "context": "写真を撮らせていただき、ありがとうございました。",
+            "note": "Gracias por permitirme tomar una foto.",
+            "segments": [
+              "写真を撮らせていただき、ありがとうございました。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

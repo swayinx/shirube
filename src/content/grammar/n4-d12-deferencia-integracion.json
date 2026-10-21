@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "domainId": "n4-d12-deferencia-integracion",
+  "level": "N4",
+  "unitId": "ud.n4.d12.deferencia-integracion",
+  "patterns": [
+    {
+      "id":"pat.n4.d12.polite-request","lessonId":"batch.n4.d12.l01","editorialIds":["N4.39.1","N4.39.5"],
+      "pattern":"～ていただけませんか／～てもらえませんか: pedir ayuda con cortesía","reading":"ていただけませんか・てもらえませんか",
+      "functionEs":"Solicita que otra persona realice una acción con un grado de cortesía mayor que una petición directa.",
+      "structure":"Vて + いただけませんか presenta la acción como favor recibido con mayor deferencia; Vて + もらえませんか también pide ayuda con tono cortés.","level":"N4",
+      "prerequisiteIds":["pat.n4.d01.te-request","pat.n4.d07.honorific-benefactive"],
+      "explanationEs":["La persona interlocutora realiza la acción solicitada.","いただく y もらう presentan la acción desde el punto de vista de quien recibe el favor.","La pregunta suaviza la solicitud; no es una garantía de que la otra persona acepte."],
+      "contrastNoteEs":"Elige el grado de deferencia según la relación y la situación; una forma más larga no vuelve apropiada cualquier petición.",
+      "examples":[
+        {"id":"ex.pat.n4.d12.polite-request.1","ja":"この書類を見せていただけませんか。","reading":"このしょるいをみせていただけませんか。","segments":["この書類を見せていただけませんか。"],"es":"¿Podría mostrarme este documento?"},
+        {"id":"ex.pat.n4.d12.polite-request.2","ja":"駅まで案内してもらえませんか。","reading":"えきまであんないしてもらえませんか。","segments":["駅まで案内してもらえませんか。"],"es":"¿Podría guiarme hasta la estación?"}
+      ],
+      "drills":[
+        {"id":"drill.pat.n4.d12.polite-request.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué le pide a la otra persona?","stimulus":"この書類を見せていただけませんか。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Que le muestre el documento.","Pide ver el documento."]},
+        {"id":"drill.pat.n4.d12.polite-request.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Hasta dónde pide que la guíen?","stimulus":"駅まで案内してもらえませんか。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Hasta la estación."]},
+        {"id":"drill.pat.n4.d12.polite-request.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿La primera frase ordena o solicita una acción con cortesía?","stimulus":"この書類を見せていただけませんか。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["La solicita con cortesía.","Pide el favor de mostrar el documento."]}
+      ],
+      "source":{"reference":"temario-02-n5-n4.md#N4-39","accessedAt":"2026-10-21","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Explicación y ejemplos pendientes de revisión lingüística humana."}
+    },
+    {
+      "id":"pat.n4.d12.causative-permission","lessonId":"batch.n4.d12.l02","editorialIds":["N4.39.2","N4.39.3","N4.39.4"],
+      "pattern":"～させてください／～させてもらえませんか: pedir permiso","reading":"させてください・させてもらえませんか",
+      "functionEs":"Pide permiso para realizar una acción y hace explícita la persona a quien se solicita autorización.",
+      "structure":"Causativa + てください para pedir que permitan la acción; causativa + てもらえませんか para formular una petición de permiso como favor.","level":"N4",
+      "prerequisiteIds":["pat.n4.d01.permission","pat.n4.d06.causative-permission"],
+      "explanationEs":["La persona que habla solicita autorización para realizar la acción expresada por el verbo causativo.","させてください formula una petición directa y cortés.","させてもらえませんか pregunta si se puede recibir ese permiso como favor."],
+      "contrastNoteEs":"Aclara quién autoriza y quién realizará la acción; no confundas pedir permiso con pedir que el interlocutor haga algo.",
+      "examples":[
+        {"id":"ex.pat.n4.d12.causative-permission.1","ja":"ここで写真を撮らせてください。","reading":"ここでしゃしんをとらせてください。","segments":["ここで写真を撮らせてください。"],"es":"Permítame tomar una foto aquí."},
+        {"id":"ex.pat.n4.d12.causative-permission.2","ja":"会場で少し休ませてもらえませんか。","reading":"かいじょうですこしやすませてもらえませんか。","segments":["会場で少し休ませてもらえませんか。"],"es":"¿Me permitirían descansar un poco en el recinto?"}
+      ],
+      "drills":[
+        {"id":"drill.pat.n4.d12.causative-permission.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué permiso solicita?","stimulus":"ここで写真を撮らせてください。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Pide permiso para tomar una foto allí.","Que le permitan tomar una foto."]},
+        {"id":"drill.pat.n4.d12.causative-permission.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Dónde pide permiso para descansar?","stimulus":"会場で少し休ませてもらえませんか。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["En el recinto."]},
+        {"id":"drill.pat.n4.d12.causative-permission.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Quién realiza la acción de tomar la foto?","stimulus":"ここで写真を撮らせてください。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["La persona que habla.","Quien pide el permiso."]}
+      ],
+      "source":{"reference":"temario-02-n5-n4.md#N4-39","accessedAt":"2026-10-21","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Explicación, perspectiva y ejemplos pendientes de revisión lingüística humana."}
+    },
+    {
+      "id":"pat.n4.d12.permission-received","lessonId":"batch.n4.d12.l03","editorialIds":["N4.39.7"],
+      "pattern":"～させてくれる／～させてもらう: permiso recibido como favor","reading":"させてくれる・させてもらう",
+      "functionEs":"Narra una autorización recibida como favor y distingue la perspectiva de quien concede o recibe el permiso.",
+      "structure":"Causativa + てくれる presenta el permiso desde quien lo concede al hablante; causativa + てもらう presenta a quien recibe la autorización.","level":"N4",
+      "prerequisiteIds":["pat.n4.d12.causative-permission"],
+      "explanationEs":["El verbo causativo mantiene la acción que se permite.","くれる destaca a la persona que concede el favor desde la perspectiva del hablante.","もらう enfoca el permiso recibido por la persona autorizada."],
+      "contrastNoteEs":"Comprueba los sujetos y la persona autorizada antes de traducir: ambos patrones pueden describir el mismo permiso desde perspectivas distintas.",
+      "examples":[
+        {"id":"ex.pat.n4.d12.permission-received.1","ja":"先生が私に絵を見させてくれました。","reading":"せんせいがわたしにえをみさせてくれました。","segments":["先生が私に絵を見させてくれました。"],"es":"El profesor me permitió ver el dibujo."},
+        {"id":"ex.pat.n4.d12.permission-received.2","ja":"私は会場を見学させてもらいました。","reading":"わたしはかいじょうをけんがくさせてもらいました。","segments":["私は会場を見学させてもらいました。"],"es":"Me permitieron visitar el recinto."}
+      ],
+      "drills":[
+        {"id":"drill.pat.n4.d12.permission-received.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Quién concedió el permiso en la primera oración?","stimulus":"先生が私に絵を見せさせてくれました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["El profesor."]},
+        {"id":"drill.pat.n4.d12.permission-received.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué le permitieron hacer a la persona?","stimulus":"私は会場を見学させてもらいました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Visitar el recinto.","Hacer una visita al recinto."]},
+        {"id":"drill.pat.n4.d12.permission-received.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Cuál frase enfoca el permiso recibido por quien habla?","stimulus":"私は会場を見学させてもらいました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["La segunda.","私は会場を見学させてもらいました。"]}
+      ],
+      "source":{"reference":"temario-02-n5-n4.md#N4-39","accessedAt":"2026-10-21","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Perspectivas de permiso recibido pendientes de revisión lingüística humana."}
+    },
+    {
+      "id":"pat.n4.d12.respectful-forms","lessonId":"batch.n4.d12.l04","editorialIds":["N4.39.6","N4.40.2"],
+      "pattern":"Honoríficos y formas humildes de uso frecuente","reading":"めしあがる・まいる・いたす・はいけん",
+      "functionEs":"Elige expresiones honoríficas para hablar de la acción de otra persona y formas humildes para referirse a la propia.",
+      "structure":"召し上がる honorifica 食べる／飲む; 参る es forma humilde de 行く／来る; 致す de する; 拝見 de 見る.","level":"N4",
+      "prerequisiteIds":["pat.n4.d07.honorific-verbs","pat.n4.d07.humble-verbs"],
+      "explanationEs":["La forma honorífica eleva la acción de la persona de quien se habla.","La forma humilde reduce la acción propia en relación con la otra persona.","La situación y la relación social determinan cuál forma corresponde."],
+      "contrastNoteEs":"No conviertas cada verbo a una forma honorífica por separado: aprende las expresiones establecidas y el referente que respetan.",
+      "examples":[
+        {"id":"ex.pat.n4.d12.respectful-forms.1","ja":"先生は会場でお茶を召し上がりました。","reading":"せんせいはかいじょうでおちゃをめしあがりました。","segments":["先生は会場でお茶を召し上がりました。"],"es":"El profesor tomó té en el recinto."},
+        {"id":"ex.pat.n4.d12.respectful-forms.2","ja":"あとで、こちらから連絡いたします。","reading":"あとで、こちらかられんらくいたします。","segments":["あとで、こちらから連絡いたします。"],"es":"Más tarde nos comunicaremos con usted."},
+        {"id":"ex.pat.n4.d12.respectful-forms.3","ja":"先生の作品を拝見しました。","reading":"せんせいのさくひんをはいけんしました。","segments":["先生の作品を拝見しました。"],"es":"Vi la obra del profesor."}
+      ],
+      "drills":[
+        {"id":"drill.pat.n4.d12.respectful-forms.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Quién tomó té?","stimulus":"先生は会場でお茶を召し上がりました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["El profesor."]},
+        {"id":"drill.pat.n4.d12.respectful-forms.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué hará quien habla más tarde?","stimulus":"あとで、こちらから連絡いたします。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Se comunicará con la otra persona.","Nos comunicaremos con usted."]},
+        {"id":"drill.pat.n4.d12.respectful-forms.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué forma humilde aparece en la última oración?","stimulus":"先生の作品を拝見しました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["拝見しました.","はいけんしました."]}
+      ],
+      "source":{"reference":"temario-02-n5-n4.md#N4-39","accessedAt":"2026-10-21","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Formas y relación de respeto pendientes de revisión lingüística humana."}
+    },
+    {
+      "id":"pat.n4.d12.courteous-service","lessonId":"batch.n4.d12.l05","editorialIds":["N4.39.5","N4.39.6","N4.40.3"],
+      "pattern":"Elección de registro en servicios y trabajo","reading":"お・ご・ていただく・てくださる",
+      "functionEs":"Adapta una petición, explicación o agradecimiento al trato y la distancia social de una interacción de servicio.",
+      "structure":"Usa los honoríficos establecidos por el verbo; お／ご + sustantivo y ていただく／てくださる presentan acciones con deferencia según quién da o recibe el favor.","level":"N4",
+      "prerequisiteIds":["pat.n4.d07.honorific-constructions","word.n4.d12.32"],
+      "explanationEs":["El personal puede usar expresiones honoríficas para atender a quien recibe el servicio.","Quien recibe ayuda puede agradecer la acción con ていただく.","La cortesía no exige una frase larga en cada turno; el registro se ajusta a la situación."],
+      "contrastNoteEs":"El trato cortés se distribuye entre interlocutores: observa quién ofrece, solicita o recibe cada acción.",
+      "examples":[
+        {"id":"ex.pat.n4.d12.courteous-service.1","ja":"係の者が会場をご案内します。","reading":"かかりのものがかいじょうをごあんないします。","segments":["係の者が会場をご案内します。"],"es":"El personal le guiará por el recinto."},
+        {"id":"ex.pat.n4.d12.courteous-service.2","ja":"丁寧に説明していただき、ありがとうございました。","reading":"ていねいにせつめいしていただき、ありがとうございました。","segments":["丁寧に説明していただき、ありがとうございました。"],"es":"Gracias por explicármelo con tanta cortesía."}
+      ],
+      "drills":[
+        {"id":"drill.pat.n4.d12.courteous-service.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué hará el personal?","stimulus":"係の者が会場をご案内します。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Guiará a las personas por el recinto.","Ofrecerá una guía del recinto."]},
+        {"id":"drill.pat.n4.d12.courteous-service.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Por qué da las gracias la persona?","stimulus":"丁寧に説明していただき、ありがとうございました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Por la explicación cortés.","Porque le explicaron con cortesía."]},
+        {"id":"drill.pat.n4.d12.courteous-service.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Quién recibió la explicación?","stimulus":"丁寧に説明していただき、ありがとうございました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["La persona que habla.","Quien da las gracias."]}
+      ],
+      "source":{"reference":"temario-02-n5-n4.md#N4-39","accessedAt":"2026-10-21","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Ejemplos y registro situacional pendientes de revisión humana."}
+    },
+    {
+      "id":"pat.n4.d12.integrated-functions","lessonId":"batch.n4.d12.l10","editorialIds":["N4.40.1","N4.40.2","N4.40.3","N4.40.4","N4.40.5","N4.40.6","N4.40.7"],
+      "pattern":"Integración: experiencias, razones, permisos y respuestas","reading":"そうです・ので・ても・てから",
+      "functionEs":"Integra narración, explicación, petición, permiso, comparación y respuesta en una situación cotidiana.",
+      "structure":"Selecciona las formas según la función discursiva: relato, razón, cita, secuencia, posibilidad, petición o deferencia.","level":"N4",
+      "prerequisiteIds":["pat.n4.d12.polite-request","pat.n4.d12.causative-permission","pat.n4.d12.respectful-forms","word.n4.d12.60"],
+      "explanationEs":["Identifica primero qué quiere conseguir cada persona.","Relaciona la petición con la respuesta y el resultado observado.","La integración recupera formas ya presentadas y no añade una nueva regla aislada."],
+      "contrastNoteEs":"Describe el sentido completo de la interacción; no conviertas cada forma respetuosa en una traducción literal independiente.",
+      "examples":[
+        {"id":"ex.pat.n4.d12.integrated-functions.1","ja":"会場の場所がわからなかったので、係の人に聞きました。","reading":"かいじょうのばしょがわからなかったので、かかりのひとにききました。","segments":["会場の場所がわからなかったので、","係の人に聞きました。"],"es":"Como no sabía dónde estaba el recinto, le pregunté al personal."},
+        {"id":"ex.pat.n4.d12.integrated-functions.2","ja":"写真を撮らせていただき、ありがとうございました。","reading":"しゃしんをとらせていただき、ありがとうございました。","segments":["写真を撮らせていただき、ありがとうございました。"],"es":"Gracias por permitirme tomar una foto."}
+      ],
+      "drills":[
+        {"id":"drill.pat.n4.d12.integrated-functions.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Por qué preguntó al personal?","stimulus":"会場の場所がわからなかったので、係の人に聞きました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Porque no sabía dónde estaba el recinto."]},
+        {"id":"drill.pat.n4.d12.integrated-functions.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué permiso recibió la persona?","stimulus":"写真を撮らせていただき、ありがとうございました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Le permitieron tomar una foto.","Pudo tomar una foto con permiso."]},
+        {"id":"drill.pat.n4.d12.integrated-functions.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué hizo antes de preguntar al personal?","stimulus":"会場の場所がわからなかったので、係の人に聞きました。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["No sabía dónde estaba el recinto.","Desconocía la ubicación del recinto."]}
+      ],
+      "source":{"reference":"temario-02-n5-n4.md#N4-40","accessedAt":"2026-10-21","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Integración y ejemplos pendientes de revisión lingüística y didáctica humana."}
+    },
+    {
+      "id":"pat.n4.d12.polite-listening","lessonId":"batch.n4.d12.l11","editorialIds":["N4.39.5","N4.39.6","N4.39.7","N4.40.3","N4.40.4"],
+      "pattern":"Escucha integrada: peticiones, permiso y atención","reading":"ていただけませんか・させていただけますか・いたします・めしあがる",
+      "functionEs":"Recupera por escrito quién formula una petición, qué permiso solicita y qué acción de atención se ofrece.",
+      "structure":"Escucha la interacción completa; identifica a quien habla, la acción solicitada o permitida y el resultado de la atención.","level":"N4",
+      "prerequisiteIds":["pat.n4.d12.respectful-forms","pat.n4.d12.courteous-service"],
+      "explanationEs":["Las expresiones de servicio sitúan a cada persona en una relación de cortesía.","Una petición y un permiso se reconocen por el verbo y por quién realizará la acción.","La respuesta se presenta en español después de oír el mensaje."],
+      "contrastNoteEs":"Cada ejemplo tiene un audioRef independiente; la transcripción no se muestra como pista durante la recuperación.",
+      "examples":[
+        {"id":"ex.pat.n4.d12.polite-listening.1","ja":"この書類を見せていただけませんか。","reading":"このしょるいをみせていただけませんか。","segments":["この書類を見せていただけませんか。"],"es":"¿Podría mostrarme este documento?","audioRef":"audio.n4.d12.example.pattern.polite-listening.1"},
+        {"id":"ex.pat.n4.d12.polite-listening.2","ja":"ここで写真を撮らせていただけますか。","reading":"ここでしゃしんをとらせていただけますか。","segments":["ここで写真を撮らせていただけますか。"],"es":"¿Me permite tomar una foto aquí?","audioRef":"audio.n4.d12.example.pattern.polite-listening.2"},
+        {"id":"ex.pat.n4.d12.polite-listening.3","ja":"係の者が会場までご案内いたします。","reading":"かかりのものがかいじょうまでごあんないいたします。","segments":["係の者が会場までご案内いたします。"],"es":"El personal le acompañará hasta el recinto.","audioRef":"audio.n4.d12.example.pattern.polite-listening.3"},
+        {"id":"ex.pat.n4.d12.polite-listening.4","ja":"先生はもうお茶を召し上がりました。","reading":"せんせいはもうおちゃをめしあがりました。","segments":["先生はもうお茶を召し上がりました。"],"es":"El profesor ya tomó té.","audioRef":"audio.n4.d12.example.pattern.polite-listening.4"}
+      ],
+      "drills":[
+        {"id":"drill.pat.n4.d12.polite-listening.guided","mode":"guided","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué le pide al interlocutor en la primera frase?","stimulus":"この書類を見せていただけませんか。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Que le muestre el documento."]},
+        {"id":"drill.pat.n4.d12.polite-listening.independent.1","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Qué permiso solicita la segunda persona?","stimulus":"ここで写真を撮らせていただけますか。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Tomar una foto allí.","Que le permitan tomar una foto."]},
+        {"id":"drill.pat.n4.d12.polite-listening.independent.2","mode":"independent","kind":"short-answer","modality":"written-production","dimension":"written-structure-retrieval","prompt":"¿Hasta dónde acompañará el personal?","stimulus":"係の者が会場までご案内いたします。","responseSpec":{"language":"es","system":"free-text","input":"keyboard"},"acceptedAnswers":["Hasta el recinto.","Acompañará a la persona hasta el recinto."]}
+      ],
+      "source":{"reference":"temario-02-n5-n4.md#N4-39","accessedAt":"2026-10-21","author":"Shirube"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Ejemplos de audio y reconocimiento de registro pendientes de revisión humana."}
+    }
+  ]
+}
