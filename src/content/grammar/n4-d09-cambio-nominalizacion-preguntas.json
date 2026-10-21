@@ -404,7 +404,7 @@
             "旅行の前に",
             "窓を閉めておきます。"
           ],
-          "es": "Dejaré la ventana abierta de antemano."
+          "es": "Dejaré la ventana cerrada antes del viaje."
         },
         {
           "id": "ex.pat.n4.d09.result-and-preparation.3",
@@ -672,15 +672,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe una pregunta con かどうか en japonés.",
-          "stimulus": "明日雨が降る / 知っているか",
+          "prompt": "Di que no sabes si mañana lloverá.",
+          "stimulus": "明日雨が降る / 分からない",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "あしたあめがふるかどうかしっていますか"
+            "あしたあめがふるかどうかわかりません"
           ]
         },
         {
@@ -689,15 +689,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe una pregunta indirecta en japonés.",
-          "stimulus": "明日雨が降る / 知っているか",
+          "prompt": "Pregunta a qué hora sale tu amigo, de forma indirecta.",
+          "stimulus": "友達 / 何時に出る / 知っているか",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "あしたあめがふるかどうかしっていますか"
+            "ともだちがなんじにでるかしっていますか"
           ]
         }
       ],

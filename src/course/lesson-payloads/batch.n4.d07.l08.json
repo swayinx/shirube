@@ -47,7 +47,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d09.tegami",
+      "id": "word.n4.d07.52",
       "form": "手紙",
       "reading": "てがみ",
       "meaning": "carta",
@@ -57,8 +57,8 @@
       "forms": [
         "てがみ"
       ],
-      "context": "Uso cotidiano en acciones, estudio, peticiones y espacios compartidos.",
-      "source": "JMdict:1327720 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: carta.",
+      "source": "Candidato N4 JMdict NG/OpenJLPT #1327720; etiquetas ichi1,news1,nf03; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -401,6 +401,135 @@
       "stimulus": "朝から具合が悪いので、病院に行きます。",
       "acceptedAnswers": [
         "ぐあい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.52.meaning.guided",
+      "itemId": "word.n4.d07.52",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d07.52.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 手紙 y escribe su significado.",
+      "stimulus": "手紙",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.52.meaning.isolated",
+      "itemId": "word.n4.d07.52",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.52.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 手紙.",
+      "stimulus": "手紙",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.52.meaning.context",
+      "itemId": "word.n4.d07.52",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.52.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "遠くに住む祖母へ、誕生日の手紙を書きました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.52.form.gloss",
+      "itemId": "word.n4.d07.52",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.52.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "carta",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.52.form.context",
+      "itemId": "word.n4.d07.52",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.52.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "遠くに住む祖母へ、誕生日の手紙を書きました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.52.reading.guided",
+      "itemId": "word.n4.d07.52",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d07.52.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "手紙",
+      "acceptedAnswers": [
+        "てがみ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.52.reading.isolated",
+      "itemId": "word.n4.d07.52",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.52.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "手紙",
+      "acceptedAnswers": [
+        "てがみ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.52.reading.context",
+      "itemId": "word.n4.d07.52",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.52.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "遠くに住む祖母へ、誕生日の手紙を書きました。",
+      "acceptedAnswers": [
+        "てがみ"
       ],
       "payloadLoading": "deferred"
     },
@@ -1103,6 +1232,102 @@
       }
     },
     {
+      "id": "obj.word.n4.d07.52.lexical-meaning-retrieval",
+      "itemId": "word.n4.d07.52",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n4.d07.52."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n4.d07.52."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n4.d07.52."
+        },
+        {
+          "objectiveId": "obj.word.n5.d09.tegami.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d09.tegami antes de word.n4.d07.52."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d07.52.written-form-production",
+      "itemId": "word.n4.d07.52",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d07.52.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 手紙 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d07.52.kana-structure-retrieval",
+      "itemId": "word.n4.d07.52",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.te.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.te antes de word.n4.d07.52."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de word.n4.d07.52."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n4.d07.52."
+        },
+        {
+          "objectiveId": "obj.word.n5.d09.tegami.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d09.tegami antes de word.n4.d07.52."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d07.53.lexical-meaning-retrieval",
       "itemId": "word.n4.d07.53",
       "unitId": "ud.n4.d07.servicios-trato",
@@ -1560,7 +1785,7 @@
         "itemIds": [
           "word.n4.d07.50",
           "word.n4.d07.51",
-          "word.n5.d09.tegami",
+          "word.n4.d07.52",
           "word.n4.d07.53"
         ],
         "introducedObjectiveIds": [
@@ -1570,6 +1795,9 @@
           "obj.word.n4.d07.51.lexical-meaning-retrieval",
           "obj.word.n4.d07.51.written-form-production",
           "obj.word.n4.d07.51.kana-structure-retrieval",
+          "obj.word.n4.d07.52.lexical-meaning-retrieval",
+          "obj.word.n4.d07.52.written-form-production",
+          "obj.word.n4.d07.52.kana-structure-retrieval",
           "obj.word.n4.d07.53.lexical-meaning-retrieval",
           "obj.word.n4.d07.53.written-form-production",
           "obj.word.n4.d07.53.kana-structure-retrieval"
@@ -1597,7 +1825,7 @@
           },
           {
             "id": "ex.word.n4.d07.52.1",
-            "itemId": "word.n5.d09.tegami",
+            "itemId": "word.n4.d07.52",
             "context": "遠くに住む祖母へ、誕生日の手紙を書きました。",
             "note": "Le escribí una carta de cumpleaños a mi abuela, que vive lejos.",
             "segments": [

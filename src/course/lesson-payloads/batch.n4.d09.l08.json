@@ -47,7 +47,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d04.kanashii",
+      "id": "word.n4.d09.52",
       "form": "悲しい",
       "reading": "かなしい",
       "meaning": "triste",
@@ -57,8 +57,8 @@
       "forms": [
         "かなしい"
       ],
-      "context": "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
-      "source": "JMdict:1483190 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Uso cotidiano: triste.",
+      "source": "Candidato N4 JMdict NG/OpenJLPT #1483190; etiquetas ichi1, news2, nf35; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -401,6 +401,135 @@
       "stimulus": "友達が帰って寂しくなりました。",
       "acceptedAnswers": [
         "さびしい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.52.meaning.guided",
+      "itemId": "word.n4.d09.52",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d09.52.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 悲しい y escribe su significado.",
+      "stimulus": "悲しい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.52.meaning.isolated",
+      "itemId": "word.n4.d09.52",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.52.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 悲しい.",
+      "stimulus": "悲しい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.52.meaning.context",
+      "itemId": "word.n4.d09.52",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.52.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "その話を聞いて悲しくなりました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.52.form.gloss",
+      "itemId": "word.n4.d09.52",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.52.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "triste",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.52.form.context",
+      "itemId": "word.n4.d09.52",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.52.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "その話を聞いて悲しくなりました。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.52.reading.guided",
+      "itemId": "word.n4.d09.52",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d09.52.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "悲しい",
+      "acceptedAnswers": [
+        "かなしい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.52.reading.isolated",
+      "itemId": "word.n4.d09.52",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.52.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "悲しい",
+      "acceptedAnswers": [
+        "かなしい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d09.52.reading.context",
+      "itemId": "word.n4.d09.52",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d09.52.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "その話を聞いて悲しくなりました。",
+      "acceptedAnswers": [
+        "かなしい"
       ],
       "payloadLoading": "deferred"
     },
@@ -1115,6 +1244,114 @@
       }
     },
     {
+      "id": "obj.word.n4.d09.52.lexical-meaning-retrieval",
+      "itemId": "word.n4.d09.52",
+      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d09.52."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n4.d09.52."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d09.52."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d09.52."
+        },
+        {
+          "objectiveId": "obj.word.n5.d04.kanashii.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d04.kanashii antes de word.n4.d09.52."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d09.52.written-form-production",
+      "itemId": "word.n4.d09.52",
+      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d09.52.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 悲しい antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d09.52.kana-structure-retrieval",
+      "itemId": "word.n4.d09.52",
+      "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n4.d09.52."
+        },
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n4.d09.52."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n4.d09.52."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d09.52."
+        },
+        {
+          "objectiveId": "obj.word.n5.d04.kanashii.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d04.kanashii antes de word.n4.d09.52."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d09.53.lexical-meaning-retrieval",
       "itemId": "word.n4.d09.53",
       "unitId": "ud.n4.d09-cambio-nominalizacion-preguntas",
@@ -1548,7 +1785,7 @@
         "itemIds": [
           "word.n4.d09.50",
           "word.n4.d09.51",
-          "word.n5.d04.kanashii",
+          "word.n4.d09.52",
           "word.n4.d09.53"
         ],
         "introducedObjectiveIds": [
@@ -1558,6 +1795,9 @@
           "obj.word.n4.d09.51.lexical-meaning-retrieval",
           "obj.word.n4.d09.51.written-form-production",
           "obj.word.n4.d09.51.kana-structure-retrieval",
+          "obj.word.n4.d09.52.lexical-meaning-retrieval",
+          "obj.word.n4.d09.52.written-form-production",
+          "obj.word.n4.d09.52.kana-structure-retrieval",
           "obj.word.n4.d09.53.lexical-meaning-retrieval",
           "obj.word.n4.d09.53.written-form-production",
           "obj.word.n4.d09.53.kana-structure-retrieval"
@@ -1586,7 +1826,7 @@
           },
           {
             "id": "ex.word.n4.d09.52.1",
-            "itemId": "word.n5.d04.kanashii",
+            "itemId": "word.n4.d09.52",
             "context": "その話を聞いて悲しくなりました。",
             "note": "Me puse triste al oír esa historia.",
             "segments": [

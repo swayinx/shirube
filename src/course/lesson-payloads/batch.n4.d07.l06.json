@@ -46,7 +46,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d04.fuben",
+      "id": "word.n4.d07.38",
       "form": "不便",
       "reading": "ふべん",
       "meaning": "poco práctico; incómodo",
@@ -57,8 +57,8 @@
       "forms": [
         "ふべん"
       ],
-      "context": "Adjetivo な de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
-      "source": "JMdict:1494860 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Uso cotidiano en atención, comunidad, salud, vivienda, trabajo o movilidad: poco práctico; incómodo.",
+      "source": "Candidato N4 JMdict NG/OpenJLPT #1494860; etiquetas ichi1,news1,nf22; selección con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -414,6 +414,135 @@
       "stimulus": "予約の時間に必ず来てください。",
       "acceptedAnswers": [
         "かならず"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.38.meaning.guided",
+      "itemId": "word.n4.d07.38",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d07.38.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 不便 y escribe su significado.",
+      "stimulus": "不便",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.38.meaning.isolated",
+      "itemId": "word.n4.d07.38",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.38.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 不便.",
+      "stimulus": "不便",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.38.meaning.context",
+      "itemId": "word.n4.d07.38",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.38.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
+      "stimulus": "駅から遠くて少し不便です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.38.form.gloss",
+      "itemId": "word.n4.d07.38",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.38.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "poco práctico; incómodo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.38.form.context",
+      "itemId": "word.n4.d07.38",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.38.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
+      "stimulus": "駅から遠くて少し不便です。",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.38.reading.guided",
+      "itemId": "word.n4.d07.38",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d07.38.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "不便",
+      "acceptedAnswers": [
+        "ふべん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.38.reading.isolated",
+      "itemId": "word.n4.d07.38",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.38.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "不便",
+      "acceptedAnswers": [
+        "ふべん"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.38.reading.context",
+      "itemId": "word.n4.d07.38",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d07.38.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "駅から遠くて少し不便です。",
+      "acceptedAnswers": [
+        "ふべん"
       ],
       "payloadLoading": "deferred"
     },
@@ -1206,6 +1335,102 @@
       }
     },
     {
+      "id": "obj.word.n4.d07.38.lexical-meaning-retrieval",
+      "itemId": "word.n4.d07.38",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.fu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.fu antes de word.n4.d07.38."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.be antes de word.n4.d07.38."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d07.38."
+        },
+        {
+          "objectiveId": "obj.word.n5.d04.fuben.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d04.fuben antes de word.n4.d07.38."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d07.38.written-form-production",
+      "itemId": "word.n4.d07.38",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n4.d07.38.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 不便 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n4.d07.38.kana-structure-retrieval",
+      "itemId": "word.n4.d07.38",
+      "unitId": "ud.n4.d07.servicios-trato",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.fu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.fu antes de word.n4.d07.38."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.be antes de word.n4.d07.38."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n4.d07.38."
+        },
+        {
+          "objectiveId": "obj.word.n5.d04.fuben.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d04.fuben antes de word.n4.d07.38."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d07.39.lexical-meaning-retrieval",
       "itemId": "word.n4.d07.39",
       "unitId": "ud.n4.d07.servicios-trato",
@@ -1668,7 +1893,7 @@
         "itemIds": [
           "word.n4.d07.36",
           "word.n4.d07.37",
-          "word.n5.d04.fuben",
+          "word.n4.d07.38",
           "word.n4.d07.39"
         ],
         "introducedObjectiveIds": [
@@ -1678,6 +1903,9 @@
           "obj.word.n4.d07.37.lexical-meaning-retrieval",
           "obj.word.n4.d07.37.written-form-production",
           "obj.word.n4.d07.37.kana-structure-retrieval",
+          "obj.word.n4.d07.38.lexical-meaning-retrieval",
+          "obj.word.n4.d07.38.written-form-production",
+          "obj.word.n4.d07.38.kana-structure-retrieval",
           "obj.word.n4.d07.39.lexical-meaning-retrieval",
           "obj.word.n4.d07.39.written-form-production",
           "obj.word.n4.d07.39.kana-structure-retrieval"
@@ -1703,7 +1931,7 @@
           },
           {
             "id": "ex.word.n4.d07.38.1",
-            "itemId": "word.n5.d04.fuben",
+            "itemId": "word.n4.d07.38",
             "context": "駅から遠くて少し不便です。",
             "note": "Queda lejos de la estación y es poco práctico.",
             "segments": [
