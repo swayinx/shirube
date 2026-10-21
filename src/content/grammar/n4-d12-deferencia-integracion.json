@@ -242,12 +242,14 @@
       "examples": [
         {
           "id": "ex.pat.n4.d12.permission-received.1",
-          "ja": "先生が私に絵を見させてくれました。",
-          "reading": "せんせいがわたしにえをみさせてくれました。",
+          "ja": "先生は私に作品を調べさせてくださいました。",
+          "reading": "せんせいはわたしにさくひんをしらべさせてくださいました。",
           "segments": [
-            "先生が私に絵を見させてくれました。"
+            "先生は私に",
+            "作品を",
+            "調べさせてくださいました。"
           ],
-          "es": "El profesor me permitió ver el dibujo."
+          "es": "El profesor me permitió examinar la obra."
         },
         {
           "id": "ex.pat.n4.d12.permission-received.2",
@@ -266,15 +268,15 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Escribe que el profesor te permitió mirar el cuadro usando ～させてくれました.",
-          "stimulus": "先生が私に絵を見させてくれる（過去）",
+          "prompt": "Escribe que el profesor te permitió examinar la obra usando ～させてくださいました.",
+          "stimulus": "先生は私に作品を調べさせてくださる（過去・丁寧）",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "せんせいがわたしにえをみさせてくれました"
+            "せんせいはわたしにさくひんをしらべさせてくださいました"
           ]
         },
         {
@@ -301,7 +303,7 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Escribe que el personal te permitió tomar una foto usando ～させてくれました.",
-          "stimulus": "係の人がここで写真を撮る / させてくれた（過去）",
+          "stimulus": "係の人がここで写真を撮る / させてくれる（過去・丁寧）",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",

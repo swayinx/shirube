@@ -27,7 +27,7 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d10.16",
+      "id": "word.n5.d11.konya",
       "form": "今夜",
       "reading": "こんや",
       "meaning": "esta noche",
@@ -37,8 +37,8 @@
       "forms": [
         "こんや"
       ],
-      "context": "Referencia a la noche del día actual.",
-      "source": "Candidato N4 OpenJLPT v0.3.0/JMdict NG #1289520; etiquetas ichi1, news1, nf18; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "Léxico para acordar planes, responder invitaciones y explicar decisiones; N5 indica ubicación curricular de Shirube, no una lista oficial JLPT.",
+      "source": "JMdict:1289520 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -288,135 +288,6 @@
       "stimulus": "今度会うときに、写真を見せます。",
       "acceptedAnswers": [
         "こんど"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d10.16.meaning.guided",
-      "itemId": "word.n4.d10.16",
-      "kind": "meaning",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d10.16.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 今夜 y escribe su significado.",
-      "stimulus": "今夜",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d10.16.meaning.isolated",
-      "itemId": "word.n4.d10.16",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d10.16.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de 今夜.",
-      "stimulus": "今夜",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d10.16.meaning.context",
-      "itemId": "word.n4.d10.16",
-      "kind": "meaning",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d10.16.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe el significado de la palabra objetivo en esta oración.",
-      "stimulus": "今夜は友達と映画を見ます。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d10.16.form.gloss",
-      "itemId": "word.n4.d10.16",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d10.16.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "esta noche",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d10.16.form.context",
-      "itemId": "word.n4.d10.16",
-      "kind": "writing",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d10.16.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa de la palabra destacada en el contexto.",
-      "stimulus": "今夜は友達と映画を見ます。",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d10.16.reading.guided",
-      "itemId": "word.n4.d10.16",
-      "kind": "short-answer",
-      "mode": "guided",
-      "objectiveId": "obj.word.n4.d10.16.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "今夜",
-      "acceptedAnswers": [
-        "こんや"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d10.16.reading.isolated",
-      "itemId": "word.n4.d10.16",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d10.16.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "今夜",
-      "acceptedAnswers": [
-        "こんや"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "content.word.n4.d10.16.reading.context",
-      "itemId": "word.n4.d10.16",
-      "kind": "short-answer",
-      "mode": "independent",
-      "objectiveId": "obj.word.n4.d10.16.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "今夜は友達と映画を見ます。",
-      "acceptedAnswers": [
-        "こんや"
       ],
       "payloadLoading": "deferred"
     },
@@ -1076,10 +947,11 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Di que estudiaste durante el descanso y buscaste el diccionario en ese intervalo; usa 間 y 間に.",
-      "stimulus": "休みの間 / 勉強する ; その間に / 辞典を探す（過去）",
+      "prompt": "Di que estudiaste durante el descanso; usa 間.",
+      "stimulus": "休みの間 / 図書館で勉強する（過去）",
       "acceptedAnswers": [
-        "やすみのあいだはべんきょうしてそのあいだにじてんをさがしました"
+        "やすみのあいだとしょかんでべんきょうしました",
+        "やすみのあいだはとしょかんでべんきょうしました"
       ],
       "payloadLoading": "deferred"
     },
@@ -1113,9 +985,9 @@
         "input": "keyboard"
       },
       "prompt": "Di que volviste a casa antes de que oscureciera; usa うちに.",
-      "stimulus": "暗くならない / うちに / 家へ帰る（ます）",
+      "stimulus": "暗くならない / うちに / 家へ帰る（過去・丁寧）",
       "acceptedAnswers": [
-        "くらくならないうちにいえへかえります"
+        "くらくならないうちにいえへかえりました"
       ],
       "payloadLoading": "deferred"
     }
@@ -1210,102 +1082,6 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar word.n5.d11.kondo antes de word.n4.d10.15."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d10.16.lexical-meaning-retrieval",
-      "itemId": "word.n4.d10.16",
-      "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ko.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ko antes de word.n4.d10.16."
-        },
-        {
-          "objectiveId": "obj.kana.n.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.n antes de word.n4.d10.16."
-        },
-        {
-          "objectiveId": "obj.kana.ya.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ya antes de word.n4.d10.16."
-        },
-        {
-          "objectiveId": "obj.word.n5.d11.konya.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d11.konya antes de word.n4.d10.16."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d10.16.written-form-production",
-      "itemId": "word.n4.d10.16",
-      "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d10.16.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 今夜 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d10.16.kana-structure-retrieval",
-      "itemId": "word.n4.d10.16",
-      "unitId": "ud.n4.d10-proposito-evidencia-tiempo-conectores",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ko.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ko antes de word.n4.d10.16."
-        },
-        {
-          "objectiveId": "obj.kana.n.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.n antes de word.n4.d10.16."
-        },
-        {
-          "objectiveId": "obj.kana.ya.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ya antes de word.n4.d10.16."
-        },
-        {
-          "objectiveId": "obj.word.n5.d11.konya.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d11.konya antes de word.n4.d10.16."
         }
       ],
       "review": {
@@ -1832,10 +1608,10 @@
           "reason": "Presentar word.n4.d10.15 antes de pat.n4.d10.relative-time."
         },
         {
-          "objectiveId": "obj.word.n4.d10.16.lexical-meaning-retrieval",
+          "objectiveId": "obj.word.n5.d11.konya.lexical-meaning-retrieval",
           "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n4.d10.16 antes de pat.n4.d10.relative-time."
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d11.konya antes de pat.n4.d10.relative-time."
         },
         {
           "objectiveId": "obj.word.n4.d10.19.lexical-meaning-retrieval",
@@ -1848,6 +1624,12 @@
           "modality": "reading",
           "relation": "introduced",
           "reason": "Presentar word.n4.d10.20 antes de pat.n4.d10.relative-time."
+        },
+        {
+          "objectiveId": "obj.word.n5.d06.mainichi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.mainichi antes de pat.n4.d10.relative-time."
         }
       ],
       "review": {
@@ -1901,7 +1683,7 @@
         ],
         "itemIds": [
           "word.n4.d10.15",
-          "word.n4.d10.16",
+          "word.n5.d11.konya",
           "word.n4.d10.17",
           "word.n4.d10.18"
         ],
@@ -1909,9 +1691,6 @@
           "obj.word.n4.d10.15.lexical-meaning-retrieval",
           "obj.word.n4.d10.15.written-form-production",
           "obj.word.n4.d10.15.kana-structure-retrieval",
-          "obj.word.n4.d10.16.lexical-meaning-retrieval",
-          "obj.word.n4.d10.16.written-form-production",
-          "obj.word.n4.d10.16.kana-structure-retrieval",
           "obj.word.n4.d10.17.lexical-meaning-retrieval",
           "obj.word.n4.d10.17.written-form-production",
           "obj.word.n4.d10.17.kana-structure-retrieval",
@@ -1932,7 +1711,7 @@
           },
           {
             "id": "ex.word.n4.d10.16.1",
-            "itemId": "word.n4.d10.16",
+            "itemId": "word.n5.d11.konya",
             "context": "今夜は友達と映画を見ます。",
             "note": "Esta noche veré una película con una amistad.",
             "segments": [
@@ -2055,6 +1834,27 @@
             "segments": [
               "昼休みの間に、",
               "辞典を探しました。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d10.relative-time.3",
+            "itemId": "pat.n4.d10.relative-time",
+            "context": "休みの間、毎日図書館で勉強しました。",
+            "note": "Durante las vacaciones, estudié cada día en la biblioteca.",
+            "segments": [
+              "休みの間、",
+              "毎日",
+              "図書館で勉強しました。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d10.relative-time.4",
+            "itemId": "pat.n4.d10.relative-time",
+            "context": "暗くならないうちに、家へ帰りました。",
+            "note": "Volví a casa antes de que oscureciera.",
+            "segments": [
+              "暗くならないうちに、",
+              "家へ帰りました。"
             ]
           }
         ]

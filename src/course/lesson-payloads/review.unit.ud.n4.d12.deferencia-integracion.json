@@ -458,31 +458,15 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n4.d12.24",
-      "form": "高校生",
-      "reading": "こうこうせい",
-      "meaning": "estudiante de secundaria superior",
-      "meanings": [
-        "estudiante de secundaria superior"
-      ],
-      "forms": [
-        "こうこうせい"
-      ],
-      "context": "Estudiante que cursa los años de educación secundaria superior.",
-      "source": "Candidato N4 OpenJLPT v0.3.0/JMdict NG #1283510; etiquetas ichi1, news1, nf03; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
-      "review": {
-        "status": "draft",
-        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
-      },
-      "payloadLoading": "deferred"
-    },
-    {
       "id": "word.n4.d12.25",
       "form": "高等学校",
       "reading": "こうとうがっこう",
       "meaning": "escuela secundaria superior",
       "meanings": [
-        "escuela secundaria superior"
+        "escuela secundaria superior",
+        "secundaria superior",
+        "bachillerato",
+        "preparatoria"
       ],
       "forms": [
         "こうとうがっこう"
@@ -1012,25 +996,6 @@
       ],
       "context": "Llegar un líquido al punto en que burbujea por el calor.",
       "source": "Candidato N4 OpenJLPT v0.3.0/JMdict NG #1606680; etiquetas ichi1; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
-      "review": {
-        "status": "draft",
-        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
-      },
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "word.n4.d12.52",
-      "form": "米",
-      "reading": "こめ",
-      "meaning": "arroz crudo",
-      "meanings": [
-        "arroz crudo"
-      ],
-      "forms": [
-        "こめ"
-      ],
-      "context": "Grano de arroz antes de cocinarse.",
-      "source": "Candidato N4 OpenJLPT v0.3.0/JMdict NG #1508750; etiquetas ichi1; seleccionado con scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -2435,54 +2400,6 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "review.obj.word.n4.d12.24.lexical-meaning-retrieval",
-      "itemId": "word.n4.d12.24",
-      "kind": "meaning",
-      "mode": "review",
-      "objectiveId": "obj.word.n4.d12.24.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 高校生 y escribe su significado.",
-      "stimulus": "高校生",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "review.obj.word.n4.d12.24.written-form-production",
-      "itemId": "word.n4.d12.24",
-      "kind": "writing",
-      "mode": "review",
-      "objectiveId": "obj.word.n4.d12.24.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "estudiante de secundaria superior",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "review.obj.word.n4.d12.24.kana-structure-retrieval",
-      "itemId": "word.n4.d12.24",
-      "kind": "short-answer",
-      "mode": "review",
-      "objectiveId": "obj.word.n4.d12.24.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "高校生",
-      "acceptedAnswers": [
-        "こうこうせい"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
       "id": "review.obj.word.n4.d12.25.lexical-meaning-retrieval",
       "itemId": "word.n4.d12.25",
       "kind": "meaning",
@@ -3779,54 +3696,6 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "review.obj.word.n4.d12.52.lexical-meaning-retrieval",
-      "itemId": "word.n4.d12.52",
-      "kind": "meaning",
-      "mode": "review",
-      "objectiveId": "obj.word.n4.d12.52.lexical-meaning-retrieval",
-      "responseSpec": {
-        "language": "es",
-        "system": "free-text",
-        "input": "keyboard"
-      },
-      "prompt": "Observa 米 y escribe su significado.",
-      "stimulus": "米",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "review.obj.word.n4.d12.52.written-form-production",
-      "itemId": "word.n4.d12.52",
-      "kind": "writing",
-      "mode": "review",
-      "objectiveId": "obj.word.n4.d12.52.written-form-production",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "arroz crudo",
-      "payloadLoading": "deferred"
-    },
-    {
-      "id": "review.obj.word.n4.d12.52.kana-structure-retrieval",
-      "itemId": "word.n4.d12.52",
-      "kind": "short-answer",
-      "mode": "review",
-      "objectiveId": "obj.word.n4.d12.52.kana-structure-retrieval",
-      "responseSpec": {
-        "language": "ja",
-        "system": "hiragana",
-        "input": "keyboard"
-      },
-      "prompt": "Escribe en hiragana la lectura de la palabra.",
-      "stimulus": "米",
-      "acceptedAnswers": [
-        "こめ"
-      ],
-      "payloadLoading": "deferred"
-    },
-    {
       "id": "review.obj.word.n4.d12.53.lexical-meaning-retrieval",
       "itemId": "word.n4.d12.53",
       "kind": "meaning",
@@ -4353,10 +4222,10 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe que el profesor te permitió mirar el cuadro usando ～させてくれました.",
-      "stimulus": "先生が私に絵を見させてくれる（過去）",
+      "prompt": "Escribe que el profesor te permitió examinar la obra usando ～させてくださいました.",
+      "stimulus": "先生は私に作品を調べさせてくださる（過去・丁寧）",
       "acceptedAnswers": [
-        "せんせいがわたしにえをみさせてくれました"
+        "せんせいはわたしにさくひんをしらべさせてくださいました"
       ],
       "payloadLoading": "deferred"
     },
@@ -6443,114 +6312,6 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar word.n5.d10.koukou antes de word.n4.d12.23."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d12.24.lexical-meaning-retrieval",
-      "itemId": "word.n4.d12.24",
-      "unitId": "ud.n4.d12.deferencia-integracion",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ko.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ko antes de word.n4.d12.24."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d12.24."
-        },
-        {
-          "objectiveId": "obj.kana.se.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.se antes de word.n4.d12.24."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de word.n4.d12.24."
-        },
-        {
-          "objectiveId": "obj.word.n5.d10.koukousei.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d10.koukousei antes de word.n4.d12.24."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d12.24.written-form-production",
-      "itemId": "word.n4.d12.24",
-      "unitId": "ud.n4.d12.deferencia-integracion",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d12.24.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 高校生 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d12.24.kana-structure-retrieval",
-      "itemId": "word.n4.d12.24",
-      "unitId": "ud.n4.d12.deferencia-integracion",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ko.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ko antes de word.n4.d12.24."
-        },
-        {
-          "objectiveId": "obj.kana.u.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d12.24."
-        },
-        {
-          "objectiveId": "obj.kana.se.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.se antes de word.n4.d12.24."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de word.n4.d12.24."
-        },
-        {
-          "objectiveId": "obj.word.n5.d10.koukousei.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d10.koukousei antes de word.n4.d12.24."
         }
       ],
       "review": {
@@ -9107,90 +8868,6 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ku antes de word.n4.d12.51."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d12.52.lexical-meaning-retrieval",
-      "itemId": "word.n4.d12.52",
-      "unitId": "ud.n4.d12.deferencia-integracion",
-      "modality": "reading",
-      "dimension": "lexical-meaning-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ko.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ko antes de word.n4.d12.52."
-        },
-        {
-          "objectiveId": "obj.kana.me.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.me antes de word.n4.d12.52."
-        },
-        {
-          "objectiveId": "obj.word.n5.d05.kome.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d05.kome antes de word.n4.d12.52."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d12.52.written-form-production",
-      "itemId": "word.n4.d12.52",
-      "unitId": "ud.n4.d12.deferencia-integracion",
-      "modality": "written-production",
-      "dimension": "written-form-production",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.word.n4.d12.52.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar el significado de 米 antes de pedir su forma."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.word.n4.d12.52.kana-structure-retrieval",
-      "itemId": "word.n4.d12.52",
-      "unitId": "ud.n4.d12.deferencia-integracion",
-      "modality": "reading",
-      "dimension": "kana-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.ko.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ko antes de word.n4.d12.52."
-        },
-        {
-          "objectiveId": "obj.kana.me.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.me antes de word.n4.d12.52."
-        },
-        {
-          "objectiveId": "obj.word.n5.d05.kome.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d05.kome antes de word.n4.d12.52."
         }
       ],
       "review": {

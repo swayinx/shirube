@@ -363,9 +363,10 @@
       "level": "N4",
       "prerequisiteIds": [
         "word.n4.d10.15",
-        "word.n4.d10.16",
+        "word.n5.d11.konya",
         "word.n4.d10.19",
-        "word.n4.d10.20"
+        "word.n4.d10.20",
+        "word.n5.d06.mainichi"
       ],
       "explanationEs": [
         "La forma verbal antes de とき ayuda a ubicar la acción respecto del momento de referencia.",
@@ -393,6 +394,27 @@
             "辞典を探しました。"
           ],
           "es": "Busqué el diccionario durante el descanso del mediodía."
+        },
+        {
+          "id": "ex.pat.n4.d10.relative-time.3",
+          "ja": "休みの間、毎日図書館で勉強しました。",
+          "reading": "やすみのあいだ、まいにちとしょかんでべんきょうしました。",
+          "segments": [
+            "休みの間、",
+            "毎日",
+            "図書館で勉強しました。"
+          ],
+          "es": "Durante las vacaciones, estudié cada día en la biblioteca."
+        },
+        {
+          "id": "ex.pat.n4.d10.relative-time.4",
+          "ja": "暗くならないうちに、家へ帰りました。",
+          "reading": "くらくならないうちに、いえへかえりました。",
+          "segments": [
+            "暗くならないうちに、",
+            "家へ帰りました。"
+          ],
+          "es": "Volví a casa antes de que oscureciera."
         }
       ],
       "drills": [
@@ -402,15 +424,16 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Di que estudiaste durante el descanso y buscaste el diccionario en ese intervalo; usa 間 y 間に.",
-          "stimulus": "休みの間 / 勉強する ; その間に / 辞典を探す（過去）",
+          "prompt": "Di que estudiaste durante el descanso; usa 間.",
+          "stimulus": "休みの間 / 図書館で勉強する（過去）",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "やすみのあいだはべんきょうしてそのあいだにじてんをさがしました"
+            "やすみのあいだとしょかんでべんきょうしました",
+            "やすみのあいだはとしょかんでべんきょうしました"
           ]
         },
         {
@@ -437,14 +460,14 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Di que volviste a casa antes de que oscureciera; usa うちに.",
-          "stimulus": "暗くならない / うちに / 家へ帰る（ます）",
+          "stimulus": "暗くならない / うちに / 家へ帰る（過去・丁寧）",
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "くらくならないうちにいえへかえります"
+            "くらくならないうちにいえへかえりました"
           ]
         }
       ],
