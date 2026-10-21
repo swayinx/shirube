@@ -1,0 +1,330 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d06.l10",
+  "lessonContent": {
+    "intro": "Identifica quién actúa, quién recibe la acción y qué norma o instrucción se comunica.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d06.integrated-reading",
+      "form": "voz + agente + instrucción citada",
+      "reading": "うけみ しえき しゅご めいれい",
+      "meaning": "Integra avisos y relatos para distinguir quién realiza, recibe o cita una acción.",
+      "context": "Identifica sujeto, agente y fuente de la instrucción; separa acción impuesta, permiso y prohibición.",
+      "source": "temario-02-n5-n4.md#N4-17",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d06.integrated-reading.guided",
+      "itemId": "pat.n4.d06.integrated-reading",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d06.integrated-reading.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe quién hizo que el estudiante leyera.",
+      "stimulus": "せんせい / がくせい / ほんをよむ",
+      "acceptedAnswers": [
+        "せんせいはがくせいにほんをよませました"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d06.integrated-reading.independent.1",
+      "itemId": "pat.n4.d06.integrated-reading",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d06.integrated-reading.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Reporta la instrucción de no entrar que dio el encargado.",
+      "stimulus": "かかりいん / ここに入らないでください",
+      "acceptedAnswers": [
+        "かかりいんはここにはいらないでくださいといいました"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d06.integrated-reading.independent.2",
+      "itemId": "pat.n4.d06.integrated-reading",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d06.integrated-reading.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Distingue quién recibe la acción en la oración pasiva.",
+      "stimulus": "わたしは部長に呼ばれました",
+      "acceptedAnswers": [
+        "わたし"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d06.closed-route.1",
+      "itemId": "pat.n4.d06.integrated-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d06.integrated-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Por qué no se puede pasar por la vía?",
+      "stimulus": "こうじのため、このみちはつうこうどめです。しゃどうには、しるしがあるまで入らないでください。かかりいんは、ひろばでまってくださいと言いました。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "こうじをしているからです。",
+      "selfCheckCriteria": [
+        "Relaciona el cierre con las obras.",
+        "Indica que la vía está cerrada.",
+        "No presenta el cierre como permanente."
+      ],
+      "textRef": "text.n4.d06.closed-route",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d06.closed-route.2",
+      "itemId": "pat.n4.d06.integrated-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d06.integrated-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué pidió el encargado que hicieran?",
+      "stimulus": "こうじのため、このみちはつうこうどめです。しゃどうには、しるしがあるまで入らないでください。かかりいんは、ひろばでまってくださいと言いました。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "ひろばでまつようにと言いました。",
+      "selfCheckCriteria": [
+        "Menciona que deben esperar en la plaza.",
+        "Atribuye la instrucción al encargado.",
+        "No dice que deban entrar a la calzada."
+      ],
+      "textRef": "text.n4.d06.closed-route",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d06.work-assignment.1",
+      "itemId": "pat.n4.d06.integrated-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d06.integrated-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué tuvo que hacer el empleado por orden del jefe?",
+      "stimulus": "しゃいんは、ぶちょうにしゅっちょうへいかされました。かいしゃは、そのあと、つぎのしごとをじゅんびさせました。ほんにんは、せつめいを聞いて、ひつようなしょるいをだしました。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "しゅっちょうへいきました。",
+      "selfCheckCriteria": [
+        "Indica que fue de viaje de trabajo.",
+        "Identifica al jefe como quien lo envió.",
+        "No confunde el viaje con preparar el siguiente trabajo."
+      ],
+      "textRef": "text.n4.d06.work-assignment",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d06.work-assignment.2",
+      "itemId": "pat.n4.d06.integrated-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d06.integrated-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué hizo después la empresa?",
+      "stimulus": "しゃいんは、ぶちょうにしゅっちょうへいかされました。かいしゃは、そのあと、つぎのしごとをじゅんびさせました。ほんにんは、せつめいを聞いて、ひつようなしょるいをだしました。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "つぎのしごとをじゅんびさせました。",
+      "selfCheckCriteria": [
+        "Menciona que preparó el siguiente trabajo.",
+        "Distingue la acción de la empresa de la del empleado.",
+        "No afirma que el encargo ya se completó."
+      ],
+      "textRef": "text.n4.d06.work-assignment",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d06.event-instructions.1",
+      "itemId": "pat.n4.d06.integrated-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d06.integrated-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué instrucción dio el presidente a los empleados?",
+      "stimulus": "しゃちょうは、しゃいんに「おまつりのあとで、かいじょうをかたづけなさい」といいました。かかりいんは、おきゃくさんに「しようりょうをはらってください」とつたえました。おまつりのあと、しゃいんは、おきゃくさんをえきまでおくりました。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "おまつりのあとで、かいじょうをかたづけなさいと言いました。",
+      "selfCheckCriteria": [
+        "Indica que deben ordenar el recinto después del festival.",
+        "Atribuye la orden al presidente.",
+        "No intercambia la orden con el pago del alquiler."
+      ],
+      "textRef": "text.n4.d06.event-instructions",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d06.event-instructions.2",
+      "itemId": "pat.n4.d06.integrated-reading",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d06.integrated-reading.inferential-comprehension",
+      "responseSpec": {
+        "language": "ja",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Qué hizo el personal con los visitantes después del evento?",
+      "stimulus": "しゃちょうは、しゃいんに「おまつりのあとで、かいじょうをかたづけなさい」といいました。かかりいんは、おきゃくさんに「しようりょうをはらってください」とつたえました。おまつりのあと、しゃいんは、おきゃくさんをえきまでおくりました。",
+      "rubricRef": "rubric.inferential-reading.v1",
+      "modelAnswer": "おきゃくさんをえきまでおくりました。",
+      "selfCheckCriteria": [
+        "Menciona que acompañaron a los visitantes a la estación.",
+        "Distingue acompañar de despedir en el lugar.",
+        "No afirma que los visitantes fueran empleados."
+      ],
+      "textRef": "text.n4.d06.event-instructions",
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d06.integrated-reading.written-structure-retrieval",
+      "itemId": "pat.n4.d06.integrated-reading",
+      "unitId": "ud.n4.d06.voces-instrucciones",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d06.passive-forms.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d06.passive-forms antes de pat.n4.d06.integrated-reading."
+        },
+        {
+          "objectiveId": "obj.pat.n4.d06.causative.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d06.causative antes de pat.n4.d06.integrated-reading."
+        },
+        {
+          "objectiveId": "obj.pat.n4.d06.imperative-prohibition.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d06.imperative-prohibition antes de pat.n4.d06.integrated-reading."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d06.integrated-reading.inferential-comprehension",
+      "itemId": "pat.n4.d06.integrated-reading",
+      "unitId": "ud.n4.d06.voces-instrucciones",
+      "modality": "reading",
+      "dimension": "inferential-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d06.integrated-reading.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar voz + agente + instrucción citada antes de interpretar un pasaje asociado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo inferencial generado desde texto; lectura y respuesta requieren revisión humana."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d06.l10",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.6e7adf0567c8",
+        "title": "temario-02-n5-n4.md#N4-17",
+        "url": "temario-02-n5-n4.md#N4-17",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d06.integrated-reading; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d06.l10.grammar.pat.n4.d06.integrated-reading",
+        "kind": "explanation",
+        "title": "voz + agente + instrucción citada",
+        "paragraphs": [
+          "El sujeto gramatical no siempre es quien inicia la acción.",
+          "Al leer una instrucción citada, conserva quién la emitió y a quién se dirige.",
+          "Las formas complejas se reconocen en contexto; no se exige producción extensa."
+        ],
+        "itemIds": [
+          "pat.n4.d06.integrated-reading"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d06.integrated-reading.written-structure-retrieval",
+          "obj.pat.n4.d06.integrated-reading.inferential-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d06.integrated-reading.1",
+            "itemId": "pat.n4.d06.integrated-reading",
+            "context": "せんせいは、学生に本を読ませました。",
+            "note": "El profesor hizo que el estudiante leyera el libro.",
+            "segments": [
+              "せんせいは、",
+              "がくせいにほんをよませました。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d06.integrated-reading.2",
+            "itemId": "pat.n4.d06.integrated-reading",
+            "context": "係員は、ここに入らないでくださいと言いました。",
+            "note": "El encargado dijo que no entráramos aquí.",
+            "segments": [
+              "かかりいんは、",
+              "ここにはいらないでくださいと言いました。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

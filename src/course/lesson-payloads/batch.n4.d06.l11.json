@@ -1,0 +1,259 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n4.d06.l11",
+  "lessonContent": {
+    "intro": "Identifica quién actúa, quién recibe la acción y qué norma o instrucción se comunica.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "pat.n4.d06.listening-instructions",
+      "form": "aviso oral + indicación cortés o prohibición",
+      "reading": "おしらせ しじ きんし",
+      "meaning": "Recupera el contenido y la fuente de una instrucción oral en un lugar público.",
+      "context": "Escucha primero el lugar o situación, luego la acción permitida o prohibida y la fuente del aviso.",
+      "source": "temario-02-n5-n4.md#N4-20",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "drill.pat.n4.d06.listening-instructions.guided",
+      "itemId": "pat.n4.d06.listening-instructions",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.pat.n4.d06.listening-instructions.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe un aviso de que el paso está cerrado por obras.",
+      "stimulus": "こうじ / とおれない",
+      "acceptedAnswers": [
+        "こうじのためにとおれません"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d06.listening-instructions.independent.1",
+      "itemId": "pat.n4.d06.listening-instructions",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d06.listening-instructions.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Pide cortésmente que no entren al recinto.",
+      "stimulus": "なかへ入らない / てください",
+      "acceptedAnswers": [
+        "なかへはいらないでください"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "drill.pat.n4.d06.listening-instructions.independent.2",
+      "itemId": "pat.n4.d06.listening-instructions",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d06.listening-instructions.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Reporta que el encargado pidió esperar en la plaza.",
+      "stimulus": "かかりいん / ひろばでまつ / と言いました",
+      "acceptedAnswers": [
+        "かかりいんはひろばでまつようにいいました"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d06.listening-instructions.listening.example.ex.pat.n4.d06.listening-instructions.1",
+      "itemId": "pat.n4.d06.listening-instructions",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d06.listening-instructions.listening-comprehension",
+      "audioRef": "audio.n4.d06.example.pattern.listening-instructions.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "No se puede pasar por esta calle debido a las obras."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.pat.n4.d06.listening-instructions.listening.example.ex.pat.n4.d06.listening-instructions.2",
+      "itemId": "pat.n4.d06.listening-instructions",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d06.listening-instructions.listening-comprehension",
+      "audioRef": "audio.n4.d06.example.pattern.listening-instructions.2",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Por favor, no entre en el recinto."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d06.station-directions.1",
+      "itemId": "pat.n4.d06.listening-instructions",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d06.listening-instructions.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Por qué está cerrada la vía?",
+      "acceptedAnswers": [
+        "por las obras",
+        "debido a la construcción"
+      ],
+      "textRef": "text.n4.d06.station-directions",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "text.task.n4.d06.station-directions.2",
+      "itemId": "pat.n4.d06.listening-instructions",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pat.n4.d06.listening-instructions.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "¿Dónde debe esperar la viajera y hasta cuándo dura el cierre?",
+      "acceptedAnswers": [
+        "en la plaza hasta la tarde",
+        "en el espacio abierto hasta la tarde"
+      ],
+      "textRef": "text.n4.d06.station-directions",
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pat.n4.d06.listening-instructions.written-structure-retrieval",
+      "itemId": "pat.n4.d06.listening-instructions",
+      "unitId": "ud.n4.d06.voces-instrucciones",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d06.imperative-prohibition.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d06.imperative-prohibition antes de pat.n4.d06.listening-instructions."
+        },
+        {
+          "objectiveId": "obj.pat.n4.d05.reported-speech.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recuperar pat.n4.d05.reported-speech antes de pat.n4.d06.listening-instructions."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n4.d06.listening-instructions.listening-comprehension",
+      "itemId": "pat.n4.d06.listening-instructions",
+      "unitId": "ud.n4.d06.voces-instrucciones",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n4.d06.listening-instructions.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de aviso oral + indicación cortés o prohibición antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n4.d06.l11",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.cd420a100f70",
+        "title": "temario-02-n5-n4.md#N4-20",
+        "url": "temario-02-n5-n4.md#N4-20",
+        "accessedAt": "2026-10-20",
+        "claims": [
+          "Referencia declarada para pat.n4.d06.listening-instructions; el patrón sigue pendiente de revisión editorial."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n4.d06.l11.grammar.pat.n4.d06.listening-instructions",
+        "kind": "explanation",
+        "title": "aviso oral + indicación cortés o prohibición",
+        "paragraphs": [
+          "Las señales pueden usar prohibiciones breves; el personal puede reformularlas cortésmente.",
+          "Una instrucción citada conserva quién la comunicó.",
+          "La escucha requiere recuperar el mensaje desde el audio sin ver la transcripción."
+        ],
+        "itemIds": [
+          "pat.n4.d06.listening-instructions"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pat.n4.d06.listening-instructions.written-structure-retrieval"
+        ],
+        "examples": [
+          {
+            "id": "ex.pat.n4.d06.listening-instructions.1",
+            "itemId": "pat.n4.d06.listening-instructions",
+            "context": "このみちは、こうじのためにとおれません。",
+            "note": "No se puede pasar por esta calle debido a las obras.",
+            "segments": [
+              "このみちは、",
+              "こうじのためにとおれません。"
+            ]
+          },
+          {
+            "id": "ex.pat.n4.d06.listening-instructions.2",
+            "itemId": "pat.n4.d06.listening-instructions",
+            "context": "かいじょうでは、なかへ入らないでください。",
+            "note": "Por favor, no entre en el recinto.",
+            "segments": [
+              "かいじょうでは、",
+              "なかへ入らないでください。"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,886 @@
+{
+  "schema": 1,
+  "domainId": "n4-d06-voces-instrucciones",
+  "level": "N4",
+  "unitId": "ud.n4.d06.voces-instrucciones",
+  "patterns": [
+    {
+      "id": "pat.n4.d06.passive-forms",
+      "lessonId": "batch.n4.d06.l01",
+      "editorialIds": [
+        "N4.17.1",
+        "N4.17.2",
+        "N4.17.3"
+      ],
+      "pattern": "Vれる／Vられる (voz pasiva)",
+      "reading": "れる られる",
+      "functionEs": "Presenta al sujeto como quien recibe una acción y puede nombrar al agente con に.",
+      "structure": "Grupo 1: raíz en a + れる; grupo 2: raíz + られる; する→される, 来る→来られる. El agente puede marcarse con に.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d05.reported-speech"
+      ],
+      "explanationEs": [
+        "Identifica primero quién recibe la acción y después quién la realiza.",
+        "La pasiva directa conserva el objeto de la activa como sujeto de la oración pasiva."
+      ],
+      "contrastNoteEs": "La forma ～られる puede coincidir con potencial o respeto; los argumentos y el contexto aclaran la lectura.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d06.passive-forms.1",
+          "ja": "わたしは、かいぎで名前をよばれました。",
+          "reading": "わたしはかいぎでなまえをよばれました",
+          "segments": [
+            "わたしは、",
+            "かいぎでなまえをよばれました。"
+          ],
+          "es": "Me llamaron por mi nombre en la reunión."
+        },
+        {
+          "id": "ex.pat.n4.d06.passive-forms.2",
+          "ja": "このおしらせは、社員に読まれています。",
+          "reading": "このおしらせはしゃいんによまれています",
+          "segments": [
+            "このおしらせは、",
+            "しゃいんによまれています。"
+          ],
+          "es": "Este aviso es leído por los empleados."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d06.passive-forms.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que llamaron a la persona por su nombre.",
+          "stimulus": "名前をよぶ / わたし",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "わたしはなまえをよばれました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.passive-forms.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que el empleado fue llamado por el gerente.",
+          "stimulus": "しゃいん / てんちょう / よぶ",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しゃいんはてんちょうによばれました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.passive-forms.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que la reunión fue cancelada.",
+          "stimulus": "かいぎ / ちゅうしする",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かいぎはちゅうしされました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-17",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Formación, argumentos y lectura pasiva/potencial pendientes de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n4.d06.affected-passive",
+      "lessonId": "batch.n4.d06.l02",
+      "editorialIds": [
+        "N4.17.4",
+        "N4.17.5",
+        "N4.17.6"
+      ],
+      "pattern": "pasiva de afectación: ～に Vられる／Vれる",
+      "reading": "に れられる れる",
+      "functionEs": "Expresa que el sujeto resulta afectado por una acción ajena o por un hecho adverso.",
+      "structure": "Sujeto afectado + agente o causa con に + verbo en pasiva; la situación puede incluir otro objeto de la persona afectada.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d06.passive-forms"
+      ],
+      "explanationEs": [
+        "La persona afectada puede aparecer como sujeto aunque no sea el objeto directo de la acción.",
+        "En avisos y noticias, distingue la pasiva directa de la pasiva que expresa perjuicio o molestia."
+      ],
+      "contrastNoteEs": "No toda pasiva expresa un perjuicio; interpreta la valoración con el contexto.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d06.affected-passive.1",
+          "ja": "わたしは、となりの人によるおそくまでさわがれました。",
+          "reading": "わたしはとなりのひとによるおそくまでさわがれました",
+          "segments": [
+            "わたしは、",
+            "となりのひとによるおそくまでさわがれました。"
+          ],
+          "es": "Mi vecino hizo ruido hasta tarde y me afectó."
+        },
+        {
+          "id": "ex.pat.n4.d06.affected-passive.2",
+          "ja": "かさを風にとばされて、こまりました。",
+          "reading": "かさをかぜにとばされてこまりました",
+          "segments": [
+            "かさをかぜにとばされて、",
+            "こまりました。"
+          ],
+          "es": "El viento se llevó mi paraguas y tuve un problema."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d06.affected-passive.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que el ruido del vecino afectó a la persona hasta tarde.",
+          "stimulus": "となりの人 / よるおそく / さわぐ",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "わたしはとなりのひとによるおそくまでさわがれました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.affected-passive.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que la persona fue afectada por la lluvia y llegó mojada.",
+          "stimulus": "あめ / ふる / ぬれる",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "あめにふられてぬれました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.affected-passive.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Explica que el viento se llevó el paraguas.",
+          "stimulus": "かさ / かぜ / とばす",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かさをかぜにとばされました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-17",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Matiz de afectación y forma de verbos pendientes de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n4.d06.causative",
+      "lessonId": "batch.n4.d06.l03",
+      "editorialIds": [
+        "N4.18.1",
+        "N4.18.2",
+        "N4.18.3"
+      ],
+      "pattern": "Vさせる／Vせる (causativa)",
+      "reading": "させる せる",
+      "functionEs": "Expresa que alguien hace que otra persona realice una acción.",
+      "structure": "Grupo 1: raíz en a + せる; grupo 2: raíz + させる; する→させる, 来る→来させる. El agente puede marcarse con に o を según el verbo.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d06.passive-forms"
+      ],
+      "explanationEs": [
+        "La causativa puede expresar que se obliga a alguien o que se le permite actuar; el contexto aclara cuál.",
+        "En verbos transitivos, el objeto directo suele conservar を y el agente se marca con に."
+      ],
+      "contrastNoteEs": "No atribuyas automáticamente coerción a toda forma causativa.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d06.causative.1",
+          "ja": "せんせいは、がくせいに本を読ませました。",
+          "reading": "せんせいはがくせいにほんをよませました",
+          "segments": [
+            "せんせいは、",
+            "がくせいにほんをよませました。"
+          ],
+          "es": "El profesor hizo que los estudiantes leyeran un libro."
+        },
+        {
+          "id": "ex.pat.n4.d06.causative.2",
+          "ja": "母は、子どもを早く帰らせました。",
+          "reading": "はははこどもをはやくかえらせました",
+          "segments": [
+            "ははは、",
+            "こどもをはやくかえらせました。"
+          ],
+          "es": "La madre hizo que su hijo volviera temprano."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d06.causative.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que el profesor hizo leer un libro a sus estudiantes.",
+          "stimulus": "せんせい / がくせい / ほんを読む",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "せんせいはがくせいにほんをよませました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.causative.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que el gerente hizo que el empleado escribiera el informe.",
+          "stimulus": "てんちょう / しゃいん / れぽーとを書く",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "てんちょうはしゃいんにれぽーとをかかせました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.causative.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que la directora hizo correr a los atletas.",
+          "stimulus": "かんとく / そうしゃ / はしる",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かんとくはそうしゃをはしらせました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-18",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Alternancia de に／を y valores de permiso/coerción pendientes de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n4.d06.causative-permission",
+      "lessonId": "batch.n4.d06.l04",
+      "editorialIds": [
+        "N4.18.4",
+        "N4.18.5",
+        "N4.18.6"
+      ],
+      "pattern": "Vさせてもらう／Vさせてくれる",
+      "reading": "させてもらう させてくれる",
+      "functionEs": "Expresa que alguien recibe permiso o una oportunidad para realizar una acción.",
+      "structure": "Persona que actúa + は + agente que concede + に + verbo causativo + もらう／くれる.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d06.causative"
+      ],
+      "explanationEs": [
+        "El verbo causativo puede indicar permiso cuando se combina con expresiones de dar o recibir favor.",
+        "La relación entre hablante y agente influye en la perspectiva de もらう／くれる."
+      ],
+      "contrastNoteEs": "Distingue una acción permitida de una acción impuesta; ambas pueden usar causativa.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d06.causative-permission.1",
+          "ja": "せんせいは、わたしを先に帰らせてくれました。",
+          "reading": "せんせいはわたしをさきにかえらせてくれました",
+          "segments": [
+            "せんせいは、",
+            "わたしをさきにかえらせてくれました。"
+          ],
+          "es": "El profesor me dejó salir primero."
+        },
+        {
+          "id": "ex.pat.n4.d06.causative-permission.2",
+          "ja": "今日は、早く帰らせてもらいました。",
+          "reading": "きょうははやくかえらせてもらいました",
+          "segments": [
+            "きょうは、",
+            "はやくかえらせてもらいました。"
+          ],
+          "es": "Hoy me dieron permiso para volver temprano."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d06.causative-permission.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Agradece que el profesor te dejara salir antes.",
+          "stimulus": "せんせい / さきにかえる / くれる",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "せんせいはさきにかえらせてくれました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.causative-permission.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que te permitieron usar la sala.",
+          "stimulus": "へやをつかう / させてもらう",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "へやをつかわせてもらいました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.causative-permission.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Expresa que la familia dejó conducir al hijo.",
+          "stimulus": "こども / くるまをうんてんする / させてくれる",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かぞくはこどもにくるまをうんてんさせてくれました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-18",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Perspectiva del favor y diferencia entre permiso y coerción pendientes de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n4.d06.causative-passive",
+      "lessonId": "batch.n4.d06.l05",
+      "editorialIds": [
+        "N4.19.1",
+        "N4.19.2",
+        "N4.19.3",
+        "N4.19.4",
+        "N4.19.5"
+      ],
+      "pattern": "Vさせられる／Vされる (causativa-pasiva)",
+      "reading": "させられる される",
+      "functionEs": "Reconoce que el sujeto fue obligado o presionado para realizar una acción.",
+      "structure": "Grupo 1: forma causativa + られる; contracción frecuente: raíz en a + される; grupo 2: raíz + させられる.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d06.causative"
+      ],
+      "explanationEs": [
+        "Interpreta la forma como reconocimiento: identifica quién realiza la acción y quién la impone.",
+        "行かされる es una contracción coloquial de 行かせられる; la forma larga es más transparente."
+      ],
+      "contrastNoteEs": "El alcance es comprensión inicial; no se exige producir el paradigma completo.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d06.causative-passive.1",
+          "ja": "わたしは、部長に出張へ行かされました。",
+          "reading": "わたしはぶちょうにしゅっちょうへいかされました",
+          "segments": [
+            "わたしは、",
+            "ぶちょうにしゅっちょうへいかされました。"
+          ],
+          "es": "El jefe de departamento me obligó a ir de viaje de trabajo."
+        },
+        {
+          "id": "ex.pat.n4.d06.causative-passive.2",
+          "ja": "子どもは、母に野菜を食べさせられました。",
+          "reading": "こどもはははにやさいをたべさせられました",
+          "segments": [
+            "こどもは、",
+            "ははにやさいをたべさせられました。"
+          ],
+          "es": "La madre hizo que el niño comiera verduras."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d06.causative-passive.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Reconoce y escribe la forma contraída de que obligaron a alguien a ir.",
+          "stimulus": "いく / いかせられる (forma contraída)",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いかされる"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.causative-passive.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que obligaron a una persona a trabajar.",
+          "stimulus": "はたらく / はたらかせられる",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "はたらかせられました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.causative-passive.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Reconoce la forma estándar de 行かされる.",
+          "stimulus": "行かされる / forma larga",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いかせられる"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-19",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Paradigma, contracción y matiz de obligación pendientes de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n4.d06.imperative-prohibition",
+      "lessonId": "batch.n4.d06.l06",
+      "editorialIds": [
+        "N4.20.1",
+        "N4.20.2",
+        "N4.20.3",
+        "N4.20.4",
+        "N4.20.5",
+        "N4.20.6"
+      ],
+      "pattern": "imperativo／～な／～なさい",
+      "reading": "めいれい な なさい",
+      "functionEs": "Reconoce órdenes y prohibiciones directas, y distingue su registro de una petición cortés.",
+      "structure": "Grupo 1: forma imperativa; grupo 2: ～ろ／～よ; する→しろ, 来る→来い. Prohibición: forma de diccionario + な. ～なさい expresa instrucción de una persona con autoridad.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d06.passive-forms"
+      ],
+      "explanationEs": [
+        "Estas formas aparecen en señales, emergencias, consignas y habla enfática.",
+        "En interacción cortés suele preferirse ～てください／～ないでください."
+      ],
+      "contrastNoteEs": "El imperativo puede sonar brusco; usa el contexto para reconocer autoridad, urgencia o familiaridad.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d06.imperative-prohibition.1",
+          "ja": "このへやに入るな。",
+          "reading": "このへやにはいるな",
+          "segments": [
+            "このへやに",
+            "入るな。"
+          ],
+          "es": "No entres en esta habitación."
+        },
+        {
+          "id": "ex.pat.n4.d06.imperative-prohibition.2",
+          "ja": "ここでまってください。",
+          "reading": "ここでまってください",
+          "segments": [
+            "ここで",
+            "まってください。"
+          ],
+          "es": "Por favor, espere aquí."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d06.imperative-prohibition.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe una prohibición directa de entrar.",
+          "stimulus": "ここに入る / ～な",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ここにはいるな"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.imperative-prohibition.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Da una orden directa para girar a la derecha.",
+          "stimulus": "右へ曲がる / imperativo",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みぎへまがれ"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.imperative-prohibition.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Transforma la orden en una petición cortés.",
+          "stimulus": "ここで待つ / てください",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ここでまってください"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-20",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Registro, uso de ～なさい y adecuación de órdenes pendientes de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n4.d06.integrated-reading",
+      "lessonId": "batch.n4.d06.l10",
+      "editorialIds": [
+        "N4.17.5",
+        "N4.18.6",
+        "N4.19.5",
+        "N4.20.4",
+        "N4.20.5"
+      ],
+      "pattern": "voz + agente + instrucción citada",
+      "reading": "うけみ しえき しゅご めいれい",
+      "functionEs": "Integra avisos y relatos para distinguir quién realiza, recibe o cita una acción.",
+      "structure": "Identifica sujeto, agente y fuente de la instrucción; separa acción impuesta, permiso y prohibición.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d06.passive-forms",
+        "pat.n4.d06.causative",
+        "pat.n4.d06.imperative-prohibition"
+      ],
+      "explanationEs": [
+        "El sujeto gramatical no siempre es quien inicia la acción.",
+        "Al leer una instrucción citada, conserva quién la emitió y a quién se dirige."
+      ],
+      "contrastNoteEs": "Las formas complejas se reconocen en contexto; no se exige producción extensa.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d06.integrated-reading.1",
+          "ja": "せんせいは、学生に本を読ませました。",
+          "reading": "せんせいはがくせいにほんをよませました",
+          "segments": [
+            "せんせいは、",
+            "がくせいにほんをよませました。"
+          ],
+          "es": "El profesor hizo que el estudiante leyera el libro."
+        },
+        {
+          "id": "ex.pat.n4.d06.integrated-reading.2",
+          "ja": "係員は、ここに入らないでくださいと言いました。",
+          "reading": "かかりいんはここにはいらないでくださいといいました",
+          "segments": [
+            "かかりいんは、",
+            "ここにはいらないでくださいと言いました。"
+          ],
+          "es": "El encargado dijo que no entráramos aquí."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d06.integrated-reading.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe quién hizo que el estudiante leyera.",
+          "stimulus": "せんせい / がくせい / ほんをよむ",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "せんせいはがくせいにほんをよませました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.integrated-reading.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Reporta la instrucción de no entrar que dio el encargado.",
+          "stimulus": "かかりいん / ここに入らないでください",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かかりいんはここにはいらないでくださいといいました"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.integrated-reading.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Distingue quién recibe la acción en la oración pasiva.",
+          "stimulus": "わたしは部長に呼ばれました",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "わたし"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-17",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Referencias, roles semánticos y citas pendientes de revisión humana."
+      }
+    },
+    {
+      "id": "pat.n4.d06.listening-instructions",
+      "lessonId": "batch.n4.d06.l11",
+      "editorialIds": [
+        "N4.17.5",
+        "N4.18.6",
+        "N4.20.2",
+        "N4.20.3",
+        "N4.20.4"
+      ],
+      "pattern": "aviso oral + indicación cortés o prohibición",
+      "reading": "おしらせ しじ きんし",
+      "functionEs": "Recupera el contenido y la fuente de una instrucción oral en un lugar público.",
+      "structure": "Escucha primero el lugar o situación, luego la acción permitida o prohibida y la fuente del aviso.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "pat.n4.d06.imperative-prohibition",
+        "pat.n4.d05.reported-speech"
+      ],
+      "explanationEs": [
+        "Las señales pueden usar prohibiciones breves; el personal puede reformularlas cortésmente.",
+        "Una instrucción citada conserva quién la comunicó."
+      ],
+      "contrastNoteEs": "La escucha requiere recuperar el mensaje desde el audio sin ver la transcripción.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d06.listening-instructions.1",
+          "ja": "このみちは、こうじのためにとおれません。",
+          "reading": "このみちはこうじのためにとおれません",
+          "segments": [
+            "このみちは、",
+            "こうじのためにとおれません。"
+          ],
+          "es": "No se puede pasar por esta calle debido a las obras.",
+          "audioRef": "audio.n4.d06.example.pattern.listening-instructions.1"
+        },
+        {
+          "id": "ex.pat.n4.d06.listening-instructions.2",
+          "ja": "かいじょうでは、なかへ入らないでください。",
+          "reading": "かいじょうではなかへはいらないでください",
+          "segments": [
+            "かいじょうでは、",
+            "なかへ入らないでください。"
+          ],
+          "es": "Por favor, no entre en el recinto.",
+          "audioRef": "audio.n4.d06.example.pattern.listening-instructions.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d06.listening-instructions.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe un aviso de que el paso está cerrado por obras.",
+          "stimulus": "こうじ / とおれない",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "こうじのためにとおれません"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.listening-instructions.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pide cortésmente que no entren al recinto.",
+          "stimulus": "なかへ入らない / てください",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "なかへはいらないでください"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d06.listening-instructions.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Reporta que el encargado pidió esperar en la plaza.",
+          "stimulus": "かかりいん / ひろばでまつ / と言いました",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かかりいんはひろばでまつようにいいました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-20",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Audio, registro de instrucciones y separación de transcripción pendientes de revisión humana."
+      }
+    }
+  ]
+}
