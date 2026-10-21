@@ -1,0 +1,1517 @@
+{
+  "schema": 1,
+  "domainId": "n4-d01-normas-peticiones",
+  "level": "N4",
+  "unitId": "ud.n4.d01.normas-peticiones",
+  "patterns": [
+    {
+      "id": "pat.n4.d01.short-adjective-noun",
+      "lessonId": "batch.n4.d01.l01",
+      "editorialIds": [
+        "N4.01.3"
+      ],
+      "pattern": "な-adj/N + だ",
+      "reading": "なあじぇくてぃぶめいしだ",
+      "functionEs": "Forma corta para expresar estados y clasificar.",
+      "structure": "Conecta un estado o identidad con だ.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d01.anzen",
+        "word.n4.d01.kiken",
+        "word.n4.d01.chuui",
+        "word.n4.d01.kisoku",
+        "word.n4.d01.ruuru",
+        "word.n4.d01.anshin",
+        "word.n4.d01.buji",
+        "kana.na",
+        "kana.a",
+        "kana.ji",
+        "kana.ku",
+        "kana.te",
+        "kana.bu",
+        "kana.me",
+        "kana.i",
+        "kana.shi",
+        "kana.da"
+      ],
+      "explanationEs": [
+        "Conecta un estado o identidad con だ.",
+        "La frase debe mantener la forma y el sentido que pide la consigna."
+      ],
+      "contrastNoteEs": "En estilo cortés se usa です; だ no es adecuado en todo trato.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d01.short-adjective-noun.1",
+          "ja": "ここはしずかだ",
+          "reading": "ここはしずかだ",
+          "segments": [
+            "ここはしずかだ"
+          ],
+          "es": "Aquí está tranquilo."
+        },
+        {
+          "id": "ex.pat.n4.d01.short-adjective-noun.2",
+          "ja": "このへやはべんりだ",
+          "reading": "このへやはべんりだ",
+          "segments": [
+            "このへやはべんりだ"
+          ],
+          "es": "Esta habitación es práctica."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d01.short-adjective-noun.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que este lugar es seguro.",
+          "stimulus": "Di que este lugar es seguro.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ここはあんぜんだ"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.short-adjective-noun.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe otra frase que use adjetivo y sustantivo en forma corta.",
+          "stimulus": "Forma una frase original: adjetivo y sustantivo en forma corta.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このばしょはあんぜんだ"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.short-adjective-noun.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Forma una frase original con el patrón な-adj/N + だ.",
+          "stimulus": "Forma una frase original: adjetivo y sustantivo en forma corta.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このへやはべんりだ"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-01",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejercicios estructurados; revisión lingüística humana pendiente."
+      }
+    },
+    {
+      "id": "pat.n4.d01.plain-verb-forms",
+      "lessonId": "batch.n4.d01.l02",
+      "editorialIds": [
+        "N4.01.3",
+        "N4.01.4"
+      ],
+      "pattern": "V diccionario／Vない",
+      "reading": "どうしじしょけいないけい",
+      "functionEs": "Forma no cortés afirmativa o negativa.",
+      "structure": "La forma corta se elige según tiempo y polaridad.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d01.anzen",
+        "word.n4.d01.kiken",
+        "word.n4.d01.chuui",
+        "word.n4.d01.kisoku",
+        "word.n4.d01.ruuru",
+        "word.n4.d01.anshin",
+        "word.n4.d01.buji",
+        "word.n4.d01.hi",
+        "word.n4.d01.kaji",
+        "word.n4.d01.himoto",
+        "word.n4.d01.nigeru",
+        "word.n4.d01.jishin",
+        "word.n4.d01.yuuji",
+        "word.n4.d01.kaji-14",
+        "kana.do",
+        "kana.u",
+        "kana.shi",
+        "kana.ji",
+        "kana.sho",
+        "kana.ke",
+        "kana.i",
+        "kana.na"
+      ],
+      "explanationEs": [
+        "La forma corta se elige según tiempo y polaridad.",
+        "La frase debe mantener la forma y el sentido que pide la consigna."
+      ],
+      "contrastNoteEs": "La forma corta no equivale por sí sola a hablar con descortesía.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d01.plain-verb-forms.1",
+          "ja": "まいにちかじをする",
+          "reading": "まいにちかじをする",
+          "segments": [
+            "まいにちかじをする"
+          ],
+          "es": "Hago las tareas domésticas todos los días."
+        },
+        {
+          "id": "ex.pat.n4.d01.plain-verb-forms.2",
+          "ja": "きょうはでんきをつけない",
+          "reading": "きょうはでんきをつけない",
+          "segments": [
+            "きょうはでんきをつけない"
+          ],
+          "es": "Hoy no encenderé la luz."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d01.plain-verb-forms.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que hoy no se usa la calefacción.",
+          "stimulus": "Di que hoy no se usa la calefacción.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "きょうはだんぼうをつかわない"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.plain-verb-forms.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe otra frase que use verbos en forma corta presente y negativa.",
+          "stimulus": "Forma una frase original: verbos en forma corta presente y negativa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "きょうはれいぼうをつかわない"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.plain-verb-forms.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Forma una frase original con el patrón V diccionario／Vない.",
+          "stimulus": "Forma una frase original: verbos en forma corta presente y negativa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "きょうはでんきをつけない"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-01",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejercicios estructurados; revisión lingüística humana pendiente."
+      }
+    },
+    {
+      "id": "pat.n4.d01.plain-before-clause",
+      "lessonId": "batch.n4.d01.l03",
+      "editorialIds": [
+        "N4.01.5"
+      ],
+      "pattern": "V/い-adj/Nだ + と思う・から・けど",
+      "reading": "どうしけいようしめいしとおもうからけど",
+      "functionEs": "La forma corta puede enlazarse con pensamiento, causa o contraste.",
+      "structure": "La forma del predicado anterior depende de su clase.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d01.anzen",
+        "word.n4.d01.kiken",
+        "word.n4.d01.chuui",
+        "word.n4.d01.kisoku",
+        "word.n4.d01.ruuru",
+        "word.n4.d01.anshin",
+        "word.n4.d01.buji",
+        "word.n4.d01.hi",
+        "word.n4.d01.kaji",
+        "word.n4.d01.himoto",
+        "word.n4.d01.nigeru",
+        "word.n4.d01.jishin",
+        "word.n4.d01.yuuji",
+        "word.n4.d01.kaji-14",
+        "word.n4.d01.kaden",
+        "word.n4.d01.kakei",
+        "word.n4.d01.kaoku",
+        "word.n4.d01.kajin",
+        "word.n4.d01.rusu",
+        "word.n4.d01.ikka",
+        "word.n4.d01.isshitsu",
+        "kana.do",
+        "kana.u",
+        "kana.shi",
+        "kana.ke",
+        "kana.i",
+        "kana.yo",
+        "kana.me",
+        "kana.to",
+        "kana.o",
+        "kana.mo",
+        "kana.ka",
+        "kana.ra"
+      ],
+      "explanationEs": [
+        "La forma del predicado anterior depende de su clase.",
+        "La frase debe mantener la forma y el sentido que pide la consigna."
+      ],
+      "contrastNoteEs": "La cópula だ se omite ante と思う en ciertos tipos de predicado.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d01.plain-before-clause.1",
+          "ja": "あしたじしんのひなんをするから、じゅんびする",
+          "reading": "あしたじしんのひなんをするからじゅんびする",
+          "segments": [
+            "あしたじしんのひなんをするから、じゅんびする"
+          ],
+          "es": "Como mañana evacuaremos por el sismo, me preparo."
+        },
+        {
+          "id": "ex.pat.n4.d01.plain-before-clause.2",
+          "ja": "このきそくはひつようだとおもう",
+          "reading": "このきそくはひつようだとおもう",
+          "segments": [
+            "このきそくはひつようだとおもう"
+          ],
+          "es": "Creo que esta regla es necesaria."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d01.plain-before-clause.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que piensas que la norma es importante.",
+          "stimulus": "Di que piensas que la norma es importante.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このきそくはたいせつだとおもう"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.plain-before-clause.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe otra frase que use forma corta antes de razón u opinión.",
+          "stimulus": "Forma una frase original: forma corta antes de razón u opinión.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "あしたはやすみだから、へやをかたづける"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.plain-before-clause.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Forma una frase original con el patrón V/い-adj/Nだ + と思う・から・けど.",
+          "stimulus": "Forma una frase original: forma corta antes de razón u opinión.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このきそくはひつようだとおもう"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-01",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejercicios estructurados; revisión lingüística humana pendiente."
+      }
+    },
+    {
+      "id": "pat.n4.d01.te-sequence",
+      "lessonId": "batch.n4.d01.l04",
+      "editorialIds": [
+        "N4.01.6"
+      ],
+      "pattern": "Vて、V",
+      "reading": "どうしのてけいどうし",
+      "functionEs": "La forma て conecta acciones en una secuencia.",
+      "structure": "El orden se interpreta de izquierda a derecha.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d01.anzen",
+        "word.n4.d01.kiken",
+        "word.n4.d01.chuui",
+        "word.n4.d01.kisoku",
+        "word.n4.d01.ruuru",
+        "word.n4.d01.anshin",
+        "word.n4.d01.buji",
+        "word.n4.d01.hi",
+        "word.n4.d01.kaji",
+        "word.n4.d01.himoto",
+        "word.n4.d01.nigeru",
+        "word.n4.d01.jishin",
+        "word.n4.d01.yuuji",
+        "word.n4.d01.kaji-14",
+        "word.n4.d01.kaden",
+        "word.n4.d01.kakei",
+        "word.n4.d01.kaoku",
+        "word.n4.d01.kajin",
+        "word.n4.d01.rusu",
+        "word.n4.d01.ikka",
+        "word.n4.d01.isshitsu",
+        "word.n4.d01.jishitsu",
+        "word.n4.d01.kuukan",
+        "word.n4.d01.kaigishitsu",
+        "word.n4.d01.kenkyuushitsu",
+        "word.n4.d01.shokudou",
+        "word.n4.d01.okugai",
+        "word.n4.d01.yagai",
+        "kana.do",
+        "kana.u",
+        "kana.shi",
+        "kana.no",
+        "kana.te",
+        "kana.ke",
+        "kana.i"
+      ],
+      "explanationEs": [
+        "El orden se interpreta de izquierda a derecha.",
+        "La frase debe mantener la forma y el sentido que pide la consigna."
+      ],
+      "contrastNoteEs": "La forma て no marca por sí sola pasado ni causa.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d01.te-sequence.1",
+          "ja": "へやをかたづけて、ごみをぶんべつします",
+          "reading": "へやをかたづけてごみをぶんべつします",
+          "segments": [
+            "へやをかたづけて、ごみをぶんべつします"
+          ],
+          "es": "Ordeno la habitación y separo los residuos."
+        },
+        {
+          "id": "ex.pat.n4.d01.te-sequence.2",
+          "ja": "みずをとめて、すいどうをかくにんします",
+          "reading": "みずをとめてすいどうをかくにんします",
+          "segments": [
+            "みずをとめて、すいどうをかくにんします"
+          ],
+          "es": "Cierro el agua y reviso la instalación."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d01.te-sequence.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe: recoge el objeto y luego ordénalo.",
+          "stimulus": "Escribe: recoge el objeto y luego ordénalo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "それをひろって、かたづけます"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.te-sequence.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe otra frase que use secuencia de acciones con て.",
+          "stimulus": "Forma una frase original: secuencia de acciones con て.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "すいどうをかくにんして、せつびをつかいます"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.te-sequence.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Forma una frase original con el patrón Vて、V.",
+          "stimulus": "Forma una frase original: secuencia de acciones con て.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みずをとめて、すいどうをかくにんします"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-01",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejercicios estructurados; revisión lingüística humana pendiente."
+      }
+    },
+    {
+      "id": "pat.n4.d01.te-request",
+      "lessonId": "batch.n4.d01.l05",
+      "editorialIds": [
+        "N4.02.1",
+        "N4.02.2"
+      ],
+      "pattern": "Vてください／Vないでください",
+      "reading": "どうしてけいないでください",
+      "functionEs": "Pide una acción o pide que no se haga.",
+      "structure": "Se usa en instrucciones dirigidas al interlocutor.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d01.anzen",
+        "word.n4.d01.kiken",
+        "word.n4.d01.chuui",
+        "word.n4.d01.kisoku",
+        "word.n4.d01.ruuru",
+        "word.n4.d01.anshin",
+        "word.n4.d01.buji",
+        "word.n4.d01.hi",
+        "word.n4.d01.kaji",
+        "word.n4.d01.himoto",
+        "word.n4.d01.nigeru",
+        "word.n4.d01.jishin",
+        "word.n4.d01.yuuji",
+        "word.n4.d01.kaji-14",
+        "word.n4.d01.kaden",
+        "word.n4.d01.kakei",
+        "word.n4.d01.kaoku",
+        "word.n4.d01.kajin",
+        "word.n4.d01.rusu",
+        "word.n4.d01.ikka",
+        "word.n4.d01.isshitsu",
+        "word.n4.d01.jishitsu",
+        "word.n4.d01.kuukan",
+        "word.n4.d01.kaigishitsu",
+        "word.n4.d01.kenkyuushitsu",
+        "word.n4.d01.shokudou",
+        "word.n4.d01.okugai",
+        "word.n4.d01.yagai",
+        "word.n4.d01.jika",
+        "word.n4.d01.byoushitsu",
+        "word.n4.d01.suidou",
+        "word.n4.d01.suidousui",
+        "word.n4.d01.yu",
+        "word.n4.d01.denryoku",
+        "word.n4.d01.dendou",
+        "kana.do",
+        "kana.u",
+        "kana.shi",
+        "kana.te",
+        "kana.ke",
+        "kana.i",
+        "kana.na",
+        "kana.de",
+        "kana.ku",
+        "kana.da",
+        "kana.sa"
+      ],
+      "explanationEs": [
+        "Se usa en instrucciones dirigidas al interlocutor.",
+        "La frase debe mantener la forma y el sentido que pide la consigna."
+      ],
+      "contrastNoteEs": "La petición negativa se forma con ないでください, no con ませんでください.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d01.te-request.1",
+          "ja": "あぶないので、ここからにげてください",
+          "reading": "あぶないのでここからにげてください",
+          "segments": [
+            "あぶないので、ここからにげてください"
+          ],
+          "es": "Como es peligroso, salga de aquí, por favor."
+        },
+        {
+          "id": "ex.pat.n4.d01.te-request.2",
+          "ja": "このスイッチをつかわないでください",
+          "reading": "このスイッチをつかわないでください",
+          "segments": [
+            "このスイッチをつかわないでください"
+          ],
+          "es": "No use este interruptor, por favor."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d01.te-request.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pide que revisen el origen del fuego.",
+          "stimulus": "Pide que revisen el origen del fuego.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ひもとをかくにんしてください"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.te-request.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe otra frase que use petición afirmativa y negativa.",
+          "stimulus": "Forma una frase original: petición afirmativa y negativa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このどうぐをすてないでください"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.te-request.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Forma una frase original con el patrón Vてください／Vないでください.",
+          "stimulus": "Forma una frase original: petición afirmativa y negativa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このスイッチをつかわないでください"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-02",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejercicios estructurados; revisión lingüística humana pendiente."
+      }
+    },
+    {
+      "id": "pat.n4.d01.permission",
+      "lessonId": "batch.n4.d01.l06",
+      "editorialIds": [
+        "N4.02.3",
+        "N4.03.1",
+        "N4.03.2"
+      ],
+      "pattern": "Vてもいいですか",
+      "reading": "どうしてけいもいいですか",
+      "functionEs": "Pregunta si una acción está permitida.",
+      "structure": "La respuesta puede conceder o negar el permiso.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d01.anzen",
+        "word.n4.d01.kiken",
+        "word.n4.d01.chuui",
+        "word.n4.d01.kisoku",
+        "word.n4.d01.ruuru",
+        "word.n4.d01.anshin",
+        "word.n4.d01.buji",
+        "word.n4.d01.hi",
+        "word.n4.d01.kaji",
+        "word.n4.d01.himoto",
+        "word.n4.d01.nigeru",
+        "word.n4.d01.jishin",
+        "word.n4.d01.yuuji",
+        "word.n4.d01.kaji-14",
+        "word.n4.d01.kaden",
+        "word.n4.d01.kakei",
+        "word.n4.d01.kaoku",
+        "word.n4.d01.kajin",
+        "word.n4.d01.rusu",
+        "word.n4.d01.ikka",
+        "word.n4.d01.isshitsu",
+        "word.n4.d01.jishitsu",
+        "word.n4.d01.kuukan",
+        "word.n4.d01.kaigishitsu",
+        "word.n4.d01.kenkyuushitsu",
+        "word.n4.d01.shokudou",
+        "word.n4.d01.okugai",
+        "word.n4.d01.yagai",
+        "word.n4.d01.jika",
+        "word.n4.d01.byoushitsu",
+        "word.n4.d01.suidou",
+        "word.n4.d01.suidousui",
+        "word.n4.d01.yu",
+        "word.n4.d01.denryoku",
+        "word.n4.d01.dendou",
+        "word.n4.d01.danbou",
+        "word.n4.d01.reibou",
+        "word.n4.d01.kitchin",
+        "word.n4.d01.konsento",
+        "word.n4.d01.suitchi",
+        "word.n4.d01.katazukeru",
+        "word.n4.d01.suteru",
+        "kana.do",
+        "kana.u",
+        "kana.shi",
+        "kana.te",
+        "kana.ke",
+        "kana.i",
+        "kana.mo",
+        "kana.de",
+        "kana.su",
+        "kana.ka"
+      ],
+      "explanationEs": [
+        "La respuesta puede conceder o negar el permiso.",
+        "La frase debe mantener la forma y el sentido que pide la consigna."
+      ],
+      "contrastNoteEs": "いいですか pregunta por permiso; no es una petición de acción.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d01.permission.1",
+          "ja": "このへやにはいってもいいですか",
+          "reading": "このへやにはいってもいいですか",
+          "segments": [
+            "このへやにはいってもいいですか"
+          ],
+          "es": "¿Puedo entrar en esta habitación?"
+        },
+        {
+          "id": "ex.pat.n4.d01.permission.2",
+          "ja": "このでんとうをつけてもいいですか",
+          "reading": "このでんとうをつけてもいいですか",
+          "segments": [
+            "このでんとうをつけてもいいですか"
+          ],
+          "es": "¿Puedo encender esta lámpara?"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d01.permission.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Pregunta si puedes usar el agua caliente.",
+          "stimulus": "Pregunta si puedes usar el agua caliente.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ゆをつかってもいいですか"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.permission.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe otra frase que use permiso y respuesta.",
+          "stimulus": "Forma una frase original: permiso y respuesta.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このどうぐをつかってもいいですか"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.permission.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Forma una frase original con el patrón Vてもいいですか.",
+          "stimulus": "Forma una frase original: permiso y respuesta.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このでんとうをつけてもいいですか"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-02",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejercicios estructurados; revisión lingüística humana pendiente."
+      }
+    },
+    {
+      "id": "pat.n4.d01.prohibition",
+      "lessonId": "batch.n4.d01.l07",
+      "editorialIds": [
+        "N4.02.4"
+      ],
+      "pattern": "Vてはいけません",
+      "reading": "どうしてけいはいけません",
+      "functionEs": "Expresa una acción prohibida.",
+      "structure": "Puede aparecer en reglas, señales e instrucciones.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d01.anzen",
+        "word.n4.d01.kiken",
+        "word.n4.d01.chuui",
+        "word.n4.d01.kisoku",
+        "word.n4.d01.ruuru",
+        "word.n4.d01.anshin",
+        "word.n4.d01.buji",
+        "word.n4.d01.hi",
+        "word.n4.d01.kaji",
+        "word.n4.d01.himoto",
+        "word.n4.d01.nigeru",
+        "word.n4.d01.jishin",
+        "word.n4.d01.yuuji",
+        "word.n4.d01.kaji-14",
+        "word.n4.d01.kaden",
+        "word.n4.d01.kakei",
+        "word.n4.d01.kaoku",
+        "word.n4.d01.kajin",
+        "word.n4.d01.rusu",
+        "word.n4.d01.ikka",
+        "word.n4.d01.isshitsu",
+        "word.n4.d01.jishitsu",
+        "word.n4.d01.kuukan",
+        "word.n4.d01.kaigishitsu",
+        "word.n4.d01.kenkyuushitsu",
+        "word.n4.d01.shokudou",
+        "word.n4.d01.okugai",
+        "word.n4.d01.yagai",
+        "word.n4.d01.jika",
+        "word.n4.d01.byoushitsu",
+        "word.n4.d01.suidou",
+        "word.n4.d01.suidousui",
+        "word.n4.d01.yu",
+        "word.n4.d01.denryoku",
+        "word.n4.d01.dendou",
+        "word.n4.d01.danbou",
+        "word.n4.d01.reibou",
+        "word.n4.d01.kitchin",
+        "word.n4.d01.konsento",
+        "word.n4.d01.suitchi",
+        "word.n4.d01.katazukeru",
+        "word.n4.d01.suteru",
+        "word.n4.d01.hirou",
+        "word.n4.d01.yogoreru",
+        "word.n4.d01.kowasu",
+        "word.n4.d01.kowareru",
+        "word.n4.d01.naosu",
+        "word.n4.d01.naoru",
+        "word.n4.d01.kawaku",
+        "kana.do",
+        "kana.u",
+        "kana.shi",
+        "kana.te",
+        "kana.ke",
+        "kana.i",
+        "kana.ha",
+        "kana.ma",
+        "kana.se",
+        "kana.n"
+      ],
+      "explanationEs": [
+        "Puede aparecer en reglas, señales e instrucciones.",
+        "La frase debe mantener la forma y el sentido que pide la consigna."
+      ],
+      "contrastNoteEs": "No debe confundirse con no obligación.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d01.prohibition.1",
+          "ja": "ここでひをつけてはいけません",
+          "reading": "ここでひをつけてはいけません",
+          "segments": [
+            "ここでひをつけてはいけません"
+          ],
+          "es": "No se debe encender fuego aquí."
+        },
+        {
+          "id": "ex.pat.n4.d01.prohibition.2",
+          "ja": "このみずをのんではいけません",
+          "reading": "このみずをのんではいけません",
+          "segments": [
+            "このみずをのんではいけません"
+          ],
+          "es": "No se debe beber esta agua."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d01.prohibition.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que no se debe tocar el interruptor.",
+          "stimulus": "Escribe que no se debe tocar el interruptor.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このすいっちにさわってはいけません"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.prohibition.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe otra frase que use prohibición cortés.",
+          "stimulus": "Forma una frase original: prohibición cortés.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ここでごみをすててはいけません"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.prohibition.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Forma una frase original con el patrón Vてはいけません.",
+          "stimulus": "Forma una frase original: prohibición cortés.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このみずをのんではいけません"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-02",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejercicios estructurados; revisión lingüística humana pendiente."
+      }
+    },
+    {
+      "id": "pat.n4.d01.teiru-state",
+      "lessonId": "batch.n4.d01.l08",
+      "editorialIds": [
+        "N4.02.5"
+      ],
+      "pattern": "Vている",
+      "reading": "どうしてけいいる",
+      "functionEs": "Describe acción en curso o estado según el verbo.",
+      "structure": "Algunos verbos favorecen una lectura resultativa.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d01.anzen",
+        "word.n4.d01.kiken",
+        "word.n4.d01.chuui",
+        "word.n4.d01.kisoku",
+        "word.n4.d01.ruuru",
+        "word.n4.d01.anshin",
+        "word.n4.d01.buji",
+        "word.n4.d01.hi",
+        "word.n4.d01.kaji",
+        "word.n4.d01.himoto",
+        "word.n4.d01.nigeru",
+        "word.n4.d01.jishin",
+        "word.n4.d01.yuuji",
+        "word.n4.d01.kaji-14",
+        "word.n4.d01.kaden",
+        "word.n4.d01.kakei",
+        "word.n4.d01.kaoku",
+        "word.n4.d01.kajin",
+        "word.n4.d01.rusu",
+        "word.n4.d01.ikka",
+        "word.n4.d01.isshitsu",
+        "word.n4.d01.jishitsu",
+        "word.n4.d01.kuukan",
+        "word.n4.d01.kaigishitsu",
+        "word.n4.d01.kenkyuushitsu",
+        "word.n4.d01.shokudou",
+        "word.n4.d01.okugai",
+        "word.n4.d01.yagai",
+        "word.n4.d01.jika",
+        "word.n4.d01.byoushitsu",
+        "word.n4.d01.suidou",
+        "word.n4.d01.suidousui",
+        "word.n4.d01.yu",
+        "word.n4.d01.denryoku",
+        "word.n4.d01.dendou",
+        "word.n4.d01.danbou",
+        "word.n4.d01.reibou",
+        "word.n4.d01.kitchin",
+        "word.n4.d01.konsento",
+        "word.n4.d01.suitchi",
+        "word.n4.d01.katazukeru",
+        "word.n4.d01.suteru",
+        "word.n4.d01.hirou",
+        "word.n4.d01.yogoreru",
+        "word.n4.d01.kowasu",
+        "word.n4.d01.kowareru",
+        "word.n4.d01.naosu",
+        "word.n4.d01.naoru",
+        "word.n4.d01.kawaku",
+        "word.n4.d01.ochiru",
+        "word.n4.d01.shiyou",
+        "word.n4.d01.koshou",
+        "word.n4.d01.dougu",
+        "word.n4.d01.funbetsu",
+        "word.n4.d01.junbi",
+        "word.n4.d01.kyuuyou",
+        "kana.do",
+        "kana.u",
+        "kana.shi",
+        "kana.te",
+        "kana.ke",
+        "kana.i",
+        "kana.ru"
+      ],
+      "explanationEs": [
+        "Algunos verbos favorecen una lectura resultativa.",
+        "La frase debe mantener la forma y el sentido que pide la consigna."
+      ],
+      "contrastNoteEs": "No todos los verbos con ている expresan una acción que ocurre ahora.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d01.teiru-state.1",
+          "ja": "このでんとうがこわれています",
+          "reading": "このでんとうがこわれています",
+          "segments": [
+            "このでんとうがこわれています"
+          ],
+          "es": "Esta lámpara está averiada."
+        },
+        {
+          "id": "ex.pat.n4.d01.teiru-state.2",
+          "ja": "みずがかわいています",
+          "reading": "みずがかわいています",
+          "segments": [
+            "みずがかわいています"
+          ],
+          "es": "El agua se ha secado."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d01.teiru-state.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que la calefacción está encendida.",
+          "stimulus": "Di que la calefacción está encendida.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "だんぼうがついています"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.teiru-state.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe otra frase que use acción en curso o estado resultante.",
+          "stimulus": "Forma una frase original: acción en curso o estado resultante.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "すいどうがなおっています"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.teiru-state.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Forma una frase original con el patrón Vている.",
+          "stimulus": "Forma una frase original: acción en curso o estado resultante.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みずがかわいています"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-02",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejercicios estructurados; revisión lingüística humana pendiente."
+      }
+    },
+    {
+      "id": "pat.n4.d01.obligation",
+      "lessonId": "batch.n4.d01.l10",
+      "editorialIds": [
+        "N4.02.6"
+      ],
+      "pattern": "Vなければならない／Vなきゃ",
+      "reading": "どうしないけいければならない",
+      "functionEs": "Expresa una acción necesaria; la forma contraída es informal.",
+      "structure": "El contexto y el interlocutor guían el registro.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d01.anzen",
+        "word.n4.d01.kiken",
+        "word.n4.d01.chuui",
+        "word.n4.d01.kisoku",
+        "word.n4.d01.ruuru",
+        "word.n4.d01.anshin",
+        "word.n4.d01.buji",
+        "word.n4.d01.hi",
+        "word.n4.d01.kaji",
+        "word.n4.d01.himoto",
+        "word.n4.d01.nigeru",
+        "word.n4.d01.jishin",
+        "word.n4.d01.yuuji",
+        "word.n4.d01.kaji-14",
+        "word.n4.d01.kaden",
+        "word.n4.d01.kakei",
+        "word.n4.d01.kaoku",
+        "word.n4.d01.kajin",
+        "word.n4.d01.rusu",
+        "word.n4.d01.ikka",
+        "word.n4.d01.isshitsu",
+        "word.n4.d01.jishitsu",
+        "word.n4.d01.kuukan",
+        "word.n4.d01.kaigishitsu",
+        "word.n4.d01.kenkyuushitsu",
+        "word.n4.d01.shokudou",
+        "word.n4.d01.okugai",
+        "word.n4.d01.yagai",
+        "word.n4.d01.jika",
+        "word.n4.d01.byoushitsu",
+        "word.n4.d01.suidou",
+        "word.n4.d01.suidousui",
+        "word.n4.d01.yu",
+        "word.n4.d01.denryoku",
+        "word.n4.d01.dendou",
+        "word.n4.d01.danbou",
+        "word.n4.d01.reibou",
+        "word.n4.d01.kitchin",
+        "word.n4.d01.konsento",
+        "word.n4.d01.suitchi",
+        "word.n4.d01.katazukeru",
+        "word.n4.d01.suteru",
+        "word.n4.d01.hirou",
+        "word.n4.d01.yogoreru",
+        "word.n4.d01.kowasu",
+        "word.n4.d01.kowareru",
+        "word.n4.d01.naosu",
+        "word.n4.d01.naoru",
+        "word.n4.d01.kawaku",
+        "word.n4.d01.ochiru",
+        "word.n4.d01.shiyou",
+        "word.n4.d01.koshou",
+        "word.n4.d01.dougu",
+        "word.n4.d01.funbetsu",
+        "word.n4.d01.junbi",
+        "word.n4.d01.kyuuyou",
+        "word.n4.d01.shusseki",
+        "word.n4.d01.kaigi",
+        "word.n4.d01.maniau",
+        "word.n4.d01.suishitsu",
+        "word.n4.d01.dentou",
+        "word.n4.d01.yousui",
+        "kana.do",
+        "kana.u",
+        "kana.shi",
+        "kana.na",
+        "kana.i",
+        "kana.ke",
+        "kana.re",
+        "kana.ba",
+        "kana.ra"
+      ],
+      "explanationEs": [
+        "El contexto y el interlocutor guían el registro.",
+        "La frase debe mantener la forma y el sentido que pide la consigna."
+      ],
+      "contrastNoteEs": "なきゃ es coloquial; no se usa como equivalente formal.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d01.obligation.1",
+          "ja": "あしたまでにじゅんびしなければならない",
+          "reading": "あしたまでにじゅんびしなければならない",
+          "segments": [
+            "あしたまでにじゅんびしなければならない"
+          ],
+          "es": "Hay que dejar listos los preparativos antes de mañana.",
+          "audioRef": "audio.n4.d01.example.pattern.obligation.1"
+        },
+        {
+          "id": "ex.pat.n4.d01.obligation.2",
+          "ja": "かいぎにまにあわなければならない",
+          "reading": "かいぎにまにあわなければならない",
+          "segments": [
+            "かいぎにまにあわなければならない"
+          ],
+          "es": "Debemos llegar a tiempo a la reunión.",
+          "audioRef": "audio.n4.d01.example.pattern.obligation.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d01.obligation.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que debes llegar a tiempo a la reunión.",
+          "stimulus": "Di que debes llegar a tiempo a la reunión.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かいぎにまにあわなければならない"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.obligation.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe otra frase que use obligación y forma contraída.",
+          "stimulus": "Forma una frase original: obligación y forma contraída.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ひなんのじゅんびをしなければならない"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.obligation.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Forma una frase original con el patrón Vなければならない／Vなきゃ.",
+          "stimulus": "Forma una frase original: obligación y forma contraída.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かいぎにまにあわなければならない"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-03",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejercicios estructurados; revisión lingüística humana pendiente."
+      }
+    },
+    {
+      "id": "pat.n4.d01.no-obligation",
+      "lessonId": "batch.n4.d01.l11",
+      "editorialIds": [
+        "N4.03.3",
+        "N4.03.4",
+        "N4.03.5"
+      ],
+      "pattern": "Vなくてもいい",
+      "reading": "どうしないけいくてもいい",
+      "functionEs": "Indica que no es necesario realizar una acción.",
+      "structure": "Puede responder a una duda sobre reglas o preparación.",
+      "level": "N4",
+      "prerequisiteIds": [
+        "word.n4.d01.anzen",
+        "word.n4.d01.kiken",
+        "word.n4.d01.chuui",
+        "word.n4.d01.kisoku",
+        "word.n4.d01.ruuru",
+        "word.n4.d01.anshin",
+        "word.n4.d01.buji",
+        "word.n4.d01.hi",
+        "word.n4.d01.kaji",
+        "word.n4.d01.himoto",
+        "word.n4.d01.nigeru",
+        "word.n4.d01.jishin",
+        "word.n4.d01.yuuji",
+        "word.n4.d01.kaji-14",
+        "word.n4.d01.kaden",
+        "word.n4.d01.kakei",
+        "word.n4.d01.kaoku",
+        "word.n4.d01.kajin",
+        "word.n4.d01.rusu",
+        "word.n4.d01.ikka",
+        "word.n4.d01.isshitsu",
+        "word.n4.d01.jishitsu",
+        "word.n4.d01.kuukan",
+        "word.n4.d01.kaigishitsu",
+        "word.n4.d01.kenkyuushitsu",
+        "word.n4.d01.shokudou",
+        "word.n4.d01.okugai",
+        "word.n4.d01.yagai",
+        "word.n4.d01.jika",
+        "word.n4.d01.byoushitsu",
+        "word.n4.d01.suidou",
+        "word.n4.d01.suidousui",
+        "word.n4.d01.yu",
+        "word.n4.d01.denryoku",
+        "word.n4.d01.dendou",
+        "word.n4.d01.danbou",
+        "word.n4.d01.reibou",
+        "word.n4.d01.kitchin",
+        "word.n4.d01.konsento",
+        "word.n4.d01.suitchi",
+        "word.n4.d01.katazukeru",
+        "word.n4.d01.suteru",
+        "word.n4.d01.hirou",
+        "word.n4.d01.yogoreru",
+        "word.n4.d01.kowasu",
+        "word.n4.d01.kowareru",
+        "word.n4.d01.naosu",
+        "word.n4.d01.naoru",
+        "word.n4.d01.kawaku",
+        "word.n4.d01.ochiru",
+        "word.n4.d01.shiyou",
+        "word.n4.d01.koshou",
+        "word.n4.d01.dougu",
+        "word.n4.d01.funbetsu",
+        "word.n4.d01.junbi",
+        "word.n4.d01.kyuuyou",
+        "word.n4.d01.shusseki",
+        "word.n4.d01.kaigi",
+        "word.n4.d01.maniau",
+        "word.n4.d01.suishitsu",
+        "word.n4.d01.dentou",
+        "word.n4.d01.yousui",
+        "kana.do",
+        "kana.u",
+        "kana.shi",
+        "kana.na",
+        "kana.i",
+        "kana.ke",
+        "kana.ku",
+        "kana.te",
+        "kana.mo"
+      ],
+      "explanationEs": [
+        "Puede responder a una duda sobre reglas o preparación.",
+        "La frase debe mantener la forma y el sentido que pide la consigna."
+      ],
+      "contrastNoteEs": "No significa que la acción esté prohibida.",
+      "examples": [
+        {
+          "id": "ex.pat.n4.d01.no-obligation.1",
+          "ja": "きょうはでんとうをけさなくてもいい",
+          "reading": "きょうはでんとうをけさなくてもいい",
+          "segments": [
+            "きょうはでんとうをけさなくてもいい"
+          ],
+          "es": "Hoy no hace falta apagar la luz.",
+          "audioRef": "audio.n4.d01.example.pattern.no-obligation.1"
+        },
+        {
+          "id": "ex.pat.n4.d01.no-obligation.2",
+          "ja": "いそがなくてもいいです",
+          "reading": "いそがなくてもいいです",
+          "segments": [
+            "いそがなくてもいいです"
+          ],
+          "es": "No es necesario apresurarse.",
+          "audioRef": "audio.n4.d01.example.pattern.no-obligation.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n4.d01.no-obligation.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que no hace falta preparar la sala hoy.",
+          "stimulus": "Di que no hace falta preparar la sala hoy.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "きょうはかいぎしつをじゅんびしなくてもいい"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.no-obligation.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe otra frase que use ausencia de obligación.",
+          "stimulus": "Forma una frase original: ausencia de obligación.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ここではくつをぬがなくてもいい"
+          ]
+        },
+        {
+          "id": "drill.pat.n4.d01.no-obligation.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Forma una frase original con el patrón Vなくてもいい.",
+          "stimulus": "Forma una frase original: ausencia de obligación.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いそがなくてもいいです"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md#N4-03",
+        "accessedAt": "2026-10-20",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón y ejercicios estructurados; revisión lingüística humana pendiente."
+      }
+    }
+  ]
+}

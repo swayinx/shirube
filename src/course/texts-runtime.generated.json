@@ -2,6 +2,127 @@
   "schema": "shirube.texts.v1",
   "passages": [
     {
+      "id": "text.n4.d01.house-notice",
+      "kind": "reading",
+      "lessonId": "batch.n4.d01.l10",
+      "itemId": "pat.n4.d01.obligation",
+      "genre": "aviso de convivencia",
+      "editorialIds": [
+        "N4.02.5"
+      ],
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Pasaje original y preguntas estructurados; revisión lingüística/didáctica y auditiva humana pendiente."
+      },
+      "level": "N4",
+      "domainId": "n4-d01-normas-peticiones"
+    },
+    {
+      "id": "text.n4.d01.appliance-repair",
+      "kind": "reading",
+      "lessonId": "batch.n4.d01.l10",
+      "itemId": "pat.n4.d01.obligation",
+      "genre": "mensaje doméstico",
+      "editorialIds": [
+        "N4.02.6"
+      ],
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Pasaje original y preguntas estructurados; revisión lingüística/didáctica y auditiva humana pendiente."
+      },
+      "level": "N4",
+      "domainId": "n4-d01-normas-peticiones"
+    },
+    {
+      "id": "text.n4.d01.earthquake-preparation",
+      "kind": "reading",
+      "lessonId": "batch.n4.d01.l10",
+      "itemId": "pat.n4.d01.obligation",
+      "genre": "nota de prevención",
+      "editorialIds": [
+        "N4.03.3"
+      ],
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Pasaje original y preguntas estructurados; revisión lingüística/didáctica y auditiva humana pendiente."
+      },
+      "level": "N4",
+      "domainId": "n4-d01-normas-peticiones"
+    },
+    {
+      "id": "text.n4.d01.repair-dialogue",
+      "kind": "listening",
+      "lessonId": "batch.n4.d01.l10",
+      "itemId": "pat.n4.d01.obligation",
+      "genre": "intercambio de mantenimiento",
+      "editorialIds": [
+        "N4.02.3"
+      ],
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Pasaje original y preguntas estructurados; revisión lingüística/didáctica y auditiva humana pendiente."
+      },
+      "level": "N4",
+      "domainId": "n4-d01-normas-peticiones",
+      "turns": [
+        {
+          "audioRef": "audio.n4.d01.text.repair-dialogue.turn01",
+          "voiceId": "13"
+        },
+        {
+          "audioRef": "audio.n4.d01.text.repair-dialogue.turn02",
+          "voiceId": "2"
+        },
+        {
+          "audioRef": "audio.n4.d01.text.repair-dialogue.turn03",
+          "voiceId": "13"
+        },
+        {
+          "audioRef": "audio.n4.d01.text.repair-dialogue.turn04",
+          "voiceId": "2"
+        }
+      ]
+    },
+    {
+      "id": "text.n4.d01.emergency-dialogue",
+      "kind": "listening",
+      "lessonId": "batch.n4.d01.l11",
+      "itemId": "pat.n4.d01.no-obligation",
+      "genre": "conversación de emergencia",
+      "editorialIds": [
+        "N4.03.4"
+      ],
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Pasaje original y preguntas estructurados; revisión lingüística/didáctica y auditiva humana pendiente."
+      },
+      "level": "N4",
+      "domainId": "n4-d01-normas-peticiones",
+      "turns": [
+        {
+          "audioRef": "audio.n4.d01.text.emergency-dialogue.turn01",
+          "voiceId": "13"
+        },
+        {
+          "audioRef": "audio.n4.d01.text.emergency-dialogue.turn02",
+          "voiceId": "2"
+        },
+        {
+          "audioRef": "audio.n4.d01.text.emergency-dialogue.turn03",
+          "voiceId": "13"
+        },
+        {
+          "audioRef": "audio.n4.d01.text.emergency-dialogue.turn04",
+          "voiceId": "2"
+        }
+      ]
+    },
+    {
       "id": "text.n5.d01.reading.01",
       "kind": "reading",
       "lessonId": "batch.n5.d01.l02",
@@ -477,6 +598,17 @@
     }
   ],
   "taskRefs": {
+    "text.task.n4.d01.house-notice.1": "text.n4.d01.house-notice",
+    "text.task.n4.d01.house-notice.2": "text.n4.d01.house-notice",
+    "text.task.n4.d01.appliance-repair.1": "text.n4.d01.appliance-repair",
+    "text.task.n4.d01.appliance-repair.2": "text.n4.d01.appliance-repair",
+    "text.task.n4.d01.earthquake-preparation.1": "text.n4.d01.earthquake-preparation",
+    "text.task.n4.d01.earthquake-preparation.2": "text.n4.d01.earthquake-preparation",
+    "text.task.n4.d01.repair-dialogue.1": "text.n4.d01.repair-dialogue",
+    "text.task.n4.d01.repair-dialogue.2": "text.n4.d01.repair-dialogue",
+    "text.task.n4.d01.repair-dialogue.3": "text.n4.d01.repair-dialogue",
+    "text.task.n4.d01.emergency-dialogue.1": "text.n4.d01.emergency-dialogue",
+    "text.task.n4.d01.emergency-dialogue.2": "text.n4.d01.emergency-dialogue",
     "text.task.n5.d01.reading.01.1": "text.n5.d01.reading.01",
     "text.task.n5.d01.reading.01.2": "text.n5.d01.reading.01",
     "text.task.n5.d01.reading.02.1": "text.n5.d01.reading.02",
