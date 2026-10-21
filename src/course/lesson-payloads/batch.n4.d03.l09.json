@@ -456,6 +456,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d03.kokochi.reading.guided",
+      "itemId": "word.n4.d03.kokochi",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d03.kokochi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "心地",
+      "acceptedAnswers": [
+        "ここち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.kokochi.reading.isolated",
+      "itemId": "word.n4.d03.kokochi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d03.kokochi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "心地",
+      "acceptedAnswers": [
+        "ここち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.kokochi.reading.context",
+      "itemId": "word.n4.d03.kokochi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d03.kokochi.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "この部屋は心地がいいです。",
+      "acceptedAnswers": [
+        "ここち"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d03.imi.meaning.guided",
       "itemId": "word.n4.d03.imi",
       "kind": "meaning",
@@ -1107,6 +1161,32 @@
       }
     },
     {
+      "id": "obj.word.n4.d03.kokochi.kana-structure-retrieval",
+      "itemId": "word.n4.d03.kokochi",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n4.d03.kokochi."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de word.n4.d03.kokochi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d03.imi.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.imi",
       "unitId": "ud.n4.d03.capacidad-favores-razones",
@@ -1404,7 +1484,8 @@
           "obj.word.n4.d03.shikataganai.written-form-production",
           "obj.word.n4.d03.shikataganai.kana-structure-retrieval",
           "obj.word.n4.d03.kokochi.lexical-meaning-retrieval",
-          "obj.word.n4.d03.kokochi.written-form-production"
+          "obj.word.n4.d03.kokochi.written-form-production",
+          "obj.word.n4.d03.kokochi.kana-structure-retrieval"
         ],
         "examples": [
           {

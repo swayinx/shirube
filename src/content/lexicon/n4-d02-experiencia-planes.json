@@ -1688,7 +1688,23 @@
       "editorialIds": [
         "N4.04.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "小",
+          "role": "recognition",
+          "readingInWord": "しょう"
+        },
+        {
+          "char": "学",
+          "role": "recognition",
+          "readingInWord": "がっ"
+        },
+        {
+          "char": "校",
+          "role": "recognition",
+          "readingInWord": "こう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.sho",
         "kana.u",
@@ -1742,7 +1758,23 @@
       "editorialIds": [
         "N4.04.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "中",
+          "role": "recognition",
+          "readingInWord": "ちゅう"
+        },
+        {
+          "char": "学",
+          "role": "recognition",
+          "readingInWord": "がっ"
+        },
+        {
+          "char": "校",
+          "role": "recognition",
+          "readingInWord": "こう"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.chu",
         "kana.u",
@@ -1796,7 +1828,18 @@
       "editorialIds": [
         "N4.04.4"
       ],
-      "kanji": [],
+      "kanji": [
+        {
+          "char": "失",
+          "role": "recognition",
+          "readingInWord": "しっ"
+        },
+        {
+          "char": "敗",
+          "role": "recognition",
+          "readingInWord": "ぱい"
+        }
+      ],
       "prerequisiteItemIds": [
         "kana.shi",
         "kana.pa",
@@ -3422,9 +3465,19 @@
       ],
       "kanji": [
         {
+          "char": "出",
+          "role": "recognition",
+          "readingInWord": "で"
+        },
+        {
+          "char": "来",
+          "role": "recognition",
+          "readingInWord": "き"
+        },
+        {
           "char": "事",
-          "role": "exposure",
-          "readingInWord": "できごと"
+          "role": "recognition",
+          "readingInWord": "ごと"
         }
       ],
       "prerequisiteItemIds": [
@@ -3660,8 +3713,8 @@
       "kanji": [
         {
           "char": "通",
-          "role": "exposure",
-          "readingInWord": "どうり"
+          "role": "recognition",
+          "readingInWord": "どう"
         }
       ],
       "prerequisiteItemIds": [
@@ -3677,8 +3730,9 @@
           "ja": "計画の通りに進みます。",
           "reading": "けいかくのとおりにすすみます",
           "segments": [
+            "計画の",
             "通り",
-            "計画のに進みます。"
+            "に進みます。"
           ],
           "es": "Avanzo según el plan."
         }
@@ -3844,13 +3898,13 @@
       "kanji": [
         {
           "char": "発",
-          "role": "exposure",
-          "readingInWord": "はっそく"
+          "role": "recognition",
+          "readingInWord": "はっ"
         },
         {
           "char": "足",
           "role": "recognition",
-          "readingInWord": "はっそく"
+          "readingInWord": "そく"
         }
       ],
       "prerequisiteItemIds": [

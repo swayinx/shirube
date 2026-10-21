@@ -875,6 +875,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d02.dekigoto.reading.guided",
+      "itemId": "word.n4.d02.dekigoto",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d02.dekigoto.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "出来事",
+      "acceptedAnswers": [
+        "できごと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d02.dekigoto.reading.isolated",
+      "itemId": "word.n4.d02.dekigoto",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d02.dekigoto.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "出来事",
+      "acceptedAnswers": [
+        "できごと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d02.dekigoto.reading.context",
+      "itemId": "word.n4.d02.dekigoto",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d02.dekigoto.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "昨日、学校でおもしろい出来事がありました。",
+      "acceptedAnswers": [
+        "できごと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d02.okoru.meaning.guided",
       "itemId": "word.n4.d02.okoru",
       "kind": "meaning",
@@ -1538,6 +1592,44 @@
       }
     },
     {
+      "id": "obj.word.n4.d02.dekigoto.kana-structure-retrieval",
+      "itemId": "word.n4.d02.dekigoto",
+      "unitId": "ud.n4.d02.experiencia-planes",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de word.n4.d02.dekigoto."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n4.d02.dekigoto."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n4.d02.dekigoto."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n4.d02.dekigoto."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d02.okoru.lexical-meaning-retrieval",
       "itemId": "word.n4.d02.okoru",
       "unitId": "ud.n4.d02.experiencia-planes",
@@ -2170,6 +2262,7 @@
           "obj.word.n4.d02.seikatsu.kana-structure-retrieval",
           "obj.word.n4.d02.dekigoto.lexical-meaning-retrieval",
           "obj.word.n4.d02.dekigoto.written-form-production",
+          "obj.word.n4.d02.dekigoto.kana-structure-retrieval",
           "obj.word.n4.d02.okoru.lexical-meaning-retrieval",
           "obj.word.n4.d02.okoru.written-form-production",
           "obj.word.n4.d02.okoru.kana-structure-retrieval"

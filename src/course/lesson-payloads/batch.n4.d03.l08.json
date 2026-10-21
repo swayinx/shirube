@@ -748,6 +748,60 @@
       "payloadLoading": "deferred"
     },
     {
+      "id": "content.word.n4.d03.naraigoto.reading.guided",
+      "itemId": "word.n4.d03.naraigoto",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n4.d03.naraigoto.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "習い事",
+      "acceptedAnswers": [
+        "ならいごと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.naraigoto.reading.isolated",
+      "itemId": "word.n4.d03.naraigoto",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d03.naraigoto.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "習い事",
+      "acceptedAnswers": [
+        "ならいごと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d03.naraigoto.reading.context",
+      "itemId": "word.n4.d03.naraigoto",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n4.d03.naraigoto.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de la palabra.",
+      "stimulus": "妹は週末、ピアノの習い事に行っています。",
+      "acceptedAnswers": [
+        "ならいごと"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
       "id": "content.word.n4.d03.hitoanshin.meaning.guided",
       "itemId": "word.n4.d03.hitoanshin",
       "kind": "meaning",
@@ -1498,6 +1552,50 @@
       }
     },
     {
+      "id": "obj.word.n4.d03.naraigoto.kana-structure-retrieval",
+      "itemId": "word.n4.d03.naraigoto",
+      "unitId": "ud.n4.d03.capacidad-favores-razones",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.na.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.na antes de word.n4.d03.naraigoto."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de word.n4.d03.naraigoto."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n4.d03.naraigoto."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.go antes de word.n4.d03.naraigoto."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n4.d03.naraigoto."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d03.hitoanshin.lexical-meaning-retrieval",
       "itemId": "word.n4.d03.hitoanshin",
       "unitId": "ud.n4.d03.capacidad-favores-razones",
@@ -2200,6 +2298,7 @@
         "introducedObjectiveIds": [
           "obj.word.n4.d03.naraigoto.lexical-meaning-retrieval",
           "obj.word.n4.d03.naraigoto.written-form-production",
+          "obj.word.n4.d03.naraigoto.kana-structure-retrieval",
           "obj.word.n4.d03.hitoanshin.lexical-meaning-retrieval",
           "obj.word.n4.d03.hitoanshin.written-form-production",
           "obj.word.n4.d03.hitoanshin.kana-structure-retrieval",
