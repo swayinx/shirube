@@ -109,6 +109,8 @@ try {
   assert.deepEqual(eligibility.nextLearningStep(empty, { access: 'preview' }), {
     lessonId: 'demo.vowels', reason: 'Siguiente contenido disponible según sus requisitos declarados. 5 objetivo(s) siguen en borrador; el acceso de vista previa no afirma revisión editorial.', kind: 'learn',
   });
+  assert.equal(catalog.didacticUnits.find(unit => unit.lessons.includes(eligibility.nextLearningStep(empty, { access:'preview' }).lessonId))?.coverTone, 'foundation',
+    'Sin aplicaciones elegibles, la sugerencia conserva el primer contenido fundacional disponible.');
 
   const legacy = { ...empty, completed: ['demo.vowels'] };
   delete legacy.presentations;
@@ -124,10 +126,12 @@ try {
   assert.equal(eligibility.nextLearningStep(resumeSession, { access: 'preview' }).kind, 'resume', 'La introducción elegida se puede retomar aunque se repita una lección completada.');
   assert.doesNotMatch(eligibility.nextLearningStep(resumeSession, { access: 'preview' }).reason, /obj\.[\w.-]+/u, 'Los motivos visibles no exponen IDs internos.');
   const activePractice = { ...resumeSession, phase: 'practice' };
+  const activeSnapshot = structuredClone(activePractice);
   const blockedPublishedResume = eligibility.nextLearningStep(activePractice, { access: 'published' });
   assert.equal(blockedPublishedResume.kind, 'blocked');
   assert.equal(blockedPublishedResume.lessonId, catalog.lessons[1].id);
   assert.deepEqual(activePractice, { ...resumeSession, phase: 'practice' }, 'La sugerencia no modifica la sesión activa.');
+  assert.deepEqual(activePractice, activeSnapshot, 'Las selecciones y bloqueos publicados conservan el snapshot de sesión.');
   assert.equal(eligibility.nextLearningStep(activePractice, { access: 'preview' }).kind, 'resume', 'La vista previa puede reanudar actividad legacy con aviso.');
 
   const publicationFixture = runtimeCatalog.objectives.find(objective => objective.id === 'obj.kana.a.kana-decoding');
