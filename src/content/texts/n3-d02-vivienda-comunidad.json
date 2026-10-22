@@ -1,0 +1,199 @@
+{
+  "schema": 1,
+  "domainId": "n3-d02-vivienda-comunidad",
+  "batchId": "n3-d02-vivienda-comunidad",
+  "level": "N3",
+  "passages": [
+    {
+      "id": "text.n3.d02.moving-notice",
+      "kind": "reading",
+      "lessonId": "batch.n3.d02.l05",
+      "itemId": "pat.n3.d02.te-kuru-movement",
+      "genre": "aviso vecinal",
+      "editorialIds": [
+        "T.04.4",
+        "T.04.5",
+        "T.04.6"
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-03-n3.md#N3-04",
+        "accessedAt": "2026-10-21"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Texto y tareas originales; revisión lingüística y didáctica pendiente."
+      },
+      "body": "らいげつから、にかいのあきべやをしゅうりします。さぎょうはげつようびからきんようびまで、あさくじからごごさんじまでです。さぎょうのあいだ、にかいのろうかはとおれません。げんかんからはいって、ひだりのかいだんをつかってください。こうじのおとがきこえることがあります。よるはさぎょうをしません。ひっこしやへやのそうだんは、かんりまどぐちへれんらくしてください。",
+      "tasks": [
+        {
+          "id": "text.task.n3.d02.moving-notice.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "Responde en japonés: ¿en qué horario se realizarán las reparaciones?",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "げつようびからきんようびまで、あさくじからごごさんじまでです。",
+          "selfCheckCriteria": [
+            "Menciona los días laborables de lunes a viernes.",
+            "Indica el horario de nueve de la mañana a tres de la tarde.",
+            "No afirma que haya trabajo nocturno."
+          ],
+          "evidenceRevision": 1
+        },
+        {
+          "id": "text.task.n3.d02.moving-notice.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué recorrido deben usar los residentes mientras se trabaja? Responde en japonés.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "げんかんからはいって、ひだりのかいだんをつかいます。",
+          "selfCheckCriteria": [
+            "Indica que se entra por la entrada principal.",
+            "Menciona la escalera de la izquierda.",
+            "No inventa un acceso distinto."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text.n3.d02.registration-guide",
+      "kind": "reading",
+      "lessonId": "batch.n3.d02.l11",
+      "itemId": "pat.n3.d02.passive-direct",
+      "genre": "guía de trámite",
+      "editorialIds": [
+        "T.12.3",
+        "T.12.4",
+        "T.12.5"
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-03-n3.md#N3-05",
+        "accessedAt": "2026-10-21"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Texto y tareas originales; revisión lingüística y didáctica pendiente."
+      },
+      "body": "きょうどうしつをつかうひとは、まどぐちでとうろくしてください。もうしこみには、なまえ、へやばんごう、れんらくさきがひつようです。しょるいをていしゅつしたあと、うけつけでばんごうをうけとります。けっかはらいしゅうのげつようびまでに、ゆうびんでつうちされます。しめきりをすぎたもうしこみは、つぎのつきにうけつけます。",
+      "tasks": [
+        {
+          "id": "text.task.n3.d02.registration-guide.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "Responde en japonés: ¿qué datos deben incluirse en la solicitud?",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "なまえとへやばんごうとれんらくさきです。",
+          "selfCheckCriteria": [
+            "Incluye el nombre.",
+            "Incluye el número de habitación y un contacto.",
+            "No añade un documento que el texto no exige."
+          ],
+          "evidenceRevision": 1
+        },
+        {
+          "id": "text.task.n3.d02.registration-guide.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Cuándo y cómo se comunica el resultado? Responde en japonés.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "らいしゅうのげつようびまでに、ゆうびんでつうちされます。",
+          "selfCheckCriteria": [
+            "Indica el límite temporal del próximo lunes.",
+            "Menciona el correo postal.",
+            "No presenta el aviso como una llamada telefónica."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text.n3.d02.noise-report",
+      "kind": "listening",
+      "lessonId": "batch.n3.d02.l10",
+      "itemId": "pat.n3.d02.passive-adverse",
+      "genre": "consulta a la administración",
+      "editorialIds": [
+        "T.09.5",
+        "T.09.6"
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-03-n3.md#N3-05",
+        "accessedAt": "2026-10-21"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Guion original; audio no generado ni revisado por hablante competente."
+      },
+      "turns": [
+        {
+          "speaker": "Residenta",
+          "audioRef": "audio.n3.d02.noise-report.turn01",
+          "voiceId": "13",
+          "audioText": "すみませんよるにさんかいからそうおんがきこえてねむれませんでした",
+          "transcript": "すみません。よるにさんかいからそうおんがきこえて、ねむれませんでした。"
+        },
+        {
+          "speaker": "Administración",
+          "audioRef": "audio.n3.d02.noise-report.turn02",
+          "voiceId": "2",
+          "audioText": "いつごろからつづいていますか",
+          "transcript": "いつごろからつづいていますか。"
+        },
+        {
+          "speaker": "Residenta",
+          "audioRef": "audio.n3.d02.noise-report.turn03",
+          "voiceId": "13",
+          "audioText": "こんしゅうのげつようびからですよるじゅういちじごろにはじまります",
+          "transcript": "こんしゅうのげつようびからです。よるじゅういちじごろにはじまります。"
+        },
+        {
+          "speaker": "Administración",
+          "audioRef": "audio.n3.d02.noise-report.turn04",
+          "voiceId": "2",
+          "audioText": "わかりましたあしたたんとうしゃといっしょにかくにんしてきますけいじにもおしらせをだします",
+          "transcript": "わかりました。あした、たんとうしゃといっしょにかくにんしてきます。けいじにもおしらせをだします。"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "text.task.n3.d02.noise-report.1",
+          "kind": "short-answer",
+          "mode": "independent",
+          "prompt": "¿Qué problema describe la residente?",
+          "acceptedAnswers": [
+            "ruido nocturno",
+            "ruido por la noche",
+            "no puede dormir por el ruido"
+          ]
+        },
+        {
+          "id": "text.task.n3.d02.noise-report.2",
+          "kind": "short-answer",
+          "mode": "independent",
+          "prompt": "¿Desde cuándo ocurre el problema?",
+          "acceptedAnswers": [
+            "desde el lunes de esta semana",
+            "desde el lunes"
+          ]
+        },
+        {
+          "id": "text.task.n3.d02.noise-report.3",
+          "kind": "short-answer",
+          "mode": "independent",
+          "prompt": "¿A qué hora empieza aproximadamente el ruido?",
+          "acceptedAnswers": [
+            "alrededor de las once de la noche",
+            "a las once de la noche"
+          ]
+        }
+      ]
+    }
+  ]
+}

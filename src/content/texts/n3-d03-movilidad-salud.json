@@ -1,0 +1,197 @@
+{
+  "schema": 1,
+  "domainId": "n3-d03-movilidad-salud",
+  "batchId": "n3-d03-movilidad-salud",
+  "level": "N3",
+  "passages": [
+    {
+      "id": "text.n3.d03.route-change",
+      "kind": "reading",
+      "lessonId": "batch.n3.d03.l03",
+      "itemId": "pat.n3.d03.tara-condition",
+      "genre": "aviso de cambio de ruta",
+      "editorialIds": [
+        "T.07.4",
+        "T.07.5"
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-03-n3.md#N3-06",
+        "accessedAt": "2026-10-21"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Estructura validada automáticamente; revisión lingüística y didáctica pendiente."
+      },
+      "body": "あしたのあさ、えきのこうじでいつものいりぐちがつかえません。えきについたら、ひがしぐちからはいってください。でんしゃのはっしゃじこくはかわりませんが、のりばがひとつとなりになります。のりかえにじかんがかかるので、いつもよりじゅっぷんはやくでたほうがいいです。みちがわからなければ、えきいんにきいてください。",
+      "tasks": [
+        {
+          "id": "text.task.n3.d03.route-change.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "Responde en japonés: ¿por qué entrada deben ingresar mañana?",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "ひがしぐちからはいります。",
+          "selfCheckCriteria": [
+            "Menciona la entrada este.",
+            "No indica que se use la entrada habitual.",
+            "Responde con información que aparece en el pasaje y no añade una acción no mencionada."
+          ],
+          "evidenceRevision": 1
+        },
+        {
+          "id": "text.task.n3.d03.route-change.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué recomienda el aviso para hacer el transbordo? Responde en japonés.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "いつもよりじゅっぷんはやくでます。",
+          "selfCheckCriteria": [
+            "Indica salir diez minutos antes de lo habitual.",
+            "Relaciona la recomendación con el tiempo de transbordo.",
+            "Responde con información que aparece en el pasaje y no añade una acción no mencionada."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text.n3.d03.symptom-note",
+      "kind": "reading",
+      "lessonId": "batch.n3.d03.l05",
+      "itemId": "pat.n3.d03.ta-houga-ii",
+      "genre": "nota de seguimiento de salud",
+      "editorialIds": [
+        "T.08.3",
+        "T.08.4"
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-03-n3.md#N3-07",
+        "accessedAt": "2026-10-21"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Estructura validada automáticamente; revisión lingüística y didáctica pendiente."
+      },
+      "body": "りょこうのふつかめから、のどがいたくてせきがでました。ねつはありませんでしたが、よるになるとせきがつづきました。むりにあるかず、やどでやすみました。あさになってもぐあいがもどらなかったので、よやくをへんこうして、ちかくのいりょうきかんにそうだんしました。しょうじょうがつづくときは、はやめにそうだんしたほうがいいです。",
+      "tasks": [
+        {
+          "id": "text.task.n3.d03.symptom-note.1",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué síntoma continuó por la noche? Responde en japonés.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "せきがつづきました。",
+          "selfCheckCriteria": [
+            "Identifica la tos.",
+            "Indica que continuó durante la noche.",
+            "Responde con información que aparece en el pasaje y no añade una acción no mencionada."
+          ]
+        },
+        {
+          "id": "text.task.n3.d03.symptom-note.2",
+          "kind": "open-response",
+          "mode": "independent",
+          "prompt": "¿Qué hizo cuando no mejoró por la mañana? Responde en japonés.",
+          "rubricRef": "rubric.inferential-reading.v1",
+          "modelAnswer": "よやくをへんこうして、いりょうきかんにそうだんしました。",
+          "selfCheckCriteria": [
+            "Menciona el cambio de la reserva.",
+            "Indica que consultó un centro médico.",
+            "Responde con información que aparece en el pasaje y no añade una acción no mencionada."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "text.n3.d03.station-health-call",
+      "kind": "listening",
+      "lessonId": "batch.n3.d03.l02",
+      "itemId": "pat.n3.d03.ba-condition",
+      "genre": "consulta en la estación durante un viaje",
+      "editorialIds": [
+        "T.07.6",
+        "T.08.5"
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "temario-03-n3.md#N3-06",
+        "accessedAt": "2026-10-21"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Guion original; audio no generado ni revisado por hablante competente. El TTS no equivale a pronunciación aprobada."
+      },
+      "turns": [
+        {
+          "speaker": "Viajera",
+          "audioRef": "audio.n3.d03.station-health.turn01",
+          "voiceId": "13",
+          "audioText": "すみませんでんしゃののりばがわからなくてからだもちょっとだるいです",
+          "transcript": "すみません。でんしゃののりばがわからなくて、からだもちょっとだるいです。"
+        },
+        {
+          "speaker": "Personal",
+          "audioRef": "audio.n3.d03.station-health.turn02",
+          "voiceId": "2",
+          "audioText": "どこまでいきますかじこくひょうをみていっしょにかくにんしましょう",
+          "transcript": "どこまでいきますか。じこくひょうをみて、いっしょにかくにんしましょう。"
+        },
+        {
+          "speaker": "Viajera",
+          "audioRef": "audio.n3.d03.station-health.turn03",
+          "voiceId": "13",
+          "audioText": "つぎのえきでおりますでもうやくをのんだのでねつはありません",
+          "transcript": "つぎのえきでおります。でも、くすりをのんだので、ねつはありません。"
+        },
+        {
+          "speaker": "Personal",
+          "audioRef": "audio.n3.d03.station-health.turn04",
+          "voiceId": "2",
+          "audioText": "つぎのえきについたらむりをせずやすんでくださいぐあいがわるくなればちかくのまどぐちにそうだんしてください",
+          "transcript": "つぎのえきについたら、むりをせずやすんでください。ぐあいがわるくなれば、ちかくのまどぐちにそうだんしてください。"
+        }
+      ],
+      "tasks": [
+        {
+          "id": "text.task.n3.d03.station-health.1",
+          "kind": "short-answer",
+          "mode": "independent",
+          "prompt": "¿Qué información quiere confirmar la viajera?",
+          "acceptedAnswers": [
+            "el andén o lugar donde abordar",
+            "el andén del tren",
+            "dónde sale el tren"
+          ]
+        },
+        {
+          "id": "text.task.n3.d03.station-health.2",
+          "kind": "short-answer",
+          "mode": "independent",
+          "prompt": "¿En qué estación bajará?",
+          "acceptedAnswers": [
+            "en la siguiente estación",
+            "la próxima estación"
+          ]
+        },
+        {
+          "id": "text.task.n3.d03.station-health.3",
+          "kind": "short-answer",
+          "mode": "independent",
+          "prompt": "¿Qué debe hacer si se siente peor?",
+          "acceptedAnswers": [
+            "consultar en una ventanilla cercana",
+            "preguntar en la oficina cercana",
+            "consultar en la estación"
+          ]
+        }
+      ]
+    }
+  ]
+}

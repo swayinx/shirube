@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "domainId": "n3-d01-identidad-relaciones",
+  "batchId": "n3-d01-identidad-relaciones",
+  "level": "N3",
+  "passages": [
+    {
+      "id":"text.n3.d01.profile-note","kind":"reading","lessonId":"batch.n3.d01.l01","itemId":"pat.n3.d01.tsumori","genre":"nota personal","editorialIds":["T.01.4"],
+      "source":{"author":"Shirube","reference":"temario-03-n3.md#N3-01","accessedAt":"2026-10-21"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Estructura validada automáticamente; revisión lingüística y didáctica pendiente."},
+      "body":"わたしはひととはなすとき、あいてのかんがえをよくきくようにしています。いぜんはじぶんのいけんをすぐにはなしましたが、ともだちにりゆうもきいてほしいといわれました。それから、まずあいてのきもちをかんがえるつもりです。",
+      "tasks":[
+        {"id":"text.task.n3.d01.profile-note.1","kind":"open-response","mode":"independent","prompt":"Responde en japonés: ¿qué procura hacer ahora al conversar?","rubricRef":"rubric.inferential-reading.v1","modelAnswer":"まずあいてのかんがえをきき、きもちをかんがえます。","selfCheckCriteria":["Menciona que escucha primero a la otra persona.","Incluye que considera sus sentimientos.","No atribuye una intención distinta a la nota."],"evidenceRevision":1},
+        {"id":"text.task.n3.d01.profile-note.2","kind":"open-response","mode":"independent","prompt":"¿Qué le pidió su amistad y qué cambió después? Responde en japonés.","rubricRef":"rubric.inferential-reading.v1","modelAnswer":"ともだちはりゆうもきいてほしいといいました。それからあいてのきもちをかんがえるようになりました。","selfCheckCriteria":["Indica que la amistad pidió que también escuchara las razones.","Relaciona el pedido con el cambio posterior.","No dice que dejó de expresar su propia opinión." ]}
+      ]
+    },
+    {
+      "id":"text.n3.d01.cooperation-message","kind":"reading","lessonId":"batch.n3.d01.l01","itemId":"pat.n3.d01.you-to-omou","genre":"mensaje de grupo","editorialIds":["T.02.4"],
+      "source":{"author":"Shirube","reference":"temario-03-n3.md#N3-02","accessedAt":"2026-10-21"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Estructura validada automáticamente; revisión lingüística y didáctica pendiente."},
+      "body":"ぶんかさいのじゅんびで、つくえをはこぶひとがたりません。みさきさんはひとりでぜんぶしようとしましたが、けんさんがてつだいをもうしでました。ふたりはたんとうをわけ、わからないところをかくにんしながらじゅんびしました。",
+      "tasks":[
+        {"id":"text.task.n3.d01.cooperation-message.1","kind":"open-response","mode":"independent","prompt":"¿Qué problema tenían durante los preparativos? Responde en japonés.","rubricRef":"rubric.inferential-reading.v1","modelAnswer":"つくえをはこぶひとがたりませんでした。","selfCheckCriteria":["Menciona que faltaban personas para trasladar las mesas.","No confunde la falta de mesas con la falta de ayudantes.","Responde con información del mensaje."]},
+        {"id":"text.task.n3.d01.cooperation-message.2","kind":"open-response","mode":"independent","prompt":"¿Cómo organizaron el trabajo? Responde en japonés.","rubricRef":"rubric.inferential-reading.v1","modelAnswer":"たんとうをわけて、わからないところをかくにんしながらじゅんびしました。","selfCheckCriteria":["Indica que repartieron las tareas.","Incluye que confirmaron las dudas mientras preparaban.","No afirma que una sola persona hizo todo."]}
+      ]
+    },
+    {
+      "id":"text.n3.d01.invitation-dialogue","kind":"listening","lessonId":"batch.n3.d01.l01","itemId":"pat.n3.d01.you-to-omou","genre":"invitación indirecta","editorialIds":["T.18.1"],
+      "source":{"author":"Shirube","reference":"temario-03-n3.md#N3-03","accessedAt":"2026-10-21"},"license":"Shirube-Original-1.0","status":"validado","review":{"status":"draft","note":"Estructura validada automáticamente; audio, pronunciación y revisión didáctica pendientes. El texto leído no equivale a pronunciación aprobada."},
+      "turns":[
+        {"speaker":"Aki","audioRef":"audio.n3.d01.invitation.turn01","voiceId":"13","audioText":"こんどのしゅうまつみんなであつまりませんか","transcript":"こんどのしゅうまつ、みんなであつまりませんか。"},
+        {"speaker":"Rina","audioRef":"audio.n3.d01.invitation.turn02","voiceId":"2","audioText":"さそってくれてありがとうそのひはしんせきがくるんです","transcript":"さそってくれてありがとう。そのひはしんせきがくるんです。"},
+        {"speaker":"Aki","audioRef":"audio.n3.d01.invitation.turn03","voiceId":"13","audioText":"そうなんですねまたべつのひにしようとおもいます","transcript":"そうなんですね。またべつのひにしようとおもいます。"},
+        {"speaker":"Rina","audioRef":"audio.n3.d01.invitation.turn04","voiceId":"2","audioText":"ごめんなさいつぎはぜひさんかしたいです","transcript":"ごめんなさい。つぎはぜひさんかしたいです。"}
+      ],
+      "tasks":[
+        {"id":"text.task.n3.d01.invitation-dialogue.1","kind":"short-answer","mode":"independent","prompt":"¿Qué propone Aki para el fin de semana?","acceptedAnswers":["reunirse en grupo","reunirse todos","juntarse con todos"]},
+        {"id":"text.task.n3.d01.invitation-dialogue.2","kind":"short-answer","mode":"independent","prompt":"¿Por qué Rina no acepta esta vez?","acceptedAnswers":["porque recibirá a unos parientes","porque vienen sus parientes","porque ese día vienen familiares"]},
+        {"id":"text.task.n3.d01.invitation-dialogue.3","kind":"short-answer","mode":"independent","prompt":"¿Qué piensa hacer Aki después de escuchar la respuesta?","acceptedAnswers":["proponer otro día","reunirse otro día","buscar otra fecha"]}
+      ]
+    }
+  ]
+}

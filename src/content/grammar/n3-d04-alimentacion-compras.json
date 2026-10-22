@@ -1,0 +1,766 @@
+{
+  "schema": 1,
+  "domainId": "n3-d04-alimentacion-compras",
+  "level": "N3",
+  "unitId": "ud.n3.d04.alimentacion-compras",
+  "patterns": [
+    {
+      "id": "pat.n3.d04.passive-direct",
+      "lessonId": "batch.n3.d04.l05",
+      "editorialIds": [
+        "N3.08.5",
+        "N3.09.3"
+      ],
+      "pattern": "Nは 人に／によって Vられる（直接受身）",
+      "reading": "めいしはひとにどうしられる",
+      "functionEs": "Presenta el producto o proceso como aquello que recibe una acción, con o sin mención de quién la realiza.",
+      "structure": "Se coloca el objeto afectado como tema y se usa la forma pasiva del verbo; el agente puede marcarse con に o によって.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d04.seizou",
+        "word.n3.d04.seihin"
+      ],
+      "explanationEs": [
+        "La pasiva enfoca el producto, alimento o proceso afectado.",
+        "によって es frecuente cuando el agente o productor se expresa de manera más formal."
+      ],
+      "contrastNoteEs": "La forma activa pone en primer plano a quien realiza la acción.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d04.passive-direct.1",
+          "ja": "この商品は、国内の工場で製造されています。",
+          "reading": "このしょうひんは、こくないのこうじょうでせいぞうされています。",
+          "segments": [
+            "この商品は、",
+            "国内の工場で製造されています。"
+          ],
+          "es": "Este producto se fabrica en una planta del país."
+        },
+        {
+          "id": "ex.pat.n3.d04.passive-direct.2",
+          "ja": "注文した料理は、店員によって運ばれました。",
+          "reading": "ちゅうもんしたりょうりは、てんいんによってはこばれました。",
+          "segments": [
+            "注文した料理は、",
+            "店員によって運ばれました。"
+          ],
+          "es": "El plato que pedí fue llevado por el personal."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d04.passive-direct.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que este producto se fabrica en esta región.",
+          "stimulus": "Este producto / fabricar / esta región.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このしょうひんは、このちいきでせいぞうされています"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d04.passive-direct.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que el pedido fue preparado por el personal.",
+          "stimulus": "El pedido / preparar / personal de la tienda.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ちゅうもんはてんいんによってじゅんびされました"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d04.passive-direct.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que el método de cocción está indicado en la etiqueta.",
+          "stimulus": "Método de cocción / indicar / etiqueta.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ちょうりのほうほうはひょうじにかかれています"
+          ]
+        }
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "docs/plan-maestro/alcance-n3.md#n3-d04-alimentacion-compras",
+        "accessedAt": "2026-10-22"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n3.d04.passive-adverse",
+      "lessonId": "batch.n3.d04.l09",
+      "editorialIds": [
+        "N3.09.3",
+        "T.06.5"
+      ],
+      "pattern": "Nは 人に Vられる（間接受身）",
+      "reading": "めいしはひとにどうしられる",
+      "functionEs": "Expresa cómo una acción ajena afecta o causa una molestia a quien habla o a otra persona.",
+      "structure": "Se usa el tema afectado con una oración pasiva cuyo agente se marca normalmente con に.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d04.henpin",
+        "word.n3.d04.kakaku"
+      ],
+      "explanationEs": [
+        "El efecto de la acción recae en la persona afectada, aunque esta no sea el objeto directo de la acción.",
+        "El contexto debe dejar claro quién sufrió el efecto."
+      ],
+      "contrastNoteEs": "La pasiva directa describe un objeto que recibe la acción; la indirecta pone en primer plano a quien resulta afectado.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d04.passive-adverse.1",
+          "ja": "店で商品を間違えて売られて、交換をお願いしました。",
+          "reading": "みせでしょうひんをまちがえてうられて、こうかんをおねがいしました。",
+          "segments": [
+            "店で商品を間違えて売られて、",
+            "交換をお願いしました。"
+          ],
+          "es": "En la tienda me vendieron el producto equivocado y pedí un cambio.",
+          "audioRef": "audio.n3.d04.passive-adverse.example.1"
+        },
+        {
+          "id": "ex.pat.n3.d04.passive-adverse.2",
+          "ja": "注文を変更されて、希望した材料が届きませんでした。",
+          "reading": "ちゅうもんをへんこうされて、きぼうしたざいりょうがとどきませんでした。",
+          "segments": [
+            "注文を変更されて、",
+            "希望した材料が届きませんでした。"
+          ],
+          "es": "Me cambiaron el pedido y no llegó el ingrediente que había solicitado.",
+          "audioRef": "audio.n3.d04.passive-adverse.example.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d04.passive-adverse.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que cambiaron tu pedido sin consultarte y te causó un problema.",
+          "stimulus": "Pedido cambiado por otra persona → me afectó.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ちゅうもんをかえられてこまりました"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d04.passive-adverse.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que recibiste un producto equivocado y tuviste que reclamar.",
+          "stimulus": "Producto equivocado enviado → tuve que reclamar.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ちがうしょうひんをおくられてこまりました"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d04.passive-adverse.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que cambiaron la fecha de entrega y eso te afectó.",
+          "stimulus": "Fecha de entrega cambiada → me afectó.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "はいたつびをかえられてこまりました"
+          ]
+        }
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "docs/plan-maestro/alcance-n3.md#n3-d04-alimentacion-compras",
+        "accessedAt": "2026-10-22"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n3.d04.causative-transitive",
+      "lessonId": "batch.n3.d04.l05",
+      "editorialIds": [
+        "N3.08.5"
+      ],
+      "pattern": "人が 人に Nを Vさせる（使役・他動詞）",
+      "reading": "ひとがひとにめいしをどうしさせる",
+      "functionEs": "Expresa que alguien hace que otra persona realice una acción intencional.",
+      "structure": "Se usa la forma causativa del verbo; quien provoca la acción se marca como tema y quien la realiza con に.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d04.zairyou",
+        "word.n3.d04.kizamu"
+      ],
+      "explanationEs": [
+        "La construcción puede expresar instrucción, autorización u obligación según el contexto.",
+        "Conviene nombrar a la persona que realiza la acción para evitar ambigüedad."
+      ],
+      "contrastNoteEs": "El verbo activo por sí solo no expresa quién hizo que la otra persona actuara.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d04.causative-transitive.1",
+          "ja": "料理長は新人に野菜を細かく切らせました。",
+          "reading": "りょうりちょうはしんじんにやさいをこまかくきらせました。",
+          "segments": [
+            "料理長は新人に",
+            "野菜を細かく切らせました。"
+          ],
+          "es": "La persona a cargo de la cocina hizo que el aprendiz cortara finas las verduras."
+        },
+        {
+          "id": "ex.pat.n3.d04.causative-transitive.2",
+          "ja": "店長は担当者に返品の条件を説明させました。",
+          "reading": "てんちょうはたんとうしゃにへんぴんのじょうけんをせつめいさせました。",
+          "segments": [
+            "店長は担当者に",
+            "返品の条件を説明させました。"
+          ],
+          "es": "La persona encargada de la tienda hizo que el responsable explicara las condiciones de devolución."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d04.causative-transitive.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que la cocinera hizo que el aprendiz picara los ingredientes.",
+          "stimulus": "Cocinera → aprendiz / picar ingredientes.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "りょうりにんはしんじんにざいりょうをきざませました"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d04.causative-transitive.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que el encargado hizo que el empleado confirmara el precio.",
+          "stimulus": "Encargado → empleado / confirmar precio.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "たんとうしゃはてんいんにかかくをかくにんさせました"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d04.causative-transitive.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que la tienda hizo que la persona responsable comprobara el pedido.",
+          "stimulus": "Tienda → persona responsable / comprobar pedido.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みせはたんとうしゃにちゅうもんをたしかめさせました"
+          ]
+        }
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "docs/plan-maestro/alcance-n3.md#n3-d04-alimentacion-compras",
+        "accessedAt": "2026-10-22"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n3.d04.causative-intransitive",
+      "lessonId": "batch.n3.d04.l06",
+      "editorialIds": [
+        "N3.08.5",
+        "N3.08.6"
+      ],
+      "pattern": "人が 人を Vさせる（使役・自動詞）",
+      "reading": "ひとがひとをどうしさせる",
+      "functionEs": "Expresa que alguien hace que otra persona entre en un estado o realice una acción intransitiva.",
+      "structure": "Se usa la forma causativa del verbo intransitivo y se marca con を a la persona que queda en el estado o realiza la acción.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d04.kaishoku",
+        "word.n3.d04.hanbai"
+      ],
+      "explanationEs": [
+        "La construcción puede indicar que se permitió o se hizo realizar la acción.",
+        "El contexto y la relación entre las personas aclaran el grado de obligación."
+      ],
+      "contrastNoteEs": "Con verbos transitivos suele marcarse con に a la persona que ejecuta la acción y con を el objeto afectado.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d04.causative-intransitive.1",
+          "ja": "店長は客を入口で少し待たせました。",
+          "reading": "てんちょうはきゃくをいりぐちですこしまたせました。",
+          "segments": [
+            "店長は客を",
+            "入口で少し待たせました。"
+          ],
+          "es": "La persona encargada de la tienda hizo esperar un poco al cliente en la entrada."
+        },
+        {
+          "id": "ex.pat.n3.d04.causative-intransitive.2",
+          "ja": "料理人は材料を冷ましてから、新人を休ませました。",
+          "reading": "りょうりにんはざいりょうをさましてから、しんじんをやすませました。",
+          "segments": [
+            "料理人は材料を冷ましてから、",
+            "新人を休ませました。"
+          ],
+          "es": "La cocinera dejó enfriar los ingredientes y luego dejó descansar al aprendiz."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d04.causative-intransitive.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que la encargada hizo esperar al cliente.",
+          "stimulus": "Encargada → cliente / esperar un momento.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "てんちょうはきゃくをすこしまちました"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d04.causative-intransitive.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que la jefa hizo salir al personal antes.",
+          "stimulus": "Jefa → personal / salir antes.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "てんちょうはてんいんをはやくかえらせました"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d04.causative-intransitive.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que dejaron descansar a la persona que cocinaba.",
+          "stimulus": "Persona responsable → cocinera / descansar.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "たんとうしゃはりょうりにんをやすませました"
+          ]
+        }
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "docs/plan-maestro/alcance-n3.md#n3-d04-alimentacion-compras",
+        "accessedAt": "2026-10-22"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n3.d04.yori-comparison",
+      "lessonId": "batch.n3.d04.l08",
+      "editorialIds": [
+        "N3.09.2",
+        "N3.09.4",
+        "T.06.3"
+      ],
+      "pattern": "AよりBのほうが + 評価",
+      "reading": "えーよりびーのほうがひょうか",
+      "functionEs": "Compara dos opciones y presenta una como superior según el criterio expresado.",
+      "structure": "Se usa より después de la opción de referencia y のほうが antes de la evaluación de la opción comparada.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d04.kakaku",
+        "word.n3.d04.nedan"
+      ],
+      "explanationEs": [
+        "La comparación requiere un criterio explícito o recuperable del contexto.",
+        "La frase expresa una evaluación relativa, no una propiedad absoluta."
+      ],
+      "contrastNoteEs": "Para negar que algo alcance un grado de comparación, puede usarse ほど～ない.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d04.yori-comparison.1",
+          "ja": "こちらの店は、向こうの店より送料が安いです。",
+          "reading": "こちらのみせは、むこうのみせよりそうりょうがやすいです。",
+          "segments": [
+            "こちらの店は、",
+            "向こうの店より送料が安いです。"
+          ],
+          "es": "En esta tienda el envío cuesta menos que en aquella."
+        },
+        {
+          "id": "ex.pat.n3.d04.yori-comparison.2",
+          "ja": "この商品は、前の型より使いやすいです。",
+          "reading": "このしょうひんは、まえのかたよりつかいやすいです。",
+          "segments": [
+            "この商品は、",
+            "前の型より使いやすいです。"
+          ],
+          "es": "Este producto es más fácil de usar que el modelo anterior."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d04.yori-comparison.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Compara dos productos y di que el segundo es más barato.",
+          "stimulus": "Producto A: 800 yenes / producto B: 600 yenes.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "びーはえーよりやすいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d04.yori-comparison.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que el producto nuevo tiene mejor calidad que el anterior.",
+          "stimulus": "Modelo nuevo / modelo anterior / calidad.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "あたらしいせいひんはまえのものよりひんしつがいいです"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d04.yori-comparison.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Compara dos tiendas según el costo de entrega.",
+          "stimulus": "Tienda A cobra menos envío que tienda B.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "えーのみせはびーのみせよりそうりょうがやすいです"
+          ]
+        }
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "docs/plan-maestro/alcance-n3.md#n3-d04-alimentacion-compras",
+        "accessedAt": "2026-10-22"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n3.d04.hodo-comparison",
+      "lessonId": "batch.n3.d04.l10",
+      "editorialIds": [
+        "N3.09.4",
+        "T.06.3"
+      ],
+      "pattern": "Nほど～ない",
+      "reading": "めいしほどけいようしない",
+      "functionEs": "Expresa que una opción no alcanza el grado de otra usada como referencia.",
+      "structure": "Se coloca ほど después del referente y se completa con una expresión negativa de grado o cualidad.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d04.hikaku",
+        "word.n3.d04.tekiou"
+      ],
+      "explanationEs": [
+        "La referencia seguida de ほど permite expresar un grado que no se alcanza.",
+        "La cualidad comparada debe ser la misma para ambas opciones."
+      ],
+      "contrastNoteEs": "より～のほうが presenta directamente cuál opción supera a la otra.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d04.hodo-comparison.1",
+          "ja": "この商品は、広告で見たほど高価ではありません。",
+          "reading": "このしょうひんは、こうこくでみたほどこうかではありません。",
+          "segments": [
+            "この商品は、",
+            "広告で見たほど高価ではありません。"
+          ],
+          "es": "Este producto no es tan caro como parecía en el anuncio."
+        },
+        {
+          "id": "ex.pat.n3.d04.hodo-comparison.2",
+          "ja": "店で試した料理は、写真で想像したほど辛くありませんでした。",
+          "reading": "みせでためしたりょうりは、しゃしんでそうぞうしたほどからくありませんでした。",
+          "segments": [
+            "店で試した料理は、",
+            "写真で想像したほど辛くありませんでした。"
+          ],
+          "es": "El plato que probé en la tienda no estaba tan picante como imaginé por la foto."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d04.hodo-comparison.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que el envío no fue tan caro como esperabas.",
+          "stimulus": "Envío / caro / expectativa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "そうりょうはおもったほどたかくありませんでした"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d04.hodo-comparison.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que el plato no estaba tan salado como imaginaste.",
+          "stimulus": "Plato / salado / expectativa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "りょうりはおもったほどしょっぱくありませんでした"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d04.hodo-comparison.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que el producto no es tan difícil de usar como parecía.",
+          "stimulus": "Producto / difícil de usar / impresión inicial.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しょうひんはおもったほどつかいにくくありません"
+          ]
+        }
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "docs/plan-maestro/alcance-n3.md#n3-d04-alimentacion-compras",
+        "accessedAt": "2026-10-22"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Ejemplos originales; audios planeados, no aprobados como pronunciación. Revisión didáctica pendiente."
+      }
+    },
+    {
+      "id": "pat.n3.d04.shika-only",
+      "lessonId": "batch.n3.d04.l11",
+      "editorialIds": [
+        "N3.09.5",
+        "T.06.4"
+      ],
+      "pattern": "Nしか～ない",
+      "reading": "めいししかどうしない",
+      "functionEs": "Indica que solo hay la cantidad o alternativa expresada y que el resto no está disponible.",
+      "structure": "Se añade しか al elemento limitado y el predicado debe estar en forma negativa.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d04.seigen",
+        "word.n3.d04.miman"
+      ],
+      "explanationEs": [
+        "しか marca una limitación y requiere una forma negativa.",
+        "La cantidad o alternativa restringida debe quedar clara en el contexto."
+      ],
+      "contrastNoteEs": "だけ puede limitar una cantidad sin exigir que la oración termine en negativo.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d04.shika-only.1",
+          "ja": "この売場には、白い皿しか残っていません。",
+          "reading": "このうりばには、しろいさらしかのこっていません。",
+          "segments": [
+            "この売場には、",
+            "白い皿しか残っていません。"
+          ],
+          "es": "En esta sección solo quedan platos blancos."
+        },
+        {
+          "id": "ex.pat.n3.d04.shika-only.2",
+          "ja": "今は現金しか使えない店もあります。",
+          "reading": "いまはげんきんしかつかえないみせもあります。",
+          "segments": [
+            "今は",
+            "現金しか使えない店もあります。"
+          ],
+          "es": "Hay tiendas donde por ahora solo se puede usar efectivo."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d04.shika-only.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que en la tienda solo queda una unidad.",
+          "stimulus": "Queda una unidad y ninguna más.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みせにはひとつしかのこっていません"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d04.shika-only.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que solo se acepta efectivo.",
+          "stimulus": "Se acepta dinero en efectivo y ningún otro medio.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "げんきんしかつかえません"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d04.shika-only.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que solo queda un día para devolver el producto.",
+          "stimulus": "Queda un día de plazo para la devolución.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "へんぴんのきげんはあといちにちしかありません"
+          ]
+        }
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "docs/plan-maestro/alcance-n3.md#n3-d04-alimentacion-compras",
+        "accessedAt": "2026-10-22"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana."
+      }
+    }
+  ]
+}

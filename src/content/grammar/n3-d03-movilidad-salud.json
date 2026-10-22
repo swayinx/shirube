@@ -1,0 +1,779 @@
+{
+  "schema": 1,
+  "domainId": "n3-d03-movilidad-salud",
+  "level": "N3",
+  "unitId": "ud.n3.d03.movilidad-salud",
+  "patterns": [
+    {
+      "id": "pat.n3.d03.to-condition",
+      "lessonId": "batch.n3.d03.l01",
+      "editorialIds": [
+        "N3.06.1",
+        "T.07.4"
+      ],
+      "pattern": "Vる／い形／な形 + と（自然な結果）",
+      "reading": "どうしじしょけいと",
+      "functionEs": "Relaciona una condición habitual o previsible con el resultado que se produce al cumplirse.",
+      "structure": "Se conecta と a la forma simple; el resultado se presenta como consecuencia natural o regular.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d03.jousha",
+        "word.n3.d03.ekiin",
+        "kana.to"
+      ],
+      "explanationEs": [
+        "La consecuencia se presenta como resultado previsible de la condición.",
+        "No suele introducir una orden o petición directa en la consecuencia."
+      ],
+      "contrastNoteEs": "Para una condición hipotética con consejo o petición, たら suele encajar mejor.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d03.to-condition.1",
+          "ja": "この道をまっすぐ進むと、駅に着きます。",
+          "reading": "このみちをまっすぐすすむと、えきにつきます。",
+          "segments": [
+            "この道をまっすぐ進むと、",
+            "駅に着きます。"
+          ],
+          "es": "Si sigues derecho por esta calle, llegarás a la estación."
+        },
+        {
+          "id": "ex.pat.n3.d03.to-condition.2",
+          "ja": "時刻表を見ると、乗り場が分かります。",
+          "reading": "じこくひょうをみると、のりばがわかります。",
+          "segments": [
+            "時刻表を見ると、",
+            "乗り場が分かります。"
+          ],
+          "es": "Al mirar el horario, se entiende dónde abordar."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d03.to-condition.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que, si consultas el horario, sabrás a qué hora sale el tren.",
+          "stimulus": "Consultar el horario → conocer la hora de salida.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "じこくひょうをみると、でんしゃのしゅっぱつじこくがわかります。"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d03.to-condition.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe el resultado habitual de tomar esta salida.",
+          "stimulus": "Tomar esta salida → llegar a la parada.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "このでぐちをでると、ていりゅうじょにつきます。"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d03.to-condition.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di qué ocurre al caminar demasiado tiempo.",
+          "stimulus": "Caminar mucho → cansarse.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ながくあるくと、つかれます。"
+          ]
+        }
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "docs/plan-maestro/alcance-n3.md#n3-d03-movilidad-salud",
+        "accessedAt": "2026-10-21"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n3.d03.ba-condition",
+      "lessonId": "batch.n3.d03.l02",
+      "editorialIds": [
+        "N3.06.2",
+        "T.08.3"
+      ],
+      "pattern": "Vば／い形ければ／な形なら + 結果",
+      "reading": "どうしばけい",
+      "functionEs": "Expresa una condición hipotética que abre una consecuencia o una posibilidad.",
+      "structure": "Se usa la forma condicional en ば; los adjetivos い cambian a ければ y los adjetivos な usan なら.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d03.shoujou",
+        "kana.ba"
+      ],
+      "explanationEs": [
+        "La condición se plantea como supuesto para evaluar una consecuencia.",
+        "La forma no implica que la condición sea verdadera ahora."
+      ],
+      "contrastNoteEs": "Para narrar un acontecimiento concreto seguido de otro, たら es más natural.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d03.ba-condition.1",
+          "ja": "症状が続けば、受付に相談してください。",
+          "reading": "しょうじょうがつづけば、うけつけにそうだんしてください。",
+          "segments": [
+            "症状が続けば、",
+            "受付に相談してください。"
+          ],
+          "es": "Si continúan los síntomas, consulte en recepción.",
+          "audioRef": "audio.n3.d03.ba-condition.example.1"
+        },
+        {
+          "id": "ex.pat.n3.d03.ba-condition.2",
+          "ja": "早く出発すれば、乗り換えに間に合います。",
+          "reading": "はやくしゅっぱつすれば、のりかえにまにあいます。",
+          "segments": [
+            "早く出発すれば、",
+            "乗り換えに間に合います。"
+          ],
+          "es": "Si sales pronto, alcanzarás la conexión.",
+          "audioRef": "audio.n3.d03.ba-condition.example.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d03.ba-condition.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que, si descansas, probablemente te sentirás mejor.",
+          "stimulus": "Descansar → sentirse mejor.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "やすめば、たぶんよくなります。"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d03.ba-condition.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe una condición para llegar a tiempo al trabajo.",
+          "stimulus": "Salir temprano → llegar a tiempo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "はやくでれば、しごとにまにあいます。"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d03.ba-condition.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que, si hay una duda sobre la ruta, puedes preguntar al personal.",
+          "stimulus": "Tener una duda → preguntar al personal.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みちがわからなければ、えきいんにきけます。"
+          ]
+        }
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "docs/plan-maestro/alcance-n3.md#n3-d03-movilidad-salud",
+        "accessedAt": "2026-10-21"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n3.d03.tara-condition",
+      "lessonId": "batch.n3.d03.l03",
+      "editorialIds": [
+        "N3.06.3",
+        "T.07.5"
+      ],
+      "pattern": "Vたら／い形かったら／な形だったら",
+      "reading": "どうしたら",
+      "functionEs": "Presenta una condición hipotética o una acción previa a una siguiente acción concreta.",
+      "structure": "Se conecta たら a la forma pasada simple; puede introducir una instrucción, petición o consejo.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d03.touchaku",
+        "kana.ta",
+        "kana.ra"
+      ],
+      "explanationEs": [
+        "Puede expresar una condición abierta o el momento en que algo ya se haya cumplido.",
+        "La consecuencia suele ser una acción concreta del hablante o interlocutor."
+      ],
+      "contrastNoteEs": "と enfatiza un resultado regular y suele evitar órdenes directas en la consecuencia.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d03.tara-condition.1",
+          "ja": "駅に着いたら、担当者に連絡してください。",
+          "reading": "えきについたら、たんとうしゃにれんらくしてください。",
+          "segments": [
+            "駅に着いたら、",
+            "担当者に連絡してください。"
+          ],
+          "es": "Cuando llegues a la estación, avisa a la persona responsable."
+        },
+        {
+          "id": "ex.pat.n3.d03.tara-condition.2",
+          "ja": "具合が悪くなったら、無理をせずに休んでください。",
+          "reading": "ぐあいがわるくなったら、むりをせずにやすんでください。",
+          "segments": [
+            "具合が悪くなったら、",
+            "無理をせずに休んでください。"
+          ],
+          "es": "Si empiezas a sentirte mal, descansa sin forzarte."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d03.tara-condition.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que avisarás al llegar a la estación.",
+          "stimulus": "Llegar a la estación → avisar.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "えきについたら、れんらくします。"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d03.tara-condition.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe qué hacer si no encuentras la parada.",
+          "stimulus": "No encontrar la parada → preguntar a alguien cercano.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ていりゅうじょがみつからなかったら、ちかくのひとにきいてください。"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d03.tara-condition.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di qué harás si el tren se retrasa.",
+          "stimulus": "Tren retrasado → cambiar la hora de la cita.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "でんしゃがおくれたら、やくそくのじかんをかえます。"
+          ]
+        }
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "docs/plan-maestro/alcance-n3.md#n3-d03-movilidad-salud",
+        "accessedAt": "2026-10-21"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n3.d03.nara-condition",
+      "lessonId": "batch.n3.d03.l04",
+      "editorialIds": [
+        "N3.06.4",
+        "T.07.6"
+      ],
+      "pattern": "Nなら／普通形なら",
+      "reading": "めいしならふつうけいなら",
+      "functionEs": "Toma un tema o supuesto como punto de partida para responder con información pertinente.",
+      "structure": "Se añade なら a un nombre o a una oración en forma simple; con adjetivo な no se intercala な.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d03.ekiin",
+        "word.n3.d03.jousha",
+        "kana.na",
+        "kana.ra"
+      ],
+      "explanationEs": [
+        "La respuesta se limita al tema o supuesto presentado.",
+        "Puede introducir una recomendación adecuada a la situación mencionada."
+      ],
+      "contrastNoteEs": "たら describe mejor una condición temporal o un hecho que se espera que ocurra.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d03.nara-condition.1",
+          "ja": "乗り場を探しているなら、駅員に聞くといいですよ。",
+          "reading": "のりばをさがしているなら、えきいんにきくといいですよ。",
+          "segments": [
+            "乗り場を探しているなら、",
+            "駅員に聞くといいですよ。"
+          ],
+          "es": "Si estás buscando el andén, puedes preguntarle al personal de la estación."
+        },
+        {
+          "id": "ex.pat.n3.d03.nara-condition.2",
+          "ja": "体調の相談なら、受付で順番を確認してください。",
+          "reading": "たいちょうのそうだんなら、うけつけでじゅんばんをかくにんしてください。",
+          "segments": [
+            "体調の相談なら、",
+            "受付で順番を確認してください。"
+          ],
+          "es": "Si es una consulta sobre tu estado de salud, confirma el turno en recepción."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d03.nara-condition.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que, si es una pregunta sobre el horario, puedes consultar el cartel.",
+          "stimulus": "Pregunta sobre horario → consultar cartel.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "じこくひょうのしつもんなら、けいじをみてください。"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d03.nara-condition.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Responde: si se trata de una cita, ¿qué debes confirmar?",
+          "stimulus": "Cita → confirmar la hora.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "やくそくなら、じかんをかくにんします。"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d03.nara-condition.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que, si el problema es el cansancio, primero debes descansar.",
+          "stimulus": "Cansancio → descansar primero.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "つかれなら、まずやすんだほうがいいです。"
+          ]
+        }
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "docs/plan-maestro/alcance-n3.md#n3-d03-movilidad-salud",
+        "accessedAt": "2026-10-21"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n3.d03.ta-houga-ii",
+      "lessonId": "batch.n3.d03.l05",
+      "editorialIds": [
+        "N3.06.5",
+        "T.08.4"
+      ],
+      "pattern": "Vた + ほうがいい",
+      "reading": "どうしたほうがいい",
+      "functionEs": "Ofrece una recomendación concreta, con un grado de consejo más fuerte que una mera posibilidad.",
+      "structure": "Se usa el pasado simple del verbo más ほうがいい para recomendar una acción.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d03.shoujou",
+        "kana.ho",
+        "kana.u",
+        "kana.ga",
+        "kana.i"
+      ],
+      "explanationEs": [
+        "La forma recomienda realizar la acción expresada por el verbo.",
+        "La fuerza del consejo depende también de la relación y la situación."
+      ],
+      "contrastNoteEs": "No equivale a una obligación; si el asunto es urgente conviene explicar el motivo y recurrir al servicio adecuado.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d03.ta-houga-ii.1",
+          "ja": "熱が続くなら、早めに医療機関へ相談したほうがいいです。",
+          "reading": "ねつがつづくなら、はやめにいりょうきかんへそうだんしたほうがいいです。",
+          "segments": [
+            "熱が続くなら、",
+            "早めに医療機関へ相談したほうがいいです。"
+          ],
+          "es": "Si la fiebre continúa, sería mejor consultar pronto a un centro médico."
+        },
+        {
+          "id": "ex.pat.n3.d03.ta-houga-ii.2",
+          "ja": "乗り換えの時間が短い時は、駅員に確認したほうがいいですよ。",
+          "reading": "のりかえのじかんがみじかいときは、えきいんにかくにんしたほうがいいですよ。",
+          "segments": [
+            "乗り換えの時間が短い時は、",
+            "駅員に確認したほうがいいですよ。"
+          ],
+          "es": "Cuando el tiempo para hacer transbordo sea corto, es mejor confirmar con el personal de la estación."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d03.ta-houga-ii.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Aconseja consultar si el dolor continúa.",
+          "stimulus": "El dolor continúa → consultar.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いたみがつづいたら、そうだんしたほうがいいです。"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d03.ta-houga-ii.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe un consejo para quien está muy cansado.",
+          "stimulus": "Cansancio intenso → descansar.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "とてもつかれていたら、やすんだほうがいいです。"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d03.ta-houga-ii.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Aconseja preguntar al personal si el andén no está claro.",
+          "stimulus": "Andén incierto → preguntar al personal.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "のりばがわからなかったら、えきいんにきいたほうがいいです。"
+          ]
+        }
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "docs/plan-maestro/alcance-n3.md#n3-d03-movilidad-salud",
+        "accessedAt": "2026-10-21"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana; las referencias de audio no implican pronunciación aprobada."
+      }
+    },
+    {
+      "id": "pat.n3.d03.nai-houga-ii",
+      "lessonId": "batch.n3.d03.l06",
+      "editorialIds": [
+        "N3.06.6",
+        "T.08.5"
+      ],
+      "pattern": "Vない + ほうがいい",
+      "reading": "どうしないほうがいい",
+      "functionEs": "Recomienda evitar una acción según las condiciones descritas.",
+      "structure": "Se usa la forma negativa simple del verbo más ほうがいいです.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d03.shoujou",
+        "kana.ho",
+        "kana.u",
+        "kana.ga",
+        "kana.i"
+      ],
+      "explanationEs": [
+        "El consejo se refiere a no realizar la acción expresada.",
+        "Es importante incluir la condición o razón para que no suene como prohibición arbitraria."
+      ],
+      "contrastNoteEs": "La forma negativa no prohíbe legalmente la acción; expresa consejo y debe ajustarse al contexto.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d03.nai-houga-ii.1",
+          "ja": "具合が悪い時は、無理に移動しないほうがいいです。",
+          "reading": "ぐあいがわるいときは、むりにいどうしないほうがいいです。",
+          "segments": [
+            "具合が悪い時は、",
+            "無理に移動しないほうがいいです。"
+          ],
+          "es": "Si te encuentras mal, es mejor no desplazarte a la fuerza."
+        },
+        {
+          "id": "ex.pat.n3.d03.nai-houga-ii.2",
+          "ja": "強い痛みがある時は、一人で歩かないほうがいいですよ。",
+          "reading": "つよいいたみがあるときは、ひとりであるかないほうがいいですよ。",
+          "segments": [
+            "強い痛みがある時は、",
+            "一人で歩かないほうがいいですよ。"
+          ],
+          "es": "Si tienes un dolor fuerte, es mejor no caminar a solas."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d03.nai-houga-ii.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Aconseja no conducir si hay mucho cansancio.",
+          "stimulus": "Mucho cansancio → no conducir.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "とてもつかれているときは、うんてんしないほうがいいです。"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d03.nai-houga-ii.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Aconseja no moverse si la lesión empeora.",
+          "stimulus": "Lesión empeora → no moverse sin ayuda.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "けががわるくなったら、ひとりでうごかないほうがいいです。"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d03.nai-houga-ii.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que es mejor no dejar una consulta para más adelante.",
+          "stimulus": "Síntoma persistente → no aplazar la consulta.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しょうじょうがつづいたら、そうだんをあとにしないほうがいいです。"
+          ]
+        }
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "docs/plan-maestro/alcance-n3.md#n3-d03-movilidad-salud",
+        "accessedAt": "2026-10-21"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana."
+      }
+    },
+    {
+      "id": "pat.n3.d03.tara-dou",
+      "lessonId": "batch.n3.d03.l07",
+      "editorialIds": [
+        "N3.07.1",
+        "T.08.3"
+      ],
+      "pattern": "Vたらどうですか",
+      "reading": "どうしたらどうですか",
+      "functionEs": "Propone una posible acción mediante una pregunta que deja margen para aceptar o rechazar la sugerencia.",
+      "structure": "Se añade らどうですか a la forma pasada simple del verbo.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d03.annai",
+        "kana.ta",
+        "kana.ra",
+        "kana.do",
+        "kana.u"
+      ],
+      "explanationEs": [
+        "La forma introduce una sugerencia; la relación y entonación afectan el tono.",
+        "La propuesta debe guardar relación con la necesidad de la otra persona."
+      ],
+      "contrastNoteEs": "たほうがいい presenta el consejo más directamente.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d03.tara-dou.1",
+          "ja": "道が分からなければ、案内所で聞いたらどうですか。",
+          "reading": "みちがわからなければ、あんないじょできいたらどうですか。",
+          "segments": [
+            "道が分からなければ、",
+            "案内所で聞いたらどうですか。"
+          ],
+          "es": "Si no sabes el camino, ¿por qué no preguntas en el punto de información?"
+        },
+        {
+          "id": "ex.pat.n3.d03.tara-dou.2",
+          "ja": "予約の時間に間に合わなければ、先に連絡したらどうですか。",
+          "reading": "よやくのじかんにまにあわなければ、さきにれんらくしたらどうですか。",
+          "segments": [
+            "予約の時間に間に合わなければ、",
+            "先に連絡したらどうですか。"
+          ],
+          "es": "Si no llegas a la hora de la cita, ¿por qué no avisas antes?"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d03.tara-dou.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Sugiere consultar a recepción si hay dudas sobre el turno.",
+          "stimulus": "Dudas sobre turno → preguntar en recepción.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "じゅんばんがわからなかったら、うけつけできいたらどうですか。"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d03.tara-dou.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Sugiere descansar si la persona está cansada.",
+          "stimulus": "Cansancio → descansar un poco.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "つかれていたら、すこしやすんだらどうですか。"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d03.tara-dou.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Sugiere comprobar la ruta antes de partir.",
+          "stimulus": "Ruta incierta → comprobarla antes de partir.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "みちがしんぱいなら、しゅっぱつまえにかくにんしたらどうですか。"
+          ]
+        }
+      ],
+      "source": {
+        "author": "Shirube",
+        "reference": "docs/plan-maestro/alcance-n3.md#n3-d03-movilidad-salud",
+        "accessedAt": "2026-10-21"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Ejemplos y ejercicios originales pendientes de revisión lingüística y didáctica humana."
+      }
+    }
+  ]
+}
