@@ -1,11 +1,11 @@
 # ELEGIBILIDAD-01 · Requisitos curriculares y presentación observada
 
-**Estado vigente (G0 parcial, 2026-10-22):** la ruta pedagógica exige proveedores
-curriculares por relación/modalidad. `check:course-route` pasa; `check:global-course`
-cuenta 53.250 vínculos (47.088 `independent-recall`, 2.830 introducciones por
-pasos) con 0 violaciones, y después se detiene por el archivo local ausente
-`audio.modelo.palabra.ao`. No ratifica G0. Todas las entradas siguen draft; preview
-no equivale a revisión humana, dominio ni publicación.
+**Estado vigente (G0 parcial, 2026-10-22):** R2 corrige la derivación de ruta para
+considerar proveedores alternativos válidos; `check:course-route` y `npm run typecheck`
+pasan, incluido el caso que antes producía un falso ciclo. El censo de 53.250 vínculos
+y su bloqueo por `audio.modelo.palabra.ao` son evidencia de R1 heredada, no reejecutada
+en R2. Esto no ratifica G0. Todas las entradas siguen draft; preview no equivale a
+revisión humana, dominio ni publicación.
 
 ## Contrato
 
@@ -60,16 +60,20 @@ El orden sugerido está declarado en `src/course/catalog.ts` como `learningPathL
 
 ### Orden derivado por proveedor curricular (2026-10-22)
 
-`prerequisiteOrderedPath()` conserva el rango candidato como desempate y ordena
-proveedores antes de las tareas que dependen de ellos. Para `introduced`, el proveedor
-es una lección curricular no repasada que declara el objetivo en
+`prerequisiteOrderedPath()` conserva el rango candidato como desempate. En cada paso
+elige la primera lección candidata cuyos requisitos tengan, cada uno, al menos un
+proveedor válido ya ordenado; así admite alternativas sin fijar una arista a un
+proveedor que forme un ciclo evitable. Para `introduced`, el proveedor es una lección
+curricular no repasada que declara el objetivo en
 `introducedObjectiveIds`; para `independent-recall`, debe contener una tarea `independent`
 cerrada del mismo objetivo/modalidad. Se excluyen repaso, guía y `open-response` —que
 se registra como `submitted-for-review`, nunca como acierto—. La guardia global comprueba
-el orden de pasos cuando la introducción ocurre en la misma lección. Un requisito sin
-proveedor válido o un ciclo lanza un error explícito; no se acepta la existencia aislada
-del objetivo. Las pistas/correcciones siguen excluidas de la recuperación observada por
-`learningFacts()`; la ruta declara una oportunidad independiente, no un intento real.
+el orden de pasos cuando la introducción ocurre en la misma lección. Los requisitos sin
+proveedor válido y los ciclos reales —cuando ninguna lección pendiente puede empezar con
+los proveedores ya disponibles— conservan sus errores explícitos; no se acepta la existencia
+aislada del objetivo. Las pistas/correcciones siguen excluidas de la recuperación
+observada por `learningFacts()`; la ruta declara una oportunidad independiente, no un
+intento real.
 
 La entrada es la lista candidata junto con lecciones y objetivos; la salida son IDs de
 lección reordenados. `prerequisiteOrderIssues()` aplica el mismo criterio en
@@ -90,7 +94,7 @@ IDs/tareas/bancos y los índices persistidos de Session v1 permanecen iguales.
 - `src/course/catalog.ts`: edita objetivos y aristas, estados draft/publicados, revisiones editoriales, `Lesson.introducedObjectiveIds` y la ruta `prerequisiteOrderedPath()`. No marcar como publicado hasta contar con registros aprobados y alcances apropiados; no inventar revisor ni fecha. Para cambiar lo presentado, editar explícitamente esta lista a partir de lo que muestra la explicación; no inferirla de las tareas completadas. Cada arista requiere motivo; ejecutar la validación al cambiar referencias o modalidad. `Lesson.coverMediaId` apunta por ID a `cover.reference.<art>` mientras `art` se conserva como alias legacy; no se declara fuente, licencia ni revisión. La portada real de la unidad permanece pendiente.
 - `src/course/session.ts`: dueño de `Presentation`, `beginLessonPractice`, la sesión inicial y el decodificador. No escribir a localStorage/IDB desde aquí. Cambiar la forma de un evento requiere revisar compatibilidad antes de hacer requerido el campo o incrementar versión.
 - `src/course/eligibility.ts`: dueño de hechos derivados, elegibilidad por tarea/lección y siguiente sugerencia; consume `learningPathLessonIds`, pero no lo ordena. La elegibilidad por `independent-recall` sigue exigiendo un intento correcto observado, sin ayuda/corrección/redirección. No implementar intervalos de memoria o dominio en este archivo.
-- `src/course/validate-catalog.mjs`: informa validación del grafo y orden editorial. `scripts/check-course-route.mjs` cubre proveedores/precedencia publicados y negativos de repaso, guía, abierta, proveedor ausente y ciclo; `scripts/check-global-course.mjs` repite el censo sobre el runtime generado y exige proveedores anteriores por ruta o, para una introducción en la misma lección, por paso.
+- `src/course/validate-catalog.mjs`: informa validación del grafo y orden editorial. `scripts/check-course-route.mjs` cubre proveedores/precedencia publicados, alternativas que evitan un falso ciclo y negativos de repaso, guía, abierta, proveedor ausente y ciclo; `scripts/check-global-course.mjs` repite el censo sobre el runtime generado y exige proveedores anteriores por ruta o, para una introducción en la misma lección, por paso.
 - `docs/funcionalidades/contratos-curso.md` sigue siendo la fuente de catálogo y objetivos; esta ficha registra únicamente elegibilidad y presentación. Actualizar el índice funcional al integrar.
 
 ## Comprobación y límites
@@ -99,7 +103,8 @@ IDs/tareas/bancos y los índices persistidos de Session v1 permanecen iguales.
 - `node src/course/validate-catalog.mjs` — verificación de IDs/referencias, criterios/modalidades, ciclos, aristas y camino editorial.
 - `node scripts/check-course-eligibility.mjs` — sesiones frescas/legacy, presentación real y duplicada, cobertura de introducción para cada tarea del repaso final (`word.ai` lectura incluida), bandera publicada con revisión draft bloqueada, reanudación publicada bloqueada sin mutación y motivos sin IDs, ayudas, redirección de significado, prerequisitos y aplicación antes de completar una lección/fila.
 - `scripts/check-course-route.mjs` comprueba que la ruta derivada coincide con el runtime, que nominal queda después de ga/vocales y que cada vínculo tiene proveedor curricular anterior por ruta (o anterior por paso si `introduced` ocurre dentro de la lección). El censo global del corte documentó 0/53.250 violaciones; la guardia completa queda limitada en este worktree por el audio disponible ausente indicado arriba.
-- Evidencia focal 2026-10-22: `npm run typecheck` y `npm run check:course-route` terminaron con código 0. `npm run check:global-course` informó 53.250 vínculos (47.088 `independent-recall`, 2.830 introducciones por pasos), 0 violaciones/pares afectados y después falló porque falta el archivo local `audio.modelo.palabra.ao`. Chromium aislado en `/#estudio` mostró 413 actividades (vocales 0, ga 33, nominal 51), sin errores de página. No se ejecutó `npm run build`: repetiría las suites 20k/pool/audio/muestras expresamente excluidas por este encargo; no se declara build completo.
+- Evidencia R1 heredada (2026-10-22, no reejecutada en R2): `npm run typecheck` y `npm run check:course-route` terminaron con código 0. `npm run check:global-course` informó 53.250 vínculos (47.088 `independent-recall`, 2.830 introducciones por pasos), 0 violaciones/pares afectados y después falló porque falta el archivo local `audio.modelo.palabra.ao`. Chromium aislado en `/#estudio` mostró 413 actividades (vocales 0, ga 33, nominal 51), sin errores de página. No se ejecutó `npm run build`: repetiría las suites 20k/pool/audio/muestras expresamente excluidas por ese encargo; no se declara build completo.
+- Evidencia R2 focal (2026-10-22): el fixture `ruta-a`, con proveedor B dependiente de la introducción de A y proveedor B libre, deriva `proveedor-b-libre → ruta-a → proveedor-b-dependiente`; mantiene todos los vínculos y deja rechazados el ciclo real, la ausencia de proveedor y los proveedores inválidos. `npm run check:course-route` y `npm run typecheck` terminaron con código 0; la ruta generada coincide con la derivada. No se ejecutaron el censo global, Chromium ni build; las reservas de R1 siguen pendientes.
 - No se añadió un motor de memoria, un modelo de dominio, umbral estadístico, selección parcial de tareas para la UI, ni ninguna revisión editorial. El consumidor actual presenta todas las tareas de una lección agrupada; por eso la elegibilidad a nivel de lección sigue siendo atómica, aunque la API por tarea ya permita desarrollar una cola parcial después.
 - `scripts/simulate-learner.mjs` / `npm run simulate:learner` usa respuestas sintéticas marcadas como fixture, recorre la siguiente lección elegible y falla si la ruta queda sin opciones. En el corte G0 el bloqueo visible es `batch.n5.d01.l01`: faltan archivos de audio para tareas auditivas.
 - Con `--level`, el simulador agota primero `previousRoute`, decodifica ese estado como Session v1 y solo entonces abre el nivel solicitado. La selección temporal del fixture no reordena `lessons[]` ni `learningPathLessonIds`; `npm run simulate:learner -- --level N3` comprueba el snapshot previo F→N4 y el recorrido F→N3. El fixture no equivale a uso real ni revisión humana.

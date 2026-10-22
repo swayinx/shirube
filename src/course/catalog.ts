@@ -457,7 +457,8 @@ export function prerequisiteOrderedPath(ids: readonly string[], lessonRows: read
   if (rank.size !== ids.length) throw new Error('Curricular route contains duplicate lesson IDs.');
   const lessonById = new Map(lessonRows.map(lesson => [lesson.id, lesson]));
   const objectiveById = new Map(objectiveRows.map(objective => [objective.id, objective]));
-  const dependencies = new Map(ids.map(id => [id, new Set<string>()]));
+  const requirements = new Map<string, Array<{ relation: ObjectivePrerequisite['relation']; providerLessonIds: string[] }>>();
+  for (const id of ids) requirements.set(id, []);
   for (const id of ids) {
     const lesson = lessonById.get(id);
     if (!lesson) throw new Error(`Curricular route references unknown lesson ${id}.`);
@@ -469,20 +470,17 @@ export function prerequisiteOrderedPath(ids: readonly string[], lessonRows: read
         if (!prerequisite) throw new Error(`${id}/${task.id}: unknown prerequisite objective ${edge.objectiveId}.`);
         if (prerequisite.modality !== edge.modality) throw new Error(`${id}/${task.id}: prerequisite modality mismatch for ${edge.objectiveId} (${edge.modality}).`);
         const providers = prerequisiteProviderIds(edge, ids, lessonById, objectiveById);
-        const source = edge.relation === 'introduced'
-          ? providers.find(providerId => providerId !== id) ?? (providers.includes(id) ? id : undefined)
-          : providers.find(providerId => providerId !== id);
-        if (!source) throw new Error(`${id}/${task.id}: no curricular ${edge.relation} provider for ${edge.objectiveId} (${edge.modality}).`);
-        if (source !== id) dependencies.get(id)!.add(source);
+        const providerLessonIds = edge.relation === 'introduced' ? providers : providers.filter(providerId => providerId !== id);
+        if (!providerLessonIds.length) throw new Error(`${id}/${task.id}: no curricular ${edge.relation} provider for ${edge.objectiveId} (${edge.modality}).`);
+        requirements.get(id)!.push({ relation: edge.relation, providerLessonIds });
       }
     }
   }
   const pending = new Set(ids), ordered: string[] = [], included = new Set<string>();
   while (pending.size) {
-    const ready = [...pending].filter(id => [...dependencies.get(id)!].every(source => included.has(source)))
-      .sort((left, right) => rank.get(left)! - rank.get(right)!);
-    if (!ready.length) throw new Error(`Curricular prerequisite cycle among lessons: ${[...pending].sort((left, right) => rank.get(left)! - rank.get(right)!).join(', ')}.`);
-    const id = ready[0];
+    const id = ids.find(candidate => pending.has(candidate) && requirements.get(candidate)!.every(({ relation, providerLessonIds }) => providerLessonIds.some(providerId =>
+      included.has(providerId) || (relation === 'introduced' && providerId === candidate))));
+    if (!id) throw new Error(`Curricular prerequisite cycle among lessons: ${ids.filter(candidate => pending.has(candidate)).join(', ')}.`);
     ordered.push(id); included.add(id); pending.delete(id);
   }
   return ordered;

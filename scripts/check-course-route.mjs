@@ -38,6 +38,19 @@ try {
       fixtureLesson('lesson.b', { introducedObjectiveIds: ['obj.b'], tasks: [fixtureTask('obj.b')] }),
     ], [cycleA, cycleB],
   ), /prerequisite cycle/u, 'A real curricular cycle is rejected.');
+  const routeObjectiveA = fixtureObjective('obj.route-a', [edge('obj.route-b')]);
+  const routeObjectiveB = fixtureObjective('obj.route-b');
+  const routeObjectiveC = fixtureObjective('obj.route-c', [edge('obj.route-a', 'introduced')]);
+  const routeLessonA = fixtureLesson('lesson.route-a', { introducedObjectiveIds: ['obj.route-a'], tasks: [fixtureTask('obj.route-a')] });
+  const dependentProviderB = fixtureLesson('lesson.provider-b-dependent', { tasks: [fixtureTask('obj.route-b'), fixtureTask('obj.route-c')] });
+  const freeProviderB = fixtureLesson('lesson.provider-b-free', { tasks: [fixtureTask('obj.route-b')] });
+  const alternativeRoute = catalog.prerequisiteOrderedPath(
+    [routeLessonA.id, dependentProviderB.id, freeProviderB.id],
+    [routeLessonA, dependentProviderB, freeProviderB],
+    [routeObjectiveA, routeObjectiveB, routeObjectiveC],
+  );
+  assert.deepEqual(alternativeRoute, [freeProviderB.id, routeLessonA.id, dependentProviderB.id], 'A free alternative provider avoids a false cycle.');
+  assert.deepEqual(catalog.prerequisiteOrderIssues(alternativeRoute, [routeLessonA, dependentProviderB, freeProviderB], [routeObjectiveA, routeObjectiveB, routeObjectiveC]), [], 'The alternative route satisfies every original relation and modality.');
   const orderedFixture = catalog.prerequisiteOrderedPath(
     ['target', 'provider'], [targetLesson, fixtureLesson('provider', { tasks: [fixtureTask('obj.base')] })], [targetObjective, baseObjective],
   );
