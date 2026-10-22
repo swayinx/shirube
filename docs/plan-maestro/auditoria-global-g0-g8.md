@@ -2,6 +2,22 @@
 
 **Actualización AU-05b (2026-10-22):** [G3/N4 técnica/QA focal](auditoria-global-au05b-n4-tecnico.md) rescata evidencia Sol R1 interrumpida por coste y la cierra documentalmente Luna medium. Siete lecciones/seis dominios+repaso; 60 tareas auditivas/75 refs planned; tres escuchas bloqueadas sin intentos; respuesta 小鳥 independiente y 67 % del objetivo. Casos receptivos/copia siguen contándose como producción escrita. Build actual no renovado. Sin correctivos/producción/revisión humana; G0–G3 no ratificados íntegramente, G4 NO APROBABLE/D05–D08 bloqueados; usable SIN DECISIÓN.
 
+## Orden de remediación propuesto (AU-01–AU-05b/A1; no ejecutado)
+
+Dependencias: **G0 → G1 → G2 → G3 → corte G4-T1**; no autoriza etapas. Antes de cambios, congelar SHA/base y fijar IDs, posiciones, bancos, tareas, objetivos y cursores con fixtures. G0 deriva ruta por proveedor independiente/modalidad sin reordenar `lessons[]`; G1 preserva el prefijo Session histórico. Son órdenes distintos: una ruta correcta no reinterpreta eventos guardados y restaurar el prefijo no corrige la ruta.
+
+| Paquete | Hallazgos y dueños | Focal + reauditoría independiente mínima |
+|---|---|---|
+| **1 G0: ruta** | AG-G0-03b/AU01-H01; `catalog.ts`, resolutor y `check-course-route`. | Nominal→ga, todos los `independent-recall`, ciclos/sin proveedor y consumidores. Luna; otro Luna reaudita negativos y prefijo. Primer encargo preparado, no lanzado. |
+| **2 G1: integridad/perf** | AG-G1-A3/B/C, A1-R2/R9, AU02-H01–04; O-DAT/O-PERF/O-CUR (sesión, base de orden, linaje, objetivo-evento, `check-perf`). | 432 posiciones/bancos, cursor legacy, identidad/linaje y 20k <150 ms. Reauditar bytes, negativos y benchmark frío; no migrar ni cambiar baseline/umbral. |
+| **3 G1: validación/editorial/pool** | AG-G1-J1/J2, INV-10, D13-01/02, EDIT-01, Q-01; AU03a-H01–08; O-CUR/EDIT/POOL/MET. | XML, tupla forma/lectura/sentido, JSON roto, alias/precedencia, prerequisitos por modalidad y densidad. Reauditar fixtures/reglas; conteos no certifican semántica. |
+| **4 G1: texto/abiertas/medios/UI** | AG-G1-D/E/H/G/12; AU03b-H01–06, AU03c-H01–03; O-TEXT/OPEN/AUD/UI. | Enseñanza previa, abierta no puntuable, voz/clip/estado, transcript, foco/Continuar y modelo oculto. Reauditar solo negativos afectados; sin producir audio/uso. |
+| **5 G2 F+N5** (tras G1) | AG-G2-01–05, BUD-FN5, EDIT-01, Q-02/04; AU04a/b; O-CUR/EDIT/AUD/SIM. | Corregir familias/enlaces observados; R-CONTENIDO nueva con universo/semilla fijados y QA focal de medios. |
+| **6 G3 N4** (tras G2) | AG-G3-01, BUD-N4, Q-01/02/04; AU05a-H01–06/AU05b; O-CUR/EDIT/AUD/SIM. | Corregir familias graves/disponer brechas sin promover parciales; R-CONTENIDO nueva ≤5 % y checks técnicos focales. G3 no ratificada. |
+| **7 Corte G4-T1** (solo tras G3) | AG-G4-T1/A1-R1–10; O-SCOPE/CUR/SIM/DAT/PERF; solo D01–D04 y contratos compartidos. | Reauditar prefijo/sesión, R5, R8 y R9 sobre SHA corregido. Luna; Sol solo ante bloqueo crítico irresuelto. T1 no cierra G4 ni habilita D05–D08. |
+
+**Correctivos previstos por prompts (bloquea/corrige):** paquetes técnicos y familias reproducibles, limitados a fuentes/contratos existentes; no rebajar umbrales, compatibilidad, modalidades ni revisión. **Decisiones del usuario:** ¿usable exige audio disponible en toda escucha de salida o admite modo parcial bloqueado, y qué puerta lo expresa? ¿Qué denominador gobierna cobertura/reconocimiento y aliases/previos? ¿Qué densidad por tipo/nivel prevalece frente a D7/D13? No alterar contratos hasta respuesta. **Producción prohibida:** no generar N3/N2/N1, tramos ni medios nuevos; no cerrar G4, iniciar D05–D08 ni auditar niveles vacíos.
+
 **Corte inventariado:** `a219b96f5195df062bbcd939172a9c4c0f2151bf`, árbol `40414a99f8b14a6aa6c28bbee8562238eafe702f`. **Fecha:** 2026-10-22, America/Lima. **Tarea M documental transversal, modo normal, sin goal. Misión global abierta.** Se construye el inventario, se registra un dictamen previo y se proponen encargos; no se corrige producto, se produce contenido, se cierra una etapa ni se lanzan agentes.
 
 ## Alcance y cómo leer la matriz
