@@ -42,6 +42,7 @@ try {
   let skippedPlannedAudioCount = 0;
   let priorSnapshot;
   const remaining = new Set(route.map(lesson => lesson.id));
+  const routeLabel = requestedLevel ? `F–${requestedLevel}` : 'curso completo';
   const plannedAudioHold = (task, result) => {
     if (result.missingPrerequisites.length) return false;
     if (catalog.objectiveById.get(task.objectiveId)?.dimension !== 'listening-comprehension') return false;
@@ -71,14 +72,15 @@ try {
         lessons: previousRoute.length,
       };
     }
-    const lesson = route.find(candidate => remaining.has(candidate.id) && canSimulateLesson(candidate, state, access));
+    const candidates = !priorSnapshot && previousRoute.length && requestedRoute.length ? previousRoute : route;
+    const lesson = candidates.find(candidate => remaining.has(candidate.id) && canSimulateLesson(candidate, state, access));
     if (!lesson) {
-      const blocked = route.find(candidate => remaining.has(candidate.id));
+      const blocked = candidates.find(candidate => remaining.has(candidate.id));
       const lessonEligibility = eligibility.eligibilityForLesson(blocked.id, state, access);
       const blockedTasks = blocked.tasks.map(task => [task.id, eligibility.eligibilityForTask(task, state, access, blocked.introducedObjectiveIds)])
         .filter(([, result]) => !result.eligible)
         .map(([taskId, result]) => `${taskId}: ${result.reasons.join(', ')}`);
-      assert.fail(`Fixture sintético: tras ${route.length - remaining.size} lecciones y ${taskCount} respuestas correctas no queda una lección F+N5 simulable; ${blocked.id}: ${[...lessonEligibility.reasons, ...blockedTasks].join(' | ')}`);
+      assert.fail(`Fixture sintético: tras ${route.length - remaining.size} lecciones y ${taskCount} respuestas correctas no queda una lección de ${routeLabel} simulable; ${blocked.id}: ${[...lessonEligibility.reasons, ...blockedTasks].join(' | ')}`);
     }
     remaining.delete(lesson.id);
     assert.ok(canSimulateLesson(lesson, state, access), `${lesson.id} became blocked before opening.`);

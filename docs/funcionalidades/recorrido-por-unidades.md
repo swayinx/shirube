@@ -20,6 +20,8 @@ Este contrato permite correlacionar un control de UI con una lección; no demues
 
 `parts` hace explícita la partición de contenido: `{ id, editorialId, sourceHref, scope, status, lessonIds }`. `status` describe el desarrollo de esa parte (`implemented`, `partial` o `planned`), no aprobación editorial. `editorialId` conserva el ID original y `sourceHref` enlaza al archivo/anchor existente del temario. Cada alcance acota exactamente qué se trabaja y qué queda fuera. La validación rechaza fuentes/IDs/lecciones incoherentes, IDs repetidos y diferencias entre `editorialIds` y partes.
 
+Desde 2026-10-22, `check:course-route` resuelve cada `editorialId` contra `src/generated/curriculum-index.json` y compara el `sourceHref` con su capítulo propietario. Así acepta F, N5/N4, N3, N2/N1 y temas según la fuente generada; no duplica el mapa de temarios en el verificador. Para ampliar niveles, se editan el índice/catálogo dueños y se regenera; no se añade una excepción por banda al check. No cambia IDs, rutas, Session v1 ni datos guardados.
+
 El primer lote declara siete partes en tres unidades:
 
 | Unidad | Partes y alcance declarado | Portada preview |
