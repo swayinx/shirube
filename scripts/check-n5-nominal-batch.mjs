@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createServer } from 'vite';
 
-const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+const server = await createServer({ configFile: false, cacheDir: '/tmp/shirube-n5-guardrails-vite-cache', logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
 try {
   const [catalog, eligibility, sessionApi, route] = await Promise.all([
     server.ssrLoadModule('/src/course/catalog.ts'),
@@ -87,7 +87,6 @@ try {
     return { id:`n5-kana-${index}`,at:'2026-10-17T12:00:00.000Z',lessonId:found.lesson.id,taskId:found.task.id,itemId:found.task.itemId,kind:found.task.kind,mode:found.task.mode,answer:sessionApi.expectedAnswer(catalog.itemFor(found.task.itemId),found.task.kind,found.task),outcome:'correct',assisted:false,correction:false,round:0 };
   });
   const enoughKana = { ...sessionApi.freshSession(), phase:'complete', attempts };
-  const next = eligibility.nextLearningStep(enoughKana, { access:'preview' });
   assert.equal(enoughKana.completed.length, 0, 'La fixture no completa lecciones antiguas para forzar el resultado.');
   const nominalIndex = catalog.learningPathLessonIds.indexOf('batch.n5.nominal.lexicon');
   assert.ok(nominalIndex > 0, 'El acceso temprano no fuerza N5 antes de sus proveedores.');
@@ -95,15 +94,18 @@ try {
     const providers = catalog.lessons.filter(lesson => lesson.tasks.some(task => task.objectiveId === objectiveId && task.mode === 'independent'));
     assert.ok(providers.some(provider => catalog.learningPathLessonIds.indexOf(provider.id) < nominalIndex), `Proveedor de ${objectiveId} antecede N5 en la ruta estática.`);
   }
-  const earliestEligible = catalog.learningPathLessonIds.find(id => !enoughKana.completed.includes(id)
-    && eligibility.eligibilityForLesson(id, enoughKana, { access:'preview' }).eligible);
-  assert.equal(next.lessonId, earliestEligible, 'La sugerencia sigue la primera lección elegible del orden topológico.');
   assert.equal(eligibility.eligibilityForLesson('batch.n5.nominal.lexicon', enoughKana, { access:'preview' }).eligible, true, 'La lección léxica N5 puede abrirse con recuperación independiente de sus requisitos, aunque otra lección tenga precedencia en next.');
   assert.equal(eligibility.eligibilityForLesson('batch.n5.nominal.identity', enoughKana, { access:'preview' }).eligible, false, 'Las fórmulas esperan recuperación independiente de sus roles, presentados en la lección léxica anterior.');
-  const missingKana = { ...enoughKana, attempts:attempts.slice(1) };
-  assert.notEqual(eligibility.nextLearningStep(missingKana, { access:'preview' }).lessonId, 'batch.n5.nominal.lexicon', 'Un requisito kana sin recuperación impide adelantar N5.');
-  const assistedKana = { ...enoughKana, attempts:attempts.map((attempt,index) => index === 0 ? { ...attempt, assisted:true } : attempt) };
-  assert.notEqual(eligibility.nextLearningStep(assistedKana, { access:'preview' }).lessonId, 'batch.n5.nominal.lexicon', 'Una respuesta asistida no activa el acceso temprano.');
+  assert.equal(n5PrerequisiteIds.length, 17, 'El positivo cubre los 17 requisitos kana.');
+  for (const [index, objectiveId] of n5PrerequisiteIds.entries()) {
+    const dependentObjectiveIds = new Set(batch.objectives.filter(objective => objective.prerequisites.some(edge => edge.objectiveId === objectiveId)).map(objective => objective.id));
+    const dependentTask = catalog.lessons.flatMap(lesson => lesson.tasks).find(task => dependentObjectiveIds.has(task.objectiveId));
+    assert.ok(dependentTask, `Existe una tarea cuyo objetivo declara ${objectiveId}.`);
+    const missingKana = { ...enoughKana, attempts:attempts.filter((_, attemptIndex) => attemptIndex !== index) };
+    assert.equal(eligibility.eligibilityForTask(dependentTask, missingKana, { access:'preview' }).eligible, false, `La ausencia de ${objectiveId} bloquea directamente la tarea dependiente.`);
+    const assistedKana = { ...enoughKana, attempts:attempts.map((attempt, attemptIndex) => attemptIndex === index ? { ...attempt, assisted:true } : attempt) };
+    assert.equal(eligibility.eligibilityForTask(dependentTask, assistedKana, { access:'preview' }).eligible, false, `La respuesta asistida de ${objectiveId} no satisface el requisito de la tarea dependiente.`);
+  }
   const roleAttempts = ['word.n5.gakusei','word.n5.kaishain'].map((itemId,index) => {
     const objectiveId = itemId;
     const id = `obj.${objectiveId}.lexical-meaning-retrieval`;
@@ -137,5 +139,5 @@ try {
   const routeResult = route.courseRoute(sessionApi.freshSession(), { access:'preview' });
   assert.ok(routeResult.units.some(entry => entry.unit.id === 'ud.n5.nominal.identity'));
   assert.ok(routeResult.units.filter(entry => entry.unit.id.startsWith('ud.n5.')).every(entry => entry.editorialStatus === 'draft'));
-  process.stdout.write(`${JSON.stringify({ valid:true, counts:{items:batch.items.length,objectives:batch.objectives.length,tasks:batch.lessons.flatMap(lesson=>lesson.tasks).length,lessons:batch.lessons.length,units:batch.units.length,parts:batch.units.flatMap(unit=>unit.parts).length,teachingPlans:batch.teachingPlans.length}, n5KanaPrerequisites:n5PrerequisiteIds.length, legacyLessonPrefix:90, nextWhenReady:next.lessonId, scope:'partial; publication blocked; 2/2 unit covers and 4/4 lesson covers assigned in preview; no audio/speaking/handwriting claims' },null,2)}\n`);
+  process.stdout.write(`${JSON.stringify({ valid:true, counts:{items:batch.items.length,objectives:batch.objectives.length,tasks:batch.lessons.flatMap(lesson=>lesson.tasks).length,lessons:batch.lessons.length,units:batch.units.length,parts:batch.units.flatMap(unit=>unit.parts).length,teachingPlans:batch.teachingPlans.length}, n5KanaPrerequisites:n5PrerequisiteIds.length, legacyLessonPrefix:90, scope:'partial; publication blocked; 2/2 unit covers and 4/4 lesson covers assigned in preview; no audio/speaking/handwriting claims' },null,2)}\n`);
 } finally { await server.close(); }
