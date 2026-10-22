@@ -89,11 +89,21 @@ try {
   const enoughKana = { ...sessionApi.freshSession(), phase:'complete', attempts };
   const next = eligibility.nextLearningStep(enoughKana, { access:'preview' });
   assert.equal(enoughKana.completed.length, 0, 'La fixture no completa lecciones antiguas para forzar el resultado.');
-  assert.equal(catalog.learningPathLessonIds[0], 'batch.n5.nominal.lexicon', 'El recorrido conserva acceso temprano a N5.');
-  assert.equal(next.lessonId, 'batch.n5.nominal.lexicon', 'N5 aparece cuando sus requisitos kana ya tienen recuperación independiente.');
-  assert.equal(next.kind, 'learn');
-  assert.equal(eligibility.eligibilityForLesson('batch.n5.nominal.lexicon', enoughKana, { access:'preview' }).eligible, true, 'La lección léxica N5 puede abrirse cuando sus requisitos kana ya tienen recuperación independiente.');
+  const nominalIndex = catalog.learningPathLessonIds.indexOf('batch.n5.nominal.lexicon');
+  assert.ok(nominalIndex > 0, 'El acceso temprano no fuerza N5 antes de sus proveedores.');
+  for (const objectiveId of n5PrerequisiteIds) {
+    const providers = catalog.lessons.filter(lesson => lesson.tasks.some(task => task.objectiveId === objectiveId && task.mode === 'independent'));
+    assert.ok(providers.some(provider => catalog.learningPathLessonIds.indexOf(provider.id) < nominalIndex), `Proveedor de ${objectiveId} antecede N5 en la ruta estática.`);
+  }
+  const earliestEligible = catalog.learningPathLessonIds.find(id => !enoughKana.completed.includes(id)
+    && eligibility.eligibilityForLesson(id, enoughKana, { access:'preview' }).eligible);
+  assert.equal(next.lessonId, earliestEligible, 'La sugerencia sigue la primera lección elegible del orden topológico.');
+  assert.equal(eligibility.eligibilityForLesson('batch.n5.nominal.lexicon', enoughKana, { access:'preview' }).eligible, true, 'La lección léxica N5 puede abrirse con recuperación independiente de sus requisitos, aunque otra lección tenga precedencia en next.');
   assert.equal(eligibility.eligibilityForLesson('batch.n5.nominal.identity', enoughKana, { access:'preview' }).eligible, false, 'Las fórmulas esperan recuperación independiente de sus roles, presentados en la lección léxica anterior.');
+  const missingKana = { ...enoughKana, attempts:attempts.slice(1) };
+  assert.notEqual(eligibility.nextLearningStep(missingKana, { access:'preview' }).lessonId, 'batch.n5.nominal.lexicon', 'Un requisito kana sin recuperación impide adelantar N5.');
+  const assistedKana = { ...enoughKana, attempts:attempts.map((attempt,index) => index === 0 ? { ...attempt, assisted:true } : attempt) };
+  assert.notEqual(eligibility.nextLearningStep(assistedKana, { access:'preview' }).lessonId, 'batch.n5.nominal.lexicon', 'Una respuesta asistida no activa el acceso temprano.');
   const roleAttempts = ['word.n5.gakusei','word.n5.kaishain'].map((itemId,index) => {
     const objectiveId = itemId;
     const id = `obj.${objectiveId}.lexical-meaning-retrieval`;

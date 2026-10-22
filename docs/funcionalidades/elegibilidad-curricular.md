@@ -117,12 +117,21 @@ El catálogo incorpora 48 objetivos del lote y 261 en total, con requisitos por 
 [Contrato, fuente editable y evidencia](../plan-curso-final/lote-yoon-hiragana.md).
 
 
-## Entrada temprana N5 (2026-10-17)
+## Bloqueo: prioridad entre lecciones elegibles (2026-10-22)
 
-El orden de `learningPathLessonIds` ofrece léxico nominal N5 con sus 17 requisitos
-kana observados, aunque `completed` esté vacío; no mueve índices de `lessons`.
-La recuperación independiente de roles abre fórmulas y mantiene la reanudación
-prioritaria. Los datos/requisitos se editan en `n5-nominal-batch.json`; la política
-común sigue en `eligibility.ts`. `check:n5-nominal` y Chromium comprobaron acceso
-Inicio→enseñanza→práctica. [Contrato, fuentes y límites](../plan-curso-final/lote-n5-nominal.md).
-No acredita dominio, escucha ni revisión humana; producción libre pendiente.
+La guardia focal crea intentos independientes correctos para los 17 requisitos
+kana de N5, con `completed` vacío. `eligibilityForLesson('batch.n5.nominal.lexicon')`
+da `eligible: true`, pero `nextLearningStep()` devuelve `demo.vowels`. El dueño
+actual (`eligibility.ts`, ciclo de `learningPathLessonIds`) elige la primera
+lección elegible en el orden topológico; `catalog.ts` documenta ese orden para
+`nextLearningStep()` y la guardia confirma proveedores antes de sus consumidores.
+La selección temporal de otro contenido listo no tiene prioridad definida en
+`selection-policy.json` ni en otro contrato responsable. Cambiarla para favorecer
+N5 requiere decidir ese desempate; esta implementación no lo improvisa.
+
+La guardia ahora comprueba orden de proveedores, elegibilidad N5 sin completados
+ficticios, aplicación nominal bloqueada hasta recuperar los roles y coherencia de
+`next` con la primera lección elegible. No crea intentos asistidos ni relaja modos.
+La reanudación sigue teniendo precedencia. El acceso temprano al contenido N5 ya
+está demostrado; la recomendación N5 como siguiente paso permanece bloqueada por
+la prioridad sin contrato. Sin dominio, escucha, revisión humana ni publicación.
