@@ -66,9 +66,10 @@ for (const entry of deferrals.deferrals) if (!(entry.note ?? entry.reason ?? '')
 assert.equal(textRuntime.schema, 'shirube.texts.v1');
 assert(mediaCatalog.resources.length > 0);
 
-const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+const server = await createServer({ configFile: false, cacheDir: '/tmp/shirube-global-course-ssr-cache', envDir: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true, watch: null, hmr: false } });
 try {
   const catalog = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
+  const sourceCatalog = await server.ssrLoadModule('/src/course/catalog.ts');
   const teaching = await server.ssrLoadModule('/src/course/teaching-index.ts');
   const payloadItemIds = new Set();
   const payloadItemsById = new Map();
@@ -80,6 +81,9 @@ try {
   }));
   const lessonById = new Map(catalog.lessons.map(lesson => [lesson.id, lesson]));
   const textById = new Map(textRuntime.passages.map(passage => [passage.id, passage]));
+  assert.deepEqual(catalog.learningPathLessonIds, sourceCatalog.learningPathLessonIds, 'Generated catalog must publish the route derived from catalog.ts.');
+  const routeOrderIssues = sourceCatalog.prerequisiteOrderIssues(catalog.learningPathLessonIds, catalog.lessons, catalog.objectives);
+  assert.equal(routeOrderIssues.length, 0, `Published route has prerequisite provider/order violations: ${JSON.stringify(routeOrderIssues.slice(0, 8))}`);
   for (const lesson of catalog.lessons) for (const task of lesson.tasks) if (task.textRef) {
     const passage = textById.get(task.textRef);
     if (!passage || passage.lessonId !== lesson.id || passage.itemId !== task.itemId) throw new Error(`Text reference identity failure: ${lesson.id}/${task.id} → ${task.textRef}.`);
@@ -87,6 +91,10 @@ try {
   }
   const objectives = catalog.objectives;
   const objectiveById = new Map(objectives.map(objective => [objective.id, objective]));
+  const routeRequirementLinks = catalog.learningPathLessonIds.reduce((count, lessonId) => count
+    + (lessonById.get(lessonId)?.tasks.reduce((lessonCount, task) => lessonCount + (objectiveById.get(task.objectiveId)?.prerequisites.length ?? 0), 0) ?? 0), 0);
+  const independentRecallLinks = catalog.learningPathLessonIds.reduce((count, lessonId) => count
+    + (lessonById.get(lessonId)?.tasks.reduce((lessonCount, task) => lessonCount + (objectiveById.get(task.objectiveId)?.prerequisites.filter(edge => edge.relation === 'independent-recall').length ?? 0), 0) ?? 0), 0);
   const shardIndexes = new Map(levels.map(level => [level, new Set(JSON.parse(readFileSync(path.join(root, `src/course/level-shards/${level}.json`), 'utf8')).catalog.didacticUnits.map(entry => entry.index))]));
   const unitLevelByIndex = new Map();
   for (const [level, indexes] of shardIndexes) for (const index of indexes) unitLevelByIndex.set(index, level);
@@ -134,6 +142,7 @@ try {
   for (const objective of objectives) visitObjective(objective.id);
 
   const lessonPosition = new Map();
+  let introducedTeachingLinksChecked = 0;
   for (const [lessonIndex, lessonId] of catalog.learningPathLessonIds.entries()) {
     if (lessonById.get(lessonId)?.review) continue;
     const plan = teaching.teachingIndexForLesson(lessonId);
@@ -154,8 +163,10 @@ try {
         const currentPosition = lessonPosition.get(objectiveId);
         for (const edge of objective.prerequisites) {
           if (edge.relation !== 'introduced') continue;
+          introducedTeachingLinksChecked++;
           const prerequisitePosition = lessonPosition.get(edge.objectiveId);
-          if (prerequisitePosition && currentPosition &&
+          if (!prerequisitePosition) throw new Error(`No teaching introduction provider for ${edge.objectiveId}, required by ${objectiveId} in ${lessonId}.`);
+          if (currentPosition &&
               (prerequisitePosition[0] > currentPosition[0] || prerequisitePosition[0] === currentPosition[0] && prerequisitePosition[1] > currentPosition[1])) {
             throw new Error(`Teaching order introduces ${objectiveId} before prerequisite ${edge.objectiveId}.`);
           }
@@ -164,6 +175,8 @@ try {
       stepIndex++;
     }
   }
+  const affectedRoutePairs = new Set(routeOrderIssues.map(issue => `${issue.lessonId}\0${issue.prerequisiteId}`)).size;
+  console.log(`Precedencia de ruta publicada: ${routeRequirementLinks} vínculos (${independentRecallLinks} independent-recall; ${introducedTeachingLinksChecked} introduced en pasos), ${routeOrderIssues.length} violaciones / ${affectedRoutePairs} pares afectados.`);
 
   const unitLevelMap = new Map(catalog.didacticUnits.map(unit => [unit.id, levelForUnit(unit.id)]));
   const lessonLevelMap = new Map();

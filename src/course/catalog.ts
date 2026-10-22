@@ -374,37 +374,120 @@ const routeCandidates = [
   'curriculum.hiragana.ko-recovery', 'curriculum.hiragana.k-recovery', ...n5Content.learningPathLessonIds,
   ...f12Batch.learningPathLessonIds, ...n4Batch.learningPathLessonIds, ...n5SmallIndex.learningPathLessonIds, ...contentBatch.learningPathLessonIds,
 ];
-function prerequisiteOrderedPath(ids: string[]): string[] {
-  const rank = new Map(ids.map((id, index) => [id, index]));
-  const lessonById = new Map(lessons.map(lesson => [lesson.id, lesson]));
-  const objectiveById = new Map(objectives.map(objective => [objective.id, objective]));
-  const introducedOwner = new Map<string, string>();
-  for (const id of ids) {
+export type LearningPathOrderIssue = {
+  kind: 'duplicate-lesson'|'unknown-lesson'|'unknown-objective'|'unknown-prerequisite'|'modality-mismatch'|'missing-provider'|'provider-not-before';
+  lessonId: string;
+  taskId?: string;
+  objectiveId?: string;
+  prerequisiteId?: string;
+  modality?: Modality;
+  relation?: ObjectivePrerequisite['relation'];
+  providerLessonIds?: string[];
+};
+const isCurricularProvider = (lesson: Lesson) => !lesson.review && !lesson.reviewBank && !lesson.reviewForUnitId;
+function prerequisiteProviderIds(
+  edge: ObjectivePrerequisite,
+  routeIds: readonly string[],
+  lessonById: ReadonlyMap<string, Lesson>,
+  objectiveById: ReadonlyMap<string, Objective>,
+): string[] {
+  if (objectiveById.get(edge.objectiveId)?.modality !== edge.modality) return [];
+  return routeIds.filter(id => {
     const lesson = lessonById.get(id);
-    if (!lesson) continue;
-    for (const objectiveId of lesson.introducedObjectiveIds) if (!introducedOwner.has(objectiveId)) introducedOwner.set(objectiveId, id);
+    if (!lesson || !isCurricularProvider(lesson)) return false;
+    return edge.relation === 'introduced'
+      ? lesson.introducedObjectiveIds.includes(edge.objectiveId)
+      : lesson.tasks.some(task => task.objectiveId === edge.objectiveId && task.mode === 'independent' && task.kind !== 'open-response');
+  });
+}
+
+/** Comprueba que cada arista tenga un proveedor real y que aparezca antes en la ruta publicada. */
+export function prerequisiteOrderIssues(
+  routeIds: readonly string[],
+  lessonRows: readonly Lesson[],
+  objectiveRows: readonly Objective[],
+): LearningPathOrderIssue[] {
+  const lessonById = new Map(lessonRows.map(lesson => [lesson.id, lesson]));
+  const objectiveById = new Map(objectiveRows.map(objective => [objective.id, objective]));
+  const position = new Map(routeIds.map((id, index) => [id, index]));
+  const issues: LearningPathOrderIssue[] = [];
+  const seen = new Set<string>();
+  for (const id of routeIds) {
+    if (seen.has(id)) issues.push({ kind: 'duplicate-lesson', lessonId: id });
+    seen.add(id);
+    const lesson = lessonById.get(id);
+    if (!lesson) {
+      issues.push({ kind: 'unknown-lesson', lessonId: id });
+      continue;
+    }
+    for (const task of lesson.tasks) {
+      const objective = objectiveById.get(task.objectiveId);
+      if (!objective) {
+        issues.push({ kind: 'unknown-objective', lessonId: id, taskId: task.id, objectiveId: task.objectiveId });
+        continue;
+      }
+      for (const edge of objective.prerequisites) {
+        const prerequisite = objectiveById.get(edge.objectiveId);
+        const context = { lessonId: id, taskId: task.id, objectiveId: objective.id, prerequisiteId: edge.objectiveId, modality: edge.modality, relation: edge.relation };
+        if (!prerequisite) {
+          issues.push({ kind: 'unknown-prerequisite', ...context });
+          continue;
+        }
+        if (prerequisite.modality !== edge.modality) {
+          issues.push({ kind: 'modality-mismatch', ...context });
+          continue;
+        }
+        const providers = prerequisiteProviderIds(edge, routeIds, lessonById, objectiveById);
+        if (!providers.length) {
+          issues.push({ kind: 'missing-provider', ...context, providerLessonIds: [] });
+          continue;
+        }
+        const hasEarlierProvider = providers.some(providerId => (position.get(providerId) ?? Infinity) < (position.get(id) ?? -1));
+        const introducedHere = edge.relation === 'introduced' && providers.includes(id);
+        if (!hasEarlierProvider && !introducedHere) issues.push({ kind: 'provider-not-before', ...context, providerLessonIds: providers });
+      }
+    }
   }
+  return issues;
+}
+
+/** Orden topológico estable; nunca oculta ciclos ni requisitos sin proveedor curricular válido. */
+export function prerequisiteOrderedPath(ids: readonly string[], lessonRows: readonly Lesson[], objectiveRows: readonly Objective[]): string[] {
+  const rank = new Map(ids.map((id, index) => [id, index]));
+  if (rank.size !== ids.length) throw new Error('Curricular route contains duplicate lesson IDs.');
+  const lessonById = new Map(lessonRows.map(lesson => [lesson.id, lesson]));
+  const objectiveById = new Map(objectiveRows.map(objective => [objective.id, objective]));
   const dependencies = new Map(ids.map(id => [id, new Set<string>()]));
   for (const id of ids) {
     const lesson = lessonById.get(id);
-    if (!lesson) continue;
-    for (const task of lesson.tasks) for (const edge of objectiveById.get(task.objectiveId)?.prerequisites ?? []) {
-      if (edge.relation !== 'introduced') continue;
-      const source = introducedOwner.get(edge.objectiveId);
-      if (source && source !== id) dependencies.get(id)?.add(source);
+    if (!lesson) throw new Error(`Curricular route references unknown lesson ${id}.`);
+    for (const task of lesson.tasks) {
+      const objective = objectiveById.get(task.objectiveId);
+      if (!objective) throw new Error(`${id}/${task.id}: unknown objective ${task.objectiveId}.`);
+      for (const edge of objective.prerequisites) {
+        const prerequisite = objectiveById.get(edge.objectiveId);
+        if (!prerequisite) throw new Error(`${id}/${task.id}: unknown prerequisite objective ${edge.objectiveId}.`);
+        if (prerequisite.modality !== edge.modality) throw new Error(`${id}/${task.id}: prerequisite modality mismatch for ${edge.objectiveId} (${edge.modality}).`);
+        const providers = prerequisiteProviderIds(edge, ids, lessonById, objectiveById);
+        const source = edge.relation === 'introduced'
+          ? providers.find(providerId => providerId !== id) ?? (providers.includes(id) ? id : undefined)
+          : providers.find(providerId => providerId !== id);
+        if (!source) throw new Error(`${id}/${task.id}: no curricular ${edge.relation} provider for ${edge.objectiveId} (${edge.modality}).`);
+        if (source !== id) dependencies.get(id)!.add(source);
+      }
     }
   }
   const pending = new Set(ids), ordered: string[] = [], included = new Set<string>();
   while (pending.size) {
-    const ready = [...pending].filter(id => [...(dependencies.get(id) ?? [])].every(source => included.has(source)))
-      .sort((left, right) => (rank.get(left) ?? 0) - (rank.get(right) ?? 0));
-    if (!ready.length) break;
+    const ready = [...pending].filter(id => [...dependencies.get(id)!].every(source => included.has(source)))
+      .sort((left, right) => rank.get(left)! - rank.get(right)!);
+    if (!ready.length) throw new Error(`Curricular prerequisite cycle among lessons: ${[...pending].sort((left, right) => rank.get(left)! - rank.get(right)!).join(', ')}.`);
     const id = ready[0];
     ordered.push(id); included.add(id); pending.delete(id);
   }
-  return [...ordered, ...[...pending].sort((left, right) => (rank.get(left) ?? 0) - (rank.get(right) ?? 0))];
+  return ordered;
 }
-export const learningPathLessonIds: readonly string[] = prerequisiteOrderedPath(routeCandidates);
+export const learningPathLessonIds: readonly string[] = prerequisiteOrderedPath(routeCandidates, lessons, objectives);
 
 export type CatalogValidationCheck = { id: string; passed: boolean; detail: string };
 export type PrerequisiteValidation = { objectiveId: string; prerequisiteId: string; modality: Modality; relation: ObjectivePrerequisite['relation']; passed: boolean; detail: string };

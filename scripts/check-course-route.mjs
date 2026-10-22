@@ -5,9 +5,49 @@ import { createServer } from 'vite';
 const contentBatchArtifact = JSON.parse(await readFile(new URL('../src/course/content-batches.generated.json', import.meta.url), 'utf8'));
 const editorialIndex = JSON.parse(await readFile(new URL('../src/generated/curriculum-index.json', import.meta.url), 'utf8'));
 const editorialChapterById = new Map(editorialIndex.flatMap(chapter => chapter.subtopics.map(id => [id, chapter])));
-const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+const server = await createServer({ configFile: false, cacheDir: '/tmp/shirube-course-route-ssr-cache', envDir: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true, watch: null, hmr: false } });
 try {
   const catalog = await server.ssrLoadModule('/src/course/catalog.ts');
+  const runtimeCatalog = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
+  const fixtureObjective = (id, prerequisites = []) => ({ id, itemId: id, unitId: 'fixture', modality: 'reading', dimension: 'kana-decoding', status: 'draft', prerequisites, review: { status: 'draft', note: 'Fixture.' } });
+  const fixtureLesson = (id, { introducedObjectiveIds = [], tasks = [], review = false } = {}) => ({ id, introducedObjectiveIds, tasks, review });
+  const fixtureTask = (objectiveId, { mode = 'independent', kind = 'reading' } = {}) => ({ id: `task.${objectiveId}`, objectiveId, mode, kind });
+  const edge = (objectiveId, relation = 'independent-recall') => ({ objectiveId, modality: 'reading', relation, reason: 'Fixture.' });
+  const targetObjective = fixtureObjective('obj.target', [edge('obj.base')]);
+  const baseObjective = fixtureObjective('obj.base');
+  const targetLesson = fixtureLesson('target', { tasks: [fixtureTask('obj.target')] });
+  const invalidProviders = [
+    fixtureLesson('review-provider', { review: true, tasks: [fixtureTask('obj.base')] }),
+    fixtureLesson('guided-provider', { tasks: [fixtureTask('obj.base', { mode: 'guided' })] }),
+    fixtureLesson('open-provider', { tasks: [fixtureTask('obj.base', { kind: 'open-response' })] }),
+  ];
+  for (const provider of invalidProviders) assert.throws(
+    () => catalog.prerequisiteOrderedPath(['target', provider.id], [targetLesson, provider], [targetObjective, baseObjective]),
+    /no curricular independent-recall provider/u,
+    `${provider.id} cannot satisfy independent recall`,
+  );
+  const introTarget = fixtureObjective('obj.intro-target', [edge('obj.base', 'introduced')]);
+  assert.throws(() => catalog.prerequisiteOrderedPath(
+    ['intro-target'], [fixtureLesson('intro-target', { tasks: [fixtureTask('obj.intro-target')] })], [introTarget, baseObjective],
+  ), /no curricular introduced provider/u, 'An existing objective without an introduction is not a provider.');
+  const cycleA = fixtureObjective('obj.a', [edge('obj.b', 'introduced')]);
+  const cycleB = fixtureObjective('obj.b', [edge('obj.a', 'introduced')]);
+  assert.throws(() => catalog.prerequisiteOrderedPath(
+    ['lesson.a', 'lesson.b'], [
+      fixtureLesson('lesson.a', { introducedObjectiveIds: ['obj.a'], tasks: [fixtureTask('obj.a')] }),
+      fixtureLesson('lesson.b', { introducedObjectiveIds: ['obj.b'], tasks: [fixtureTask('obj.b')] }),
+    ], [cycleA, cycleB],
+  ), /prerequisite cycle/u, 'A real curricular cycle is rejected.');
+  const orderedFixture = catalog.prerequisiteOrderedPath(
+    ['target', 'provider'], [targetLesson, fixtureLesson('provider', { tasks: [fixtureTask('obj.base')] })], [targetObjective, baseObjective],
+  );
+  assert.deepEqual(orderedFixture, ['provider', 'target']);
+  assert.deepEqual(catalog.prerequisiteOrderIssues(orderedFixture, [targetLesson, fixtureLesson('provider', { tasks: [fixtureTask('obj.base')] })], [targetObjective, baseObjective]), []);
+  assert.deepEqual(runtimeCatalog.learningPathLessonIds, catalog.learningPathLessonIds, 'Generated route preserves the derived pedagogical order.');
+  assert.deepEqual(catalog.prerequisiteOrderIssues(catalog.learningPathLessonIds, catalog.lessons, catalog.objectives), [], 'Published course route must have a valid earlier provider for every requirement.');
+  const publishedPosition = new Map(catalog.learningPathLessonIds.map((id, index) => [id, index]));
+  assert.ok(publishedPosition.get('batch.hiragana.g-row') < publishedPosition.get('batch.n5.nominal.lexicon'), 'Kana ga independent recall precedes N5 nominal lexicon.');
+  assert.ok(publishedPosition.get('demo.vowels') < publishedPosition.get('batch.n5.nominal.lexicon'), 'Kana i independent recall precedes N5 nominal lexicon.');
   const batch = await server.ssrLoadModule('/src/course/fundamentals-batch.ts');
   const extension = await server.ssrLoadModule('/src/course/kana-extension.ts');
   const yoon = await server.ssrLoadModule('/src/course/yoon-batch.ts');
