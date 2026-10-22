@@ -1,5 +1,6 @@
 import { teachingPublicationIssuesFromIndex as teachingPublicationIssues } from './teaching-index';
 import { didacticUnits, learningPathLessonIds, lessonById, lessons, objectiveById, objectivePublicationIssues, reviewLessonIds, taskByLessonAndId, type Modality, type Task } from './catalog-runtime';
+import selectionPolicy from './selection-policy.json';
 import { activeLesson, evaluatedAttempts, evidenceRevisionMatches, independent, type Session } from './session';
 import { listeningPracticeUsable } from './media';
 import { textAudioRefsFor } from './texts';
@@ -210,17 +211,26 @@ export function nextLearningStep(session: Session, options: CourseAccess): NextL
 
   const pendingIds = learningPathLessonIds.filter(id => !session.completed.includes(id));
   if (pendingIds.length === 0) return { lessonId: null, reason: 'Terminaste el recorrido editorial de muestra; esto no acredita dominio.', kind: 'complete' };
+  let selectedLessonId: string | undefined;
+  const preferredTones = new Set(selectionPolicy.preferredNextStepUnitTones);
   for (const lessonId of pendingIds) {
     const result = eligibilityForLesson(lessonId, session, options);
-    if (result.eligible) {
-      const lesson = lessonById.get(lessonId)!;
-      const detail = result.reasons.length ? ` ${result.reasons.join(' ')}` : '';
-      return { lessonId, reason: `${lesson.review ? 'Repaso de objetivos ya presentados.' : 'Siguiente contenido disponible según sus requisitos declarados.'}${detail}`, kind: lesson.review ? 'review' : 'learn' };
-    }
+    if (!result.eligible) continue;
+    selectedLessonId ??= lessonId;
+    const preferred = didacticUnits.some(unit => unit.lessons.includes(lessonId) && preferredTones.has(unit.coverTone))
+      && (!selectionPolicy.preferredNextStepRequiresIndependentRecall || lessonById.get(lessonId)!.tasks.some(task =>
+        objectiveById.get(task.objectiveId)?.prerequisites.some(edge => edge.relation === 'independent-recall')));
+    if (preferred) { selectedLessonId = lessonId; break; }
   }
-  const lessonId = pendingIds[0];
-  const result = eligibilityForLesson(lessonId, session, options);
-  return { lessonId, reason: result.reasons.join(' ') || 'Los prerequisitos obligatorios declarados aún no están disponibles.', kind: 'blocked' };
+  if (selectedLessonId) {
+    const result = eligibilityForLesson(selectedLessonId, session, options);
+    const lesson = lessonById.get(selectedLessonId)!;
+    const detail = result.reasons.length ? ` ${result.reasons.join(' ')}` : '';
+    return { lessonId: selectedLessonId, reason: `${lesson.review ? 'Repaso de objetivos ya presentados.' : 'Siguiente contenido disponible según sus requisitos declarados.'}${detail}`, kind: lesson.review ? 'review' : 'learn' };
+  }
+  const blockedLessonId = pendingIds[0];
+  const result = eligibilityForLesson(blockedLessonId, session, options);
+  return { lessonId: blockedLessonId, reason: result.reasons.join(' ') || 'Los prerequisitos obligatorios declarados aún no están disponibles.', kind: 'blocked' };
 }
 
 /** Comprueba que el orden de recomendación referencia exactamente lecciones existentes una sola vez. */

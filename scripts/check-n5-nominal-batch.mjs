@@ -95,6 +95,10 @@ try {
     assert.ok(providers.some(provider => catalog.learningPathLessonIds.indexOf(provider.id) < nominalIndex), `Proveedor de ${objectiveId} antecede N5 en la ruta estática.`);
   }
   assert.equal(eligibility.eligibilityForLesson('batch.n5.nominal.lexicon', enoughKana, { access:'preview' }).eligible, true, 'La lección léxica N5 puede abrirse con recuperación independiente de sus requisitos, aunque otra lección tenga precedencia en next.');
+  const nominalNext = eligibility.nextLearningStep(enoughKana, { access:'preview' });
+  assert.equal(nominalNext.lessonId, 'batch.n5.nominal.title', 'Una aplicación nominal disponible gana frente a contenidos fundacionales elegibles.');
+  assert.equal(nominalNext.kind, 'learn');
+  assert.deepEqual(enoughKana.completed, [], 'Elegir una aplicación no agrega lecciones completadas.');
   assert.equal(eligibility.eligibilityForLesson('batch.n5.nominal.identity', enoughKana, { access:'preview' }).eligible, false, 'Las fórmulas esperan recuperación independiente de sus roles, presentados en la lección léxica anterior.');
   assert.equal(n5PrerequisiteIds.length, 17, 'El positivo cubre los 17 requisitos kana.');
   for (const [index, objectiveId] of n5PrerequisiteIds.entries()) {
@@ -117,6 +121,10 @@ try {
   const roleReady = { ...enoughKana, attempts:[...attempts,...roleAttempts] };
   assert.equal(eligibility.eligibilityForLesson('batch.n5.nominal.identity', roleReady, { access:'preview' }).eligible, true, 'Tras recuperar los dos roles y la palabra canónica わたし, se abre la aplicación nominal.');
   assert.equal(eligibility.eligibilityForLesson('batch.n5.nominal.polarity', roleReady, { access:'preview' }).eligible, true, 'El contraste puede usarse al recuperar esos mismos dos roles.');
+  const practicalCandidates = catalog.learningPathLessonIds.filter(id => eligibility.eligibilityForLesson(id, roleReady, { access:'preview' }).eligible
+    && catalog.didacticUnits.some(unit => unit.lessons.includes(id) && unit.coverTone === 'application'));
+  assert.ok(practicalCandidates.length > 1, 'La fixture dispone de varias aplicaciones para comprobar el desempate.');
+  assert.equal(eligibility.nextLearningStep(roleReady, { access:'preview' }).lessonId, practicalCandidates[0], 'Entre aplicaciones elegibles conserva el orden pedagógico configurado.');
 
   let active = sessionApi.openLesson(enoughKana, 'demo.k-row');
   active = { ...active, started:true, phase:'practice' };

@@ -93,7 +93,7 @@ IDs/tareas/bancos y los índices persistidos de Session v1 permanecen iguales.
 
 - `src/course/catalog.ts`: edita objetivos y aristas, estados draft/publicados, revisiones editoriales, `Lesson.introducedObjectiveIds` y la ruta `prerequisiteOrderedPath()`. No marcar como publicado hasta contar con registros aprobados y alcances apropiados; no inventar revisor ni fecha. Para cambiar lo presentado, editar explícitamente esta lista a partir de lo que muestra la explicación; no inferirla de las tareas completadas. Cada arista requiere motivo; ejecutar la validación al cambiar referencias o modalidad. `Lesson.coverMediaId` apunta por ID a `cover.reference.<art>` mientras `art` se conserva como alias legacy; no se declara fuente, licencia ni revisión. La portada real de la unidad permanece pendiente.
 - `src/course/session.ts`: dueño de `Presentation`, `beginLessonPractice`, la sesión inicial y el decodificador. No escribir a localStorage/IDB desde aquí. Cambiar la forma de un evento requiere revisar compatibilidad antes de hacer requerido el campo o incrementar versión.
-- `src/course/eligibility.ts`: dueño de hechos derivados, elegibilidad por tarea/lección y siguiente sugerencia; consume `learningPathLessonIds`, pero no lo ordena. La elegibilidad por `independent-recall` sigue exigiendo un intento correcto observado, sin ayuda/corrección/redirección. No implementar intervalos de memoria o dominio en este archivo.
+- `src/course/eligibility.ts`: dueño de hechos derivados, elegibilidad por tarea/lección y siguiente sugerencia; consume `learningPathLessonIds` sin reordenarlo. `src/course/selection-policy.json` declara los tonos de unidad preferidos y si requieren recuperación independiente; las unidades y sus tonos proceden de `DidacticUnit`. Para cambiarlo, editar la política y sus fixtures en las dos guardias focales. No cambia sesiones ni su versión. La elegibilidad por `independent-recall` sigue exigiendo un intento correcto observado, sin ayuda/corrección/redirección. No implementar intervalos de memoria o dominio en este archivo.
 - `src/course/validate-catalog.mjs`: informa validación del grafo y orden editorial. `scripts/check-course-route.mjs` cubre proveedores/precedencia publicados, alternativas que evitan un falso ciclo y negativos de repaso, guía, abierta, proveedor ausente y ciclo; `scripts/check-global-course.mjs` repite el censo sobre el runtime generado y exige proveedores anteriores por ruta o, para una introducción en la misma lección, por paso.
 - `docs/funcionalidades/contratos-curso.md` sigue siendo la fuente de catálogo y objetivos; esta ficha registra únicamente elegibilidad y presentación. Actualizar el índice funcional al integrar.
 
@@ -101,7 +101,8 @@ IDs/tareas/bancos y los índices persistidos de Session v1 permanecen iguales.
 
 - `node_modules/.bin/tsc --ignoreConfig --noEmit --target ES2022 --lib ES2022,DOM --module ESNext --moduleResolution bundler --strict --skipLibCheck --esModuleInterop --types vite/client,node src/course/catalog.ts src/course/session.ts src/course/eligibility.ts prototipo-ui/beginner-course.ts prototipo-ui/beginner-input.ts` — typecheck enfocado.
 - `node src/course/validate-catalog.mjs` — verificación de IDs/referencias, criterios/modalidades, ciclos, aristas y camino editorial.
-- `node scripts/check-course-eligibility.mjs` — sesiones frescas/legacy, presentación real y duplicada, cobertura de introducción para cada tarea del repaso final (`word.ai` lectura incluida), bandera publicada con revisión draft bloqueada, reanudación publicada bloqueada sin mutación y motivos sin IDs, ayudas, redirección de significado, prerequisitos y aplicación antes de completar una lección/fila.
+- `node scripts/check-course-eligibility.mjs` — sesiones frescas/legacy, presentación real y duplicada, cobertura de introducción para cada tarea del repaso final (`word.ai` lectura incluida), fallback a Fundamentos, bandera publicada con revisión draft bloqueada, reanudación publicada bloqueada sin mutación y motivos sin IDs, ayudas, redirección de significado, prerequisitos y aplicación antes de completar una lección/fila.
+- `node scripts/check-n5-nominal-batch.mjs` — elegibilidad nominal tras 17 kana recuperados independientemente, `next` prioriza una actividad nominal sin completados ficticios, selección estable entre aplicaciones y bloqueo cuando falta una base o solo consta evidencia asistida.
 - `scripts/check-course-route.mjs` comprueba que la ruta derivada coincide con el runtime, que nominal queda después de ga/vocales y que cada vínculo tiene proveedor curricular anterior por ruta (o anterior por paso si `introduced` ocurre dentro de la lección). El censo global del corte documentó 0/53.250 violaciones; la guardia completa queda limitada en este worktree por el audio disponible ausente indicado arriba.
 - Evidencia R1 heredada (2026-10-22, no reejecutada en R2): `npm run typecheck` y `npm run check:course-route` terminaron con código 0. `npm run check:global-course` informó 53.250 vínculos (47.088 `independent-recall`, 2.830 introducciones por pasos), 0 violaciones/pares afectados y después falló porque falta el archivo local `audio.modelo.palabra.ao`. Chromium aislado en `/#estudio` mostró 413 actividades (vocales 0, ga 33, nominal 51), sin errores de página. No se ejecutó `npm run build`: repetiría las suites 20k/pool/audio/muestras expresamente excluidas por ese encargo; no se declara build completo.
 - Evidencia R2 focal (2026-10-22): el fixture `ruta-a`, con proveedor B dependiente de la introducción de A y proveedor B libre, deriva `proveedor-b-libre → ruta-a → proveedor-b-dependiente`; mantiene todos los vínculos y deja rechazados el ciclo real, la ausencia de proveedor y los proveedores inválidos. `npm run check:course-route` y `npm run typecheck` terminaron con código 0; la ruta generada coincide con la derivada. No se ejecutaron el censo global, Chromium ni build; las reservas de R1 siguen pendientes.
@@ -117,21 +118,21 @@ El catálogo incorpora 48 objetivos del lote y 261 en total, con requisitos por 
 [Contrato, fuente editable y evidencia](../plan-curso-final/lote-yoon-hiragana.md).
 
 
-## Bloqueo: prioridad entre lecciones elegibles (2026-10-22)
+## Prioridad entre lecciones elegibles (2026-10-22)
 
-La guardia focal crea intentos independientes correctos para los 17 requisitos
-kana de N5, con `completed` vacío. `eligibilityForLesson('batch.n5.nominal.lexicon')`
-da `eligible: true`, pero `nextLearningStep()` devuelve `demo.vowels`. El dueño
-actual (`eligibility.ts`, ciclo de `learningPathLessonIds`) elige la primera
-lección elegible en el orden topológico; `catalog.ts` documenta ese orden para
-`nextLearningStep()` y la guardia confirma proveedores antes de sus consumidores.
-La selección temporal de otro contenido listo no tiene prioridad definida en
-`selection-policy.json` ni en otro contrato responsable. Cambiarla para favorecer
-N5 requiere decidir ese desempate; esta implementación no lo improvisa.
+La política declara `preferredNextStepUnitTones: ["application"]` y exige que la
+actividad preferida declare al menos una arista `independent-recall`. Tras conservar
+las ramas de reanudación y los gates de acceso/elegibilidad, `nextLearningStep()`
+elige la primera actividad elegible cuya unidad didáctica tenga ese `coverTone` y
+cuya actividad dependa de recuperación independiente observada;
+la clasificación proviene de `DidacticUnit`, sin mapa curricular duplicado. El
+orden de `learningPathLessonIds` desempata aplicaciones elegibles. Si ninguna está
+lista, se conserva la primera lección elegible del recorrido (incluido Fundamentos).
+La ruta estática, los proveedores y los índices de sesión no cambian.
 
-La guardia ahora comprueba orden de proveedores, elegibilidad N5 sin completados
-ficticios, aplicación nominal bloqueada hasta recuperar los roles y coherencia de
-`next` con la primera lección elegible. No crea intentos asistidos ni relaja modos.
-La reanudación sigue teniendo precedencia. El acceso temprano al contenido N5 ya
-está demostrado; la recomendación N5 como siguiente paso permanece bloqueada por
-la prioridad sin contrato. Sin dominio, escucha, revisión humana ni publicación.
+Las guardias comprueban orden de proveedores, los 17 kana con recuperación
+independiente y `completed` vacío, selección de la aplicación nominal, desempate
+estable entre aplicaciones, fallback a Fundamentos, ausencia individual/asistida,
+roles de identidad, reanudación y snapshot intacto. Las reglas de acceso publicado
+y revisión siguen en vigor. Esto no acredita dominio, escucha, revisión humana ni
+publicación.
