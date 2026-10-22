@@ -1,5 +1,6 @@
 # Shirube: estado, secuencia de entrega y cambio de chat
 
+2026-10-22 — AU-03b G1.2 (M, codex Sol6.1 max/default NORMAL): proyección/flujo normal de textos, abiertas y audio verificados focalmente; D/E/H no ratificados por enseñanza previa, outcome abierto, escucha completa y guardias/selector de voz/lote; sin correctivos ni producción, G4 NO APROBABLE/D05–D08 bloqueados; siguiente AU-03c sin iniciarla. [Informe](plan-maestro/auditoria-global-au03b-medios.md) · [matriz](plan-maestro/auditoria-global-g0-g8.md).
 2026-10-22 — AU-03a G1.2 (M, Sol6.1 max/default NORMAL): conteos/paridad actuales reproducidos; J/I no ratificados por disposición N3/T, pool y negativos de validación/orden; sin correctivos ni producción, G4 NO APROBABLE/D05–D08 bloqueados; siguiente AU-03b sin iniciarlo. [Informe](plan-maestro/auditoria-global-au03a-g12.md) · [matriz](plan-maestro/auditoria-global-g0-g8.md).
 2026-10-22 — AU-01 recibido (`1f2d7f4`) y AU-02 G1.1 (M, Sol6.1 max/default NORMAL): G0/G1 sin ratificación íntegra; reproducidas compatibilidad/perf fallidas y negativos de identidad/linaje; sin correctivos ni producción, G4 NO APROBABLE/D05–D08 bloqueados; siguiente AU-03a de contratos G1.2. [AU-01](plan-maestro/auditoria-global-au01-g0.md) · [AU-02](plan-maestro/auditoria-global-au02-g11.md) · [matriz](plan-maestro/auditoria-global-g0-g8.md).
 
