@@ -30,14 +30,15 @@
           "id": "text.task.n4.d01.house-notice.1",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "Responde en japonés: ¿qué se debe hacer con los residuos y cómo debe ser el horario nocturno?",
+          "prompt": "Responde en japonés: ¿qué se debe hacer con los residuos y cómo se debe actuar por la noche?",
           "rubricRef": "rubric.inferential-reading.v1",
           "modelAnswer": "ごみは決められた日に出します。夜は静かにします。",
           "selfCheckCriteria": [
             "Identifica el día establecido.",
             "Indica la instrucción sobre la noche.",
             "No añade una regla que el aviso no menciona."
-          ]
+          ],
+          "evidenceRevision": 2
         },
         {
           "id": "text.task.n4.d01.house-notice.2",
@@ -74,33 +75,35 @@
         "status": "draft",
         "note": "Pasaje original y preguntas estructurados; revisión lingüística/didáctica y auditiva humana pendiente."
       },
-      "body": "今日、会議室で家電の故障を調べます。水道の水が出るか見ます。直るまで、このスイッチは使わないでください。",
+      "body": "今日、会議室のスイッチが故障しているか調べます。電気がつくか確かめます。直るまで、このスイッチは使わないでください。",
       "tasks": [
         {
           "id": "text.task.n4.d01.appliance-repair.1",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "Responde en japonés: ¿qué dos servicios o equipos se revisarán?",
+          "prompt": "Responde en japonés: ¿qué se comprobará en el interruptor de la sala de reuniones?",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "家電の故障を調べ、水道の水が出るか見ます。",
+          "modelAnswer": "スイッチが故障しているか、電気がつくかを調べます。",
           "selfCheckCriteria": [
-            "Nombra el equipo con avería.",
-            "Incluye la revisión del agua.",
-            "No inventa un plazo distinto."
-          ]
+            "Indica que se revisará si el interruptor está averiado.",
+            "Incluye la comprobación de si se enciende la luz.",
+            "No atribuye la reparación a una persona que el texto no menciona."
+          ],
+          "evidenceRevision": 2
         },
         {
           "id": "text.task.n4.d01.appliance-repair.2",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "Responde en japonés: ¿qué instrucción rige hasta la reparación?",
+          "prompt": "Responde en japonés: ¿qué se debe hacer con el interruptor hasta que se repare?",
           "rubricRef": "rubric.inferential-reading.v1",
           "modelAnswer": "直るまで、このスイッチは使わないでください。",
           "selfCheckCriteria": [
             "Indica que no se use el interruptor.",
             "Conserva el límite temporal.",
             "Separa revisión de permiso."
-          ]
+          ],
+          "evidenceRevision": 2
         }
       ]
     },
@@ -276,14 +279,14 @@
           "audioRef": "audio.n4.d01.text.emergency-dialogue.turn03",
           "voiceId": "13",
           "audioText": "ひもとはかくにんしましたか",
-          "transcript": "火元は確かめましたか。"
+          "transcript": "火元はかくにんしましたか。"
         },
         {
           "speaker": "Vecina",
           "audioRef": "audio.n4.d01.text.emergency-dialogue.turn04",
           "voiceId": "2",
           "audioText": "いいえまずそとへでますゆれがとまったらひもとをかくにんします",
-          "transcript": "いいえ。まず外へ出ます。揺れが止まったら火元を確かめます。"
+          "transcript": "いいえ。まず外へ出ます。揺れが止まったら火元をかくにんします。"
         }
       ],
       "tasks": [
@@ -298,7 +301,8 @@
             "fuera",
             "salir al exterior",
             "salir afuera"
-          ]
+          ],
+          "evidenceRevision": 2
         },
         {
           "id": "text.task.n4.d01.emergency-dialogue.2",
@@ -309,7 +313,8 @@
             "el origen del fuego",
             "el fuego",
             "la fuente del fuego"
-          ]
+          ],
+          "evidenceRevision": 2
         }
       ]
     }

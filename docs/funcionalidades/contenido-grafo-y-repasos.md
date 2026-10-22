@@ -1043,3 +1043,58 @@ a `/#historial` y encontró «MI APRENDIZAJE», «Tu evidencia» y «Registro de
 respuestas». El snapshot de T3 Preview agotó dos veces 15 s; se completó el
 recorrido con Chromium local. G3 sigue abierto hasta la nueva auditoría Sol 6.1;
 la [continuidad](../continuidad-y-orden.md) registra el alcance.
+
+## Remediación R8 G3 N4: proyección compartida y correcciones (2026-10-21)
+
+- **Finalidad y estado:** implementación y comprobación de las recomendaciones
+  R8. Sol 6.1 auditó el SHA `40d17d7ca5f4e3eaa532c8740dacf89033ede461` y encontró
+  0/70 graves; se corrigieron los patrones compartidos de proyección y las filas
+  gramaticales/textuales señaladas. G3 queda cerrado por las salidas del plan,
+  sin promover revisión humana.
+- **Contrato:** `meaning.context` identifica el lema; `reading.context` pide su
+  lectura de diccionario; `form.context` pide la forma de diccionario con la
+  glosa española y oculta el lema si ya aparece en el ejemplo. Los cambios de
+  estímulo/alcance se versionan. La misma regla se aplica a todas las tablas que
+  consumen el proyector, incluidas N5 y N4.
+- **Fuente responsable:** `scripts/build-content-batches.mjs` y sus fixtures;
+  tablas dueñas en `src/content/grammar/` y `src/content/texts/`; contrato de
+  ejemplos/tareas en `src/content/schema.ts`. `alternateAnswersEs` solo acompaña
+  ejemplos con `audioRef`; las alternativas declaradas se propagan a la tarea
+  auditiva.
+- **Funciones y consumidores:** `buildProjection` genera tareas de lección y
+  repaso; `generate-text-runtime.mjs`, `generate-lesson-payloads.mjs` y
+  `generate-level-shards.mjs` reflejan las fuentes. La revisión llega hasta
+  Session v1 y la comparación existente de evidencia. No se cambian IDs,
+  Session v1 ni el contenido previo de perfiles.
+- **Reglas y fuentes:** R8 propone correcciones por fila; los cambios comunes se
+  implementan una vez en el proyector, y los casos de gramática/textos en su
+  tabla. La [auditoría R8](../plan-maestro/auditoria-n4-reauditoria-2026-10-21-sol61-40d17d7.md)
+  conserva su alcance exacto; 0/70 graves no equivale a revisión humana.
+- **Cómo modificar:** editar tablas fuente, ajustar el proyector común solo si
+  cambia el contrato general, ejecutar `npm run generate:texts`,
+  `npm run generate:content-batches`, `npm run generate:lesson-payloads` y
+  `npm run generate:teaching-runtime`/`generate:level-shards`; nunca corregir
+  JSON derivado a mano.
+- **Persistencia:** tareas cuyo prompt, estímulo o respuesta cambió reciben
+  `evidenceRevision` 2 o 3 según el alcance. Se preservan IDs y eventos previos;
+  las respuestas históricas no se atribuyen a la nueva revisión. Session v1 no
+  requiere migración. El esquema valida revisiones positivas.
+- **Recursos/dependencias:** los 75 refs N4 de audio siguen `planned` con motivo;
+  no se publica ni se simula escucha para ellos. Se añadieron alternativas
+  españolas donde la tabla declara variantes de traducción antes de habilitar
+  los clips correspondientes.
+- **Comprobaciones:** el 2026-10-21 pasan validación de las 24 tablas,
+  `check:texts`, `check:content-batches`, `check:lesson-payloads` (3.543
+  revisiones versionadas), `check:course`, `check:eligibility`, `check:reviews`,
+  `check:learning-report`, `check:unit-evidence`, `build:ui` y `npm run build`
+  (69.126/204.800 bytes gzip). Simulación sintética F→N4: 351 lecciones,
+  12.010 respuestas cerradas, 96 envíos abiertos sin calificar, 66 clips
+  `planned` omitidos con motivo y 0 bloqueos sin motivo. Chromium aislado abrió
+  las cinco lecciones iniciales N4 con primera tarea habilitada; los intentos
+  permanecieron en 6.124. El preview T3 agotó dos snapshots de 15 s; la
+  comprobación local se hizo con Chromium.
+- **Pendiente:** revisión humana continúa `draft`; no hay audio N4 publicable ni
+  uso real acreditado. N4 tiene 734 lemas únicos dentro de ±10 % del presupuesto
+  de 750; 139 formas repetidas respecto a N5 conservan objetivos N4 propios y
+  explican el neto global de +595. El desvío queda visible para el recuento
+  global de G7. [Alcance N4](../plan-maestro/alcance-n4.md) · [R8](../plan-maestro/plan-remediacion-r8.md).

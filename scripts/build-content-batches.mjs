@@ -73,14 +73,14 @@ function audioTasksForEntry(entry) {
   if (entry.listeningMode === 'resource-only') return [];
   const tasks = [];
   if (entry.audioRef) tasks.push({ suffix: 'word', audioRef: entry.audioRef, prompt: 'Escucha la palabra y escribe su significado en español.', acceptedAnswers: entry.acceptedMeaningsEs });
-  for (const example of entry.examples ?? []) if (example.audioRef) tasks.push({ suffix: `example.${example.id}`, audioRef: example.audioRef, prompt: 'Escucha la oración y escribe su significado en español.', acceptedAnswers: [example.es] });
+  for (const example of entry.examples ?? []) if (example.audioRef) tasks.push({ suffix: `example.${example.id}`, audioRef: example.audioRef, prompt: 'Escucha la oración y escribe su significado en español.', acceptedAnswers: [...new Set([example.es, ...(example.alternateAnswersEs ?? [])])], ...(example.evidenceRevision !== undefined ? { evidenceRevision: example.evidenceRevision } : {}) });
   return [...new Map(tasks.map(task => [task.audioRef, task])).values()];
 }
 
 function audioTasksForPattern(pattern) {
   const tasks = [];
   if (pattern.audioRef) tasks.push({ suffix: 'pattern', audioRef: pattern.audioRef, prompt: 'Escucha el patrón y escribe qué expresa en español.', acceptedAnswers: [pattern.functionEs] });
-  for (const example of pattern.examples ?? []) if (example.audioRef) tasks.push({ suffix: `example.${example.id}`, audioRef: example.audioRef, prompt: 'Escucha la oración y escribe su significado en español.', acceptedAnswers: [example.es] });
+  for (const example of pattern.examples ?? []) if (example.audioRef) tasks.push({ suffix: `example.${example.id}`, audioRef: example.audioRef, prompt: 'Escucha la oración y escribe su significado en español.', acceptedAnswers: [...new Set([example.es, ...(example.alternateAnswersEs ?? [])])], ...(example.evidenceRevision !== undefined ? { evidenceRevision: example.evidenceRevision } : {}) });
   return [...new Map(tasks.map(task => [task.audioRef, task])).values()];
 }
 
@@ -431,18 +431,18 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.isolated`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Escribe el significado de ${entry.lemma}.`, stimulus: entry.lemma, payloadLoading: 'deferred' });
       if (includeContextTasks) addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.context`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
-        responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: 'Escribe el significado de la palabra objetivo en esta oración.', stimulus: firstExample.ja, payloadLoading: 'deferred' });
+        responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Escribe en español qué significa «${entry.lemma}» en esta oración.`, stimulus: firstExample.ja, evidenceRevision: 2, payloadLoading: 'deferred' });
       addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.gloss`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
         responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: 'Escribe la forma japonesa correspondiente al significado.', stimulus: entry.meaningEs, payloadLoading: 'deferred' });
       if (includeContextTasks) addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.context`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
-        responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: 'Escribe en japonés la forma de diccionario que corresponde al contexto.', stimulus: formContextStimulus, ...(hidesTarget ? { evidenceRevision: 2 } : {}), payloadLoading: 'deferred' });
+        responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: `Escribe en japonés la forma de diccionario que corresponde a «${entry.meaningEs}» según este contexto.`, stimulus: formContextStimulus, evidenceRevision: hidesTarget ? 3 : 2, payloadLoading: 'deferred' });
       if (kanji) {
         for (const [mode, suffix, stimulus] of [
           ['guided', 'guided', entry.lemma],
           ['independent', 'isolated', entry.lemma],
           ['independent', 'context', firstExample.ja],
         ]) addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.reading.${suffix}`, itemId, kind: 'short-answer', mode, objectiveId: kanji.id,
-          responseSpec: { language: 'ja', system: 'hiragana', input: 'keyboard' }, prompt: 'Escribe en hiragana la lectura de la palabra.', stimulus, acceptedAnswers: [entry.reading], payloadLoading: 'deferred' });
+          responseSpec: { language: 'ja', system: 'hiragana', input: 'keyboard' }, prompt: `Escribe en hiragana la lectura de diccionario de «${entry.lemma}» en el contexto.`, stimulus, ...(suffix === 'context' ? { evidenceRevision: 2 } : {}), acceptedAnswers: [entry.reading], payloadLoading: 'deferred' });
       }
       if (listening) for (const audioTask of audioTasksForEntry(entry)) addTask({
         lessonId: entry.lessonId,
@@ -455,6 +455,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' },
         prompt: audioTask.prompt,
         acceptedAnswers: audioTask.acceptedAnswers,
+        ...(audioTask.evidenceRevision !== undefined ? { evidenceRevision: audioTask.evidenceRevision } : {}),
         payloadLoading: 'deferred',
       });
     }
@@ -477,6 +478,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' },
         prompt: audioTask.prompt,
         acceptedAnswers: audioTask.acceptedAnswers,
+        ...(audioTask.evidenceRevision !== undefined ? { evidenceRevision: audioTask.evidenceRevision } : {}),
         payloadLoading: 'deferred',
       });
       for (const { batch: textBatch } of texts.values()) for (const passage of textBatch.passages.filter(value => value.lessonId === pattern.lessonId && value.itemId === pattern.id)) {
@@ -494,6 +496,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
           lessonId: pattern.lessonId, id: textTask.id, itemId: pattern.id, kind: textTask.kind, mode: textTask.mode, objectiveId: textObjectiveId,
           responseSpec: passage.kind === 'reading' ? { language: 'ja', system: 'free-text', input: 'keyboard' } : { language: 'es', system: 'free-text', input: 'keyboard' },
           prompt: textTask.prompt, ...(passage.kind === 'reading' ? { stimulus: passage.body } : {}), acceptedAnswers: textTask.acceptedAnswers,
+          ...(textTask.evidenceRevision !== undefined ? { evidenceRevision: textTask.evidenceRevision } : {}),
           ...(textTask.rubricRef ? { rubricRef: textTask.rubricRef, modelAnswer: textTask.modelAnswer, selfCheckCriteria: textTask.selfCheckCriteria } : {}),
           textRef: passage.id, payloadLoading: 'deferred',
         });
@@ -626,7 +629,7 @@ function fixtureFiles() {
     id: `word.fixture.${index + 1}`, lessonId, lemma, reading, romaji,
     meaningEs: `significado ${index + 1}`, acceptedMeaningsEs: [`significado ${index + 1}`], pos: 'noun', level: 'N5',
     editorialIds: [editorialId], kanji: index === 0 ? [{ char: '家', role: 'recognition', readingInWord: 'いえ' }] : [], prerequisiteItemIds, registerBand: 'consenso-registros',
-    contextNoteEs: `Contexto de fixture ${index + 1}.`, examples: [{ id: `example.fixture.${index + 1}`, ja: lemma, reading, segments: [lemma], es: `significado ${index + 1}`, ...(exampleAudioRef ? { audioRef: exampleAudioRef } : {}) }],
+    contextNoteEs: `Contexto de fixture ${index + 1}.`, examples: [{ id: `example.fixture.${index + 1}`, ja: lemma, reading, segments: [lemma], es: `significado ${index + 1}`, ...(exampleAudioRef ? { audioRef: exampleAudioRef, alternateAnswersEs: [`otra expresión ${index + 1}`], evidenceRevision: 2 } : {}) }],
     ...(audioRef ? { audioRef } : {}),
     source: { lexicon: 'Fixture', url: 'https://example.org/fixture', accessedAt: '2026-10-19', examplesAuthor: 'Fixture' },
     license: { lexicon: 'Fixture-1.0', examples: 'Fixture-1.0' }, status: 'generado', review: { status: 'draft', note: 'Fixture estructural.' },
@@ -651,16 +654,26 @@ function fixtureFiles() {
         license: 'Fixture-1.0', status: 'generado', review: { status: 'draft', note: 'Fixture estructural.' },
       }],
     } }],
+    textFiles: [{ file: `src/content/texts/${domainId}.json`, data: {
+      schema: 1, domainId, batchId: domainId, level: 'N5', passages: [{
+        id: 'text.fixture.content', kind: 'reading', lessonId, itemId: 'pattern.fixture.content', genre: 'aviso fixture', editorialIds: [editorialId],
+        source: { author: 'Fixture', reference: 'temario-test.md#TEST', accessedAt: '2026-10-19' }, license: 'Fixture-1.0', status: 'validado',
+        review: { status: 'draft', note: 'Fixture estructural.' }, body: 'あ。', tasks: [
+          { id: 'text.task.fixture.content.1', kind: 'open-response', mode: 'independent', prompt: 'Pregunta fixture.', rubricRef: 'rubric.fixture.v1', modelAnswer: 'あ。', selfCheckCriteria: ['Uno.', 'Dos.', 'Tres.'], evidenceRevision: 2 },
+          { id: 'text.task.fixture.content.2', kind: 'open-response', mode: 'independent', prompt: 'Pregunta fixture.', rubricRef: 'rubric.fixture.v1', modelAnswer: 'あ。', selfCheckCriteria: ['Uno.', 'Dos.', 'Tres.'] },
+        ],
+      }],
+    } }],
   };
 }
 
 async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPlan) {
   const fixture = fixtureFiles();
   const emptyArtifact = { items: [], objectives: [], lessons: [], units: [] };
-  const projection = buildProjection(fixture.lexiconFiles, fixture.grammarFiles, catalog, editorialIndex, coverPlan, schema, emptyArtifact);
+  const projection = buildProjection(fixture.lexiconFiles, fixture.grammarFiles, catalog, editorialIndex, coverPlan, schema, emptyArtifact, fixture.textFiles);
   const generated = projection.artifact;
   assert.equal(generated.items.length, 7, '6 lexemas y 1 patrón deben generar siete ítems.');
-  assert.equal(generated.objectives.length, 15, 'dos objetivos por cada lexema, más kanji, escucha y gramática, deben generar quince objetivos.');
+  assert.equal(generated.objectives.length, 16, 'dos objetivos por cada lexema, más kanji, escucha, gramática y lectura del fixture.');
   assert.equal(generated.lessons.length, 1);
   assert.equal(generated.units.length, 1);
   assert.equal(generated.teachingPlans[0].steps.length, 3, 'dos pasos léxicos y uno gramatical.');
@@ -674,10 +687,23 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
   const coffeeListening = generated.objectives.find(objective => objective.id === 'obj.word.fixture.5.listening-comprehension');
   assert.equal(coffeeListening.modality, 'listening');
   assert(generated.lessons[0].tasks.some(task => task.objectiveId === coffeeListening.id && task.audioRef === 'audio.fixture.coffee'));
+  const coffeeExampleListening = generated.lessons[0].tasks.find(task => task.objectiveId === coffeeListening.id && task.audioRef === 'audio.fixture.coffee.example');
+  assert.deepEqual(coffeeExampleListening.acceptedAnswers, ['significado 5', 'otra expresión 5'], 'la tabla puede declarar equivalentes para la respuesta auditiva en español.');
+  assert.equal(coffeeExampleListening.evidenceRevision, 2, 'las respuestas aceptadas de una tarea auditiva conservan atribución separada.');
+  const revisedTextTask = generated.lessons[0].tasks.find(task => task.id === 'text.task.fixture.content.1');
+  assert.equal(revisedTextTask.evidenceRevision, 2, 'la revisión de una respuesta abierta se propaga desde su tabla de texto.');
   const hiddenFormContext = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.1.form.context');
   assert.equal(hiddenFormContext.stimulus, '＿＿', 'la producción contextual no muestra el lema que se acepta como respuesta.');
   assert.equal(hiddenFormContext.mode, 'independent', 'la tarea contextual conserva su oportunidad independiente.');
-  assert.equal(hiddenFormContext.evidenceRevision, 2, 'el estímulo revisado separa intentos históricos de la nueva atribución.');
+  assert.match(hiddenFormContext.prompt, /significado 1/u, 'el cloze contextual identifica el significado que debe recuperarse.');
+  assert.equal(hiddenFormContext.evidenceRevision, 3, 'el estímulo y la pista nuevos separan intentos históricos de la nueva atribución.');
+  const contextualMeaning = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.1.meaning.context');
+  assert.match(contextualMeaning.prompt, /家/u, 'la pregunta contextual identifica el lema cuyo significado se recupera.');
+  assert.equal(contextualMeaning.evidenceRevision, 2, 'el nuevo objetivo contextual queda versionado.');
+  const contextualReading = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.1.reading.context');
+  assert.match(contextualReading.prompt, /家/u, 'la pregunta contextual identifica la palabra cuya lectura se recupera.');
+  assert.match(contextualReading.prompt, /diccionario/u, 'la lectura de una forma flexionada queda definida como lectura del lema.');
+  assert.equal(contextualReading.evidenceRevision, 2, 'la lectura contextual con nuevo alcance queda versionada.');
   const mixedScriptItem = generated.items.find(item => item.id === 'word.fixture.6');
   assert(mixedScriptItem.forms.includes('けしごむ'), 'la lectura kana debe quedar aceptada para una forma con grafía mixta.');
   const mixedScriptTask = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.6.form.gloss');
@@ -716,9 +742,10 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
       const teachingReport = teaching.validateTeaching();
       assert.equal(teachingReport.valid, true, teachingReport.errors.join('\n'));
       const unitReview = fixtureCatalog.lessons.find(lesson => lesson.id === 'review.unit.ud.fixture.content');
-      assert.equal(unitReview?.tasks.length, generated.objectives.length - 1, 'la escucha queda exenta de los bancos hasta que exista una plantilla de repaso compatible.');
+      const reviewableFixtureObjectives = generated.objectives.filter(objective => !['listening-comprehension', 'inferential-comprehension'].includes(objective.dimension));
+      assert.equal(unitReview?.tasks.length, reviewableFixtureObjectives.length, 'la escucha y la comprensión inferencial quedan exentas mientras no haya una plantilla compatible.');
       const globalReview = fixtureCatalog.lessons.find(lesson => lesson.id === 'review.all-introduced');
-      assert(generated.objectives.filter(objective => objective.dimension !== 'listening-comprehension').every(objective => globalReview.tasks.some(task => task.objectiveId === objective.id)));
+      assert(reviewableFixtureObjectives.every(objective => globalReview.tasks.some(task => task.objectiveId === objective.id)));
       const fixtureItemIds = new Set(fixtureCatalog.items.map(item => item.id));
       const fixtureMediaCatalog = { ...mediaCatalog, resources: mediaCatalog.resources.filter(media =>
         (media.kind !== 'audio' || (media.itemIds ?? []).every(id => fixtureItemIds.has(id))) &&

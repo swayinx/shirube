@@ -9,7 +9,7 @@ export type EditorialReview = {
   scope?: string;
 };
 export type ContentLesson = { id: string; editorialId: string; title: string; description: string; intro: string };
-export type ContentExample = { id: string; ja: string; reading: string; segments: string[]; es: string; audioRef?: string };
+export type ContentExample = { id: string; ja: string; reading: string; segments: string[]; es: string; audioRef?: string; alternateAnswersEs?: string[]; evidenceRevision?: number };
 export type LexiconEntry = {
   id: string;
   lessonId: string;
@@ -248,6 +248,14 @@ function checkExamples(value: unknown, file: string, path: string, issues: Conte
     requiredText(example.es, file, `${p}.es`, issues);
     textList(example.segments, file, `${p}.segments`, issues);
     if (example.audioRef !== undefined && !isText(example.audioRef)) issue(issues, file, `${p}.audioRef`, 'si se declara, debe ser texto no vacío');
+    if (example.alternateAnswersEs !== undefined) {
+      if (!example.audioRef) issue(issues, file, `${p}.alternateAnswersEs`, 'solo se permite con un audioRef');
+      textList(example.alternateAnswersEs, file, `${p}.alternateAnswersEs`, issues);
+    }
+    if (example.evidenceRevision !== undefined) {
+      if (!example.audioRef) issue(issues, file, `${p}.evidenceRevision`, 'solo se permite con un audioRef');
+      if (typeof example.evidenceRevision !== 'number' || !Number.isSafeInteger(example.evidenceRevision) || example.evidenceRevision < 1) issue(issues, file, `${p}.evidenceRevision`, 'debe ser un entero positivo');
+    }
   }
 }
 
@@ -469,6 +477,7 @@ function checkTextBatch(value: unknown, file: string, issues: ContentIssue[]): v
       if (!isRecord(task)) { issue(issues, file, t, 'debe ser un objeto'); continue; }
       requiredText(task.id, file, `${t}.id`, issues);
       requiredText(task.prompt, file, `${t}.prompt`, issues);
+      if (task.evidenceRevision !== undefined && (typeof task.evidenceRevision !== 'number' || !Number.isSafeInteger(task.evidenceRevision) || task.evidenceRevision < 1)) issue(issues, file, `${t}.evidenceRevision`, 'debe ser un entero positivo');
       if (task.mode !== 'independent') issue(issues, file, `${t}.mode`, 'debe ser independent');
       if (passage.kind === 'reading') {
         if (task.kind !== 'open-response') issue(issues, file, `${t}.kind`, 'reading requiere open-response');

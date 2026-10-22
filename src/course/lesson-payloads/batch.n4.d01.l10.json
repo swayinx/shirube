@@ -122,8 +122,9 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "Responde en japonés: ¿qué se debe hacer con los residuos y cómo debe ser el horario nocturno?",
+      "prompt": "Responde en japonés: ¿qué se debe hacer con los residuos y cómo se debe actuar por la noche?",
       "stimulus": "お知らせです。ごみは決められた日に出してください。夜は静かにしてください。危険なものを置かないでください。",
+      "evidenceRevision": 2,
       "rubricRef": "rubric.inferential-reading.v1",
       "modelAnswer": "ごみは決められた日に出します。夜は静かにします。",
       "selfCheckCriteria": [
@@ -168,14 +169,15 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "Responde en japonés: ¿qué dos servicios o equipos se revisarán?",
-      "stimulus": "今日、会議室で家電の故障を調べます。水道の水が出るか見ます。直るまで、このスイッチは使わないでください。",
+      "prompt": "Responde en japonés: ¿qué se comprobará en el interruptor de la sala de reuniones?",
+      "stimulus": "今日、会議室のスイッチが故障しているか調べます。電気がつくか確かめます。直るまで、このスイッチは使わないでください。",
+      "evidenceRevision": 2,
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "家電の故障を調べ、水道の水が出るか見ます。",
+      "modelAnswer": "スイッチが故障しているか、電気がつくかを調べます。",
       "selfCheckCriteria": [
-        "Nombra el equipo con avería.",
-        "Incluye la revisión del agua.",
-        "No inventa un plazo distinto."
+        "Indica que se revisará si el interruptor está averiado.",
+        "Incluye la comprobación de si se enciende la luz.",
+        "No atribuye la reparación a una persona que el texto no menciona."
       ],
       "textRef": "text.n4.d01.appliance-repair",
       "payloadLoading": "deferred"
@@ -191,8 +193,9 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "Responde en japonés: ¿qué instrucción rige hasta la reparación?",
-      "stimulus": "今日、会議室で家電の故障を調べます。水道の水が出るか見ます。直るまで、このスイッチは使わないでください。",
+      "prompt": "Responde en japonés: ¿qué se debe hacer con el interruptor hasta que se repare?",
+      "stimulus": "今日、会議室のスイッチが故障しているか調べます。電気がつくか確かめます。直るまで、このスイッチは使わないでください。",
+      "evidenceRevision": 2,
       "rubricRef": "rubric.inferential-reading.v1",
       "modelAnswer": "直るまで、このスイッチは使わないでください。",
       "selfCheckCriteria": [

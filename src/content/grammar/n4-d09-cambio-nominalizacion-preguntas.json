@@ -95,16 +95,16 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Di que el tiempo se puso templado usando ～くなる en pasado.",
-          "stimulus": "天気 / 暖かい / くなる（過去）",
+          "prompt": "Di que la temperatura se volvió más cálida usando ～くなる en pasado.",
+          "stimulus": "気温 / 暖かい / くなる（過去）",
+          "evidenceRevision": 2,
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "てんきがあたたかくなりました",
-            "あたたかくなりました"
+            "きおんがあたたかくなりました"
           ]
         }
       ],
@@ -560,8 +560,9 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una oración con のが.",
-          "stimulus": "友達と話す / のが好きだ",
+      "prompt": "Forma en registro cortés una oración con のが.",
+      "stimulus": "友達と話す / 好き",
+      "evidenceRevision": 2,
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -577,8 +578,9 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Forma una oración con のは.",
-          "stimulus": "毎日運動する / のは大事だ",
+      "prompt": "Forma en registro cortés una oración con のは.",
+      "stimulus": "毎日運動する / 大事",
+      "evidenceRevision": 2,
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
