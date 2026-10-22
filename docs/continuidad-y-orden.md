@@ -1,5 +1,6 @@
 # Shirube: estado, secuencia de entrega y cambio de chat
 
+2026-10-22 — AU-03a G1.2 (M, Sol6.1 max/default NORMAL): conteos/paridad actuales reproducidos; J/I no ratificados por disposición N3/T, pool y negativos de validación/orden; sin correctivos ni producción, G4 NO APROBABLE/D05–D08 bloqueados; siguiente AU-03b sin iniciarlo. [Informe](plan-maestro/auditoria-global-au03a-g12.md) · [matriz](plan-maestro/auditoria-global-g0-g8.md).
 2026-10-22 — AU-01 recibido (`1f2d7f4`) y AU-02 G1.1 (M, Sol6.1 max/default NORMAL): G0/G1 sin ratificación íntegra; reproducidas compatibilidad/perf fallidas y negativos de identidad/linaje; sin correctivos ni producción, G4 NO APROBABLE/D05–D08 bloqueados; siguiente AU-03a de contratos G1.2. [AU-01](plan-maestro/auditoria-global-au01-g0.md) · [AU-02](plan-maestro/auditoria-global-au02-g11.md) · [matriz](plan-maestro/auditoria-global-g0-g8.md).
 
 2026-10-22 — Auditoría documental transversal G0–G8 (M, Sol 6.1 xhigh normal): inventario trazable y encargos por dependencias; registrado el dictamen previo N3 D01–D04 en a219b96 como NO APROBABLE (regresión Session v1, disposición/semántica y perf); D05 bloqueado y misión global abierta, sin correcciones ni builds nuevos. [Matriz](plan-maestro/auditoria-global-g0-g8.md) · [R1–R10](plan-maestro/auditoria-n3-d01-d04-a219b96.md).
