@@ -137,13 +137,14 @@
         "input": "keyboard"
       },
       "prompt": "Responde en japonés: ¿qué dos temas presenta el programa?",
-      "stimulus": "この番組は、町の文化を紹介します。それに、作者が話した習慣もせつめいします。せつめいは少し複雑ですが、例があるので、よく分かります。",
+      "stimulus": "この番組では、町の文化を紹介します。また、番組を作った人が町の人に聞いた習慣についても説明します。説明は少し複雑ですが、例があるので、よく分かります。",
+      "evidenceRevision": 2,
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "町の文化と、作者が話した習慣です。",
+      "modelAnswer": "町の文化と、町の人の習慣です。",
       "selfCheckCriteria": [
         "Menciona la cultura de la ciudad.",
-        "Menciona la costumbre explicada por el autor.",
-        "No confunde los temas con el formato del programa."
+        "Menciona las costumbres que el creador oyó de la gente del lugar.",
+        "No atribuye los temas a otra obra."
       ],
       "textRef": "text.n4.d04.program-opinion",
       "payloadLoading": "deferred"
@@ -160,7 +161,8 @@
         "input": "keyboard"
       },
       "prompt": "Responde en japonés: ¿por qué se entiende bien el contenido aunque la explicación sea compleja?",
-      "stimulus": "この番組は、町の文化を紹介します。それに、作者が話した習慣もせつめいします。せつめいは少し複雑ですが、例があるので、よく分かります。",
+      "stimulus": "この番組では、町の文化を紹介します。また、番組を作った人が町の人に聞いた習慣についても説明します。説明は少し複雑ですが、例があるので、よく分かります。",
+      "evidenceRevision": 2,
       "rubricRef": "rubric.inferential-reading.v1",
       "modelAnswer": "例があるからです。",
       "selfCheckCriteria": [

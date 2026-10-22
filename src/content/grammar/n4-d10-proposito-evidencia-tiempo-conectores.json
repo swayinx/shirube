@@ -307,9 +307,9 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Expresa en japonés una expectativa fundada sobre la llegada de Tanaka.",
+      "prompt": "Expresa en japonés, con final cortés, una expectativa fundada sobre la llegada de Tanaka.",
           "stimulus": "Tanaka ya debería haber llegado a casa.",
-          "evidenceRevision": 2,
+      "evidenceRevision": 3,
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -325,9 +325,9 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Expresa en japonés que quizá mañana estará ocupado.",
+      "prompt": "Expresa en japonés, con final cortés, que quizá tú estés ocupado mañana.",
           "stimulus": "Mañana quizá esté ocupado.",
-          "evidenceRevision": 2,
+      "evidenceRevision": 3,
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -361,7 +361,7 @@
       "pattern": "～とき／～間・～間に／～うちに",
       "reading": "とき・あいだ・あいだに・うちに",
       "functionEs": "Sitúa una acción en un momento, durante un intervalo o dentro de una oportunidad limitada.",
-      "structure": "Forma llana + とき; periodo + の間; forma llana + 間／間に／うちに.",
+  "structure": "～とき: verbos y adjetivos い en forma simple + とき; adjetivos な + なとき; sustantivos + のとき. ～間／間に: periodo o sustantivo + の間／の間に; verbos + 間／間に. ～うちに: predicado en forma simple + うちに.",
       "level": "N4",
       "prerequisiteIds": [
         "word.n4.d10.15",
@@ -371,11 +371,11 @@
         "word.n5.d06.mainichi"
       ],
       "explanationEs": [
-        "La forma verbal antes de とき ayuda a ubicar la acción respecto del momento de referencia.",
+    "Con とき, verbos y adjetivos い van directamente antes; adjetivos な llevan な y sustantivos の: 元気なとき／子どものとき. Con 間／間に, el sustantivo que nombra el periodo lleva の (昼休みの間に) y los verbos van directamente antes.",
         "間 describe un intervalo; 間に coloca un hecho dentro de él.",
         "うちに destaca una oportunidad que puede desaparecer o un estado que aún se mantiene."
       ],
-      "contrastNoteEs": "No intercambies 間 y 間に sin revisar si se describe continuidad durante todo el periodo o un evento dentro de él.",
+  "contrastNoteEs": "No intercambies 間 y 間に sin revisar si se describe continuidad durante todo el periodo o un evento dentro de él. Los ejercicios actuales dan el conector y no miden su selección contextual.",
       "examples": [
         {
           "id": "ex.pat.n4.d10.relative-time.1",

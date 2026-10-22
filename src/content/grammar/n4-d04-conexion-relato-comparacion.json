@@ -192,16 +192,18 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Expresa que la habitación es pequeña, pero está limpia.",
+      "prompt": "Expresa en registro cortés que la habitación es pequeña, pero está limpia.",
           "stimulus": "小さいです。きれいです。",
+          "evidenceRevision": 2,
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
-          "acceptedAnswers": [
-            "へやはちいさいけれどきれいです"
-          ]
+      "acceptedAnswers": [
+        "へやはちいさいけれどきれいです",
+        "へやはちいさいですけれどきれいです"
+      ]
         }
       ],
       "source": {

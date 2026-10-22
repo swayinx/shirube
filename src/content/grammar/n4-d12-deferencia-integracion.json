@@ -303,7 +303,8 @@
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
           "prompt": "Escribe que el personal te permitió tomar una foto usando ～させてくれました.",
-          "stimulus": "係の人がここで写真を撮る / させてくれる（過去・丁寧）",
+      "stimulus": "係の人が / 私がここで写真を撮る → させてくれる（過去・丁寧）",
+      "evidenceRevision": 2,
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
@@ -719,7 +720,9 @@
             "この書類を見せていただけませんか。"
           ],
           "es": "¿Podría mostrarme este documento?",
-          "audioRef": "audio.n4.d12.example.pattern.polite-listening.1"
+          "audioRef": "audio.n4.d12.example.pattern.polite-listening.1",
+          "alternateAnswersEs": ["¿Me podría mostrar este documento?"],
+          "evidenceRevision": 2
         },
         {
           "id": "ex.pat.n4.d12.polite-listening.2",
@@ -729,7 +732,9 @@
             "ここで写真を撮らせていただけますか。"
           ],
           "es": "¿Me permite tomar una foto aquí?",
-          "audioRef": "audio.n4.d12.example.pattern.polite-listening.2"
+          "audioRef": "audio.n4.d12.example.pattern.polite-listening.2",
+          "alternateAnswersEs": ["¿Puedo tomar una foto aquí?"],
+          "evidenceRevision": 2
         },
         {
           "id": "ex.pat.n4.d12.polite-listening.3",
@@ -739,7 +744,9 @@
             "係の者が会場までご案内いたします。"
           ],
           "es": "El personal le acompañará hasta el recinto.",
-          "audioRef": "audio.n4.d12.example.pattern.polite-listening.3"
+          "audioRef": "audio.n4.d12.example.pattern.polite-listening.3",
+          "alternateAnswersEs": ["El personal le guiará hasta el recinto."],
+          "evidenceRevision": 2
         },
         {
           "id": "ex.pat.n4.d12.polite-listening.4",
@@ -749,7 +756,9 @@
             "先生はもうお茶を召し上がりました。"
           ],
           "es": "El profesor ya tomó té.",
-          "audioRef": "audio.n4.d12.example.pattern.polite-listening.4"
+          "audioRef": "audio.n4.d12.example.pattern.polite-listening.4",
+          "alternateAnswersEs": ["El profesor ya bebió té.", "El profesor ya ha tomado té."],
+          "evidenceRevision": 2
         }
       ],
       "drills": [
@@ -795,15 +804,17 @@
           "dimension": "written-structure-retrieval",
           "prompt": "Escribe en japonés una fórmula humilde de atención al público.",
           "stimulus": "El personal le acompañará hasta el recinto.",
-          "evidenceRevision": 2,
+      "evidenceRevision": 3,
           "responseSpec": {
             "language": "ja",
             "system": "hiragana",
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "かかりのものがかいじょうまでごあんないいたします"
-          ]
+        "かかりのものがかいじょうまでごあんないいたします",
+        "かかりのものがかいじょうまでごあんないします",
+        "かかりのものがかいじょうまでごあんないもうしあげます"
+      ]
         }
       ],
       "source": {
