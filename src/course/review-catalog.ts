@@ -14,7 +14,7 @@ const compatibleResponse = (kind: ReviewTaskKind, response: Task['responseSpec']
       : response.language === 'ja' && (response.system === 'hiragana' || response.system === 'katakana')
 );
 
-/** Crea bancos de revisión por unidad y una cola transversal, sin añadirlos al orden de aprendizaje. */
+/** Crea bancos por unidad y una cola transversal; el orden de objectives fija sus cursores Session v1. */
 export function buildUnitReviews(
   units: readonly Pick<DidacticUnit, 'id'|'title'|'payloadLoading'>[],
   lessons: readonly Lesson[],

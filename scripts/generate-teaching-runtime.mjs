@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { readFile, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { createServer } from 'vite';
+import { createTeachingSourceServer } from './lib/teaching-source-server.mjs';
 
 const root = process.cwd();
 const sourcePaths = ['src/course/fundamentals-batch.json', 'src/course/kana-extension.json', 'src/course/yoon-batch.json', 'src/course/n5-nominal-batch.json', 'src/course/f07-batch.json', 'src/course/n5-communication-batch.json', 'src/course/f12-particles-batch.json'].map(path => resolve(root, path));
@@ -50,7 +50,8 @@ for (const [path, content] of outputs) {
 }
 if (checkOnly && stale.length) throw new Error(`Derivados de lote obsoletos o ausentes: ${stale.join(', ')}. Ejecuta node scripts/generate-teaching-runtime.mjs.`);
 
-const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+const sourceServer = await createTeachingSourceServer(root, 'teaching-runtime');
+const { server } = sourceServer;
 try {
   const [teaching, catalog, f12Teaching, n5VerbTeaching, n5InflectionsRuntime, n4Teaching, n5SmallBuilder] = await Promise.all([
     server.ssrLoadModule('/src/course/teaching.ts'),
@@ -61,10 +62,10 @@ try {
     server.ssrLoadModule('/src/course/n4-short-forms-teaching.ts'),
     server.ssrLoadModule('/src/course/n5-small-batches.ts'),
   ]);
+  sourceServer.assertSourceBoundary();
   const n5Inflections = n5InflectionsRuntime.buildN5Inflections(catalog.items, catalog.objectives);
   const n5Small = n5SmallBuilder.buildN5SmallBatches(catalog.items, catalog.objectives);
   const allTeachingPlans = [...teaching.teachingPlans, ...f12Teaching.f12TeachingPlans, ...n5VerbTeaching.n5VerbTeachingPlans, ...n5Inflections.teachingPlans, ...n4Teaching.n4ShortFormsTeachingPlans, ...n5Small.teachingPlans];
-  const deferredLessonIds = new Set(catalog.lessons.filter(lesson => lesson.payloadLoading === 'deferred').map(lesson => lesson.id));
   const validation = teaching.validateTeaching(allTeachingPlans);
   if (!validation.valid) throw new Error(`Teaching inválido: ${validation.errors.join('; ')}`);
   const publicationIssueStrings = [], publicationIssueIndexes = new Map();
@@ -99,9 +100,7 @@ try {
       const id = step.id.startsWith(stepPrefix) ? `~${step.id.slice(stepPrefix.length)}` : step.id;
       return step.legacyStepIds?.length ? [id, introduced, step.legacyStepIds] : [id, introduced];
     });
-    const issues = (deferredLessonIds.has(plan.lessonId) && plan.review.status === 'draft'
-      ? ['El plan de enseñanza aún no tiene revisión aprobada.']
-      : teaching.teachingPublicationIssues(plan.lessonId)).map(publicationIssueIndex);
+    const issues = teaching.teachingSourcePublicationIssues(plan).map(publicationIssueIndex);
     return [lessonIndex, steps, reviewRecordIndex(plan.review), issues];
   });
   const lessonIds = catalog.lessons.map(lesson => lesson.id);
@@ -245,7 +244,7 @@ if (voicevoxVoices.length) Object.assign(runtimeMedia, {
   };
   outputs.set('src/course/teaching-index.generated.json', pretty(index));
 } finally {
-  await server.close();
+  await sourceServer.close();
 }
 
 for (const [path, content] of outputs) {

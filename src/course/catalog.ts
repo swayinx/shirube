@@ -11,6 +11,8 @@ import f12Metadata from './f12-catalog-metadata.json';
 import n4Metadata from './n4-catalog-metadata.json';
 import n5SmallMetadata from './n5-small-catalog-metadata.json';
 import contentBatchMetadata from './content-batches.generated.json';
+import catalogOrderSource from './catalog-order.json';
+import { orderCatalogRecords } from './catalog-order';
 import { shortAnswerResponseSupported } from './response-contract';
 import editorialIndex from '../generated/curriculum-index.json';
 export type Modality = 'reading' | 'listening' | 'keyboard' | 'handwriting' | 'written-production' | 'speaking';
@@ -110,9 +112,10 @@ const lexicalObjectives: Objective[] = [...vowelWords, ...kWords].flatMap(item =
 });
 const baseObjectives: Objective[] = [...kanaObjectives, ...lexicalObjectives, ...batchObjectives, ...kanaExtensionObjectives, ...yoonBatch.objectives, ...n5NominalBatch.objectives, ...f07Batch.objectives, ...n5CommunicationBatch.objectives, ...f12Batch.objectives,...n4Batch.objectives,...n5SmallObjectives,...contentBatch.objectives];
 const n5UsagePackage = n5Content.units[0] as DidacticUnit;
-export const items: Item[] = [...baseItems, ...n5Content.items] as Item[];
+const catalogOrder = catalogOrderSource as { itemIds: string[]; objectiveIds: string[]; lessonIds: string[] };
+export const items: Item[] = orderCatalogRecords([...baseItems, ...n5Content.items] as Item[], catalogOrder.itemIds, 'item');
 itemRegistry = items;
-export const objectives: Objective[] = [...baseObjectives, ...n5Content.objectives] as Objective[];
+export const objectives: Objective[] = orderCatalogRecords([...baseObjectives, ...n5Content.objectives] as Objective[], catalogOrder.objectiveIds, 'objective');
 const objectiveById = new Map(objectives.map(objective => [objective.id, objective]));
 const task = (itemId:string,kind:Task['kind']='reading',mode:Task['mode']='independent',suffix=''):Task => {
   const objectiveRef = kind === 'writing' ? productionObjective(itemId) : kind === 'meaning' ? meaningObjective(itemId) : readObjective(itemId);
@@ -364,8 +367,6 @@ for (const lesson of lessons) {
     lesson.coverMediaId = cover.mediaId;
   }
 }
-export const reviewLessonIds: readonly string[] = lessons.filter(lesson=>lesson.review).map(lesson=>lesson.id);
-
 /** Orden curricular append-only para nextLearningStep; no cambia los índices posicionales de lessons[]. */
 const routeCandidates = [
   ...n5NominalBatch.learningPathLessonIds, 'demo.vowels', 'demo.vowel-words', 'demo.review-vowels', 'demo.k-row', 'demo.k-words', 'demo.review-mixed',
@@ -486,6 +487,8 @@ export function prerequisiteOrderedPath(ids: readonly string[], lessonRows: read
   return ordered;
 }
 export const learningPathLessonIds: readonly string[] = prerequisiteOrderedPath(routeCandidates, lessons, objectives);
+lessons.splice(0, lessons.length, ...orderCatalogRecords(lessons, catalogOrder.lessonIds, 'lesson'));
+export const reviewLessonIds: readonly string[] = lessons.filter(lesson=>lesson.review).map(lesson=>lesson.id);
 
 export type CatalogValidationCheck = { id: string; passed: boolean; detail: string };
 export type PrerequisiteValidation = { objectiveId: string; prerequisiteId: string; modality: Modality; relation: ObjectivePrerequisite['relation']; passed: boolean; detail: string };

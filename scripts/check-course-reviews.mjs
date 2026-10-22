@@ -1,10 +1,11 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { createServer } from 'vite';
+import { createTemporarySsrServer } from './lib/teaching-source-server.mjs';
 
 const reviewPolicy = JSON.parse(await readFile(new URL('../src/course/review-policy.json', import.meta.url), 'utf8'));
 
-const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+const ssr = await createTemporarySsrServer(process.cwd(), 'check-course-reviews');
+const { server } = ssr;
 try {
   const catalog = await server.ssrLoadModule('/src/course/catalog.ts');
   const runtime = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
@@ -240,5 +241,5 @@ try {
   };
   process.stdout.write(`${JSON.stringify(report, null, 2)}\n`);
 } finally {
-  await server.close();
+  await ssr.close();
 }

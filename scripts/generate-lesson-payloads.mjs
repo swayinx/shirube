@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, rm, writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
-import { createServer } from 'vite';
+import { createTeachingSourceServer } from './lib/teaching-source-server.mjs';
 
 const root = process.cwd();
 const dir = resolve(root, 'src/course/lesson-payloads');
@@ -11,7 +11,8 @@ const check = process.argv.includes('--check');
 const hash = value => createHash('sha256').update(value).digest('hex');
 const emptyObject = value => value != null && typeof value === 'object' && !Array.isArray(value) && Object.keys(value).length === 0;
 const compactCoverMediaId = (targetId, mediaId, coverStatus) => coverStatus === 'selected-preview' && mediaId === `cover.reference.thematic.${targetId}` ? null : mediaId;
-const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+const sourceServer = await createTeachingSourceServer(root, 'lesson-payloads');
+const { server } = sourceServer;
 try {
   const [catalog, teaching, f12Builder, f12Teaching, reviewCatalog, n5BridgeRuntime, n5InflectionsRuntime, n5VerbTeaching, n4Builder, n4Teaching, n5SmallBuilder] = await Promise.all([
     server.ssrLoadModule('/src/course/catalog.ts'), server.ssrLoadModule('/src/course/teaching.ts'),
@@ -22,6 +23,7 @@ try {
     server.ssrLoadModule('/src/course/n4-short-forms-teaching.ts'),
     server.ssrLoadModule('/src/course/n5-small-batches.ts'),
   ]);
+  sourceServer.assertSourceBoundary();
   const baseObjectives = catalog.objectives.filter(objective => objective.unitId !== 'ud.n5.verb-bridge');
   const n5ItemIds = new Set(catalog.objectives.filter(objective => objective.unitId === 'ud.n5.verb-bridge').map(objective => objective.itemId));
   const baseItems = catalog.items.filter(item => !n5ItemIds.has(item.id));
@@ -357,4 +359,4 @@ try {
     await writeFile(unitRequirementsPath, unitRequirementsContent);
   }
   console.log(`Lesson payloads ${check ? 'current' : 'generated'}: ${lessons.length} catalog IDs validated, ${Object.keys(payloadIndex).length} deferred payloads, ${files.size} files.`);
-} finally { await server.close(); }
+} finally { await sourceServer.close(); }

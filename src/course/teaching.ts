@@ -257,6 +257,20 @@ function validatePlan(value: unknown): PlanValidation {
   return { lessonId, errors, shapeValid, referencesValid, coverageValid, steps: stepCount, examples: exampleCount, objectives: objectiveCount };
 }
 
+/** Source-only check used while generating compact indexes before shards exist. */
+export function teachingSourcePublicationIssues(plan: TeachingPlan): string[] {
+  const lessonId = plan.lessonId;
+  const lesson = lessons.find(candidate => candidate.id === lessonId);
+  if (!lesson) return ['La actividad no existe en el catálogo.'];
+  if (lesson.review || reviewLessonIds.includes(lessonId as typeof reviewLessonIds[number])) return [];
+  const checked = validatePlan(plan);
+  const issues = [...checked.errors];
+  const review = plan.review as unknown;
+  if (!isRecord(review) || review.status !== 'approved') issues.push('El plan de enseñanza aún no tiene revisión aprobada.');
+  else if (!validReview(review)) issues.push('La revisión didáctica aprobada necesita revisor, fecha ISO real y los alcances teaching y sources.');
+  return [...new Set(issues)];
+}
+
 /** Las rutas de repaso recuperan contenido ya presentado; nunca añaden una enseñanza nueva. */
 export function teachingPublicationIssues(lessonId: string): string[] {
   const lesson = lessons.find(candidate => candidate.id === lessonId);
@@ -264,13 +278,7 @@ export function teachingPublicationIssues(lessonId: string): string[] {
   if (lesson.review || reviewLessonIds.includes(lessonId as typeof reviewLessonIds[number])) return [];
   if (lesson.payloadLoading === 'deferred') return teachingPublicationIssuesFromIndex(lessonId);
   const plan = teachingForLesson(lessonId);
-  if (!plan) return ['Falta un plan de enseñanza para esta actividad.'];
-  const checked = validatePlan(plan);
-  const issues = [...checked.errors];
-  const review = plan.review as unknown;
-  if (!isRecord(review) || review.status !== 'approved') issues.push('El plan de enseñanza aún no tiene revisión aprobada.');
-  else if (!validReview(review)) issues.push('La revisión didáctica aprobada necesita revisor, fecha ISO real y los alcances teaching y sources.');
-  return [...new Set(issues)];
+  return plan ? teachingSourcePublicationIssues(plan) : ['Falta un plan de enseñanza para esta actividad.'];
 }
 
 export function validateTeaching(inputPlans: unknown[] = teachingPlans): TeachingValidation {
