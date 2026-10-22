@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFile, readdir } from 'node:fs/promises';
 import { resolve, basename } from 'node:path';
-import { createServer } from 'vite';
+import { createTemporarySsrServer } from './lib/teaching-source-server.mjs';
 import { isDeepStrictEqual } from 'node:util';
 
 const dir = resolve('src/course/lesson-payloads');
@@ -11,13 +11,18 @@ const hash = value => createHash('sha256').update(value).digest('hex');
 const index = JSON.parse(await readFile(resolve(dir, 'index.json'), 'utf8'));
 const runtimeIndex = JSON.parse(await readFile(resolve(dir, 'catalog-index.json'), 'utf8'));
 const unitRequirements = JSON.parse(await readFile('src/course/unit-requirements.runtime.json', 'utf8'));
-const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
-const runtimeCatalog = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
-const sourceCatalog = await server.ssrLoadModule('/src/course/catalog.ts');
-const payloadContract = await server.ssrLoadModule('/src/course/lesson-payload-contract.ts');
-const shards = await server.ssrLoadModule('/src/course/course-shards.ts');
-const teachingIndex = await server.ssrLoadModule('/src/course/teaching-index.ts');
-await server.close();
+const ssr = await createTemporarySsrServer(process.cwd(), 'check-lesson-payloads');
+const { server } = ssr;
+let runtimeCatalog, sourceCatalog, payloadContract, shards, teachingIndex;
+try {
+  [runtimeCatalog, sourceCatalog, payloadContract, shards, teachingIndex] = await Promise.all([
+    server.ssrLoadModule('/src/course/catalog-runtime.ts'),
+    server.ssrLoadModule('/src/course/catalog.ts'),
+    server.ssrLoadModule('/src/course/lesson-payload-contract.ts'),
+    server.ssrLoadModule('/src/course/course-shards.ts'),
+    server.ssrLoadModule('/src/course/teaching-index.ts'),
+  ]);
+} finally { await ssr.close(); }
 const audioPayload = { schema: 1, lessonId: 'lesson.fixture.audio', lessonContent: { note: '' }, items: [], objectives: [], tasks: [
   { id: 'task.fixture.audio', itemId: 'word.fixture.audio', objectiveId: 'obj.fixture.audio', kind: 'short-answer', mode: 'independent',
     responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, audioRef: 'audio.fixture.exact', prompt: 'Escucha y responde.', acceptedAnswers: ['respuesta'] },

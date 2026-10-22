@@ -1,9 +1,10 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { createServer } from 'vite';
+import { createTemporarySsrServer } from './lib/teaching-source-server.mjs';
 
 const contentBatchArtifact = JSON.parse(await readFile(new URL('../src/course/content-batches.generated.json', import.meta.url), 'utf8'));
-const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+const ssr = await createTemporarySsrServer(process.cwd(), 'check-course-teaching');
+const { server } = ssr;
 const hasDuplicateSentencePeriod = text => /(?<!\.)\.\.(?!\.)/u.test(text.replace(/https?:\/\/\S+/gu, ''));
 try {
   const catalog = await server.ssrLoadModule('/src/course/catalog.ts');
@@ -136,5 +137,5 @@ try {
   assert.ok(allPlans.every(plan => plan.review.status === 'draft'), 'Las fixtures no deben aprobar los registros reales.');
   process.stdout.write(`${JSON.stringify({ ...finalReport, checks: [...finalReport.checks.map(check => check.id), 'duplicate-period-prose-guard', 'duplicate-period-mutated-fixture-rejected', 'four-legacy-plans-preserved', 'batch-plans-present', 'review-lessons-excluded', 'draft-publication-gate', 'review-scope-gate', 'broken-objective-rejected', 'local-publication-isolation', 'malformed-review-safe', 'self-contained-examples', 'mora-scope-limited'] }, null, 2)}\n`);
 } finally {
-  await server.close();
+  await ssr.close();
 }

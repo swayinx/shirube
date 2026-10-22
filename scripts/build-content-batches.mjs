@@ -4,11 +4,12 @@ import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createServer } from 'vite';
+import { createTeachingSourceServer } from './lib/teaching-source-server.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const artifactPath = path.join(root, 'src/course/content-batches.generated.json');
 const coverPlanPath = path.join(root, 'src/course/cover-plan.json');
+const catalogOrderPath = path.join(root, 'src/course/catalog-order.json');
 const checkOnly = process.argv.includes('--check');
 const selfCheck = process.argv.includes('--self-check');
 const hash = value => createHash('sha256').update(value).digest('hex').slice(0, 12);
@@ -667,11 +668,20 @@ function fixtureFiles() {
   };
 }
 
-async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPlan) {
+async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPlan, catalogOrder, orderTools) {
   const fixture = fixtureFiles();
   const emptyArtifact = { items: [], objectives: [], lessons: [], units: [] };
   const projection = buildProjection(fixture.lexiconFiles, fixture.grammarFiles, catalog, editorialIndex, coverPlan, schema, emptyArtifact, fixture.textFiles);
   const generated = projection.artifact;
+  const simulatedOrder = orderTools.appendCatalogOrder(catalogOrder, {
+    itemIds: generated.items.map(item => item.id),
+    objectiveIds: generated.objectives.map(objective => objective.id),
+    lessonIds: [...generated.lessons.map(lesson => lesson.id), ...generated.units.map(unit => `review.unit.${unit.id}`)],
+  });
+  orderTools.assertCatalogPrefix(catalogOrder.itemIds, simulatedOrder.itemIds, 'item');
+  orderTools.assertCatalogPrefix(catalogOrder.objectiveIds, simulatedOrder.objectiveIds, 'objective');
+  orderTools.assertCatalogPrefix(catalogOrder.lessonIds, simulatedOrder.lessonIds, 'lesson');
+  assert.equal(simulatedOrder.lessonIds.at(-1), 'review.unit.ud.fixture.content', 'una generación sintética anexa su banco al final del orden existente.');
   assert.equal(generated.items.length, 7, '6 lexemas y 1 patrón deben generar siete ítems.');
   assert.equal(generated.objectives.length, 16, 'dos objetivos por cada lexema, más kanji, escucha, gramática y lectura del fixture.');
   assert.equal(generated.lessons.length, 1);
@@ -727,7 +737,8 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
   try {
     await writeFile(artifactPath, pretty(generated));
     await writeFile(coverPlanPath, pretty(projection.coverPlan));
-    const server = await createServer({ root, configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+    const sourceServer = await createTeachingSourceServer(root, 'content-batches-self-check');
+    const { server } = sourceServer;
     try {
       const [fixtureCatalog, teaching, reviewCatalog, coverChecker, mediaChecker, mediaCatalog] = await Promise.all([
         server.ssrLoadModule('/src/course/catalog.ts'),
@@ -737,6 +748,7 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
         import('./check-course-media.mjs'),
         readJson('src/course/media-catalog.json'),
       ]);
+      sourceServer.assertSourceBoundary();
       const courseReport = fixtureCatalog.validateCatalog();
       assert.equal(courseReport.valid, true, JSON.stringify(courseReport.errors ?? courseReport.checks.filter(check => !check.passed)));
       const teachingReport = teaching.validateTeaching();
@@ -769,7 +781,7 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
       assert.deepEqual(errors, [], errors.join('\n'));
       process.stdout.write('Generador fixture: catálogo, enseñanza, repasos y destinos de portada integrados.\n');
     } finally {
-      await server.close();
+      await sourceServer.close();
     }
   } finally {
     await writeFile(artifactPath, originalArtifact);
@@ -777,9 +789,10 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
   }
 }
 
-const server = await createServer({ root, configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+const sourceServer = await createTeachingSourceServer(root, 'content-batches');
+const { server } = sourceServer;
 try {
-  const [schema, catalog, editorialIndex, coverPlan, lexiconFiles, grammarFiles, textFiles] = await Promise.all([
+  const [schema, catalog, editorialIndex, coverPlan, lexiconFiles, grammarFiles, textFiles, catalogOrder, orderTools] = await Promise.all([
     server.ssrLoadModule('/src/content/schema.ts'),
     server.ssrLoadModule('/src/course/catalog.ts'),
     readJson('src/generated/curriculum-index.json'),
@@ -787,14 +800,22 @@ try {
     readBatchFiles('src/content/lexicon'),
     readBatchFiles('src/content/grammar'),
     readBatchFiles('src/content/texts'),
+    readJson('src/course/catalog-order.json'),
+    server.ssrLoadModule('/src/course/catalog-order.ts'),
   ]);
   const currentArtifact = await readJson('src/course/content-batches.generated.json');
   const projection = buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, coverPlan, schema, currentArtifact, textFiles);
+  const nextOrder = orderTools.appendCatalogOrder(catalogOrder, {
+    itemIds: [...catalog.items.map(item => item.id), ...projection.artifact.items.map(item => item.id)],
+    objectiveIds: [...catalog.objectives.map(objective => objective.id), ...projection.artifact.objectives.map(objective => objective.id)],
+    lessonIds: [...catalog.lessons.map(lesson => lesson.id), ...projection.artifact.lessons.map(lesson => lesson.id), ...projection.artifact.units.map(unit => `review.unit.${unit.id}`)],
+  });
   const outputs = new Map([
     [artifactPath, pretty(projection.artifact)],
     [coverPlanPath, pretty(projection.coverPlan)],
+    [catalogOrderPath, pretty(nextOrder)],
   ]);
-  if (selfCheck) await runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPlan);
+  if (selfCheck) await runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPlan, nextOrder, orderTools);
 
   const stale = [];
   if (!checkOnly) await mkdir(path.dirname(artifactPath), { recursive: true });
@@ -812,5 +833,5 @@ try {
   process.stderr.write(`${error.stack ?? error}\n`);
   process.exitCode = 1;
 } finally {
-  await server.close();
+  await sourceServer.close();
 }

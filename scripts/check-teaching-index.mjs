@@ -1,11 +1,12 @@
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
-import { createServer } from 'vite';
+import { createTemporarySsrServer } from './lib/teaching-source-server.mjs';
 
 const freshness = spawnSync(process.execPath, ['scripts/generate-teaching-runtime.mjs', '--check'], { encoding: 'utf8' });
 if (freshness.status !== 0) throw new Error(freshness.stderr || freshness.stdout || 'Índice de enseñanza obsoleto.');
 
-const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+const ssr = await createTemporarySsrServer(process.cwd(), 'check-teaching-index');
+const { server } = ssr;
 try {
   const [index, teaching, catalog] = await Promise.all([
     server.ssrLoadModule('/src/course/teaching-index.ts'),
@@ -43,5 +44,5 @@ try {
   assert.equal(missingPlan, undefined, 'Todos los lessons curriculares tienen plan; la API gate de faltante se conserva en el derivado.');
   process.stdout.write(`${freshness.stdout.trim()}\nGate síncrono coincide con enseñanza completa: ${catalog.lessons.length} lecciones, ${catalog.reviewLessonIds.length} repasos.\n`);
 } finally {
-  await server.close();
+  await ssr.close();
 }

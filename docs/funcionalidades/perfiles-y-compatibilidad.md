@@ -27,6 +27,38 @@ prefijo por contenido. Esto evita tratar ramas distintas como pérdida o extensi
 válida. `npm run check:profiles` y `npm run check:review-session` pasan con 20.000
 intentos y Session v1 intacta.
 
+## Paquete 2a R2 — orden persistido Session v1 (L, 2026-10-22)
+
+- **Finalidad y contrato:** implementación candidata para conservar posiciones
+  históricas sin migrar `ProfileState`/`Session v1`, renombrar IDs ni alterar
+  tareas, eventos o la ruta pedagógica. La fixture externa de
+  `2e5d95b8a489c3aa0c1ed768cc8038d95fb11a90` fija 432 lecciones, 81 bancos y
+  20.922 tareas históricas por ID/hash. `lessonIndex 288` sigue en N4 y el cursor
+  global 1988 apunta a 安全. Los IDs nuevos se agregan al final del orden dueño.
+- **Fuentes, consumidores y modificación:** `catalog-order.json` es dueño del
+  orden serializado; `catalog-order.ts` valida prefijos append-only;
+  `catalog.ts` y `review-catalog.ts` lo consumen. `build-content-batches.mjs`
+  anexa IDs. La enseñanza se deriva por ID desde sus planes fuente mediante
+  `generate-teaching-runtime.mjs`; `teaching-source-server.mjs` separa la
+  generación offline de payloads/shards viejos. Orden: lotes → enseñanza →
+  payloads → shards. Para un lote futuro, generar desde tablas, validar y correr
+  `npm run check:catalog-order-bootstrap`; no editar derivados a mano.
+- **Datos previos y evidencia:** no hay migración ni reescritura de sesiones.
+  Fixture focal en copia aislada permuta dos IDs posteriores al baseline, invalida
+  derivados y regenera desde fuentes: los 432 IDs permanecen, las tareas de todos
+  los planes resuelven y payloads/shards/reanudación pasan. Pasan también
+  `check:review-session`, `check:lesson-payloads`, `check:course-route`,
+  `check:teaching-index`, `check:teaching`, `check:reviews`, `typecheck` y
+  `typecheck:ui`. Chromium efímero reanudó la sesión legacy N4 con borrador/ayuda
+  intactos y el cursor 1988 en 安全, no 親戚.
+- **Límite:** `npm run build` se detuvo dos veces en `check:n5-nominal`: el guard
+  espera `batch.n5.nominal.lexicon` y recibe `demo.vowels`, incluso después de
+  separar el orden persistido de la ruta. Los 413 IDs de ruta y su hash coinciden
+  con `41713aa`; la relación entre esa evidencia y la aserción del guard queda sin
+  resolver. No se alteró el guard ni se relaja el fallo; se detiene aquí, sin un
+  tercer intento ciego. Reauditoría independiente pendiente; esto no ratifica
+  G0–G3 ni habilita producción.
+
 - **Finalidad y estado:** Implementación local inicial. Perfiles aislados para la
   app del curso, con migración conservadora de la sesión de la UI. Sin autenticación
   remota ni sincronización.
