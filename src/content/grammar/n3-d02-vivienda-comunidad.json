@@ -1,0 +1,785 @@
+{
+  "schema": 1,
+  "domainId": "n3-d02-vivienda-comunidad",
+  "level": "N3",
+  "unitId": "ud.n3.d02.vivienda-comunidad",
+  "patterns": [
+    {
+      "id": "pat.n3.d02.te-kuru-change",
+      "lessonId": "batch.n3.d02.l04",
+      "editorialIds": [
+        "N3.04.4",
+        "N3.04.6"
+      ],
+      "pattern": "Vてくる（変化の進行）",
+      "reading": "どうしてくるへんかのしんこう",
+      "functionEs": "Expresa un cambio que se ha ido produciendo hasta el momento actual.",
+      "structure": "Verbo en forma て + くる; el cambio se observa desde el pasado hasta ahora.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d02.kouji",
+        "word.n3.d02.juumin",
+        "kana.ku",
+        "kana.ru"
+      ],
+      "explanationEs": [
+        "Señala una transformación gradual que llega al presente.",
+        "El contexto ayuda a distinguir este uso del desplazamiento físico hacia quien habla."
+      ],
+      "contrastNoteEs": "Para un cambio que continúa desde ahora hacia el futuro se usa ていく.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d02.te-kuru-change.1",
+          "ja": "この建物では、住民が少しずつ増えてきました。",
+          "reading": "このたてものでは、じゅうみんがすこしずつふえてきました。",
+          "segments": [
+            "この建物では、住民が少しずつ",
+            "増えてきました。"
+          ],
+          "es": "En este edificio, la cantidad de residentes ha ido aumentando poco a poco。"
+        },
+        {
+          "id": "ex.pat.n3.d02.te-kuru-change.2",
+          "ja": "古い設備の故障が、最近目立ってきました。",
+          "reading": "ふるいせつびのこしょうが、さいきんめだってきました。",
+          "segments": [
+            "古い設備の故障が、最近",
+            "目立ってきました。"
+          ],
+          "es": "Últimamente, las averías de las instalaciones antiguas se han vuelto más visibles."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d02.te-kuru-change.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que el ruido ha ido aumentando poco a poco.",
+          "stimulus": "El ruido ha ido aumentando poco a poco.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "そうおんがすこしずつふえてきました"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d02.te-kuru-change.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que las reparaciones han aumentado en los últimos años.",
+          "stimulus": "Las reparaciones han aumentado en los últimos años.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ここすうねんでしゅうりがふえてきました"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d02.te-kuru-change.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que la comunidad se ha vuelto más activa.",
+          "stimulus": "La comunidad se ha vuelto más activa.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ちいきのかつどうがさかんになってきました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-03-n3.md#N3-04",
+        "accessedAt": "2026-10-21",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y ejemplos originales pendientes de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n3.d02.te-kuru-movement",
+      "lessonId": "batch.n3.d02.l05",
+      "editorialIds": [
+        "N3.04.5",
+        "T.04.5"
+      ],
+      "pattern": "Vてくる（こちらへの移動）",
+      "reading": "どうしてくるこちらへのいどう",
+      "functionEs": "Indica que alguien o algo se desplaza hacia el lugar de referencia.",
+      "structure": "Verbo de movimiento en forma て + くる.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d02.kinjo",
+        "word.n3.d02.kyoudou",
+        "kana.ku",
+        "kana.ru"
+      ],
+      "explanationEs": [
+        "La acción se acerca al hablante o al punto de referencia.",
+        "El mismo patrón también expresa cambios que llegan al presente; aquí hay movimiento físico."
+      ],
+      "contrastNoteEs": "ていく presenta movimiento que se aleja del punto de referencia.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d02.te-kuru-movement.1",
+          "ja": "管理人が新しい書類を持ってきました。",
+          "reading": "かんりにんがあたらしいしょるいをもってきました。",
+          "segments": [
+            "管理人が新しい書類を",
+            "持ってきました。"
+          ],
+          "es": "La persona encargada trajo los documentos nuevos."
+        },
+        {
+          "id": "ex.pat.n3.d02.te-kuru-movement.2",
+          "ja": "近所の人が集会に相談しに来ました。",
+          "reading": "きんじょのひとがしゅうかいにそうだんしにきました。",
+          "segments": [
+            "近所の人が集会に相談しに",
+            "来ました。"
+          ],
+          "es": "Una persona del vecindario vino a consultar en la reunión."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d02.te-kuru-movement.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que una residente trae una solicitud.",
+          "stimulus": "Una residente trae una solicitud.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "じゅうみんがもうしこみをもってきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d02.te-kuru-movement.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que la persona encargada viene a comprobar la avería.",
+          "stimulus": "La persona encargada viene a comprobar la avería.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かんりにんがこしょうをかくにんしにきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d02.te-kuru-movement.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que traen los avisos a la entrada.",
+          "stimulus": "Traen los avisos a la entrada.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "けいじをいりぐちにもってきます"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-03-n3.md#N3-04",
+        "accessedAt": "2026-10-21",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y ejemplos originales pendientes de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n3.d02.te-iku-change",
+      "lessonId": "batch.n3.d02.l06",
+      "editorialIds": [
+        "N3.04.6",
+        "T.04.6"
+      ],
+      "pattern": "Vていく（今後の変化）",
+      "reading": "どうしていくこんごのへんか",
+      "functionEs": "Presenta una transformación que seguirá avanzando desde ahora.",
+      "structure": "Verbo en forma て + いく; el proceso se proyecta hacia el futuro.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d02.henkou",
+        "word.n3.d02.kikan",
+        "kana.i",
+        "kana.ku"
+      ],
+      "explanationEs": [
+        "Sitúa el desarrollo posterior a partir del presente.",
+        "Puede describir cambios graduales en una vivienda o comunidad."
+      ],
+      "contrastNoteEs": "てくる enfoca el proceso que llega hasta el momento actual.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d02.te-iku-change.1",
+          "ja": "古い設備は、これから少しずつ新しくなっていきます。",
+          "reading": "ふるいせつびは、これからすこしずつあたらしくなっていきます。",
+          "segments": [
+            "古い設備は、これから少しずつ",
+            "新しくなっていきます。"
+          ],
+          "es": "A partir de ahora, las instalaciones antiguas se irán renovando poco a poco."
+        },
+        {
+          "id": "ex.pat.n3.d02.te-iku-change.2",
+          "ja": "地域の決まりを、住民と一緒に見直していきます。",
+          "reading": "ちいきのきまりを、じゅうみんといっしょにみなおしていきます。",
+          "segments": [
+            "地域の決まりを、住民と一緒に",
+            "見直していきます。"
+          ],
+          "es": "De aquí en adelante, revisaremos las normas de la comunidad junto con sus residentes."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d02.te-iku-change.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que el servicio seguirá mejorando poco a poco.",
+          "stimulus": "El servicio seguirá mejorando poco a poco.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "さーびすはすこしずつよくなっていきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d02.te-iku-change.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que revisaremos las reglas cada año desde ahora.",
+          "stimulus": "Revisaremos las reglas cada año desde ahora.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "これからまいとしきそくをみなおしていきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d02.te-iku-change.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que los avisos irán cambiando con el tiempo.",
+          "stimulus": "Los avisos irán cambiando con el tiempo.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "おしらせはじかんとともにかわっていきます"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-03-n3.md#N3-04",
+        "accessedAt": "2026-10-21",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y ejemplos originales pendientes de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n3.d02.te-iku-movement",
+      "lessonId": "batch.n3.d02.l07",
+      "editorialIds": [
+        "N3.05.1",
+        "T.09.5"
+      ],
+      "pattern": "Vていく（離れる移動）",
+      "reading": "どうしていくはなれるいどう",
+      "functionEs": "Indica que una persona lleva algo o se desplaza alejándose del punto de referencia.",
+      "structure": "Verbo de movimiento en forma て + いく.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d02.sanka",
+        "kana.i",
+        "kana.ku"
+      ],
+      "explanationEs": [
+        "La acción parte del lugar de referencia y se aleja de él.",
+        "El contexto identifica qué se lleva o hacia dónde se mueve la persona."
+      ],
+      "contrastNoteEs": "てくる presenta un movimiento que se acerca al punto de referencia.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d02.te-iku-movement.1",
+          "ja": "申込書を受付へ持っていきます。",
+          "reading": "もうしこみしょをうけつけへもっていきます。",
+          "segments": [
+            "申込書を受付へ",
+            "持っていきます。"
+          ],
+          "es": "Llevaré el formulario a recepción."
+        },
+        {
+          "id": "ex.pat.n3.d02.te-iku-movement.2",
+          "ja": "会議のあとで、使った道具を倉庫へ返しにいきました。",
+          "reading": "かいぎのあとで、つかったどうぐをそうこへかえしにいきました。",
+          "segments": [
+            "会議のあとで、使った道具を倉庫へ返しに",
+            "いきました。"
+          ],
+          "es": "Después de la reunión fui a devolver las herramientas al depósito."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d02.te-iku-movement.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que llevarás el aviso a la entrada.",
+          "stimulus": "Llevarás el aviso a la entrada.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "けいじをいりぐちにもっていきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d02.te-iku-movement.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que una residente lleva los documentos a la ventanilla.",
+          "stimulus": "Una residente lleva los documentos a la ventanilla.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "じゅうみんがしょるいをまどぐちにもっていきます"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d02.te-iku-movement.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que iré a la reunión con los materiales.",
+          "stimulus": "Iré a la reunión con los materiales.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "しりょうをもってしゅうかいにいきます"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-03-n3.md#N3-05",
+        "accessedAt": "2026-10-21",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y ejemplos originales pendientes de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n3.d02.you-ni-naru",
+      "lessonId": "batch.n3.d02.l08",
+      "editorialIds": [
+        "N3.05.2",
+        "N3.05.4"
+      ],
+      "pattern": "V辞書形／ない形 + ようになる",
+      "reading": "どうしじしょけいまたはないけいようになる",
+      "functionEs": "Expresa que una situación o capacidad ha cambiado hasta alcanzar un nuevo estado.",
+      "structure": "Verbo en forma de diccionario o forma negativa + ようになる.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d02.kakunin",
+        "kana.yo",
+        "kana.u",
+        "kana.na",
+        "kana.ru"
+      ],
+      "explanationEs": [
+        "Con verbo afirmativo puede señalar una nueva capacidad o hábito.",
+        "Con verbo negativo puede señalar que algo deja de ocurrir."
+      ],
+      "contrastNoteEs": "No describe necesariamente una decisión deliberada; para un esfuerzo intencional puede usarse ようにする.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d02.you-ni-naru.1",
+          "ja": "住民が自分で申込を確認できるようになりました。",
+          "reading": "じゅうみんがじぶんでもうしこみをかくにんできるようになりました。",
+          "segments": [
+            "住民が自分で申込を確認",
+            "できるようになりました。"
+          ],
+          "es": "Los residentes ahora pueden comprobar su solicitud por sí mismos."
+        },
+        {
+          "id": "ex.pat.n3.d02.you-ni-naru.2",
+          "ja": "夜の騒音が少なくなり、苦情が出ないようになりました。",
+          "reading": "よるのそうおんがすくなくなり、くじょうがでないようになりました。",
+          "segments": [
+            "夜の騒音が少なくなり、苦情が",
+            "出ないようになりました。"
+          ],
+          "es": "El ruido nocturno disminuyó y dejaron de presentarse quejas."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d02.you-ni-naru.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que ahora puedes presentar la solicitud en línea.",
+          "stimulus": "Ahora puedes presentar la solicitud en línea.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "いまはもうしこみをおんらいんでだせるようになりました"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d02.you-ni-naru.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que ya no se oyen ruidos por la noche.",
+          "stimulus": "Ya no se oyen ruidos por la noche.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "よるにおとがきこえないようになりました"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d02.you-ni-naru.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que los residentes empezaron a separar la basura.",
+          "stimulus": "Los residentes empezaron a separar la basura.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "じゅうみんがごみをわけるようになりました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-03-n3.md#N3-05",
+        "accessedAt": "2026-10-21",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y ejemplos originales pendientes de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n3.d02.passive-direct",
+      "lessonId": "batch.n3.d02.l11",
+      "editorialIds": [
+        "N3.05.3",
+        "T.09.6"
+      ],
+      "pattern": "Nは／が 人に Vられる（直接受身）",
+      "reading": "めいしはひとにどうしられる",
+      "functionEs": "Presenta al afectado o al tema como sujeto de una acción realizada por otra persona.",
+      "structure": "La persona que realiza la acción lleva に; el verbo adopta la forma pasiva.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d02.kitei",
+        "word.n3.d02.keiji",
+        "kana.ra",
+        "kana.re",
+        "kana.ru"
+      ],
+      "explanationEs": [
+        "El pasivo directo pone el foco en quien recibe la acción o en el asunto afectado.",
+        "Puede aparecer en avisos y explicaciones formales."
+      ],
+      "contrastNoteEs": "Si se quiere centrar la oración en quien ejecuta la acción, suele preferirse la forma activa.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d02.passive-direct.1",
+          "ja": "新しい規則は、役員によって説明されました。",
+          "reading": "あたらしいきそくは、やくいんによってせつめいされました。",
+          "segments": [
+            "新しい規則は、役員によって",
+            "説明されました。"
+          ],
+          "es": "Las nuevas reglas fueron explicadas por la directiva."
+        },
+        {
+          "id": "ex.pat.n3.d02.passive-direct.2",
+          "ja": "申込の結果は、郵便で知らせられます。",
+          "reading": "もうしこみのけっかは、ゆうびんでしらせられます。",
+          "segments": [
+            "申込の結果は、郵便で",
+            "知らせられます。"
+          ],
+          "es": "El resultado de la solicitud se comunicará por correo."
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d02.passive-direct.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que el aviso fue colocado por la persona responsable.",
+          "stimulus": "El aviso fue colocado por la persona responsable.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "おしらせはたんとうしゃによってはられました"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d02.passive-direct.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que la solicitud fue recibida en recepción.",
+          "stimulus": "La solicitud fue recibida en recepción.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "もうしこみはうけつけでうけつけられました"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d02.passive-direct.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que la fecha se decidió en la reunión.",
+          "stimulus": "La fecha se decidió en la reunión.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ひづけはしゅうかいできめられました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-03-n3.md#N3-05",
+        "accessedAt": "2026-10-21",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y ejemplos originales pendientes de revisión lingüística humana."
+      }
+    },
+    {
+      "id": "pat.n3.d02.passive-adverse",
+      "lessonId": "batch.n3.d02.l10",
+      "editorialIds": [
+        "N3.05.4",
+        "N3.05.6",
+        "T.09.6"
+      ],
+      "pattern": "Nは 人に Vられる（間接受身）",
+      "reading": "めいしはひとにどうしられる",
+      "functionEs": "Expresa que una acción ajena afecta indirectamente a la persona de la que se habla.",
+      "structure": "La persona afectada ocupa el tema; quien realiza la acción va con に y el verbo va en pasiva.",
+      "level": "N3",
+      "prerequisiteIds": [
+        "word.n3.d02.kujyou",
+        "word.n3.d02.souon",
+        "kana.ra",
+        "kana.re",
+        "kana.ru"
+      ],
+      "explanationEs": [
+        "El sujeto afectado puede no ser el objeto directo de la acción.",
+        "A menudo comunica una consecuencia molesta o inesperada para esa persona."
+      ],
+      "contrastNoteEs": "El pasivo directo presenta a quien recibe directamente una acción; el indirecto añade el efecto sobre otra persona.",
+      "examples": [
+        {
+          "id": "ex.pat.n3.d02.passive-adverse.1",
+          "ja": "夜遅くまで隣の部屋で話されて、眠れませんでした。",
+          "reading": "よるおそくまでとなりのへやではなされて、ねむれませんでした。",
+          "segments": [
+            "夜遅くまで隣の部屋で",
+            "話されて",
+            "、眠れませんでした。"
+          ],
+          "es": "Hablaron hasta tarde en el cuarto de al lado y no pude dormir.",
+          "audioRef": "audio.n3.d02.passive-adverse.example.1"
+        },
+        {
+          "id": "ex.pat.n3.d02.passive-adverse.2",
+          "ja": "留守の間に荷物を置かれて、通路が狭くなりました。",
+          "reading": "るすのあいだににもつをおかれて、つうろがせまくなりました。",
+          "segments": [
+            "留守の間に荷物を",
+            "置かれて",
+            "、通路が狭くなりました。"
+          ],
+          "es": "Dejaron paquetes mientras no estábamos y el pasillo quedó estrecho.",
+          "audioRef": "audio.n3.d02.passive-adverse.example.2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.pat.n3.d02.passive-adverse.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que el ruido de los vecinos me mantuvo despierto.",
+          "stimulus": "El ruido de los vecinos me mantuvo despierto.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "となりのひとにそうおんをだされてねむれませんでした"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d02.passive-adverse.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe que dejaron basura delante de mi puerta y me molestó.",
+          "stimulus": "Dejaron basura delante de mi puerta y me molestó.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "とびらのまえにごみをおかれてこまりました"
+          ]
+        },
+        {
+          "id": "drill.pat.n3.d02.passive-adverse.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Di que me despertaron con ruido durante la noche.",
+          "stimulus": "Me despertaron con ruido durante la noche.",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "よるにおとをたてられておきました"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-03-n3.md#N3-05",
+        "accessedAt": "2026-10-21",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "generado",
+      "review": {
+        "status": "draft",
+        "note": "Explicación y ejemplos originales pendientes de revisión lingüística humana."
+      }
+    }
+  ]
+}
