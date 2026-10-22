@@ -4,12 +4,13 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { createServer } from 'vite';
 
 const read = async path => JSON.parse(await readFile(path, 'utf8'));
-const [payloadIndex, index, numbers, time, journeys, contentBatches] = await Promise.all([
+const [payloadIndex, index, numbers, time, journeys, contentBatches, orderBaseline] = await Promise.all([
   read('src/course/lesson-payloads/index.json'),
   read('src/course/n5-small-catalog-metadata.json'), read('src/course/n5-numbers-prices-batch.json'), read('src/course/n5-time-agenda-batch.json'), read('src/course/n5-journeys-action-place-batch.json'),
   read('src/course/content-batches.generated.json'),
+  read('scripts/fixtures/session-v1-order-baseline.json'),
 ]);
-const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+const server = await createServer({ configFile: false, cacheDir: '/tmp/shirube-n5-guardrails-vite-cache', logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
 const runtimeCatalog = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
 await server.close();
 const sources = [numbers, time, journeys];
@@ -20,10 +21,22 @@ const contentBatchSequence = contentBatches.units.flatMap(unit => [
 ]);
 const catalogPosition = new Map(runtimeCatalog.lessons.map((lesson, position) => [lesson.id, position]));
 assert.ok(runtimeCatalog.lessons.length >= 162 + contentBatchSequence.length, 'conserva el prefijo integrado y agrega dominios con sus repasos');
+const baselineLessonIds = orderBaseline.catalog.lessonIds;
+const assertBaselinePrefix = ids => assert.deepEqual(ids.slice(0, baselineLessonIds.length), baselineLessonIds, 'Session v1 conserva el prefijo histórico completo');
+const runtimeLessonIds = runtimeCatalog.lessons.map(lesson => lesson.id);
+assertBaselinePrefix(runtimeLessonIds);
+assert.throws(() => assertBaselinePrefix([...baselineLessonIds.slice(0, 1), 'fixture.inserted.lesson', ...baselineLessonIds.slice(1)]), 'rechaza inserción en el prefijo histórico');
+assert.throws(() => assertBaselinePrefix(baselineLessonIds.slice(1)), 'rechaza retirada del prefijo histórico');
 assert.equal(catalogPosition.get('lesson.n4sf.past'), 142, 'el ID N4 final debe conservar su posición');
 assert.ok(expectedLessons.every(lesson => catalogPosition.get(lesson.id) >= 144), 'N5.05/N5.06 deben añadirse después del prefijo N4');
 assert.deepEqual(sources.map(source => catalogPosition.get(`review.unit.${source.units[0].id}`)), [152,153,161], 'los IDs históricos conservan su orden; el repaso del paquete nuevo se anexa al final');
-assert.deepEqual(contentBatchSequence.map(id => catalogPosition.get(id)), contentBatchSequence.map((_, index) => 162 + index), 'cada dominio se anexa con sus lecciones y repaso en orden');
+const baselinePositions = new Map(baselineLessonIds.map((id, position) => [id, position]));
+for (const id of contentBatchSequence) {
+  const position = catalogPosition.get(id);
+  assert.notEqual(position, undefined, `lección del lote presente: ${id}`);
+  if (baselinePositions.has(id)) assert.equal(position, baselinePositions.get(id), `posición histórica preservada: ${id}`);
+  else assert.ok(position >= baselineLessonIds.length, `lección nueva anexada tras el prefijo histórico: ${id}`);
+}
 const routeIds = index.learningPathLessonIds;
 const assertRouteSequence = (ids, message) => {
   const start = routeIds.indexOf(ids[0]);
@@ -69,7 +82,7 @@ for (const id of ['lesson.n5num.price-inquiry-response','lesson.n5num.price-comp
 }
 const covers = JSON.parse(await readFile('src/course/cover-plan.json','utf8')).covers;
 for (const targetId of ['ud.n5.numbers-prices','ud.n5.time-agenda','ud.n5.journeys-action-place',...expectedLessons.map(lesson => lesson.id)]) assert.ok(covers.some(value => value.targetId === targetId && value.status === 'pending'), `portada no pendiente: ${targetId}`);
-const evidenceDir = 'output/verification/n5-small-integrated-20261018';
+const evidenceDir = '/tmp/shirube-n5-small-integrated-20261018';
 await mkdir(evidenceDir, { recursive: true });
 const manifest = {
   createdAt: new Date().toISOString(), timezone: 'America/Lima', prefix: { lessons: 144, sessionVersion: 1 },
