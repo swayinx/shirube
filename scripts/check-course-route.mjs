@@ -3,6 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { createServer } from 'vite';
 
 const contentBatchArtifact = JSON.parse(await readFile(new URL('../src/course/content-batches.generated.json', import.meta.url), 'utf8'));
+const editorialIndex = JSON.parse(await readFile(new URL('../src/generated/curriculum-index.json', import.meta.url), 'utf8'));
+const editorialChapterById = new Map(editorialIndex.flatMap(chapter => chapter.subtopics.map(id => [id, chapter])));
 const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
 try {
   const catalog = await server.ssrLoadModule('/src/course/catalog.ts');
@@ -123,9 +125,10 @@ try {
   for (const unit of fresh.units) {
     assert.deepEqual(unit.unit.editorialIds, [...new Set(unit.unit.parts.map(part => part.editorialId))]);
     assert.ok(unit.unit.parts.every(part => {
-      const [band, chapter] = part.editorialId.split('.');
-      const source = band === 'F' ? 'temario-01-fundamentos.md' : 'temario-02-n5-n4.md';
-      return part.sourceHref === `${source}#${band}-${chapter}`;
+      const chapter = editorialChapterById.get(part.editorialId);
+      assert.ok(chapter, `${part.editorialId}: referencia a capítulo editorial existente`);
+      assert.equal(part.sourceHref, `${chapter.source}#${chapter.id.replaceAll('.', '-')}`, `${part.editorialId}: enlace al capítulo propietario`);
+      return true;
     }));
   }
   assert.ok(fresh.units.every(unit => unit.editorialStatus === 'draft'));
