@@ -82,7 +82,46 @@ function runFixtureChecks(validateContentBatchSet, catalog) {
     aliasCatalog,
   );
   assert.deepEqual(aliasResult, [], `fixture de alias canónico: ${JSON.stringify(aliasResult)}`);
-  process.stdout.write('Fixtures: positiva aceptada; schema, referencia desconocida y ciclo rechazados con diagnóstico.\n');
+
+  const selectedPath = 'src/content/lexicon/fixture-lexicon.json';
+  const externalPath = 'src/content/lexicon/fixture-external.json';
+  const externalBatch = structuredClone(lexiconFixture);
+  externalBatch.domainId = 'fixture-external';
+  externalBatch.unitId = 'ud.fixture.external';
+  externalBatch.lessons[0].id = 'lesson.fixture.external.1';
+  externalBatch.entries[0].id = 'word.fixture.external';
+  externalBatch.entries[0].lessonId = externalBatch.lessons[0].id;
+  externalBatch.entries[0].examples[0].id = 'example.fixture.external';
+  const external = { file: externalPath, data: externalBatch };
+  const externalGrammar = { file: 'src/content/grammar/fixture-external.json', data: { ...structuredClone(grammarFixture), domainId: 'fixture-external', unitId: 'ud.fixture.external', patterns: [] } };
+  const selectedGrammar = new Set(['src/content/grammar/fixture-lexicon.json']);
+  const selected = new Set([selectedPath, ...selectedGrammar]);
+  const externalReference = structuredClone(lexiconFixture);
+  externalReference.entries[0].prerequisiteItemIds = ['word.fixture.external', 'kana.a'];
+  const resolved = validateContentBatchSet([external, { ...lexFile, data: externalReference }], [grammarFile, externalGrammar], catalog, [], selected);
+  assert.deepEqual(resolved, [], `la referencia externa debe resolverse: ${JSON.stringify(resolved)}`);
+
+  const unrelatedInvalid = { ...external, data: { ...externalBatch, schema: 99 } };
+  const unrelatedIntegralIssues = validateContentBatchSet([unrelatedInvalid, lexFile], [grammarFile], catalog);
+  assert(unrelatedIntegralIssues.some(error => error.file === externalPath && error.path === '$.schema'), 'la validación integral debe conservar errores fuera del foco');
+  assert.deepEqual(validateContentBatchSet([unrelatedInvalid, lexFile], [grammarFile], catalog, [], selected), [], 'la selección focal no debe validar filas no seleccionadas');
+  const unknown = structuredClone(lexiconFixture);
+  unknown.entries[0].prerequisiteItemIds = ['word.fixture.absent'];
+  const unknownIssues = validateContentBatchSet([{ ...lexFile, data: unknown }], [grammarFile], catalog, [], selected);
+  assert(unknownIssues.some(error => error.message.includes('prerrequisito desconocido')), 'la selección focal debe detectar refs desconocidas');
+
+  const crossCycle = structuredClone(lexiconFixture);
+  crossCycle.entries[0].prerequisiteItemIds = ['word.fixture.external', 'kana.a'];
+  const externalCycle = structuredClone(externalBatch);
+  externalCycle.entries[0].prerequisiteItemIds = ['word.fixture.a', 'kana.a'];
+  const cycleIssues = validateContentBatchSet([{ ...external, data: externalCycle }, { ...lexFile, data: crossCycle }], [grammarFile, externalGrammar], catalog, [], selected);
+  assert(cycleIssues.some(error => error.message.includes('ciclo detectado')), 'la selección focal debe conservar ciclos relacionados entre dominios');
+
+  const duplicate = structuredClone(externalBatch);
+  duplicate.entries[0].id = 'word.fixture.a';
+  const duplicateIssues = validateContentBatchSet([lexFile, { ...external, data: duplicate }], [grammarFile, externalGrammar], catalog, [], selected);
+  assert(duplicateIssues.some(error => error.message.includes('ID duplicado')), 'la selección focal debe informar duplicados globales relevantes');
+  process.stdout.write('Fixtures: integral compatible; focal resuelve refs externas, detecta desconocidas, ciclos relacionados y duplicados, e ignora filas no seleccionadas.\n');
 }
 
 async function readBatchDirectory(directory) {
@@ -166,11 +205,10 @@ try {
   const lexiconFiles = lexicon.files.filter(keep), grammarFiles = grammar.files.filter(keep), textFiles = texts.files.filter(keep);
   const selectedFiles = new Set([...lexiconFiles, ...grammarFiles, ...textFiles].map(({ file }) => file));
   const issues = [
-    ...lexicon.parseIssues.filter(error => selectedFiles.has(error.file)),
-    ...grammar.parseIssues.filter(error => selectedFiles.has(error.file)),
-    ...texts.parseIssues.filter(error => selectedFiles.has(error.file)),
-    ...schema.validateContentBatchSet(lexicon.files, grammar.files, catalog, texts.files)
-      .filter(error => selectedFiles.has(error.file)),
+    ...lexicon.parseIssues,
+    ...grammar.parseIssues,
+    ...texts.parseIssues,
+    ...schema.validateContentBatchSet(lexicon.files, grammar.files, catalog, texts.files, selectedFiles),
   ];
   if (issues.length) {
     for (const error of issues) process.stderr.write(`${error.file}:${error.path}: ${error.message}\n`);
