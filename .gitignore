@@ -10,3 +10,9 @@ public/course-audio/
 .env.*
 !.env.example
 *.log
+
+# Estado local de Wrangler y variables privadas del Worker.
+.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example

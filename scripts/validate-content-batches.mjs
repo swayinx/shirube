@@ -165,7 +165,10 @@ function option(name, allowed) {
 
 try {
   const schema = await server.ssrLoadModule('/src/content/schema.ts');
-  const indexText = await readFile(path.join(root, validationCatalogPath), 'utf8');
+  const indexText = await readFile(path.join(root, validationCatalogPath), 'utf8').catch(error => {
+    if (error.code === 'ENOENT') throw new Error(`${validationCatalogPath}: índice ausente; ejecuta npm run generate:validation-catalog.`);
+    throw error;
+  });
   const catalog = await assertValidationCatalogFresh(root, JSON.parse(indexText));
 
   runFixtureChecks(schema.validateContentBatchSet, catalog);

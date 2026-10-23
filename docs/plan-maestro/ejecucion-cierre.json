@@ -49,8 +49,8 @@
     {
       "id": "EXT-02",
       "neededBy": "C15",
-      "description": "R2 bucket list: 10042 Please enable R2 through the Cloudflare Dashboard. Verificar condiciones gratuitas y habilitación de R2; sin contratar pago. Despliegue C15 pendiente.",
-      "status": "blocked"
+      "description": "R2 habilitado por usuario; GET buckets exit éxito, sin buckets. Bucket privado de Shirube pendiente de crear; agente de configuración C04 activo.",
+      "status": "in_progress"
     },
     {
       "id": "EXT-03",
@@ -96,7 +96,7 @@
       "id": "C01",
       "title": "Comprobaciones proporcionales y preparación reproducible",
       "dependsOn": [],
-      "status": "in_progress",
+      "status": "done",
       "owner": "Sol 6.1",
       "ownership": "Scripts, configuración de tests y setup de worktrees",
       "acceptanceIds": [
@@ -111,7 +111,8 @@
       "commits": [
         "c5f52f4",
         "c4f286d",
-        "fdcc2d5"
+        "fdcc2d5",
+        "ff7c082"
       ],
       "evidence": [
         "/home/chris/.t3/worktrees/shirube/t3-c1ab4472/output/verification/c01-focal-validator-20261023/alcance-y-propuesta.md",
@@ -120,9 +121,12 @@
         "output/verification/c01-runtime-checks.log",
         "output/verification/c01-vitest.log",
         "output/verification/c01-focal-integrated.json",
-        "output/verification/c01-upstream-cycle-red.log"
+        "output/verification/c01-upstream-cycle-red.log",
+        "output/verification/c01-baseline-generation-root.log",
+        "output/verification/c01-focal-indexed-root.json",
+        "/home/chris/.t3/worktrees/shirube/t3-d4c5e3ec/output/verification/c01-baseline-index-20261023.md"
       ],
-      "blocker": "No bloqueo externo: queda evitar reconstrucción de catálogo fuente en CLI; API focal ya integrada, índice baseline verificado en implementación."
+      "blocker": null
     },
     {
       "id": "C02",
@@ -131,8 +135,8 @@
         "C00",
         "C01"
       ],
-      "status": "pending",
-      "owner": null,
+      "status": "in_progress",
+      "owner": "Sol 6.1",
       "ownership": "Esquemas, generación, evaluación, densidad y evidencia",
       "acceptanceIds": [
         "A01",
@@ -171,16 +175,20 @@
       "dependsOn": [
         "C01"
       ],
-      "status": "pending",
-      "owner": null,
+      "status": "in_progress",
+      "owner": "Sol 6.1",
       "ownership": "Worker, D1, R2, identidad y despliegue preparado",
       "acceptanceIds": [
         "A08",
         "A14"
       ],
-      "taskIds": [],
+      "taskIds": [
+        "node:delegated-task:command%3Amcp%3A5c516a54-584f-41e9-86f2-0ca49b691eac%3Adelegate-task%3Ashirube-c04-cloudflare-account-setup-20261023"
+      ],
       "commits": [],
-      "evidence": [],
+      "evidence": [
+        "output/verification/c04-access-app-attempt.json"
+      ],
       "blocker": null
     },
     {
@@ -652,6 +660,23 @@
       "commits": [],
       "evidence": [],
       "blocker": null
+    }
+  ],
+  "delegations": [
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A5c516a54-584f-41e9-86f2-0ca49b691eac%3Adelegate-task%3Ashirube-c01-baseline-index-20261023",
+      "deliverable": "C01",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "fdcc2d5",
+      "owner": "Luna: scripts CLI + helper/generador índice baseline; Sol posee derivado/global/package/docs",
+      "status": "completed",
+      "commit": "573dfca",
+      "integratedCommit": "ff7c082"
     }
   ]
 }

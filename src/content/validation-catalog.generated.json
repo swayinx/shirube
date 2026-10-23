@@ -1,0 +1,2817 @@
+{
+  "schema": 1,
+  "inputHashes": {
+    "scripts/generate-validation-catalog.mjs": "4b80e37608d498a5977ee88e89b12863737fff4c789fc397a62d013d1af3c12f",
+    "scripts/lib/content-validation-catalog.mjs": "ced66ba9d2461f6056f17b8574b9ad90555f2534a21e5d0c1c48de836d1ab06f",
+    "src/course/audio-voice-catalog.json": "0930351a55e29d2b4c319348a98bdfb91a33d8605c73cac118f1c555563d39da",
+    "src/course/catalog-order.json": "78417d6c29334ce5eeb2a788a1320d5b69940ad59cf5acd223f7da2d9d1a5721",
+    "src/course/catalog-order.ts": "f3b16cd2d53bb6335519fb2a969fc55d06911a6ab9c306aa67df463d6019d0a5",
+    "src/course/catalog-runtime.ts": "8fb6b2125a5436fb17615b7587b929fea3ab36606d6cdbf625c0ee0aa4173941",
+    "src/course/catalog-sources.json": "fded9b4b06febfa10f05fe327d5d8d08cfa88dd18a8d2ee4de87d435462d612b",
+    "src/course/catalog.ts": "6a04a851ff7fdf33d7c038e520978622bcf53e3c05e48513bfde93898e6c084b",
+    "src/course/content-batches.generated.json": "dd88c6e2bf0fe6ffe89dfb4e0cdf54f85549354baa3c2788054322a6aa8d1995",
+    "src/course/course-batch-adapter.ts": "f0186ad69a943f560ea50fa1c1328072bb3b8d4596d4f33ff827d731466eb315",
+    "src/course/course-shards.ts": "a9376794b70698bea6619ed616a1185c271d00fac7d812f37d28dd98c2ecdf65",
+    "src/course/cover-plan.json": "af8fa332cb31134c48b4a4125c1c98b67d1a0e23ed80c69659ce8870f2970a5c",
+    "src/course/eligibility.ts": "a19ab8921d0609b8723589f735d5c312eead3013b39a8e116456befc53be6d62",
+    "src/course/evidence.ts": "82d9799a42c2ace3792ac997b5abf67a3edb07198d147d6947cd7143e9b5c8da",
+    "src/course/f07-batch.json": "a9abbd5c40f08d05773f953844d3500cf65780ab81d737921164fad42a34df3e",
+    "src/course/f07-batch.runtime.json": "8bcbe7b54d5b7a684fe2a9410f3a88e501e470e6e3b6fa2f89d80a7e9cd8c770",
+    "src/course/f07-batch.teaching.json": "535e536e6bf78831ec10bd8c90d3148589e2b033ba447d0eb85fa695ce9cd0fd",
+    "src/course/f07-batch.ts": "bcceb4bfb4f756a32c025fe3e89338e8fc523449cc7ee5c4879c1a5f5ccdeba1",
+    "src/course/f07-teaching.ts": "5f513cba206731ee1b5d0dbdf4c604af31ea35993139d6e5e244ae62f97d23e5",
+    "src/course/f12-catalog-metadata.json": "68f2c09eb4cee4dcfc39e8fc8bf27759ae2f3ea5cdc4218656bc81778f09d997",
+    "src/course/f12-particles-batch.json": "e4ef50bc157a81fee450fad9a3e9b4715d09373f41e79ac7806265fc1638cc4b",
+    "src/course/f12-particles-batch.runtime.json": "e82e0c313ee1cfb1dafa02b60de585fd95aecdc291df45f308be1ad5690c97c0",
+    "src/course/f12-particles-batch.teaching.json": "8e4477902561f6c503a381d0f55c3266a5fd4060241cf4b9bd8279e4eea322fc",
+    "src/course/f12-particles-batch.ts": "15c4f2fa686db4040126b395466c2a7604bb95d0ce63b5b11b22b1f6d9b87574",
+    "src/course/f12-particles-teaching.ts": "3b0ef87341f8c8e3f8543eccc83e4b2c710485b66f400771aff4ee4321a9ae81",
+    "src/course/fundamentals-batch.json": "f2b44b5a0f4e7c2bb2c6104c7147cb098412f9b88b0d9a5b66a585ec23caa186",
+    "src/course/fundamentals-batch.runtime.json": "a5300e137cab2e5b4ccaaed7fe33716aaeb365cb4bd3a640c2d367b900c513c3",
+    "src/course/fundamentals-batch.teaching.json": "94665ecd0172129267434e36574efba8e14d332d7b0cbbb6c0de5e0ada9b5c77",
+    "src/course/fundamentals-batch.ts": "0745c1dda59d318a0ef64f02b84c9401c077314e83e9f6488364848e02b38ada",
+    "src/course/fundamentals-teaching.ts": "7e8ae651d44e4d51d30245a18266849d9f568dd05344d2ffa8e724a85ff794ba",
+    "src/course/kana-extension-teaching.ts": "c786d9d3b37ca2a4cabd179eb48db70d01b7da6e718acd07ec33a24a4b2b652b",
+    "src/course/kana-extension.json": "f24eecaeafb32c33cf1bc1334078413f865dc7caf60c5867b16a408552344d40",
+    "src/course/kana-extension.runtime.json": "20b8770b14553ebd1a50952ca55c7132f04b62607ff39216a8d00489a3157cc7",
+    "src/course/kana-extension.teaching.json": "94d1c568a70ac0973b546b4d829b4a2183a47ba24df95f545926bfb2fb05b914",
+    "src/course/kana-extension.ts": "293578c20d127fae18e9d3b86059bf8ce127440a6f30fe461a553a051b97d244",
+    "src/course/labels.ts": "6b643b1afdc6b584b71712026467d74fe8e83137eddac572bf336eadf1406f5b",
+    "src/course/learning-report.ts": "c25a7e636a09e6bd4f3dbeccb374e63242ce55870fb7ee5434725df3f86ed834",
+    "src/course/lesson-payload-contract.ts": "3123040069c87aee5aa6befb2d53b7b8f233d1f226e281b03815ec2bf6a70b19",
+    "src/course/location.ts": "5b07829e00cbf3b3eab607a72b03567800ce8ebc9c46de4177f28305e8a83b32",
+    "src/course/media-catalog.json": "7627b62f9ea79fe74f41e18efc64d99c0f9070aa43fe02a5b1799876951c0b10",
+    "src/course/media-runtime.json": "36ccd4eb62ba042e68fc41a57c1789525105ea3cfd4b9d340272db2faa9a08e2",
+    "src/course/media.ts": "3bb896286aeaa672badd87ef82a237ca076da72fd35cb858dbd54c8b16db24ef",
+    "src/course/n2-register-inference-batch.json": "940e863a5bb8636ee73df44328f1a06a0560a827bfb937ce7bbf55bf2a24fad1",
+    "src/course/n4-catalog-metadata.json": "0c7f98cb30da4edd12aa44b9610af90e3e12ff9fc0d2f5af6d91e3cef224edba",
+    "src/course/n4-short-forms-batch.json": "0acefa730547fb51463a36f1dfde896f9bf15c6ee8d086a2ed8e56cd8afc4c20",
+    "src/course/n4-short-forms-batch.ts": "e3198cc77bfad9323438fe073aba5e1528d01e4b79ad718367f8c45b0182a608",
+    "src/course/n4-short-forms-teaching.ts": "519a863db2d3d7a90591267b090f78e9000f9d2d926ba6fa4a2e9a21bbbb39e7",
+    "src/course/n5-communication-batch.json": "d018f42dd7db8bd27184d7b57fbd2ec9b2cf4501830fb0c59ce40c0f9e16d088",
+    "src/course/n5-communication-batch.runtime.json": "98d04b487371094458185b372a2ee6db6a77ef7380c88a6bd8eea1f3839df1c1",
+    "src/course/n5-communication-batch.teaching.json": "01b43697da4f7dff5a2a1d8053ba7d3c2056adb895db57ea62f891a3f4b07580",
+    "src/course/n5-communication-batch.ts": "d00c31383c29f4cb7a1091bc9c2df9f0e2d5dec1e596577277b8bcbf8c58610f",
+    "src/course/n5-communication-sources.runtime.json": "79be236efff3035488a96cfe45ff2d60d97cf4b65a3fa4d8c9138a4aa67284e1",
+    "src/course/n5-communication-teaching.ts": "a5f7565c350b8d86317d1d60c526a3106f7f077e25560c8ffa5c48f8e4679bed",
+    "src/course/n5-content.runtime.json": "60c627e7db1e69d778c91eab67689d30c1ce858cce94df71f6f5b92b2e8c8501",
+    "src/course/n5-counters-batch.json": "dfc4a0f243b757a111bb4fc2d8a55a8a834a018afb5e3f195878a0cff93afa97",
+    "src/course/n5-inflections-batch.json": "e90f8eae3501423b16fd0f9efd988408a05a2b4bc5e86dde731769843246b892",
+    "src/course/n5-inflections-runtime.ts": "e500ffce7b073b2c9907920810a6f18ec62a0900a980dc834c31d6ffd6f9c64b",
+    "src/course/n5-journeys-action-place-batch.json": "50e0afdc90ea27605d02ace6b49379728dac86c06d391cec2fb0953ba6e19cae",
+    "src/course/n5-nominal-batch.json": "8f6aa82ec4613616dd4343acaa3fc9c8d08002279f4a2c58e19467fc56cfc3d9",
+    "src/course/n5-nominal-batch.runtime.json": "99333856763dae88e3e5f7ab35f2f73af70537be614e55218f72e868a8f914bd",
+    "src/course/n5-nominal-batch.teaching.json": "10d75d633e8f46321828af0f61b915e8a2e797e967452633824945ccd0aac0db",
+    "src/course/n5-nominal-batch.ts": "7190192f632be03dd8db3c9e95c18a31acc0a50b8f594e4b91a4995cdbc7a3c1",
+    "src/course/n5-nominal-teaching.ts": "98858fb23111539a267cdb4e46f981018857af7d2934f098619c035e672bca8d",
+    "src/course/n5-numbers-prices-batch.json": "5b8e33e424431f1ce1f0030a474761ef4b46b380e1f8c4be10262950eabcf952",
+    "src/course/n5-small-batches.ts": "c92d05691ccd168ae15b5914686ea56f27d56053ef996dff27ae26c4d72ce75b",
+    "src/course/n5-small-catalog-metadata.json": "677a372c8dcd6501ee23fd14d1913e8c32ec76b176d8965bfd3a4da23bf0a7dd",
+    "src/course/n5-time-agenda-batch.json": "b11993e2f1120916b65bee085e5e9898bb83f1e62fb9d4a3b5e7c1dc61a63939",
+    "src/course/n5-verb-bridge-batch.json": "20f9cc25cee4cff631a1cecce1b7908bcc8799928968a14dac2d50185638fa0a",
+    "src/course/n5-verb-bridge-runtime.ts": "9bc45e83e3bf59c2ff7aadc9464ca5552cb9dafac0d23fe6739bd19597fe58f4",
+    "src/course/n5-verb-teaching.ts": "e10c7cad3606c57eafcebe73197cf7854fcfbe61d32b832c85eb8cce0858e943",
+    "src/course/overview.ts": "e92290b4d0d611153c2e2067c9a6046962af5eb0053d05cbe73d6123453d1efa",
+    "src/course/response-contract.ts": "bbab54173c55808d2f15e45614ff827550ee96c2803eaca7237407bee2aa6ab3",
+    "src/course/response-instructions.json": "c13438757abab4884d0def71da8744070c491595c066dc38105574f22dec48c5",
+    "src/course/review-catalog.ts": "cc743b31c661a8990094f617ce0a93a622cedc75fdc05e4978e86a30c539cfb3",
+    "src/course/review-policy.json": "56b61cfa886655c2b583345d8bac0e16341a74ecd3d21bc83cf27eed60e34c38",
+    "src/course/reviews.ts": "1b50054f6d23705f7fd21820966a8fec083874408a298bb28d4b8cea3adef68c",
+    "src/course/route.ts": "8bee0699810b03c82fbe3436f4a4918659813bd69151f32311b7b8ccebdff19d",
+    "src/course/selection-policy.json": "c460e769ec95ac2df1d66e893b3c9302485cb4487e9fff39a17c7d00745aa297",
+    "src/course/session.ts": "c8f46be59d38fec13990cc40c2568ecf11d049431dfe0929739c1a3c7bb70513",
+    "src/course/syllabus-art-catalog.json": "eceb9040036071fb2d229c7e261bbe326d83d9e89ae4950091d895bd7716b74a",
+    "src/course/teaching-index.generated.json": "c050c8fdd6e5749fddd866a4d5a03254472ddd5a145e271dd74f106fc6e252bf",
+    "src/course/teaching-index.ts": "277847d8456955faea34e5862a51e1f26516bd7e43bfed255c40ebb173d7f732",
+    "src/course/teaching.ts": "41a9aeab1dfc6acdc22847ba745a0e527bc401bf527feb2ac18f7c6aa6175ee5",
+    "src/course/texts-runtime.generated.json": "3a93b825581b32f4c3d5135ed857960e3e18aeffbf3a2f09fa140166a18ec865",
+    "src/course/texts.ts": "026ea66cd211043f981daba57c8ad14f7a8b0cc27ca981e7a339c1d7c9a6ad4f",
+    "src/course/unit-requirements.runtime.json": "9e038e25c6512dbc1a6859d2d4b16690ae083f6ddd8455c640119057524a0785",
+    "src/course/yoon-batch.json": "726ad307f67e0178522adea5af2920e1f17e05f3c944e27d518a13c8fde08a01",
+    "src/course/yoon-batch.runtime.json": "58ec40fd2ebbe20025c4f029a355ca37618dd4ebaffc56e6f23cb849ce85013b",
+    "src/course/yoon-batch.teaching.json": "90adce5e642cfe08e1379f88ac116566caedf8e21a944bd234fa34a4d0738fed",
+    "src/course/yoon-batch.ts": "03ceb013afeb46508973ab674447eef173a49e381c88aa7d89354a172affdc70",
+    "src/course/yoon-teaching.ts": "c5c9d6050d6746f000db782bd0b8357dd1d4d46f283a7a03e12e4e886ef5ea97",
+    "src/generated/curriculum-index.json": "abd7b18b87cd86a1cf94268e6097f282fd232d4f6994cb36814928b57961bab6"
+  },
+  "catalog": {
+    "items": [
+      {
+        "id": "kana.a",
+        "form": "あ",
+        "reading": "a"
+      },
+      {
+        "id": "kana.i",
+        "form": "い",
+        "reading": "i"
+      },
+      {
+        "id": "kana.u",
+        "form": "う",
+        "reading": "u"
+      },
+      {
+        "id": "kana.e",
+        "form": "え",
+        "reading": "e"
+      },
+      {
+        "id": "kana.o",
+        "form": "お",
+        "reading": "o"
+      },
+      {
+        "id": "kana.ka",
+        "form": "か",
+        "reading": "ka"
+      },
+      {
+        "id": "kana.ki",
+        "form": "き",
+        "reading": "ki"
+      },
+      {
+        "id": "kana.ku",
+        "form": "く",
+        "reading": "ku"
+      },
+      {
+        "id": "kana.ke",
+        "form": "け",
+        "reading": "ke"
+      },
+      {
+        "id": "kana.ko",
+        "form": "こ",
+        "reading": "ko"
+      },
+      {
+        "id": "word.ie",
+        "form": "いえ",
+        "reading": "ie"
+      },
+      {
+        "id": "word.ao",
+        "form": "あお",
+        "reading": "ao"
+      },
+      {
+        "id": "word.ai",
+        "form": "あい",
+        "reading": "ai"
+      },
+      {
+        "id": "word.kao",
+        "form": "かお",
+        "reading": "kao"
+      },
+      {
+        "id": "word.koe",
+        "form": "こえ",
+        "reading": "koe"
+      },
+      {
+        "id": "word.ike",
+        "form": "いけ",
+        "reading": "ike"
+      },
+      {
+        "id": "kana.sa",
+        "form": "さ",
+        "reading": "sa"
+      },
+      {
+        "id": "kana.shi",
+        "form": "し",
+        "reading": "shi"
+      },
+      {
+        "id": "kana.su",
+        "form": "す",
+        "reading": "su"
+      },
+      {
+        "id": "kana.se",
+        "form": "せ",
+        "reading": "se"
+      },
+      {
+        "id": "kana.so",
+        "form": "そ",
+        "reading": "so"
+      },
+      {
+        "id": "word.sushi",
+        "form": "すし",
+        "reading": "sushi"
+      },
+      {
+        "id": "kana.ta",
+        "form": "た",
+        "reading": "ta"
+      },
+      {
+        "id": "kana.chi",
+        "form": "ち",
+        "reading": "chi"
+      },
+      {
+        "id": "kana.tsu",
+        "form": "つ",
+        "reading": "tsu"
+      },
+      {
+        "id": "kana.te",
+        "form": "て",
+        "reading": "te"
+      },
+      {
+        "id": "kana.to",
+        "form": "と",
+        "reading": "to"
+      },
+      {
+        "id": "word.tsuki",
+        "form": "つき",
+        "reading": "tsuki"
+      },
+      {
+        "id": "kana.na",
+        "form": "な",
+        "reading": "na"
+      },
+      {
+        "id": "kana.ni",
+        "form": "に",
+        "reading": "ni"
+      },
+      {
+        "id": "kana.nu",
+        "form": "ぬ",
+        "reading": "nu"
+      },
+      {
+        "id": "kana.ne",
+        "form": "ね",
+        "reading": "ne"
+      },
+      {
+        "id": "kana.no",
+        "form": "の",
+        "reading": "no"
+      },
+      {
+        "id": "word.neko",
+        "form": "ねこ",
+        "reading": "neko"
+      },
+      {
+        "id": "word.inu",
+        "form": "いぬ",
+        "reading": "inu"
+      },
+      {
+        "id": "kana.ha",
+        "form": "は",
+        "reading": "ha"
+      },
+      {
+        "id": "kana.hi",
+        "form": "ひ",
+        "reading": "hi"
+      },
+      {
+        "id": "kana.fu",
+        "form": "ふ",
+        "reading": "fu"
+      },
+      {
+        "id": "kana.he",
+        "form": "へ",
+        "reading": "he"
+      },
+      {
+        "id": "kana.ho",
+        "form": "ほ",
+        "reading": "ho"
+      },
+      {
+        "id": "word.fune",
+        "form": "ふね",
+        "reading": "fune"
+      },
+      {
+        "id": "kana.ma",
+        "form": "ま",
+        "reading": "ma"
+      },
+      {
+        "id": "kana.mi",
+        "form": "み",
+        "reading": "mi"
+      },
+      {
+        "id": "kana.mu",
+        "form": "む",
+        "reading": "mu"
+      },
+      {
+        "id": "kana.me",
+        "form": "め",
+        "reading": "me"
+      },
+      {
+        "id": "kana.mo",
+        "form": "も",
+        "reading": "mo"
+      },
+      {
+        "id": "word.mushi",
+        "form": "むし",
+        "reading": "mushi"
+      },
+      {
+        "id": "word.mimi",
+        "form": "みみ",
+        "reading": "mimi"
+      },
+      {
+        "id": "kana.ya",
+        "form": "や",
+        "reading": "ya"
+      },
+      {
+        "id": "kana.yu",
+        "form": "ゆ",
+        "reading": "yu"
+      },
+      {
+        "id": "kana.yo",
+        "form": "よ",
+        "reading": "yo"
+      },
+      {
+        "id": "word.yama",
+        "form": "やま",
+        "reading": "yama"
+      },
+      {
+        "id": "kana.ra",
+        "form": "ら",
+        "reading": "ra"
+      },
+      {
+        "id": "kana.ri",
+        "form": "り",
+        "reading": "ri"
+      },
+      {
+        "id": "kana.ru",
+        "form": "る",
+        "reading": "ru"
+      },
+      {
+        "id": "kana.re",
+        "form": "れ",
+        "reading": "re"
+      },
+      {
+        "id": "kana.ro",
+        "form": "ろ",
+        "reading": "ro"
+      },
+      {
+        "id": "word.risu",
+        "form": "りす",
+        "reading": "risu"
+      },
+      {
+        "id": "kana.wa",
+        "form": "わ",
+        "reading": "wa"
+      },
+      {
+        "id": "kana.wo",
+        "form": "を",
+        "reading": "wo"
+      },
+      {
+        "id": "kana.n",
+        "form": "ん",
+        "reading": "n"
+      },
+      {
+        "id": "word.watashi",
+        "form": "わたし",
+        "reading": "watashi"
+      },
+      {
+        "id": "kana.katakana.a",
+        "form": "ア",
+        "reading": "a"
+      },
+      {
+        "id": "kana.katakana.i",
+        "form": "イ",
+        "reading": "i"
+      },
+      {
+        "id": "kana.katakana.u",
+        "form": "ウ",
+        "reading": "u"
+      },
+      {
+        "id": "kana.katakana.e",
+        "form": "エ",
+        "reading": "e"
+      },
+      {
+        "id": "kana.katakana.o",
+        "form": "オ",
+        "reading": "o"
+      },
+      {
+        "id": "kana.katakana.ka",
+        "form": "カ",
+        "reading": "ka"
+      },
+      {
+        "id": "kana.katakana.ki",
+        "form": "キ",
+        "reading": "ki"
+      },
+      {
+        "id": "kana.katakana.ku",
+        "form": "ク",
+        "reading": "ku"
+      },
+      {
+        "id": "kana.katakana.ke",
+        "form": "ケ",
+        "reading": "ke"
+      },
+      {
+        "id": "kana.katakana.ko",
+        "form": "コ",
+        "reading": "ko"
+      },
+      {
+        "id": "kana.katakana.sa",
+        "form": "サ",
+        "reading": "sa"
+      },
+      {
+        "id": "kana.katakana.shi",
+        "form": "シ",
+        "reading": "shi"
+      },
+      {
+        "id": "kana.katakana.su",
+        "form": "ス",
+        "reading": "su"
+      },
+      {
+        "id": "kana.katakana.se",
+        "form": "セ",
+        "reading": "se"
+      },
+      {
+        "id": "kana.katakana.so",
+        "form": "ソ",
+        "reading": "so"
+      },
+      {
+        "id": "kana.katakana.ta",
+        "form": "タ",
+        "reading": "ta"
+      },
+      {
+        "id": "kana.katakana.chi",
+        "form": "チ",
+        "reading": "chi"
+      },
+      {
+        "id": "kana.katakana.tsu",
+        "form": "ツ",
+        "reading": "tsu"
+      },
+      {
+        "id": "kana.katakana.te",
+        "form": "テ",
+        "reading": "te"
+      },
+      {
+        "id": "kana.katakana.to",
+        "form": "ト",
+        "reading": "to"
+      },
+      {
+        "id": "kana.katakana.na",
+        "form": "ナ",
+        "reading": "na"
+      },
+      {
+        "id": "kana.katakana.ni",
+        "form": "ニ",
+        "reading": "ni"
+      },
+      {
+        "id": "kana.katakana.nu",
+        "form": "ヌ",
+        "reading": "nu"
+      },
+      {
+        "id": "kana.katakana.ne",
+        "form": "ネ",
+        "reading": "ne"
+      },
+      {
+        "id": "kana.katakana.no",
+        "form": "ノ",
+        "reading": "no"
+      },
+      {
+        "id": "kana.katakana.ha",
+        "form": "ハ",
+        "reading": "ha"
+      },
+      {
+        "id": "kana.katakana.hi",
+        "form": "ヒ",
+        "reading": "hi"
+      },
+      {
+        "id": "kana.katakana.fu",
+        "form": "フ",
+        "reading": "fu"
+      },
+      {
+        "id": "kana.katakana.he",
+        "form": "ヘ",
+        "reading": "he"
+      },
+      {
+        "id": "kana.katakana.ho",
+        "form": "ホ",
+        "reading": "ho"
+      },
+      {
+        "id": "kana.katakana.ma",
+        "form": "マ",
+        "reading": "ma"
+      },
+      {
+        "id": "kana.katakana.mi",
+        "form": "ミ",
+        "reading": "mi"
+      },
+      {
+        "id": "kana.katakana.mu",
+        "form": "ム",
+        "reading": "mu"
+      },
+      {
+        "id": "kana.katakana.me",
+        "form": "メ",
+        "reading": "me"
+      },
+      {
+        "id": "kana.katakana.mo",
+        "form": "モ",
+        "reading": "mo"
+      },
+      {
+        "id": "kana.katakana.ya",
+        "form": "ヤ",
+        "reading": "ya"
+      },
+      {
+        "id": "kana.katakana.yu",
+        "form": "ユ",
+        "reading": "yu"
+      },
+      {
+        "id": "kana.katakana.yo",
+        "form": "ヨ",
+        "reading": "yo"
+      },
+      {
+        "id": "kana.katakana.ra",
+        "form": "ラ",
+        "reading": "ra"
+      },
+      {
+        "id": "kana.katakana.ri",
+        "form": "リ",
+        "reading": "ri"
+      },
+      {
+        "id": "kana.katakana.ru",
+        "form": "ル",
+        "reading": "ru"
+      },
+      {
+        "id": "kana.katakana.re",
+        "form": "レ",
+        "reading": "re"
+      },
+      {
+        "id": "kana.katakana.ro",
+        "form": "ロ",
+        "reading": "ro"
+      },
+      {
+        "id": "kana.katakana.wa",
+        "form": "ワ",
+        "reading": "wa"
+      },
+      {
+        "id": "kana.katakana.wo",
+        "form": "ヲ",
+        "reading": "wo"
+      },
+      {
+        "id": "kana.katakana.n",
+        "form": "ン",
+        "reading": "n"
+      },
+      {
+        "id": "kana.ga",
+        "form": "が",
+        "reading": "ga"
+      },
+      {
+        "id": "kana.gi",
+        "form": "ぎ",
+        "reading": "gi"
+      },
+      {
+        "id": "kana.gu",
+        "form": "ぐ",
+        "reading": "gu"
+      },
+      {
+        "id": "kana.ge",
+        "form": "げ",
+        "reading": "ge"
+      },
+      {
+        "id": "kana.go",
+        "form": "ご",
+        "reading": "go"
+      },
+      {
+        "id": "kana.za",
+        "form": "ざ",
+        "reading": "za"
+      },
+      {
+        "id": "kana.ji",
+        "form": "じ",
+        "reading": "ji"
+      },
+      {
+        "id": "kana.zu",
+        "form": "ず",
+        "reading": "zu"
+      },
+      {
+        "id": "kana.ze",
+        "form": "ぜ",
+        "reading": "ze"
+      },
+      {
+        "id": "kana.zo",
+        "form": "ぞ",
+        "reading": "zo"
+      },
+      {
+        "id": "kana.da",
+        "form": "だ",
+        "reading": "da"
+      },
+      {
+        "id": "kana.di",
+        "form": "ぢ",
+        "reading": "ji"
+      },
+      {
+        "id": "kana.du",
+        "form": "づ",
+        "reading": "zu"
+      },
+      {
+        "id": "kana.de",
+        "form": "で",
+        "reading": "de"
+      },
+      {
+        "id": "kana.do",
+        "form": "ど",
+        "reading": "do"
+      },
+      {
+        "id": "kana.ba",
+        "form": "ば",
+        "reading": "ba"
+      },
+      {
+        "id": "kana.bi",
+        "form": "び",
+        "reading": "bi"
+      },
+      {
+        "id": "kana.bu",
+        "form": "ぶ",
+        "reading": "bu"
+      },
+      {
+        "id": "kana.be",
+        "form": "べ",
+        "reading": "be"
+      },
+      {
+        "id": "kana.bo",
+        "form": "ぼ",
+        "reading": "bo"
+      },
+      {
+        "id": "kana.pa",
+        "form": "ぱ",
+        "reading": "pa"
+      },
+      {
+        "id": "kana.pi",
+        "form": "ぴ",
+        "reading": "pi"
+      },
+      {
+        "id": "kana.pu",
+        "form": "ぷ",
+        "reading": "pu"
+      },
+      {
+        "id": "kana.pe",
+        "form": "ぺ",
+        "reading": "pe"
+      },
+      {
+        "id": "kana.po",
+        "form": "ぽ",
+        "reading": "po"
+      },
+      {
+        "id": "word.katakana.test",
+        "form": "テスト",
+        "reading": "tesuto"
+      },
+      {
+        "id": "word.katakana.nekutai",
+        "form": "ネクタイ",
+        "reading": "nekutai"
+      },
+      {
+        "id": "word.katakana.memo",
+        "form": "メモ",
+        "reading": "memo"
+      },
+      {
+        "id": "word.katakana.maiku",
+        "form": "マイク",
+        "reading": "maiku"
+      },
+      {
+        "id": "word.katakana.hamu",
+        "form": "ハム",
+        "reading": "hamu"
+      },
+      {
+        "id": "word.katakana.kamera",
+        "form": "カメラ",
+        "reading": "kamera"
+      },
+      {
+        "id": "word.katakana.hoteru",
+        "form": "ホテル",
+        "reading": "hoteru"
+      },
+      {
+        "id": "word.katakana.sofuto",
+        "form": "ソフト",
+        "reading": "sofuto"
+      },
+      {
+        "id": "word.katakana.amerika",
+        "form": "アメリカ",
+        "reading": "amerika"
+      },
+      {
+        "id": "word.kagi",
+        "form": "かぎ",
+        "reading": "kagi"
+      },
+      {
+        "id": "word.mizu",
+        "form": "みず",
+        "reading": "mizu"
+      },
+      {
+        "id": "word.kaze",
+        "form": "かぜ",
+        "reading": "kaze"
+      },
+      {
+        "id": "word.karada",
+        "form": "からだ",
+        "reading": "karada"
+      },
+      {
+        "id": "word.ude",
+        "form": "うで",
+        "reading": "ude"
+      },
+      {
+        "id": "word.kabe",
+        "form": "かべ",
+        "reading": "kabe"
+      },
+      {
+        "id": "word.hebi",
+        "form": "へび",
+        "reading": "hebi"
+      },
+      {
+        "id": "kana.kya",
+        "form": "きゃ",
+        "reading": "kya"
+      },
+      {
+        "id": "kana.kyu",
+        "form": "きゅ",
+        "reading": "kyu"
+      },
+      {
+        "id": "kana.kyo",
+        "form": "きょ",
+        "reading": "kyo"
+      },
+      {
+        "id": "kana.gya",
+        "form": "ぎゃ",
+        "reading": "gya"
+      },
+      {
+        "id": "kana.gyu",
+        "form": "ぎゅ",
+        "reading": "gyu"
+      },
+      {
+        "id": "kana.gyo",
+        "form": "ぎょ",
+        "reading": "gyo"
+      },
+      {
+        "id": "kana.sha",
+        "form": "しゃ",
+        "reading": "sha"
+      },
+      {
+        "id": "kana.shu",
+        "form": "しゅ",
+        "reading": "shu"
+      },
+      {
+        "id": "kana.sho",
+        "form": "しょ",
+        "reading": "sho"
+      },
+      {
+        "id": "kana.ja",
+        "form": "じゃ",
+        "reading": "ja"
+      },
+      {
+        "id": "kana.ju",
+        "form": "じゅ",
+        "reading": "ju"
+      },
+      {
+        "id": "kana.jo",
+        "form": "じょ",
+        "reading": "jo"
+      },
+      {
+        "id": "kana.cha",
+        "form": "ちゃ",
+        "reading": "cha"
+      },
+      {
+        "id": "kana.chu",
+        "form": "ちゅ",
+        "reading": "chu"
+      },
+      {
+        "id": "kana.cho",
+        "form": "ちょ",
+        "reading": "cho"
+      },
+      {
+        "id": "kana.nya",
+        "form": "にゃ",
+        "reading": "nya"
+      },
+      {
+        "id": "kana.nyu",
+        "form": "にゅ",
+        "reading": "nyu"
+      },
+      {
+        "id": "kana.nyo",
+        "form": "にょ",
+        "reading": "nyo"
+      },
+      {
+        "id": "kana.hya",
+        "form": "ひゃ",
+        "reading": "hya"
+      },
+      {
+        "id": "kana.hyu",
+        "form": "ひゅ",
+        "reading": "hyu"
+      },
+      {
+        "id": "kana.hyo",
+        "form": "ひょ",
+        "reading": "hyo"
+      },
+      {
+        "id": "kana.bya",
+        "form": "びゃ",
+        "reading": "bya"
+      },
+      {
+        "id": "kana.byu",
+        "form": "びゅ",
+        "reading": "byu"
+      },
+      {
+        "id": "kana.byo",
+        "form": "びょ",
+        "reading": "byo"
+      },
+      {
+        "id": "kana.pya",
+        "form": "ぴゃ",
+        "reading": "pya"
+      },
+      {
+        "id": "kana.pyu",
+        "form": "ぴゅ",
+        "reading": "pyu"
+      },
+      {
+        "id": "kana.pyo",
+        "form": "ぴょ",
+        "reading": "pyo"
+      },
+      {
+        "id": "kana.mya",
+        "form": "みゃ",
+        "reading": "mya"
+      },
+      {
+        "id": "kana.myu",
+        "form": "みゅ",
+        "reading": "myu"
+      },
+      {
+        "id": "kana.myo",
+        "form": "みょ",
+        "reading": "myo"
+      },
+      {
+        "id": "kana.rya",
+        "form": "りゃ",
+        "reading": "rya"
+      },
+      {
+        "id": "kana.ryu",
+        "form": "りゅ",
+        "reading": "ryu"
+      },
+      {
+        "id": "kana.ryo",
+        "form": "りょ",
+        "reading": "ryo"
+      },
+      {
+        "id": "word.shashin",
+        "form": "しゃしん",
+        "reading": "shashin"
+      },
+      {
+        "id": "word.shumi",
+        "form": "しゅみ",
+        "reading": "shumi"
+      },
+      {
+        "id": "word.n5.gakusei",
+        "form": "がくせい",
+        "reading": "gakusei"
+      },
+      {
+        "id": "word.n5.kaishain",
+        "form": "かいしゃいん",
+        "reading": "kaishain"
+      },
+      {
+        "id": "word.n5.sensei",
+        "form": "せんせい",
+        "reading": "sensei"
+      },
+      {
+        "id": "pattern.n5.self-gakusei",
+        "form": "わたしはがくせいです",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.self-kaishain",
+        "form": "わたしはかいしゃいんです",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.negative-gakusei",
+        "form": "わたしはがくせいじゃありません",
+        "forms": [
+          "わたしはがくせいではありません"
+        ],
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.negative-kaishain",
+        "form": "わたしはかいしゃいんじゃありません",
+        "forms": [
+          "わたしはかいしゃいんではありません"
+        ],
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.question-gakusei",
+        "form": "がくせいですか",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.question-kaishain",
+        "form": "かいしゃいんですか",
+        "reading": ""
+      },
+      {
+        "id": "word.f07.kitte",
+        "form": "きって",
+        "reading": ""
+      },
+      {
+        "id": "word.f07.kippu",
+        "form": "きっぷ",
+        "reading": ""
+      },
+      {
+        "id": "word.f07.gakkou",
+        "form": "がっこう",
+        "reading": ""
+      },
+      {
+        "id": "word.f07.zasshi",
+        "form": "ざっし",
+        "reading": ""
+      },
+      {
+        "id": "word.f07.oniisan",
+        "form": "おにいさん",
+        "reading": ""
+      },
+      {
+        "id": "word.f07.koukou",
+        "form": "こうこう",
+        "reading": ""
+      },
+      {
+        "id": "word.f07.kohi",
+        "form": "コーヒー",
+        "reading": ""
+      },
+      {
+        "id": "word.f07.hon",
+        "form": "ほん",
+        "reading": ""
+      },
+      {
+        "id": "word.f07.tenpura",
+        "form": "てんぷら",
+        "reading": ""
+      },
+      {
+        "id": "word.f07.shinbun",
+        "form": "しんぶん",
+        "reading": ""
+      },
+      {
+        "id": "word.f07.obasan",
+        "form": "おばさん",
+        "reading": ""
+      },
+      {
+        "id": "word.f07.obaasan",
+        "form": "おばあさん",
+        "reading": ""
+      },
+      {
+        "id": "pattern.f07.sokuon",
+        "form": "っ／ッ",
+        "reading": ""
+      },
+      {
+        "id": "pattern.f07.sokuon-ptk",
+        "form": "っ ante k／t／p",
+        "reading": ""
+      },
+      {
+        "id": "pattern.f07.sokuon-s",
+        "form": "っ ante s",
+        "reading": ""
+      },
+      {
+        "id": "pattern.f07.long-a-i-u",
+        "form": "あ／い／う",
+        "reading": ""
+      },
+      {
+        "id": "pattern.f07.long-e-o",
+        "form": "えい・えー／おう・おー",
+        "reading": "ei / eː · ou / oː"
+      },
+      {
+        "id": "pattern.f07.nasal-context",
+        "form": "ん／ン según el contexto",
+        "reading": ""
+      },
+      {
+        "id": "pattern.f07.obasan-contrast",
+        "form": "おばさん／おばあさん",
+        "reading": ""
+      },
+      {
+        "id": "pattern.f07.tsusmall",
+        "form": "つ／っ",
+        "reading": ""
+      },
+      {
+        "id": "pattern.f07.long-duration",
+        "form": "おばあさん・コーヒー",
+        "reading": ""
+      },
+      {
+        "id": "pattern.f07.long-e",
+        "form": "え＋い／え",
+        "reading": ""
+      },
+      {
+        "id": "pattern.f07.long-o",
+        "form": "お＋う／お",
+        "reading": ""
+      },
+      {
+        "id": "word.n5.namae",
+        "form": "なまえ",
+        "reading": "namae"
+      },
+      {
+        "id": "word.n5.amerika",
+        "form": "アメリカ",
+        "reading": "amerika"
+      },
+      {
+        "id": "word.n5.nihon",
+        "form": "にほん",
+        "reading": "nihon"
+      },
+      {
+        "id": "word.n5.nihonjin",
+        "form": "にほんじん",
+        "reading": "nihonjin"
+      },
+      {
+        "id": "word.n5.nihongo",
+        "form": "にほんご",
+        "reading": "nihongo"
+      },
+      {
+        "id": "word.n5.eigo",
+        "form": "えいご",
+        "reading": "eigo"
+      },
+      {
+        "id": "word.n5.watashi",
+        "form": "わたし",
+        "reading": "watashi"
+      },
+      {
+        "id": "word.n5.kore",
+        "form": "これ",
+        "reading": "kore"
+      },
+      {
+        "id": "word.n5.sore",
+        "form": "それ",
+        "reading": "sore"
+      },
+      {
+        "id": "word.n5.are",
+        "form": "あれ",
+        "reading": "are"
+      },
+      {
+        "id": "word.n5.tomodachi",
+        "form": "ともだち",
+        "reading": "tomodachi"
+      },
+      {
+        "id": "word.n5.dare",
+        "form": "だれ",
+        "reading": "dare"
+      },
+      {
+        "id": "word.n5.donata",
+        "form": "どなた",
+        "reading": "donata"
+      },
+      {
+        "id": "word.n5.nani",
+        "form": "なに",
+        "reading": "nani"
+      },
+      {
+        "id": "word.n5.nan",
+        "form": "なん",
+        "reading": "nan"
+      },
+      {
+        "id": "word.n5.ohayou",
+        "form": "おはようございます",
+        "reading": "ohayou gozaimasu"
+      },
+      {
+        "id": "word.n5.konnichiwa",
+        "form": "こんにちは",
+        "reading": "konnichiwa"
+      },
+      {
+        "id": "word.n5.konbanwa",
+        "form": "こんばんは",
+        "reading": "konbanwa"
+      },
+      {
+        "id": "word.n5.hajimemashite",
+        "form": "はじめまして",
+        "reading": "hajimemashite"
+      },
+      {
+        "id": "word.n5.yoroshiku",
+        "form": "よろしくおねがいします",
+        "reading": "yoroshiku onegaishimasu"
+      },
+      {
+        "id": "word.n5.sayonara",
+        "form": "さようなら",
+        "reading": "sayounara"
+      },
+      {
+        "id": "word.n5.arigatou",
+        "form": "ありがとうございます",
+        "reading": "arigatou gozaimasu"
+      },
+      {
+        "id": "word.n5.sumimasen",
+        "form": "すみません",
+        "reading": "sumimasen"
+      },
+      {
+        "id": "word.n5.gomen",
+        "form": "ごめんなさい",
+        "reading": "gomennasai"
+      },
+      {
+        "id": "word.n5.onegaishimasu",
+        "form": "おねがいします",
+        "reading": "onegaishimasu"
+      },
+      {
+        "id": "word.n5.wakarimashita",
+        "form": "わかりました",
+        "reading": "wakarimashita"
+      },
+      {
+        "id": "pattern.n5.self-name",
+        "form": "わたしはマルシアです",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.origin-america",
+        "form": "アメリカからきました",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.self-nihonjin",
+        "form": "わたしはにほんじんです",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.language-can",
+        "form": "にほんご、できますか",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.language-understand",
+        "form": "えいご、わかりますか",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.language-answer",
+        "form": "はい、すこし",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.kore-hon",
+        "form": "これはほんです",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.sore-hon",
+        "form": "それはほんです",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.are-hon",
+        "form": "あれはほんです",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.omitted-subject",
+        "form": "ともだちです",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.particle-wa",
+        "form": "は／わ",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.who-question",
+        "form": "だれですか",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.who-polite-question",
+        "form": "どなたですか",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.what-question",
+        "form": "これはなんですか",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.nani-activity",
+        "form": "なにをしていますか",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.name-san",
+        "form": "たなかさんです",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.name-sensei",
+        "form": "たなかせんせいです",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.repeat-request",
+        "form": "もういちどおねがいします",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.slow-request",
+        "form": "もうすこしゆっくりいってください",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.understanding-check",
+        "form": "わかりましたか",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.cannot-understand",
+        "form": "わかりません",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.ask-equivalent",
+        "form": "これはにほんごでなんといいますか",
+        "reading": ""
+      },
+      {
+        "id": "pattern.f12.particle-wa",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.f12.particle-e",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.f12.particle-o",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n4sf.nomu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n4sf.taberu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n4sf.iku",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n4sf.suru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5num.cardinal-sanbyaku",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5num.cardinal-compound-2900",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5num.cardinal-transfer-9200",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5num.price-ask-ikura",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5num.price-answer-300yen",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5num.price-answer-2900yen",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5num.quantity-takusan",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5time.clock-half",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5time.point-ni",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5time.calendar-day",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5time.relative-day",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5time.duration-hours",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5time.span-kara-made",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5time.coordination-agree",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5time.coordination-decline",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5journey.object-wo",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5journey.destination-ni",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5journey.spatial-origin-kara",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5journey.spatial-limit-made",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5journey.transport-de",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5journey.action-place-de",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5counter.people.1",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5counter.people.2",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5counter.age.3",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5counter.age.10",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5counter.sheets.2",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5counter.books.2",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5counter.bottles.3",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5counter.apples.2",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5counter.question.ikutsu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5counter.people.irregular.1",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5counter.people.irregular.2",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5counter.units.irregular.1",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5counter.units.irregular.2",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5counter.bottles.irregular.1",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-affirmative.nomu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-affirmative.taberu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-affirmative.iku",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-affirmative.suru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-negative.nomu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-negative.taberu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-negative.iku",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-negative.suru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-past.nomu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-past.taberu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-past.iku",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-past.suru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-past-negative.nomu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-past-negative.taberu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-past-negative.iku",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-past-negative.suru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-dictionary.nomu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-dictionary.taberu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-dictionary.iku",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "pattern.n5.verb-dictionary.suru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.godan-masu.hataraku",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.godan-masu.tsukuru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.godan-masu.nomu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.godan-masu.oyogu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.godan-masu.hanasu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.godan-masu.kau",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.ichidan-masu.miru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.ichidan-masu.taberu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.irregular-masu.suru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.irregular-masu.kuru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.nai.hataraku",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.nai.tsukuru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.nai.nomu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.nai.oyogu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.nai.hanasu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.nai.kau",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.nai.miru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.nai.taberu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.nai.suru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.nai.kuru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.ta.hataraku",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.ta.tsukuru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.ta.nomu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.ta.oyogu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.ta.hanasu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.ta.kau",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.ta.miru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.ta.taberu",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.ta.suru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.ta.kuru",
+        "form": "",
+        "reading": ""
+      },
+      {
+        "id": "form.ta.iku",
+        "form": "",
+        "reading": ""
+      }
+    ],
+    "objectiveIds": [
+      "obj.kana.a.kana-decoding",
+      "obj.kana.i.kana-decoding",
+      "obj.kana.u.kana-decoding",
+      "obj.kana.e.kana-decoding",
+      "obj.kana.o.kana-decoding",
+      "obj.kana.ka.kana-decoding",
+      "obj.kana.ki.kana-decoding",
+      "obj.kana.ku.kana-decoding",
+      "obj.kana.ke.kana-decoding",
+      "obj.kana.ko.kana-decoding",
+      "obj.word.ie.kana-decoding",
+      "obj.word.ie.written-form-production",
+      "obj.word.ie.lexical-meaning-retrieval",
+      "obj.word.ao.kana-decoding",
+      "obj.word.ao.written-form-production",
+      "obj.word.ao.lexical-meaning-retrieval",
+      "obj.word.ai.kana-decoding",
+      "obj.word.ai.written-form-production",
+      "obj.word.ai.lexical-meaning-retrieval",
+      "obj.word.kao.kana-decoding",
+      "obj.word.kao.written-form-production",
+      "obj.word.kao.lexical-meaning-retrieval",
+      "obj.word.koe.kana-decoding",
+      "obj.word.koe.written-form-production",
+      "obj.word.koe.lexical-meaning-retrieval",
+      "obj.word.ike.kana-decoding",
+      "obj.word.ike.written-form-production",
+      "obj.word.ike.lexical-meaning-retrieval",
+      "obj.kana.sa.kana-decoding",
+      "obj.kana.shi.kana-decoding",
+      "obj.kana.su.kana-decoding",
+      "obj.kana.se.kana-decoding",
+      "obj.kana.so.kana-decoding",
+      "obj.word.sushi.kana-decoding",
+      "obj.word.sushi.written-form-production",
+      "obj.word.sushi.lexical-meaning-retrieval",
+      "obj.kana.ta.kana-decoding",
+      "obj.kana.chi.kana-decoding",
+      "obj.kana.tsu.kana-decoding",
+      "obj.kana.te.kana-decoding",
+      "obj.kana.to.kana-decoding",
+      "obj.word.tsuki.kana-decoding",
+      "obj.word.tsuki.written-form-production",
+      "obj.word.tsuki.lexical-meaning-retrieval",
+      "obj.kana.na.kana-decoding",
+      "obj.kana.ni.kana-decoding",
+      "obj.kana.nu.kana-decoding",
+      "obj.kana.ne.kana-decoding",
+      "obj.kana.no.kana-decoding",
+      "obj.word.neko.kana-decoding",
+      "obj.word.neko.written-form-production",
+      "obj.word.neko.lexical-meaning-retrieval",
+      "obj.word.inu.kana-decoding",
+      "obj.word.inu.written-form-production",
+      "obj.word.inu.lexical-meaning-retrieval",
+      "obj.kana.ha.kana-decoding",
+      "obj.kana.hi.kana-decoding",
+      "obj.kana.fu.kana-decoding",
+      "obj.kana.he.kana-decoding",
+      "obj.kana.ho.kana-decoding",
+      "obj.word.fune.kana-decoding",
+      "obj.word.fune.written-form-production",
+      "obj.word.fune.lexical-meaning-retrieval",
+      "obj.kana.ma.kana-decoding",
+      "obj.kana.mi.kana-decoding",
+      "obj.kana.mu.kana-decoding",
+      "obj.kana.me.kana-decoding",
+      "obj.kana.mo.kana-decoding",
+      "obj.word.mushi.kana-decoding",
+      "obj.word.mushi.written-form-production",
+      "obj.word.mushi.lexical-meaning-retrieval",
+      "obj.word.mimi.kana-decoding",
+      "obj.word.mimi.written-form-production",
+      "obj.word.mimi.lexical-meaning-retrieval",
+      "obj.kana.ya.kana-decoding",
+      "obj.kana.yu.kana-decoding",
+      "obj.kana.yo.kana-decoding",
+      "obj.word.yama.kana-decoding",
+      "obj.word.yama.written-form-production",
+      "obj.word.yama.lexical-meaning-retrieval",
+      "obj.kana.ra.kana-decoding",
+      "obj.kana.ri.kana-decoding",
+      "obj.kana.ru.kana-decoding",
+      "obj.kana.re.kana-decoding",
+      "obj.kana.ro.kana-decoding",
+      "obj.word.risu.kana-decoding",
+      "obj.word.risu.written-form-production",
+      "obj.word.risu.lexical-meaning-retrieval",
+      "obj.kana.wa.kana-decoding",
+      "obj.kana.wo.kana-decoding",
+      "obj.kana.n.kana-decoding",
+      "obj.word.watashi.kana-decoding",
+      "obj.word.watashi.written-form-production",
+      "obj.word.watashi.lexical-meaning-retrieval",
+      "obj.kana.katakana.a.kana-decoding",
+      "obj.kana.katakana.i.kana-decoding",
+      "obj.kana.katakana.u.kana-decoding",
+      "obj.kana.katakana.e.kana-decoding",
+      "obj.kana.katakana.o.kana-decoding",
+      "obj.kana.katakana.ka.kana-decoding",
+      "obj.kana.katakana.ki.kana-decoding",
+      "obj.kana.katakana.ku.kana-decoding",
+      "obj.kana.katakana.ke.kana-decoding",
+      "obj.kana.katakana.ko.kana-decoding",
+      "obj.kana.katakana.sa.kana-decoding",
+      "obj.kana.katakana.shi.kana-decoding",
+      "obj.kana.katakana.su.kana-decoding",
+      "obj.kana.katakana.se.kana-decoding",
+      "obj.kana.katakana.so.kana-decoding",
+      "obj.kana.katakana.ta.kana-decoding",
+      "obj.kana.katakana.chi.kana-decoding",
+      "obj.kana.katakana.tsu.kana-decoding",
+      "obj.kana.katakana.te.kana-decoding",
+      "obj.kana.katakana.to.kana-decoding",
+      "obj.kana.katakana.na.kana-decoding",
+      "obj.kana.katakana.ni.kana-decoding",
+      "obj.kana.katakana.nu.kana-decoding",
+      "obj.kana.katakana.ne.kana-decoding",
+      "obj.kana.katakana.no.kana-decoding",
+      "obj.kana.katakana.ha.kana-decoding",
+      "obj.kana.katakana.hi.kana-decoding",
+      "obj.kana.katakana.fu.kana-decoding",
+      "obj.kana.katakana.he.kana-decoding",
+      "obj.kana.katakana.ho.kana-decoding",
+      "obj.kana.katakana.ma.kana-decoding",
+      "obj.kana.katakana.mi.kana-decoding",
+      "obj.kana.katakana.mu.kana-decoding",
+      "obj.kana.katakana.me.kana-decoding",
+      "obj.kana.katakana.mo.kana-decoding",
+      "obj.kana.katakana.ya.kana-decoding",
+      "obj.kana.katakana.yu.kana-decoding",
+      "obj.kana.katakana.yo.kana-decoding",
+      "obj.kana.katakana.ra.kana-decoding",
+      "obj.kana.katakana.ri.kana-decoding",
+      "obj.kana.katakana.ru.kana-decoding",
+      "obj.kana.katakana.re.kana-decoding",
+      "obj.kana.katakana.ro.kana-decoding",
+      "obj.kana.katakana.wa.kana-decoding",
+      "obj.kana.katakana.wo.kana-decoding",
+      "obj.kana.katakana.n.kana-decoding",
+      "obj.kana.ga.kana-decoding",
+      "obj.kana.gi.kana-decoding",
+      "obj.kana.gu.kana-decoding",
+      "obj.kana.ge.kana-decoding",
+      "obj.kana.go.kana-decoding",
+      "obj.kana.za.kana-decoding",
+      "obj.kana.ji.kana-decoding",
+      "obj.kana.zu.kana-decoding",
+      "obj.kana.ze.kana-decoding",
+      "obj.kana.zo.kana-decoding",
+      "obj.kana.da.kana-decoding",
+      "obj.kana.di.kana-decoding",
+      "obj.kana.du.kana-decoding",
+      "obj.kana.de.kana-decoding",
+      "obj.kana.do.kana-decoding",
+      "obj.kana.ba.kana-decoding",
+      "obj.kana.bi.kana-decoding",
+      "obj.kana.bu.kana-decoding",
+      "obj.kana.be.kana-decoding",
+      "obj.kana.bo.kana-decoding",
+      "obj.kana.pa.kana-decoding",
+      "obj.kana.pi.kana-decoding",
+      "obj.kana.pu.kana-decoding",
+      "obj.kana.pe.kana-decoding",
+      "obj.kana.po.kana-decoding",
+      "obj.word.katakana.test.kana-decoding",
+      "obj.word.katakana.test.written-form-production",
+      "obj.word.katakana.test.lexical-meaning-retrieval",
+      "obj.word.katakana.nekutai.kana-decoding",
+      "obj.word.katakana.nekutai.written-form-production",
+      "obj.word.katakana.nekutai.lexical-meaning-retrieval",
+      "obj.word.katakana.memo.kana-decoding",
+      "obj.word.katakana.memo.written-form-production",
+      "obj.word.katakana.memo.lexical-meaning-retrieval",
+      "obj.word.katakana.maiku.kana-decoding",
+      "obj.word.katakana.maiku.written-form-production",
+      "obj.word.katakana.maiku.lexical-meaning-retrieval",
+      "obj.word.katakana.hamu.kana-decoding",
+      "obj.word.katakana.hamu.written-form-production",
+      "obj.word.katakana.hamu.lexical-meaning-retrieval",
+      "obj.word.katakana.kamera.kana-decoding",
+      "obj.word.katakana.kamera.written-form-production",
+      "obj.word.katakana.kamera.lexical-meaning-retrieval",
+      "obj.word.katakana.hoteru.kana-decoding",
+      "obj.word.katakana.hoteru.written-form-production",
+      "obj.word.katakana.hoteru.lexical-meaning-retrieval",
+      "obj.word.katakana.sofuto.kana-decoding",
+      "obj.word.katakana.sofuto.written-form-production",
+      "obj.word.katakana.sofuto.lexical-meaning-retrieval",
+      "obj.word.katakana.amerika.kana-decoding",
+      "obj.word.katakana.amerika.written-form-production",
+      "obj.word.katakana.amerika.lexical-meaning-retrieval",
+      "obj.word.kagi.kana-decoding",
+      "obj.word.kagi.written-form-production",
+      "obj.word.kagi.lexical-meaning-retrieval",
+      "obj.word.mizu.kana-decoding",
+      "obj.word.mizu.written-form-production",
+      "obj.word.mizu.lexical-meaning-retrieval",
+      "obj.word.kaze.kana-decoding",
+      "obj.word.kaze.written-form-production",
+      "obj.word.kaze.lexical-meaning-retrieval",
+      "obj.word.karada.kana-decoding",
+      "obj.word.karada.written-form-production",
+      "obj.word.karada.lexical-meaning-retrieval",
+      "obj.word.ude.kana-decoding",
+      "obj.word.ude.written-form-production",
+      "obj.word.ude.lexical-meaning-retrieval",
+      "obj.word.kabe.kana-decoding",
+      "obj.word.kabe.written-form-production",
+      "obj.word.kabe.lexical-meaning-retrieval",
+      "obj.word.hebi.kana-decoding",
+      "obj.word.hebi.written-form-production",
+      "obj.word.hebi.lexical-meaning-retrieval",
+      "obj.kana.kya.kana-decoding",
+      "obj.kana.kyu.kana-decoding",
+      "obj.kana.kyo.kana-decoding",
+      "obj.kana.gya.kana-decoding",
+      "obj.kana.gyu.kana-decoding",
+      "obj.kana.gyo.kana-decoding",
+      "obj.kana.sha.kana-decoding",
+      "obj.kana.shu.kana-decoding",
+      "obj.kana.sho.kana-decoding",
+      "obj.kana.ja.kana-decoding",
+      "obj.kana.ju.kana-decoding",
+      "obj.kana.jo.kana-decoding",
+      "obj.kana.cha.kana-decoding",
+      "obj.kana.chu.kana-decoding",
+      "obj.kana.cho.kana-decoding",
+      "obj.kana.nya.kana-decoding",
+      "obj.kana.nyu.kana-decoding",
+      "obj.kana.nyo.kana-decoding",
+      "obj.kana.hya.kana-decoding",
+      "obj.kana.hyu.kana-decoding",
+      "obj.kana.hyo.kana-decoding",
+      "obj.kana.bya.kana-decoding",
+      "obj.kana.byu.kana-decoding",
+      "obj.kana.byo.kana-decoding",
+      "obj.kana.pya.kana-decoding",
+      "obj.kana.pyu.kana-decoding",
+      "obj.kana.pyo.kana-decoding",
+      "obj.kana.mya.kana-decoding",
+      "obj.kana.myu.kana-decoding",
+      "obj.kana.myo.kana-decoding",
+      "obj.kana.rya.kana-decoding",
+      "obj.kana.ryu.kana-decoding",
+      "obj.kana.ryo.kana-decoding",
+      "obj.word.shashin.kana-decoding",
+      "obj.word.shashin.written-form-production",
+      "obj.word.shashin.lexical-meaning-retrieval",
+      "obj.word.shumi.kana-decoding",
+      "obj.word.shumi.written-form-production",
+      "obj.word.shumi.lexical-meaning-retrieval",
+      "obj.structure.yoon-standard.base-vowel",
+      "obj.structure.yoon-standard.small-kana",
+      "obj.structure.yoon-exclusion.ku",
+      "obj.structure.yoon-exclusion.gu",
+      "obj.structure.yoon-exclusion.te",
+      "obj.structure.yoon-exclusion.de",
+      "obj.structure.yoon-mora-count",
+      "obj.structure.yoon-small-kana",
+      "obj.structure.yoon-readings",
+      "obj.word.n5.gakusei.lexical-meaning-retrieval",
+      "obj.word.n5.kaishain.lexical-meaning-retrieval",
+      "obj.word.n5.sensei.lexical-meaning-retrieval",
+      "obj.pattern.n5.self-gakusei.written-form-production",
+      "obj.pattern.n5.self-kaishain.written-form-production",
+      "obj.pattern.n5.negative-gakusei.written-form-production",
+      "obj.pattern.n5.negative-kaishain.written-form-production",
+      "obj.pattern.n5.question-gakusei.written-form-production",
+      "obj.pattern.n5.question-kaishain.written-form-production",
+      "obj.pattern.f07.sokuon.kana-structure-retrieval",
+      "obj.word.f07.kitte.kana-structure-retrieval",
+      "obj.pattern.f07.sokuon-ptk.kana-structure-retrieval",
+      "obj.pattern.f07.sokuon-s.kana-structure-retrieval",
+      "obj.word.f07.gakkou.kana-structure-retrieval",
+      "obj.word.f07.zasshi.kana-structure-retrieval",
+      "obj.word.f07.kitte.kana-structure-retrieval.f07-2",
+      "obj.word.f07.kippu.kana-structure-retrieval",
+      "obj.pattern.f07.long-a-i-u.kana-structure-retrieval",
+      "obj.word.f07.oniisan.kana-structure-retrieval",
+      "obj.word.f07.koukou.kana-structure-retrieval",
+      "obj.word.f07.kohi.kana-structure-retrieval",
+      "obj.word.f07.hon.kana-structure-retrieval",
+      "obj.word.f07.shinbun.kana-structure-retrieval",
+      "obj.word.f07.tenpura.kana-structure-retrieval",
+      "obj.pattern.f07.nasal-context.kana-structure-retrieval",
+      "obj.word.f07.obasan.kana-structure-retrieval",
+      "obj.word.f07.obaasan.kana-structure-retrieval",
+      "obj.pattern.f07.obasan-contrast.kana-structure-retrieval",
+      "obj.word.ai.kana-structure-retrieval",
+      "obj.word.shashin.kana-structure-retrieval",
+      "obj.kana.kya.kana-structure-retrieval",
+      "obj.pattern.f07.tsusmall.kana-structure-retrieval",
+      "obj.pattern.f07.long-duration.kana-structure-retrieval",
+      "obj.pattern.f07.long-e.kana-structure-retrieval",
+      "obj.pattern.f07.long-o.kana-structure-retrieval",
+      "obj.word.n5.namae.lexical-meaning-retrieval",
+      "obj.word.n5.namae.written-form-production",
+      "obj.word.n5.amerika.lexical-meaning-retrieval",
+      "obj.word.n5.amerika.written-form-production",
+      "obj.word.n5.nihon.lexical-meaning-retrieval",
+      "obj.word.n5.nihon.written-form-production",
+      "obj.word.n5.nihonjin.lexical-meaning-retrieval",
+      "obj.word.n5.nihonjin.written-form-production",
+      "obj.word.n5.nihongo.lexical-meaning-retrieval",
+      "obj.word.n5.nihongo.written-form-production",
+      "obj.word.n5.eigo.lexical-meaning-retrieval",
+      "obj.word.n5.eigo.written-form-production",
+      "obj.word.n5.watashi.lexical-meaning-retrieval",
+      "obj.word.n5.watashi.written-form-production",
+      "obj.word.n5.kore.lexical-meaning-retrieval",
+      "obj.word.n5.kore.written-form-production",
+      "obj.word.n5.sore.lexical-meaning-retrieval",
+      "obj.word.n5.sore.written-form-production",
+      "obj.word.n5.are.lexical-meaning-retrieval",
+      "obj.word.n5.are.written-form-production",
+      "obj.word.n5.tomodachi.lexical-meaning-retrieval",
+      "obj.word.n5.tomodachi.written-form-production",
+      "obj.word.n5.dare.lexical-meaning-retrieval",
+      "obj.word.n5.dare.written-form-production",
+      "obj.word.n5.donata.lexical-meaning-retrieval",
+      "obj.word.n5.donata.written-form-production",
+      "obj.word.n5.nani.lexical-meaning-retrieval",
+      "obj.word.n5.nani.written-form-production",
+      "obj.word.n5.nan.lexical-meaning-retrieval",
+      "obj.word.n5.nan.written-form-production",
+      "obj.word.n5.ohayou.lexical-meaning-retrieval",
+      "obj.word.n5.ohayou.written-form-production",
+      "obj.word.n5.konnichiwa.lexical-meaning-retrieval",
+      "obj.word.n5.konnichiwa.written-form-production",
+      "obj.word.n5.konbanwa.lexical-meaning-retrieval",
+      "obj.word.n5.konbanwa.written-form-production",
+      "obj.word.n5.hajimemashite.lexical-meaning-retrieval",
+      "obj.word.n5.hajimemashite.written-form-production",
+      "obj.word.n5.yoroshiku.lexical-meaning-retrieval",
+      "obj.word.n5.yoroshiku.written-form-production",
+      "obj.word.n5.sayonara.lexical-meaning-retrieval",
+      "obj.word.n5.sayonara.written-form-production",
+      "obj.word.n5.arigatou.lexical-meaning-retrieval",
+      "obj.word.n5.arigatou.written-form-production",
+      "obj.word.n5.sumimasen.lexical-meaning-retrieval",
+      "obj.word.n5.sumimasen.written-form-production",
+      "obj.word.n5.gomen.lexical-meaning-retrieval",
+      "obj.word.n5.gomen.written-form-production",
+      "obj.word.n5.onegaishimasu.lexical-meaning-retrieval",
+      "obj.word.n5.onegaishimasu.written-form-production",
+      "obj.word.n5.wakarimashita.lexical-meaning-retrieval",
+      "obj.word.n5.wakarimashita.written-form-production",
+      "obj.pattern.n5.self-name.written-structure-retrieval",
+      "obj.pattern.n5.origin-america.written-structure-retrieval",
+      "obj.pattern.n5.self-nihonjin.written-structure-retrieval",
+      "obj.pattern.n5.language-can.written-structure-retrieval",
+      "obj.pattern.n5.language-understand.written-structure-retrieval",
+      "obj.pattern.n5.language-answer.written-structure-retrieval",
+      "obj.pattern.n5.kore-hon.written-structure-retrieval",
+      "obj.pattern.n5.sore-hon.written-structure-retrieval",
+      "obj.pattern.n5.are-hon.written-structure-retrieval",
+      "obj.pattern.n5.omitted-subject.written-structure-retrieval",
+      "obj.pattern.n5.particle-wa.written-structure-retrieval",
+      "obj.pattern.n5.who-question.written-structure-retrieval",
+      "obj.pattern.n5.who-polite-question.written-structure-retrieval",
+      "obj.pattern.n5.what-question.written-structure-retrieval",
+      "obj.pattern.n5.nani-activity.written-structure-retrieval",
+      "obj.pattern.n5.name-san.written-structure-retrieval",
+      "obj.pattern.n5.name-sensei.written-structure-retrieval",
+      "obj.pattern.n5.repeat-request.written-structure-retrieval",
+      "obj.pattern.n5.slow-request.written-structure-retrieval",
+      "obj.pattern.n5.understanding-check.written-structure-retrieval",
+      "obj.pattern.n5.cannot-understand.written-structure-retrieval",
+      "obj.pattern.n5.ask-equivalent.written-structure-retrieval",
+      "obj.pattern.n5.self-gakusei.written-structure-retrieval",
+      "obj.pattern.n5.self-kaishain.written-structure-retrieval",
+      "obj.pattern.n5.negative-gakusei.written-structure-retrieval",
+      "obj.pattern.n5.negative-kaishain.written-structure-retrieval",
+      "obj.pattern.n5.question-gakusei.written-structure-retrieval",
+      "obj.pattern.n5.question-kaishain.written-structure-retrieval",
+      "obj.pattern.f12.particle-wa.written-structure-retrieval",
+      "obj.pattern.f12.particle-e.written-structure-retrieval",
+      "obj.pattern.f12.particle-o.written-structure-retrieval",
+      "obj.pattern.n4sf.nomu.written-structure-retrieval",
+      "obj.pattern.n4sf.taberu.written-structure-retrieval",
+      "obj.pattern.n4sf.iku.written-structure-retrieval",
+      "obj.pattern.n4sf.suru.written-structure-retrieval",
+      "obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval",
+      "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval",
+      "obj.pattern.n5num.cardinal-transfer-9200.written-structure-retrieval",
+      "obj.pattern.n5num.price-ask-ikura.written-structure-retrieval",
+      "obj.pattern.n5num.price-answer-300yen.written-structure-retrieval",
+      "obj.pattern.n5num.price-answer-2900yen.written-structure-retrieval",
+      "obj.pattern.n5num.quantity-takusan.written-structure-retrieval",
+      "obj.pattern.n5time.clock-half.written-structure-retrieval",
+      "obj.pattern.n5time.point-ni.written-structure-retrieval",
+      "obj.pattern.n5time.calendar-day.written-structure-retrieval",
+      "obj.pattern.n5time.relative-day.written-structure-retrieval",
+      "obj.pattern.n5time.duration-hours.written-structure-retrieval",
+      "obj.pattern.n5time.span-kara-made.written-structure-retrieval",
+      "obj.pattern.n5time.coordination-agree.written-structure-retrieval",
+      "obj.pattern.n5time.coordination-decline.written-structure-retrieval",
+      "obj.pattern.n5journey.object-wo.written-structure-retrieval",
+      "obj.pattern.n5journey.destination-ni.written-structure-retrieval",
+      "obj.pattern.n5journey.spatial-origin-kara.written-structure-retrieval",
+      "obj.pattern.n5journey.spatial-limit-made.written-structure-retrieval",
+      "obj.pattern.n5journey.transport-de.written-structure-retrieval",
+      "obj.pattern.n5journey.action-place-de.written-structure-retrieval",
+      "obj.n5counter.people.1",
+      "obj.n5counter.people.2",
+      "obj.n5counter.age.3",
+      "obj.n5counter.age.10",
+      "obj.n5counter.sheets.2",
+      "obj.n5counter.books.2",
+      "obj.n5counter.bottles.3",
+      "obj.n5counter.apples.2",
+      "obj.n5counter.question.ikutsu",
+      "obj.n5counter.people.irregular.1",
+      "obj.n5counter.people.irregular.2",
+      "obj.n5counter.units.irregular.1",
+      "obj.n5counter.units.irregular.2",
+      "obj.n5counter.bottles.irregular.1",
+      "obj.n5.verb.affirmative.nomu",
+      "obj.n5.verb.affirmative.taberu",
+      "obj.n5.verb.affirmative.iku",
+      "obj.n5.verb.affirmative.suru",
+      "obj.n5.verb.negative.nomu",
+      "obj.n5.verb.negative.taberu",
+      "obj.n5.verb.negative.iku",
+      "obj.n5.verb.negative.suru",
+      "obj.n5.verb.past.nomu",
+      "obj.n5.verb.past.taberu",
+      "obj.n5.verb.past.iku",
+      "obj.n5.verb.past.suru",
+      "obj.n5.verb.past-negative.nomu",
+      "obj.n5.verb.past-negative.taberu",
+      "obj.n5.verb.past-negative.iku",
+      "obj.n5.verb.past-negative.suru",
+      "obj.n5.verb.dictionary.nomu",
+      "obj.n5.verb.dictionary.taberu",
+      "obj.n5.verb.dictionary.iku",
+      "obj.n5.verb.dictionary.suru",
+      "obj.form.godan-masu.hataraku.meaning",
+      "obj.form.godan-masu.hataraku.writing",
+      "obj.form.godan-masu.tsukuru.meaning",
+      "obj.form.godan-masu.tsukuru.writing",
+      "obj.form.godan-masu.nomu.meaning",
+      "obj.form.godan-masu.nomu.writing",
+      "obj.form.godan-masu.oyogu.meaning",
+      "obj.form.godan-masu.oyogu.writing",
+      "obj.form.godan-masu.hanasu.meaning",
+      "obj.form.godan-masu.hanasu.writing",
+      "obj.form.godan-masu.kau.meaning",
+      "obj.form.godan-masu.kau.writing",
+      "obj.form.ichidan-masu.miru.meaning",
+      "obj.form.ichidan-masu.miru.writing",
+      "obj.form.ichidan-masu.taberu.meaning",
+      "obj.form.ichidan-masu.taberu.writing",
+      "obj.form.irregular-masu.suru.meaning",
+      "obj.form.irregular-masu.suru.writing",
+      "obj.form.irregular-masu.kuru.meaning",
+      "obj.form.irregular-masu.kuru.writing",
+      "obj.form.nai.hataraku.meaning",
+      "obj.form.nai.hataraku.writing",
+      "obj.form.nai.tsukuru.meaning",
+      "obj.form.nai.tsukuru.writing",
+      "obj.form.nai.nomu.meaning",
+      "obj.form.nai.nomu.writing",
+      "obj.form.nai.oyogu.meaning",
+      "obj.form.nai.oyogu.writing",
+      "obj.form.nai.hanasu.meaning",
+      "obj.form.nai.hanasu.writing",
+      "obj.form.nai.kau.meaning",
+      "obj.form.nai.kau.writing",
+      "obj.form.nai.miru.meaning",
+      "obj.form.nai.miru.writing",
+      "obj.form.nai.taberu.meaning",
+      "obj.form.nai.taberu.writing",
+      "obj.form.nai.suru.meaning",
+      "obj.form.nai.suru.writing",
+      "obj.form.nai.kuru.meaning",
+      "obj.form.nai.kuru.writing",
+      "obj.form.ta.hataraku.meaning",
+      "obj.form.ta.hataraku.writing",
+      "obj.form.ta.tsukuru.meaning",
+      "obj.form.ta.tsukuru.writing",
+      "obj.form.ta.nomu.meaning",
+      "obj.form.ta.nomu.writing",
+      "obj.form.ta.oyogu.meaning",
+      "obj.form.ta.oyogu.writing",
+      "obj.form.ta.hanasu.meaning",
+      "obj.form.ta.hanasu.writing",
+      "obj.form.ta.kau.meaning",
+      "obj.form.ta.kau.writing",
+      "obj.form.ta.miru.meaning",
+      "obj.form.ta.miru.writing",
+      "obj.form.ta.taberu.meaning",
+      "obj.form.ta.taberu.writing",
+      "obj.form.ta.suru.meaning",
+      "obj.form.ta.suru.writing",
+      "obj.form.ta.kuru.meaning",
+      "obj.form.ta.kuru.writing",
+      "obj.form.ta.iku.meaning",
+      "obj.form.ta.iku.writing"
+    ],
+    "lessonIds": [
+      "demo.vowels",
+      "demo.vowel-words",
+      "demo.review-vowels",
+      "demo.k-row",
+      "demo.k-words",
+      "demo.review-mixed",
+      "batch.hiragana.s-row",
+      "batch.hiragana.s-application",
+      "batch.hiragana.t-row",
+      "batch.hiragana.t-application",
+      "batch.hiragana.n-row",
+      "batch.hiragana.n-application",
+      "batch.hiragana.h-row",
+      "batch.hiragana.h-application",
+      "batch.hiragana.m-row",
+      "batch.hiragana.m-application",
+      "batch.hiragana.y-row",
+      "batch.hiragana.y-application",
+      "batch.hiragana.r-row",
+      "batch.hiragana.r-application",
+      "batch.hiragana.w-row",
+      "batch.hiragana.w-application",
+      "review.unit.ud.fund.hiragana.vocales",
+      "review.unit.ud.fund.mora-y-vocales-seguidas",
+      "review.unit.ud.fund.hiragana.k-y-aplicacion",
+      "review.unit.ud.fund.hiragana.s",
+      "review.unit.ud.fund.hiragana.t",
+      "review.unit.ud.fund.hiragana.n",
+      "review.unit.ud.fund.hiragana.h",
+      "review.unit.ud.fund.hiragana.m",
+      "review.unit.ud.fund.hiragana.y",
+      "review.unit.ud.fund.hiragana.r",
+      "review.unit.ud.fund.hiragana.w",
+      "review.all-introduced",
+      "batch.katakana.vowels-row",
+      "batch.katakana.k-row",
+      "batch.katakana.s-row",
+      "batch.katakana.t-row",
+      "batch.katakana.n-row",
+      "batch.katakana.h-row",
+      "batch.katakana.m-row",
+      "batch.katakana.y-row",
+      "batch.katakana.r-row",
+      "batch.katakana.w-n-row",
+      "batch.hiragana.g-row",
+      "batch.hiragana.z-row",
+      "batch.hiragana.d-row",
+      "batch.hiragana.b-row",
+      "batch.hiragana.p-row",
+      "batch.katakana.t-application",
+      "batch.katakana.n-application",
+      "batch.katakana.m-application",
+      "batch.katakana.h-application",
+      "batch.katakana.k-application",
+      "batch.katakana.s-application",
+      "batch.katakana.vowels-application",
+      "batch.hiragana.g-application",
+      "batch.hiragana.z-application",
+      "batch.hiragana.d-application",
+      "batch.hiragana.b-application",
+      "review.unit.ud.fund.katakana.vowels",
+      "review.unit.ud.fund.katakana.k",
+      "review.unit.ud.fund.katakana.s",
+      "review.unit.ud.fund.katakana.t",
+      "review.unit.ud.fund.katakana.n",
+      "review.unit.ud.fund.katakana.h",
+      "review.unit.ud.fund.katakana.m",
+      "review.unit.ud.fund.katakana.y",
+      "review.unit.ud.fund.katakana.r",
+      "review.unit.ud.fund.katakana.w-n",
+      "review.unit.ud.fund.hiragana.g",
+      "review.unit.ud.fund.hiragana.z",
+      "review.unit.ud.fund.hiragana.d",
+      "review.unit.ud.fund.hiragana.b",
+      "review.unit.ud.fund.hiragana.p",
+      "batch.yoon.f06-1",
+      "batch.yoon.f06-2-application",
+      "batch.yoon.f06-2",
+      "batch.yoon.f06-3",
+      "batch.yoon.f06-4",
+      "batch.yoon.f06-5",
+      "batch.yoon.f06-6",
+      "batch.yoon.f06-7",
+      "review.unit.ud.fund.hiragana.yoon-f06-1",
+      "review.unit.ud.fund.hiragana.yoon-f06-2",
+      "review.unit.ud.fund.hiragana.yoon-f06-3",
+      "review.unit.ud.fund.hiragana.yoon-f06-4",
+      "review.unit.ud.fund.hiragana.yoon-f06-5",
+      "review.unit.ud.fund.hiragana.yoon-f06-6",
+      "review.unit.ud.fund.hiragana.yoon-f06-7",
+      "batch.n5.nominal.lexicon",
+      "batch.n5.nominal.identity",
+      "batch.n5.nominal.polarity",
+      "batch.n5.nominal.title",
+      "review.unit.ud.n5.nominal.identity",
+      "review.unit.ud.n5.nominal.polarity",
+      "batch.f07.f07-1",
+      "batch.f07.f07-2",
+      "batch.f07.f07-3",
+      "batch.f07.f07-4",
+      "batch.f07.f07-5",
+      "batch.f07.f07-6",
+      "batch.f07.f07-7",
+      "review.unit.ud.fund.mora-f07-1",
+      "review.unit.ud.fund.mora-f07-2",
+      "review.unit.ud.fund.mora-f07-3",
+      "review.unit.ud.fund.mora-f07-4",
+      "review.unit.ud.fund.mora-f07-5",
+      "review.unit.ud.fund.mora-f07-6",
+      "review.unit.ud.fund.mora-f07-7",
+      "batch.n5.communication.identity",
+      "batch.n5.communication.nominal",
+      "batch.n5.communication.referents",
+      "batch.n5.communication.questions",
+      "batch.n5.communication.treatment",
+      "batch.n5.communication.greetings",
+      "batch.n5.communication.meeting",
+      "batch.n5.communication.courtesy",
+      "batch.n5.communication.repair",
+      "batch.n5.communication.ask-meaning",
+      "review.unit.ud.n5.communication",
+      "batch.n5.verb.affirmative",
+      "batch.n5.verb.negative",
+      "batch.n5.verb.past",
+      "batch.n5.verb.dictionary",
+      "batch.n5.inflection.godan-masu",
+      "batch.n5.inflection.ichidan-masu",
+      "batch.n5.inflection.irregular-masu",
+      "batch.n5.inflection.nai",
+      "batch.n5.inflection.ta",
+      "review.unit.ud.n5.verb-bridge",
+      "batch.f12.f12-1",
+      "batch.f12.f12-2",
+      "batch.f12.f12-3",
+      "review.unit.ud.fund.f12-1",
+      "review.unit.ud.fund.f12-2",
+      "review.unit.ud.fund.f12-3",
+      "review.unit.ud.fund.hiragana.k-recovery",
+      "review.unit.ud.fund.hiragana.k-ko-recovery",
+      "curriculum.hiragana.ko-recovery",
+      "curriculum.hiragana.k-recovery",
+      "lesson.n4sf.nonpast",
+      "lesson.n4sf.past",
+      "review.unit.ud.n4.short-forms.verbs",
+      "lesson.n5num.cardinal-compounds",
+      "lesson.n5num.cardinal-transfer",
+      "lesson.n5num.price-inquiry-response",
+      "lesson.n5num.price-compound-quantification",
+      "lesson.n5time.clock",
+      "lesson.n5time.calendar",
+      "lesson.n5time.duration-span",
+      "lesson.n5time.coordination",
+      "review.unit.ud.n5.numbers-prices",
+      "review.unit.ud.n5.time-agenda",
+      "lesson.n5counter.n5-05-2",
+      "lesson.n5counter.n5-05-3",
+      "lesson.n5counter.n5-05-4",
+      "lesson.n5counter.n5-05-5",
+      "review.unit.ud.n5.counters",
+      "lesson.n5journey.route",
+      "lesson.n5journey.route-actions",
+      "review.unit.ud.n5.journeys-action-place"
+    ],
+    "unitIds": [
+      "ud.fund.hiragana.vocales",
+      "ud.fund.mora-y-vocales-seguidas",
+      "ud.fund.hiragana.k-y-aplicacion",
+      "ud.fund.hiragana.s",
+      "ud.fund.hiragana.t",
+      "ud.fund.hiragana.n",
+      "ud.fund.hiragana.h",
+      "ud.fund.hiragana.m",
+      "ud.fund.hiragana.y",
+      "ud.fund.hiragana.r",
+      "ud.fund.hiragana.w",
+      "ud.fund.katakana.vowels",
+      "ud.fund.katakana.k",
+      "ud.fund.katakana.s",
+      "ud.fund.katakana.t",
+      "ud.fund.katakana.n",
+      "ud.fund.katakana.h",
+      "ud.fund.katakana.m",
+      "ud.fund.katakana.y",
+      "ud.fund.katakana.r",
+      "ud.fund.katakana.w-n",
+      "ud.fund.hiragana.g",
+      "ud.fund.hiragana.z",
+      "ud.fund.hiragana.d",
+      "ud.fund.hiragana.b",
+      "ud.fund.hiragana.p",
+      "ud.fund.hiragana.yoon-f06-1",
+      "ud.fund.hiragana.yoon-f06-2",
+      "ud.fund.hiragana.yoon-f06-3",
+      "ud.fund.hiragana.yoon-f06-4",
+      "ud.fund.hiragana.yoon-f06-5",
+      "ud.fund.hiragana.yoon-f06-6",
+      "ud.fund.hiragana.yoon-f06-7",
+      "ud.n5.nominal.identity",
+      "ud.n5.nominal.polarity",
+      "ud.fund.mora-f07-1",
+      "ud.fund.mora-f07-2",
+      "ud.fund.mora-f07-3",
+      "ud.fund.mora-f07-4",
+      "ud.fund.mora-f07-5",
+      "ud.fund.mora-f07-6",
+      "ud.fund.mora-f07-7",
+      "ud.n5.communication",
+      "ud.n5.verb-bridge",
+      "ud.fund.f12-1",
+      "ud.fund.f12-2",
+      "ud.fund.f12-3",
+      "ud.fund.hiragana.k-recovery",
+      "ud.fund.hiragana.k-ko-recovery",
+      "ud.n4.short-forms.verbs",
+      "ud.n5.numbers-prices",
+      "ud.n5.time-agenda",
+      "ud.n5.counters",
+      "ud.n5.journeys-action-place"
+    ],
+    "taughtKanaSupportItemIds": [
+      "kana.a",
+      "kana.i",
+      "kana.u",
+      "kana.e",
+      "kana.o",
+      "kana.ka",
+      "kana.ki",
+      "kana.ku",
+      "kana.ke",
+      "kana.ko",
+      "kana.sa",
+      "kana.shi",
+      "kana.su",
+      "kana.se",
+      "kana.so",
+      "word.sushi",
+      "kana.ta",
+      "kana.chi",
+      "kana.tsu",
+      "kana.te",
+      "kana.to",
+      "word.tsuki",
+      "kana.na",
+      "kana.ni",
+      "kana.nu",
+      "kana.ne",
+      "kana.no",
+      "word.neko",
+      "word.inu",
+      "kana.ha",
+      "kana.hi",
+      "kana.fu",
+      "kana.he",
+      "kana.ho",
+      "word.fune",
+      "kana.ma",
+      "kana.mi",
+      "kana.mu",
+      "kana.me",
+      "kana.mo",
+      "word.mushi",
+      "word.mimi",
+      "kana.ya",
+      "kana.yu",
+      "kana.yo",
+      "word.yama",
+      "kana.ra",
+      "kana.ri",
+      "kana.ru",
+      "kana.re",
+      "kana.ro",
+      "word.risu",
+      "kana.wa",
+      "kana.wo",
+      "kana.n",
+      "word.watashi",
+      "kana.katakana.a",
+      "kana.katakana.i",
+      "kana.katakana.u",
+      "kana.katakana.e",
+      "kana.katakana.o",
+      "kana.katakana.ka",
+      "kana.katakana.ki",
+      "kana.katakana.ku",
+      "kana.katakana.ke",
+      "kana.katakana.ko",
+      "kana.katakana.sa",
+      "kana.katakana.shi",
+      "kana.katakana.su",
+      "kana.katakana.se",
+      "kana.katakana.so",
+      "kana.katakana.ta",
+      "kana.katakana.chi",
+      "kana.katakana.tsu",
+      "kana.katakana.te",
+      "kana.katakana.to",
+      "kana.katakana.na",
+      "kana.katakana.ni",
+      "kana.katakana.nu",
+      "kana.katakana.ne",
+      "kana.katakana.no",
+      "kana.katakana.ha",
+      "kana.katakana.hi",
+      "kana.katakana.fu",
+      "kana.katakana.he",
+      "kana.katakana.ho",
+      "kana.katakana.ma",
+      "kana.katakana.mi",
+      "kana.katakana.mu",
+      "kana.katakana.me",
+      "kana.katakana.mo",
+      "kana.katakana.ya",
+      "kana.katakana.yu",
+      "kana.katakana.yo",
+      "kana.katakana.ra",
+      "kana.katakana.ri",
+      "kana.katakana.ru",
+      "kana.katakana.re",
+      "kana.katakana.ro",
+      "kana.katakana.wa",
+      "kana.katakana.wo",
+      "kana.katakana.n",
+      "kana.ga",
+      "kana.gi",
+      "kana.gu",
+      "kana.ge",
+      "kana.go",
+      "kana.za",
+      "kana.ji",
+      "kana.zu",
+      "kana.ze",
+      "kana.zo",
+      "kana.da",
+      "kana.di",
+      "kana.du",
+      "kana.de",
+      "kana.do",
+      "kana.ba",
+      "kana.bi",
+      "kana.bu",
+      "kana.be",
+      "kana.bo",
+      "kana.pa",
+      "kana.pi",
+      "kana.pu",
+      "kana.pe",
+      "kana.po",
+      "word.katakana.test",
+      "word.katakana.nekutai",
+      "word.katakana.memo",
+      "word.katakana.maiku",
+      "word.katakana.hamu",
+      "word.katakana.hoteru",
+      "word.katakana.kamera",
+      "word.katakana.sofuto",
+      "word.katakana.amerika",
+      "word.kagi",
+      "word.mizu",
+      "word.kaze",
+      "word.karada",
+      "word.ude",
+      "word.kabe",
+      "word.hebi",
+      "kana.kya",
+      "kana.kyu",
+      "kana.kyo",
+      "kana.gya",
+      "kana.gyu",
+      "kana.gyo",
+      "word.shashin",
+      "word.shumi",
+      "kana.sha",
+      "kana.shu",
+      "kana.sho",
+      "kana.ja",
+      "kana.ju",
+      "kana.jo",
+      "kana.cha",
+      "kana.chu",
+      "kana.cho",
+      "kana.nya",
+      "kana.nyu",
+      "kana.nyo",
+      "kana.hya",
+      "kana.hyu",
+      "kana.hyo",
+      "kana.bya",
+      "kana.byu",
+      "kana.byo",
+      "kana.pya",
+      "kana.pyu",
+      "kana.pyo",
+      "kana.mya",
+      "kana.myu",
+      "kana.myo",
+      "kana.rya",
+      "kana.ryu",
+      "kana.ryo",
+      "pattern.f07.sokuon",
+      "word.f07.kitte",
+      "pattern.f07.tsusmall",
+      "pattern.f07.sokuon-ptk",
+      "pattern.f07.sokuon-s",
+      "word.f07.gakkou",
+      "word.f07.zasshi",
+      "word.f07.kippu",
+      "pattern.f07.long-a-i-u",
+      "word.f07.oniisan",
+      "word.f07.koukou",
+      "pattern.f07.long-duration",
+      "pattern.f07.long-e",
+      "pattern.f07.long-o",
+      "word.f07.kohi",
+      "word.f07.hon",
+      "word.f07.shinbun",
+      "word.f07.tenpura",
+      "pattern.f07.nasal-context",
+      "word.f07.obasan",
+      "word.f07.obaasan",
+      "pattern.f07.obasan-contrast",
+      "word.ai"
+    ]
+  }
+}
