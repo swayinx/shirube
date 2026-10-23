@@ -700,20 +700,23 @@ export function validateContentBatchSet(
   }
 
   const state = new Map<string, 0 | 1 | 2>();
-  const visit = (id: string, stack: string[]): void => {
+  const visit = (id: string, stack: string[], selectedRootFile: string): void => {
     const current = state.get(id) ?? 0;
     if (current === 2) return;
     if (current === 1) {
       const cycle = [...stack.slice(stack.indexOf(id)), id].join(' → ');
       const cycleFiles = [...stack.slice(stack.indexOf(id)), id].map(cycleId => lexEntries.get(cycleId)?.file ?? patterns.get(cycleId)?.file ?? '');
-      const file = cycleFiles.find(selected) ?? cycleFiles[0] ?? '';
+      const file = cycleFiles.find(selected) ?? selectedRootFile;
       report(file, 'prerequisites', `ciclo detectado: ${cycle}`);
       return;
     }
     state.set(id, 1);
-    for (const dependency of dependencyGraph.get(id) ?? []) visit(dependency, [...stack, id]);
+    for (const dependency of dependencyGraph.get(id) ?? []) visit(dependency, [...stack, id], selectedRootFile);
     state.set(id, 2);
   };
-  for (const id of dependencyGraph.keys()) visit(id, []);
+  for (const id of dependencyGraph.keys()) {
+    const file = lexEntries.get(id)?.file ?? patterns.get(id)?.file ?? '';
+    if (selected(file)) visit(id, [], file);
+  }
   return issues;
 }
