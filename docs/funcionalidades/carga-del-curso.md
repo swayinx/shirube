@@ -457,6 +457,11 @@ diferida no implica borrar fuentes ni cambiar versiones/IDs de datos anteriores.
 
 ## G1-B desde C2 · ronda autorizada 2026-10-23 (L)
 
+**Estado vigente:** de58 aprobado por R7 e integrado en main por el coordinador;
+G1-B verificado en alcance comprobado, goal de esta ronda completado. El cierre
+interrumpido siguiente se conserva como historial, superado por el cierre R7.
+[Resultado vigente](#cierre-r7--g1-b-verificado-e-integrado-2026-10-23).
+
 **Plan previo (≤1 página):** autorización expresa «Autorizar otra ronda acotada»;
 Sol high/perfil actual, sin agentes ni cambio de modelo, máximo dos candidatos.
 Main `44e6970`/producto `0752ca6` se conserva como base documental; importación
@@ -523,7 +528,9 @@ primer fallo del segundo candidato → registro, commit y pausa definitiva de ro
 
 ### Cierre interrumpido y recuperación · 2026-10-23 15:44 UTC
 
-**PAUSADO; objetivo no logrado. Dos candidatos usados, sin tercero.** C1 falló
+**Histórico, superado por R7 y la integración del coordinador; no es el estado vigente.**
+
+**Estado en aquel cierre: pausado; entonces objetivo no logrado. Dos candidatos usados, sin tercero.** C1 falló
 la única guardia focal (156,2 ms, exit 1). C2 pasó la única focal (144,5 ms:
 ruta 60,0 / Inicio 29,2 / repasos 55,3; margen 5,5 ms, exit 0). Ambos candidatos
 habían terminado 669 comparaciones JSON completas contra C2, focal Sol, mutaciones
@@ -560,9 +567,63 @@ La recuperación no modificó runtime. Los enlaces privados de dependencias en
 Se aplica la parada expresa por resultado no recuperable: sin reinicio, build
 adicional, rerun focal ni tercer parche. La navegación prevista no se realizó:
 solo se había abierto una pestaña propia de incógnito vacía, sin cargar la app
-ni usar perfiles reales; dependía de recuperar build verde. Goal existente
+ni usar perfiles reales; dependía de recuperar build verde. En aquel cierre, goal existente
 `01a16923-3483-7280-9bb1-932b6fc1ee31` devuelto por `get_goal` como `paused`,
 sin presupuesto de tokens; no se crea otro ni se declara logrado. El goal previo
 pausado sigue siendo antecedente. Siguiente acción del coordinador: nueva tarea
 de revisión independiente del commit y decisión sobre la evidencia integral
 faltante, sin integración ni ratificación G0–G3/G4/D05–D08/producción.
+
+
+### Cierre R7 · G1-B verificado e integrado (2026-10-23)
+
+**Resultado vigente:** R7 aprobó exclusivamente `de58c8545b9e6bf912a68e2f12bbb553fcdb2d8f`
+en alcance G1-B; el coordinador verificó esa evidencia y después integró main por
+fast-forward a de58, incluidos paquete 2b y G1-B. R7 no ejecutó la integración.
+Este cierre documental no integra nada en el raíz ni añade candidatos: fueron dos.
+El goal de esta ronda `01a16923-3483-7280-9bb1-932b6fc1ee31` queda completado
+por los criterios, commit de producto y evidencia externa exacta; la misión F–N1
+y el goal previo pausado conservan sus estados. Runtime/tests no se modifican.
+
+**Evidencia independiente persistente:** [resultado R7](/home/chris/.t3/worktrees/shirube/t3-f7f8f213/output/verification/g1b-de58-review/r7-result.json),
+[build R7](/home/chris/.t3/worktrees/shirube/t3-f7f8f213/output/verification/g1b-de58-review/r7-build.log) y [manifiesto posterior](/home/chris/.t3/worktrees/shirube/t3-f7f8f213/output/verification/g1b-de58-review/r7-manifest-after.json).
+792 archivos fuente/script, SHA-256
+`5d345f42440a5c75948d78371dbef7d3655f39495dc9b91a7b145cfced099a40`,
+idénticos antes/después; 1931 versionados intactos en candidato y sandbox.
+Revisión de código exit 0; 43 comparaciones completas y focales exit 0 cubren
+H03, revisión/legacy, mutaciones anidadas con identidad estable de sesión/catálogo/
+medios/revisión, modos, introducción local, audio por tarea, A/B/A, copias y eager
+sin getters/proxies. Sin caché obsoleta ni freeze del caller en alcance probado.
+
+**Procedencia de paridad:** R7 auditó con exit 0 los 669 registros reconstruidos
+R6: 496 paquetes de lección, 150 de tarea, 15 de proyecciones y 8 arrays de intentos;
+JSON completos, 319.204.085 bytes por lado. **No se reejecutaron en R7** ni se
+recuperó la distribución original perdida del worker. El comando original R6
+terminó exit 1 por `RangeError` al exportar el JSON gigante después de comparar;
+esa salida y sus artefactos se preservan, no se presentan como exit 0 original
+ni como fallo de producto. R7 reutiliza esa evidencia con procedencia auditada.
+
+**Build R7:** `npm run build` real, único y en primer plano, exit 0; typecheck,
+Vite y budget exit 0. Guardia original intacta (10.000 ítems/1.400 lecciones/
+20.000 intentos, warmup y 5 muestras): ruta 59,3 + Inicio 24,6 + repasos 60,0 =
+**143,9 ms**, margen **6,1 ms**. Bundle inicial **69.126/204.800 bytes gzip**,
+margen 135.674; no incluye ilustraciones/medios. Log SHA-256
+`f54f892aa0ee717fe1cbd4a298a7d0893b2be4e6cbccb72472cf9784066cba7f`.
+El build interrumpido del implementador conserva exit desconocido; R7 aporta
+una ejecución externa exacta nueva, sin inventar ni reemplazar el resultado perdido.
+
+**Navegación R7:** Inicio/Recorrido y reanudación legacy 288:1 (`安全`), borrador y
+ayuda conservados tras recarga, 0 intentos antes/después, sin errores de página/
+consola, contexto temporal propio sin perfiles reales. T3 agotó dos capturas;
+fallback Playwright en primer plano, fallos de preparación y originales preservados.
+No se repite navegación en este cierre. Las guardias integradas de actividades,
+repaso y perfiles comprobaron 432/81/20.922, cursores 288/1988, 20k, snapshots,
+prefijo inmutable, fallback de rama externa, CAS, backup y aislamiento en su alcance.
+
+**Límites:** una pasada no acredita estabilidad temporal. Persisten warnings Vite
+por chunks >500 kB e import dinámico ineficaz. Sin revisión humana lingüística/
+pronunciación ni uso real acreditados. G0–G3 compuestos sin ratificar, G4 NO
+APROBABLE; D05–D08/producción bloqueados. Usable/denominadores/densidad pendientes.
+Siguiente según matriz: paquete 3 / AG-G1-J1, condicionado a ratificar previamente G1.1 (AG-G1-11, dependencias A1/A2/A3/B/C/F); AG-G1-J2 depende de J1. No se inicia.
+Este cierre comprueba solo whitelist documental, enlaces, diff y equivalencia de
+`src/`, `scripts/`, `package*` y `prototipo-ui/` contra de58; no ejecuta producto.

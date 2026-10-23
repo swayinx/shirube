@@ -33,14 +33,19 @@ previos. Solo `session.ts` y `eligibility.ts` difieren productivamente de C2.
 Para ampliar, mantener la regla común y comprobar ruta/Inicio/repasos, selector,
 mutaciones anidadas y de catálogo/medios/revisión, copias y materialización eager.
 
-Evidencia actual: ambos candidatos pasan 669 JSON completos contra C2, focales Sol,
-mutabilidad y 8 JSON adicionales, typecheck exit 0; son ejecuciones del implementador,
-no revisión independiente nueva. C1 falla en 156,2 ms; C2 focal pasa en 144,5 ms.
-Build integral C2 interrumpido: proceso/log/exit no recuperables al reanudar;
-exit desconocido, goal pausado. Sin rerun, aceptación ni navegación nueva.
-Los resultados focales anteriores constan en la conversación; sus logs temporales
-ya no están accesibles. Fuente final idéntica al hash medido; cierre por interrupción.
-[PERF-01: plan, causa medida, comandos/hashes, resultado y límites](carga-del-curso.md#g1-b-desde-c2--ronda-autorizada-2026-10-23-l).
+**Estado vigente (R7, 2026-10-23):** de58 aprobado exclusivamente en alcance
+G1-B e integrado por el coordinador en main junto con 2b. Goal de esta ronda
+completado; contrato externo, fuentes y algoritmos siguen idénticos a de58.
+R7: revisión de código y 43 comparaciones completas/focales exit 0; 669 registros
+R6 reconstruidos (496 lección/150 tarea/15 proyecciones/8 arrays) auditados con
+comando exit 0 y reutilizados, sin reejecución R7. El exit 1 del export JSON R6
+se conserva con su procedencia. Build R7 único exit 0, perf 143,9/150 ms,
+budget 69.126/204.800 gzip. Navegación temporal Inicio/Recorrido/legacy 288:1 安全,
+borrador/ayuda tras recarga, 0 intentos; T3 dos fallos registrados → Playwright.
+Materialización eager, mutabilidad, modos/introducción/audio/A-B-A/copias pasan
+en alcance comprobado. Sin revisión humana, uso real, estabilidad ni ratificación
+de G0–G3/G4; D05–D08/producción bloqueados. No se repite producto en este cierre.
+[PERF-01: evidencia persistente, procedencia, límites y siguiente dependencia](carga-del-curso.md#cierre-r7--g1-b-verificado-e-integrado-2026-10-23).
 
 ## Contrato
 
