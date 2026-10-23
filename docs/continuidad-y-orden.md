@@ -1,3 +1,5 @@
+2026-10-23 — C00 cerrada: candidatos selectivos, cinco OGG por hash, H02/H03 corregidos, QA independiente de foco/escucha aprobada y build UI integrada exit 0; sin pronunciación revisada ni certificación física. C01 conserva preparación/checks y API focal, y termina el índice que evita reconstruir catálogo. [Evidencia](funcionalidades/ensenanza-y-aplicacion.md#c00-cerrada-2026-10-23) · [cola](plan-maestro/ejecucion-cierre.json).
+
 2026-10-23 — CIERRE-01 (M documental): usuario confirma acceso privado y sincronización; plan único C00–C16/A01–A15, cola finita, D14 y comprobaciones proporcionales; nueve planes/prompts operativos retirados, evidencia preservada y relevo Sol 6.1 preparado. No se declara producto terminado. [Plan](plan-maestro/plan-final-curso-completo.md) · [encargo y candidatos](plan-maestro/encargo-sol-6-1.md).
 
 

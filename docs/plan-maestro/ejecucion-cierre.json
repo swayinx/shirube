@@ -42,8 +42,8 @@
     {
       "id": "EXT-01",
       "neededBy": "C04",
-      "description": "Cuenta OAuth y D1 disponibles; permitidos capazape@unsa.edu.pe y krisrk10@gmail.com, lista editable hasta cinco. Access sin habilitar (9999), OAuth no autoriza organización Access (10000). Requiere habilitar/configurar Access gratuito con acceso autorizado. Usuario llegó al checkout Zero Trust Free (0 USD/mes), exige método de pago conforme a docs oficiales; pendiente decisión/activación.",
-      "status": "blocked",
+      "description": "Zero Trust Free activado por usuario; equipo wispy-disk-3d8d. Access apps/identity_providers GET funcionan; crear OTP devuelve auth.forbidden 1010 con OAuth actual. Permitidos capazape@unsa.edu.pe y krisrk10@gmail.com. Pendiente configurar OTP/política exacta de Shirube, sin ampliar acceso a otras apps.",
+      "status": "in_progress",
       "evidence": "wrangler 4.144.0 whoami: OAuth válido; cuenta 57e820139ad231f48aa2f9fb7cc95074; lista de correos solicitada una vez. Access/R2 pendientes de verificar."
     },
     {
@@ -65,7 +65,7 @@
       "id": "C00",
       "title": "Recuperar candidatos y cerrar flujo inicial",
       "dependsOn": [],
-      "status": "in_progress",
+      "status": "done",
       "owner": "Sol 6.1",
       "ownership": "UI inicial, cinco audios y compatibilidad de los candidatos",
       "acceptanceIds": [
@@ -80,11 +80,15 @@
       ],
       "commits": [
         "eedfba5",
-        "52ddbaf"
+        "52ddbaf",
+        "fdcc2d5"
       ],
       "evidence": [
         "output/verification/c00-recovery-20261023/five-ogg.sha256",
-        "output/verification/c00-route-model-20261023/results.json"
+        "output/verification/c00-route-model-20261023/results.json",
+        "output/verification/c00-independent-focus-20261023/dictamen.md",
+        "output/verification/c00-independent-focus-20261023/hashes.json",
+        "output/verification/c00-c01-build-ui.log"
       ],
       "blocker": null
     },
@@ -101,19 +105,24 @@
       ],
       "taskIds": [
         "node:delegated-task:command%3Amcp%3A5c516a54-584f-41e9-86f2-0ca49b691eac%3Adelegate-task%3Ashirube-c01-focal-validator-r1-20261023",
-        "node:delegated-task:command%3Amcp%3A5c516a54-584f-41e9-86f2-0ca49b691eac%3Adelegate-task%3Ashirube-c01-focal-schema-r2-20261023"
+        "node:delegated-task:command%3Amcp%3A5c516a54-584f-41e9-86f2-0ca49b691eac%3Adelegate-task%3Ashirube-c01-focal-schema-r2-20261023",
+        "node:delegated-task:command%3Amcp%3A5c516a54-584f-41e9-86f2-0ca49b691eac%3Adelegate-task%3Ashirube-c01-baseline-index-20261023"
       ],
       "commits": [
-        "c5f52f4"
+        "c5f52f4",
+        "c4f286d",
+        "fdcc2d5"
       ],
       "evidence": [
         "/home/chris/.t3/worktrees/shirube/t3-c1ab4472/output/verification/c01-focal-validator-20261023/alcance-y-propuesta.md",
         "output/verification/c01-setup-evidence.json",
         "output/verification/c01-build-command-parity.json",
         "output/verification/c01-runtime-checks.log",
-        "output/verification/c01-vitest.log"
+        "output/verification/c01-vitest.log",
+        "output/verification/c01-focal-integrated.json",
+        "output/verification/c01-upstream-cycle-red.log"
       ],
-      "blocker": null
+      "blocker": "No bloqueo externo: queda evitar reconstrucción de catálogo fuente en CLI; API focal ya integrada, índice baseline verificado en implementación."
     },
     {
       "id": "C02",
