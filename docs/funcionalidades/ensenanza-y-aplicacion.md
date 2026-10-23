@@ -510,3 +510,14 @@ estado React anterior; corregido el harness, sin cambio adicional de producto.
 T3 snapshot falló dos veces por timeout de 15 s; fallback Playwright documentado.
 No acredita elegibilidad natural, uso humano ni IME físico. Build integrada y QA
 independiente de foco siguen pendientes para cerrar C00.
+
+### C00 cerrada (2026-10-23)
+
+QA independiente aprobada en `output/verification/c00-independent-focus-20261023/`:
+K/かお, dos envíos Enter, pausa/reanudar, error/retry y dos preguntas consecutivas
+del pasaje D12 con cuatro clips reales, replay y `ended.isTrusted=true`, sin
+saltos ni duplicados. SHA-256 finales de los tres componentes coinciden con raíz.
+H02/H03 conservan su QA separada. Build UI integrada: exit 0, log
+`output/verification/c00-c01-build-ui.log`; se mantienen avisos Vite de tamaño de
+chunks e import dinámico ineficaz. Las pruebas son Chromium sintético, no IME
+físico, elegibilidad natural ni uso humano. C06 conserva su matriz amplia.
