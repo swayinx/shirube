@@ -4,6 +4,7 @@ import { readdir, readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
+import { assertValidationCatalogFresh, validationCatalogPath } from './lib/content-validation-catalog.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const server = await createServer({ root, configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
@@ -163,42 +164,9 @@ function option(name, allowed) {
 }
 
 try {
-  const [schema, catalogModule] = await Promise.all([
-    server.ssrLoadModule('/src/content/schema.ts'),
-    server.ssrLoadModule('/src/course/catalog.ts'),
-  ]);
-  const currentArtifact = await readFile(path.join(root, 'src/course/content-batches.generated.json'), 'utf8')
-    .then(JSON.parse)
-    .catch(error => {
-      if (error.code === 'ENOENT') return { items: [], objectives: [], lessons: [], units: [] };
-      throw error;
-    });
-  const generatedItemIds = new Set(currentArtifact.items.map(item => item.id));
-  const generatedObjectiveIds = new Set(currentArtifact.objectives.map(objective => objective.id));
-  const generatedLessonIds = new Set(currentArtifact.lessons.map(lesson => lesson.id));
-  const generatedUnitIds = new Set(currentArtifact.units.map(unit => unit.id));
-  for (const unitId of generatedUnitIds) generatedLessonIds.add(`review.unit.${unitId}`);
-  const items = catalogModule.items.filter(item => !generatedItemIds.has(item.id));
-  const objectivesList = catalogModule.objectives.filter(objective => !generatedObjectiveIds.has(objective.id));
-  const lessons = catalogModule.lessons.filter(lesson => !generatedLessonIds.has(lesson.id));
-  const units = catalogModule.didacticUnits.filter(unit => !generatedUnitIds.has(unit.id));
-  const objectives = new Map(objectivesList.map(objective => [objective.id, objective]));
-  const taughtKanaSupportItemIds = new Set();
-  for (const lesson of lessons) {
-    if (lesson.review) continue;
-    const recoverableObjectives = new Set(lesson.tasks.filter(task => task.mode !== 'review').map(task => task.objectiveId));
-    for (const objectiveId of lesson.introducedObjectiveIds) {
-      const objective = objectives.get(objectiveId);
-      if (objective?.modality === 'reading' && ['kana-decoding', 'kana-structure-retrieval'].includes(objective.dimension) && recoverableObjectives.has(objectiveId)) taughtKanaSupportItemIds.add(objective.itemId);
-    }
-  }
-  const catalog = {
-    items: items.map(({ id, form, forms, reading, readings }) => ({ id, form, forms, reading, readings })),
-    objectiveIds: objectivesList.map(objective => objective.id),
-    lessonIds: lessons.map(lesson => lesson.id),
-    unitIds: units.map(unit => unit.id),
-    taughtKanaSupportItemIds: [...taughtKanaSupportItemIds],
-  };
+  const schema = await server.ssrLoadModule('/src/content/schema.ts');
+  const indexText = await readFile(path.join(root, validationCatalogPath), 'utf8');
+  const catalog = await assertValidationCatalogFresh(root, JSON.parse(indexText));
 
   runFixtureChecks(schema.validateContentBatchSet, catalog);
   const domain = option('--domain');
