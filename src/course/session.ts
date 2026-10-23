@@ -18,15 +18,43 @@ type TeachingCursorPlan = { steps: Array<Pick<TeachingStep, 'id'|'introducedObje
 export type EvaluatedSessionAttempt = { attempt:Attempt;index:number;outcome:Attempt['outcome'] };
 type AttemptVersion={length:number;parent?:AttemptVersion};
 const attemptVersions=new WeakMap<readonly Attempt[],AttemptVersion>();
+const immutableAttemptLists=new WeakSet<readonly Attempt[]>();
 function registerAttemptRoot(attempts:readonly Attempt[]) { if(!attemptVersions.has(attempts))attemptVersions.set(attempts,{length:attempts.length}); }
+function immutableAttemptList(attempts:readonly Attempt[]):boolean {
+  return immutableAttemptLists.has(attempts);
+}
+function freezeAttempt(attempt:Attempt):Attempt {
+  const freeze=(value:unknown):void=>{
+    if(!value||typeof value!=='object'||Object.isFrozen(value))return;
+    for(const child of Object.values(value))freeze(child);
+    Object.freeze(value);
+  };
+  freeze(attempt);
+  return attempt;
+}
+function freezeAttemptList(attempts:Attempt[]):Attempt[] {
+  if(immutableAttemptList(attempts))return attempts;
+  for(const attempt of attempts)freezeAttempt(attempt);
+  Object.freeze(attempts);
+  immutableAttemptLists.add(attempts);
+  return attempts;
+}
+/** Capture caller-owned history once; internal append snapshots retain their identity and lineage. */
+export function snapshotAttemptList(attempts:Attempt[]):Attempt[] {
+  return immutableAttemptList(attempts)?attempts:freezeAttemptList(attempts.map(attempt=>freezeAttempt(structuredClone(attempt))));
+}
 function appendAttempt(previous:Attempt[],attempt:Attempt):Attempt[] {
+  freezeAttemptList(previous);
+  freezeAttempt(attempt);
   registerAttemptRoot(previous);
-  const next=[...previous,attempt];
+  const next=Object.freeze([...previous,attempt]) as Attempt[];
+  immutableAttemptLists.add(next);
   attemptVersions.set(next,{length:next.length,parent:attemptVersions.get(previous)});
   return next;
 }
 /** Undefined means an external array needs a content comparison in profile storage. */
 export function attemptListExtends(previous:readonly Attempt[],next:readonly Attempt[]):boolean|undefined {
+  if(!immutableAttemptList(previous)||!immutableAttemptList(next))return undefined;
   if(previous===next)return true;
   if(next.length<previous.length)return false;
   const previousVersion=attemptVersions.get(previous),nextVersion=attemptVersions.get(next);
@@ -35,14 +63,16 @@ export function attemptListExtends(previous:readonly Attempt[],next:readonly Att
   while(version&&version.length>previousVersion.length)version=version.parent;
   return version===previousVersion?true:undefined;
 }
-const evaluatedAttemptsCache = new WeakMap<object,EvaluatedSessionAttempt[]>();
-/** Session snapshots are append-only; cache pure outcome evaluation for the read models sharing one snapshot. */
+/** Identidad canónica del objetivo solo si todo el evento coincide con la tarea que declara. */
+export function objectiveIdForAttempt(attempt:Pick<Attempt,'lessonId'|'taskId'|'itemId'|'kind'|'mode'|'objectiveId'>):string|undefined {
+  const task=taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
+  if(!task||task.itemId!==attempt.itemId||task.kind!==attempt.kind||task.mode!==attempt.mode||
+    (attempt.objectiveId!==undefined&&attempt.objectiveId!==task.objectiveId))return undefined;
+  return task.objectiveId;
+}
+/** Re-evaluate the current attempt list: callers may mutate a session and its array in place. */
 export function evaluatedAttempts(session:Pick<Session,'attempts'>):EvaluatedSessionAttempt[] {
-  const cached=evaluatedAttemptsCache.get(session);
-  if(cached)return cached;
-  const evaluated=session.attempts.map((attempt,index)=>({attempt,index,outcome:evaluateAttempt(attempt).outcome}));
-  evaluatedAttemptsCache.set(session,evaluated);
-  return evaluated;
+  return session.attempts.flatMap((attempt,index)=>objectiveIdForAttempt(attempt)?[{attempt,index,outcome:evaluateAttempt(attempt).outcome}]:[]);
 }
 export const freshSession = ():Session => { const session:Session={version:1,started:false,lessonIndex:0,phase:'intro',taskIndex:0,answer:'',helpUsed:false,correctionUsed:false,feedback:null,completed:[],attempts:[],round:0,presentations:[]}; registerAttemptRoot(session.attempts); return session; };
 function tasksForLesson(lesson:typeof lessons[number],taskIds:unknown) {
@@ -254,7 +284,8 @@ export function decodeSession(value: unknown): Session {
         (event.recognizedKind !== undefined && !taskKinds.includes(event.recognizedKind as Task['kind'])) ||
         (event.evaluationVersion !== undefined && typeof event.evaluationVersion !== 'string') ||
         (event.evidenceRevision !== undefined && (!Number.isSafeInteger(event.evidenceRevision) || (event.evidenceRevision as number) < 1)) ||
-        (event.objectiveId !== undefined && typeof event.objectiveId !== 'string')) {
+        (event.objectiveId !== undefined && typeof event.objectiveId !== 'string') ||
+        (event.objectiveId !== undefined && objectiveIdForAttempt(event as Attempt) !== event.objectiveId)) {
       throw new TypeError('Invalid demo state');
     }
     eventIds.add(event.id);

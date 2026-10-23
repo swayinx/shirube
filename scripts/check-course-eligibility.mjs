@@ -69,9 +69,18 @@ try {
   const originalItemReview = runtimeCatalog.itemFor('kana.a').review;
   const originalObjectiveStatus = listeningObjective.status;
   const originalObjectiveReview = listeningObjective.review;
+  const runtimeLessonCount = runtimeCatalog.lessons.length;
+  const mixedAudioLesson = {
+    id: 'lesson.fixture.mixed-audio', review: false, introducedObjectiveIds: [],
+    tasks: [listeningTask, { ...listeningTask, id: 'task.fixture.listening.missing-audio', audioRef: 'audio.fixture.missing' }],
+  };
+  runtimeCatalog.lessons.push(mixedAudioLesson);
+  runtimeCatalog.lessonById.set(mixedAudioLesson.id, mixedAudioLesson);
   try {
     assert.equal(eligibility.eligibilityForTask(listeningTask, empty, { access: 'preview' }).eligible, true,
       'TTS con pronunciación pendiente permite práctica elegible solo en preview.');
+    assert.equal(eligibility.eligibilityForLesson(mixedAudioLesson.id, empty, { access: 'preview' }).eligible, false,
+      'La disponibilidad de audio se evalúa para cada tarea antes de habilitar la lección.');
     assert.equal(eligibility.eligibilityForTask(listeningTask, empty, { access: 'published' }).eligible, false,
       'TTS con pronunciación pendiente no habilita tarea publicada.');
     assert.match(eligibility.eligibilityForTask(listeningTask, empty, { access: 'published' }).reasons.join(' '), /preview/u);
@@ -89,6 +98,8 @@ try {
     assert.equal(eligibility.eligibilityForTask(listeningTask, empty, { access: 'published' }).eligible, true,
       'listening-model aprobado puede abrirse en published si también lo está su objetivo/contenido.');
   } finally {
+    runtimeCatalog.lessonById.delete(mixedAudioLesson.id);
+    runtimeCatalog.lessons.splice(runtimeLessonCount);
     runtimeCatalog.objectiveById.delete(listeningObjective.id);
     runtimeCatalog.itemFor('kana.a').review = originalItemReview;
     listeningObjective.status = originalObjectiveStatus;
@@ -160,6 +171,86 @@ try {
     assert.ok(task, `Falta tarea independiente ${objectiveId} en ${lessonId}`);
     return task;
   };
+
+  const aggregateLesson = runtimeCatalog.lessonById.get('demo.vowel-words');
+  const originalAggregateTasks = aggregateLesson.tasks;
+  const originalIntroducedObjectiveIds = aggregateLesson.introducedObjectiveIds;
+  const aggregateTaskA = originalAggregateTasks.find(task => task.mode !== 'review');
+  const aggregateTaskB = originalAggregateTasks.find(task => task.mode !== 'review' && task.objectiveId !== aggregateTaskA.objectiveId);
+  assert.ok(aggregateTaskA && aggregateTaskB, 'Fixture A,B,A requiere dos objetivos distintos.');
+  const aggregateTaskARepeat = { ...aggregateTaskA, id: 'task.fixture.aggregate-a-repeat' };
+  const aggregateTaskAReview = { ...aggregateTaskA, id: 'task.fixture.aggregate-a-review', mode: 'review' };
+  const expectedMissingFor = tasks => {
+    const expected = new Map();
+    for (const task of tasks) for (const requirement of eligibility.eligibilityForTask(task, empty, { access: 'preview' }, aggregateLesson.introducedObjectiveIds).missingPrerequisites) {
+      expected.set(`${requirement.objectiveId}:${requirement.modality}:${requirement.reason}`, requirement);
+    }
+    return [...expected.values()];
+  };
+  try {
+    const firstInsertionTasks = [aggregateTaskA, aggregateTaskB, aggregateTaskARepeat];
+    aggregateLesson.tasks = firstInsertionTasks;
+    assert.deepEqual(eligibility.eligibilityForLesson(aggregateLesson.id, empty, { access: 'preview' }).missingPrerequisites,
+      expectedMissingFor(firstInsertionTasks), 'A,B,A conserva el primer orden de inserción al sobrescribir el último valor.');
+    const objectiveModeTasks = [aggregateTaskA, aggregateTaskB, aggregateTaskAReview];
+    aggregateLesson.introducedObjectiveIds = [];
+    aggregateLesson.tasks = objectiveModeTasks;
+    const objectiveModeResult = eligibility.eligibilityForLesson(aggregateLesson.id, empty, { access: 'preview' });
+    assert.deepEqual(objectiveModeResult.missingPrerequisites, expectedMissingFor(objectiveModeTasks),
+      'El agrupamiento conserva la distinción entre modo de repaso y modos de enseñanza.');
+    assert.ok(objectiveModeResult.missingPrerequisites.some(requirement => requirement.objectiveId === aggregateTaskA.objectiveId
+      && requirement.reason.includes('Este repaso requiere')), 'El modo de repaso conserva su requisito de presentación.');
+  } finally {
+    aggregateLesson.tasks = originalAggregateTasks;
+    aggregateLesson.introducedObjectiveIds = originalIntroducedObjectiveIds;
+  }
+
+  const mutableSession = sessionApi.freshSession();
+  assert.equal(eligibility.eligibilityForLesson('demo.k-row', mutableSession, { access: 'preview' }).eligible, false);
+  mutableSession.attempts.push(...['a', 'i', 'u', 'e', 'o'].map(reading =>
+    makeAttempt('demo.vowels', taskForObjective('demo.vowels', `obj.kana.${reading}.kana-decoding`), `mutation-${reading}`)));
+  assert.equal(eligibility.eligibilityForLesson('demo.k-row', mutableSession, { access: 'preview' }).eligible, true,
+    'La misma sesión mutada entre llamadas recalcula hechos de aprendizaje.');
+
+  const mutableCatalogSession = sessionApi.freshSession();
+  const mutableObjective = runtimeCatalog.objectiveById.get('obj.kana.a.kana-decoding');
+  const originalPrerequisites = mutableObjective.prerequisites;
+  const beforePrerequisiteMutation = eligibility.eligibilityForLesson('demo.vowels', mutableCatalogSession, { access: 'preview' });
+  const beforePrerequisiteMutationJson = JSON.stringify(beforePrerequisiteMutation);
+  assert.equal(beforePrerequisiteMutation.missingPrerequisites.length, 0);
+  mutableObjective.prerequisites = [{ objectiveId: 'obj.kana.i.kana-decoding', modality: 'reading', relation: 'independent-recall', reason: 'Fixture de mutación de catálogo.' }];
+  try {
+    assert.deepEqual(eligibility.eligibilityForLesson('demo.vowels', mutableCatalogSession, { access: 'preview' }).missingPrerequisites,
+      [{ objectiveId: 'obj.kana.i.kana-decoding', modality: 'reading', reason: 'Fixture de mutación de catálogo. Falta una recuperación independiente observada.' }],
+      'La misma identidad de sesión no retiene un resultado antiguo tras mutar el catálogo.');
+    assert.equal(JSON.stringify(beforePrerequisiteMutation), beforePrerequisiteMutationJson,
+      'Una operación posterior no cambia las salidas completas ya devueltas.');
+  } finally {
+    mutableObjective.prerequisites = originalPrerequisites;
+  }
+
+  const mutablePublicationSession = sessionApi.freshSession();
+  const publicationStatusFixture = runtimeCatalog.objectiveById.get('obj.kana.a.kana-decoding');
+  const originalPublicationStatus = publicationStatusFixture.status;
+  const beforePublicationMutation = eligibility.eligibilityForLesson('demo.vowels', mutablePublicationSession, { access: 'preview' });
+  assert.match(beforePublicationMutation.reasons.join(' '), /5 objetivo\(s\) siguen en borrador/u);
+  publicationStatusFixture.status = 'published';
+  try {
+    assert.match(eligibility.eligibilityForLesson('demo.vowels', mutablePublicationSession, { access: 'preview' }).reasons.join(' '),
+      /1 objetivo\(s\) todavía requieren revisión aprobada/u, 'La publicación se vuelve a evaluar entre llamadas con la misma sesión.');
+  } finally {
+    publicationStatusFixture.status = originalPublicationStatus;
+  }
+
+  const defensiveSession = sessionApi.freshSession();
+  const defensiveBaseline = eligibility.eligibilityForLesson('demo.vowel-words', defensiveSession, { access: 'preview' });
+  const defensiveExpected = structuredClone(defensiveBaseline);
+  defensiveBaseline.missingPrerequisites[0].reason = 'Mutación del consumidor.';
+  defensiveBaseline.newObjectiveIds.push('obj.fixture.external');
+  defensiveBaseline.reasons[0] = 'Mutación del consumidor.';
+  assert.deepEqual(eligibility.eligibilityForLesson('demo.vowel-words', defensiveSession, { access: 'preview' }), defensiveExpected,
+    'Modificar una salida no contamina las copias devueltas en consultas posteriores.');
+
   const vowelEvidence = { ...empty, attempts: [
     ...['a', 'i', 'u', 'e', 'o'].map(reading => makeAttempt('demo.vowels', taskForObjective('demo.vowels', `obj.kana.${reading}.kana-decoding`), `event-${reading}`)),
   ] };
@@ -220,7 +311,7 @@ try {
     cycles: report.prerequisiteCycles.length,
     references: report.missingReferences.length,
     learningPath: pathReport.valid,
-    checks: ['fresh-access', 'draft-publication-gate', 'audio-publication-gates', 'approved-review-publication-gate', 'active-published-block', 'human-readable-resume', 'review-introduction-gate', 'presentation-roundtrip', 'duplicate-presentation-rejected', 'legacy-no-date', 'declared-introductions', 'final-review-intro-coverage', 'assistance-excluded', 'evidence-revision', 'partial-word-applications', 'redirected-meaning-excluded'],
+    checks: ['fresh-access', 'draft-publication-gate', 'audio-publication-gates', 'task-audio-availability', 'approved-review-publication-gate', 'active-published-block', 'human-readable-resume', 'review-introduction-gate', 'presentation-roundtrip', 'duplicate-presentation-rejected', 'legacy-no-date', 'declared-introductions', 'final-review-intro-coverage', 'assistance-excluded', 'evidence-revision', 'partial-word-applications', 'redirected-meaning-excluded', 'objective-mode-and-A-B-A-order', 'between-call-session-catalog-mutation', 'defensive-output-copies'],
   };
   process.stdout.write(`${JSON.stringify(reportLine, null, 2)}\n`);
 } finally {

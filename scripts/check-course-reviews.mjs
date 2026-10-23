@@ -155,6 +155,30 @@ try {
   assert.ok(findStatus(resolvedByOrder, 'available', simpleObjective.id));
   assert.ok(resolvedByOrder.mixedAvailable?.objectiveIds.includes(simpleObjective.id));
   assert.ok(!resolvedByOrder.mixedDue?.objectiveIds.includes(simpleObjective.id));
+
+  const mutableReviewSession = { ...failed, attempts: [wrong] };
+  const mutableReviewAttempts = mutableReviewSession.attempts;
+  reviews.reviewOverview(mutableReviewSession, { now: '2026-10-15T12:00:00.000Z', access: 'preview' });
+  mutableReviewAttempts.push(independentCorrect);
+  const afterReviewMutation = reviews.reviewOverview(mutableReviewSession, { now: '2026-10-15T12:00:00.000Z', access: 'preview' });
+  assert.equal(findStatus(afterReviewMutation, 'due', simpleObjective.id), undefined,
+    'Repasos vuelve a evaluar la misma sesión y lista mutadas entre consultas.');
+  assert.equal(findStatus(afterReviewMutation, 'available', simpleObjective.id)?.lastAttemptAt, independentCorrect.at);
+
+  const secondObjective = simpleReviewable.find(objective => objective.id !== simpleObjective.id);
+  const secondSource = independentByObjective.get(secondObjective.id);
+  const secondWrong = makeAttempt(secondSource.lessonId, secondSource.task, 'review-check-interleaved-b', 'wrong', '2026-10-15T11:03:00.000Z');
+  const finalCorrectA = { ...independentCorrect, id: 'review-check-interleaved-a-last', at: '2026-10-15T11:04:00.000Z' };
+  const interleaved = reviews.reviewOverview({
+    ...failed,
+    presentations: [...failed.presentations, { ...intro, id: 'review-check-interleaved-b-intro', lessonId: secondSource.lessonId,
+      objectiveIds: [secondObjective.id], at: '2026-10-15T11:00:30.000Z' }],
+    attempts: [wrong, secondWrong, finalCorrectA],
+  }, { now: '2026-10-15T12:00:00.000Z', access: 'preview' });
+  assert.equal(findStatus(interleaved, 'available', simpleObjective.id)?.lastAttemptAt, finalCorrectA.at,
+    'La secuencia A,B,A conserva la última aparición para A.');
+  assert.equal(findStatus(interleaved, 'due', secondObjective.id)?.lastAttemptAt, secondWrong.at,
+    'La secuencia A,B,A conserva también B sin desplazar su estado.');
   const failAfterCorrectWithOldClock = reviews.reviewOverview({ ...failed, attempts: [independentCorrect, { ...wrong, id: 'review-check-later-failure', at: '2026-10-15T09:00:00.000Z' }] }, { now: '2026-10-15T12:00:00.000Z', access: 'preview' });
   assert.ok(findStatus(failAfterCorrectWithOldClock, 'due', simpleObjective.id), 'Un fallo anexado después sigue pendiente aunque su timestamp sea anterior.');
 

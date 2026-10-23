@@ -1,12 +1,17 @@
 import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { createServer } from 'vite';
 
 // Fixtures sintéticos en memoria; no se abre ni modifica el guardado del usuario.
-const server = await createServer({ configFile: false, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
+const cacheDir = await mkdtemp(join(tmpdir(), 'shirube-check-unit-evidence-'));
+const server = await createServer({ configFile: false, cacheDir, logLevel: 'silent', appType: 'custom', server: { middlewareMode: true } });
 try {
   const catalog = await server.ssrLoadModule('/src/course/catalog.ts');
   const engine = await server.ssrLoadModule('/src/course/session.ts');
   const { evidenceForUnit: projectUnitEvidence, evidenceForObjectives, evidenceForLesson } = await server.ssrLoadModule('/src/course/evidence.ts');
+  const { learningFacts } = await server.ssrLoadModule('/src/course/eligibility.ts');
   const runtime = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
   const requirements = new Map(await Promise.all(runtime.didacticUnits.map(async unit => [unit.id, await runtime.loadUnitRequirements(unit.id)])));
   const evidenceForUnit = (unitId, session) => projectUnitEvidence(unitId, session, requirements.get(unitId) ?? []);
@@ -37,6 +42,18 @@ try {
   const readVowelGuided = taskAt('demo.vowels', task => task.itemId === 'kana.a' && task.mode === 'guided');
   const readVowel = taskAt('demo.vowels', task => task.itemId === 'kana.a' && task.mode === 'independent');
   const readReviewVowel = taskAt('demo.review-vowels', task => task.itemId === 'kana.a');
+  const legacyAttempt = attempt(readVowel);
+  const legacyDecoded = engine.decodeSession(sessionWith(legacyAttempt));
+  assert.equal(Object.hasOwn(legacyDecoded.attempts[0], 'objectiveId'), false);
+  assert.equal(JSON.stringify(legacyDecoded.attempts[0]), JSON.stringify(legacyAttempt), 'El evento legacy conserva su ausencia de objectiveId.');
+  const foreignObjectiveId = 'obj.word.ie.written-form-production';
+  const mismatchedAttempt = { ...attempt(readVowel), objectiveId: foreignObjectiveId };
+  assert.equal(engine.objectiveIdForAttempt(mismatchedAttempt), undefined);
+  assert.throws(() => engine.decodeSession(sessionWith(mismatchedAttempt)), /Invalid demo state/);
+  const foreignRows = evidenceForObjectives([foreignObjectiveId], sessionWith(mismatchedAttempt));
+  assert.deepEqual([foreignRows.flatMap(row => row.objectives).find(row => row.objectiveId === foreignObjectiveId).correct,
+    foreignRows.flatMap(row => row.objectives).find(row => row.objectiveId === foreignObjectiveId).total], [0, 0]);
+  assert.deepEqual(learningFacts(sessionWith(mismatchedAttempt)).independentRecall, []);
 
   const versionedContextTask = catalog.lessons.flatMap(lesson => lesson.tasks.map(task => ({ lesson, task })))
     .find(value => value.task.evidenceRevision === 2);
@@ -151,4 +168,5 @@ try {
   console.log('OK: evidencia vigente/histórica, intento versionado, unidad/objetivos/lección, banco parcial, deduplicación, orden append-only, filtros y no mutación.');
 } finally {
   await server.close();
+  await rm(cacheDir, { recursive: true, force: true });
 }

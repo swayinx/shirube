@@ -1,6 +1,6 @@
 import contract from './profile-contract.json';
 import { catalogVersion } from '../course/catalog-runtime';
-import { attemptListExtends, decodeSession, freshSession, type Session } from '../course/session';
+import { attemptListExtends, decodeSession, freshSession, snapshotAttemptList, type Session } from '../course/session';
 
 export type Profile = { id: string; name: string; createdAt: string; archivedAt?: string };
 export type ProfileState = { schemaVersion: 1; profileId: string; revision: number; catalogVersion: string; updatedAt: string; session: Session };
@@ -70,6 +70,10 @@ function sameValue(left: unknown, right: unknown): boolean {
   const leftRecord = left as Record<string, unknown>, rightRecord = right as Record<string, unknown>;
   const leftKeys = Object.keys(leftRecord).sort(), rightKeys = Object.keys(rightRecord).sort();
   return leftKeys.length === rightKeys.length && leftKeys.every((key, index) => key === rightKeys[index] && sameValue(leftRecord[key], rightRecord[key]));
+}
+
+function snapshotAttempts(state: ProfileState): ProfileState {
+  return {...state,session:{...state.session,attempts:snapshotAttemptList(state.session.attempts),...(state.session.presentations===undefined?{}:{presentations:structuredClone(state.session.presentations)})}};
 }
 
 function preservesAttempts(previous: Session, next: Session): boolean {
@@ -337,7 +341,9 @@ export async function readProfile(id: string): Promise<Profile> {
 }
 
 export async function saveProfileState(next: ProfileState, expectedRevision: number): Promise<ProfileState> {
-  const candidate = decodeState(next, next?.profileId);
+  // Capture mutable/external input before the first await. Trusted session appends
+  // already carry frozen arrays, so their O(1) lineage path stays intact.
+  const candidate = snapshotAttempts(decodeState(next, next?.profileId));
   if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0) throw new TypeError('La revisión esperada no es válida.');
   const db = await open();
   try {

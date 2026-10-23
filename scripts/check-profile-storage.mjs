@@ -1,4 +1,7 @@
 import assert from 'node:assert/strict';
+import { mkdtemp, rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { webcrypto } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { createServer } from 'vite';
@@ -8,7 +11,8 @@ globalThis.crypto ??= webcrypto;
 const entries = new Map();
 globalThis.localStorage = { getItem: key => entries.has(key) ? entries.get(key) : null, setItem: (key, value) => entries.set(key, String(value)), removeItem: key => entries.delete(key) };
 const root = fileURLToPath(new URL('..', import.meta.url));
-const server = await createServer({ configFile: false, root, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
+const cacheDir = await mkdtemp(join(tmpdir(), 'shirube-check-profiles-'));
+const server = await createServer({ configFile: false, root, cacheDir, logLevel: 'error', server: { middlewareMode: true }, appType: 'custom' });
 const realDeleteDatabase = indexedDB.deleteDatabase.bind(indexedDB);
 const clearDb = name => new Promise((resolve, reject) => { const r = realDeleteDatabase(name); r.onsuccess = resolve; r.onerror = () => reject(r.error); });
 const putPilot = value => new Promise((resolve, reject) => {
@@ -24,6 +28,7 @@ try {
   const backups = await server.ssrLoadModule('/src/learning/profile-backup.ts');
   const sessionModule = await server.ssrLoadModule('/src/course/session.ts');
   const course = await server.ssrLoadModule('/src/course/catalog.ts');
+  const runtime = await server.ssrLoadModule('/src/course/catalog-runtime.ts');
   await clearDb('shirube-profiles-v1'); await clearDb('shirube-local-p1');
   let productionDeleteCalls = 0;
   indexedDB.deleteDatabase = (...args) => { productionDeleteCalls++; return realDeleteDatabase(...args); };
@@ -49,17 +54,34 @@ try {
   const other = await store.createProfile('Otra persona');
   const clean = await store.readProfileState(other.id);
   assert.equal(clean.session.started, false);
+  const vowelLesson = course.lessons.find(lesson => lesson.id === 'demo.vowels');
+  const vowelTask = vowelLesson.tasks.find(task => task.itemId === 'kana.a' && task.kind === 'reading' && task.mode === 'independent');
+  const vowelAttempt = sessionModule.recordAnswer({ ...sessionModule.freshSession(), lessonIndex: runtime.lessonIndexById.get(vowelLesson.id), phase: 'practice', taskIndex: vowelLesson.tasks.indexOf(vowelTask), answer: 'a' }).attempts.at(-1);
+  const mismatchedSession = { ...sessionModule.freshSession(), attempts: [{ ...vowelAttempt, objectiveId: 'obj.word.ie.written-form-production' }] };
+  assert.throws(() => sessionModule.decodeSession(mismatchedSession), /Invalid demo state/);
+  await assert.rejects(store.saveProfileState({ ...clean, session: mismatchedSession }, clean.revision), /Invalid demo state/);
+  await assert.rejects(backups.encodeProfileBackup(await store.readProfile(other.id), { ...clean, session: mismatchedSession }), /Invalid demo state/);
+  assert.equal((await store.readProfileState(other.id)).revision, clean.revision);
   const task = course.lessons[0].tasks[0];
-  const event = { id: 'event-1', at: '2026-10-15T12:00:00.000Z', lessonId: course.lessons[0].id, taskId: task.id, itemId: task.itemId, kind: task.kind, mode: task.mode, answer: 'a', outcome: 'correct', assisted: true, correction: false, round: 0 };
+  const event = { id: 'event-1', at: '2026-10-15T12:00:00.000Z', lessonId: course.lessons[0].id, taskId: task.id, itemId: task.itemId, kind: task.kind, mode: task.mode, answer: 'a', outcome: 'correct', assisted: true, correction: false, round: 0, extra: { x: 1 } };
   const presented = sessionModule.beginLessonPractice(clean.session);
   assert.equal(presented.presentations.length, 1);
+  presented.presentations[0].extra = { x: 1 };
   const saved = await store.saveProfileState({ ...clean, session: { ...presented, attempts: [event] } }, 0);
   assert.equal(saved.revision, 1);
-  const event2 = { ...event, id: 'event-2', at: '2026-10-15T12:00:01.000Z' };
+  assert.equal(Object.hasOwn(saved.session.attempts[0], 'objectiveId'), false);
+  presented.presentations[0].extra.x = 2;
+  assert.equal(saved.session.presentations[0].extra.x, 1);
+  const event2 = { ...event, id: 'event-2', at: '2026-10-15T12:00:01.000Z', extra: { x: 1 } };
+  event.extra.x = 2;
+  assert.equal(Object.isFrozen(event), false);
+  assert.equal(Object.isFrozen(event.extra), false);
+  await assert.rejects(store.saveProfileState({ ...saved, session: { ...saved.session, attempts: [event, event2] } }, 1), /no puede borrar/);
   const nextLessonIndex = course.lessons.findIndex(lesson => lesson.id !== course.lessons[0].id && !lesson.review);
   const secondPresented = sessionModule.beginLessonPractice({ ...saved.session, phase: 'intro', lessonIndex: nextLessonIndex, taskIndex: 0, feedback: null });
-  const appended = await store.saveProfileState({ ...saved, session: { ...secondPresented, attempts: [event, event2], taskIndex: 1 } }, 1);
+  const appended = await store.saveProfileState({ ...saved, session: { ...secondPresented, attempts: [saved.session.attempts[0], event2], taskIndex: 1 } }, 1);
   assert.equal(appended.revision, 2);
+  assert.equal(appended.session.attempts[0].extra.x, 1);
   assert.equal(appended.session.presentations.length, 2);
   await assert.rejects(store.saveProfileState({ ...appended, session: { ...appended.session, attempts: [event] } }, 2), /no puede borrar/);
   await assert.rejects(store.saveProfileState({ ...appended, session: { ...appended.session, attempts: [{ ...event, answer: 'mutado' }, event2] } }, 2), /no puede borrar/);
@@ -69,8 +91,25 @@ try {
   assert.deepEqual(presentationsKept.session.presentations, appended.session.presentations);
   await assert.rejects(store.saveProfileState({ ...clean, session: { ...clean.session, started: false } }, 0), /Otra pestaña cambió/);
   const persistedOther = await store.readProfileState(other.id);
-  assert.equal(persistedOther.revision, 3); assert.deepEqual(persistedOther.session.attempts, [event, event2]);
+  assert.equal(persistedOther.revision, 3); assert.deepEqual(persistedOther.session.attempts, [saved.session.attempts[0], event2]);
   assert.deepEqual(persistedOther.session.presentations, appended.session.presentations);
+
+  const immutableBase = await store.readProfileState(first.activeProfileId);
+  const firstPractice = { ...sessionModule.freshSession(), started: true, lessonIndex: runtime.lessonIndexById.get(vowelLesson.id), phase: 'practice', taskIndex: vowelLesson.tasks.indexOf(vowelTask), answer: 'a' };
+  const firstConfirmed = await store.saveProfileState({ ...immutableBase, session: sessionModule.recordAnswer(firstPractice) }, immutableBase.revision);
+  assert.ok(Object.isFrozen(firstConfirmed.session.attempts) && Object.isFrozen(firstConfirmed.session.attempts[0]));
+  assert.throws(() => { firstConfirmed.session.attempts[0].answer = 'prefijo confirmado alterado'; }, TypeError);
+  assert.equal(firstConfirmed.session.attempts[0].answer, 'a');
+  let nextPractice = sessionModule.nextTask(firstConfirmed.session);
+  nextPractice = sessionModule.recordAnswer({ ...nextPractice, answer: 'respuesta' });
+  if (nextPractice.pendingLatin === undefined) delete nextPractice.pendingLatin;
+  assert.equal(sessionModule.attemptListExtends(firstConfirmed.session.attempts, nextPractice.attempts), true);
+  await assert.rejects(store.saveProfileState({ ...firstConfirmed, session: nextPractice }, firstConfirmed.revision - 1), /Otra pestaña cambió/);
+  assert.equal((await store.readProfileState(first.activeProfileId)).revision, firstConfirmed.revision);
+  const secondConfirmed = await store.saveProfileState({ ...firstConfirmed, session: nextPractice }, firstConfirmed.revision);
+  assert.equal(secondConfirmed.revision, firstConfirmed.revision + 1);
+  assert.equal(secondConfirmed.session.attempts[0].answer, 'a');
+
   assert.equal((await store.readProfileState(first.activeProfileId)).session.started, true);
   const firstCheckpoint=sessionModule.openLesson({...persistedOther.session,answer:'いk',pendingLatin:{start:1,text:'k'},helpUsed:true,correctionUsed:true},'demo.k-row');
   const explanationProgress=sessionModule.advanceTeaching(firstCheckpoint);
@@ -91,6 +130,8 @@ try {
   const restored = await backups.restoreProfileBackup(backup);
   const again = await backups.restoreProfileBackup(backup);
   assert.equal(restored.unchanged, false); assert.equal(again.unchanged, true); assert.equal(again.profile.id, restored.profile.id);
+  assert.equal(Object.hasOwn(restored.state.session.attempts[0], 'objectiveId'), false);
+  assert.deepEqual(restored.state.session.attempts, committedState.session.attempts);
   assert.deepEqual(restored.state.session.presentations, committedState.session.presentations);
   assert.deepEqual(restored.state.session.pausedActivities,committedState.session.pausedActivities);
   const reviewRestored=sessionModule.openLesson(restored.state.session,reviewBank.id);
@@ -234,4 +275,4 @@ try {
   assert.equal(recovery.sources.pilotDatabase.stores.state.entries.find(entry => entry.key === 'pilot').value.events[0].id, 'raced-pilot');
   assert.equal(productionDeleteCalls, 0, 'el código productivo no debe llamar deleteDatabase');
   console.log('OK: migración exacta de sesión legacy sin presentations, backup roundtrip con/sin presentaciones y 20.000 intentos, checkpoints/buffer/ayudas, append-only, piloto race preservado sin borrado productivo, aislamiento, conflicto, checksum, límite 5 y rescate raw.');
-} finally { await server.close(); }
+} finally { await server.close(); await rm(cacheDir, { recursive: true, force: true }); }

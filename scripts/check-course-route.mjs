@@ -246,6 +246,39 @@ try {
   assert.equal(assistedEvidence.attempts.length, 1);
   assert.equal(assistedEvidence.independentRecall.length, 0, 'Ayuda se conserva como intento pero no como recuperación independiente.');
 
+  const mutableRouteSession = sessionApi.freshSession();
+  courseRoute(mutableRouteSession, access);
+  mutableRouteSession.completed.push('demo.vowels');
+  const afterCompletionMutation = courseRoute(mutableRouteSession, access).units.flatMap(unit => unit.lessons)
+    .find(lesson => lesson.id === 'demo.vowels');
+  assert.equal(afterCompletionMutation.progress, 'completed', 'La misma sesión mutada vuelve a proyectar completados.');
+  mutableRouteSession.attempts.push(assistedAttempt);
+  const afterAttemptMutation = courseRoute(mutableRouteSession, access).units.flatMap(unit => unit.lessons)
+    .find(lesson => lesson.id === 'demo.vowels');
+  assert.equal(afterAttemptMutation.evidenceByObjective.find(evidence => evidence.objectiveId === targetTask.objectiveId).attempts[0].id,
+    assistedAttempt.id, 'La misma sesión y lista de intentos mutadas actualizan la evidencia de ruta.');
+
+  const mutableCatalogLesson = runtimeCatalog.lessonById.get('demo.vowels');
+  const originalIntroductions = mutableCatalogLesson.introducedObjectiveIds;
+  const changedIntroductions = [...originalIntroductions, 'obj.kana.ka.kana-decoding'];
+  const beforeCatalogMutation = courseRoute(mutableRouteSession, access);
+  mutableCatalogLesson.introducedObjectiveIds = changedIntroductions;
+  try {
+    const afterCatalogMutation = courseRoute(mutableRouteSession, access).units.flatMap(unit => unit.lessons)
+      .find(lesson => lesson.id === 'demo.vowels');
+    assert.ok(afterCatalogMutation.objectiveIds.includes('obj.kana.ka.kana-decoding'),
+      'La ruta vuelve a derivar IDs de objetivo desde el catálogo mutado.');
+    const defensiveBefore = JSON.stringify(courseRoute(mutableRouteSession, access));
+    afterCatalogMutation.objectiveIds.push('obj.fixture.external');
+    afterCatalogMutation.evidenceByObjective[0].attempts.push({ id: 'obj.fixture.external' });
+    assert.equal(JSON.stringify(courseRoute(mutableRouteSession, access)), defensiveBefore,
+      'Mutar una proyección no altera la siguiente salida de ruta.');
+  } finally {
+    mutableCatalogLesson.introducedObjectiveIds = originalIntroductions;
+  }
+  assert.ok(beforeCatalogMutation.units.flatMap(unit => unit.lessons).find(lesson => lesson.id === 'demo.vowels')
+    .objectiveIds.every(id => id !== 'obj.kana.ka.kana-decoding'));
+
   const invalidPart = catalog.didacticUnits[0].parts[0];
   const originalHref = invalidPart.sourceHref;
   invalidPart.sourceHref = 'unknown.md#missing';
