@@ -5,7 +5,7 @@
   "rules": "docs/plan-maestro/reglas-de-ejecucion.md",
   "scope": "F–N1, hasta cinco personas, privada, PC/tableta/móvil, sincronización y recuperación de red",
   "coordinator": {
-    "threadId": null,
+    "threadId": "mcp:babf5cf2-8b67-4a78-8791-c531d1496f45",
     "model": "gpt-6.1-sol",
     "providerInstanceId": "codex",
     "options": {
@@ -14,7 +14,8 @@
     },
     "goal": "one_native_goal",
     "maxActiveChildren": 2,
-    "grandchildren": false
+    "grandchildren": false,
+    "goalThreadId": "01a16a72-e744-7061-a154-0e5a35525e4c"
   },
   "stateAuthority": "Este archivo: entregas y tramos. El plan posee criterios, las fichas poseen contratos/evidencia.",
   "baselineCommit": "86c353d2104679d581bda08210b8ca3bc2dcaa78",
@@ -61,8 +62,8 @@
       "id": "C00",
       "title": "Recuperar candidatos y cerrar flujo inicial",
       "dependsOn": [],
-      "status": "pending",
-      "owner": null,
+      "status": "in_progress",
+      "owner": "Sol 6.1",
       "ownership": "UI inicial, cinco audios y compatibilidad de los candidatos",
       "acceptanceIds": [
         "A02",
@@ -80,8 +81,8 @@
       "id": "C01",
       "title": "Comprobaciones proporcionales y preparación reproducible",
       "dependsOn": [],
-      "status": "pending",
-      "owner": null,
+      "status": "in_progress",
+      "owner": "Sol 6.1",
       "ownership": "Scripts, configuración de tests y setup de worktrees",
       "acceptanceIds": [
         "A13",
