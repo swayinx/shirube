@@ -470,7 +470,8 @@ mediana instrumentada 170,0 ms, exit 1. `createCourseEvaluationContext` acumula
 69,2 ms. GC 138,1 ms muestreados. El fixture fuerza 300.000 evaluaciones y
 100.000 copias adicionales de eventos para repasos en esas cinco muestras;
 `flatMap` crea arrays efímeros y `evaluateAttempt` copia el evento completo solo
-para leer `outcome`. C1 eliminará esas asignaciones, manteniendo la misma regla
+para leer `outcome`. C1 reducirá esas asignaciones (arrays retornados por `flatMap`, copia de evento y
+spread adicional de repaso), manteniendo la misma regla
 compartida de reclasificación y el mismo orden/índice/resultado. No cacheará
 respuestas ni eventos por identidad. Los requisitos siguen siendo otro coste
 medido (148,2 ms inclusivos); C2, si hace falta, exigirá causa correctiva explícita.
@@ -518,3 +519,50 @@ construir diagnósticos que el consumidor descarta, conservando la comprobación
 completa para publicados. Son eliminaciones de asignaciones en esos cuellos
 medidos; no cambian políticas, motivos, acceso ni formatos. Mismos criterios;
 primer fallo del segundo candidato → registro, commit y pausa definitiva de ronda.
+
+
+### Cierre interrumpido y recuperación · 2026-10-23 15:44 UTC
+
+**PAUSADO; objetivo no logrado. Dos candidatos usados, sin tercero.** C1 falló
+la única guardia focal (156,2 ms, exit 1). C2 pasó la única focal (144,5 ms:
+ruta 60,0 / Inicio 29,2 / repasos 55,3; margen 5,5 ms, exit 0). Ambos candidatos
+habían terminado 669 comparaciones JSON completas contra C2, focal Sol, mutaciones
+anidadas/catálogo/medios/revisión, 8 JSON adicionales y typecheck en exit 0.
+Son resultados observados por el implementador antes de la interrupción, no una
+revisión independiente nueva ni garantía de estabilidad. No se repitieron pruebas.
+
+Se lanzó **una sola vez** `npm run build`, mediante `run.py c2-build npm run build`;
+sesión de ejecución `35023`. Último log leído: guardias N5 completadas y entrada
+a `check:eligibility`; no se observó entonces salida final del build. Tras la
+interrupción, el usuario pidió recuperar únicamente proceso/log/exit existentes.
+En el entorno reanudado no aparece el proceso; `write_stdin` devuelve exactamente
+`Unknown process id 35023`. El directorio `/tmp/shirube-g1b-20261023-e2f79602/`
+no existe/accede ahora; la búsqueda acotada en `/tmp` y `output/` tampoco recupera
+`c2-build.{log,exit,meta.json}`. **Exit integral desconocido, no sustituido por 0
+ni por 1.** Tampoco hay resultado recuperable de perf integrado, Vite o budget.
+Los logs/CPU/manifiestos/focales nombrados arriba son referencias históricas de
+esta ejecución, ahora no accesibles; no se reconstruyeron como si fueran originales.
+No se infiere un fallo técnico del candidato a partir de esta pérdida de resultado.
+
+La identidad sí se recuperó desde los archivos: 792 SHA-256 recalculados, árbol
+fuente `5d345f42440a5c75948d78371dbef7d3655f39495dc9b91a7b145cfced099a40`,
+exactamente igual al registrado en focales/perf/build C2 antes de interrumpirse.
+Algoritmo del manifiesto: `git ls-files src scripts`, SHA-256 por contenido;
+SHA-256 de `json.dumps(hashes, sort_keys=True).encode()` (Python, defaults).
+`eligibility.ts`: `a19ab8921d0609b8723589f735d5c312eead3013b39a8e116456befc53be6d62`;
+`session.ts`: `c8f46be59d38fec13990cc40c2568ecf11d049431dfe0929739c1a3c7bb70513`.
+Guardia original: `73e33b78f72407a3ca2c1d8c85616a54d3575e82b252ec880a18413461a087b4`.
+Comparación byte a byte contra `c5c9faa`: solo esos dos módulos difieren entre
+los 792 archivos; profile-store/datos/generadores/políticas/guardia sin cambios.
+La recuperación no modificó runtime. Los enlaces privados de dependencias en
+`node_modules/` apuntan al directorio temporal ausente; no se repararon ni instalaron.
+
+Se aplica la parada expresa por resultado no recuperable: sin reinicio, build
+adicional, rerun focal ni tercer parche. La navegación prevista no se realizó:
+solo se había abierto una pestaña propia de incógnito vacía, sin cargar la app
+ni usar perfiles reales; dependía de recuperar build verde. Goal existente
+`01a16923-3483-7280-9bb1-932b6fc1ee31` devuelto por `get_goal` como `paused`,
+sin presupuesto de tokens; no se crea otro ni se declara logrado. El goal previo
+pausado sigue siendo antecedente. Siguiente acción del coordinador: nueva tarea
+de revisión independiente del commit y decisión sobre la evidencia integral
+faltante, sin integración ni ratificación G0–G3/G4/D05–D08/producción.
