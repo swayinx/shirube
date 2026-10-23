@@ -1,153 +1,103 @@
-# Plan final: Shirube completo y usable (F + N5–N1)
+# Plan único de cierre de Shirube — C00–C16
 
-**Fecha:** 2026-10-20 · **Corte de partida:** `26d5584` · **Estado:** plan aprobado por el usuario; sustituye la meta «N5 primero» del [plan maestro](README.md) (ver [D9](decisiones.md#d9--alcance-global-f-n1-y-orden-de-trabajo-decisión-del-usuario-2026-10-20)).
-**Ejecuta:** worker GPT «Luna xhigh» en T3code. **Revisa:** Gemini Argon (solo lectura, en puertas). **Prompts listos:** [prompts-goal-luna.md](prompts-goal-luna.md).
+**Versión:** 2026-10-23, cierre privado F–N1. **Alcance confirmado por el usuario:** hasta cinco personas, acceso privado desde PC, tableta y móvil, progreso sincronizado y recuperación ante cortes de red. El usuario autoriza un coordinador Sol 6.1, un goal y delegación acotada a Luna. Este plan reemplaza el orden G0–G8, las metas intermedias antiguas y sus rondas de aprobación; conserva sus requisitos de producto y evidencia válida. [Decisión de sustitución D14](decisiones.md#d14--cierre-finito-acceso-privado-y-sincronización-2026-10-23).
 
-## 0. Meta y reglas que no cambian
+## 1. Una definición de terminado
 
-**Meta final:** una persona abre Shirube y estudia de Fundamentos a N1 sin huecos: kana, kanji en palabras, vocabulario, gramática, lectura, escucha con audio, producción escrita y repaso, con la UI conectada. Las portadas tipográficas se hacen **al final** (G8). Después solo quedan mejoras pequeñas del usuario.
+Terminar significa entregar una **URL privada operativa**, el curso F–N1 y las capacidades A01–A15 de este documento, verificadas sobre una versión identificada. No basta generar tablas, cerrar un chat, pasar un build o enlazar el temario. No se añade otra etapa al cumplir estos criterios. Las mejoras opcionales van al backlog posterior y no reabren el goal.
 
-Se mantienen sin excepción: invariantes de `AGENTS.md`, Session v1 y IDs append-only, contenido solo en tablas (`src/content/`), estados honestos (`generado → validado → revisado → usado`), audio TTS marcado «sin revisión nativa», cero datos CEJC/BCCWJ en el repo, cero afirmaciones de «lista oficial JLPT», sin minutos ni cronómetros en la UI.
+La única cola y estado de entregas es [ejecucion-cierre.json](ejecucion-cierre.json). Este plan define el contrato; las [reglas](reglas-de-ejecucion.md) definen cómo comprobarlo; el [estado actual](../estado-actual.md) orienta la próxima acción. Las fichas conservan contratos/evidencia por capacidad. El historial sirve para recuperar una decisión concreta, no para volver a planificar cada tarea.
 
-**Lo que «usable» significa aquí:** `validado` + recorrido simulado sin bloqueos + audio disponible + QA por muestra. **No** significa `revisado`: no hay hablante nativo (D6). El porcentaje revisado seguirá en 0 % y la UI lo dice.
+**Límites explícitos de esta versión:** uso privado/no comercial; respuestas escritas como evidencia principal; lectura, escucha, teclado, escritura manual y habla diferenciadas. No se exige calificación automática de habla/trazo ni pronunciación certificada por un nativo. Si un subtema requiere habla/trazo, se presenta como práctica guiada sin fingir evaluación. La revisión humana y el uso auténtico pueden seguir después de la entrega privada; `validado`, `revisado` y `usado` nunca se equiparan.
 
-## 1. Punto de partida (hechos medidos, `node scripts/metrics.mjs`, 2026-10-20)
+## 2. Punto de partida y causa del retraso
 
-| Métrica | Valor | Comentario |
-|---|---:|---|
-| Lemas únicos | 646 (613 N5) | Meta N5: ≥ 750 |
-| Kanji N5 en palabras | 84/84 | Cumplido |
-| Patrones | 170 (153 N5) | Cumplido para N5 |
-| Lecciones / repasos | 219 / 69 | F + D01–D12 |
-| Tareas independientes | 4.683 | — |
-| Audio disponible | 0 % (0/646) | VOICEVOX no corría; Docker sí está instalado |
-| Portadas | 244/285, con clipart | Se rehacen en G8 |
-| Entrada gzip | 301.301 / 204.800 | `npm run build` falla en `check-budget` |
-| N4 / N3 / N2 / N1 | 1 unidad / 0 / 0 / 0 | Temario: 40 / 45 / 54 / 52 capítulos |
-| Pool léxico local (OpenJLPT, CC BY-SA 4.0) | N5 497 · N4 481 · N3 1.350 · N2 1.224 · N1 1.961 | Solo palabras con kanji; bandas comunitarias, no oficiales. JMdict NG completo (11 MB) disponible para kana/préstamos |
+La evidencia del [diagnóstico RITMO-01](../plan-recursos-y-trabajo/README.md#diagnóstico-de-ritmo--ritmo-01-2026-10-23), sobre `86c353d`, registra 411 lecciones curriculares y 85 repasos: F 75, N5 142, N4 134, N3 60; N2/N1 sin producción. Hay 1.678 lemas únicos y 294 patrones. Son inventario, no porcentaje de curso terminado. Las auditorías de F/N5, N4 y N3 aún contienen defectos de enseñanza/evaluación.
 
-## 2. Por qué hace falta una etapa de capacidades antes de producir N4–N1
+El temario, el catálogo, los índices de prerrequisitos y el generador **ya existen**. El atraso viene de validar todo bajo una opción por dominio, repetir cargas y gates, mantener instrucciones contradictorias y corregir muestras sin resolver su familia de errores. Vitest encontró 69 pruebas incluyendo dos copias de `output/workspaces`; las 23 pruebas originales tardaron 1,256 s. El validador por dominio tardó 25,349 s y el chequeo global 37,551 s. El benchmark de 20k intentos falló con mediana 166,9 ms frente a 150 ms; no se le atribuye una regresión sin comparar condiciones. No se vuelve a medir todo para iniciar este plan.
 
-Con el modelo actual cada dominio añade ≈ 2–4 KiB gzip al índice **inicial** y los repasos/rutas recorren listas con `find` anidados. A ≈ 10.000 lemas, ≈ 1.400 lecciones y ≈ 50.000 tareas eso rompe el peso, el rendimiento y el almacenamiento del perfil. Tampoco existen contratos para pasajes de lectura largos, diálogos de escucha con varias voces ni producción abierta usable sin revisor. Se resuelve **una vez** (G1) y después cada nivel es solo datos.
+El antiguo coordinador cedió el trabajo y confirmó que no conserva tareas activas. C00 aprovecha sus candidatos; los dictámenes anteriores siguen siendo evidencia, no instrucciones para abrir más auditorías. Los IDs AU/AG se conservan para localizar los defectos.
 
-## 3. Etapas
+## 3. Criterios de aceptación congelados
 
-Cada etapa = **un chat nuevo de Luna** con su prompt de [prompts-goal-luna.md](prompts-goal-luna.md). No se abre la siguiente sin cumplir la salida. Entre etapas, una revisión Argon de solo lectura (§7).
-
-### G0 — Desbloqueo inmediato de F + N5 (L)
-
-Antes de implementar, escribir `docs/plan-maestro/ejecucion-g0.md` (≤ 1 página). Mantener los cambios de datos en sus tablas dueñas, los IDs append-only y los estados editoriales honestos.
-
-1. Aplicar el mínimo de `F3-T2` que deje `npm run build` bajo **204.800 B gzip**. Conservar `form`/`reading` en el índice síncrono mientras Inicio/evidencia los consuman; compactar tareas y aristas repetidas, hashes/notas del runtime de medios y el índice de enseñanza según necesidad. Usar esquema 8 y actualizar sus validadores/medidor. No se exige margen bajo el techo.
-2. Poblar `audioRef` de forma determinista en las tablas dueñas para palabras, ejemplos y estímulos de escucha F+N5; regenerar los derivados y generar audio reanudable con VOICEVOX. Marcar asset/didáctica como `checked` solo cuando pasen sus comprobaciones técnicas declaradas; mantener `pronunciation: pending`, créditos por voz y binarios fuera de git (D5/D12).
-3. Crear `scripts/simulate-learner.mjs` con fixture sintético explícito. Verificar una ruta topológica F → N5 en `preview`, respuestas correctas y ninguna lección bloqueada; no reordenar `lessons[]` ni su prefijo histórico de 162 IDs. Cada prerrequisito `independent-recall` debe tener una tarea independiente anterior en la ruta, y las tareas de escucha deben tener audio utilizable en preview.
-
-**Salida G0:** `npm run build` verde y ≤ 204.800 B gzip; `deepStrictEqual` confirma los 162 IDs históricos; métricas acreditan audio `available` ≥ 95 % de los 646 lemas F+N5 (≥ 614; el resto con motivo); el simulador completa F → N5 sin bloqueos. El estado vigente dice «F+N5 usable en preview, sin revisión nativa». Detenerse en G0; fixture sintético no acredita `usado` ni `revisado`.
-
-**Pendiente opcional Argon #10:** evaluar diferir las portadas SVG actuales con clipart en `course-art.ts`; reservado para G8 y no bloquea G0.
-
-### G1.1 — Motor de escala y perfil (L)
-
-| ID | Capacidad | Criterio de aceptación |
-|---|---|---|
-| G1-A | **Datos del curso por nivel** ([D10](decisiones.md#d10--carga-por-nivel-para-el-curso-completo)): partir catálogo, enseñanza, medios y requisitos de unidad en shards `F`…`N1`, resueltos antes de `bootstrap()`/`decodeSession()`; APIs síncronas intactas. | Entrada ≤ 204.800 B gzip; cada shard ≤ 150 KiB gzip; arranque F–N1 ≤ 1,2 MiB gzip. Hidratar los datos requeridos antes de validar perfiles y preservar el orden posicional completo de `lessons[]` para Session v1. |
-| G1-B | **Índices en memoria** (`Map` por ID) en `catalog-runtime`, `route`, `overview`, `eligibility`, `reviews`, `evidence` y `session.ts`. | Mapas `lessonById`, `lessonIndexById`, `taskByLessonAndId` y `objectiveById`; catálogo sintético de 10.000 ítems/1.400 lecciones + 20.000 intentos → ruta, Inicio y repaso ≤ 150 ms. |
-| G1-C | **Perfil grande**: sesión con 20.000 intentos se guarda/restaura (IndexedDB) y el backup funciona. | `check:profiles` ampliado; preservar prefijos append-only con comparación amortizada; límites suficientes para 32 MiB por sesión y 64 MiB por backup sin truncar exportaciones. |
-| G1-F | **Cola diaria de repaso**: añadir `dailyQueue` en `reviewOverview`, con tope configurable en `review-policy.json` (25 por defecto), sin truncar `due`, `available`, `mixedDue` ni `mixedAvailable`; desempate curricular para exposiciones `legacy-sin-fecha`. | `check:reviews` y `check:review-session` con 20.000 intentos sintéticos; no inventar fechas ni intervalos. |
-
-**Salida G1.1:** estos cuatro criterios pasan; perfil anterior a G1 restaura intacto; se actualizan las fichas de carga del curso y perfiles.
-
-### G1.2 — Contratos de contenido, medios y UI (L; G1-I es M)
-
-| ID | Capacidad | Criterio de aceptación |
-|---|---|---|
-| G1-J | **Validador global y métricas por nivel**: reglas multi-nivel, prerrequisitos y orden de enseñanza; métricas F/N5/N4/N3/N2/N1/Total y `src/content/curriculum-disposition.json`. | Fixtures negativas; imprimir lecciones, unidades, lemas, kanji en palabras, diferidos (`kanji-deferrals.json`), patrones, textos, audio, `open-response` y cobertura de 1.444 IDs F–N1 + 160 IDs T. |
-| G1-D | **Tabla `texts`**: pasajes de lectura y diálogos (`src/content/texts/<nivel>-<dominio>.json`). Cada turno tiene `audioRef` y `voiceId` escalar; reproducir turnos en secuencia con licencia/crédito 1:1. | Lectura usa `inferential-comprehension`; escucha, `listening-comprehension` y ≥ 2 tareas independientes por pasaje. Transcripción oculta durante la pregunta; métricas por nivel. |
-| G1-E | **Producción escrita usable sin revisor**: `open-response` muestra tras enviar respuesta modelo y rúbrica. El payload incluye `rubricRef`, `modelAnswer` y `selfCheckCriteria`; `acceptedAnswers` sigue indefinido y Session v1 guarda `submitted-for-review`, no recuperación independiente. | Check focal y muestra en navegador; no cambiar Session v1. |
-| G1-H | **Audio a escala** ([D12](decisiones.md#d12--audio-a-escala-y-almacenamiento)): lotes reanudables, dos voces para diálogos, archivos en `public/course-audio/<level>/<domainId>/` ignorados por git y manifiesto con hash versionado. | `ffmpeg` bitexact; regenerar 20 clips da SHA-256 estable; `check:media` distingue archivo ausente de hash erróneo. |
-| G1-I (M) | **Pool léxico N4–N1** ([D11](decisiones.md#d11--fuente-léxica-y-gramatical-para-n4-n1)): OpenJLPT + JMdict NG locales, sin copiar sentidos. Priorizar `ichi1`/`news1`/`nf01..nf48`; excluir `name`/`arch`/`obs`; resolver `段`/`腹`/`矢` con `階段`/`空腹`/`矢印`. | Conteos por banda impresos; ningún dato CEJC/BCCWJ. |
-| G1-G | **Ruta por niveles** en la UI: Recorrido F/N5/…/N1, niveles plegables, render solo del nivel abierto y «continuar» visible; teclado y foco correctos. | `build:ui` y muestra en navegador. |
-
-**Salida G1.2:** criterios verdes y fichas existentes actualizadas (`carga-del-curso.md`, `perfiles-y-compatibilidad.md`, `contenido-grafo-y-repasos.md`, `audio-de-ensenanza.md`).
-
-### G2 — Cierre de F + N5 (M)
-
-`F3-T3` (≥ 750 lemas, 24 pasajes migrados a `texts`, 156/156 subtemas enlazados, partes `implemented`) + escucha N5 ≥ 36 tareas + audio 100 % contabilizado por clip (disponible o motivo explícito) + simulador verde + muestra de 5 lecciones en navegador. **Salida:** criterios §6.2 de [fase-2-tareas.md](fase-2-tareas.md) excepto portadas (pasan a G8).
-
-**Cierre 2026-10-20:** cumplido: 750 lemas; 24 lecturas y un pasaje de escucha; 156/156 enlaces/partes implementados; 1.276 tareas independientes de escucha N5; 1.609 referencias de audio verificadas y todas las pendientes con motivo; simulador y build verdes; cinco lecciones abiertas en navegador. `Fase 4 en paralelo: uso real de N5` queda como paso vigente. 41 portadas siguen pendientes, sin cambios, para G8. No se marca contenido como `revisado` ni `usado`; detalle en [ejecución G2](ejecucion-g2.md).
-
-### G3–G6 — N4, N3, N2, N1 (M por tramo de 3–4 dominios)
-
-Por nivel, el primer chat crea `docs/plan-maestro/alcance-<nivel>.md` (una página: capítulos → dominios, prerrequisitos y conteos del pool). Después, cada chat cierra un tramo de 3–4 dominios con tablas → generación → `validate-content-batches.mjs --domain {DOMINIO}` → simulador de ese nivel con snapshot sintético de niveles previos ya completados → commit y una línea en continuidad. La simulación completa F → {NIVEL}, `build:ui`, `npm run build` y la muestra de ≈ 5 lecciones se reservan para el cierre del nivel. Auditoría Argon de muestra corresponde al prompt `R-CONTENIDO`.
-
-| Nivel | Lemas nuevos (acumulado) | Kanji nuevos en palabras | Capítulos | Patrones | Lotes × lemas | Lecciones aprox. | Pasajes | Escucha |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| F + N5 | 750 | 84 | F 20 + 27 | ≥ 60 | 12 × 50 (hecho) | 219 | 24 | 36 |
-| N4 | +750 (1.500) | 169 | 40 | 90–110 | 12 × 62 | 130 | 30 | 60 |
-| N3 | +2.250 (3.750) | 387 | 45 | 110–130 | 18 × 125 | 300 | 45 | 90 |
-| N2 | +2.250 (6.000) | 398 | 54 | 130–150 | 18 × 125 | 300 | 54 | 108 |
-| N1 | +4.000 (10.000) | ≥ 962 de 1.345* | 52 | 130–150 | 25 × 160 | 450 | 75 | 150 |
-
-\* Kanji N1 sin palabra útil en el pool se registran en `src/content/kanji-deferrals.json` con motivo; no se fuerzan.
-Las cifras son **presupuestos editoriales internos** ([plan de cobertura](../material/plan-cobertura-f-n1.md)), no requisitos JLPT. Desvío permitido ±10 % documentado por script.
-
-Tamaño de lección ([D13](decisiones.md#d13--tamaño-de-lección-y-lote-por-nivel)): N4 5–7 lemas; N3–N1 8–10 lemas; gramática 1–2 patrones; integración 2 pasajes + 3 audios. N3+ añade 1 tarea `open-response` por dominio como mínimo; N2–N1 al menos 2.
-
-Temas transversales (IDs `T`, 160) y campos de `temario-05-campos-tematicos.md` se asignan **dentro** de los dominios de cada nivel; no forman etapa propia. Cada ID editorial F–N1 queda con disposición (cubierto/combinado/contextual/diferido con motivo).
-
-### G7 — Integración final (M)
-
-Recorrido simulado F → N1 completo; repaso global y cola diaria con todo el catálogo; Mi aprendizaje con todos los niveles; backup/restauración de un perfil grande; `npm run build`; muestra en navegador por nivel (≈ 3 lecciones + repaso); estado vigente y métricas finales.
-
-### G8 — Portadas tipográficas (L, al final)
-
-`F3-T1` extendido a **todas** las unidades y lecciones F–N1: láminas tipográficas/caligráficas con contenido real (D8), cero clipart, 100 % asignadas, hoja de contacto revisada en claro/oscuro. No bloquea el uso.
-
-## 4. Calidad sin hablante nativo
-
-1. Guardias deterministas: lectura/grafía contra JMdict, kana/kanji enseñados antes, respuestas aceptadas sin ambigüedad, ejemplos originales (sin frases de corpus), límites por lección.
-2. Argon audita **una muestra** por nivel (≈ 60 filas aleatorias + 10 pasajes) y devuelve fila → problema → corrección; Luna aplica en la tabla y regenera. No cuenta como `revisado`.
-3. Durante el uso real, el usuario anota fallos en `bitacora-uso.md`; los bloqueantes se corrigen primero.
-4. Si una muestra Argon encuentra > 5 % de errores graves, se detiene la producción de ese nivel y se corrige la plantilla/prompt antes de seguir.
-
-## 5. Criterios de salida global («curso completo usable»)
-
-Todos medidos por `node scripts/metrics.mjs`, `npm run build` y el simulador:
-
-- Lemas únicos ≥ 9.000 (meta 10.000) con desvío documentado; kanji en palabras ≥ 2.000 del inventario de 2.383 y el resto diferido con motivo.
-- Patrones nuevos en tablas ≥ 520 (≥ 630 totales contando la base F+N5); 100 % de IDs editoriales F–N1 (1.444) y T (160) con disposición.
-- Pasajes de lectura ≥ 228; tareas de escucha ≥ 444; `open-response` ≥ 1 por dominio N3 y ≥ 2 por dominio N2–N1.
-- Audio `available` ≥ 98 % de lemas, ejemplos y textos (el resto con motivo).
-- Simulador completa F → N1 sin bloqueos; `check-perf` ≤ 150 ms; perfil de 20.000 intentos estable.
-- Entrada ≤ 204.800 B gzip; shards ≤ 150 KiB; arranque ≤ 1,2 MiB gzip.
-- `% revisado` reportado tal cual (0 % hasta que haya revisor).
-- Portadas 100 % tipográficas (G8).
-
-## 6. Riesgos
-
-| Riesgo | Mitigación |
+| ID | Resultado exigido y evidencia que lo cierra |
 |---|---|
-| Japonés generado incorrecto a escala | Guardias + muestra Argon por nivel + bitácora de uso; nunca `revisado` sin persona |
-| El worker se atasca o infla proceso | Un chat por etapa; reglas S/M/L; tras dos fallos del mismo arreglo, escribe el bloqueo y para |
-| Peso/rendimiento con 10.000 lemas | G1-A/B/C antes de producir N4 |
-| VOICEVOX lento o caído | Generación reanudable en segundo plano; contenido usable sin audio con estado honesto |
-| Pérdida de datos de perfil | Session v1 intacta; backup probado en G1-C y G7 |
-| Repositorio pesado por audio | Audio fuera de git, regenerable, manifiesto con hash (D12) |
+| A01 | **Curso completo real.** Todos los 1.444 IDs F–N1 y 160 transversales T tienen disposición explícita y trazable a enseñanza/objetivos/tareas cuando corresponde. Un enlace o aparición en un ejemplo no acredita enseñanza. Cumple los mínimos de §4, con conteos deduplicados por script y ninguna unidad prometida vacía. |
+| A02 | **Enseñanza y evaluación coherentes.** Prerrequisitos presentados antes de pedirlos; respuesta válida aceptada por su contrato; distractores/modelos ocultos en recuperación; ejemplos naturales y útiles; separación de pistas, corrección y recuperación independiente. Cero fallos graves en las muestras definidas en las reglas y cero defectos P0/P1 abiertos. Los errores conocidos se corrigen por familia. |
+| A03 | **Audio utilizable.** ≥98 % de los modelos de enseñanza exigibles con archivo disponible; 100 % de los clips de tareas de escucha obligatorias disponibles y reproducibles. Denominador completo de lemas/ejemplos/textos que requieren modelo, no solo refs ya creadas. Ninguna omisión de escucha obligatoria permite aprobar una simulación. Voz, transcripción, procedencia/licencia y estado TTS sin revisión quedan explícitos. |
+| A04 | **Portadas completas.** 100 % de unidades y subunidades didácticas reales tienen portada vectorial distinta, relacionada con contenido realmente enseñado y trazada por ID. Se conserva D8 tipográfica; sin imagen por defecto, simple recoloración ni filtración durante recuperación. |
+| A05 | **Selección útil y consultable.** Inicio explica qué estudiar/repasar y qué requisito falta usando los índices existentes; consulta no crea intentos. Usos prácticos se ofrecen al satisfacer sus requisitos por modalidad, sin terminar capítulos artificialmente. Política de prioridad por utilidad/frecuencia documentada y desempate estable; no usar `coverTone` como criterio pedagógico. |
+| A06 | **Repaso espaciado real.** Cola por objetivo/modalidad con vencimientos derivados de eventos y fechas reales mediante un adaptador de scheduler probado. Ayudas, correcciones, respuestas abiertas no calificadas y meras consultas no crean éxito independiente. Estado y cola se reconstruyen de manera determinista al sincronizar; no se presentan estimaciones del algoritmo como dominio medido. |
+| A07 | **Datos preservados.** Session v1, IDs/orden histórico y prefijos de intentos compatibles; perfiles locales aislados, migración/importación explícita e idempotente, exportación/restauración, corrupción y concurrencia entre pestañas comprobadas. Historial de 20k intentos sin pérdida; límites actuales de sesión 32 MiB y backup 64 MiB preservados o migrados con prueba de ida/vuelta. |
+| A08 | **Privacidad y cinco personas.** Acceso autenticado para lista permitida de hasta cinco identidades; sexta denegada; sin autoinscripción pública. La API determina propietario desde identidad verificada, autoriza cada operación y bloquea lectura/escritura de otro usuario. Revocación, sesión expirada y rutas alternativas/preview comprobadas. Cinco perfiles locales no sustituyen cinco cuentas. |
+| A09 | **Sincronización convergente.** Dos clientes de la misma cuenta convergen conservando todos los intentos, ayudas, fechas y revisiones. Reintentos/doble envío no duplican eventos; mismo ID con contenido diferente produce conflicto explícito. Progreso de otra cuenta nunca aparece. La elección de perfil local que se importa es explícita, reversible mediante backup y no mezcla personas. |
+| A10 | **Cortes de red recuperables.** App y lección previamente descargadas se pueden reabrir sin conexión; respuestas quedan en cola local durable antes de confirmar guardado. Cierre/recarga offline, reconexión, caducidad de login y conflicto de versiones no pierden intentos. Una lección no descargada comunica el límite. El estado distingue guardado local, pendiente, sincronizado y error. |
+| A11 | **UI completa en tres formatos.** Inicio, Recorrido, Estudio, Repasos, Mi aprendizaje y Ajustes funcionan en Chromium, Firefox y WebKit disponibles; 320/390 px, tableta vertical/horizontal y escritorio, zoom/reflow, sin desborde ni controles inaccesibles. Incluye reanudar, completar, cambiar perfil, importar/exportar, red caída y carga/error/vacío. Se corrigen AU-03c (foco, Continuar y modelo fijo). |
+| A12 | **Entrada y accesibilidad.** Teclado, mouse y tacto permiten completar los flujos; Tab/Shift+Tab, Enter y Escape con foco visible y orden coherente. Composición IME, romaji/kana, edición/pegado, vacío y teclado virtual no disparan respuestas accidentales. Etiquetas, estados y contraste revisados. Prueba física de iOS/Android/IME se registra solo si hay dispositivo; emulación/motores de escritorio no se presentan como certificación física. |
+| A13 | **Escala y carga.** Benchmark contractual 10k ítems/1.400 lecciones/20k intentos ≤150 ms en condiciones registradas, más medición del catálogo real sin truncarlo. Entrada inicial ≤204.800 B gzip, shard ≤153.600 B gzip y arranque ≤1,2 MiB según contratos existentes; los índices compactos globales necesarios para navegación y Session v1 pueden hidratarse antes de `bootstrap()`/`decodeSession()` conforme a D10; payloads didácticos, medios y validación por dominio se cargan de forma focal. No se introduce un catálogo parcial incompatible. API sincroniza deltas paginados, no el historial completo por respuesta. |
+| A14 | **Entrega operativa.** URL privada desplegada, base migrada, medios accesibles solo por la vía prevista y login + guardar + sincronizar comprobados desde dos contextos independientes. Instrucciones cortas para acceso, backup/restauración y reversión de despliegue; secretos fuera de Git. No se declara entregada con credenciales/hosting aún pendientes. |
+| A15 | **Cierre comprobable.** C00–C16 cerrados con commits y evidencia, versión de entrega identificada, todos los A01–A14 conformes, cero P0/P1 y ningún hijo activo. Una única pasada final de controles pertinentes; límites conocidos declarados sin llamar “usado/revisado” a lo generado. Entonces se completa el goal y se detiene la producción de esta versión. |
 
-## 7. Operación: qué chat, cuándo y dónde
+## 4. Inventario final y contrato de contenido
 
-| Paso | Dónde | Modelo | Prompt | Termina cuando |
-|---:|---|---|---|---|
-| 1 | T3code, chat nuevo | Argon (solo lectura) | `R-PLAN` | Entrega `revision-argon-plan-final.md` |
-| 2 | T3code, chat nuevo | Luna xhigh, modo goal | `G0` (incluye aplicar «bloquea/corrige» de R-PLAN) | Salida G0 |
-| 3 | T3code, chat nuevo | Luna xhigh, modo goal | `G1.1` | Salida G1.1 |
-| 4 | T3code, chat nuevo | Luna xhigh, modo goal | `G1.2` | Salida G1.2 |
-| 5 | T3code, chat nuevo | Argon | `R-GATE` (G1) | Hallazgos; Luna los aplica al inicio de G2 |
-| 6 | T3code, chat nuevo | Luna xhigh, modo goal | `G2` | Salida G2 → **empiezas a usar N5 a diario** |
-| 7–10 | T3code, chats por tramo de nivel | Luna xhigh, modo goal | `G-NIVEL` con N4, N3, N2, N1 | 3–4 dominios por chat; salida del nivel al completar todos los tramos |
-| tras cada nivel | T3code, chat nuevo | Argon | `R-CONTENIDO` | Tabla de correcciones aplicada en el siguiente chat |
-| después de G6 | T3code, chat nuevo | Luna xhigh, modo goal | `G7` | Salida global §5 salvo portadas |
-| después de G7 | T3code, chat nuevo | Luna xhigh, modo goal | `G8` | Portadas 100 % |
-| si algo falla dos veces | Antigravity o T3code | Opus | `RESCATE` | Plan corto de desbloqueo |
+Los números son presupuestos editoriales propios, **no listas oficiales JLPT**. La misma entrada no se cuenta como nueva en varios niveles. Las cifras actuales se recalculan con `scripts/metrics.mjs` al cerrar nivel, no a mano en cada chat.
 
-Reglas de operación: no reutilices un chat largo para otra etapa (abre uno nuevo; el estado vive en `docs/estado-actual.md`). Si un chat de nivel se queda sin contexto, abre otro con el mismo prompt: retoma desde `estado-actual.md` y el último commit. Puedes estudiar en la app mientras Luna produce; solo evita tener la app abierta durante un cambio de esquema de G1.
+| Contenido | F + N5 | N4 | N3 | N2 | N1 | Cierre global |
+|---|---:|---:|---:|---:|---:|---|
+| Lemas nuevos, objetivo | 750 | 750 | 2.250 | 2.250 | 4.000 | ≥9.000 únicos; objetivo 10.000; ±10 % por nivel salvo F/N5 ≥750, sin bajar el global |
+| Patrones nuevos N4–N1 | conservar F/N5 ≥60 | 110 | 130 | 140 | 140 | ≥520 nuevos N4–N1 y ≥630 totales, sin duplicar flexiones |
+| Pasajes de lectura | 24 | 30 | 45 | 54 | 75 | ≥228 |
+| Tareas de escucha | 36 | 60 | 90 | 108 | 150 | ≥444 con archivos reales |
+| Producción abierta guiada | según objetivo | según objetivo | ≥1/dominio | ≥2/dominio | ≥2/dominio | Modelo/rúbrica después de escribir; nunca calificación automática ficticia |
+
+Kanji: ≥2.000 con reconocimiento/lectura enseñados dentro de palabras, deduplicados del inventario interno de 2.383; los restantes llevan motivo de aplazamiento concreto. Se conservan los 84 candidatos internos N5. No se infiere cobertura de una mera aparición. Cada objetivo evaluable ofrece introducción y ≥2 oportunidades independientes **en su propia modalidad**, entre estudio y repaso.
+
+D14 resuelve la contradicción de densidad D7/D13: una lección/catálogo contiene su banco completo, mientras una **ronda de práctica** presenta hasta 12 tareas F–N4 o 16 N3–N1, con continuidad explícita. Léxico nuevo: objetivo 5–7 por lección F–N4 (margen 4–8), 8–10 N3–N1 (margen 6–10); gramática 1–2 patrones nuevos. Las palabras de apoyo se identifican sin inflar el conteo. No reducir evidencia para hacer caber una ronda. No marcar una unidad completa por terminar solo la primera ronda. La implementación conserva el cursor/orden histórico: partir la presentación no renumera tareas persistidas. Los límites viven en contrato/configuración, no en vistas.
+
+Se amplían `src/content/{lexicon,grammar,texts}` y el generador común. Primero se corrigen las familias de fallos y se valida una unidad completa por familia, después se producen tramos. Se conserva la política de fuentes D2/D11: ejemplos originales, procedencia/licencia, restricciones de JMdict y sentido léxico resueltos, sin redistribuir rankings prohibidos. Cada tramo entrega tablas, derivados reproducibles, enseñanza, tareas, textos, audio y portadas trazables; C13 consolida huecos, no pospone toda la multimedia hasta el final.
+
+## 5. Las 17 entregas y sus dependencias
+
+Las dependencias, responsables activos, taskIds y estados se actualizan **solo** en [ejecucion-cierre.json](ejecucion-cierre.json). Esta tabla fija alcance y archivos responsables. Un hallazgo se asigna a una de estas entregas; no crea otra fase global.
+
+| ID | Entrega y salida concreta | Propiedad principal | Depende de |
+|---|---|---|---|
+| C00 | Recuperar candidatos Enter y cinco audios; revisar únicamente el hueco pendiente, integrar paths de producto compatibles; resolver AU-03c H02/H03 restantes. Baseline de evidencia reutilizable y respaldo de datos antes de migrar. | `prototipo-ui/{inicio-cero,beginner-practice,listening-practice-audio}.tsx`, contratos de selección/modelos; manifiestos/archivos de los cinco audios. Candidatos en el encargo. | — |
+| C01 | Eliminar pruebas duplicadas de `output/**`; validación focal de verdad con referencias globales indexadas; agrupar preparación/cargas compartidas y dejar un build integral de release. Preparar worktrees con dependencias/derivados documentados. Conservar cobertura útil y comparar alcance/resultados. | `package.json`, configuración Vitest, `scripts/validate-content-batches.mjs`, harness de scripts y setup. | — |
+| C02 | Corregir causas compartidas de AU-03a/03b y N3 A1: JSON inválido visible, restricciones de lecturas/sentidos, alias, cobertura real, vocabulario futuro, respuesta abierta, evidencia auditiva y densidad D14. Una muestra end-to-end por familia valida el contrato antes de producir. | `src/content/schema.ts`, generadores/validadores, `src/course/{teaching,evidence,session}.ts` y fuentes responsables. | C00, C01 |
+| C03 | Completar selección por utilidad/requisitos, repaso espaciado y rendimiento. Adaptar biblioteca existente (ts-fsrs o equivalente fundamentado), fijando versión de paquete y modelo por separado; estado adicional versionado compatible con Session v1. Resolver benchmark por causa, no subiendo el umbral. | `src/course/{eligibility,selection-policy.json,reviews,review-policy.json,session}.ts/json`, adaptador de memoria, perfil/backup y `scripts/check-perf.mjs`. | C02 |
+| C04 | Acceso privado + API + D1 + almacenamiento de medios. Contrato de identidad/propietario/eventos, migraciones, autorización y pruebas de aislamiento. Preparar despliegue desde temprano y detectar credenciales faltantes. | Nuevo Worker/API, migraciones D1 y Wrangler; ruta y nombres exactos quedan fijados en la ficha antes de editar. | C01 |
+| C05 | Sincronización/offline: outbox local durable, eventos idempotentes, cursores y conflictos; caché por versión y lección, reanudación y estados de red. Importación explícita de perfiles existentes. | Store/adaptador de sincronización, API de eventos, service worker/caché, `use-profile-session`, backup. | C03, C04 |
+| C06 | Cerrar seis vistas, responsive, accesibilidad, atajos/IME y estados de conexión con navegación real. Aplicar temas/preferencias desde fuentes existentes. | `prototipo-ui/` y fichas UI/QA; `src/main.tsx` es entrada canónica. | C00, C05 |
+| C07 | Reparar y completar F + N5, incluidos AU-04a/b, sin regenerar de cero lo válido. Mínimos, cobertura semántica, medios y evaluación por familia. | Tablas F/N5 y fuentes de muestras heredadas; derivados bajo dueño único. | C02 |
+| C08 | Reparar/completar N4 por familias de AU-05a/b y R1–R8. Muestra nueva una sola vez al cierre tras regresiones conocidas. | Tablas N4, textos/medios propios. | C07 |
+| C09 | Reparar N3 D01–D04 del dictamen A1: cobertura, densidad, historial, calidad; cerrar el piloto reutilizando sus datos. | Tablas N3 D01–D04, textos/medios propios. | C08 |
+| C10 | Completar N3 D05–D18 en cuatro tramos enumerados en la cola. | Tablas N3 restantes y medios propios. | C09 |
+| C11 | Completar N2 D01–D18 en cinco tramos. | Tablas N2 y medios propios. | C10 |
+| C12 | Completar N1 D01–D25 en siete tramos y cerrar cobertura transversal T. | Tablas N1, disposición curricular y medios propios. | C11 |
+| C13 | Consolidar todos los medios, portadas, licencias y denominadores; cero clips obligatorios ausentes, sin relleno visual. | Catálogos de medios/portadas, manifests y almacenamiento; único integrador. | C12 |
+| C14 | Aceptación integrada A01–A13: una simulación completa F→N1 con `simulate:learner` sobre el artefacto final, sin bloqueos ni omisiones de escucha obligatoria; datos históricos, UI/plataformas y concurrencia/red; una pasada release tras integrar todo. Repetir simulación solo si cambian entradas relevantes. | Checks existentes ampliados donde falte contrato; evidencia por criterio, sin nuevos planes. | C03, C06, C13 |
+| C15 | Desplegar y verificar A14 en la URL privada; restauración y reversión documentadas. Reutilizar artefacto de C14 cuando sea idéntico. | Configuración de despliegue, D1/R2/Access, guía corta de operación. | C14 |
+| C16 | Cerrar registro, versión, límites, copia de seguridad y tareas hijas. Completar el goal solo con A01–A15 conformes. | Cola, estado, evidencia final y un enlace en historial. | C15 |
+
+C04 avanza en paralelo al trabajo curricular una vez C01 termina. C07–C12 pueden avanzar mientras se completan conexión/UI, porque ya tienen la base C02. No se vuelve a imponer una cadena donde un fallo de teclado impida preparar tablas independientes. Antes de delegar, cada tramo recibe la lista exacta de archivos e IDs; dos escritores no comparten catálogos ni derivados.
+
+**Distribución:** Sol 6.1 coordina, integra y resuelve contratos transversales; Luna implementa piezas acotadas, produce tablas, hace búsquedas y QA focal. Máximo dos hijos activos, sin nietos. No se crean chats por cada literal ni se exige otro modelo como aprobación ceremonial.
+
+## 6. Arquitectura de conexión adoptada
+
+Destino: **Cloudflare Workers Static Assets + Worker API + D1** y **R2 privado para audio a escala**. Cloudflare Access con lista de hasta cinco correos y acceso por código de un solo uso es la primera opción técnica; se confirma disponibilidad de la cuenta al iniciar C04. No requiere inventar contraseña propia. Se conservan uso privado y ausencia de autoinscripción. No contratar servicios de pago ni ampliar políticas a otras apps sin autorización.
+
+La API valida el JWT de Access (firma/JWKS, emisor, audiencia, caducidad) y deriva el propietario del token; no confía en un email enviado por el navegador. **La documentación actual advierte que `ctx.access` no se propaga al Worker detrás de Static Assets**; no construir seguridad sobre esa propiedad. Proteger también rutas de activos, medios y despliegues alternativos. Identidad simulada solo en desarrollo local. Fuentes y límites en el [protocolo T3/infraestructura](README.md#fuentes-y-límites-verificados-2026-10-23).
+
+Sincronización: IDs estables de evento por dispositivo, payload inmutable, deduplicación en servidor, secuencia de recepción y cursor por cliente. Insertar evento y avance de cursor de forma transaccional. No resolver intentos concurrentes con “última escritura gana”. Mantener fecha observada y recepción separadas; conflictos de reloj/versiones no fabrican intentos. Los borradores/posición de sesión pertenecen a cada dispositivo; los intentos se fusionan y el progreso/memoria se recalculan de forma determinista. Ajustes que admitan última escritura declaran su regla; intentos nunca se descartan.
+
+Guardar localmente antes de transmitir, reintentar con backoff acotado, paginar deltas y manejar respuesta perdida después de commit remoto. Caché offline de app/curso previamente descargado con versión y propietario; cerrar sesión borra acceso/cachés privados según contrato sin borrar silenciosamente una cola pendiente: primero sincronizar, exportar o pedir descarte explícito. Nueva instalación sin conexión no se anuncia como posible. El permiso revocado se aplica al recuperar conexión; no se promete revocar a distancia archivos ya descargados en un dispositivo offline.
+
+Al iniciar C04, comprobar las credenciales disponibles sin mostrarlas; si faltan, pedir en un único mensaje los datos no secretos imprescindibles y usar el mecanismo privado de secretos. Continuar las entregas independientes. Credenciales, prueba física o revisión humana no se sustituyen por resultados inventados. Una dependencia externa obligatoria ausente (por ejemplo, credenciales de despliegue) deja su criterio pendiente y una acción concreta; nunca autoriza marcar el goal completo. La revisión humana y la prueba física no disponibles se declaran como límites conforme a §1/A12; no bloquean por sí solas esta entrega ni sustituyen las pruebas de navegador exigidas.
+
+## 7. Cierre sin rondas infinitas
+
+Cada entrega tiene un alcance, un dueño, una comprobación por riesgo y evidencia ligada a sus entradas. No se repite una prueba por cambiar de chat o porque el commit incluya solo Markdown. Fallo reproducible → familia afectada → corrección común → regresión focal → muestra independiente definida. Tras dos rondas del mismo enfoque sin resolver la causa, Sol rediseña esa pieza con diagnóstico concreto; no abre una tercera auditoría general ni cambia de modelo para buscar un dictamen verde.
+
+Las muestras, severidades, condiciones de repetición, comandos y propiedad de worktrees están fijadas en [reglas-de-ejecucion.md](reglas-de-ejecucion.md). Un error de herramienta/interrupción es evidencia incompleta, no un nuevo defecto de producto. Una aceptación solo se reabre por un cambio que la invalida o un defecto nuevo reproducible. La salida de C16 termina este encargo; no convierte la app en un proyecto de revisión permanente.

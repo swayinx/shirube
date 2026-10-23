@@ -1,5 +1,7 @@
 # Aplicación temprana, frecuencia, kanji, ritmo propio y despliegue
 
+> **Vigencia 2026-10-23:** Referencia de método y fuentes. El acceso privado, sincronización y despliegue pasan a requisito de C04/C05/C15; cualquier formulación anterior de “propuesto para después” queda sustituida por C00–C16/D14. [Plan único](plan-maestro/plan-final-curso-completo.md).
+
 Decisiones del usuario e investigación: 2026-10-11, America/Lima.
 Estado: requisitos y diseño documentados; especificación y catálogos candidatos en
 [material/README.md](material/README.md). Motor, autoría masiva y publicación pendientes.

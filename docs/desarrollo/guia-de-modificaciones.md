@@ -1,5 +1,7 @@
 # Guía de modificaciones de Shirube
 
+> **Vigencia 2026-10-23:** Guía técnica de responsabilidades. La selección de comprobaciones y documentación es proporcional según las reglas C00–C16; no exige ficha nueva ni build para una tarea S documental. [Plan único](../plan-maestro/plan-final-curso-completo.md).
+
 Actualizado: 2026-10-15, America/Lima. Guía de navegación y contratos, no lista
 de cambios ya realizados ni certificación de producto. Empezar por
 [estado actual](../estado-actual.md) para conocer etapa, pendientes con ID y

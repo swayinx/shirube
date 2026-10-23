@@ -1,5 +1,7 @@
 # Construcción del curso completo sin desarrollar cada bloque desde cero
 
+> **Vigencia 2026-10-23:** Referencia de construcción y principios. La secuencia, los tamaños de ronda y el cierre vigentes son C00–C16/D14; no aplicar aquí órdenes de etapas anteriores. [Plan único](plan-maestro/plan-final-curso-completo.md).
+
 Fecha de investigación: 2026-10-11. Propuesta de producto, todavía no implementada.
 La especificación/catálogos/muestras del material se entregaron por petición explícita
 en [material/README.md](material/README.md); no equivale a construir la plataforma.
