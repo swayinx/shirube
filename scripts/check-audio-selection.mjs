@@ -1,0 +1,199 @@
+#!/usr/bin/env node
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import { spawn } from 'node:child_process';
+import { copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from 'node:fs/promises';
+import http from 'node:http';
+import os from 'node:os';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const temp = await mkdtemp(path.join(os.tmpdir(), 'shirube-audio-selection-'));
+const hash = bytes => createHash('sha256').update(bytes).digest('hex');
+const transcript = 'かなのテストです。';
+const ids = {
+  explicit: 'audio.fixture.selected-explicit',
+  fallback: 'audio.fixture.selected-fallback',
+  n4: 'audio.fixture.n4-unselected',
+  n3: 'audio.fixture.n3-unselected',
+  extra: 'audio.fixture.n3-extra-planned',
+  untouched: 'audio.fixture.n3-available',
+};
+const itemIds = { explicit: 'item.fixture.explicit', fallback: 'item.fixture.fallback', n4: 'item.fixture.n4', n3: 'item.fixture.n3' };
+const synthesisRequests = [];
+let server;
+
+function wavSilence() {
+  const sampleRate = 24000, sampleCount = 2400, dataBytes = sampleCount * 2;
+  const wav = Buffer.alloc(44 + dataBytes);
+  wav.write('RIFF', 0); wav.writeUInt32LE(36 + dataBytes, 4); wav.write('WAVE', 8);
+  wav.write('fmt ', 12); wav.writeUInt32LE(16, 16); wav.writeUInt16LE(1, 20);
+  wav.writeUInt16LE(1, 22); wav.writeUInt32LE(sampleRate, 24);
+  wav.writeUInt32LE(sampleRate * 2, 28); wav.writeUInt16LE(2, 32); wav.writeUInt16LE(16, 34);
+  wav.write('data', 36); wav.writeUInt32LE(dataBytes, 40);
+  return wav;
+}
+
+function planned(id, itemId, text) {
+  return {
+    id, kind: 'audio', status: 'planned', itemIds: [itemId],
+    uses: ['teaching-audio', 'listening-practice-unverified', 'listening-model'],
+    language: 'ja', transcript: text, system: 'kana',
+    objective: { id: `obj.${itemId}.listening-comprehension`, statement: 'Comprender el fixture de audio.' },
+    source: { proposal: 'fixture' }, plannedReason: `${id}: fixture planned.`, license: null,
+    intendedUse: 'Fixture sintética.',
+    reviews: {
+      asset: { status: 'pending', note: 'Fixture.' },
+      pronunciation: { status: 'pending', note: 'Fixture.' },
+      didactic: { status: 'pending', note: 'Fixture.' },
+    },
+  };
+}
+
+function run(args, url) {
+  return new Promise((resolve, reject) => {
+    const child = spawn(process.execPath, [path.join(temp, 'scripts/generate-audio.mjs'), ...args], {
+      env: { ...process.env, VOICEVOX_URL: url },
+    });
+    let stdout = '', stderr = '';
+    child.stdout.setEncoding('utf8').on('data', chunk => { stdout += chunk; });
+    child.stderr.setEncoding('utf8').on('data', chunk => { stderr += chunk; });
+    child.on('error', reject);
+    child.on('close', status => resolve({ status, stdout, stderr }));
+  });
+}
+
+async function digestFiles(dir) {
+  const result = new Map();
+  async function visit(current) {
+    for (const entry of await readdir(current, { withFileTypes: true })) {
+      const full = path.join(current, entry.name);
+      if (entry.isDirectory()) await visit(full);
+      else result.set(path.relative(temp, full), hash(await readFile(full)));
+    }
+  }
+  await visit(dir);
+  return result;
+}
+
+try {
+  const sourceDirs = [
+    'src/content/grammar', 'src/content/texts', 'src/course', 'scripts',
+  ];
+  for (const dir of sourceDirs) await mkdir(path.join(temp, dir), { recursive: true });
+  await copyFile(path.join(root, 'scripts/generate-audio.mjs'), path.join(temp, 'scripts/generate-audio.mjs'));
+  await copyFile(path.join(root, 'src/course/audio-voice-catalog.json'), path.join(temp, 'src/course/audio-voice-catalog.json'));
+
+  const grammar = (level, domainId, patternId, audioRef) => ({
+    schema: 'shirube.grammar-batch.v1', level, domainId,
+    patterns: [{ id: patternId, examples: [{ audioRef, reading: transcript }] }],
+  });
+  const n5Pattern = grammar('N5', 'fixture-n5', itemIds.fallback, ids.fallback);
+  const n4Pattern = grammar('N4', 'fixture-n4', itemIds.n4, ids.n4);
+  const n3Pattern = grammar('N3', 'fixture-n3', itemIds.n3, ids.n3);
+  await writeFile(path.join(temp, 'src/content/grammar/n5.json'), JSON.stringify(n5Pattern));
+  await writeFile(path.join(temp, 'src/content/grammar/n4.json'), JSON.stringify(n4Pattern));
+  await writeFile(path.join(temp, 'src/content/grammar/n3.json'), JSON.stringify(n3Pattern));
+  await writeFile(path.join(temp, 'src/content/texts/n5.json'), JSON.stringify({
+    schema: 'shirube.texts.v1', level: 'N5', domainId: 'fixture-n5',
+    passages: [{ id: 'text.fixture', itemId: itemIds.explicit, turns: [{ audioRef: ids.explicit, audioText: transcript, voiceId: '13' }] }],
+  }));
+
+  const untouchedBytes = Buffer.from('unchanged unselected Ogg fixture');
+  const untouchedFile = 'public/course-audio/n3/fixture/untouched.ogg';
+  await mkdir(path.dirname(path.join(temp, untouchedFile)), { recursive: true });
+  await writeFile(path.join(temp, untouchedFile), untouchedBytes);
+  const resources = [
+    planned(ids.explicit, itemIds.explicit, transcript),
+    planned(ids.fallback, itemIds.fallback, transcript),
+    planned(ids.n4, itemIds.n4, transcript),
+    planned(ids.n3, itemIds.n3, transcript),
+    planned(ids.extra, 'item.fixture.extra', transcript),
+    {
+      id: ids.untouched, kind: 'audio', status: 'available', file: untouchedFile,
+      mimeType: 'audio/ogg', sha256: hash(untouchedBytes), source: {}, license: null,
+      reviews: { asset: { status: 'pending' }, didactic: { status: 'pending' } },
+    },
+  ];
+  const catalogPath = path.join(temp, 'src/course/media-catalog.json');
+  await writeFile(catalogPath, JSON.stringify({ schema: 'shirube.course-media.v1', resources }, null, 2) + '\n');
+
+  server = http.createServer(async (request, response) => {
+    const url = new URL(request.url, 'http://127.0.0.1');
+    if (url.pathname === '/version') { response.end(JSON.stringify('fixture-voicevox-1')); return; }
+    if (url.pathname === '/speakers') {
+      response.setHeader('content-type', 'application/json');
+      response.end(JSON.stringify([
+        { name: '四国めたん', speaker_uuid: 'fixture-metan', styles: [{ id: 2, name: 'ノーマル' }] },
+        { name: '青山龍星', speaker_uuid: 'fixture-ryusei', styles: [{ id: 13, name: 'ノーマル' }] },
+      ]));
+      return;
+    }
+    if (url.pathname === '/audio_query') {
+      const speakerId = Number(url.searchParams.get('speaker'));
+      const text = url.searchParams.get('text');
+      response.setHeader('content-type', 'application/json');
+      response.end(JSON.stringify({ text, speaker: speakerId, speedScale: 1, pitchScale: 0, intonationScale: 1, volumeScale: 1, prePhonemeLength: 0.1, postPhonemeLength: 0.1, outputSamplingRate: 24000, outputStereo: false, kana: text }));
+      return;
+    }
+    if (url.pathname === '/synthesis') {
+      const speakerId = Number(url.searchParams.get('speaker'));
+      const chunks = [];
+      for await (const chunk of request) chunks.push(chunk);
+      const query = JSON.parse(Buffer.concat(chunks).toString('utf8'));
+      synthesisRequests.push({ speakerId, query });
+      response.setHeader('content-type', 'audio/wav');
+      response.end(wavSilence());
+      return;
+    }
+    response.statusCode = 404; response.end();
+  });
+  await new Promise(resolve => server.listen(0, '127.0.0.1', resolve));
+  const url = `http://127.0.0.1:${server.address().port}`;
+
+  const before = new Map(resources.map(resource => [resource.id, structuredClone(resource)]));
+  const expectedFallbackSpeaker = [2, 13][createHash('sha256').update(ids.fallback).digest()[0] % 2];
+  const generated = await run(['--id', ids.explicit, '--id', ids.fallback, '--id', ids.fallback], url);
+  assert.equal(generated.status, 0, generated.stderr || generated.stdout);
+  assert.equal(synthesisRequests.length, 2, 'IDs duplicados deben sintetizarse una sola vez.');
+  assert.deepEqual(synthesisRequests.map(entry => entry.speakerId).sort(), [13, expectedFallbackSpeaker].sort(), 'La selección debe conservar voces explícitas y deterministas del plan global.');
+
+  const afterCatalog = JSON.parse(await readFile(catalogPath, 'utf8'));
+  const afterById = new Map(afterCatalog.resources.map(resource => [resource.id, resource]));
+  for (const id of [ids.n4, ids.n3, ids.extra, ids.untouched]) assert.deepEqual(afterById.get(id), before.get(id), `${id}: recurso no seleccionado cambió.`);
+  assert.equal(hash(await readFile(path.join(temp, untouchedFile))), hash(untouchedBytes), 'Un archivo no seleccionado cambió.');
+  const records = generated.stdout.split('\n').filter(line => line.startsWith('AUDIO_RECORD ')).map(line => JSON.parse(line.slice('AUDIO_RECORD '.length)));
+  assert.deepEqual(records.map(record => record.id).sort(), [ids.explicit, ids.fallback].sort());
+  assert(records.every(record => record.transcript === transcript && record.path && /^[a-f0-9]{64}$/.test(record.sha256) && record.synthesisParameters));
+  assert(records.every(record => afterById.get(record.id).reviews.pronunciation.status === 'pending'));
+  const beforeCheck = hash(await readFile(catalogPath));
+  const beforeFiles = await digestFiles(path.join(temp, 'public'));
+  const beforeRequests = synthesisRequests.length;
+  const focalCheck = await run(['--check', '--id', ids.explicit], url);
+  assert.equal(focalCheck.status, 0, focalCheck.stderr || focalCheck.stdout);
+  assert.equal(hash(await readFile(catalogPath)), beforeCheck, 'El --check focal escribió media-catalog.json.');
+  assert.deepEqual(await digestFiles(path.join(temp, 'public')), beforeFiles, 'El --check focal escribió o alteró un archivo.');
+  assert.equal(synthesisRequests.length, beforeRequests, 'El --check focal llamó a síntesis.');
+
+  const beforeUnknown = hash(await readFile(catalogPath));
+  const unknown = await run(['--id', 'audio.fixture.unknown'], url);
+  assert.notEqual(unknown.status, 0, 'Un ID desconocido debe fallar.');
+  assert.match(unknown.stderr, /audioRef desconocido/u);
+  assert.equal(hash(await readFile(catalogPath)), beforeUnknown, 'Un ID desconocido escribió el catálogo.');
+  assert.equal(synthesisRequests.length, beforeRequests, 'Un ID desconocido llamó a síntesis.');
+  for (const invalidArgs of [['--id'], ['--unknown']]) {
+    const invalid = await run(invalidArgs, url);
+    assert.notEqual(invalid.status, 0, `${invalidArgs.join(' ')} debe fallar.`);
+    assert.equal(hash(await readFile(catalogPath)), beforeUnknown, 'Argumentos inválidos escribieron el catálogo.');
+    assert.equal(synthesisRequests.length, beforeRequests, 'Argumentos inválidos llamaron a síntesis.');
+  }
+
+  const globalCheck = await run(['--check'], url);
+  assert.equal(globalCheck.status, 0, globalCheck.stderr || globalCheck.stdout);
+  assert.equal(hash(await readFile(catalogPath)), beforeUnknown, 'El --check global dejó de ser de solo lectura.');
+  console.log(`Selección de audio: 2 IDs exactos; duplicado deduplicado; voz explícita y fallback ${expectedFallbackSpeaker}; N4/N3, JSON y hash fuera de selección intactos; --check focal/global, ID desconocido y argumentos inválidos sin escrituras.`);
+} finally {
+  if (server) await new Promise(resolve => server.close(resolve));
+  await rm(temp, { recursive: true, force: true });
+}

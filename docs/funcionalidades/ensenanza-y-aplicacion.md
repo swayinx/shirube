@@ -471,3 +471,14 @@ define el escenario de Ayuda: abrir, cerrar sin pista y responder deja el intent
 asistido; una tarea nueva sin ayuda queda independiente. Ese escenario ya tiene QA
 Chromium focal previo; no se repitió en esta tarea de proceso. No se añadió prueba
 de fuente para `openHelp`; véase la [guía de modificaciones](../desarrollo/guia-de-modificaciones.md).
+
+## Recuperación de foco C00 (2026-10-23)
+
+Se recuperan los tres componentes de `dc1dde1`, sin sus documentos históricos.
+La práctica posee el foco de entrada/resultado y el reproductor ofrece una
+acción accesible; espera disponibilidad de perfil/payload/audio. Replays notifican
+el final para devolver foco al campo. No cambia Session v1, IDs ni guardas IME.
+`npm run typecheck:ui`: exit 0. La build heredada exit 0 se conserva en el
+worktree `t3-57e04a1c/output/verification/enter-flow-r2-20261023/`.
+QA funcional independiente y AU03c H02/H03 siguen pendientes; recuperar el
+candidato no cierra esos hallazgos.

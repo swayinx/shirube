@@ -41,7 +41,8 @@
       "id": "EXT-01",
       "neededBy": "C04",
       "description": "Cuenta Cloudflare, acceso autorizado y lista de hasta cinco correos; comprobar disponibilidad antes de pedir",
-      "status": "unchecked"
+      "status": "in_progress",
+      "evidence": "wrangler 4.144.0 whoami: OAuth válido; cuenta 57e820139ad231f48aa2f9fb7cc95074; lista de correos solicitada una vez. Access/R2 pendientes de verificar."
     },
     {
       "id": "EXT-02",
@@ -88,9 +89,13 @@
         "A13",
         "A15"
       ],
-      "taskIds": [],
+      "taskIds": [
+        "node:delegated-task:command%3Amcp%3A5c516a54-584f-41e9-86f2-0ca49b691eac%3Adelegate-task%3Ashirube-c01-focal-validator-r1-20261023"
+      ],
       "commits": [],
-      "evidence": [],
+      "evidence": [
+        "/home/chris/.t3/worktrees/shirube/t3-c1ab4472/output/verification/c01-focal-validator-20261023/alcance-y-propuesta.md"
+      ],
       "blocker": null
     },
     {

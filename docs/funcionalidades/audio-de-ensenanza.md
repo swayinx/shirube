@@ -139,3 +139,15 @@ acceder a `/var/run/docker.sock`; `GET /version` devuelve conexión rechazada.
 No se generó audio. La escucha permanece bloqueada en N5 D01; el audio, el hash y
 las revisiones técnicas no se inventan. Pronunciación nativa y publicación siguen
 pendientes.
+
+## Recuperación C00 (2026-10-23)
+
+Integrados selectivamente generador/selector y los cinco recursos de N5 D12 de
+`5d6e3a6`, sin restaurar documentación antigua. OGG copiados desde el worktree
+heredado y cotejados con los cinco SHA-256 de
+`output/verification/c00-recovery-20261023/five-ogg.sha256`.
+`node scripts/check-audio-selection.mjs`: exit 0; selección exacta, deduplicación,
+voz y ausencia de cambios fuera del alcance. El selector añade `--id <audioRef>`
+repetible al generador existente; sin IDs mantiene su alcance global.
+La revisión funcional heredada de seis tareas/15 reproducciones se conserva;
+no se repite síntesis ni se aprueba pronunciación. QA integrada C00 pendiente.

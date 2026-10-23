@@ -62,14 +62,10 @@ export default function BeginnerApp() {
   useEffect(()=>{ const navigate=()=>{const next=currentPage();if(next!==page)previousPage.current=page;setPage(next);setMenu(false);window.scrollTo(0,0);};window.addEventListener('hashchange',navigate);return()=>window.removeEventListener('hashchange',navigate);},[page]);
   useEffect(()=>{
     document.title=`Shirube · ${pages[page]}`;
+    if(page==='estudio'&&(session.phase==='practice'||session.phase==='intro'&&!lesson.review))return;
     const focus=()=>{
       const heading=document.querySelector<HTMLElement>('h1.page-title');
-      const practice=page==='estudio'&&session.phase==='practice';
-      const target=practice
-        ?session.feedback
-          ?document.querySelector<HTMLElement>('main [data-primary-action]')??heading
-          :document.querySelector<HTMLElement>('main #beginner-open-response:not(:disabled), main #beginner-answer:not(:disabled)')
-        :page==='historial'?heading:document.querySelector<HTMLElement>('main [data-primary-action]')??heading;
+      const target=page==='historial'?heading:document.querySelector<HTMLElement>('main [data-primary-action]')??heading;
       if(!target||target.closest('fieldset:disabled')||target.matches(':disabled'))return false;
       target.focus({preventScroll:true});return document.activeElement===target;
     };
@@ -170,7 +166,7 @@ export default function BeginnerApp() {
           {page==='estudio'&&!studyBlocked&&session.phase==='practice'&&<>
             <Title label={`${lesson.reference} · ${lesson.review?'REPASA':'PRACTICA'}`} title={session.feedback?'Tu resultado.':task.kind==='meaning'?'¿Qué significa esta palabra?':writing?'Del significado a la palabra.':item.meaning?'Lee esta palabra.':'Reconoce este signo.'}><a className="text-link" href="#inicio"><ArrowLeft size={16}/>Pausar</a></Title>
             <div className="beginner-task-progress"><span>{lesson.title}</span><span>Pregunta {session.taskIndex+1} de {lesson.tasks.length}</span><progress aria-label="Avance de preguntas en este tramo" value={session.taskIndex} max={lesson.tasks.length}/></div>
-            <Suspense fallback={<p role="status">Abriendo la práctica…</p>}><BeginnerPractice key={`${lesson.id}:${task.id}:${session.round}`} session={session} lesson={lesson} task={task} access={courseAccess.access} setSession={setSession} onAdvance={advance}/></Suspense>
+            <Suspense fallback={<p role="status">Abriendo la práctica…</p>}><BeginnerPractice key={`${lesson.id}:${task.id}:${session.round}`} session={session} lesson={lesson} task={task} access={courseAccess.access} ready={!storage.loading&&!storage.blocked} setSession={setSession} onAdvance={advance}/></Suspense>
           </>}
 
           {page==='estudio'&&!studyBlocked&&session.phase==='complete'&&<><Title label={finished?'CIERRE DEL RECORRIDO':lesson.reference} title={reviewBank?'Terminaste este repaso.':finished?'Completaste el recorrido inicial.':'Terminaste este tramo.'}/><div className="study-layout"><Card className="beginner-complete"><span className="beginner-complete-icon"><Check size={28}/></span><h2>{lesson.title}</h2><p>{finished?`Recorriste ${overview.counts.completedLessons} tramos y registraste ${overview.counts.attempts} intentos en este perfil. Este cierre no declara dominio.`:'Estas son las respuestas que registraste en este tramo. Puedes revisar los detalles en Mi aprendizaje.'}</p><dl className="beginner-result-counts"><div><dt>Aciertos sin ayuda</dt><dd>{cleanAttempts.length}</dd></div><div><dt>Intentos con apoyo</dt><dd>{assistedAttempts.length}</dd></div><div><dt>Intentos registrados</dt><dd>{lessonAttempts.length}</dd></div></dl>{!finished&&nextTarget&&<div className="beginner-next"><span className="eyebrow">{overview.next.kind==='blocked'?'REVISA LAS BASES':'A CONTINUACIÓN'}</span><h3>{nextTarget.title}</h3><p>{overview.next.reason}</p></div>}<div className="beginner-complete-actions"><button data-primary-action className="btn btn-primary" onClick={next}>{reviewBank?'Volver a Repasos':finished?(lesson.review?'Repetir este repaso':'Ver mis intentos'):overview.next.kind==='blocked'?'Revisar requisitos':'Continuar'}<ArrowRight size={18}/></button><a className="btn btn-outline-secondary" href="#historial">Ver mis intentos</a></div></Card><Card><Suspense fallback={<p role="status">Cargando evidencia…</p>}><BeginnerEvidence lesson={lesson} attempts={session.attempts}/></Suspense></Card></div></>}

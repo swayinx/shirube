@@ -15,6 +15,7 @@ type Props = {
   lesson:Lesson;
   task:Task;
   access:'preview'|'published';
+  ready:boolean;
   setSession:Dispatch<SetStateAction<Session>>;
   onAdvance:()=>void;
 };
@@ -25,8 +26,8 @@ function japaneseAwareText(text:string) {
 }
 
 /** Una misma interacción para práctica y repaso; contenido y resultado se conservan en Session. */
-export default function BeginnerPractice({session,lesson,task:taskInput,access,setSession,onAdvance}:Props) {
-  const field=useRef<HTMLInputElement|HTMLTextAreaElement>(null),continueButton=useRef<HTMLButtonElement>(null);
+export default function BeginnerPractice({session,lesson,task:taskInput,access,ready,setSession,onAdvance}:Props) {
+  const field=useRef<HTMLInputElement|HTMLTextAreaElement>(null),continueButton=useRef<HTMLButtonElement>(null),audioAction=useRef<HTMLButtonElement>(null);
   const dialog=useRef<HTMLDialogElement>(null),helpButton=useRef<HTMLButtonElement>(null);
   const composing=useRef(false),imeEnter=useRef(false);
   const selection=useRef<{start:number;end:number}|null>(null);
@@ -34,7 +35,7 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,s
   const deferred=taskInput.payloadLoading==='deferred';
   const payloadLesson=lesson.payloadLoading==='deferred'?lesson:courseLessons.find(candidate=>candidate.reviewForUnitId===objectiveForTask(taskInput).unitId&&candidate.payloadLoading==='deferred');
   const payloadId=deferred?payloadLesson?.id:undefined;
-  const [empty,setEmpty]=useState(false),[hint,setHint]=useState(false),[pad,setPad]=useState(false),[payload,setPayload]=useState<LessonPayload>(),[payloadError,setPayloadError]=useState(false),[audioFailed,setAudioFailed]=useState(false),[audioHeard,setAudioHeard]=useState(false);
+  const [empty,setEmpty]=useState(false),[hint,setHint]=useState(false),[pad,setPad]=useState(false),[payload,setPayload]=useState<LessonPayload>(),[payloadError,setPayloadError]=useState(false),[audioFailed,setAudioFailed]=useState(false),[audioHeard,setAudioHeard]=useState(false),[audioEndCount,setAudioEndCount]=useState(0);
   useEffect(()=>{let active=true;setPayload(undefined);setPayloadError(false);if(!deferred)return()=>{active=false;};if(!payloadId){setPayloadError(true);return()=>{active=false;};}loadLessonPayload(payloadId).then(value=>{if(active){try{setPayload(requireLessonPayload(value,payloadId));}catch{setPayloadError(true);}}}).catch(()=>{if(active)setPayloadError(true);});return()=>{active=false;};},[deferred,payloadId]);
   const payloadTask=payload?.tasks.find(candidate=>candidate.itemId===taskInput.itemId&&candidate.objectiveId===taskInput.objectiveId&&candidate.kind===taskInput.kind),task=payload&&payloadTask&&deferred?taskFromLessonPayload(payload,taskInput):taskInput;
   const payloadItem=payload?.items.find(candidate=>candidate.id===taskInput.itemId),item=payloadItem??itemFor(task.itemId),writing=task.kind==='writing',meaning=task.kind==='meaning',shortAnswer=task.kind==='short-answer',openResponse=task.kind==='open-response',mode=inputModeForTask(task);
@@ -57,10 +58,10 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,s
       selection.current=null;
     }
   },[session.answer]);
-  useEffect(()=>{
-    if(session.feedback)continueButton.current?.focus({preventScroll:true});
-    else field.current?.focus({preventScroll:true});
-  },[session.feedback]);
+  useLayoutEffect(()=>{
+    const target=session.feedback?continueButton.current:listening&&!listeningReady?audioAction.current:field.current;
+    if(ready&&target&&!target.matches(':disabled'))target.focus({preventScroll:true});
+  },[session.feedback,task.id,ready,payload,listeningReady,audioEndCount]);
   if(deferred&&!payload&&!payloadError) return <section className="card practice-card" aria-live="polite"><div className="card-body">Verificando el contenido de la actividad…</div></section>;
   if(payloadError) return <section className="card practice-card" role="alert"><div className="card-body"><p>No se pudo verificar el contenido. Tu sesión permanece guardada.</p><button type="button" className="btn btn-outline-secondary" onClick={()=>window.location.reload()}>Recargar y reintentar</button></div></section>;
   if(deferred&&payload&&(!payloadTask||!payloadItem||payload.lessonId!==payloadId)) return <section className="card practice-card" role="alert"><div className="card-body">El payload no contiene la pregunta seleccionada. Tu sesión permanece guardada.</div></section>;
@@ -145,7 +146,7 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,s
         <div className="practice-prompt" id="practice-prompt">
           <p>{task.prompt??(writing?`Escribe la palabra en ${mode==='katakana'?'katakana':'hiragana'}.`:meaning?'Escribe su significado en español.':'Escribe la lectura con letras latinas; por ejemplo, あ → a.')}</p>
           {listening ? playback
-            ? <ListeningPracticeAudio key={task.id} media={playback.media} url={playback.url} sequence={completeSequence} onError={()=>setAudioFailed(true)} onEnded={()=>setAudioHeard(true)}/>
+            ? <ListeningPracticeAudio key={task.id} media={playback.media} url={playback.url} sequence={completeSequence} actionRef={audioAction} onError={()=>setAudioFailed(true)} onEnded={()=>{setAudioHeard(true);setAudioEndCount(count=>count+1);}}/>
             : <p className="listening-audio-status" role="status">Audio no disponible o pendiente de revisión. Esta pregunta todavía no se puede responder.</p>
             : <h2 lang={writing||shortAnswer?'es':meaning?'ja':'ja'} className={writing||meaning||shortAnswer?'meaning-stimulus':'kana-stimulus'}>{shortAnswer?japaneseAwareText(task.stimulus??item.form):task.stimulus??(writing?item.meaning:item.form)}</h2>}
           {writing&&!task.stimulus&&<span>{item.context}</span>}

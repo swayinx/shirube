@@ -27615,7 +27615,7 @@
     {
       "id": "audio.n5.d12.example.pattern.integrated-reading-listening.answer-north",
       "kind": "audio",
-      "status": "planned",
+      "status": "available",
       "itemIds": [
         "pat.n5.d12.integrated-reading-listening"
       ],
@@ -27632,17 +27632,53 @@
         "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
       },
       "plannedReason": "VOICEVOX local en http://127.0.0.1:50021 no respondió en 2026-10-21T12:55:35.293Z; audio.n5.d12.example.pattern.integrated-reading-listening.answer-north permanece sin archivo reproducible.",
-      "license": null,
-      "source": {},
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "file": "public/course-audio/n5/d12-comparacion-lectura-integrada/audio.n5.d12.example.pattern.integrated-reading-listening.answer-north.ogg",
+      "mimeType": "audio/ogg",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      },
+      "source": {
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.n5.d12.example.pattern.integrated-reading-listening.answer-north",
+        "title": "Audio sintetizado en kana: きたのみちのほうがちかいです。",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-23",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
       "reviews": {
         "asset": {
-          "status": "pending"
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-23",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
         },
         "pronunciation": {
           "status": "pending"
         },
         "didactic": {
-          "status": "pending"
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-23",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
         }
       }
     },
@@ -28033,7 +28069,7 @@
     {
       "id": "audio.n5.d12.text.directions.answer-different",
       "kind": "audio",
-      "status": "planned",
+      "status": "available",
       "itemIds": [
         "pat.n5.d12.integrated-reading-listening"
       ],
@@ -28050,24 +28086,60 @@
         "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
       },
       "plannedReason": "VOICEVOX local en http://127.0.0.1:50021 no respondió en 2026-10-21T12:55:35.293Z; audio.n5.d12.text.directions.answer-different permanece sin archivo reproducible.",
-      "license": null,
-      "source": {},
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "file": "public/course-audio/n5/d12-comparacion-lectura-integrada/audio.n5.d12.text.directions.answer-different.ogg",
+      "mimeType": "audio/ogg",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      },
+      "source": {
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.n5.d12.text.directions.answer-different",
+        "title": "Audio sintetizado en kana: いいえ、ちがいます。",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-23",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
       "reviews": {
         "asset": {
-          "status": "pending"
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-23",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
         },
         "pronunciation": {
           "status": "pending"
         },
         "didactic": {
-          "status": "pending"
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-23",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
         }
       }
     },
     {
       "id": "audio.n5.d12.text.directions.answer-south",
       "kind": "audio",
-      "status": "planned",
+      "status": "available",
       "itemIds": [
         "pat.n5.d12.integrated-reading-listening"
       ],
@@ -28084,24 +28156,60 @@
         "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
       },
       "plannedReason": "VOICEVOX local en http://127.0.0.1:50021 no respondió en 2026-10-21T12:55:35.293Z; audio.n5.d12.text.directions.answer-south permanece sin archivo reproducible.",
-      "license": null,
-      "source": {},
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "file": "public/course-audio/n5/d12-comparacion-lectura-integrada/audio.n5.d12.text.directions.answer-south.ogg",
+      "mimeType": "audio/ogg",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      },
+      "source": {
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.n5.d12.text.directions.answer-south",
+        "title": "Audio sintetizado en kana: みなみぐちのほうがちかいです。",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-23",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
       "reviews": {
         "asset": {
-          "status": "pending"
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-23",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
         },
         "pronunciation": {
           "status": "pending"
         },
         "didactic": {
-          "status": "pending"
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-23",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
         }
       }
     },
     {
       "id": "audio.n5.d12.text.directions.question-sides",
       "kind": "audio",
-      "status": "planned",
+      "status": "available",
       "itemIds": [
         "pat.n5.d12.integrated-reading-listening"
       ],
@@ -28118,24 +28226,60 @@
         "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
       },
       "plannedReason": "VOICEVOX local en http://127.0.0.1:50021 no respondió en 2026-10-21T12:55:35.293Z; audio.n5.d12.text.directions.question-sides permanece sin archivo reproducible.",
-      "license": null,
-      "source": {},
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "file": "public/course-audio/n5/d12-comparacion-lectura-integrada/audio.n5.d12.text.directions.question-sides.ogg",
+      "mimeType": "audio/ogg",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      },
+      "source": {
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.n5.d12.text.directions.question-sides",
+        "title": "Audio sintetizado en kana: みぎとひだりはおなじですか。",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-23",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
       "reviews": {
         "asset": {
-          "status": "pending"
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-23",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
         },
         "pronunciation": {
           "status": "pending"
         },
         "didactic": {
-          "status": "pending"
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-23",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
         }
       }
     },
     {
       "id": "audio.n5.d12.text.directions.question-south",
       "kind": "audio",
-      "status": "planned",
+      "status": "available",
       "itemIds": [
         "pat.n5.d12.integrated-reading-listening"
       ],
@@ -28152,17 +28296,53 @@
         "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
       },
       "plannedReason": "VOICEVOX local en http://127.0.0.1:50021 no respondió en 2026-10-21T12:55:35.293Z; audio.n5.d12.text.directions.question-south permanece sin archivo reproducible.",
-      "license": null,
-      "source": {},
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "file": "public/course-audio/n5/d12-comparacion-lectura-integrada/audio.n5.d12.text.directions.question-south.ogg",
+      "mimeType": "audio/ogg",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      },
+      "source": {
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.n5.d12.text.directions.question-south",
+        "title": "Audio sintetizado en kana: きたぐちとみなみぐちはどちらがちかいですか。",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-23",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
       "reviews": {
         "asset": {
-          "status": "pending"
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-23",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
         },
         "pronunciation": {
           "status": "pending"
         },
         "didactic": {
-          "status": "pending"
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-23",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
         }
       }
     },
