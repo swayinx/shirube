@@ -15,7 +15,9 @@
     "goal": "one_native_goal",
     "maxActiveChildren": 2,
     "grandchildren": false,
-    "goalThreadId": "01a16a72-e744-7061-a154-0e5a35525e4c"
+    "goalThreadId": "01a16a72-e744-7061-a154-0e5a35525e4c",
+    "nativeGoalStatusAtLastRead": "paused_after_interruption",
+    "executionAuthorization": "Usuario ordenó continuar; ejecución retomada. Herramienta update_goal no expone resume."
   },
   "stateAuthority": "Este archivo: entregas y tramos. El plan posee criterios, las fichas poseen contratos/evidencia.",
   "baselineCommit": "86c353d2104679d581bda08210b8ca3bc2dcaa78",
@@ -40,7 +42,7 @@
     {
       "id": "EXT-01",
       "neededBy": "C04",
-      "description": "Cuenta OAuth y D1 disponibles; permitidos capazape@unsa.edu.pe y krisrk10@gmail.com, lista editable hasta cinco. Access sin habilitar (9999), OAuth no autoriza organización Access (10000). Requiere habilitar/configurar Access gratuito con acceso autorizado.",
+      "description": "Cuenta OAuth y D1 disponibles; permitidos capazape@unsa.edu.pe y krisrk10@gmail.com, lista editable hasta cinco. Access sin habilitar (9999), OAuth no autoriza organización Access (10000). Requiere habilitar/configurar Access gratuito con acceso autorizado. Usuario llegó al checkout Zero Trust Free (0 USD/mes), exige método de pago conforme a docs oficiales; pendiente decisión/activación.",
       "status": "blocked",
       "evidence": "wrangler 4.144.0 whoami: OAuth válido; cuenta 57e820139ad231f48aa2f9fb7cc95074; lista de correos solicitada una vez. Access/R2 pendientes de verificar."
     },
@@ -77,10 +79,12 @@
         "node:delegated-task:command%3Amcp%3A5c516a54-584f-41e9-86f2-0ca49b691eac%3Adelegate-task%3Ashirube-c00-independent-focus-r3-20261023"
       ],
       "commits": [
-        "eedfba5"
+        "eedfba5",
+        "52ddbaf"
       ],
       "evidence": [
-        "output/verification/c00-recovery-20261023/five-ogg.sha256"
+        "output/verification/c00-recovery-20261023/five-ogg.sha256",
+        "output/verification/c00-route-model-20261023/results.json"
       ],
       "blocker": null
     },
@@ -99,9 +103,15 @@
         "node:delegated-task:command%3Amcp%3A5c516a54-584f-41e9-86f2-0ca49b691eac%3Adelegate-task%3Ashirube-c01-focal-validator-r1-20261023",
         "node:delegated-task:command%3Amcp%3A5c516a54-584f-41e9-86f2-0ca49b691eac%3Adelegate-task%3Ashirube-c01-focal-schema-r2-20261023"
       ],
-      "commits": [],
+      "commits": [
+        "c5f52f4"
+      ],
       "evidence": [
-        "/home/chris/.t3/worktrees/shirube/t3-c1ab4472/output/verification/c01-focal-validator-20261023/alcance-y-propuesta.md"
+        "/home/chris/.t3/worktrees/shirube/t3-c1ab4472/output/verification/c01-focal-validator-20261023/alcance-y-propuesta.md",
+        "output/verification/c01-setup-evidence.json",
+        "output/verification/c01-build-command-parity.json",
+        "output/verification/c01-runtime-checks.log",
+        "output/verification/c01-vitest.log"
       ],
       "blocker": null
     },
