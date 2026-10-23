@@ -6,7 +6,7 @@
 
 ## Siguiente acción
 
-El nuevo coordinador **Sol 6.1** debe crear el único goal autorizado, registrar su threadId en la cola e iniciar C00/C01 conforme al [encargo autosuficiente](plan-maestro/encargo-sol-6-1.md). Astra prepara el relevo, no ejecuta otro goal paralelo. El coordinador anterior `mcp:8fe9138f-4f19-43d2-a4da-d8e833f6cc40` confirmó fin de su coordinación, sin tareas activas.
+El coordinador **Sol 6.1** (`mcp:babf5cf2-8b67-4a78-8791-c531d1496f45`) ejecuta el único goal nativo activo del cierre, sin presupuesto artificial. **C00 y C01 en curso**: integración selectiva de candidatos y QA pendiente; verificación focal, tests sin duplicados y preparación reproducible. Base de entrada `075824a`; ocho informes ajenos sin seguimiento preservados.
 
 C00 recupera Enter/foco (`dc1dde1`) y cinco audios (`5d6e3a6`) desde sus worktrees; integración pendiente, sin rehacer lo acreditado. La revisión funcional independiente de Enter quedó incompleta por el relevo, sin nuevo defecto demostrado. Ambos candidatos contienen docs antiguas: integrar paths de producto selectivamente. Rutas, manifiestos, evidencia y límites están en el encargo.
 
