@@ -4,6 +4,91 @@ Investigación: 2026-10-15, America/Lima. Dos agentes `gpt-6-luna`, esfuerzo `hi
 con encargos y contexto separados; coordinación, contraste e integración en el
 agente principal. No se generaron imágenes ni se modificó la aplicación.
 
+## Diagnóstico de ritmo — RITMO-01 (2026-10-23)
+
+Encargo del usuario: explicar el avance lento antes de hacer más cambios.
+Clase **M documental**; corte `f1bd4824b3cb338510496ad30619edc5659168b7`.
+Inspección local, sin agentes, producción de contenido ni cambios al motor.
+
+**Estado medido.** `node scripts/metrics.mjs`: 411 lecciones curriculares y
+85 repasos; F 75, N5 142, N4 134, N3 60, N2/N1 0. Hay 1.678 lemas únicos y
+294 patrones. Son datos presentes, no lecciones aprobadas: G0–G3 siguen sin
+ratificación íntegra y N3 D01–D04 no aprobable. N4/N3 tienen respectivamente
+75/24 referencias de audio planned y ninguna available. Los 1.604 IDs
+editoriales están indexados; sus enlaces no acreditan enseñanza completa.
+El 0 % de revisión humana no constituye por sí solo un bloqueo nuevo: D6/D9
+permiten usable en preview sin declarar revisado. No hay porcentaje global de
+terminación fiable con los denominadores actuales.
+
+**Coste observado**, una corrida por comando salvo el contraste de exclusión de
+copias históricas; tiempos de pared incluyendo arranque, no estimación de un build:
+
+| Comando | Tiempo | Resultado y alcance |
+|---|---:|---|
+| `node scripts/metrics.mjs` | 0,63 s | Inventario, exit 0; no comprueba el flujo didáctico. |
+| `npm test` | 1,79 s | 9 archivos/69 pruebas, exit 0; incluye dos copias antiguas en `output/workspaces/f12-{recovery,reconcile}-20261018/tests/`. |
+| `npm test -- --exclude 'output/**'` | 1,26 s | 3 archivos/23 pruebas del proyecto, exit 0. Diagnóstico; el script no se modificó. |
+| `node scripts/validate-content-batches.mjs --domain n3-d01-identidad-relaciones` | 25,35 s | Exit 0; valida todas las tablas antes de filtrar los errores del dominio. |
+| `node scripts/check-global-course.mjs` | 37,55 s | Exit 0; 53.250 vínculos sin violaciones estructurales. No es aprobación lingüística. |
+| `node scripts/check-perf.mjs` | 8,51 s | Exit 1; mediana combinada 166,9/150 ms, muestras 142,3–227,7 ms. |
+
+**Causas contrastadas.**
+
+1. La comprobación focal no es focal en coste: `validate-content-batches.mjs`
+   importa `catalog.ts`, lee las tres carpetas y llama a
+   `validateContentBatchSet()` con todas las tablas; `--domain` filtra la salida.
+   `build` encadena 59 pasos, 64 comandos al expandir sus scripts, incluidas
+   28 invocaciones de scripts que usan `createServer` de Vite. `build:ui` tiene
+   8 pasos/10 comandos. El arranque/carga del catálogo se repite entre procesos.
+2. Hay duplicación real de Vitest por recoger workspaces históricos ignorados por
+   Git. Es desperdicio comprobado, pero aquí cuesta alrededor de medio segundo;
+   no explica por sí solo el atasco. Las guardias del curso están además en
+   scripts independientes, fuera de esa batería.
+3. Se ha corregido repetidamente una muestra conocida en lugar de cerrar todas
+   las filas de cada causa compartida antes de reauditar. El historial N4 contiene
+   R1–R8; R8 dio 0/70 y AU-05a encontró después 7/70 graves en otra muestra.
+   Eso no demuestra siete regresiones: evidencia defectos no cubiertos por la
+   muestra anterior. AU-04a encontró 14/70 graves en F+N5. Respuestas válidas
+   rechazadas, respuestas expuestas y ejemplos pobres superan lo que acredita
+   tener IDs, campos, dos tareas independent o un simulador que usa la clave.
+4. Ya existen tablas, generador, mapas por ID y elegibilidad por modalidad.
+   `build-content-batches.mjs` transforma contenido redactado en tablas en
+   catálogo/tareas/enseñanza; no redacta automáticamente el material que falta.
+   El temario especifica apartados, no todos sus ejemplos, variantes aceptables,
+   pasajes, apoyos y audios. La selección `nextLearningStepInContext()` aún
+   recorre candidatos pendientes y prioriza aplicaciones mediante la política
+   vigente; no implementa toda la selección por frecuencia/utilidad propuesta.
+5. Hay coste de continuidad: estado 21.753 bytes/78 líneas, historial
+   349.690 bytes y matriz global 107.973 bytes; 28 de los 108 commits desde
+   2026-10-20 modifican solo documentación/AGENTS. No equivalen a porcentaje de
+   tiempo perdido, pero obligar a releerlos y reconciliar cierres sí añade trabajo.
+   Usable, denominadores y densidad siguen pendientes de reconciliar. Las reglas
+   ya prohíben repetir checks sin cambios y reservan la simulación completa/build
+   de nivel para su cierre; las entradas históricas muestran simulaciones
+   F→N4 repetidas durante correcciones parciales.
+
+**Siguiente intervención propuesta, sin ejecutarla en este diagnóstico:**
+excluir `output/**` de Vitest; hacer focal la validación manteniendo los índices
+globales de referencias/ciclos; separar preparación, check focal y cierre global
+sin quitar guardias de sesión, evidencia o medios. Después corregir por familias
+las causas compartidas F+N5/N4, conservar casos corregidos como regresión y usar
+una muestra nueva para aceptación. Resolver el contrato de salida pendiente y
+retomar los tramos de datos con el motor existente, una línea de historial por
+tramo y sin promover etapas antes de su salida. La evidencia se reutiliza por
+insumos pertinentes, no por releer todos los informes ni cambiar el umbral.
+
+**Límites de esta comprobación:** no se ejecutó build completo ni `build:ui` al
+no cambiar producto. R7 conserva su resultado histórico 143,9 ms; la corrida local
+166,9 ms no lo sustituye ni demuestra por sí sola una regresión de código.
+T3 abrió la página, pero dos snapshots agotaron 15 s; CUA no tenía navegadores.
+No hay navegación funcional nueva ni afirmación de UI verificada en este corte.
+Fuentes: [reglas](../plan-maestro/reglas-de-ejecucion.md),
+[plan](../plan-maestro/plan-final-curso-completo.md),
+[AU-04a](../plan-maestro/auditoria-global-au04a-f-n5.md),
+[AU-05a](../plan-maestro/auditoria-global-au05a-n4-contenido.md),
+[R7](../funcionalidades/carga-del-curso.md#cierre-r7--g1-b-verificado-e-integrado-2026-10-23),
+`package.json`, scripts medidos y `src/course/eligibility.ts`.
+
 ## Resultado y estado
 
 1. [Inventario y escenarios visuales](inventario-visual.md): cantidades existentes,
