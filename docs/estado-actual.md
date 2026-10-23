@@ -1,5 +1,7 @@
 # Shirube: estado vigente
 
+**Diagnóstico de ritmo (2026-10-23, RITMO-01):** 411 lecciones curriculares presentes (F 75 · N5 142 · N4 134 · N3 60; N2/N1 cero), sin promoción de etapas. Vitest recoge dos copias históricas (69 pruebas frente a 23 del proyecto); el validador `--domain` valida todo antes de filtrar (25,35 s) y el check global tarda 37,55 s. Benchmark local exit 1, 166,9/150 ms; R7 conserva su evidencia histórica 143,9 ms. Causas, comprobaciones y siguiente intervención propuesta en el [diagnóstico](plan-recursos-y-trabajo/README.md#diagnóstico-de-ritmo--ritmo-01-2026-10-23); sin cambios de producto ni nueva navegación funcional.
+
 **Paso actual (2026-10-23): G1-B verificado en alcance R7 e integrado; AG-G0-03b verificado estructuralmente, pero 03c mantiene AG-G0-03 fallido.** R7 de58 y evidencia siguen documentados abajo; AG-G1-11 no ratificado porque G0 bloquea su salida. Se reciben los dictámenes independientes Sol max G1.1 y Sol xhigh AG-G0-03b, registrados en la [matriz G0–G8](plan-maestro/auditoria-global-g0-g8.md); no se repitieron sus pruebas. Inventario actual F+N5 desde payloads: 147 lecciones/5.455 tareas; 1.391 tareas con escucha; seis omisiones en N5 D12, cinco refs únicas planned y cero archivos; F tiene cero omisiones. Sigue pendiente usable/denominadores/densidad; G0–G3 sin ratificar, G4 NO APROBABLE y D05–D08/producción bloqueados. No se abre G1.2 ni se promueve G0-04.
 
 El censo generado del paquete 1 da 0/53.250 violaciones; la guardia global se detiene luego por `audio.modelo.palabra.ao` ausente localmente. AU-05a/AU-05b no ratifican G3; G4 NO APROBABLE, D05–D08 bloqueados y producción detenida. G0–G3 sin ratificar. Decisiones de usable, denominadores y densidad siguen pendientes del usuario.
@@ -32,6 +34,7 @@ R8 Sol 6.1 auditó el SHA exacto `40d17d7ca5f4e3eaa532c8740dacf89033ede461`: 0/7
 
 | ID | Estado y siguiente acción | Fuente / evidencia |
 |---|---|---|
+| RITMO-01 | Diagnóstico completado; optimización pendiente: excluir copias antiguas de Vitest, acotar validación con referencias globales intactas y corregir familias de errores antes de reauditar. Usable/denominadores/densidad siguen sin decisión; no se abre otra etapa. | [Evidencia local y propuesta](plan-recursos-y-trabajo/README.md#diagnóstico-de-ritmo--ritmo-01-2026-10-23). |
 | F0-GIT | Completada: siete commits temáticos desde F2-T1; artefactos ignorados fuera del índice, copias locales preservadas y árbol limpio al cierre. | `git log`, `git status`, `git ls-files -ci --exclude-standard`; [Fase 0](plan-maestro/README.md#fase-0--higiene-primero-corta). |
 | F0-BASE | Completada: `npm run build`, código 0, 179.646/204.800 bytes gzip. | `package.json`, `scripts/check-budget.mjs`; build 2026-10-19. |
 | D1–D13 | Aprobadas: `D1`–`D8` para N5/portadas tipográficas y `D9`–`D13` para el curso completo `F`–`N1` (`G0`–`G8`, `level-shards`, pool JMdict/OpenJLPT, audio fuera de git y densidad por nivel). | [Decisiones](plan-maestro/decisiones.md) · [Plan final F–N1](plan-maestro/plan-final-curso-completo.md). |
