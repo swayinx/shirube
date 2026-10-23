@@ -1,3 +1,4 @@
+import { responseInstruction } from '../src/course/response-contract';
 import { useEffect, useLayoutEffect, useRef, useState, type Dispatch, type KeyboardEvent, type SetStateAction } from 'react';
 import { ArrowRight, Check, CircleHelp, Keyboard, RotateCcw, X } from 'lucide-react';
 import { itemFor, items, recordAnswer, type Lesson, type Session, type Task } from './beginner-course';
@@ -144,7 +145,7 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,r
     <div className="task-meta"><span><Keyboard size={16}/>{listening?'Comprensión auditiva · español':meaning?'Significado · español':shortAnswer?structuredAnswer?'Construcción escrita':'Respuesta breve':mode==='latin'?'Lectura · letras latinas':mode==='katakana'?'Producción por teclado · katakana':'Producción por teclado · hiragana'}</span><span>{task.mode==='guided'?'Con apoyo':task.mode==='review'?'Repaso':'Por tu cuenta'}</span></div>
       {!result?<>
         <div className="practice-prompt" id="practice-prompt">
-          <p>{task.prompt??(writing?`Escribe la palabra en ${mode==='katakana'?'katakana':'hiragana'}.`:meaning?'Escribe su significado en español.':'Escribe la lectura con letras latinas; por ejemplo, あ → a.')}</p>
+          <p>{responseInstruction(task)}</p>
           {listening ? playback
             ? <ListeningPracticeAudio key={task.id} media={playback.media} url={playback.url} sequence={completeSequence} actionRef={audioAction} onError={()=>setAudioFailed(true)} onEnded={()=>{setAudioHeard(true);setAudioEndCount(count=>count+1);}}/>
             : <p className="listening-audio-status" role="status">Audio no disponible o pendiente de revisión. Esta pregunta todavía no se puede responder.</p>
