@@ -1,14 +1,19 @@
 # Shirube — estado vigente
 
-**Actualizado:** 2026-10-23. **Situación:** planificación de cierre consolidada; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
+**Actualizado:** 2026-10-23. **Situación:** ejecución pausada expresamente por el usuario; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
 
 **Autoridad:** [plan único C00–C16 y criterios A01–A15](plan-maestro/plan-final-curso-completo.md). **Estado de entregas:** [ejecucion-cierre.json](plan-maestro/ejecucion-cierre.json). **Pruebas/delegación:** [reglas proporcionales](plan-maestro/reglas-de-ejecucion.md). El orden antiguo G0–G8 y sus aprobaciones se sustituyen; sus defectos/resultados permanecen como evidencia.
 
 ## Siguiente acción
 
-El coordinador **Sol 6.1** (`mcp:babf5cf2-8b67-4a78-8791-c531d1496f45`) ejecuta el único goal nativo creado para el cierre, sin presupuesto artificial (la interrupción lo dejó `paused`; el usuario ordenó continuar y se retomó la ejecución). **C00/C01 cerradas; C02/C04 en curso**: integración selectiva de candidatos y QA pendiente; verificación focal, tests sin duplicados y preparación reproducible. Base de entrada `075824a`; commits de producto `eedfba5`, `52ddbaf` y preparación/checks `c5f52f4`. Ocho informes ajenos sin seguimiento preservados.
+**Pausa expresa de todo, 2026-10-23.** C00/C01 están cerradas; C02/C04 siguen
+incompletas y los hijos están detenidos. No continuar el cierre general hasta
+nueva orden. El nuevo chat de preparación de Cloudflare espera la frase
+**«Preparar Cloudflare»**. [Encargo autosuficiente y candidatos preservados](plan-maestro/relevo-preparacion-cloudflare.md).
 
-C00 integró selectivamente Enter/foco (`dc1dde1`) y cinco audios (`5d6e3a6`) desde sus worktrees; QA independiente focal aprobada y build UI integrada exit 0; fuentes finales cotejadas por hash. La revisión independiente nueva acreditó Enter, pausa/reanudación, retry, K/かお y dos escuchas D12 consecutivas con finales naturales. H02/H03 tienen QA propia. Ambos candidatos contienen docs antiguas: integrar paths de producto selectivamente. Rutas, manifiestos, evidencia y límites están en el encargo.
+La goal nativa única permanece `paused`. No crear otra goal ni llamar
+terminado al producto. El relevo distingue la configuración de cuenta del
+cierre curricular/general, que seguirá en el chat original cuando se reanude.
 
 ## Base comprobada y límites
 
