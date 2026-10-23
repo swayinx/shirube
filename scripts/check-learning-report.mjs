@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {createServer} from 'vite';
+import {createServer} from './lib/check-server.mjs';
 const server=await createServer({configFile:false,logLevel:'silent',appType:'custom',server:{middlewareMode:true}});
 try{
  const c=await server.ssrLoadModule('/src/course/catalog.ts');

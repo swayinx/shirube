@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "npm run generate:curriculum && npm run generate:f12-catalog-metadata && npm run generate:n4-catalog-metadata && npm run generate:n5-runtime && npm run generate:texts && npm run generate:content-batches && npm run generate:teaching-runtime && npm run generate:lesson-payloads && npm run generate:level-shards && npm run generate:tabler && vite --host 127.0.0.1 --port 5173 --strictPort",
+    "dev": "npm run prepare:course && vite --host 127.0.0.1 --port 5173 --strictPort",
     "generate:curriculum": "node scripts/curriculum.mjs",
     "check:course": "node src/course/validate-catalog.mjs",
     "check:eligibility": "node scripts/check-course-eligibility.mjs",
@@ -26,7 +26,7 @@
     "check:themes": "node scripts/check-themes.mjs",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build": "npm run generate:curriculum && npm run generate:f12-catalog-metadata && npm run generate:n4-catalog-metadata && npm run generate:n5-small-catalog-metadata && npm run generate:n5-runtime && npm run generate:texts && npm run check:texts && npm run generate:lexicon-pool && npm run check:lexicon-pool && npm run generate:content-batches && npm run generate:teaching-runtime && npm run check:content-batches && npm run generate:lesson-payloads && npm run generate:level-shards && npm run generate:tabler && npm run check:course && npm run check:fundamentals && npm run check:yoon && npm run check:n5-nominal && npm run check:f07 && npm run check:f12 && npm run check:f12-catalog-metadata && npm run check:n4 && npm run check:n4-catalog-metadata && npm run check:n5-numbers-prices && npm run check:n5-time-agenda && npm run check:n5-small-catalog-metadata && npm run check:n5-small-integration && npm run check:n5-counters && npm run check:lesson-payloads && npm run check:content-boundary && npm run check:n5-communication && npm run check:n5-runtime && npm run check:n5-verb-bridge && npm run check:n5-inflections && npm run check:n5-journeys && npm run check:eligibility && npm run check:media && npm run check:audio-determinism && npm run check:covers && npm run check:home && npm run check:activities && npm run check:teaching && npm run check:teaching-flow && npm run check:teaching-index && npm run check:global-course && npm run check:course-route && npm run check:unit-evidence && npm run check:learning-report && npm run check:reviews && npm run check:review-session && npm run check:profiles && npm run check:perf && npm run check:themes && npm run check:ui-preferences && npm run check:tabler && npm run typecheck && vite build && node scripts/check-budget.mjs",
+    "build": "npm run prepare:course && npm run check:texts && npm run generate:lexicon-pool && npm run check:lexicon-pool && npm run check:content-batches && npm run check:course && npm run check:fundamentals && npm run check:yoon && npm run check:n5-nominal && npm run check:f07 && npm run check:f12 && npm run check:f12-catalog-metadata && npm run check:n4 && npm run check:n4-catalog-metadata && npm run check:n5-numbers-prices && npm run check:n5-time-agenda && npm run check:n5-small-catalog-metadata && npm run check:n5-small-integration && npm run check:n5-counters && npm run check:lesson-payloads && npm run check:content-boundary && npm run check:n5-communication && npm run check:n5-runtime && npm run check:n5-verb-bridge && npm run check:n5-inflections && npm run check:n5-journeys && npm run check:eligibility && npm run check:media && npm run check:audio-selection && npm run check:audio-determinism && npm run check:covers && npm run check:runtime && npm run check:teaching && npm run check:teaching-index && npm run check:global-course && npm run check:course-route && npm run check:reviews && npm run check:review-session && npm run check:profiles && npm run check:perf && npm run check:themes && npm run check:ui-preferences && npm run check:tabler && node scripts/check-script-pipeline.mjs && npm test && npm run typecheck && vite build && node scripts/check-budget.mjs",
     "preview": "vite preview --host 127.0.0.1 --port 5173 --strictPort",
     "typecheck:ui": "tsc --noEmit -p prototipo-ui/tsconfig.json",
     "build:ui": "npm run validate-content-batches && npm run check:texts && npm run check:course && npm run check:lesson-payloads && npm run check:media && npm run check:themes && npm run typecheck:ui && vite build --config prototipo-ui/vite.config.ts",
@@ -74,7 +74,10 @@
     "check:n5-journeys": "node scripts/check-n5-journeys-batch.mjs",
     "validate-content-batches": "node scripts/validate-content-batches.mjs",
     "check:catalog-order-bootstrap": "node scripts/check-catalog-order-bootstrap.mjs",
-    "check:audio-selection": "node scripts/check-audio-selection.mjs"
+    "check:audio-selection": "node scripts/check-audio-selection.mjs",
+    "prepare:course": "node scripts/prepare-course.mjs",
+    "setup:worktree": "node scripts/setup-worktree.mjs",
+    "check:runtime": "node scripts/check-runtime.mjs"
   },
   "dependencies": {
     "cmdk": "^1.1.1",

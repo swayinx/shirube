@@ -1,5 +1,47 @@
 # PERF-01 · Índice didáctico ligero y carga de contenido
 
+## C01 — preparación y checks proporcionales (2026-10-23, en curso)
+
+**Contrato implementado:** `npm run prepare:course` posee el orden común de
+metadatos, textos, lotes, enseñanza, payloads, shards y CSS Tabler. El pool
+editorial se prepara y comprueba una vez en release, porque no lo consume el
+arranque de la aplicación. `dev`
+y `build` lo consumen; release conserva todas las guardias originales.
+`npm run setup:worktree [-- --media-from <checkout>]` instala desde lockfile,
+verifica SHA-256 de cada audio disponible y copia solo archivos ausentes o con
+hash distinto desde el checkout indicado (por defecto, raíz Git compartida),
+y genera los derivados. Falla si el origen no proporciona los hashes declarados.
+No sintetiza ni revisa pronunciación, y no copia caches/output ni perfiles.
+
+Vitest conserva sus exclusiones estándar y excluye `output/**`, dist y derivados;
+las tres pruebas fuente anteriores permanecen. `npm run check:runtime` ejecuta
+las consignas de respuesta y cinco controles existentes de Inicio, actividades,
+flujo docente, evidencia e informe con una sola carga SSR. Solo comparte durante
+esa ronda de entradas inmutables; generadores, perfiles y perf conservan procesos
+aislados. Al terminar se destruyen servidor y caché temporal. Los comandos
+focales antiguos siguen funcionando aisladamente. `build:ui` sigue siendo la
+compilación integrada de UI con sus guardias; no encadenar manualmente las
+guardias que ya incluye.
+
+**Archivos responsables:** `vitest.config.ts`, `package.json`,
+`scripts/{prepare-course,setup-worktree,check-runtime,check-script-pipeline}.mjs`,
+`scripts/lib/check-server.mjs` y los cinco consumidores de checks. Cambiar el
+orden de generación en `prepare-course`; cambiar un check en su script original.
+No cambia Session v1, curso ni datos de usuarios.
+
+**Comprobado:** Vitest 3 archivos/23 pruebas, exit 0; los cinco checks compartidos,
+exit 0 (log `output/verification/c00-recovery-20261023/check-runtime.log`); prueba
+de una carga compartida, cierre de cesión y lectura nueva entre rondas, exit 0
+(`node scripts/check-script-pipeline.mjs`). Preparación desde archivo Git limpio: `node scripts/setup-worktree.mjs --media-from <raíz>`
+exit 0, dependencias por lockfile, 1.407 audios verificados (1.402 copiados),
+índice curricular y 496 payloads generados; log `output/verification/c01-clean-setup.log`.
+Los scripts de setup/preparación son idénticos entre prueba y raíz; Vitest
+se comprueba aparte conservando la configuración y plugin de Vite existentes.
+Paridad del build: los 64 comandos anteriores siguen presentes; se añaden
+selector de audio, consignas, prueba del pool y Vitest. La paridad de comandos
+no equivale a una build ejecutada. El validador focal sigue en comprobación; no se declara C01 cerrada ni mejor perf de producto.
+
+
 **Corte G2 histórico (2026-10-20):** disposición 1.444/1.444 IDs F–N1
 y 160/160 IDs T; el verificador rechaza duplicados, referencias rotas y ciclos.
 La ruta separa unidades por nivel, renderiza el nivel abierto y mantiene
