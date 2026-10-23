@@ -117,6 +117,13 @@ function runFixtureChecks(validateContentBatchSet, catalog) {
   const cycleIssues = validateContentBatchSet([{ ...external, data: externalCycle }, { ...lexFile, data: crossCycle }], [grammarFile, externalGrammar], catalog, [], selected);
   assert(cycleIssues.some(error => error.message.includes('ciclo detectado')), 'la selección focal debe conservar ciclos relacionados entre dominios');
 
+  const downstream = structuredClone(lexiconFixture);
+  downstream.entries[0].prerequisiteItemIds = ['word.fixture.external', 'kana.a'];
+  const upstreamCycle = structuredClone(externalBatch);
+  upstreamCycle.entries[0].prerequisiteItemIds = ['word.fixture.external', 'kana.a'];
+  const upstreamIssues = validateContentBatchSet([{ ...external, data: upstreamCycle }, { ...lexFile, data: downstream }], [grammarFile, externalGrammar], catalog, [], selected);
+  assert(upstreamIssues.some(error => error.file === selectedPath && error.message.includes('ciclo detectado')), 'un ciclo en una dependencia externa debe bloquear la fila seleccionada que depende de él');
+
   const duplicate = structuredClone(externalBatch);
   duplicate.entries[0].id = 'word.fixture.a';
   const duplicateIssues = validateContentBatchSet([lexFile, { ...external, data: duplicate }], [grammarFile, externalGrammar], catalog, [], selected);
