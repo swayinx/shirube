@@ -2,6 +2,7 @@
 
 **2026-10-23. Pausa expresa del usuario:** «pausa todo por ahora» y crear otro
 chat que prepare lo necesario, esperando una respuesta que dará después.
+**Chat de preparación creado:** `mcp:aea6fb6d-c88e-46cd-bad9-8d3061a706f4`, Sol 6.1 high/default, checkout raíz, en espera.
 **Activación del nuevo chat:** `Preparar Cloudflare` (o una orden inequívoca
 equivalente del usuario). Hasta entonces: solo confirmar espera, sin herramientas,
 agentes, cambios de cuenta ni ejecución. No reactivar la goal general.
