@@ -1,6 +1,17 @@
 # DAT-01 — Perfiles y compatibilidad de guardados
 
-**G1-C comprobada (2026-10-20):** Session v1 conserva sus intentos sin truncado;
+**Estado vigente (R7, 2026-10-23):** paquete 2b y G1-B integrados por el
+coordinador en main `de58c8545b9e6bf912a68e2f12bbb553fcdb2d8f`; este cierre no
+modifica persistencia ni fuentes. R7 aprobó el alcance comprobado de Session v1/
+legacy/snapshots/append/CAS con guardias integradas `check:activities`,
+`check:review-session` y `check:profiles` en build único exit 0: 432 posiciones,
+81 bancos, 20.922 tareas y cursores 288/1988, 20.000 intentos, prefijo inmutable,
+fallback externo, CAS, backup/aislamiento. Navegación con perfil temporal,
+legacy 288:1 安全, borrador/ayuda tras recarga y 0 intentos; sin perfiles reales.
+No ratifica G1.1/G0–G3 completos, G4 ni producción; sin migración ni formato nuevo.
+[Procedencia R6/R7, evidencia y límites](carga-del-curso.md#cierre-r7--g1-b-verificado-e-integrado-2026-10-23).
+
+**Corte histórico G1-C (2026-10-20):** Session v1 conserva sus intentos sin truncado;
 el contrato amplía el máximo a **32 MiB por sesión** y **64 MiB por backup**.
 `check:profiles` guarda y vuelve a leer 20.000 intentos en IndexedDB y exporta/
 restaura el backup con igualdad estructural. En el perfil persistente anterior a
