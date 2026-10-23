@@ -16,7 +16,9 @@ export type NextLearningStep = { lessonId: string | null; reason: string; kind: 
 const reviewIntroductionReason = 'Este repaso requiere que todos sus objetivos hayan sido presentados en una lección; el repaso no los introduce.';
 const unique = <T,>(values: T[]) => [...new Set(values)];
 type MissingPrerequisiteIdentity = number;
-type UnmetPrerequisiteFact = { prerequisiteObjectiveId: string; modality: Modality; relation: 'introduced'|'independent-recall'; reason: string; identity: MissingPrerequisiteIdentity };
+// Internal only: -(identity + 1) marks an introduction edge; recall uses identity.
+// This keeps relation/local-introduction checks without allocating a descriptor per edge.
+type UnmetPrerequisiteFact = number;
 type LessonEligibilityEvaluation = Omit<LessonEligibility, 'missingPrerequisites'> & { missingPrerequisiteIds: MissingPrerequisiteIdentity[] };
 export type ReviewEvaluationAttempt = EvaluatedSessionAttempt & { independentSuccess: boolean };
 type EvaluationConsumer = 'route'|'reviews';
@@ -135,7 +137,7 @@ function materializeEligibility(value: LessonEligibilityEvaluation, context: Cou
 function publicationBlocked(objectiveId: string, context: CourseEvaluationContext): boolean {
   if (context.publicationBlocked.has(objectiveId)) return context.publicationBlocked.get(objectiveId)!;
   const objective = objectiveById.get(objectiveId);
-  const blocked = !objective || objectivePublicationIssues(objective).length > 0;
+  const blocked = !objective || objective.status !== 'published' || objectivePublicationIssues(objective).length > 0;
   context.publicationBlocked.set(objectiveId, blocked);
   return blocked;
 }
@@ -160,13 +162,8 @@ function unmetPrerequisiteFactsFor(objective: Objective, context: CourseEvaluati
       key: context.prerequisiteReasonCount++,
       text: `${edge.reason} ${edge.relation === 'introduced' ? 'Falta presentar ese objetivo.' : 'Falta una recuperación independiente observada.'}`,
     };
-    unmet.push({
-      prerequisiteObjectiveId: edge.objectiveId,
-      modality: edge.modality,
-      relation: edge.relation,
-      reason: reason.text,
-      identity: missingPrerequisiteIdentity(edge.objectiveId, edge.modality, reason.text, context, reason.key),
-    });
+    const identity = missingPrerequisiteIdentity(edge.objectiveId, edge.modality, reason.text, context, reason.key);
+    unmet.push(edge.relation === 'introduced' ? -(identity + 1) : identity);
   }
   context.unmetPrerequisiteFacts.set(objective.id, unmet);
   return unmet;
@@ -184,8 +181,9 @@ function eligibilityForObjectives(objectiveIds: string[], options: CourseAccess,
     if (!objective) throw new RangeError(`Unknown course objective: ${objectiveId}`);
     let missingCount = 0;
     for (const fact of unmetPrerequisiteFactsFor(objective, context)) {
-      if (fact.relation === 'introduced' && localIntroductions.has(fact.prerequisiteObjectiveId)) continue;
-      missingPrerequisiteIds.push(fact.identity);
+      const identity = fact < 0 ? -fact - 1 : fact;
+      if (fact < 0 && localIntroductions.has(context.missingPrerequisiteValues[identity].objectiveId)) continue;
+      missingPrerequisiteIds.push(identity);
       missingCount++;
     }
     const reviewPresented = !review || hasIntroduction(objectiveId);
@@ -294,8 +292,9 @@ function assessLesson(lesson:typeof lessons[number],options:CourseAccess,context
     if (objectiveEligible === undefined) {
       let missingCount = 0;
       for (const fact of unmetPrerequisiteFactsFor(objective, context)) {
-        if (fact.relation === 'introduced' && localIntroductions.has(fact.prerequisiteObjectiveId)) continue;
-        missingByIdentity.add(fact.identity);
+        const identity = fact < 0 ? -fact - 1 : fact;
+        if (fact < 0 && localIntroductions.has(context.missingPrerequisiteValues[identity].objectiveId)) continue;
+        missingByIdentity.add(identity);
         missingCount++;
       }
       if (review && !context.introduced.has(task.objectiveId) && !localIntroductions.has(task.objectiveId)) {

@@ -7,6 +7,41 @@ y su bloqueo por `audio.modelo.palabra.ao` son evidencia de R1 heredada, no reej
 en R2. Esto no ratifica G0. Todas las entradas siguen draft; preview no equivale a
 revisión humana, dominio ni publicación.
 
+## Candidato G1-B desde C2 · ronda autorizada 2026-10-23
+
+Autorización expresa de otra ronda acotada, Sol high/perfil actual, máximo dos
+candidatos; nueva revisión independiente a cargo del coordinador. Se importaron
+solo los 792 archivos `src/`/`scripts/` exactos de `c5c9faa` sobre `44e6970`.
+El resto documental conserva main. C2 previo ya tenía 669 JSON y focales exactos
+aprobados contra 77; ese antecedente no aprobaba rendimiento ni integración.
+
+Implementación de esta ronda: `session.ts/evaluatedAttempts` construye directamente
+sus registros derivados, usando la misma regla `meaningTargetMismatch` que
+`evaluateAttempt`, sin copiar el evento completo ni los arrays retornados por el callback de `flatMap`.
+`indexLearningFacts` construye explícitamente los cuatro campos del índice de
+repasos. `unmetPrerequisiteFactsFor` conserva internamente identidad/relación como
+número con signo (introducción `-(id+1)`, recuperación `id`); los consumidores
+resuelven los IDs y la introducción local dentro del contexto. Los objetos públicos
+se materializan y copian antes de retornar, como en C2. `publicationBlocked` evita
+construir diagnósticos para un objetivo no publicado, cuyo bloqueo ya es seguro;
+los publicados siguen pasando la revisión completa. Sin cambios de política.
+
+Entradas/salidas, motivos/orden/conteos, A/B/A, modos, audio por tarea y Siguiente
+práctico siguen iguales; contexto nuevo en cada llamada, sin caché entre llamadas
+ni freeze al caller. No cambia Session v1, migración, snapshots, append/CAS o datos
+previos. Solo `session.ts` y `eligibility.ts` difieren productivamente de C2.
+Para ampliar, mantener la regla común y comprobar ruta/Inicio/repasos, selector,
+mutaciones anidadas y de catálogo/medios/revisión, copias y materialización eager.
+
+Evidencia actual: ambos candidatos pasan 669 JSON completos contra C2, focales Sol,
+mutabilidad y 8 JSON adicionales, typecheck exit 0; son ejecuciones del implementador,
+no revisión independiente nueva. C1 falla en 156,2 ms; C2 focal pasa en 144,5 ms.
+Build integral C2 interrumpido: proceso/log/exit no recuperables al reanudar;
+exit desconocido, goal pausado. Sin rerun, aceptación ni navegación nueva.
+Los resultados focales anteriores constan en la conversación; sus logs temporales
+ya no están accesibles. Fuente final idéntica al hash medido; cierre por interrupción.
+[PERF-01: plan, causa medida, comandos/hashes, resultado y límites](carga-del-curso.md#g1-b-desde-c2--ronda-autorizada-2026-10-23-l).
+
 ## Contrato
 
 `eligibilityForLesson(lessonId, session, { access })` devuelve:
