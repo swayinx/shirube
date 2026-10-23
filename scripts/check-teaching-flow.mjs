@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
-import {createServer} from 'vite';
+import {createServer} from './lib/check-server.mjs';
 const server=await createServer({configFile:false,logLevel:'silent',appType:'custom',server:{middlewareMode:true}});
 try {
   const engine=await server.ssrLoadModule('/src/course/session.ts');

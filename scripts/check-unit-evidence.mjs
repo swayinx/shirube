@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { mkdtemp, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { createServer } from 'vite';
+import { createServer } from './lib/check-server.mjs';
 
 // Fixtures sintéticos en memoria; no se abre ni modifica el guardado del usuario.
 const cacheDir = await mkdtemp(join(tmpdir(), 'shirube-check-unit-evidence-'));

@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createServer } from 'vite';
+import { createServer } from './lib/check-server.mjs';
 
 // Sesiones sintéticas en memoria: no se accede al navegador ni a datos del usuario.
 const server=await createServer({configFile:false,logLevel:'silent',appType:'custom',server:{middlewareMode:true}});

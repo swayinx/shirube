@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { createServer } from 'vite';
+import { createServer } from './lib/check-server.mjs';
 
 // Datos sintéticos del proceso Node; no se abre el guardado de ningún navegador.
 const server=await createServer({configFile:false,logLevel:'silent',appType:'custom',server:{middlewareMode:true}});
