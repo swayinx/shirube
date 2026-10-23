@@ -269,6 +269,7 @@ async function synthesize(reference, voice, voiceVersion, engineVersion) {
   return {
     file: relativeFile,
     bytes: ogg,
+    audioQuery: query,
     production: {
       method: 'synthesized',
       engine: 'voicevox-engine',
@@ -317,7 +318,7 @@ function setGeneratedMetadata(resource, reference, voice, generated) {
   };
 }
 
-async function checkState(references, catalog, voiceCatalog) {
+async function checkState(references, catalog, voiceCatalog, { selectedIds } = {}) {
   validateVoiceCatalog(voiceCatalog);
   const errors = [];
   const byId = new Map(catalog.resources.map(resource => [resource.id, resource]));
@@ -334,7 +335,7 @@ async function checkState(references, catalog, voiceCatalog) {
   }
   let available = 0;
   let planned = 0;
-  for (const media of catalog.resources.filter(resource => resource.kind === 'audio')) {
+  for (const media of catalog.resources.filter(resource => resource.kind === 'audio' && (!selectedIds || selectedIds.has(resource.id)))) {
     if (media.status === 'planned') {
       planned++;
       if (typeof media.plannedReason !== 'string' || !media.plannedReason.trim()) errors.push(`${media.id}: planned requiere un motivo específico por clip`);
@@ -375,44 +376,72 @@ async function checkState(references, catalog, voiceCatalog) {
   console.log(`generate-audio --check OK: ${references.length} audioRef de tablas; ${planned} medios planned; ${available} disponibles con archivo/hash; ${voiceCatalog.voices.length} voces y términos registrados.`);
 }
 
-async function main() {
-  const args = process.argv.slice(2).filter(arg => arg !== '--');
-  if (args.some(arg => arg !== '--check')) throw new Error('Uso: npm run generate:audio [-- --check]');
-  const checkOnly = args.includes('--check');
+function parseArgs(argv) {
+  const args = argv[0] === '--' ? argv.slice(1) : argv;
+  const requestedIds = [];
+  let checkOnly = false;
+  for (let index = 0; index < args.length; index++) {
+    const arg = args[index];
+    if (arg === '--check' && !checkOnly) { checkOnly = true; continue; }
+    if (arg === '--id') {
+      const id = args[++index];
+      if (!id || id.startsWith('--') || id.trim() !== id || !/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(id)) {
+        throw new Error('--id requiere un audioRef exacto. Uso: npm run generate:audio [-- --check] [--id <audioRef> ...]');
+      }
+      requestedIds.push(id);
+      continue;
+    }
+    throw new Error(`Argumento de generate:audio desconocido: ${arg}. Uso: npm run generate:audio [-- --check] [--id <audioRef> ...]`);
+  }
+  return { checkOnly, requestedIds: [...new Set(requestedIds)] };
+}
+
+async function main(argv = process.argv.slice(2)) {
+  const { checkOnly, requestedIds } = parseArgs(argv);
   const [references, catalog, voiceCatalog] = await Promise.all([discoverReferences(), readJson(catalogPath), readJson(voicesPath)]);
   const mediaById = new Map(catalog.resources.map(media => [media.id, media]));
   for (const reference of references) reference.objective = mediaById.get(reference.audioRef)?.objective;
   validateVoiceCatalog(voiceCatalog);
-  if (checkOnly) { await checkState(references, catalog, voiceCatalog); return; }
+  // Assign every voice from the complete canonical plan before applying any CLI selection.
+  const fullPlan = references.map(reference => ({ reference, voice: selectedVoice(reference, voiceCatalog.voices) }));
+  const canonicalIds = new Set(fullPlan.map(({ reference }) => reference.audioRef));
+  const unknownIds = requestedIds.filter(id => !canonicalIds.has(id));
+  if (unknownIds.length) throw new Error(`audioRef desconocido: ${unknownIds.join(', ')}`);
+  const selectedIds = requestedIds.length ? new Set(requestedIds) : undefined;
+  const plan = selectedIds ? fullPlan.filter(({ reference }) => selectedIds.has(reference.audioRef)) : fullPlan;
+  const selectedReferences = plan.map(({ reference }) => reference);
+  if (checkOnly) { await checkState(selectedReferences, catalog, voiceCatalog, { selectedIds }); return; }
 
-  const changed = reconcilePlanned(catalog, references);
-  if (!references.length) {
+  const changed = reconcilePlanned(catalog, selectedReferences);
+  if (!selectedReferences.length) {
     console.log('Sin filas con audioRef en src/content; media-catalog.json no cambia.');
     return;
   }
   const pending = [];
-  for (const reference of references) {
+  for (const planItem of plan) {
+    const { reference } = planItem;
     const media = catalog.resources.find(candidate => candidate.id === reference.audioRef);
     if (media?.status !== 'available' || !media.file || !/^[a-f0-9]{64}$/.test(media.sha256 ?? '')) {
-      pending.push(reference);
+      pending.push(planItem);
       continue;
     }
     try {
       const bytes = await readFile(path.resolve(root, media.file));
-      if (sha256(bytes) !== media.sha256) pending.push(reference);
-    } catch { pending.push(reference); }
+      if (sha256(bytes) !== media.sha256) pending.push(planItem);
+    } catch { pending.push(planItem); }
   }
   if (!pending.length) {
     if (changed) await saveCatalog(catalog);
-    console.log(`Sin medios pendientes de síntesis; ${references.length} referencias ya disponibles.`);
+    console.log(`Sin medios pendientes de síntesis; ${selectedReferences.length} referencias seleccionadas ya disponibles.`);
     return;
   }
   const engine = await engineInfo();
   if (!engine) {
     const checkedAt = new Date().toISOString();
-    const pendingIds = new Set(pending.map(reference => reference.audioRef));
+    const pendingIds = new Set(pending.map(({ reference }) => reference.audioRef));
     for (const media of catalog.resources) {
-      if (media.kind !== 'audio' || media.status !== 'planned' || (!pendingIds.has(media.id) && media.plannedReason)) continue;
+      if (media.kind !== 'audio' || media.status !== 'planned') continue;
+      if (selectedIds ? !pendingIds.has(media.id) : (!pendingIds.has(media.id) && media.plannedReason)) continue;
       media.plannedReason = `VOICEVOX local en ${engineUrl} no respondió en ${checkedAt}; ${media.id} permanece sin archivo reproducible.`;
     }
     await saveCatalog(catalog);
@@ -424,12 +453,12 @@ async function main() {
   if (ffmpegCheck.status !== 0 || !/\blibopus\b/.test(ffmpegCheck.stdout)) throw new Error(`${ffmpeg} debe incluir el encoder libopus.`);
   const voiceVersions = new Map(voiceCatalog.voices.map(voice => [voice.id, voiceVersionFor(voice, engine.speakers)]));
   if (changed) await saveCatalog(catalog);
-  for (const reference of pending) {
-    const voice = selectedVoice(reference, voiceCatalog.voices);
+  for (const { reference, voice } of pending) {
     const generated = await synthesize(reference, voice, voiceVersions.get(voice.id), engine.version);
     const media = catalog.resources.find(candidate => candidate.id === reference.audioRef);
     setGeneratedMetadata(media, reference, voice, generated);
     await saveCatalog(catalog);
+    console.log(`AUDIO_RECORD ${JSON.stringify({ id: media.id, transcript: media.transcript, voiceId: voice.id, speakerId: voice.speakerId, speaker: voice.credit, engineVersion: engine.version, voiceVersion: media.production.voiceVersion, synthesisParameters: generated.audioQuery, encoding: media.production.settings, path: media.file, sha256: media.sha256, bytes: generated.bytes.length })}`);
     console.log(`${reference.audioRef}: ${generated.file} (${generated.bytes.length} bytes; ${voice.credit}; revisión pendiente).`);
   }
 }

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type Ref } from 'react';
 import { listeningPracticeUsable, mediaResources, type CourseMedia, type MediaAccess } from '../src/course/media';
 
 const files = import.meta.glob<string>('./assets/audio/**/*', { eager: true, query: '?url', import: 'default' });
@@ -14,9 +14,9 @@ export function listeningAudioFor(id: string | undefined, access: MediaAccess): 
 }
 
 type Track = { media: CourseMedia; url: string };
-type Props = { media: CourseMedia; url: string; sequence?: Track[]; onError: () => void; onEnded: () => void };
+type Props = { media: CourseMedia; url: string; sequence?: Track[]; actionRef: Ref<HTMLButtonElement>; onError: () => void; onEnded: () => void };
 
-export default function ListeningPracticeAudio({ media, url, sequence, onError, onEnded }: Props) {
+export default function ListeningPracticeAudio({ media, url, sequence, actionRef, onError, onEnded }: Props) {
   const player = useRef<HTMLAudioElement>(null);
   const playAfterTrackChange = useRef(false);
   const [failed, setFailed] = useState(false);
@@ -52,7 +52,7 @@ export default function ListeningPracticeAudio({ media, url, sequence, onError, 
   if (failed) return <p className="listening-audio-status" role="alert">No se pudo cargar el audio. Esta pregunta queda bloqueada.</p>;
   return <div className="listening-practice-audio">
     {media.production?.method === 'synthesized' && <p className="listening-audio-label">Audio generado (sin revisión nativa).</p>}
-    {tracks.length > 1 && <button type="button" className="btn btn-outline-secondary listening-sequence-start" onClick={playSequence}>Reproducir pasaje completo ({tracks.length} turnos)</button>}
+    <button ref={actionRef} type="button" className="btn btn-outline-secondary listening-sequence-start" onClick={playSequence}>{tracks.length > 1 ? `Reproducir pasaje completo (${tracks.length} turnos)` : 'Reproducir audio'}</button>
     <audio ref={player} src={current.url} controls preload="none" aria-label={`Audio en japonés, turno ${trackIndex + 1} de ${tracks.length}`}
       onEnded={advance} onError={() => { setFailed(true); onError(); }}>
       Tu navegador no puede reproducir este audio.
