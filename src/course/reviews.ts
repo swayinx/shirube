@@ -1,8 +1,8 @@
 import reviewPolicy from './review-policy.json';
-import { eligibilityForTask, learningFacts, type CourseAccess, type MissingPrerequisite } from './eligibility';
-import { didacticUnits, items, learningPathLessonIds, lessonById, lessonIndexById, lessons, objectiveById, objectives, taskByLessonAndId, unitById, type Objective, type Task } from './catalog-runtime';
+import { createCourseEvaluationContext, eligibilityForTaskInContext, type CourseAccess, type MissingPrerequisite } from './eligibility';
+import { didacticUnits, items, learningPathLessonIds, lessonById, lessonIndexById, lessons, objectiveById, objectives, unitById, type Objective, type Task } from './catalog-runtime';
 import { buildUnitReviews } from './review-catalog';
-import { evaluatedAttempts, evidenceRevisionMatches, independent, type Attempt, type Session } from './session';
+import { type Attempt, type Session } from './session';
 
 export type ReviewTaskStatus = {
   taskId: string;
@@ -53,7 +53,6 @@ export type ReviewOverview = {
 };
 
 type Bucket = keyof Pick<ReviewOverview, 'due' | 'available' | 'blocked'>;
-type ObservedAttempt = { attempt: Attempt; index: number; outcome: Attempt['outcome']; independentSuccess: boolean };
 const isGlobalReviewBank = (lesson: typeof lessons[number]) => 'reviewBank' in lesson && lesson.reviewBank === true;
 
 const dueOutcomes = new Set<Attempt['outcome']>(reviewPolicy.dueOutcomes as Attempt['outcome'][]);
@@ -96,7 +95,8 @@ export function reviewOverview(
   const now = validateNow(options.now);
   if (options.unitId && !unitById.has(options.unitId)) throw new RangeError(`Unknown course unit: ${options.unitId}`);
 
-  const facts = learningFacts(session);
+  const evaluation = createCourseEvaluationContext(session, 'reviews');
+  const facts = evaluation.facts;
   const lastIndependentByObjective = new Map<string, string>();
   const lastExposureByObjective = new Map<string, string>();
   for (const fact of facts.independentRecall) {
@@ -116,23 +116,8 @@ export function reviewOverview(
   }
   const globalTasksByObjective = new Map((globalBank?.tasks ?? []).map(task => [task.objectiveId, task]));
 
-  const observedByObjective = new Map<string, ObservedAttempt[]>();
-  evaluatedAttempts(session).forEach(({ attempt, index, outcome }) => {
-    if (attempt.outcome === 'submitted-for-review') return;
-    const originalTask = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
-    if (!originalTask || originalTask.itemId !== attempt.itemId || !evidenceRevisionMatches(attempt, originalTask)) return;
-    const objectiveId = attempt.objectiveId ?? originalTask.objectiveId;
-    if (!objectiveById.has(objectiveId)) return;
-    const observed: ObservedAttempt = {
-      attempt,
-      index,
-      outcome,
-      independentSuccess: outcome === 'correct' && independent(attempt),
-    };
-    const list = observedByObjective.get(objectiveId) ?? [];
-    list.push(observed);
-    observedByObjective.set(objectiveId, list);
-  });
+  const observedByObjective = evaluation.reviewAttemptsByObjective;
+  if (!observedByObjective) throw new TypeError('Review evaluation context is missing its attempt index.');
 
   const buckets: Record<Bucket, Map<string, { unitId: string; lessonId: string; tasks: ReviewTaskStatus[] }>> = {
     due: new Map(), available: new Map(), blocked: new Map(),
@@ -151,7 +136,7 @@ export function reviewOverview(
     const lastIndependentRecallAt = lastIndependentByObjective.get(objectiveId);
 
       const { lessonId, task } = target;
-      const result = eligibilityForTask(task, session, options);
+      const result = eligibilityForTaskInContext(task, options, evaluation);
       let bucket: Bucket;
       let reason: string;
       let dueAt: string | undefined;

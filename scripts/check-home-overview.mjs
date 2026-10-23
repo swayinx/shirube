@@ -55,6 +55,14 @@ try {
   const currentOverview=courseOverview({...empty,attempts:[{...versionedAttempt,id:'overview-current-revision',evidenceRevision:2}]});
   assert.equal(currentOverview.counts.independentCorrectAttempts,1,'Inicio conserva el conteo del acierto con revisión vigente.');
 
+  const mutableOverviewSession=engine.freshSession();
+  courseOverview(mutableOverviewSession);
+  mutableOverviewSession.completed.push(catalog.lessons[0].id);
+  mutableOverviewSession.attempts.push({...versionedAttempt,id:'overview-same-session-mutation',evidenceRevision:2});
+  const afterSessionMutation=courseOverview(mutableOverviewSession);
+  assert.equal(afterSessionMutation.counts.completedLessons,1,'Inicio vuelve a leer completados mutados en la misma sesión.');
+  assert.equal(afterSessionMutation.counts.independentCorrectAttempts,1,'Inicio vuelve a evaluar intentos añadidos a la misma lista.');
+
   const failed=engine.recordAnswer({...presented,taskIndex:independentTasks[0].index,answer:'respuesta incorrecta'});
   const nextAfterFailure=courseOverview({...failed,feedback:null,phase:'complete',completed:[catalog.lessons[0].id]});
   assert.equal(nextAfterFailure.next.kind,'learn','Un fallo conserva evidencia pendiente sin bloquear otros contenidos elegibles.');

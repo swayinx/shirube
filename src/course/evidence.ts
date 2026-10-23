@@ -1,5 +1,5 @@
 import { itemFor, objectiveById, taskByLessonAndId, unitById, type Lesson, type Modality, type ModalityRequirement, type ObjectiveDimension } from './catalog-runtime';
-import { evaluateAttempt, evidenceRevisionMatches, evidenceRevisionOf, independent, type Attempt, type Session } from './session';
+import { evaluateAttempt, evidenceRevisionMatches, evidenceRevisionOf, independent, objectiveIdForAttempt, type Attempt, type Session } from './session';
 
 export type ObjectiveEvidence = {
   objectiveId: string;
@@ -50,8 +50,8 @@ function evidenceForObjectiveSet(objectiveIds: readonly string[], session: Pick<
   const first = new Map<string, Attempt>();
   for (const attempt of session.attempts) {
     const task = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
-    const objectiveId = attempt.objectiveId ?? task?.objectiveId;
-    if (!task || task.itemId !== attempt.itemId || !objectiveById.has(objectiveId!) || !objectiveSet.has(objectiveId!) || !Number.isSafeInteger(attempt.round) || attempt.round < 0 || !Number.isFinite(Date.parse(attempt.at))) continue;
+    const objectiveId = objectiveIdForAttempt(attempt);
+    if (!task || !objectiveId || !objectiveSet.has(objectiveId) || !Number.isSafeInteger(attempt.round) || attempt.round < 0 || !Number.isFinite(Date.parse(attempt.at))) continue;
     const revision = evidenceRevisionOf(attempt);
     const key = `${attempt.lessonId}\u0000${attempt.taskId}\u0000${revision}\u0000${attempt.round}`;
     if (!first.has(key)) first.set(key, attempt);
@@ -60,8 +60,7 @@ function evidenceForObjectiveSet(objectiveIds: readonly string[], session: Pick<
   const statsByObjective = new Map<string, Counts>(unitObjectives.map(objective => [objective.id, emptyCounts()]));
   for (const attempt of first.values()) {
     const task = taskByLessonAndId.get(attempt.lessonId)!.get(attempt.taskId)!;
-    const objectiveId = attempt.objectiveId ?? task.objectiveId;
-    const stats = statsByObjective.get(objectiveId)!;
+    const stats = statsByObjective.get(objectiveIdForAttempt(attempt)!)!;
     if (!evidenceRevisionMatches(attempt, task)) {
       // Se conserva el intento histórico, pero no se atribuye como recuperación
       // independiente bajo una revisión de estímulo distinta.

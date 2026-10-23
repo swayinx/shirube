@@ -1,7 +1,7 @@
 import {didacticUnits,lessons,objectives,type Modality,type ObjectiveDimension} from './catalog-runtime';
 import {evidenceForObjectives} from './evidence';
 import {learningFacts} from './eligibility';
-import {evaluateAttempt,evidenceRevisionMatches,evidenceRevisionOf,independent,type Session} from './session';
+import {evaluateAttempt,evidenceRevisionMatches,evidenceRevisionOf,independent,objectiveIdForAttempt,type Session} from './session';
 import {modalityLabels} from './labels';
 
 export type LearningFilter={unitId?:string;partId?:string;modality?:Modality;objectiveId?:string};
@@ -33,7 +33,7 @@ export function learningReport(session:Session,filter:LearningFilter={}){
   const first=new Set<string>();
   const records=session.attempts.flatMap((attempt,index)=>{
     const entry=tasksByIdentity.get(`${attempt.lessonId}\u0000${attempt.taskId}`);
-    const objectiveId=attempt.objectiveId??entry?.task.objectiveId;
+    const objectiveId=objectiveIdForAttempt(attempt);
     const objective=objectiveId?objectiveById.get(objectiveId):undefined;
     if(!entry||entry.task.itemId!==attempt.itemId||!objective||!selected.has(objective.id))return[];
     const evidenceCurrent=evidenceRevisionMatches(attempt,entry.task);

@@ -31,6 +31,20 @@ try{
  assert.equal(report.coverage.coveredObjectives,3);assert.equal(report.coverage.correctObjectives,2);
  for(const unit of c.didacticUnits){const filtered=learningReport(session,{unitId:unit.id});assert.deepEqual(filtered.rows,evidenceForUnit(unit.id,session).rows);for(const record of filtered.records)assert.ok(unit.objectiveIds.includes(record.objective.id)||unit.supportObjectiveIds?.includes(record.objective.id));for(const part of unit.parts){const selected=learningReport(session,{unitId:unit.id,partId:part.id});assert.ok(selected.objectives.every(o=>unit.objectiveIds.includes(o.id)||unit.supportObjectiveIds?.includes(o.id)));if(!part.lessonIds.length)assert.equal(selected.coverage.totalObjectives,0);}}
  const selected=learningReport(session,{objectiveId:readA.task.objectiveId});assert.equal(selected.coverage.totalObjectives,1);assert.equal(selected.records.length,4);assert.equal(selected.rows[0].percent,50);
+ const foreignObjective='obj.word.ie.written-form-production';
+ const foreignAttempt=event(readA,{id:'learning-report-foreign-objective',objectiveId:foreignObjective});
+ const foreignSession={...empty,attempts:[foreignAttempt]};
+ const foreignReport=learningReport(foreignSession,{objectiveId:foreignObjective});
+ assert.equal(foreignReport.records.length,0,'Un objetivo explícito ajeno a la tarea no debe recibir atribución.');
+ assert.equal(foreignReport.counts.attempts,0);assert.deepEqual(foreignReport.counts.outcomes,{correct:0,wrong:0,omitted:0,redirected:0});
+ assert.ok(foreignReport.rows.flatMap(row=>row.objectives).every(row=>row.total===0&&row.correct===0));
+ const canonicalAttempt=event(readA,{id:'learning-report-canonical-objective',objectiveId:readA.task.objectiveId});
+ assert.equal(learningReport({...empty,attempts:[canonicalAttempt]},{objectiveId:readA.task.objectiveId}).records.length,1);
+ const legacyAttempt=event(readA,{id:'learning-report-legacy-objective'});delete legacyAttempt.objectiveId;
+ const legacyAttemptReport=learningReport({...empty,attempts:[legacyAttempt]},{objectiveId:readA.task.objectiveId});
+ assert.equal(legacyAttemptReport.records.length,1);assert.equal(legacyAttemptReport.records[0].objective.id,readA.task.objectiveId);
+ const decodedLegacy=e.decodeSession({...empty,attempts:[legacyAttempt]});
+ assert.equal(decodedLegacy.attempts[0].objectiveId,undefined);assert.equal(JSON.stringify(decodedLegacy.attempts),JSON.stringify([legacyAttempt]));
  const revisedEntry=runtime.lessons.flatMap(lesson=>lesson.tasks.map(task=>({lesson,task}))).find(({lesson,task})=>!lesson.review&&task.evidenceRevision===2&&task.mode==='independent'&&task.kind==='short-answer');assert.ok(revisedEntry);
  const revisedEvent=(id,evidenceRevision)=>({id,at:'2026-10-15T13:00:00.000Z',lessonId:revisedEntry.lesson.id,taskId:revisedEntry.task.id,itemId:revisedEntry.task.itemId,objectiveId:revisedEntry.task.objectiveId,kind:revisedEntry.task.kind,mode:revisedEntry.task.mode,answer:'respuesta',outcome:'correct',assisted:false,correction:false,round:9,...(evidenceRevision===undefined?{}:{evidenceRevision})});
  const obsolete=revisedEvent('learning-report-obsolete-revision');const current=revisedEvent('learning-report-current-revision',2);const currentRetry={...current,id:'learning-report-current-retry'};

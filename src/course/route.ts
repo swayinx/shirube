@@ -1,13 +1,13 @@
 import { teachingPublicationIssuesFromIndex as teachingPublicationIssues } from './teaching-index';
-import { didacticUnits, lessonById, lessonIndexById, objectiveById, objectivePublicationIssues, reviewLessonIds, taskByLessonAndId, unitById, type DidacticUnitSummary } from './catalog-runtime';
-import { eligibilityForLesson, learningFacts, type CourseAccess, type LessonEligibility } from './eligibility';
-import { evaluatedAttempts, type Attempt, type EvaluatedSessionAttempt, type Session } from './session';
+import { didacticUnits, lessonById, lessonIndexById, objectiveById, reviewLessonIds, unitById, type DidacticUnitSummary } from './catalog-runtime';
+import { createCourseEvaluationContext, eligibilityForLessonInContext, objectivePublicationBlockedInContext, type CourseAccess, type CourseEvaluationContext, type LearningFacts, type LessonEligibility } from './eligibility';
+import { type Attempt, type EvaluatedSessionAttempt, type Session } from './session';
 
 export type RouteProgress = 'not-started'|'active'|'paused'|'completed';
 export type ObjectiveEvidence = {
   objectiveId: string;
-  introduced: ReturnType<typeof learningFacts>['introduced'];
-  independentRecall: ReturnType<typeof learningFacts>['independentRecall'];
+  introduced: LearningFacts['introduced'];
+  independentRecall: LearningFacts['independentRecall'];
   attempts: Array<Pick<Attempt, 'id'|'at'|'lessonId'|'taskId'|'mode'|'assisted'|'correction'|'round'> & { outcome: Attempt['outcome'] }>;
 };
 export type RouteLesson = {
@@ -35,32 +35,32 @@ export type ReviewRoute = RouteLesson;
 export type CourseRoute = { access: CourseAccess['access']; units: UnitRoute[]; reviews: ReviewRoute[] };
 
 const unique = <T,>(values: T[]) => [...new Set(values)];
-const objectiveIdsByLessonId = new Map<string, string[]>();
-const objectiveIdsForLesson = (lessonId: string) => {
-  const cached = objectiveIdsByLessonId.get(lessonId);
+const objectiveIdsForLesson = (lessonId: string, context: RouteContext) => {
+  const cached = context.objectiveIdsByLessonId.get(lessonId);
   if (cached) return cached;
   const lesson = lessonById.get(lessonId);
   const objectiveIds = unique([...(lesson?.introducedObjectiveIds ?? []), ...(lesson?.tasks.map(task => task.objectiveId) ?? [])]);
-  objectiveIdsByLessonId.set(lessonId, objectiveIds);
+  context.objectiveIdsByLessonId.set(lessonId, objectiveIds);
   return objectiveIds;
 };
 
 type RouteContext = {
+  evaluation: CourseEvaluationContext;
   completed: Set<string>;
   paused: Set<string>;
   attemptsByObjective: Map<string, EvaluatedSessionAttempt[]>;
   introducedByObjective: Map<string, ObjectiveEvidence['introduced']>;
   recalledByObjective: Map<string, ObjectiveEvidence['independentRecall']>;
+  objectiveIdsByLessonId: Map<string, string[]>;
+  editorialStatusByLessonId: Map<string, 'draft'|'published'>;
 };
 
-const routeContextCache = new WeakMap<Session, RouteContext>();
-function routeContext(session: Session): RouteContext {
-  const cached = routeContextCache.get(session);
-  if (cached) return cached;
-  const facts = learningFacts(session);
+function routeContext(session: Session, evaluation: CourseEvaluationContext): RouteContext {
+  const facts = evaluation.facts;
   const introducedByObjective = new Map<string, ObjectiveEvidence['introduced']>();
   const recalledByObjective = new Map<string, ObjectiveEvidence['independentRecall']>();
-  const attemptsByObjective = new Map<string, EvaluatedSessionAttempt[]>();
+  const attemptsByObjective = evaluation.routeAttemptsByObjective;
+  if (!attemptsByObjective) throw new TypeError('Route evaluation context is missing its attempt index.');
   const add = <T,>(map: Map<string, T[]>, key: string, value: T) => {
     const current = map.get(key);
     if (current) current.push(value);
@@ -68,20 +68,16 @@ function routeContext(session: Session): RouteContext {
   };
   for (const fact of facts.introduced) add(introducedByObjective, fact.objectiveId, fact);
   for (const fact of facts.independentRecall) add(recalledByObjective, fact.objectiveId, fact);
-  for (const evaluated of evaluatedAttempts(session)) {
-    const { attempt } = evaluated;
-    const task = taskByLessonAndId.get(attempt.lessonId)?.get(attempt.taskId);
-    if (!task || task.itemId !== attempt.itemId || task.kind !== attempt.kind || task.mode !== attempt.mode) continue;
-    add(attemptsByObjective, task.objectiveId, evaluated);
-  }
   const context = {
+    evaluation,
     completed: new Set(session.completed),
     paused: new Set((session.pausedActivities ?? []).map(checkpoint => checkpoint.lessonId)),
     attemptsByObjective,
     introducedByObjective,
     recalledByObjective,
+    objectiveIdsByLessonId: new Map<string, string[]>(),
+    editorialStatusByLessonId: new Map<string, 'draft'|'published'>(),
   };
-  routeContextCache.set(session, context);
   return context;
 }
 
@@ -91,16 +87,15 @@ function progressForLesson(lessonId: string, session: Session, context: RouteCon
   return context.completed.has(lessonId) ? 'completed' : 'not-started';
 }
 
-const editorialStatusCache = new Map<string, 'draft'|'published'>();
-function lessonEditorialStatus(lessonId: string): 'draft'|'published' {
-  const cached = editorialStatusCache.get(lessonId);
+function lessonEditorialStatus(lessonId: string, context: RouteContext): 'draft'|'published' {
+  const cached = context.editorialStatusByLessonId.get(lessonId);
   if (cached) return cached;
-  const ids = objectiveIdsForLesson(lessonId);
+  const ids = objectiveIdsForLesson(lessonId, context);
   const status = teachingPublicationIssues(lessonId).length===0 && ids.length > 0 && ids.every(id => {
     const objective = objectiveById.get(id);
-    return !!objective && objectivePublicationIssues(objective).length === 0;
+    return !!objective && !objectivePublicationBlockedInContext(id, context.evaluation);
   }) ? 'published' : 'draft';
-  editorialStatusCache.set(lessonId, status);
+  context.editorialStatusByLessonId.set(lessonId, status);
   return status;
 }
 
@@ -125,15 +120,15 @@ function evidenceFor(objectiveIds: string[], context: RouteContext, projectionCa
 function projectLesson(lessonId: string, session: Session, options: CourseAccess, context: RouteContext, evidenceCache: Map<string, ObjectiveEvidence>): RouteLesson {
   const lesson = lessonById.get(lessonId);
   if (!lesson) throw new RangeError(`Unknown course lesson: ${lessonId}`);
-  const objectiveIds = objectiveIdsForLesson(lessonId);
+  const objectiveIds = objectiveIdsForLesson(lessonId, context);
   return {
     id: lesson.id,
     title: lesson.title,
     reference: lesson.reference,
     description: lesson.description,
     coverMediaId:lesson.coverMediaId,
-    editorialStatus: lessonEditorialStatus(lessonId),
-    access: eligibilityForLesson(lessonId, session, options),
+    editorialStatus: lessonEditorialStatus(lessonId, context),
+    access: eligibilityForLessonInContext(lessonId, options, context.evaluation),
     progress: progressForLesson(lessonId, session, context),
     objectiveIds,
     evidenceByObjective: evidenceFor(objectiveIds, context, evidenceCache),
@@ -168,7 +163,7 @@ function projectUnit(unit: DidacticUnitSummary, session: Session, options: Cours
 
 /** Read-model de unidades reales; no muta sesión y mantiene los repasos en una lista aparte. */
 export function courseRoute(session: Session, options: CourseAccess): CourseRoute {
-  const context = routeContext(session);
+  const context = routeContext(session, createCourseEvaluationContext(session, 'route'));
   const evidenceCache = new Map<string, ObjectiveEvidence>();
   return {
     access: options.access,
@@ -181,5 +176,5 @@ export function courseRoute(session: Session, options: CourseAccess): CourseRout
 export function unitRoute(unitId: string, session: Session, options: CourseAccess): UnitRoute {
   const unit = unitById.get(unitId);
   if (!unit) throw new RangeError(`Unknown didactic unit: ${unitId}`);
-  return projectUnit(unit, session, options, routeContext(session), new Map());
+  return projectUnit(unit, session, options, routeContext(session, createCourseEvaluationContext(session, 'route')), new Map());
 }

@@ -91,6 +91,7 @@ const objectiveEntries = catalog.objectives.map((row, objectiveIndex) => {
 }) as unknown as Array<Objective & { reviewStatus?: 'draft' }>;
 const objectives = objectiveEntries as Objective[];
 export const objectiveById = new Map(objectives.map(objective => [objective.id, objective]));
+export const objectiveIndexById = new Map(objectiveIds.map((id, index) => [id, index]));
 const teachingProjection = teachingIndex as unknown as { plans: unknown[][] };
 const introducedByLessonIndex = new Map<number, number[]>();
 for (const plan of teachingProjection.plans) {
