@@ -73,7 +73,7 @@ function indexLearningFacts(session: Session, attempts: EvaluatedSessionAttempt[
     const objective = objectiveById.get(attempt.objectiveId ?? task.objectiveId);
     if (!objective) continue;
     if (reviewAttemptsByObjective && attempt.outcome !== 'submitted-for-review') {
-      addAttempt(reviewAttemptsByObjective, objective.id, { ...evaluated, independentSuccess: outcome === 'correct' && independent(attempt) });
+      addAttempt(reviewAttemptsByObjective, objective.id, { attempt, index: evaluated.index, outcome, independentSuccess: outcome === 'correct' && independent(attempt) });
     }
     if (outcome === 'correct' && independent(attempt)) {
       independentRecall.push({ objectiveId: objective.id, modality: objective.modality, lessonId: attempt.lessonId, attemptId: attempt.id, at: attempt.at });

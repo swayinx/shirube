@@ -72,7 +72,11 @@ export function objectiveIdForAttempt(attempt:Pick<Attempt,'lessonId'|'taskId'|'
 }
 /** Re-evaluate the current attempt list: callers may mutate a session and its array in place. */
 export function evaluatedAttempts(session:Pick<Session,'attempts'>):EvaluatedSessionAttempt[] {
-  return session.attempts.flatMap((attempt,index)=>objectiveIdForAttempt(attempt)?[{attempt,index,outcome:evaluateAttempt(attempt).outcome}]:[]);
+  const evaluated:EvaluatedSessionAttempt[]=[];
+  for(const [index,attempt] of session.attempts.entries()) {
+    if(objectiveIdForAttempt(attempt))evaluated.push({attempt,index,outcome:meaningTargetMismatch(attempt)?'redirected':attempt.outcome});
+  }
+  return evaluated;
 }
 export const freshSession = ():Session => { const session:Session={version:1,started:false,lessonIndex:0,phase:'intro',taskIndex:0,answer:'',helpUsed:false,correctionUsed:false,feedback:null,completed:[],attempts:[],round:0,presentations:[]}; registerAttemptRoot(session.attempts); return session; };
 function tasksForLesson(lesson:typeof lessons[number],taskIds:unknown) {
@@ -177,8 +181,11 @@ export function matchesDeclaredAnswer(task:Task,answer:string) {
   return task.kind==='short-answer' && (task.acceptedAnswers??[]).some(value=>normalise(answer,'meaning')===normalise(value,'meaning'));
 }
 /** Revisión derivada y explícita de un fallo del evaluador anterior; el registro original no se reescribe. */
+function meaningTargetMismatch(attempt:Attempt):boolean {
+  return attempt.kind==='reading'&&attempt.outcome==='wrong'&&matchesMeaning(itemFor(attempt.itemId),attempt.answer);
+}
 export function evaluateAttempt(attempt:Attempt) {
-  const mismatch=attempt.kind==='reading'&&attempt.outcome==='wrong'&&matchesMeaning(itemFor(attempt.itemId),attempt.answer);
+  const mismatch=meaningTargetMismatch(attempt);
   return {...attempt,...(mismatch?{outcome:'redirected' as const,diagnosis:'target-mismatch' as const,recognizedKind:'meaning' as const}:{}),reclassified:mismatch};
 }
 export function recordAnswer(s:Session,omitted=false,itemOverride?:Item,taskOverride?:Task):Session {

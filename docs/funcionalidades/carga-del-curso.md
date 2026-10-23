@@ -1,6 +1,6 @@
 # PERF-01 · Índice didáctico ligero y carga de contenido
 
-**Estado vigente, G2 cerrada (2026-10-20):** disposición 1.444/1.444 IDs F–N1
+**Corte G2 histórico (2026-10-20):** disposición 1.444/1.444 IDs F–N1
 y 160/160 IDs T; el verificador rechaza duplicados, referencias rotas y ciclos.
 La ruta separa unidades por nivel, renderiza el nivel abierto y mantiene
 “Continuar” con su disponibilidad. `npm run build` y `build:ui` pasan; la entrada
@@ -453,3 +453,68 @@ la vista; no editar las proyecciones. Mantener frescura y procedencia completa,
 volver a medir tras cambios de carga y ejecutar navegación afectada. La carga
 diferida no implica borrar fuentes ni cambiar versiones/IDs de datos anteriores.
 [Informe vivo del bloque](../plan-curso-final/bloque-comunicacion-inicial-n5.md).
+
+
+## G1-B desde C2 · ronda autorizada 2026-10-23 (L)
+
+**Plan previo (≤1 página):** autorización expresa «Autorizar otra ronda acotada»;
+Sol high/perfil actual, sin agentes ni cambio de modelo, máximo dos candidatos.
+Main `44e6970`/producto `0752ca6` se conserva como base documental; importación
+exclusiva de `src/` y `scripts/` de `c5c9faa`, 792 archivos idénticos antes de editar,
+SHA eligibility `015253c006fe753bf6f52dd19a45f557f6e050cc686678d87e65a531e97ffbd6`.
+La revisión previa 669/669 y focales exactos de C2 es antecedente; no integra G1.
+
+**Causa medida actual:** una CPU C2 tras SSR/warmup original, cinco muestras,
+mediana instrumentada 170,0 ms, exit 1. `createCourseEvaluationContext` acumula
+151,9 ms inclusivos/5 muestras; `evaluatedAttempts` 72,0 y `indexLearningFacts`
+69,2 ms. GC 138,1 ms muestreados. El fixture fuerza 300.000 evaluaciones y
+100.000 copias adicionales de eventos para repasos en esas cinco muestras;
+`flatMap` crea arrays efímeros y `evaluateAttempt` copia el evento completo solo
+para leer `outcome`. C1 eliminará esas asignaciones, manteniendo la misma regla
+compartida de reclasificación y el mismo orden/índice/resultado. No cacheará
+respuestas ni eventos por identidad. Los requisitos siguen siendo otro coste
+medido (148,2 ms inclusivos); C2, si hace falta, exigirá causa correctiva explícita.
+
+**Validez y consumidores:** sesiones, tareas, ítems, revisiones y medios pueden
+mutar con igual identidad entre llamadas. Contexto fresco por operación, API
+síncrona y JSON completo antes del retorno; identidades compactas solo internas.
+Ruta, Inicio, elegibilidad, selector y repasos consumen las mismas proyecciones;
+Session v1/legacy/H03/H04/snapshots/append/CAS y formatos no cambian. Audio por
+tarea, modos, introducción local, A/B/A, orden/razones/conteos/colas/Siguiente
+práctico intactos. Para modificar: editar únicamente el dueño algorítmico,
+conservar una regla compartida y comprobar sus consumidores con guardias existentes.
+
+**Criterios:** tras cada candidato, 669 JSON completos contra C2, focales Sol,
+mutaciones anidadas/catálogo/medios/revisión, copias/accesos/sesiones/eager y
+`typecheck`; `check:perf` original una sola vez por hash (10k/1400/20k, warmup,
+5 muestras, ≤150 ms; orientativo 120). Solo con puerta focal verde, `npm run build`
+íntegro una vez por candidato; su perf es gate necesario. Fallo de build cuenta
+como candidato fallido. Dos fallos o bloqueo ejecutable irrecuperable → goal
+pausada, evidencia y commit; sin tercer parche ni rerun por variación.
+
+**Preparación/evidencia:** `/tmp/shirube-g1b-20261023-e2f79602/`, dependencias y
+cachés privadas, logs persistentes con comando/hash de cada archivo/árbol/exit real.
+1397 OGG copiados íntegros del raíz; 1677 disponibles verificados por SHA/existencia,
+cero discrepancias. Preflight inicial falló antes de SSR por nombre de carpeta
+de dependencias; corregido sin instalación ni captura CPU adicional. No afecta
+a datos previos ni políticas/guardia/fixture. Sin integración, cierre global o
+nueva producción; el coordinador hará otra revisión independiente del commit final.
+
+
+**C1 fallido:** árbol fuente `fb12ab26ff989d71108364789f26d2773801e0d603a7c9f17e46bb016e0f6459`;
+669 JSON, focal Sol, extra, 8 casos adicionales y typecheck exit 0. Guardia original
+única exit 1: mediana **156,2 ms** (ruta 63,9 / Inicio 28,6 / repasos 63,7),
+totales 202,3 / 169,5 / 156,2 / 152,9 / 154,4. Sin build: puerta focal fallida.
+No se repite. `c1-{parity,focal,extra,independent,typecheck,perf}.{log,meta.json,exit}`.
+
+**Plan C2, último candidato:** C1 no elimina los objetos intermedios de requisitos
+ni los arrays de diagnósticos editoriales descartados. La CPU actual de la base
+sitúa 148,2 ms inclusivos en requisitos/49,2 en identidades y 56,2 en
+`publicationBlocked` (cinco muestras, no sumar costes anidados). Sustituir los
+descriptores internos por IDs numéricos con signo que conserva la relación de
+introducción; materializar/copiar los tres campos públicos como antes. Para un
+objetivo no publicado, el resultado booleano editorial ya es bloqueado: evitar
+construir diagnósticos que el consumidor descarta, conservando la comprobación
+completa para publicados. Son eliminaciones de asignaciones en esos cuellos
+medidos; no cambian políticas, motivos, acceso ni formatos. Mismos criterios;
+primer fallo del segundo candidato → registro, commit y pausa definitiva de ronda.
