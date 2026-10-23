@@ -514,11 +514,16 @@ export function validateContentBatchSet(
   grammarFiles: ContentBatchFile[],
   catalog: CatalogSnapshot,
   textFiles: ContentBatchFile[] = [],
+  selectedFiles?: ReadonlySet<string>,
 ): ContentIssue[] {
   const issues: ContentIssue[] = [];
-  lexiconFiles.forEach(({ file, data }) => checkLexiconBatch(data, file, issues));
-  grammarFiles.forEach(({ file, data }) => checkGrammarBatch(data, file, issues));
-  textFiles.forEach(({ file, data }) => checkTextBatch(data, file, issues));
+  const selected = (file: string): boolean => !selectedFiles || selectedFiles.has(file);
+  const report = (file: string, path: string, message: string): void => {
+    if (selected(file)) issue(issues, file, path, message);
+  };
+  lexiconFiles.forEach(({ file, data }) => { if (selected(file)) checkLexiconBatch(data, file, issues); });
+  grammarFiles.forEach(({ file, data }) => { if (selected(file)) checkGrammarBatch(data, file, issues); });
+  textFiles.forEach(({ file, data }) => { if (selected(file)) checkTextBatch(data, file, issues); });
 
   const lexicons = lexiconFiles.filter(({ data }) => isRecord(data)).map(({ file, data }) => ({ file, batch: data as unknown as LexiconBatch }));
   const grammars = grammarFiles.filter(({ data }) => isRecord(data)).map(({ file, data }) => ({ file, batch: data as unknown as GrammarBatch }));
@@ -526,23 +531,25 @@ export function validateContentBatchSet(
   const grammarByDomain = new Map<string, typeof grammars[number]>();
   const texts = textFiles.filter(({ data }) => isRecord(data)).map(({ file, data }) => ({ file, batch: data as unknown as TextBatch }));
   for (const source of lexicons) {
-    if (lexByDomain.has(source.batch.domainId)) issue(issues, source.file, '$.domainId', `lote léxico duplicado: ${source.batch.domainId}`);
+    const previous = lexByDomain.get(source.batch.domainId);
+    if (previous) report(selected(source.file) ? source.file : previous.file, '$.domainId', `lote léxico duplicado: ${source.batch.domainId}`);
     else lexByDomain.set(source.batch.domainId, source);
   }
   for (const source of grammars) {
-    if (grammarByDomain.has(source.batch.domainId)) issue(issues, source.file, '$.domainId', `lote gramatical duplicado: ${source.batch.domainId}`);
+    const previous = grammarByDomain.get(source.batch.domainId);
+    if (previous) report(selected(source.file) ? source.file : previous.file, '$.domainId', `lote gramatical duplicado: ${source.batch.domainId}`);
     else grammarByDomain.set(source.batch.domainId, source);
   }
   for (const [domainId, source] of lexByDomain) {
     const paired = grammarByDomain.get(domainId);
-    if (!paired) issue(issues, source.file, '$.domainId', `falta src/content/grammar/${domainId}.json`);
+    if (!paired) report(source.file, '$.domainId', `falta src/content/grammar/${domainId}.json`);
     else {
-      if (source.batch.unitId !== paired.batch.unitId) issue(issues, paired.file, '$.unitId', 'debe coincidir con el lote léxico del dominio');
-      if (source.batch.level !== paired.batch.level) issue(issues, paired.file, '$.level', 'debe coincidir con el lote léxico del dominio');
+      if (source.batch.unitId !== paired.batch.unitId) report(selected(paired.file) ? paired.file : source.file, '$.unitId', 'debe coincidir con el lote léxico del dominio');
+      if (source.batch.level !== paired.batch.level) report(selected(paired.file) ? paired.file : source.file, '$.level', 'debe coincidir con el lote léxico del dominio');
     }
   }
   for (const [domainId, source] of grammarByDomain) {
-    if (!lexByDomain.has(domainId)) issue(issues, source.file, '$.domainId', `falta src/content/lexicon/${domainId}.json`);
+    if (!lexByDomain.has(domainId)) report(source.file, '$.domainId', `falta src/content/lexicon/${domainId}.json`);
   }
 
   const catalogItems = new Map(catalog.items.map(item => [item.id, item]));
@@ -559,7 +566,7 @@ export function validateContentBatchSet(
   const registerId = (id: unknown, file: string, path: string): void => {
     if (!isText(id)) return;
     const previous = allIds.get(id);
-    if (canonicalIds.has(id) || previous) issue(issues, file, path, `ID duplicado o reservado${previous ? ` con ${previous}` : ' en el catálogo'}: ${id}`);
+    if (canonicalIds.has(id) || previous) report(selected(file) ? file : (previous ?? file), path, `ID duplicado o reservado${previous ? ` con ${previous}` : ' en el catálogo'}: ${id}`);
     else allIds.set(id, file);
   };
 
@@ -567,9 +574,9 @@ export function validateContentBatchSet(
     const domainId = batch.domainId;
     const lessons = Array.isArray(batch.lessons) ? batch.lessons : [];
     const lessonOrder = new Map(lessons.map((lesson, index) => [lesson?.id, index]));
-    if (canonicalIds.has(batch.unitId)) issue(issues, file, '$.unitId', `colisiona con ID del catálogo: ${batch.unitId}`);
+    if (canonicalIds.has(batch.unitId)) report(file, '$.unitId', `colisiona con ID del catálogo: ${batch.unitId}`);
     const existingUnitDomain = domainUnits.get(batch.unitId);
-    if (existingUnitDomain && existingUnitDomain !== domainId) issue(issues, file, '$.unitId', `unidad duplicada entre dominios ${existingUnitDomain} y ${domainId}`);
+    if (existingUnitDomain && existingUnitDomain !== domainId) report(selected(file) ? file : lexByDomain.get(existingUnitDomain)?.file ?? file, '$.unitId', `unidad duplicada entre dominios ${existingUnitDomain} y ${domainId}`);
     else domainUnits.set(batch.unitId, domainId);
     for (const [index, lesson] of lessons.entries()) {
       if (!isRecord(lesson)) continue;
@@ -596,8 +603,8 @@ export function validateContentBatchSet(
       const pattern = raw as unknown as GrammarPattern;
       const path = `$.patterns[${index}]`;
       registerId(pattern.id, file, `${path}.id`);
-      if (!lessonIds.has(pattern.lessonId)) issue(issues, file, `${path}.lessonId`, 'no existe en lessons del lote léxico emparejado');
-      for (const editorialId of pattern.editorialIds ?? []) if (!allowedEditorialIds.has(editorialId)) issue(issues, file, `${path}.editorialIds`, `ID editorial fuera del lote: ${editorialId}`);
+      if (!lessonIds.has(pattern.lessonId)) report(file, `${path}.lessonId`, 'no existe en lessons del lote léxico emparejado');
+      for (const editorialId of pattern.editorialIds ?? []) if (!allowedEditorialIds.has(editorialId)) report(file, `${path}.editorialIds`, `ID editorial fuera del lote: ${editorialId}`);
       for (const example of Array.isArray(pattern.examples) ? pattern.examples : []) registerId(example?.id, file, `${path}.examples[].id`);
       for (const drill of Array.isArray(pattern.drills) ? pattern.drills : []) registerId(drill?.id, file, `${path}.drills[].id`);
       if (pattern.id) patterns.set(pattern.id, { file, domainId, pattern, lessonOrder: lessonOrder.get(pattern.lessonId) ?? -1, patternOrder: index });
@@ -610,17 +617,17 @@ export function validateContentBatchSet(
     }
     const lexicon = lexByDomain.get(batch.domainId);
     const grammar = grammarByDomain.get(batch.domainId);
-    if (!lexicon || !grammar) issue(issues, file, '$.domainId', `falta el lote léxico/gramatical de ${batch.domainId}`);
+    if (!lexicon || !grammar) report(file, '$.domainId', `falta el lote léxico/gramatical de ${batch.domainId}`);
     else {
-      if (batch.level !== lexicon.batch.level || batch.level !== grammar.batch.level) issue(issues, file, '$.level', 'debe coincidir con los lotes léxico y gramatical');
+      if (batch.level !== lexicon.batch.level || batch.level !== grammar.batch.level) report(file, '$.level', 'debe coincidir con los lotes léxico y gramatical');
       const patternsById = new Map(grammar.batch.patterns.map(pattern => [pattern.id, pattern]));
       const lessonIds = new Set(lexicon.batch.lessons.map(lesson => lesson.id));
       for (const [index, passage] of (batch.passages ?? []).entries()) {
         const pattern = patternsById.get(passage.itemId as string);
-        if (!pattern || pattern.lessonId !== passage.lessonId) issue(issues, file, `$.passages[${index}]`, 'itemId/lessonId deben corresponder al patrón gramatical dueño');
-        if (!lessonIds.has(passage.lessonId as string)) issue(issues, file, `$.passages[${index}].lessonId`, 'la lección no existe en el lote del dominio');
+        if (!pattern || pattern.lessonId !== passage.lessonId) report(file, `$.passages[${index}]`, 'itemId/lessonId deben corresponder al patrón gramatical dueño');
+        if (!lessonIds.has(passage.lessonId as string)) report(file, `$.passages[${index}].lessonId`, 'la lección no existe en el lote del dominio');
         const editorialIds = new Set(lexicon.batch.editorialIds);
-        for (const editorialId of Array.isArray(passage.editorialIds) ? passage.editorialIds : []) if (!editorialIds.has(editorialId as string)) issue(issues, file, `$.passages[${index}].editorialIds`, `ID editorial fuera del lote: ${String(editorialId)}`);
+        for (const editorialId of Array.isArray(passage.editorialIds) ? passage.editorialIds : []) if (!editorialIds.has(editorialId as string)) report(file, `$.passages[${index}].editorialIds`, `ID editorial fuera del lote: ${String(editorialId)}`);
       }
     }
   }
@@ -631,29 +638,30 @@ export function validateContentBatchSet(
   const dependencyGraph = new Map<string, string[]>();
   for (const { file, domainId, entry, lessonOrder } of lexEntries.values()) {
     const prerequisites = new Set(entry.prerequisiteItemIds ?? []);
-    for (const id of prerequisites) {
+    if (selected(file)) for (const id of prerequisites) {
       const dependency = lexEntries.get(id);
-      if (!knownItems.has(id)) issue(issues, file, `entries.${entry.id}.prerequisiteItemIds`, `prerrequisito desconocido: ${id}`);
+      if (!knownItems.has(id)) report(file, `entries.${entry.id}.prerequisiteItemIds`, `prerrequisito desconocido: ${id}`);
       else if (dependency && (domainOrder.get(dependency.domainId)! > domainOrder.get(domainId)! || (dependency.domainId === domainId && dependency.lessonOrder >= lessonOrder))) {
-        issue(issues, file, `entries.${entry.id}.prerequisiteItemIds`, `${id} debe pertenecer a un dominio o lección anterior`);
+        report(file, `entries.${entry.id}.prerequisiteItemIds`, `${id} debe pertenecer a un dominio o lección anterior`);
       }
     }
     dependencyGraph.set(entry.id, [...prerequisites].filter(id => lexEntries.has(id)));
+    if (!selected(file)) continue;
     const kanaResolution = resolveKanaPrerequisites(entry.reading, catalog);
     for (const { form, candidateItemIds } of kanaResolution.missingCanonicalForms) {
-      issue(issues, file, `entries.${entry.id}.reading`, `unidad de kana sin ítem canónico enseñado previamente: ${form} (${candidateItemIds.join(', ')})`);
+      report(file, `entries.${entry.id}.reading`, `unidad de kana sin ítem canónico enseñado previamente: ${form} (${candidateItemIds.join(', ')})`);
     }
     for (const itemId of kanaResolution.canonicalItemIds) {
-      if (!prerequisites.has(itemId)) issue(issues, file, `entries.${entry.id}.prerequisiteItemIds`, `falta el prerrequisito de kana enseñado para ${itemId}`);
+      if (!prerequisites.has(itemId)) report(file, `entries.${entry.id}.prerequisiteItemIds`, `falta el prerrequisito de kana enseñado para ${itemId}`);
     }
     for (const { symbol, candidateItemIds } of kanaResolution.symbolRequirements) {
-      if (candidateItemIds.length === 0) issue(issues, file, `entries.${entry.id}.reading`, `símbolo de lectura sin soporte enseñado: ${symbol}`);
-      else if (!candidateItemIds.some(id => prerequisites.has(id))) issue(issues, file, `entries.${entry.id}.prerequisiteItemIds`, `falta el prerrequisito explícito de estructura para ${symbol} (uno de: ${candidateItemIds.join(', ')})`);
+      if (candidateItemIds.length === 0) report(file, `entries.${entry.id}.reading`, `símbolo de lectura sin soporte enseñado: ${symbol}`);
+      else if (!candidateItemIds.some(id => prerequisites.has(id))) report(file, `entries.${entry.id}.prerequisiteItemIds`, `falta el prerrequisito explícito de estructura para ${symbol} (uno de: ${candidateItemIds.join(', ')})`);
     }
     for (const example of entry.examples ?? []) for (const segment of example.segments ?? []) {
       if (segment === entry.lemma) continue;
       const supportIds = formIds(segment).filter(id => knownItems.has(id));
-      if (supportIds.length && !supportIds.some(id => prerequisites.has(id))) issue(issues, file, `entries.${entry.id}.examples.${example.id}`, `el segmento de apoyo ${segment} requiere uno de estos prerrequisitos: ${supportIds.join(', ')}`);
+      if (supportIds.length && !supportIds.some(id => prerequisites.has(id))) report(file, `entries.${entry.id}.examples.${example.id}`, `el segmento de apoyo ${segment} requiere uno de estos prerrequisitos: ${supportIds.join(', ')}`);
     }
     if (entry.reusesCanonicalItemId) {
       const canonicalCatalogItem = catalogItems.get(entry.reusesCanonicalItemId);
@@ -664,29 +672,30 @@ export function validateContentBatchSet(
         reading: canonicalEntry.reading,
         readings: [] as string[],
       } : undefined);
-      if (!canonical) issue(issues, file, `entries.${entry.id}.reusesCanonicalItemId`, 'debe apuntar a un ítem canónico existente');
+      if (!canonical) report(file, `entries.${entry.id}.reusesCanonicalItemId`, 'debe apuntar a un ítem canónico existente');
       else if (!(canonical.form === entry.lemma || canonical.forms?.includes(entry.lemma)) || !(canonical.reading === entry.reading || canonical.readings?.includes(entry.reading))) {
-        issue(issues, file, `entries.${entry.id}.reusesCanonicalItemId`, 'la forma y lectura deben coincidir exactamente con el ítem canónico; el generador no debe crear objetivos nuevos para esta entrada');
+        report(file, `entries.${entry.id}.reusesCanonicalItemId`, 'la forma y lectura deben coincidir exactamente con el ítem canónico; el generador no debe crear objetivos nuevos para esta entrada');
       }
     }
   }
   for (const { file, domainId, pattern, lessonOrder, patternOrder } of patterns.values()) {
     const prerequisites = new Set(pattern.prerequisiteIds ?? []);
+    dependencyGraph.set(pattern.id, [...prerequisites].filter(id => lexEntries.has(id) || patterns.has(id)));
+    if (!selected(file)) continue;
     for (const id of prerequisites) {
-      if (!knownPrerequisites.has(id)) issue(issues, file, `patterns.${pattern.id}.prerequisiteIds`, `prerrequisito desconocido: ${id}`);
+      if (!knownPrerequisites.has(id)) report(file, `patterns.${pattern.id}.prerequisiteIds`, `prerrequisito desconocido: ${id}`);
       const item = lexEntries.get(id);
       const priorPattern = patterns.get(id);
       if (item && (domainOrder.get(item.domainId)! > domainOrder.get(domainId)! || (item.domainId === domainId && item.lessonOrder > lessonOrder))) {
-        issue(issues, file, `patterns.${pattern.id}.prerequisiteIds`, `${id} pertenece a un dominio o lección posterior`);
+        report(file, `patterns.${pattern.id}.prerequisiteIds`, `${id} pertenece a un dominio o lección posterior`);
       }
       if (priorPattern && (domainOrder.get(priorPattern.domainId)! > domainOrder.get(domainId)! || (priorPattern.domainId === domainId && (priorPattern.lessonOrder > lessonOrder || (priorPattern.lessonOrder === lessonOrder && priorPattern.patternOrder >= patternOrder))))) {
-        issue(issues, file, `patterns.${pattern.id}.prerequisiteIds`, `${id} debe aparecer antes en su dominio`);
+        report(file, `patterns.${pattern.id}.prerequisiteIds`, `${id} debe aparecer antes en su dominio`);
       }
     }
-    dependencyGraph.set(pattern.id, [...prerequisites].filter(id => lexEntries.has(id) || patterns.has(id)));
     for (const example of pattern.examples ?? []) for (const segment of example.segments ?? []) {
       const supportIds = formIds(segment).filter(id => knownItems.has(id));
-      if (supportIds.length && !supportIds.some(id => prerequisites.has(id))) issue(issues, file, `patterns.${pattern.id}.examples.${example.id}`, `el segmento de apoyo ${segment} requiere uno de estos prerrequisitos: ${supportIds.join(', ')}`);
+      if (supportIds.length && !supportIds.some(id => prerequisites.has(id))) report(file, `patterns.${pattern.id}.examples.${example.id}`, `el segmento de apoyo ${segment} requiere uno de estos prerrequisitos: ${supportIds.join(', ')}`);
     }
   }
 
@@ -696,7 +705,9 @@ export function validateContentBatchSet(
     if (current === 2) return;
     if (current === 1) {
       const cycle = [...stack.slice(stack.indexOf(id)), id].join(' → ');
-      issue(issues, lexEntries.get(id)?.file ?? patterns.get(id)?.file ?? '', 'prerequisites', `ciclo detectado: ${cycle}`);
+      const cycleFiles = [...stack.slice(stack.indexOf(id)), id].map(cycleId => lexEntries.get(cycleId)?.file ?? patterns.get(cycleId)?.file ?? '');
+      const file = cycleFiles.find(selected) ?? cycleFiles[0] ?? '';
+      report(file, 'prerequisites', `ciclo detectado: ${cycle}`);
       return;
     }
     state.set(id, 1);
