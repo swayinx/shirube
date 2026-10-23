@@ -7,7 +7,7 @@ export const generators = [
   'generate-n4-catalog-metadata.mjs', 'generate-n5-small-catalog-metadata.mjs',
   'generate-n5-runtime.mjs', 'generate-text-runtime.mjs',
   'build-content-batches.mjs', 'generate-teaching-runtime.mjs',
-  'generate-lesson-payloads.mjs', 'generate-level-shards.mjs', 'generate-tabler-css.mjs',
+  'generate-lesson-payloads.mjs', 'generate-level-shards.mjs', 'generate-tabler-css.mjs', 'generate-validation-catalog.mjs',
 ];
 const root = fileURLToPath(new URL('..', import.meta.url));
 for (const script of generators) {

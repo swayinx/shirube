@@ -6,7 +6,7 @@
 
 ## Siguiente acción
 
-El coordinador **Sol 6.1** (`mcp:babf5cf2-8b67-4a78-8791-c531d1496f45`) ejecuta el único goal nativo creado para el cierre, sin presupuesto artificial (la interrupción lo dejó `paused`; el usuario ordenó continuar y se retomó la ejecución). **C00 cerrada y C01 en curso**: integración selectiva de candidatos y QA pendiente; verificación focal, tests sin duplicados y preparación reproducible. Base de entrada `075824a`; commits de producto `eedfba5`, `52ddbaf` y preparación/checks `c5f52f4`. Ocho informes ajenos sin seguimiento preservados.
+El coordinador **Sol 6.1** (`mcp:babf5cf2-8b67-4a78-8791-c531d1496f45`) ejecuta el único goal nativo creado para el cierre, sin presupuesto artificial (la interrupción lo dejó `paused`; el usuario ordenó continuar y se retomó la ejecución). **C00/C01 cerradas; C02/C04 en curso**: integración selectiva de candidatos y QA pendiente; verificación focal, tests sin duplicados y preparación reproducible. Base de entrada `075824a`; commits de producto `eedfba5`, `52ddbaf` y preparación/checks `c5f52f4`. Ocho informes ajenos sin seguimiento preservados.
 
 C00 integró selectivamente Enter/foco (`dc1dde1`) y cinco audios (`5d6e3a6`) desde sus worktrees; QA independiente focal aprobada y build UI integrada exit 0; fuentes finales cotejadas por hash. La revisión independiente nueva acreditó Enter, pausa/reanudación, retry, K/かお y dos escuchas D12 consecutivas con finales naturales. H02/H03 tienen QA propia. Ambos candidatos contienen docs antiguas: integrar paths de producto selectivamente. Rutas, manifiestos, evidencia y límites están en el encargo.
 
@@ -28,14 +28,14 @@ El [estado anterior detallado](historial/estado-2026-10-23.md) conserva el relev
 
 C04: Cloudflare OAuth disponible; permitidos inicialmente
 `capazape@unsa.edu.pe` y `krisrk10@gmail.com`, lista ampliable hasta cinco. Zero Trust Free ya está activado (equipo `wispy-disk-3d8d`); OAuth local consulta
-Access pero no puede crear OTP (`auth.forbidden`, 1010). R2 sigue sin habilitar.
+Access pero no puede crear OTP (`auth.forbidden`, 1010). R2 ya está habilitado; bucket privado pendiente.
 Se mantiene el alcance gratuito y no se contrató ningún plan de pago. El 2026-10-23, por petición del usuario, se retiraron
 `nihongo-app` y `nihongo-db` tras exportar/validar restauración SQLite y guardar
 Worker/configuración en `/home/chris/Backups/cloudflare/nihongo-20261023`.
 Inventario API posterior: cero Workers/cero D1. Shirube aún no está desplegada.
 
-C01: API focal con índice global de referencias y ciclos relacionados integrada
-(`c4f286d`, `fdcc2d5`), incluido ciclo externo aguas arriba. La pasada focal dio
-exit 0, pero aún 24,47 s por cargar el catálogo fuente completo; se implementa
-un baseline con hashes verificables para retirar esa reconstrucción del CLI.
-No se declara mejora de rendimiento de producto ni C01 terminada.
+C01 cerrada: API focal con índice global de referencias y ciclos relacionados integrada
+(`c4f286d`, `fdcc2d5`), incluido ciclo externo aguas arriba. El baseline con hashes (`ff7c082`) retira la reconstrucción del CLI;
+focal exit 0, obsolescencia rechazada. Véase ficha/evidencia para el ámbito;
+no se declara mejora de rendimiento de producto. C02 corrige familias y C04
+implementa acceso/API; un hijo configura Cloudflare en la sesión autorizada.

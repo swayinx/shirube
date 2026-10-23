@@ -77,10 +77,13 @@
     "check:audio-selection": "node scripts/check-audio-selection.mjs",
     "prepare:course": "node scripts/prepare-course.mjs",
     "setup:worktree": "node scripts/setup-worktree.mjs",
-    "check:runtime": "node scripts/check-runtime.mjs"
+    "check:runtime": "node scripts/check-runtime.mjs",
+    "generate:validation-catalog": "node scripts/generate-validation-catalog.mjs",
+    "check:validation-catalog": "node scripts/generate-validation-catalog.mjs --check"
   },
   "dependencies": {
     "cmdk": "^1.1.1",
+    "jose": "6.2.13",
     "lucide-react": "^1.55.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
@@ -98,7 +101,8 @@
     "purgecss": "7.0.2",
     "typescript": "^7.0.2",
     "vite": "^8.3.4",
-    "vitest": "^5.0.3"
+    "vitest": "^5.0.3",
+    "wrangler": "4.152.0"
   },
   "overrides": {
     "purgecss": {

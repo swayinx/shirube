@@ -675,3 +675,44 @@ APROBABLE; D05–D08/producción bloqueados. Usable/denominadores/densidad pendi
 Siguiente según matriz: paquete 3 / AG-G1-J1, condicionado a ratificar previamente G1.1 (AG-G1-11, dependencias A1/A2/A3/B/C/F); AG-G1-J2 depende de J1. No se inicia.
 Este cierre comprueba solo whitelist documental, enlaces, diff y equivalencia de
 `src/`, `scripts/`, `package*` y `prototipo-ui/` contra de58; no ejecuta producto.
+
+### C01 — API focal integrada; arranque aún pendiente
+
+`validateContentBatchSet` acepta `selectedFiles` opcional; los consumidores
+integrales conservan la llamada anterior. Estructura y reglas de filas se
+comprueban solo en la selección, con IDs/orden/grafo globales. El CLI emite
+siempre JSON ilegible (también fuera del dominio pedido). Ciclos cruzados y
+ciclos enteramente externos aguas arriba siguen bloqueando la fila dependiente.
+Fixture aguas arriba falló antes del fix (`c01-upstream-cycle-red.log`) y pasó
+después (`c01-focal-integrated.log`); no se inventa aceptación por agotar rondas.
+La pasada integral del hijo: 28 dominios, exit 0; build UI integrada posterior
+exit 0.
+
+Medición focal integrada: 24,47 s, exit 0. No demuestra mejora temporal: todavía
+se reconstruye `catalog.ts` para extraer el baseline; además hubo solapamiento
+parcial con lectura de guardias UI, por lo que no se usa como benchmark limpio.
+La siguiente corrección es un índice baseline con hashes de entradas y rechazo
+de obsolescencia; no un catálogo parcial para Session v1. C01 permanece abierta.
+
+### C01 cerrada — baseline verificado sin reconstrucción focal
+
+El CLI carga `src/content/validation-catalog.generated.json` y valida sus hashes
+antes de usarlo; solo `generate-validation-catalog.mjs` reconstruye el catálogo
+fuente. El helper comparte exactamente la extracción baseline anterior (IDs
+generados excluidos y soporte kana enseñado); no cambia Session v1. El índice
+registra todos los `.ts`/`.json` de la raíz de `src/course`, el índice curricular
+y sus dos scripts dueños. Un cambio/agregado/eliminación de entrada invalida
+el índice con diagnóstico; las tablas de lote se indexan en vivo y sus ediciones
+no invalidan el baseline. No son fuente ni checksum los perfiles del usuario.
+
+`npm run generate:validation-catalog` se ejecuta al final de `prepare:course`,
+después de generar las demás entradas. `npm run check:validation-catalog`
+reconstruye y compara sin escribir: usar al cambiar el extractor, sin encadenarlo
+tras una generación idéntica. El índice viaja en Git; setup de worktree solo
+regenera el índice curricular ignorado y verifica/copia medios.
+
+Hijo: focal 0,946 s exit 0; rechazo de obsolescencia, edición de tabla y JSON roto
+comprobados. Raíz: generación exit 0 y focal con todas las fixtures exit 0
+(`output/verification/c01-focal-indexed-root.json`). La medida es del CLI, no del
+rendimiento de producto A13. UI y tablas no cambiaron desde la build integrada
+exit 0; se conserva esa evidencia y no se repite su compilación.
