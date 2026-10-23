@@ -1,5 +1,7 @@
 # Diseño de la canalización y tareas de la Fase 2
 
+> **Vigencia 2026-10-23:** Referencia técnica histórica de esquemas. Los generadores ya existen. No reiniciar Fase 2 ni aplicar sus tamaños/orden antiguos: C00–C16 y D14 gobiernan el trabajo. [Plan único](plan-final-curso-completo.md).
+
 **Fecha:** 2026-10-19 · **Estado:** especificación ejecutable de la Fase 2 y orden de dominios de la Fase 3 · **Autoridad:** implementa las decisiones [D1–D7](decisiones.md) bajo el [plan maestro](README.md) y las [reglas de ejecución](reglas-de-ejecucion.md).
 
 ---

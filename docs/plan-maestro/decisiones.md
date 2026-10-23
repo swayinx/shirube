@@ -1,6 +1,6 @@
-# Decisiones de la Fase 1 (D1–D7)
+# Decisiones de Shirube (D1–D14)
 
-**Fecha:** 2026-10-19 · **Estado:** decisiones aprobadas para la Fase 2 y la Fase 3 · **Autoridad:** cierra la Fase 1 de [`docs/plan-maestro/README.md`](README.md) bajo las reglas de [`reglas-de-ejecucion.md`](reglas-de-ejecucion.md).
+**Autoridad vigente:** [plan C00–C16](plan-final-curso-completo.md). D14 (2026-10-23) reemplaza secuencia, densidad y cierre de las decisiones anteriores; sus datos fechados siguen siendo históricos. No reabrir D1–D13 por una instrucción antigua que los llame pendientes.
 
 ## Leyenda epistémica
 
@@ -377,3 +377,21 @@
   `node scripts/validate-content-batches.mjs` y `node scripts/metrics.mjs` por nivel.
 
 
+
+
+## D14 — Cierre finito, acceso privado y sincronización (2026-10-23)
+
+**Petición expresa:** rehacer el plan para terminar la aplicación, retirar documentos contradictorios, crear un chat Sol 6.1 con un goal y delegación a Luna. **Confirmación expresa del usuario:** acceso privado para hasta cinco personas desde PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red. Esto amplía el cierre; no acredita implementación.
+
+**Decisiones técnicas adoptadas dentro de ese encargo:**
+
+1. Sustituir G0–G8 y las colas/prompts anteriores por C00–C16 con A01–A15. Fuente de estados: `ejecucion-cierre.json`; fuente del contrato: el plan. Reutilizar evidencia vigente. No exigir Argon ni otra ratificación general tras cada tarea. Sol coordina, Luna produce/revisa piezas acotadas, máximo dos hijos por límite del entorno.
+2. Resolver “usable”: curso completo con criterios de enseñanza, datos, medios y conexión conformes, entregado en URL privada. Revisión humana/pronunciación nativa/uso real conservan su etiqueta pendiente cuando no existen, según D6/D9; no bloquean por sí solos el uso privado ni se inventan. Se mantienen prácticas guiadas de habla/trazo cuando correspondan, sin calificación automática prometida.
+3. Resolver D7/D13: banco de tareas y ronda visible son conceptos distintos. Rondas de hasta 12 tareas F–N4 y 16 N3–N1; objetivo léxico 5–7 (margen 4–8) y 8–10 (margen 6–10), respectivamente; 1–2 patrones nuevos por lección. ≥2 oportunidades independientes por objetivo en su modalidad. Conservación de cursores/IDs; no recortar evidencia para cumplir un máximo antiguo de tareas. Se sustituyen los rangos incompatibles de cantidad de tareas de D7/D13.
+4. Resolver denominadores: cobertura semántica de los 1.604 IDs, ≥9.000 lemas únicos globales, ≥520 patrones nuevos N4–N1/≥630 totales, ≥2.000 kanji enseñados, lecturas/escuchas del plan. ≥98 % de modelos exigibles de enseñanza con audio y 100 % de escucha obligatoria; el 98 % global sustituye el 100 % de modelos N5 de D1, conservando motivo por cualquier falta. No contar solo referencias ya generadas ni sumar entradas repetidas por nivel. Cero omisiones de escucha obligatoria en la aceptación final.
+5. Adoptar Workers Static Assets + API + D1 y R2 privado para audio; Access con lista de correos/código de un solo uso como primera opción, sujeto a disponibilidad de cuenta sin gasto no autorizado. Validar JWT en API; no confiar en `ctx.access` detrás de Static Assets. Sincronización por eventos inmutables/idempotentes, outbox durable, conflictos explícitos y deltas; no sobrescribir intentos con última escritura. C04/C05 concretan contrato y pruebas antes de anunciarlo.
+6. Reutilizar los candidatos de Enter y cinco audios; no importar con ellos planes viejos. No repetir pruebas inmutables ni reconstruir el motor. C01 corrige infraestructura de checks, C02 familias de errores, C03 selección/memoria/escala; producción y conexión avanzan por dependencias propias.
+
+**Qué sustituye:** orden de D9, tamaños de tareas contradictorios de D7/D13, cierre solo local y órdenes antiguas de auditorías/prompts. Conserva fuentes/licencias D2/D11, compatibilidad/carga D3/D4/D10, audio D5/D12 y portadas D8 salvo los cambios explícitos anteriores. La elección concreta de infraestructura y límites de ronda es decisión técnica de este plan, no una cita atribuida al usuario.
+
+**Qué cierra la decisión:** plan y cola coherentes, documentos operativos antiguos retirados, encargo autosuficiente y lanzamiento verificado del coordinador. **Qué cierra el producto:** A01–A15 con evidencia sobre la versión desplegada; este cambio documental no los declara cumplidos.

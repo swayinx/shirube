@@ -1,21 +1,8 @@
-# Plan navegable del curso final
+# Referencias editoriales e históricas del curso
 
-**Estado:** los 258 capítulos/1.604 subtemas son ámbitos por revisar, no objetivos ni lecciones redactados. Solo [la muestra de inicio](./inicio-muestra.md) está desarrollada en detalle como plan editorial; tampoco tiene japonés/audio aprobados ni recorrido integrado. Este documento no crea lecciones listas ni cambia el estado de la aplicación.
+Este directorio conserva mapas/ledger y entregas previas; **no tiene plan ni cola operativa propios**. La secuencia es el [plan C00–C16](../plan-maestro/plan-final-curso-completo.md) y el avance está en [su cola única](../plan-maestro/ejecucion-cierre.json). Los 258 capítulos/1.604 subtemas son ámbitos editoriales, no lecciones listas; consultar [estado vigente](../estado-actual.md) para la implementación actual.
 
-[Dirección aprobada, orden de implementación y recomendación de goal](./hoja-ruta.md).
-
-[Orquestación de la app real y texto de goal global](./orquestacion-app-real.md) ·
-[Unidades didácticas y una portada única por unidad](./unidades-y-portadas.md).
-
-**Goal global activa:** [goal-global.md](./goal-global.md).
-Incluye orden de apartados, agentes, curso por lotes, invariantes y cierre; su
-ejecución se sigue en [estado actual](../estado-actual.md).
-
-[Cola global priorizada](cola-global.md) · [Lote nominal N5 integrado, alcance parcial](lote-n5-nominal.md).
-
-[Ruta ejecutable F→N1](ruta-completa-f-n1.md): autoridad y denominadores separados,
-paquetes respaldados por IDs, puertas, ownership y scorecard. Los 1.604 IDs están
-indexados; los vínculos didácticos faltantes continúan pendientes.
+Los documentos antiguos de goal, cola, hoja de ruta, orquestación y ruta completa fueron retirados de la operación el 2026-10-23. Conservan un enlace al plan actual y referencia a su versión en Git.
 
 ## Recorrido
 

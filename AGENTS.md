@@ -10,25 +10,30 @@ elegibilidad, frecuencia, JLPT o migración, consulta
 `docs/metodo-adaptativo-frecuencia-kanji-y-despliegue.md`. No reconstruir el motor
 por bloque.
 
-## Plan maestro y ritmo de trabajo (actualizado 2026-10-20)
+## Plan único y ritmo de trabajo (2026-10-23)
 
-- El orden vigente del curso completo lo fija
-  `docs/plan-maestro/plan-final-curso-completo.md` (F–N1, etapas G0–G8); prevalece
-  sobre la meta anterior de cerrar N5 antes de abrir N4. Antes de actuar, identifica
-  la etapa en curso y no abras la siguiente sin cumplir su salida. El plan maestro
-  y sus reglas siguen rigiendo higiene, estados y ritmo de ejecución.
-- Clasifica cada tarea como S/M/L y aplica la verificación y documentación
-  proporcionales de `docs/plan-maestro/reglas-de-ejecucion.md`. Una tarea S no
-  lleva ficha, matriz, reporte ni build completo.
-- El contenido nuevo se produce desde tablas (léxico/gramática) mediante
-  generador y validador de lote, no escribiendo lecciones a mano ni código por
-  lote. Si la tabla o el generador aún no existen (Fase 2), construye eso primero.
-- Estados de contenido: `generado → validado → revisado → usado`; no declares uno
-  superior sin su evidencia.
-- Un lote deja una sola línea en el historial. Conteos siempre desde script.
-- Decisiones D1–D7 sin resolver: no las improvises; usa las sesiones de
-  `docs/plan-maestro/prompts-planificacion.md`.
-- Haz commit al cerrar cada tarea; no acumules cambios sin confirmar.
+- La autoridad operativa es `docs/plan-maestro/plan-final-curso-completo.md`,
+  entregas C00–C16 y criterios A01–A15. Su cola única es
+  `docs/plan-maestro/ejecucion-cierre.json`. Sustituye el orden G0–G8 y los
+  prompts/colas anteriores. Consultar solo la entrega y dependencias pertinentes.
+- D14 en `docs/plan-maestro/decisiones.md` resuelve alcance privado/sync,
+  densidad, denominadores y cierre. D1–D13 no están pendientes de volver a
+  planificar; conservan lo no sustituido. Las auditorías conservan evidencia,
+  pero no reactivan órdenes históricas ni aprobaciones ceremoniales.
+- Clasificar tarea S/M/L con `docs/plan-maestro/reglas-de-ejecucion.md`.
+  S documental: diff/enlaces, sin build. Reutilizar evidencia cuyas entradas
+  siguen intactas. No encadenar controles ya incluidos en un build.
+- Contenido nuevo desde tablas y generador/validador común existentes; no
+  escribir código por lote ni reconstruir el motor por bloque. Corregir causas
+  compartidas antes de producir en masa. Conteos siempre por script.
+- Estados: `generado → validado → revisado → usado`; nunca promocionar sin
+  evidencia. Un lote/tramo deja una línea en el historial.
+- Un coordinador Sol 6.1 y como máximo dos hijos Luna, sin nietos, con propiedad
+  exacta de archivos. Usar worktrees enlazados por T3 para escritores paralelos;
+  commit de entradas antes de delegar. El coordinador integra y posee derivados
+  globales/lockfile/docs centrales, salvo cesión explícita. Hijo recibe prompt
+  autosuficiente. Una nueva revisión es una nueva tarea, no reabrir childThreadId.
+- Hacer commit al cerrar cada pieza; preservar cambios/informes ajenos.
 
 ## Trabajo, contexto y skills
 
@@ -48,7 +53,9 @@ por bloque.
 ## Preferencias y alcance
 
 - Responder en español. No usar skills de UI.
-- App de japonés para hasta cinco personas; teclado y mouse son vías completas.
+- App privada de japonés para hasta cinco personas, accesible desde PC, tableta
+  y móvil, con progreso sincronizado y recuperación ante cortes de red.
+  Teclado, mouse y tacto son vías completas según dispositivo.
 - Priorizar respuestas escritas. No usar opción múltiple como evidencia principal.
 - No producir todo el contenido multimedia antes de validar el flujo completo.
 - Una portada vectorial visualmente distinta por unidad y subunidad didáctica
@@ -63,7 +70,10 @@ por bloque.
   Ocultar modelos/portadas durante la recuperación.
   Referenciar recursos por ID
   con fuente, licencia y revisión; no equiparar capítulo editorial con unidad.
-- No crear una goal ni otro chat sin petición explícita del usuario.
+- No crear una goal ni otro chat sin petición explícita del usuario. Para el
+  encargo de cierre del 2026-10-23, el usuario sí pidió un nuevo coordinador Sol
+  6.1, un único goal y tareas hijas Luna. Esa autorización no crea goals por tramo
+  ni se extiende a proyectos futuros.
 - No confundir capítulo del índice con bloque didáctico, lección lista o dominio.
 - Ofrecer usos reales en cuanto sus requisitos por modalidad estén disponibles;
   no esperar a cerrar capítulos. Priorizar utilidad y frecuencia documentadas.

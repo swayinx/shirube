@@ -288,40 +288,6 @@ No acreditan calidad del japonés, aprobación del arte, suficiencia del presupu
 funcionamiento de la app ni frescura de sus pruebas históricas.
 
 
-## Orquestación adoptada por indicación del usuario (2026-10-17)
+## Orquestación vigente (2026-10-23)
 
-Luna realiza la mayor parte de implementación, pruebas y revisión cruzada.
-El coordinador define bloques coherentes, contratos y criterios de salida,
-conserva la continuidad global e interviene al cierre de bloques o ante riesgos
-importantes; evita auditar cada cambio pequeño mientras se está produciendo.
-Los chats Luna pueden coordinarse directamente, pedir correcciones y entregar
-un resultado consolidado con evidencia; esta comunicación está autorizada por
-el usuario. Mantener propiedad exclusiva de archivos y evitar ediciones simultáneas.
-
-Reutilizar chats, fuentes y mapas existentes. Luna Medium para producción
-rutinaria; elevar esfuerzo o añadir una perspectiva independiente solo cuando
-resuelva una decisión curricular difícil o un riesgo concreto. La indicación posterior del usuario permite más chats Luna según convenga, sin
-un límite artificial de dos; respetar el límite técnico del entorno y asignar
-trabajo independiente con resultados comprobables. Se reutilizan tres chats
-para implementación, currículo/auditoría y QA del bloque de comunicación N5. No atribuir consumo agregado de un flujo
-a un solo modelo. No repetir búsquedas ni validaciones aprobadas sin una brecha
-o cambios posteriores que lo requieran. El ahorro no redefine éxito ni reduce
-la meta Fundamentos→N1, la calidad curricular o las comprobaciones necesarias.
-
-La unidad de coordinación es un bloque curricular coherente y sustancial, no
-cada subnivel. Los Luna acuerdan matriz/contratos, producen cambios grandes,
-se revisan y corrigen directamente, y entregan un paquete consolidado con
-fuentes, conteos y pruebas. El coordinador audita ese cierre y los riesgos
-importantes; no vuelve a comprobar rutinariamente cada ajuste ya cubierto.
-
-
-### Activación del coordinador (ajuste de uso, 2026-10-17)
-
-No narrar cada avance de Luna ni hacer ciclos de polling cada 50 segundos.
-Los chats avanzan y se coordinan autónomamente. El coordinador interviene ante
-freeze/entrega consolidada, petición concreta, contradicción importante,
-decisión curricular/arquitectónica no resoluble con contratos o bloqueo que
-necesite su contexto/juicio. Si hace falta esperar, usar una única espera acotada;
-si vence sin evento accionable, terminar el turno sin reiniciar el ciclo.
-La goal global conserva su alcance y continúa a través del equipo; esta pauta
-no autoriza pausarla ni darla por completada.
+La política operativa está en [reglas C00–C16](../plan-maestro/reglas-de-ejecucion.md#5-orquestación-integración-y-progreso) y la investigación T3 en [el índice del plan](../plan-maestro/README.md#orquestación-t3-adoptada). Sustituye la reutilización de chats Luna para nuevas rondas y la coordinación antigua de 2026-10-17: una revisión delegada nueva tiene su propio taskId. Un Sol coordinador, máximo dos hijos activos por el entorno, propiedad exacta de archivos y evidencia reutilizable. No polling periódico ni otro plan global.

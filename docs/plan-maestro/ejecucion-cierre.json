@@ -1,0 +1,625 @@
+{
+  "schema": 1,
+  "version": "2026-10-23",
+  "plan": "docs/plan-maestro/plan-final-curso-completo.md",
+  "rules": "docs/plan-maestro/reglas-de-ejecucion.md",
+  "scope": "F–N1, hasta cinco personas, privada, PC/tableta/móvil, sincronización y recuperación de red",
+  "coordinator": {
+    "threadId": null,
+    "model": "gpt-6.1-sol",
+    "providerInstanceId": "codex",
+    "options": {
+      "reasoningEffort": "high",
+      "serviceTier": "default"
+    },
+    "goal": "one_native_goal",
+    "maxActiveChildren": 2,
+    "grandchildren": false
+  },
+  "stateAuthority": "Este archivo: entregas y tramos. El plan posee criterios, las fichas poseen contratos/evidencia.",
+  "baselineCommit": "86c353d2104679d581bda08210b8ca3bc2dcaa78",
+  "criteria": [
+    "A01",
+    "A02",
+    "A03",
+    "A04",
+    "A05",
+    "A06",
+    "A07",
+    "A08",
+    "A09",
+    "A10",
+    "A11",
+    "A12",
+    "A13",
+    "A14",
+    "A15"
+  ],
+  "externalDependencies": [
+    {
+      "id": "EXT-01",
+      "neededBy": "C04",
+      "description": "Cuenta Cloudflare, acceso autorizado y lista de hasta cinco correos; comprobar disponibilidad antes de pedir",
+      "status": "unchecked"
+    },
+    {
+      "id": "EXT-02",
+      "neededBy": "C15",
+      "description": "Credenciales/recursos para despliegue privado; sin contratación de pago no autorizada",
+      "status": "unchecked"
+    },
+    {
+      "id": "EXT-03",
+      "neededBy": "C06",
+      "description": "Dispositivo físico iOS/Android/IME si está disponible; registrar límites si no, sin sustituir la matriz de motores exigida",
+      "status": "unchecked",
+      "releaseRequired": false
+    }
+  ],
+  "deliverables": [
+    {
+      "id": "C00",
+      "title": "Recuperar candidatos y cerrar flujo inicial",
+      "dependsOn": [],
+      "status": "pending",
+      "owner": null,
+      "ownership": "UI inicial, cinco audios y compatibilidad de los candidatos",
+      "acceptanceIds": [
+        "A02",
+        "A03",
+        "A07",
+        "A11",
+        "A12"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "C01",
+      "title": "Comprobaciones proporcionales y preparación reproducible",
+      "dependsOn": [],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Scripts, configuración de tests y setup de worktrees",
+      "acceptanceIds": [
+        "A13",
+        "A15"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "C02",
+      "title": "Corregir familias y congelar contratos de producción",
+      "dependsOn": [
+        "C00",
+        "C01"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Esquemas, generación, evaluación, densidad y evidencia",
+      "acceptanceIds": [
+        "A01",
+        "A02",
+        "A03",
+        "A07"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "C03",
+      "title": "Selección, memoria y escala",
+      "dependsOn": [
+        "C02"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Motor/selector/repasos, adaptador de memoria y benchmark",
+      "acceptanceIds": [
+        "A05",
+        "A06",
+        "A07",
+        "A13"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "C04",
+      "title": "Acceso privado y API persistente",
+      "dependsOn": [
+        "C01"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Worker, D1, R2, identidad y despliegue preparado",
+      "acceptanceIds": [
+        "A08",
+        "A14"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "C05",
+      "title": "Sincronización y recuperación offline",
+      "dependsOn": [
+        "C03",
+        "C04"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Eventos, outbox, conflictos, caché y migración de perfiles",
+      "acceptanceIds": [
+        "A07",
+        "A08",
+        "A09",
+        "A10"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "C06",
+      "title": "UI completa, movilidad y entrada",
+      "dependsOn": [
+        "C00",
+        "C05"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Seis vistas, responsive, teclado/IME y estados de red",
+      "acceptanceIds": [
+        "A11",
+        "A12"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "C07",
+      "title": "Reparar y completar F más N5",
+      "dependsOn": [
+        "C02"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Fuentes F/N5, textos, tareas y medios propios",
+      "acceptanceIds": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "C08",
+      "title": "Reparar y completar N4",
+      "dependsOn": [
+        "C07"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Fuentes N4, textos, tareas y medios propios",
+      "acceptanceIds": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "C09",
+      "title": "Reparar N3 D01-D04",
+      "dependsOn": [
+        "C08"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Fuentes N3 D01-D04 y compatibilidad histórica",
+      "acceptanceIds": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A07"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "C10",
+      "title": "Completar N3 D05-D18",
+      "dependsOn": [
+        "C09"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Fuentes N3 restantes y medios propios",
+      "acceptanceIds": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null,
+      "tranches": [
+        {
+          "id": "C10-T01",
+          "domains": [
+            "N3-D05",
+            "N3-D06",
+            "N3-D07",
+            "N3-D08"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        },
+        {
+          "id": "C10-T02",
+          "domains": [
+            "N3-D09",
+            "N3-D10",
+            "N3-D11",
+            "N3-D12"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        },
+        {
+          "id": "C10-T03",
+          "domains": [
+            "N3-D13",
+            "N3-D14",
+            "N3-D15"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        },
+        {
+          "id": "C10-T04",
+          "domains": [
+            "N3-D16",
+            "N3-D17",
+            "N3-D18"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "title": "Completar N2 D01-D18",
+      "dependsOn": [
+        "C10"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Fuentes N2 y medios propios",
+      "acceptanceIds": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null,
+      "tranches": [
+        {
+          "id": "C11-T01",
+          "domains": [
+            "N2-D01",
+            "N2-D02",
+            "N2-D03",
+            "N2-D04"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        },
+        {
+          "id": "C11-T02",
+          "domains": [
+            "N2-D05",
+            "N2-D06",
+            "N2-D07",
+            "N2-D08"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        },
+        {
+          "id": "C11-T03",
+          "domains": [
+            "N2-D09",
+            "N2-D10",
+            "N2-D11",
+            "N2-D12"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        },
+        {
+          "id": "C11-T04",
+          "domains": [
+            "N2-D13",
+            "N2-D14",
+            "N2-D15"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        },
+        {
+          "id": "C11-T05",
+          "domains": [
+            "N2-D16",
+            "N2-D17",
+            "N2-D18"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "title": "Completar N1 D01-D25 y transversal T",
+      "dependsOn": [
+        "C11"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Fuentes N1, disposición T y medios propios",
+      "acceptanceIds": [
+        "A01",
+        "A02",
+        "A03",
+        "A04"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null,
+      "tranches": [
+        {
+          "id": "C12-T01",
+          "domains": [
+            "N1-D01",
+            "N1-D02",
+            "N1-D03",
+            "N1-D04"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        },
+        {
+          "id": "C12-T02",
+          "domains": [
+            "N1-D05",
+            "N1-D06",
+            "N1-D07",
+            "N1-D08"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        },
+        {
+          "id": "C12-T03",
+          "domains": [
+            "N1-D09",
+            "N1-D10",
+            "N1-D11",
+            "N1-D12"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        },
+        {
+          "id": "C12-T04",
+          "domains": [
+            "N1-D13",
+            "N1-D14",
+            "N1-D15",
+            "N1-D16"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        },
+        {
+          "id": "C12-T05",
+          "domains": [
+            "N1-D17",
+            "N1-D18",
+            "N1-D19"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        },
+        {
+          "id": "C12-T06",
+          "domains": [
+            "N1-D20",
+            "N1-D21",
+            "N1-D22"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        },
+        {
+          "id": "C12-T07",
+          "domains": [
+            "N1-D23",
+            "N1-D24",
+            "N1-D25"
+          ],
+          "status": "pending",
+          "owner": null,
+          "taskIds": [],
+          "commits": [],
+          "evidence": []
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "title": "Consolidar medios y portadas",
+      "dependsOn": [
+        "C12"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Manifiestos globales, archivos y denominadores",
+      "acceptanceIds": [
+        "A03",
+        "A04"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "C14",
+      "title": "Aceptación integrada de release",
+      "dependsOn": [
+        "C03",
+        "C06",
+        "C13"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Artefacto final y evidencia A01-A13",
+      "acceptanceIds": [
+        "A01",
+        "A02",
+        "A03",
+        "A04",
+        "A05",
+        "A06",
+        "A07",
+        "A08",
+        "A09",
+        "A10",
+        "A11",
+        "A12",
+        "A13"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "C15",
+      "title": "Desplegar y comprobar URL privada",
+      "dependsOn": [
+        "C14"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Despliegue, acceso, sincronización y operación",
+      "acceptanceIds": [
+        "A08",
+        "A09",
+        "A10",
+        "A14"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null
+    },
+    {
+      "id": "C16",
+      "title": "Entregar y completar el goal",
+      "dependsOn": [
+        "C15"
+      ],
+      "status": "pending",
+      "owner": null,
+      "ownership": "Versión, evidencia final, cierre de hijos/goal y entrega",
+      "acceptanceIds": [
+        "A15"
+      ],
+      "taskIds": [],
+      "commits": [],
+      "evidence": [],
+      "blocker": null
+    }
+  ]
+}

@@ -1,15 +1,17 @@
 # Funcionalidades: contratos, ubicación y ampliaciones
 
-Actualizado: 2026-10-21. Registro mantenido por el coordinador. El estado general
+Actualizado: 2026-10-23. Registro mantenido por el coordinador. El estado general
 vive en [estado-actual.md](../estado-actual.md); aquí se localiza cada capacidad.
 No crear un registro por chat ni copiar esta tabla a otros documentos.
 
 [Guía de modificación por responsabilidad](../desarrollo/guia-de-modificaciones.md) ·
 [Auditoría de valores fijos](../desarrollo/auditoria-hardcoding.md) ·
 [Plantilla obligatoria de mantenimiento](PLANTILLA.md) ·
-[Goal global y orden de ejecución](../plan-curso-final/goal-global.md).
+[Plan y orden de cierre C00–C16](../plan-maestro/plan-final-curso-completo.md).
 
 ## Catálogo
+
+Los conteos/resultados fechados conservan su alcance histórico. Las menciones G0–G8 y “siguiente paquete” en fichas no ordenan la ejecución actual: manda C00–C16.
 
 La UI de `prototipo-ui/`, localhost 5174, fue aprobada como dirección de la app
 final el 15/10 y está integrada en la entrada principal `src/main.tsx` (5173),
@@ -44,7 +46,7 @@ son estados separados. [Comprobaciones nuevas](verificacion-evaluacion-seguridad
 | RESULTADO-01 | Maqueta: acierto, fallo, cercanía formal, omisión y respuesta vacía diferenciados. | `feedbackForAttempt()` y `nearDifference()` en `beginner-input.ts`; diagnóstico conservador en `beginner-course.ts`. |
 | RESULTADO-02 | Implementado: consigna de lectura/significado/forma, variantes declaradas, significado válido en otra consigna sin falso fallo y reclasificación histórica visible. | [Contrato](evaluacion-por-objetivo.md); `beginner-course.ts`, `beginner-input.ts`, `beginner-practice.tsx`. |
 | SEGURIDAD-01 | Implementado: porcentaje observado, cobertura e ítems por habilidad en cada unidad y cierre. Estimación de recuerdo futura pendiente. | [Contrato e investigación](seguridad-y-evidencia.md); `learning-evidence.ts`, `beginner-evidence.tsx`. |
-| CONTENIDO-01 | Goal global activa. Corte vigente 2026-10-18: paquete comunicación N5 con 10/10 vínculos editoriales verificados, 3/10 QA Chromium focal y fixture sintético aislado; paquete draft/preview, N5 global abierto. Un build de Comunicación N5 reportó 199,0/200 KiB en su propia corrida (log enlazado); sin IME nativo ni aprendizaje humano. Comunicación N5: guardia estructural POST-generación pasó 2026-10-17 21:13 America/Lima (código 0; 10 partes/lecciones, 48 ítems, 80 objetivos, 82 tareas, 19 apoyos, 7 elegibles; prefijos exactos). QA aislado en `isolated-snapshot-20261018` (copia 745/745 archivos con dependencias): `build:ui`, `build` y `check:n5-communication` del SNAPSHOT con código 0 y 199,9/200 KiB gzip; esa medida pertenece al snapshot, no a la raíz. Última corrida de recorrido Chromium 00:49 cursó F.03.4 Fila H: 10 intentos (5 con apoyo/5 independientes), revisión 114/34 intentos. Reevaluación 00:56 sin recorrido confirmó misma revisión/intentos; N5.02.5 bloqueada con 16 requisitos y N5.01.2 con 55. Fila G (`ご`) espera `こ`; tras la evaluación se implementó `curriculum.hiragana.ko-recovery` (F.03.2 parcial). Fixture confirma elegibilidad y desbloqueo de Fila G; aún sin QA real del perfil después del build. N5.01.1/.2 históricos sin atribución suficiente; N5.01.3 sintética excluida; N5 sigue abierto. Sin revisión humana/publicación. | [Matriz y límites](../plan-curso-final/bloque-comunicacion-inicial-n5.md), [QA de snapshot](../../output/playwright/comunicacion-inicial-n5/isolated-snapshot-20261018/run-summary.json), [JSON QA de recorrido](../../output/playwright/comunicacion-inicial-n5/qa-followup-20261018-0049-lima.json), [reevaluación](../../output/playwright/comunicacion-inicial-n5/qa-followup-20261018-0056-lima.json); `src/course/n5-communication-batch.json`, `scripts/check-n5-communication-batch.mjs`. |
+| CONTENIDO-01 | Registro histórico de producción; cierre vigente C07–C12. Corte vigente 2026-10-18: paquete comunicación N5 con 10/10 vínculos editoriales verificados, 3/10 QA Chromium focal y fixture sintético aislado; paquete draft/preview, N5 global abierto. Un build de Comunicación N5 reportó 199,0/200 KiB en su propia corrida (log enlazado); sin IME nativo ni aprendizaje humano. Comunicación N5: guardia estructural POST-generación pasó 2026-10-17 21:13 America/Lima (código 0; 10 partes/lecciones, 48 ítems, 80 objetivos, 82 tareas, 19 apoyos, 7 elegibles; prefijos exactos). QA aislado en `isolated-snapshot-20261018` (copia 745/745 archivos con dependencias): `build:ui`, `build` y `check:n5-communication` del SNAPSHOT con código 0 y 199,9/200 KiB gzip; esa medida pertenece al snapshot, no a la raíz. Última corrida de recorrido Chromium 00:49 cursó F.03.4 Fila H: 10 intentos (5 con apoyo/5 independientes), revisión 114/34 intentos. Reevaluación 00:56 sin recorrido confirmó misma revisión/intentos; N5.02.5 bloqueada con 16 requisitos y N5.01.2 con 55. Fila G (`ご`) espera `こ`; tras la evaluación se implementó `curriculum.hiragana.ko-recovery` (F.03.2 parcial). Fixture confirma elegibilidad y desbloqueo de Fila G; aún sin QA real del perfil después del build. N5.01.1/.2 históricos sin atribución suficiente; N5.01.3 sintética excluida; N5 sigue abierto. Sin revisión humana/publicación. | [Matriz y límites](../plan-curso-final/bloque-comunicacion-inicial-n5.md), [QA de snapshot](../../output/playwright/comunicacion-inicial-n5/isolated-snapshot-20261018/run-summary.json), [JSON QA de recorrido](../../output/playwright/comunicacion-inicial-n5/qa-followup-20261018-0049-lima.json), [reevaluación](../../output/playwright/comunicacion-inicial-n5/qa-followup-20261018-0056-lima.json); `src/course/n5-communication-batch.json`, `scripts/check-n5-communication-batch.mjs`. |
 | N5-FLEXIÓN-01 | Integrada en preview draft: cinco lecciones N5.08.1–.5, diez objetivos/tareas, once lexemas; reconocimiento semántico y producción escrita separados. En unidad compartida con N5.07. Planes y contenido completos en payload diferido; gates/IDs síncronos. Checks focales y `build:ui` pasan; build raíz 207,4/200 KiB bloqueado. Chromium confirma carga del payload; flujo de práctica no repetido por gate de fixture. Sin IME físico, revisión humana ni publicación. | [Contrato, fuentes, comprobaciones y límites](n5-flexion-inicial.md); runtime `n5-inflections-runtime.ts`; guardia `check:n5-inflections`; [lote](../plan-curso-final/lote-n5-flexion-inicial.md). |
 | N5-PUENTE-VERBAL-01 | Integrado en preview draft: N5.07.1–.4, cuatro lecciones/20 tareas independientes por teclado (～ます／～ません／～ました／～ませんでした y significado de forma diccionario). Comparte unidad con N5.08. Planes y contenido completos en payload diferido; gates/IDs síncronos. Build raíz bloqueado en 207,4/200 KiB tras optimización acotada; QA Chromium de carga perezosa verificado. Revisión humana/IME físico pendientes; no publicado. | [Contrato, fuentes, comprobaciones y límites](n5-puente-verbal.md); runtime `n5-verb-bridge-runtime.ts`; guardia `check:n5-verb-bridge`; [lote](../plan-curso-final/lote-n5-puente-verbal.md). |
 | N5-05-NÚMEROS-01 | Fuente draft; 4 lecciones de práctica/7 tareas y 1 review de unidad generada (5 IDs runtime); cardinales hasta 10.000 y vínculos cardinal→precio explícitos; teléfono diferido. QA curricular previo sintético, sin aprendizaje humano. Revisión humana, derechos, medios y 5 portadas propias pendientes. PERF-01 está bajo el límite F2-T1: build raíz 179.646/204.800 bytes gzip. Publicación sigue pendiente por revisión y medios. | [Contrato, mapeo y límites](n5-numeros-precios.md), fuente JSON; [medición/hash](../../output/verification/n5-bundle-compaction-20261018/budget-manifest.json), [mapa](../../output/verification/n5-numbers-time-agenda-20261018/catalog-map.json), [QA curricular](../../output/playwright/n5-numbers-time-agenda-20261018/report.json), [QA de carga](../../output/playwright/n5-bundle-compaction-20261018/report.json). |
@@ -156,13 +158,18 @@ inventa repasos vencidos. El selector curricular completo sigue pendiente.
 
 ## Secuencia vigente
 
-Integración, perfiles, contratos de medios/elegibilidad e Inicio ya tienen entrega
-acotada. El [estado actual](../estado-actual.md) indica el siguiente paso:
-Estudio, después Repasos, Mi aprendizaje y Ajustes. Tu recorrido ya está integrado
-para las tres unidades del lote; el mapa editorial completo no es curso desarrollado.
-La [goal activa](../plan-curso-final/goal-global.md) conserva el curso completo.
-Programación de memoria, familias adicionales, producción/revisión por lotes y
-acceso compartido continúan pendientes; ampliar los contratos existentes.
+El [plan C00–C16](../plan-maestro/plan-final-curso-completo.md) y [su cola](../plan-maestro/ejecucion-cierre.json) sustituyen la secuencia anterior. C00 recupera candidatos de foco/audio, C01 reduce repetición de checks y C02 corrige familias de errores. Motor/memoria, acceso privado, sincronización y producción continúan por sus dependencias, no por el orden de esta tabla.
+
+**Capacidades de cierre todavía propuestas, sin evidencia de implementación:**
+
+| ID | Contrato / propietario previsto | Evidencia y siguiente acción |
+|---|---|---|
+| ACCESO-01 | Hasta cinco identidades permitidas; JWT validado y autorización por propietario. Worker/API, D1 y Access. | Ninguna implementación declarada; C04 concreta ficha/archivos y pruebas A08. |
+| SYNC-01 | Eventos idempotentes, outbox durable, deltas/conflictos y progreso convergente sin mezclar cuentas. Store local + Worker API. | Pendiente C05, A07/A09; no equivale al backup actual. |
+| OFFLINE-01 | Reabrir app/lección descargada y guardar durante un corte; sincronizar al volver. Caché/service worker y estado de guardado. | Pendiente C05/C06, A10; IndexedDB local por sí solo no lo acredita. |
+| MEMORIA-02 | Vencimientos por objetivo/modalidad, eventos reales y reconstrucción determinista; sin calificación ficticia de ayuda/abiertas. Adaptador compartido con repasos. | Pendiente C03, A06; la cola observada actual no es espaciado. |
+
+Al implementar, ampliar la ficha responsable y actualizar esta fila con evidencia/limitaciones; no duplicar el plan en nuevas fichas.
 
 ## Mantenimiento del registro
 
