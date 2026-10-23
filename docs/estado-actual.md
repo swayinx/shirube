@@ -6,9 +6,9 @@
 
 ## Siguiente acción
 
-El coordinador **Sol 6.1** (`mcp:babf5cf2-8b67-4a78-8791-c531d1496f45`) ejecuta el único goal nativo activo del cierre, sin presupuesto artificial. **C00 y C01 en curso**: integración selectiva de candidatos y QA pendiente; verificación focal, tests sin duplicados y preparación reproducible. Base de entrada `075824a`; ocho informes ajenos sin seguimiento preservados.
+El coordinador **Sol 6.1** (`mcp:babf5cf2-8b67-4a78-8791-c531d1496f45`) ejecuta el único goal nativo creado para el cierre, sin presupuesto artificial (la interrupción lo dejó `paused`; el usuario ordenó continuar y se retomó la ejecución). **C00 y C01 en curso**: integración selectiva de candidatos y QA pendiente; verificación focal, tests sin duplicados y preparación reproducible. Base de entrada `075824a`; commits de producto `eedfba5`, `52ddbaf` y preparación/checks `c5f52f4`. Ocho informes ajenos sin seguimiento preservados.
 
-C00 recupera Enter/foco (`dc1dde1`) y cinco audios (`5d6e3a6`) desde sus worktrees; integración pendiente, sin rehacer lo acreditado. La revisión funcional independiente de Enter quedó incompleta por el relevo, sin nuevo defecto demostrado. Ambos candidatos contienen docs antiguas: integrar paths de producto selectivamente. Rutas, manifiestos, evidencia y límites están en el encargo.
+C00 integró selectivamente Enter/foco (`dc1dde1`) y cinco audios (`5d6e3a6`) desde sus worktrees; QA independiente en curso, sin rehacer lo acreditado. La revisión funcional independiente de Enter quedó incompleta por el relevo, sin nuevo defecto demostrado. Ambos candidatos contienen docs antiguas: integrar paths de producto selectivamente. Rutas, manifiestos, evidencia y límites están en el encargo.
 
 ## Base comprobada y límites
 
@@ -23,3 +23,14 @@ C00 recupera Enter/foco (`dc1dde1`) y cinco audios (`5d6e3a6`) desde sus worktre
 Leer la entrada asignada de la cola, [guía de modificaciones](desarrollo/guia-de-modificaciones.md) y ficha pertinente del [mapa de funcionalidades](funcionalidades/README.md). Consultar los volúmenes/IDs necesarios, no todo el temario. Un dueño por archivo/derivado, máximo dos hijos, un commit por pieza cerrada. No abrir otro plan ni pedir de nuevo el alcance de conexión.
 
 El [estado anterior detallado](historial/estado-2026-10-23.md) conserva el relevo histórico y las auditorías. Los ocho informes no seguidos preexistentes se preservan; no borrarlos ni agregarlos indiscriminadamente. El [historial](continuidad-y-orden.md) recibe una línea por cierre; este archivo se mantiene breve.
+
+## Dependencia externa detectada temprano
+
+C04: Cloudflare OAuth disponible; permitidos inicialmente
+`capazape@unsa.edu.pe` y `krisrk10@gmail.com`, lista ampliable hasta cinco. Access
+y R2 no están habilitados; Zero Trust Free exige registrar método de pago
+según captura y documentación oficial. El usuario está comprobando activación;
+no se contrató ningún plan. El 2026-10-23, por petición del usuario, se retiraron
+`nihongo-app` y `nihongo-db` tras exportar/validar restauración SQLite y guardar
+Worker/configuración en `/home/chris/Backups/cloudflare/nihongo-20261023`.
+Inventario API posterior: cero Workers/cero D1. Shirube aún no está desplegada.

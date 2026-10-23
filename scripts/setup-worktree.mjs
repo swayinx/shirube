@@ -38,4 +38,5 @@ for (const media of manifest.resources) {
   checked++;
 }
 console.log(`Medios: ${checked} audios verificados, ${copied} copiados; pronunciación sin cambio.`);
-run(process.execPath, [fileURLToPath(new URL('prepare-course.mjs', import.meta.url))]);
+// El resto de derivados viaja en el commit base; no regenerarlo sin cambiar entradas.
+run(process.execPath, [fileURLToPath(new URL('curriculum.mjs', import.meta.url))]);

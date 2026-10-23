@@ -10,7 +10,9 @@ y `build` lo consumen; release conserva todas las guardias originales.
 `npm run setup:worktree [-- --media-from <checkout>]` instala desde lockfile,
 verifica SHA-256 de cada audio disponible y copia solo archivos ausentes o con
 hash distinto desde el checkout indicado (por defecto, raíz Git compartida),
-y genera los derivados. Falla si el origen no proporciona los hashes declarados.
+y genera el índice curricular ignorado. Los demás derivados viajan en el commit
+base; regenerarlos con `prepare:course` cuando cambian sus fuentes. Falla si el
+origen no proporciona los hashes declarados.
 No sintetiza ni revisa pronunciación, y no copia caches/output ni perfiles.
 
 Vitest conserva sus exclusiones estándar y excluye `output/**`, dist y derivados;
@@ -32,7 +34,11 @@ No cambia Session v1, curso ni datos de usuarios.
 **Comprobado:** Vitest 3 archivos/23 pruebas, exit 0; los cinco checks compartidos,
 exit 0 (log `output/verification/c00-recovery-20261023/check-runtime.log`); prueba
 de una carga compartida, cierre de cesión y lectura nueva entre rondas, exit 0
-(`node scripts/check-script-pipeline.mjs`). Preparación desde archivo Git limpio: `node scripts/setup-worktree.mjs --media-from <raíz>`
+(`node scripts/check-script-pipeline.mjs`). La versión mínima del setup también
+pasa desde otro archivo Git limpio: npm ci, 1.407 hashes (1.402 copias) e índice
+curricular, sin regenerar payloads/shards;
+`output/verification/c01-minimal-clean-setup.log`. T3 tiene registrado
+`npm run setup:worktree` para crear nuevos worktrees. Preparación desde archivo Git limpio: `node scripts/setup-worktree.mjs --media-from <raíz>`
 exit 0, dependencias por lockfile, 1.407 audios verificados (1.402 copiados),
 índice curricular y 496 payloads generados; log `output/verification/c01-clean-setup.log`.
 Los scripts de setup/preparación son idénticos entre prueba y raíz; Vitest
