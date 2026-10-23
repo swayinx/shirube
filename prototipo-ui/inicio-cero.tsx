@@ -150,7 +150,7 @@ export default function BeginnerApp() {
           <fieldset className="session-content" disabled={storage.blocked||storage.loading}>
           {page==='inicio'&&<HomeView session={session} overview={overview} primary={primary} cards={<UnitCards route={route} onSelectLesson={showLesson}/>} onShowLesson={showLesson}/>}
 
-          {page==='curso'&&<Suspense fallback={<p role="status">Abriendo tu recorrido…</p>}><CourseRouteView session={session} route={route} selectedLessonId={lessons[selected].id} onSelectLesson={showLesson} onOpenLesson={openActivity}/></Suspense>}
+          {page==='curso'&&<Suspense fallback={<p role="status">Abriendo tu recorrido…</p>}><CourseRouteView session={session} route={route} selectedLessonId={lessons[selected].id} onSelectLesson={showLesson} onOpenLesson={openActivity} next={overview.next} onContinue={continueStudy}/></Suspense>}
 
           {page==='temario'&&<Suspense fallback={<p role="status">Abriendo el temario…</p>}><CourseSyllabus session={session} route={route} onSelectLesson={showLesson} onBack={()=>go(previousPage.current==='temario'?'curso':previousPage.current)}/></Suspense>}
 

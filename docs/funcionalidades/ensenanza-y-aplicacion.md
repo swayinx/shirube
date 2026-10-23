@@ -482,3 +482,31 @@ el final para devolver foco al campo. No cambia Session v1, IDs ni guardas IME.
 worktree `t3-57e04a1c/output/verification/enter-flow-r2-20261023/`.
 QA funcional independiente y AU03c H02/H03 siguen pendientes; recuperar el
 candidato no cierra esos hallazgos.
+
+### AU03c H02/H03 — corrección y QA C00
+
+Recorrido recibe `overview.next` y `continueStudy` del controlador, igual que
+Inicio: no busca otra primera lección elegible entre unidades ni reabre una
+completada por su orden visual. Los estados resume/learn/review/blocked/complete
+siguen la misma transición responsable; repetir una actividad continúa siendo
+una acción explícita. `responseInstruction` en `src/course/response-contract.ts`
+consume `response-instructions.json`; la vista no incluye modelos resueltos en
+sus consignas de formato. Los prompts editoriales explícitos conservan prioridad.
+
+No cambia el evaluador, IDs ni intentos anteriores. Los intentos históricos no
+se borran ni reclasifican; la evidencia histórica puede contener intentos del
+modelo visible anterior. Para modificar una consigna genérica, editar el JSON;
+para una tarea, editar su tabla dueña. Consumidores: práctica y controlador/
+Recorrido.
+
+Chromium real, contexto efímero del origen 5199, perfil QA sintético: siete
+respuestas por APIs reales completaron vocales; Recorrido abrió
+`demo.vowel-words`, la decisión vigente de Inicio, sin sumar intentos. Recuperación
+`independent.reading.kana.a`: «Escribe la lectura con letras latinas.» sin modelo;
+respuesta enviada por UI: correct, assisted=false, un intento nuevo. Evidencia:
+`output/verification/c00-route-model-20261023/results.json` y captura.
+El primer ensayo del harness omitía recargar tras preparar el store y leyó el
+estado React anterior; corregido el harness, sin cambio adicional de producto.
+T3 snapshot falló dos veces por timeout de 15 s; fallback Playwright documentado.
+No acredita elegibilidad natural, uso humano ni IME físico. Build integrada y QA
+independiente de foco siguen pendientes para cerrar C00.

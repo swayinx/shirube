@@ -1,4 +1,5 @@
-import type { ResponseSpec } from './catalog';
+import type { ResponseSpec, Task } from './catalog';
+import instructions from './response-instructions.json';
 
 /** Respuestas breves en español o japonés; el contrato puede acotar kana o permitir grafía japonesa mixta. */
 export function shortAnswerResponseSupported(spec: ResponseSpec, allowJapaneseFreeText = false): boolean {
@@ -12,4 +13,13 @@ export function shortAnswerResponseSupported(spec: ResponseSpec, allowJapaneseFr
 /** Idioma del texto de respuesta; no se deduce del estímulo ni del tipo de tarea. */
 export function responseLanguageTag(spec: ResponseSpec): string {
   return spec.language === 'ja' && spec.system === 'romaji' ? 'ja-Latn' : spec.language;
+}
+
+/** Consigna de formato sin modelos resueltos; la tarea conserva prioridad editorial. */
+export function responseInstruction(task: Pick<Task, 'prompt' | 'kind' | 'responseSpec'>): string {
+  if (task.prompt) return task.prompt;
+  if (task.kind === 'reading') return instructions.reading;
+  if (task.kind === 'meaning') return instructions.meaning;
+  if (task.kind === 'writing') return task.responseSpec.system === 'katakana' ? instructions.katakana : instructions.hiragana;
+  throw new TypeError('La tarea requiere una consigna editorial explícita.');
 }
