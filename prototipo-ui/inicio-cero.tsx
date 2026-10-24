@@ -89,11 +89,12 @@ export default function BeginnerApp() {
   },[]);
   useEffect(()=>{
     const profileId=storage.activeProfile?.id;
-    if(!storage.loading&&profileId&&storage.binding&&storage.identity&&bootSyncProfile.current!==profileId){
+    if(storage.blocked){bootSyncProfile.current='';return;}
+    if(!storage.loading&&!storage.blocked&&profileId&&storage.binding?.profileId===profileId&&storage.identity&&bootSyncProfile.current!==profileId){
       bootSyncProfile.current=profileId;
       void storage.syncNow();
     }
-  },[storage.loading,storage.activeProfile?.id,storage.binding?.profileId,storage.identity?.ownerId]);
+  },[storage.loading,storage.blocked,storage.activeProfile?.id,storage.binding?.profileId,storage.identity?.ownerId]);
   useEffect(()=>{
     const syncIfSafe=()=>{if(storage.binding&&session.phase!=='practice'){if(storage.authBlocked)void storage.recheckAccess();else void storage.syncNow();}};
     window.addEventListener('online',syncIfSafe);

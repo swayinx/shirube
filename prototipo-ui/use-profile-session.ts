@@ -2,13 +2,13 @@ import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateA
 import { freshSession, type Session } from '../src/course/session';
 import * as store from '../src/learning/profile-store';
 import { encodeProfileBackup, exportProfileBackup, restoreProfileBackup } from '../src/learning/profile-backup';
-import { readSyncBinding, pendingEvents, bindProfile, type SyncIdentity, type SyncBinding } from '../src/learning/profile-sync-store';
+import { readSyncBinding, pendingEvents, bindProfile, requireOnlineAuth, type SyncIdentity, type SyncBinding } from '../src/learning/profile-sync-store';
 import { SyncHttpError, synchronizeProfile, verifiedSyncIdentity } from '../src/learning/sync-client';
 import { clearOfflineCacheOnLogout, registerOfflineCache, subscribeOfflineCacheStatus, type OfflineWorkerMessage } from '../src/learning/offline-cache';
 
 const message = (cause: unknown) => cause instanceof Error ? cause.message : String(cause);
-const networkFailure = (cause: unknown) => cause instanceof TypeError && /offline|network|conexi[oó]n|load failed/iu.test(cause.message);
-const offlineFailure = (cause: unknown) => networkFailure(cause) || (typeof navigator !== 'undefined' && !navigator.onLine);
+const networkFailure = (cause: unknown) => cause instanceof TypeError && /failed to fetch|network|conexi[oó]n|load failed|offline/iu.test(cause.message);
+const offlineFailure = networkFailure;
 export type SyncUiState = 'local' | 'pending' | 'syncing' | 'synced' | 'offline' | 'error' | 'auth-required';
 
 export function downloadText(text: string, filename: string) {
@@ -51,6 +51,7 @@ export function useProfileSession() {
   const syncBusy = useRef(false);
   const backupConfirmation = useRef<{ profileId: string; revision: number; checksum: string } | null>(null);
   const authBlocked = useRef(false);
+  const cacheClearRequested = useRef(false);
 
   function adopt(state: store.ProfileState, selected: store.Profile) {
     persisted.current = state;
@@ -63,15 +64,21 @@ export function useProfileSession() {
     setError('');
   }
 
-  function lockForIdentity(cause: unknown) {
+  async function lockForIdentity(cause: unknown, verified?: SyncIdentity) {
+    const mismatch = cause instanceof SyncHttpError && cause.code === 'PROFILE_IDENTITY_MISMATCH';
     authBlocked.current = true;
     setIdentityChecking(false);
-    setIdentity(null);
+    if (verified) setIdentity(verified);
+    else if (!mismatch) setIdentity(null);
     setSyncState('auth-required');
     setSyncMessage(cause instanceof SyncHttpError && cause.status === 403
       ? 'La cuenta actual no corresponde a este perfil. El aprendizaje permanece guardado en este navegador.'
       : 'Se necesita volver a validar el acceso. El aprendizaje permanece guardado en este navegador.');
-    void clearOfflineCacheOnLogout();
+    if (!mismatch && profile.current) await requireOnlineAuth(profile.current.id, true);
+    if (!cacheClearRequested.current && !mismatch) {
+      cacheClearRequested.current = true;
+      void clearOfflineCacheOnLogout();
+    }
   }
 
   async function validateBinding(selected: store.Profile): Promise<SyncBinding | undefined> {
@@ -86,7 +93,13 @@ export function useProfileSession() {
     }
     try {
       const verified = await verifiedSyncIdentity();
-      if (verified.ownerId !== linked.ownerId) throw new SyncHttpError(403, 'PROFILE_IDENTITY_MISMATCH');
+      if (verified.ownerId !== linked.ownerId) {
+        const cause = new SyncHttpError(403, 'PROFILE_IDENTITY_MISMATCH');
+        await lockForIdentity(cause, verified);
+        throw cause;
+      }
+      await requireOnlineAuth(selected.id, false);
+      cacheClearRequested.current = false;
       setIdentity(verified);
       setBinding(linked);
       authBlocked.current = false;
@@ -97,10 +110,10 @@ export function useProfileSession() {
       return linked;
     } catch (cause) {
       if (cause instanceof SyncHttpError && [401, 403].includes(cause.status)) {
-        lockForIdentity(cause);
+        await lockForIdentity(cause);
         throw cause;
       }
-      if (offlineFailure(cause)) {
+      if (offlineFailure(cause) && !linked.requiresOnlineAuth) {
         setIdentity(null);
         setBinding(linked);
         setPendingCount((await pendingEvents(selected.id, linked.ownerId)).count);
@@ -108,7 +121,9 @@ export function useProfileSession() {
         setSyncMessage('Sin conexión. Mostramos el aprendizaje guardado anteriormente en este perfil.');
         return linked;
       }
-      setSyncState('error');
+      authBlocked.current = true;
+      setIdentity(null);
+      setSyncState(cause instanceof SyncHttpError ? 'error' : 'auth-required');
       setSyncMessage(message(cause));
       return linked;
     }
@@ -169,7 +184,7 @@ export function useProfileSession() {
     };
     const unsubscribe = subscribeOfflineCacheStatus((event: OfflineWorkerMessage) => {
       setOfflineMessage(event.messageEs);
-      if (event.state === 'identity-changed') lockForIdentity(new SyncHttpError(403, event.state));
+      if (event.state === 'identity-changed') void lockForIdentity(new SyncHttpError(403, event.state));
       else if (event.state === 'error') { setSyncState('error'); setSyncMessage(event.messageEs); }
       else if (event.state === 'offline') setSyncState(currentState => currentState === 'auth-required' ? currentState : 'offline');
     });
@@ -235,14 +250,19 @@ export function useProfileSession() {
       const nextBinding = await readSyncBinding(id);
       if (nextBinding) {
         const verified = await verifiedSyncIdentity();
-        if (verified.ownerId !== nextBinding.ownerId) throw new SyncHttpError(403, 'PROFILE_IDENTITY_MISMATCH');
+        if (verified.ownerId !== nextBinding.ownerId) {
+          const mismatch = new SyncHttpError(403, 'PROFILE_IDENTITY_MISMATCH');
+          await lockForIdentity(mismatch, verified);
+          throw mismatch;
+        }
         setIdentity(verified); setBinding(nextBinding); authBlocked.current = false;
+        cacheClearRequested.current = false;
       } else { setIdentity(null); setBinding(null); authBlocked.current = false; }
       adopt(await store.selectProfile(id), selected);
       setNotices([]);
       await validateBinding(selected);
     } catch (cause) {
-      if (cause instanceof SyncHttpError && [401, 403].includes(cause.status)) lockForIdentity(cause);
+      if (cause instanceof SyncHttpError && [401, 403].includes(cause.status)) await lockForIdentity(cause, cause.code === 'PROFILE_IDENTITY_MISMATCH' ? identity ?? undefined : undefined);
       throw cause;
     } finally { busy.current = false; setIdentityChecking(false); setLoading(false); }
   }
@@ -353,14 +373,14 @@ export function useProfileSession() {
       setSyncState('pending'); setSyncMessage('Perfil vinculado. Sincroniza para confirmar el envío de cambios pendientes.');
       setPendingCount((await pendingEvents(profile.current.id, verified.ownerId)).count);
     } catch (cause) {
-      if (cause instanceof SyncHttpError && [401, 403].includes(cause.status)) lockForIdentity(cause);
+      if (cause instanceof SyncHttpError && [401, 403].includes(cause.status)) await lockForIdentity(cause, cause.code === 'PROFILE_IDENTITY_MISMATCH' ? identity ?? undefined : undefined);
       setSyncState(cause instanceof SyncHttpError && [401, 403].includes(cause.status) ? 'auth-required' : 'error');
       setSyncMessage(message(cause)); throw cause;
     } finally { busy.current = false; setIdentityChecking(false); setLoading(false); }
   }
 
   async function syncNow() {
-    if (!profile.current || syncBusy.current || authBlocked.current) return;
+    if (!profile.current || busy.current || syncBusy.current || authBlocked.current) return;
     const selectedId = profile.current.id;
     syncBusy.current = true; busy.current = true; setLoading(true);
     setIdentityChecking(true);
@@ -375,10 +395,12 @@ export function useProfileSession() {
       adopt(state, profile.current!);
       const linked = await readSyncBinding(selectedId); setBinding(linked ?? null);
       const remaining = linked ? await pendingEvents(selectedId, linked.ownerId) : { count: 0, entries: [] };
-      setPendingCount(remaining.count); setSyncState('synced'); setSyncMessage(`Sincronización completada${identity?.email ? ` para ${identity.email}` : ''}.`);
+      setPendingCount(remaining.count);
+      setSyncState(remaining.count ? 'pending' : 'synced');
+      setSyncMessage(remaining.count ? `${remaining.count} cambios siguen pendientes de confirmación.` : `Sincronización completada${identity?.email ? ` para ${identity.email}` : ''}.`);
     } catch (cause) {
       if (run === syncSequence.current && profile.current?.id === selectedId) {
-        if (cause instanceof SyncHttpError && [401, 403].includes(cause.status)) lockForIdentity(cause);
+        if (cause instanceof SyncHttpError && [401, 403].includes(cause.status)) await lockForIdentity(cause, cause.code === 'PROFILE_IDENTITY_MISMATCH' ? identity ?? undefined : undefined);
         else if (offlineFailure(cause)) { setSyncState('offline'); setSyncMessage('Sin conexión. Los cambios siguen guardados localmente y pendientes de envío.'); }
         else { setSyncState('error'); setSyncMessage(message(cause)); }
       }
@@ -393,11 +415,15 @@ export function useProfileSession() {
     setSyncState('auth-required'); setSyncMessage('Volviendo a comprobar el acceso…');
     try {
       const verified = await verifiedSyncIdentity();
-      if (binding && verified.ownerId !== binding.ownerId) throw new SyncHttpError(403, 'PROFILE_IDENTITY_MISMATCH');
+      if (binding && verified.ownerId !== binding.ownerId) {
+        const mismatch = new SyncHttpError(403, 'PROFILE_IDENTITY_MISMATCH');
+        await lockForIdentity(mismatch, verified);
+        throw mismatch;
+      }
       setIdentity(verified); authBlocked.current = false;
       if (profile.current) await validateBinding(profile.current);
       else setSyncState('local');
-    } catch (cause) { lockForIdentity(cause); }
+    } catch (cause) { await lockForIdentity(cause, cause instanceof SyncHttpError && cause.code === 'PROFILE_IDENTITY_MISMATCH' ? identity ?? undefined : undefined); }
     finally { setIdentityChecking(false); }
   }
 
@@ -405,8 +431,24 @@ export function useProfileSession() {
     authBlocked.current = true;
     syncSequence.current++;
     setSyncState('auth-required'); setSyncMessage('Recargando la comprobación de acceso…');
-    await clearOfflineCacheOnLogout();
     location.reload();
+  }
+
+  async function logoutAccess() {
+    if (busy.current || !profile.current) return;
+    busy.current = true; authBlocked.current = true; setLoading(true); setIdentityChecking(true);
+    setSyncState('auth-required'); setSyncMessage('Cerrando la sesión de acceso. Tu aprendizaje local se conserva.');
+    try {
+      try { await flush(); }
+      catch { await exportBackup(); }
+      await requireOnlineAuth(profile.current.id, true);
+      cacheClearRequested.current = true;
+      await clearOfflineCacheOnLogout();
+      location.assign('/cdn-cgi/access/logout');
+    } catch (cause) {
+      setError(`No se pudo cerrar el acceso: ${message(cause)}. Tu aprendizaje sigue guardado en este navegador.`);
+      busy.current = false; setLoading(false); setIdentityChecking(false);
+    }
   }
 
   async function importBackup(text: string) {
@@ -431,5 +473,5 @@ export function useProfileSession() {
   return { session, setSession, profiles, safeProfiles, archivedProfiles, activeProfile, loading, saving, error, notices,
     blocked: failed.current || authBlocked.current, boot, switchProfile, addProfile, renameActiveProfile, archiveActiveProfile, archiveProfileById,
     restoreArchivedProfile, exportArchivedBackup, exportBackup, prepareSyncImportBackup, linkCurrentProfile, importBackup, rescueOriginals,
-    identity, binding, syncState, syncMessage, pendingCount, offlineMessage, syncNow, recheckAccess, reloadAccess, identityChecking, authBlocked: authBlocked.current };
+    identity, binding, syncState, syncMessage, pendingCount, offlineMessage, syncNow, recheckAccess, reloadAccess, logoutAccess, identityChecking, authBlocked: authBlocked.current };
 }
