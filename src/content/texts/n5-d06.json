@@ -97,14 +97,15 @@
           "id": "text.task.n5.d06.reading.02.2",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "¿Cuándo tiene descanso? Responde en japonés y usa el texto como evidencia.",
+          "prompt": "¿Qué días tiene descanso? Responde en japonés con una cláusula para mañana y otra para la semana pasada, conservando sus tiempos.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "あしたとせんしゅうはやすみです。",
+          "modelAnswer": "あしたはやすみです。せんしゅうもやすみでした。",
           "selfCheckCriteria": [
-            "Responde con el dato pertinente: あしたとせんしゅうはやすみです。",
-            "Incluye una información que aparece en el pasaje.",
-            "No añade datos que el pasaje no afirma."
-          ]
+            "Indica que mañana es día de descanso con はやすみです。",
+            "Indica que la semana pasada también fue día de descanso con はやすみでした。",
+            "Mantiene las dos referencias temporales en cláusulas distintas y no pone la semana pasada en presente."
+          ],
+          "evidenceRevision": 2
         }
       ]
     }
