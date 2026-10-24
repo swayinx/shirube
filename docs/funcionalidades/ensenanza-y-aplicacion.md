@@ -538,3 +538,11 @@ mixtos. Fixture sintética en Chromium T3: índice 11→12, ronda visual 1→2, 
 en la misma carpeta. No se registró aprendizaje humano en un perfil persistente.
 Para cambiar tamaños, editar la política y comprobar límites/continuidad; para
 cambiar contenido o evidencia, usar sus contratos dueños, no las vistas.
+
+## C02 — revisiones docentes e historial (2026-10-24)
+
+`versionTeachingPlans` en `scripts/lib/content-teaching-revisions.mjs` asigna IDs deterministas al cambiar un modelo, sus ítems u objetivos. `build-content-batches.mjs` compara el artefacto anterior antes de escribir. Las revisiones guardan su cobertura original; los alias solo representan contenido equivalente. El fallback sin fechas conserva la cobertura más antigua, incluso vacía.
+
+`session.ts` reabre la explicación revisada y conserva tarea, borrador, ronda e historial. Migrar no crea presentaciones. Terminar la explicación añade una presentación completa con fecha real; el decoder valida cada evento contra su revisión sin depender de eventos posteriores. La UI explica la reapertura. El índice compacto transmite cobertura histórica; no se cambian IDs de tareas ni Session v1.
+
+Dos regresiones del helper fallaron antes de la corrección y pasan después; typecheck y guardia docente focal pasan sobre la base actual. Falta regenerar desde `29d8fad` y verificar el decoder real con el índice nuevo tras resolver dos lecciones con tres patrones. Esta integración no cierra C02 ni declara la migración completamente comprobada.

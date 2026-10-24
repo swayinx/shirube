@@ -30,6 +30,7 @@ export default function StudyIntroduction({session,lesson,access,canPractice,onC
   return <>
     <Title label={lesson.reference} title={lesson.title}><a className="text-link" href="#inicio"><ArrowLeft size={16}/>Pausar</a></Title>
     <div className="study-layout compact-study"><Card className="beginner-lesson teaching-lesson">
+      {session.teachingRevisionPending&&<p role="status">Actualizamos esta explicación. Revísala para seguir donde estabas.</p>}
       <div className="teaching-step-heading"><span className="badge bg-teal-lt">Aprende · {index+1}/{plan.steps.length}</span><span>Explicación y modelos</span></div>
       {plan.steps.length>1&&<progress aria-label="Pasos de la explicación" value={index+1} max={plan.steps.length}/>}
       <div key={step.id} data-teaching-step={step.id}>
