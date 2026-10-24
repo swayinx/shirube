@@ -1,12 +1,12 @@
 # Shirube — estado vigente
 
-**Actualizado:** 2026-10-24. **Situación:** relevo solicitado tras `usageLimited`; C00–C04 cerradas localmente, C05/C07 en curso; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
+**Actualizado:** 2026-10-24. **Situación:** nuevo coordinador con goal confirmado `active` tras el relevo por `usageLimited`; C00–C04 cerradas localmente, C05/C07 en curso; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
 
 **Autoridad:** [plan único C00–C16 y criterios A01–A15](plan-maestro/plan-final-curso-completo.md). **Estado de entregas:** [ejecucion-cierre.json](plan-maestro/ejecucion-cierre.json). **Pruebas/delegación:** [reglas proporcionales](plan-maestro/reglas-de-ejecucion.md). El orden antiguo G0–G8 y sus aprobaciones se sustituyen; sus defectos/resultados permanecen como evidencia.
 
 ## Siguiente acción
 
-El usuario pidió un **nuevo coordinador Sol 6.1** después del límite de uso del anterior `mcp:6bac7807-f705-4e5f-b2a7-b532529035ca`. Su goal nativo `01a16bfa-6d7b-77a0-a671-f6dd314be3a3` terminó en estado `usageLimited`, sin completar el curso. El nuevo hilo debe crear/comprobar su propio goal y registrar IDs/estado reales en la cola; las cuotas del proveedor siguen aplicándose.
+Coordinador vigente T3 `mcp:60aec804-14f3-46e0-9bf1-f7334b1adde9`, Sol 6.1 high/default. Goal nativo `01a16e3f-77f0-7751-ab57-ed7d12aaae8b`, comprobado `active` mediante `get_goal` el 2026-10-24, sin presupuesto añadido. El anterior `01a16bfa-6d7b-77a0-a671-f6dd314be3a3` conserva `usageLimited`, sin completar el curso; las cuotas del proveedor siguen aplicándose.
 
 **Continuar C05/C07. C00–C04 permanecen cerradas en su alcance local.** C02 cerró contratos/familias/compatibilidad; C03 selección/FSRS/escala; C04 AUTH/API D1/activos y preparación local. No repetir esas entregas. C14/C15 conservan aceptación integrada y comprobaciones remotas; la URL aún sirve el Worker temporal 503.
 

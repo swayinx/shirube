@@ -5,7 +5,7 @@
   "rules": "docs/plan-maestro/reglas-de-ejecucion.md",
   "scope": "F–N1, hasta cinco personas, privada, PC/tableta/móvil, sincronización y recuperación de red",
   "coordinator": {
-    "threadId": null,
+    "threadId": "mcp:60aec804-14f3-46e0-9bf1-f7334b1adde9",
     "model": "gpt-6.1-sol",
     "providerInstanceId": "codex",
     "options": {
@@ -15,8 +15,8 @@
     "goal": "one_native_goal",
     "maxActiveChildren": 2,
     "grandchildren": false,
-    "goalThreadId": null,
-    "nativeGoalStatusAtLastRead": "pending_new_thread",
+    "goalThreadId": "01a16e3f-77f0-7751-ab57-ed7d12aaae8b",
+    "nativeGoalStatusAtLastRead": "active",
     "executionAuthorization": "Petición expresa 2026-10-24 de leer el último chat y crear otro que continúe tras límite de uso; preservar C00–C04 y trabajo sin commit C05/C07, gasto cero y plan C00–C16."
   },
   "stateAuthority": "Este archivo: entregas y tramos. El plan posee criterios, las fichas poseen contratos/evidencia.",
@@ -1481,7 +1481,7 @@
   "coordinatorHandoff": {
     "requestedOn": "2026-10-24",
     "fromThreadId": "mcp:6bac7807-f705-4e5f-b2a7-b532529035ca",
-    "status": "launch_pending",
+    "status": "launched_and_goal_active",
     "brief": "docs/plan-maestro/encargo-sol-6-1.md",
     "sourceCommit": "2a01238",
     "preservedCompleted": [
@@ -1498,7 +1498,12 @@
     "activePriorChildrenAtCheck": 0,
     "previousNativeGoalStatus": "usageLimited",
     "checkpoint": "output/verification/usage-limited-20261024/state.json",
-    "uncommittedProductFiles": 7
+    "uncommittedProductFiles": 7,
+    "threadId": "mcp:60aec804-14f3-46e0-9bf1-f7334b1adde9",
+    "goalThreadId": "01a16e3f-77f0-7751-ab57-ed7d12aaae8b",
+    "nativeGoalStatusAtLastRead": "active",
+    "verifiedOn": "2026-10-24",
+    "startCommit": "1d298b2e2fabcba64b0f3f85b2b7c381daa5b0f3"
   },
   "executionLimit": {
     "observedOn": "2026-10-24",
