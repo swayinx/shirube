@@ -1084,6 +1084,83 @@
       ],
       "textRef": "text.n5.d05.reading.01",
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.oishii.meaning.guided",
+      "itemId": "word.n5.d04.oishii",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d04.oishii.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa おいしい y escribe su significado.",
+      "stimulus": "おいしい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.oishii.meaning.isolated",
+      "itemId": "word.n5.d04.oishii",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.oishii.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de おいしい.",
+      "stimulus": "おいしい",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.oishii.meaning.context",
+      "itemId": "word.n5.d04.oishii",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.oishii.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «おいしい» en esta oración.",
+      "stimulus": "おいしい",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.oishii.form.gloss",
+      "itemId": "word.n5.d04.oishii",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.oishii.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "sabroso",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.oishii.form.context",
+      "itemId": "word.n5.d04.oishii",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.oishii.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «sabroso» según este contexto.",
+      "stimulus": "＿＿",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1434,6 +1511,70 @@
       }
     },
     {
+      "id": "obj.word.n5.d04.oishii.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.oishii",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.o.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.o antes de word.n5.d04.oishii."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.oishii."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.shi antes de word.n5.d04.oishii."
+        },
+        {
+          "objectiveId": "obj.word.n5.kore.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.kore antes de word.n5.d04.oishii."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d04.oishii."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.oishii.written-form-production",
+      "itemId": "word.n5.d04.oishii",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.oishii.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de おいしい antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.word.n5.d05.mizu.lexical-meaning-retrieval",
       "itemId": "word.n5.d05.mizu",
       "unitId": "ud.n5.d05.food-shopping-transaction",
@@ -1781,6 +1922,8 @@
           "word.n5.d05.g2.09.tenpura"
         ],
         "introducedObjectiveIds": [
+          "obj.word.n5.d04.oishii.lexical-meaning-retrieval",
+          "obj.word.n5.d04.oishii.written-form-production",
           "obj.word.n5.d05.mizu.lexical-meaning-retrieval",
           "obj.word.n5.d05.mizu.written-form-production",
           "obj.word.n5.d05.mizu.kana-structure-retrieval",

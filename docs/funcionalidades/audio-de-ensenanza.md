@@ -172,3 +172,19 @@ tras el primer turno. Replay natural posterior reproduce ambos rangos completos
 y habilita. Son clips sintéticos de prueba ao/koe y no un diálogo curricular ni
 revisión de pronunciación. Evidencia y límites del build integrado:
 `output/verification/c02-playback-20261023/`.
+
+## C02 — ámbito de síntesis y voces planned (2026-10-23)
+
+`generate-audio.mjs` admite intersección de `--level`, `--domain` y `--id`, valida
+ámbitos/selección vacía antes de red o escrituras y asigna voz desde el plan
+completo. `--check` no modifica catálogos ni archivos. El checker HTTP sintético
+comprueba filtro, deduplicación, voces y preservación del lote ajeno; no se
+sintetizó audio real por esta implementación. Ayuda: `node scripts/generate-audio.mjs --help`.
+
+El contrato de textos valida también voces planned contra el catálogo, con una
+sola voz intencional por audioRef entre tablas. No exige producción/licencia
+falsas para planned. Al reparar el diálogo N4 D01, se actualizaron dos intenciones
+planned sin archivo/hash/producción; ningún medio disponible ni archivo cambió.
+Fuente y evidencia: `text-runtime-contract.mjs`, `check-audio-selection.mjs`,
+`output/verification/c02-pool-20261023/audio-selector.log` y
+`output/verification/c02-rounds-20261023/text-source-repairs.json`.

@@ -19743,13 +19743,13 @@
     {
       "id": "word.n4.d02.douri",
       "form": "通り",
-      "reading": "どうり",
+      "reading": "どおり",
       "meaning": "según",
       "meanings": [
         "según"
       ],
       "forms": [
-        "どうり"
+        "どおり"
       ],
       "context": "Término de viajes, educación y ocio; ejemplo provisional original, sujeto a revisión lingüística.",
       "source": "Candidato JMdict NG/OpenJLPT 1432930 (jmdict-kanji-frequency; etiquetas ichi1,news1,nf05); seleccionado mediante scripts/build-lexicon-pool.mjs, sin copiar sentidos. (https://www.edrdg.org/edrdg/licence.html)",
@@ -43941,6 +43941,46 @@
       "meaning": "Indica que solo hay la cantidad o alternativa expresada y que el resto no está disponible.",
       "context": "Se añade しか al elemento limitado y el predicado debe estar en forma negativa.",
       "source": "docs/plan-maestro/alcance-n3.md#n3-d04-alimentacion-compras",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d05.yasui",
+      "form": "安い",
+      "reading": "やすい",
+      "meaning": "barato; de precio bajo",
+      "meanings": [
+        "barato",
+        "económico",
+        "de precio bajo"
+      ],
+      "forms": [
+        "やすい"
+      ],
+      "context": "La palabra ya se presentó en otro contexto; esta fila conserva un objetivo propio de reconocimiento/lectura de 安, ausente del canónico anterior. No se cuenta como lema nuevo.",
+      "source": "JMdict:1153670 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d09.yomu",
+      "form": "読む",
+      "reading": "よむ",
+      "meaning": "leer",
+      "meanings": [
+        "leer"
+      ],
+      "forms": [
+        "よむ"
+      ],
+      "context": "La palabra ya se presentó en otro contexto; esta fila conserva un objetivo propio de reconocimiento/lectura de 読, ausente del canónico anterior. No se cuenta como lema nuevo.",
+      "source": "JMdict:1559940 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -79635,7 +79675,7 @@
       "prompt": "Escribe en hiragana la lectura de diccionario de «通り» en el contexto.",
       "stimulus": "通り",
       "acceptedAnswers": [
-        "どうり"
+        "どおり"
       ],
       "payloadLoading": "deferred"
     },
@@ -129665,6 +129705,102 @@
       "stimulus": "Queda una unidad y ninguna más.",
       "acceptedAnswers": [
         "みせにはひとつしかのこっていません"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.all.obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.yasui",
+      "kind": "meaning",
+      "mode": "review",
+      "objectiveId": "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 安い y escribe su significado.",
+      "stimulus": "安い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.all.obj.word.n5.d05.yasui.written-form-production",
+      "itemId": "word.n5.d05.yasui",
+      "kind": "writing",
+      "mode": "review",
+      "objectiveId": "obj.word.n5.d05.yasui.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "barato; de precio bajo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.all.obj.word.n5.d05.yasui.kana-structure-retrieval",
+      "itemId": "word.n5.d05.yasui",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n5.d05.yasui.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «安い» en el contexto.",
+      "stimulus": "安い",
+      "acceptedAnswers": [
+        "やすい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.all.obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.yomu",
+      "kind": "meaning",
+      "mode": "review",
+      "objectiveId": "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 読む y escribe su significado.",
+      "stimulus": "読む",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.all.obj.word.n5.d09.yomu.written-form-production",
+      "itemId": "word.n5.d09.yomu",
+      "kind": "writing",
+      "mode": "review",
+      "objectiveId": "obj.word.n5.d09.yomu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "leer",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "review.all.obj.word.n5.d09.yomu.kana-structure-retrieval",
+      "itemId": "word.n5.d09.yomu",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.word.n5.d09.yomu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «読む» en el contexto.",
+      "stimulus": "読む",
+      "acceptedAnswers": [
+        "よむ"
       ],
       "payloadLoading": "deferred"
     },
@@ -220378,16 +220514,22 @@
           "reason": "Recuperar kana.do antes de word.n4.d02.douri."
         },
         {
-          "objectiveId": "obj.kana.u.kana-decoding",
+          "objectiveId": "obj.kana.o.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d02.douri."
+          "reason": "Recuperar kana.o antes de word.n4.d02.douri."
         },
         {
           "objectiveId": "obj.kana.ri.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ri antes de word.n4.d02.douri."
+        },
+        {
+          "objectiveId": "obj.word.n4.d02.keikaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d02.keikaku antes de word.n4.d02.douri."
         }
       ],
       "review": {
@@ -220430,16 +220572,22 @@
           "reason": "Recuperar kana.do antes de word.n4.d02.douri."
         },
         {
-          "objectiveId": "obj.kana.u.kana-decoding",
+          "objectiveId": "obj.kana.o.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "Recuperar kana.u antes de word.n4.d02.douri."
+          "reason": "Recuperar kana.o antes de word.n4.d02.douri."
         },
         {
           "objectiveId": "obj.kana.ri.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ri antes de word.n4.d02.douri."
+        },
+        {
+          "objectiveId": "obj.word.n4.d02.keikaku.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n4.d02.keikaku antes de word.n4.d02.douri."
         }
       ],
       "review": {
@@ -319952,6 +320100,246 @@
       "review": {
         "status": "draft",
         "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.yasui",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d05.yasui."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d05.yasui."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d05.yasui."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.yasui.written-form-production",
+      "itemId": "word.n5.d05.yasui",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 安い antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.yasui.kana-structure-retrieval",
+      "itemId": "word.n5.d05.yasui",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d05.yasui."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d05.yasui."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d05.yasui."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.yomu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.hon antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mu antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.yomu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.yomu.written-form-production",
+      "itemId": "word.n5.d09.yomu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 読む antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.yomu.kana-structure-retrieval",
+      "itemId": "word.n5.d09.yomu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.hon antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mu antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.yomu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {

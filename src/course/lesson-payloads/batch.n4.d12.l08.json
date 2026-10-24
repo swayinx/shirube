@@ -941,6 +941,138 @@
         "はやし"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.52.meaning.guided",
+      "itemId": "word.n5.d05.kome",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.kome.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 米 y escribe su significado.",
+      "stimulus": "米",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.52.meaning.isolated",
+      "itemId": "word.n5.d05.kome",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kome.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 米.",
+      "stimulus": "米",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.52.meaning.context",
+      "itemId": "word.n5.d05.kome",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kome.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «米» en esta oración.",
+      "stimulus": "米を洗ってから、ご飯を炊きます。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.52.form.gloss",
+      "itemId": "word.n5.d05.kome",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kome.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "arroz crudo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.52.form.context",
+      "itemId": "word.n5.d05.kome",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kome.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «arroz crudo» según este contexto.",
+      "stimulus": "＿＿を洗ってから、ご飯を炊きます。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.52.reading.guided",
+      "itemId": "word.n5.d05.kome",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.kome.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «米» en el contexto.",
+      "stimulus": "米",
+      "acceptedAnswers": [
+        "こめ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.52.reading.isolated",
+      "itemId": "word.n5.d05.kome",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kome.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «米» en el contexto.",
+      "stimulus": "米",
+      "acceptedAnswers": [
+        "こめ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d12.52.reading.context",
+      "itemId": "word.n5.d05.kome",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kome.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «米» en el contexto.",
+      "stimulus": "米を洗ってから、ご飯を炊きます。",
+      "evidenceRevision": 2,
+      "acceptedAnswers": [
+        "こめ"
+      ],
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1093,6 +1225,78 @@
           "modality": "reading",
           "relation": "independent-recall",
           "reason": "Recuperar kana.ku antes de word.n4.d12.51."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.kome.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.kome",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d05.kome."
+        },
+        {
+          "objectiveId": "obj.kana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.me antes de word.n5.d05.kome."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.kome.written-form-production",
+      "itemId": "word.n5.d05.kome",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.kome.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 米 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.kome.kana-structure-retrieval",
+      "itemId": "word.n5.d05.kome",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d05.kome."
+        },
+        {
+          "objectiveId": "obj.kana.me.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.me antes de word.n5.d05.kome."
         }
       ],
       "review": {
@@ -1496,6 +1700,9 @@
           "obj.word.n4.d12.51.lexical-meaning-retrieval",
           "obj.word.n4.d12.51.written-form-production",
           "obj.word.n4.d12.51.kana-structure-retrieval",
+          "obj.word.n5.d05.kome.lexical-meaning-retrieval",
+          "obj.word.n5.d05.kome.written-form-production",
+          "obj.word.n5.d05.kome.kana-structure-retrieval",
           "obj.word.n4.d12.53.lexical-meaning-retrieval",
           "obj.word.n4.d12.53.written-form-production",
           "obj.word.n4.d12.53.kana-structure-retrieval"

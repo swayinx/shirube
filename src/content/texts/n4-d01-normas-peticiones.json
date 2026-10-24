@@ -125,22 +125,23 @@
       "status": "validado",
       "review": {
         "status": "draft",
-        "note": "Pasaje original y preguntas estructurados; revisión lingüística/didáctica y auditiva humana pendiente."
+        "note": "Pasaje original y preguntas estructurados; revisión lingüística/didáctica y auditiva humana pendiente. C02 2026-10-23: retirados referentes futuros de la secuencia; revisión humana pendiente."
       },
-      "body": "地震の時は、まず体を守ります。揺れが止まったら外へ出て、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
+      "body": "地震の時は、まず体を守ります。あとで、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
       "tasks": [
         {
           "id": "text.task.n4.d01.earthquake-preparation.1",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "Responde en japonés: ¿qué se hace después de salir a un lugar seguro y qué se prepara de antemano?",
+          "prompt": "Responde en japonés: ¿qué comprueba desde un lugar seguro y qué prepara de antemano?",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "揺れが止まったら外へ出て、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
+          "modelAnswer": "あとで、安全な場所から火が出ていないか見ます。外へ出る時に使う物は普段から準備しておきます。",
           "selfCheckCriteria": [
-            "Indica que sale cuando deja de temblar y comprueba si hay fuego desde un lugar seguro.",
+            "Indica que comprueba si hay fuego desde un lugar seguro.",
             "Menciona los objetos que se preparan para salir.",
             "No añade acciones ausentes del pasaje."
-          ]
+          ],
+          "evidenceRevision": 2
         },
         {
           "id": "text.task.n4.d01.earthquake-preparation.2",
@@ -148,12 +149,13 @@
           "mode": "independent",
           "prompt": "Responde en japonés: ¿qué hace primero cuando ocurre un sismo?",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "まず体を守ります。揺れが止まったら外へ出ます。",
+          "modelAnswer": "まず体を守ります。",
           "selfCheckCriteria": [
             "Indica que primero protege el cuerpo.",
-            "Indica que sale cuando deja de temblar.",
+            "Distingue la primera acción de las comprobaciones posteriores.",
             "Responde con información del pasaje."
-          ]
+          ],
+          "evidenceRevision": 2
         }
       ]
     },
@@ -257,7 +259,7 @@
       "status": "validado",
       "review": {
         "status": "draft",
-        "note": "Pasaje original y preguntas estructurados; revisión lingüística/didáctica y auditiva humana pendiente."
+        "note": "Pasaje original y preguntas estructurados; revisión lingüística/didáctica y auditiva humana pendiente. C02 2026-10-23: retirados referentes futuros de la secuencia; revisión humana pendiente."
       },
       "turns": [
         {
@@ -271,8 +273,8 @@
           "speaker": "Vecina",
           "audioRef": "audio.n4.d01.text.emergency-dialogue.turn02",
           "voiceId": "2",
-          "audioText": "そとへにげましょう",
-          "transcript": "外へ逃げましょう。"
+          "audioText": "まずからだをまもりましょう",
+          "transcript": "まず体を守りましょう。"
         },
         {
           "speaker": "Residente",
@@ -285,8 +287,8 @@
           "speaker": "Vecina",
           "audioRef": "audio.n4.d01.text.emergency-dialogue.turn04",
           "voiceId": "2",
-          "audioText": "いいえまずそとへでますゆれがとまったらひもとをかくにんします",
-          "transcript": "いいえ。まず外へ出ます。揺れが止まったら火元をかくにんします。"
+          "audioText": "いいえあとであんぜんなばしょからひもとをかくにんします",
+          "transcript": "いいえ。あとで、安全な場所から火元をかくにんします。"
         }
       ],
       "tasks": [
@@ -294,27 +296,27 @@
           "id": "text.task.n4.d01.emergency-dialogue.1",
           "kind": "short-answer",
           "mode": "independent",
-          "prompt": "¿A dónde propone salir primero la vecina?",
+          "prompt": "¿Qué propone hacer primero la vecina?",
           "acceptedAnswers": [
-            "al exterior",
-            "afuera",
-            "fuera",
-            "salir al exterior",
-            "salir afuera"
+            "proteger el cuerpo",
+            "protegerse",
+            "proteger su cuerpo",
+            "proteger nuestro cuerpo",
+            "proteger el cuerpo primero"
           ],
-          "evidenceRevision": 2
+          "evidenceRevision": 3
         },
         {
           "id": "text.task.n4.d01.emergency-dialogue.2",
           "kind": "short-answer",
           "mode": "independent",
-          "prompt": "¿Qué revisará la vecina cuando deje de temblar?",
+          "prompt": "¿Qué revisará después la vecina?",
           "acceptedAnswers": [
             "el origen del fuego",
             "el fuego",
             "la fuente del fuego"
           ],
-          "evidenceRevision": 2
+          "evidenceRevision": 3
         }
       ]
     }

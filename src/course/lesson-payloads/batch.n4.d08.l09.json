@@ -650,6 +650,160 @@
         "こうほう"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.61.meaning.guided",
+      "itemId": "word.n5.d12.g2.02.zutto",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa ずっと y escribe su significado.",
+      "stimulus": "ずっと",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.61.meaning.isolated",
+      "itemId": "word.n5.d12.g2.02.zutto",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de ずっと.",
+      "stimulus": "ずっと",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.61.meaning.context",
+      "itemId": "word.n5.d12.g2.02.zutto",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «ずっと» en esta oración.",
+      "stimulus": "駅から海岸までずっと歩きました。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.61.form.gloss",
+      "itemId": "word.n5.d12.g2.02.zutto",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.02.zutto.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "todo el tiempo; continuamente",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.61.form.context",
+      "itemId": "word.n5.d12.g2.02.zutto",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.g2.02.zutto.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «todo el tiempo; continuamente» según este contexto.",
+      "stimulus": "駅から海岸まで＿＿歩きました。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.62.meaning.guided",
+      "itemId": "word.n5.d12.motto",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d12.motto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa もっと y escribe su significado.",
+      "stimulus": "もっと",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.62.meaning.isolated",
+      "itemId": "word.n5.d12.motto",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.motto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de もっと.",
+      "stimulus": "もっと",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.62.meaning.context",
+      "itemId": "word.n5.d12.motto",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.motto.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «もっと» en esta oración.",
+      "stimulus": "もっと早く駅に来てください。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.62.form.gloss",
+      "itemId": "word.n5.d12.motto",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.motto.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "más; aún más",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d08.62.form.context",
+      "itemId": "word.n5.d12.motto",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d12.motto.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «más; aún más» según este contexto.",
+      "stimulus": "＿＿早く駅に来てください。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1012,6 +1166,122 @@
         "status": "draft",
         "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.g2.02.zutto",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.zu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.zu antes de word.n5.d12.g2.02.zutto."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d12.g2.02.zutto."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n5.d12.g2.02.zutto."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.g2.02.zutto.written-form-production",
+      "itemId": "word.n5.d12.g2.02.zutto",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de ずっと antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.motto.lexical-meaning-retrieval",
+      "itemId": "word.n5.d12.motto",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.he antes de word.n5.d12.motto."
+        },
+        {
+          "objectiveId": "obj.kana.mo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mo antes de word.n5.d12.motto."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.to antes de word.n5.d12.motto."
+        },
+        {
+          "objectiveId": "obj.word.f07.kitte.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.f07.kitte antes de word.n5.d12.motto."
+        },
+        {
+          "objectiveId": "obj.word.n5.d12.migi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d12.migi antes de word.n5.d12.motto."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d12.motto.written-form-production",
+      "itemId": "word.n5.d12.motto",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d12.motto.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de もっと antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1110,7 +1380,11 @@
         "introducedObjectiveIds": [
           "obj.word.n4.d08.60.lexical-meaning-retrieval",
           "obj.word.n4.d08.60.written-form-production",
-          "obj.word.n4.d08.60.kana-structure-retrieval"
+          "obj.word.n4.d08.60.kana-structure-retrieval",
+          "obj.word.n5.d12.g2.02.zutto.lexical-meaning-retrieval",
+          "obj.word.n5.d12.g2.02.zutto.written-form-production",
+          "obj.word.n5.d12.motto.lexical-meaning-retrieval",
+          "obj.word.n5.d12.motto.written-form-production"
         ],
         "examples": [
           {

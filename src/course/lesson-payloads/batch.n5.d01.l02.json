@@ -1047,14 +1047,15 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué bebida prefiere? Responde en japonés y usa el texto como evidencia.",
-      "stimulus": "これはコーヒーです。あれはジュースです。コーヒーはジュースよりすきです。",
+      "prompt": "¿Qué producto señala como cercano a quien habla? Responde en japonés usando el texto.",
+      "stimulus": "スーパー\nこれはミルクです。あれはアイスです。",
+      "evidenceRevision": 2,
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "コーヒーはジュースよりすきです。",
+      "modelAnswer": "ミルクです。",
       "selfCheckCriteria": [
-        "Responde con el dato pertinente: コーヒーはジュースよりすきです。",
-        "Incluye una información que aparece en el pasaje.",
-        "No añade datos que el pasaje no afirma."
+        "Interpreta これ como referente cercano a quien habla.",
+        "Identifica el producto de esa frase.",
+        "No confunde el referente con el señalado mediante あれ."
       ],
       "textRef": "text.n5.d01.reading.01",
       "payloadLoading": "deferred"
@@ -1070,14 +1071,15 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué dos bebidas compara? Responde en japonés y usa el texto como evidencia.",
-      "stimulus": "これはコーヒーです。あれはジュースです。コーヒーはジュースよりすきです。",
+      "prompt": "¿Qué producto señala como alejado de ambas personas? Responde en japonés usando el texto.",
+      "stimulus": "スーパー\nこれはミルクです。あれはアイスです。",
+      "evidenceRevision": 2,
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "コーヒーとジュースがあります。",
+      "modelAnswer": "アイスです。",
       "selfCheckCriteria": [
-        "Responde con el dato pertinente: コーヒーとジュースがあります。",
-        "Incluye una información que aparece en el pasaje.",
-        "No añade datos que el pasaje no afirma."
+        "Interpreta あれ como referente alejado de ambas personas.",
+        "Identifica el producto correspondiente.",
+        "No añade una preferencia que el cartel no expresa."
       ],
       "textRef": "text.n5.d01.reading.01",
       "payloadLoading": "deferred"

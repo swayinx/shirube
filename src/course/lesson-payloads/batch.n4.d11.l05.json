@@ -1005,6 +1005,138 @@
         "つくえのうえにほんがおいてあります"
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.33.meaning.guided",
+      "itemId": "word.n5.d03.ko",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.ko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 子 y escribe su significado.",
+      "stimulus": "子",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.33.meaning.isolated",
+      "itemId": "word.n5.d03.ko",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.ko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 子.",
+      "stimulus": "子",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.33.meaning.context",
+      "itemId": "word.n5.d03.ko",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.ko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «子» en esta oración.",
+      "stimulus": "その子は、すぐに眠りました。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.33.form.gloss",
+      "itemId": "word.n5.d03.ko",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.ko.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "niño; niña; hijo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.33.form.context",
+      "itemId": "word.n5.d03.ko",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.ko.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «niño; niña; hijo» según este contexto.",
+      "stimulus": "その＿＿は、すぐに眠りました。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.33.reading.guided",
+      "itemId": "word.n5.d03.ko",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d03.ko.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «子» en el contexto.",
+      "stimulus": "子",
+      "acceptedAnswers": [
+        "こ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.33.reading.isolated",
+      "itemId": "word.n5.d03.ko",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.ko.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «子» en el contexto.",
+      "stimulus": "子",
+      "acceptedAnswers": [
+        "こ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d11.33.reading.context",
+      "itemId": "word.n5.d03.ko",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d03.ko.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «子» en el contexto.",
+      "stimulus": "その子は、すぐに眠りました。",
+      "evidenceRevision": 2,
+      "acceptedAnswers": [
+        "こ"
+      ],
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1345,6 +1477,66 @@
       }
     },
     {
+      "id": "obj.word.n5.d03.ko.lexical-meaning-retrieval",
+      "itemId": "word.n5.d03.ko",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d03.ko."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.ko.written-form-production",
+      "itemId": "word.n5.d03.ko",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d03.ko.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 子 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d03.ko.kana-structure-retrieval",
+      "itemId": "word.n5.d03.ko",
+      "unitId": "ud.n5.d03.people-family-belonging",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d03.ko."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n4.d11.34.lexical-meaning-retrieval",
       "itemId": "word.n4.d11.34",
       "unitId": "ud.n4.d11.habito-deseo-continuidad",
@@ -1631,6 +1823,9 @@
           "word.n4.d11.35"
         ],
         "introducedObjectiveIds": [
+          "obj.word.n5.d03.ko.lexical-meaning-retrieval",
+          "obj.word.n5.d03.ko.written-form-production",
+          "obj.word.n5.d03.ko.kana-structure-retrieval",
           "obj.word.n4.d11.34.lexical-meaning-retrieval",
           "obj.word.n4.d11.34.written-form-production",
           "obj.word.n4.d11.34.kana-structure-retrieval",

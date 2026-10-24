@@ -5,7 +5,7 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createTeachingSourceServer } from './lib/teaching-source-server.mjs';
-import { contentEntryObjectiveIds } from './lib/content-entry-objectives.mjs';
+import { contentEntryObjectiveIds, contentEntryTaskRevision } from './lib/content-entry-objectives.mjs';
 import { preserveContentTaskPrefix } from './lib/content-task-order.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -431,6 +431,10 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       if (!objectiveSet) continue;
       const { meaning, form, kanji, listening } = objectiveSet;
       introducedByLesson.get(entry.lessonId).push(meaning.id, form.id, ...(kanji ? [kanji.id] : []), ...(listening ? [listening.id] : []));
+      const addEntryTask = task => {
+        const evidenceRevision=contentEntryTaskRevision(entry.evidenceRevision,task.evidenceRevision);
+        addTask({...task,...(evidenceRevision===1?{}:{evidenceRevision})});
+      };
       const formSystem = formSystemForReading(entry);
       const firstExample = entry.examples[0];
       const hidesTarget = Boolean(entry.lemma && firstExample.ja.includes(entry.lemma));
@@ -438,25 +442,25 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         ? firstExample.ja.split(entry.lemma).join('＿＿')
         : firstExample.ja;
       const includeContextTasks = entry.practiceDepth !== 'compact';
-      if (includeContextTasks) addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.guided`, itemId, kind: 'meaning', mode: 'guided', objectiveId: meaning.id,
+      if (includeContextTasks) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.guided`, itemId, kind: 'meaning', mode: 'guided', objectiveId: meaning.id,
         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Observa ${entry.lemma} y escribe su significado.`, stimulus: entry.lemma, payloadLoading: 'deferred' });
-      addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.isolated`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
+      addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.isolated`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Escribe el significado de ${entry.lemma}.`, stimulus: entry.lemma, payloadLoading: 'deferred' });
-      if (includeContextTasks) addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.context`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
+      if (includeContextTasks) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.context`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Escribe en español qué significa «${entry.lemma}» en esta oración.`, stimulus: firstExample.ja, evidenceRevision: 2, payloadLoading: 'deferred' });
-      addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.gloss`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
+      addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.gloss`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
         responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: 'Escribe la forma japonesa correspondiente al significado.', stimulus: entry.meaningEs, payloadLoading: 'deferred' });
-      if (includeContextTasks) addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.context`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
+      if (includeContextTasks) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.context`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
         responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: `Escribe en japonés la forma de diccionario que corresponde a «${entry.meaningEs}» según este contexto.`, stimulus: formContextStimulus, evidenceRevision: hidesTarget ? 3 : 2, payloadLoading: 'deferred' });
       if (kanji) {
         for (const [mode, suffix, stimulus] of [
           ['guided', 'guided', entry.lemma],
           ['independent', 'isolated', entry.lemma],
           ['independent', 'context', firstExample.ja],
-        ]) addTask({ lessonId: entry.lessonId, id: `content.${entry.id}.reading.${suffix}`, itemId, kind: 'short-answer', mode, objectiveId: kanji.id,
+        ]) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.reading.${suffix}`, itemId, kind: 'short-answer', mode, objectiveId: kanji.id,
           responseSpec: { language: 'ja', system: 'hiragana', input: 'keyboard' }, prompt: `Escribe en hiragana la lectura de diccionario de «${entry.lemma}» en el contexto.`, stimulus, ...(suffix === 'context' ? { evidenceRevision: 2 } : {}), acceptedAnswers: [entry.reading], payloadLoading: 'deferred' });
       }
-      if (listening) for (const audioTask of audioTasksForEntry(entry)) addTask({
+      if (listening) for (const audioTask of audioTasksForEntry(entry)) addEntryTask({
         lessonId: entry.lessonId,
         id: `content.${entry.id}.listening.${audioTask.suffix}`,
         itemId,

@@ -739,9 +739,494 @@
       ],
       "evidenceRevision": 3,
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.43.meaning.guided",
+      "itemId": "word.n5.d05.kau",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.kau.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 買う y escribe su significado.",
+      "stimulus": "買う",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.43.meaning.isolated",
+      "itemId": "word.n5.d05.kau",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kau.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 買う.",
+      "stimulus": "買う",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.43.meaning.context",
+      "itemId": "word.n5.d05.kau",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kau.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «買う» en esta oración.",
+      "stimulus": "旅行の前に切符を買いました。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.43.form.gloss",
+      "itemId": "word.n5.d05.kau",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kau.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "comprar",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.43.form.context",
+      "itemId": "word.n5.d05.kau",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kau.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «comprar» según este contexto.",
+      "stimulus": "旅行の前に切符を買いました。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.43.reading.guided",
+      "itemId": "word.n5.d05.kau",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.kau.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «買う» en el contexto.",
+      "stimulus": "買う",
+      "acceptedAnswers": [
+        "かう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.43.reading.isolated",
+      "itemId": "word.n5.d05.kau",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kau.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «買う» en el contexto.",
+      "stimulus": "買う",
+      "acceptedAnswers": [
+        "かう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.43.reading.context",
+      "itemId": "word.n5.d05.kau",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.kau.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «買う» en el contexto.",
+      "stimulus": "旅行の前に切符を買いました。",
+      "evidenceRevision": 2,
+      "acceptedAnswers": [
+        "かう"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.44.meaning.guided",
+      "itemId": "word.n5.d05.uru",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.uru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 売る y escribe su significado.",
+      "stimulus": "売る",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.44.meaning.isolated",
+      "itemId": "word.n5.d05.uru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.uru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 売る.",
+      "stimulus": "売る",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.44.meaning.context",
+      "itemId": "word.n5.d05.uru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.uru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «売る» en esta oración.",
+      "stimulus": "駅の店で切手を売っています。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.44.form.gloss",
+      "itemId": "word.n5.d05.uru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.uru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "vender",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.44.form.context",
+      "itemId": "word.n5.d05.uru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.uru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «vender» según este contexto.",
+      "stimulus": "駅の店で切手を売っています。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.44.reading.guided",
+      "itemId": "word.n5.d05.uru",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.uru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «売る» en el contexto.",
+      "stimulus": "売る",
+      "acceptedAnswers": [
+        "うる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.44.reading.isolated",
+      "itemId": "word.n5.d05.uru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.uru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «売る» en el contexto.",
+      "stimulus": "売る",
+      "acceptedAnswers": [
+        "うる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.44.reading.context",
+      "itemId": "word.n5.d05.uru",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.uru.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «売る» en el contexto.",
+      "stimulus": "駅の店で切手を売っています。",
+      "evidenceRevision": 2,
+      "acceptedAnswers": [
+        "うる"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.47.meaning.guided",
+      "itemId": "word.n5.d01.basu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa バス y escribe su significado.",
+      "stimulus": "バス",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.47.meaning.isolated",
+      "itemId": "word.n5.d01.basu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de バス.",
+      "stimulus": "バス",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.47.meaning.context",
+      "itemId": "word.n5.d01.basu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «バス» en esta oración.",
+      "stimulus": "雨の日は、駅までバスに乗ります。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.47.form.gloss",
+      "itemId": "word.n5.d01.basu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.basu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "autobús",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n4.d07.47.form.context",
+      "itemId": "word.n5.d01.basu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.basu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «autobús» según este contexto.",
+      "stimulus": "雨の日は、駅まで＿＿に乗ります。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
+    {
+      "id": "obj.word.n5.d05.kau.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.kau",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d05.kau."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d05.kau."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.kau.written-form-production",
+      "itemId": "word.n5.d05.kau",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.kau.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 買う antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.kau.kana-structure-retrieval",
+      "itemId": "word.n5.d05.kau",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d05.kau."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d05.kau."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.uru.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.uru",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d05.uru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d05.uru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.uru.written-form-production",
+      "itemId": "word.n5.d05.uru",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.uru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 売る antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.uru.kana-structure-retrieval",
+      "itemId": "word.n5.d05.uru",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.u antes de word.n5.d05.uru."
+        },
+        {
+          "objectiveId": "obj.kana.ru.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ru antes de word.n5.d05.uru."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
     {
       "id": "obj.word.n4.d07.45.lexical-meaning-retrieval",
       "itemId": "word.n4.d07.45",
@@ -920,6 +1405,52 @@
       "review": {
         "status": "draft",
         "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d01.basu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ba.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ba antes de word.n5.d01.basu."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.su antes de word.n5.d01.basu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d01.basu.written-form-production",
+      "itemId": "word.n5.d01.basu",
+      "unitId": "ud.n5.d01.katakana-usos",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de バス antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
       }
     },
     {
@@ -1203,6 +1734,12 @@
           "word.n4.d07.46"
         ],
         "introducedObjectiveIds": [
+          "obj.word.n5.d05.kau.lexical-meaning-retrieval",
+          "obj.word.n5.d05.kau.written-form-production",
+          "obj.word.n5.d05.kau.kana-structure-retrieval",
+          "obj.word.n5.d05.uru.lexical-meaning-retrieval",
+          "obj.word.n5.d05.uru.written-form-production",
+          "obj.word.n5.d05.uru.kana-structure-retrieval",
           "obj.word.n4.d07.45.lexical-meaning-retrieval",
           "obj.word.n4.d07.45.written-form-production",
           "obj.word.n4.d07.45.kana-structure-retrieval",
@@ -1268,6 +1805,8 @@
           "word.n4.d07.49"
         ],
         "introducedObjectiveIds": [
+          "obj.word.n5.d01.basu.lexical-meaning-retrieval",
+          "obj.word.n5.d01.basu.written-form-production",
           "obj.word.n4.d07.48.lexical-meaning-retrieval",
           "obj.word.n4.d07.48.written-form-production",
           "obj.word.n4.d07.48.kana-structure-retrieval",

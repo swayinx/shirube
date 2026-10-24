@@ -687,6 +687,83 @@
         "Miro el horario."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.eki.meaning.guided",
+      "itemId": "word.n5.d02.eki",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 駅 y escribe su significado.",
+      "stimulus": "駅",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.eki.meaning.isolated",
+      "itemId": "word.n5.d02.eki",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 駅.",
+      "stimulus": "駅",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.eki.meaning.context",
+      "itemId": "word.n5.d02.eki",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «駅» en esta oración.",
+      "stimulus": "駅",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.eki.form.gloss",
+      "itemId": "word.n5.d02.eki",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.eki.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "estación",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d07.eki.form.context",
+      "itemId": "word.n5.d02.eki",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.eki.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «estación» según este contexto.",
+      "stimulus": "＿＿",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1247,6 +1324,52 @@
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
+    },
+    {
+      "id": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+      "itemId": "word.n5.d02.eki",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.e antes de word.n5.d02.eki."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ki antes de word.n5.d02.eki."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d02.eki.written-form-production",
+      "itemId": "word.n5.d02.eki",
+      "unitId": "ud.n5.d02.existence-location",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 駅 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
     }
   ],
   "teachingPlan": {
@@ -1355,7 +1478,9 @@
           "obj.word.n5.d07.bansen.listening-comprehension",
           "obj.word.n5.d07.jikokuhyou.lexical-meaning-retrieval",
           "obj.word.n5.d07.jikokuhyou.written-form-production",
-          "obj.word.n5.d07.jikokuhyou.listening-comprehension"
+          "obj.word.n5.d07.jikokuhyou.listening-comprehension",
+          "obj.word.n5.d02.eki.lexical-meaning-retrieval",
+          "obj.word.n5.d02.eki.written-form-production"
         ],
         "examples": [
           {

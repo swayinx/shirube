@@ -83,18 +83,18 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d06.yomu",
+      "id": "word.n5.d09.yomu",
       "form": "読む",
       "reading": "よむ",
-      "meaning": "leer; recitar",
+      "meaning": "leer",
       "meanings": [
         "leer"
       ],
       "forms": [
         "よむ"
       ],
-      "context": "Verbo godan de lectura; la forma cortés no pasada es 読みます.",
-      "source": "JMdict:1456360 (https://www.edrdg.org/edrdg/licence.html)",
+      "context": "La palabra ya se presentó en otro contexto; esta fila conserva un objetivo propio de reconocimiento/lectura de 読, ausente del canónico anterior. No se cuenta como lema nuevo.",
+      "source": "JMdict:1559940 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -657,6 +657,215 @@
       ],
       "textRef": "text.n5.d09.reading.02",
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.nomu.meaning.guided",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 飲む y escribe su significado.",
+      "stimulus": "飲む",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.nomu.meaning.isolated",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 飲む.",
+      "stimulus": "飲む",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.nomu.meaning.context",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «飲む» en esta oración.",
+      "stimulus": "水を飲みます。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.nomu.form.gloss",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.nomu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "beber",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.nomu.form.context",
+      "itemId": "word.n5.d05.nomu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.nomu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «beber» según este contexto.",
+      "stimulus": "水を飲みます。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.yomu.meaning.guided",
+      "itemId": "word.n5.d09.yomu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 読む y escribe su significado.",
+      "stimulus": "読む",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.yomu.meaning.isolated",
+      "itemId": "word.n5.d09.yomu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 読む.",
+      "stimulus": "読む",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.yomu.meaning.context",
+      "itemId": "word.n5.d09.yomu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «読む» en esta oración.",
+      "stimulus": "本を読みます。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.yomu.form.gloss",
+      "itemId": "word.n5.d09.yomu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.yomu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "leer",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.yomu.form.context",
+      "itemId": "word.n5.d09.yomu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.yomu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «leer» según este contexto.",
+      "stimulus": "本を読みます。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.yomu.reading.guided",
+      "itemId": "word.n5.d09.yomu",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d09.yomu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «読む» en el contexto.",
+      "stimulus": "読む",
+      "acceptedAnswers": [
+        "よむ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.yomu.reading.isolated",
+      "itemId": "word.n5.d09.yomu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.yomu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «読む» en el contexto.",
+      "stimulus": "読む",
+      "acceptedAnswers": [
+        "よむ"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d09.yomu.reading.context",
+      "itemId": "word.n5.d09.yomu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d09.yomu.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «読む» en el contexto.",
+      "stimulus": "本を読みます。",
+      "evidenceRevision": 2,
+      "acceptedAnswers": [
+        "よむ"
+      ],
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1003,6 +1212,208 @@
       }
     },
     {
+      "id": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.nomu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.no.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.no antes de word.n5.d05.nomu."
+        },
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mu antes de word.n5.d05.nomu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.nomu.written-form-production",
+      "itemId": "word.n5.d05.nomu",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 飲む antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d09.yomu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.hon antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mu antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.yomu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.yomu.written-form-production",
+      "itemId": "word.n5.d09.yomu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 読む antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d09.yomu.kana-structure-retrieval",
+      "itemId": "word.n5.d09.yomu",
+      "unitId": "ud.n5.d09.te-form",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d02.hon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.hon antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.yo antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.mu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mu antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ho antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.wo antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.mi antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d09.yomu."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d09.yomu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
       "id": "obj.word.n5.d09.g2.07.kiru.lexical-meaning-retrieval",
       "itemId": "word.n5.d09.g2.07.kiru",
       "unitId": "ud.n5.d09.te-form",
@@ -1264,15 +1675,20 @@
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Reutilización contextual de una entrada canónica ya enseñada; no crea un objetivo nuevo.",
-          "Reutilización contextual de una entrada canónica ya enseñada; no crea un objetivo nuevo.",
+          "La palabra ya se presentó en otro contexto; esta fila conserva un objetivo propio de reconocimiento/lectura de 読, ausente del canónico anterior. No se cuenta como lema nuevo.",
           "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado."
         ],
         "itemIds": [
           "word.n5.d05.nomu",
-          "word.n5.d06.yomu",
+          "word.n5.d09.yomu",
           "word.n5.d09.g2.07.kiru"
         ],
         "introducedObjectiveIds": [
+          "obj.word.n5.d05.nomu.lexical-meaning-retrieval",
+          "obj.word.n5.d05.nomu.written-form-production",
+          "obj.word.n5.d09.yomu.lexical-meaning-retrieval",
+          "obj.word.n5.d09.yomu.written-form-production",
+          "obj.word.n5.d09.yomu.kana-structure-retrieval",
           "obj.word.n5.d09.g2.07.kiru.lexical-meaning-retrieval",
           "obj.word.n5.d09.g2.07.kiru.written-form-production"
         ],
@@ -1290,7 +1706,7 @@
           },
           {
             "id": "ex.word.n5.d09.yomu.1",
-            "itemId": "word.n5.d06.yomu",
+            "itemId": "word.n5.d09.yomu",
             "context": "本を読みます。",
             "note": "Leo un libro.",
             "segments": [

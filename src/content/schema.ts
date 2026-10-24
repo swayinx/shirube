@@ -1,4 +1,5 @@
 import { sameLexicalDecision, validateLexicalResolution } from './lexical-resolution';
+import { contentEntryObjectiveIds } from './entry-objectives';
 
 export type ContentStatus = 'generado' | 'validado' | 'revisado' | 'usado';
 export type ContentLevel = 'F' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
@@ -36,6 +37,7 @@ export type LexiconEntry = {
   status: ContentStatus;
   review: EditorialReview;
   reusesCanonicalItemId?: string;
+  evidenceRevision?: number;
   lexicalResolution?: LexicalResolution;
 };
 export type LexicalResolution = {
@@ -606,6 +608,8 @@ export function validateContentBatchSet(
       registerId(entry.id, file, `${path}.id`);
       for (const example of Array.isArray(entry.examples) ? entry.examples : []) registerId(example?.id, file, `${path}.examples[].id`);
       if (entry.id) lexEntries.set(entry.id, { file, domainId, entry, lessonOrder: lessonOrder.get(entry.lessonId) ?? -1 });
+      if (selected(file) && entry.evidenceRevision !== undefined && (!Number.isSafeInteger(entry.evidenceRevision) || entry.evidenceRevision < 1))
+        report(file, `${path}.evidenceRevision`, 'debe ser un entero positivo');
       if (['N4', 'N3', 'N2', 'N1'].includes(String(batch.level)) && selected(file)) {
         const resolution = entry.lexicalResolution;
         const resolutionIssue = validateLexicalResolution(resolution, entry.lemma, entry.reading, catalog.lexicalCandidates ?? []);
@@ -702,24 +706,17 @@ export function validateContentBatchSet(
       else if (!(canonical.form === entry.lemma || canonical.forms?.includes(entry.lemma)) || !(canonical.reading === entry.reading || canonical.readings?.includes(entry.reading))) {
         report(file, `entries.${entry.id}.reusesCanonicalItemId`, 'la forma y lectura deben coincidir exactamente con el ítem canónico; el generador no debe crear objetivos nuevos para esta entrada');
       }
-      else if (['N4', 'N3', 'N2', 'N1'].includes(String(lexByDomain.get(domainId)?.batch.level))) {
+      else {
         const canonicalResolution = canonicalEntry?.lexicalResolution;
-        if (!sameLexicalDecision(entry.lexicalResolution, canonicalResolution)) {
+        if (['N4', 'N3', 'N2', 'N1'].includes(String(lexByDomain.get(domainId)?.batch.level)) && !sameLexicalDecision(entry.lexicalResolution, canonicalResolution)) {
           report(file, `entries.${entry.id}.reusesCanonicalItemId`, `sentido/decisión incompatible o no documentada frente a ${entry.reusesCanonicalItemId}; use una fila propia si cambia el sentido`);
         }
         const canonicalObjectives = [...new Map((catalog.canonicalObjectives ?? [])
           .filter(objective => objective.itemId === entry.reusesCanonicalItemId)
           .map(objective => [objective.id, objective])).values()];
-        const dimensions = canonicalObjectives.map(({ dimension, modality }) => `${dimension ?? ''}:${modality}`).sort();
-        const required = [
-          'lexical-meaning-retrieval:reading',
-          'written-form-production:written-production',
-          ...(entry.kanji.some(value => value.role === 'recognition') && entry.lemma !== entry.reading ? ['kana-structure-retrieval:reading'] : []),
-          ...(entry.listeningMode !== 'resource-only' && [...(entry.audioRef ? [entry.audioRef] : []), ...(entry.examples ?? []).flatMap(example => example.audioRef ? [example.audioRef] : [])].length ? ['listening-comprehension:listening'] : []),
-        ].sort();
-        if (JSON.stringify(dimensions) !== JSON.stringify(required)) {
-          report(file, `entries.${entry.id}.reusesCanonicalItemId`, `objetivos/modalidades requeridos no coinciden con el canónico ${entry.reusesCanonicalItemId}; quite reusesCanonicalItemId y use una fila propia.`);
-        }
+        const hasListening=entry.listeningMode !== 'resource-only' && !!(entry.audioRef || entry.examples?.some(example => example.audioRef));
+        try { contentEntryObjectiveIds(entry,hasListening,canonicalObjectives); }
+        catch(error) { report(file, `entries.${entry.id}.reusesCanonicalItemId`, (error as Error).message); }
       }
     }
   }

@@ -28,17 +28,19 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "word.n5.d04.yasui",
+      "id": "word.n5.d05.yasui",
       "form": "安い",
       "reading": "やすい",
-      "meaning": "barato",
+      "meaning": "barato; de precio bajo",
       "meanings": [
-        "barato"
+        "barato",
+        "económico",
+        "de precio bajo"
       ],
       "forms": [
         "やすい"
       ],
-      "context": "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
+      "context": "La palabra ya se presentó en otro contexto; esta fila conserva un objetivo propio de reconocimiento/lectura de 安, ausente del canónico anterior. No se cuenta como lema nuevo.",
       "source": "JMdict:1153670 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -930,6 +932,270 @@
         "うどん cuesta trescientos yenes."
       ],
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasui.meaning.guided",
+      "itemId": "word.n5.d05.yasui",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 安い y escribe su significado.",
+      "stimulus": "安い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasui.meaning.isolated",
+      "itemId": "word.n5.d05.yasui",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 安い.",
+      "stimulus": "安い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasui.meaning.context",
+      "itemId": "word.n5.d05.yasui",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «安い» en esta oración.",
+      "stimulus": "安い",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasui.form.gloss",
+      "itemId": "word.n5.d05.yasui",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.yasui.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "barato; de precio bajo",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasui.form.context",
+      "itemId": "word.n5.d05.yasui",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.yasui.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «barato; de precio bajo» según este contexto.",
+      "stimulus": "＿＿",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasui.reading.guided",
+      "itemId": "word.n5.d05.yasui",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d05.yasui.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «安い» en el contexto.",
+      "stimulus": "安い",
+      "acceptedAnswers": [
+        "やすい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasui.reading.isolated",
+      "itemId": "word.n5.d05.yasui",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.yasui.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «安い» en el contexto.",
+      "stimulus": "安い",
+      "acceptedAnswers": [
+        "やすい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.yasui.reading.context",
+      "itemId": "word.n5.d05.yasui",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d05.yasui.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «安い» en el contexto.",
+      "stimulus": "安い",
+      "evidenceRevision": 2,
+      "acceptedAnswers": [
+        "やすい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.takai.meaning.guided",
+      "itemId": "word.n5.d04.takai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d04.takai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 高い y escribe su significado.",
+      "stimulus": "高い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.takai.meaning.isolated",
+      "itemId": "word.n5.d04.takai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.takai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 高い.",
+      "stimulus": "高い",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.takai.meaning.context",
+      "itemId": "word.n5.d04.takai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.takai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «高い» en esta oración.",
+      "stimulus": "高い",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.takai.form.gloss",
+      "itemId": "word.n5.d04.takai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.takai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "caro; de precio alto",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.takai.form.context",
+      "itemId": "word.n5.d04.takai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.takai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «caro; de precio alto» según este contexto.",
+      "stimulus": "＿＿",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.takai.reading.guided",
+      "itemId": "word.n5.d04.takai",
+      "kind": "short-answer",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d04.takai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «高い» en el contexto.",
+      "stimulus": "高い",
+      "acceptedAnswers": [
+        "たかい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.takai.reading.isolated",
+      "itemId": "word.n5.d04.takai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.takai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «高い» en el contexto.",
+      "stimulus": "高い",
+      "acceptedAnswers": [
+        "たかい"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d05.takai.reading.context",
+      "itemId": "word.n5.d04.takai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d04.takai.kana-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la lectura de diccionario de «高い» en el contexto.",
+      "stimulus": "高い",
+      "evidenceRevision": 2,
+      "acceptedAnswers": [
+        "たかい"
+      ],
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
@@ -1003,6 +1269,198 @@
       "review": {
         "status": "draft",
         "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+      "itemId": "word.n5.d05.yasui",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d05.yasui."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d05.yasui."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d05.yasui."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.yasui.written-form-production",
+      "itemId": "word.n5.d05.yasui",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 安い antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d05.yasui.kana-structure-retrieval",
+      "itemId": "word.n5.d05.yasui",
+      "unitId": "ud.n5.d05.food-shopping-transaction",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ya antes de word.n5.d05.yasui."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de word.n5.d05.yasui."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d05.yasui."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.takai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d04.takai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d04.takai."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d04.takai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.takai."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.mise.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.mise antes de word.n5.d04.takai."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d04.takai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.takai.written-form-production",
+      "itemId": "word.n5.d04.takai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d04.takai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 高い antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d04.takai.kana-structure-retrieval",
+      "itemId": "word.n5.d04.takai",
+      "unitId": "ud.n5.d04.adjectives-description",
+      "modality": "reading",
+      "dimension": "kana-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d04.takai."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de word.n5.d04.takai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d04.takai."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.mise.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.mise antes de word.n5.d04.takai."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d04.takai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo de lectura generado; reconocimiento de kanji pendiente de revisión."
       }
     },
     {
@@ -1764,13 +2222,13 @@
         "title": "Observa las palabras y sus sentidos",
         "paragraphs": [
           "Precio de un artículo; para tarifas de servicios se usa con frecuencia 料金.",
-          "Valoración de precio bajo en esta lección; 安い puede expresar otros valores en otros contextos.",
+          "La palabra ya se presentó en otro contexto; esta fila conserva un objetivo propio de reconocimiento/lectura de 安, ausente del canónico anterior. No se cuenta como lema nuevo.",
           "Valoración de precio alto en esta lección; 高い también significa “alto”.",
           "Importe de ejemplo para reconocer la escritura de precios en yenes; no requiere cálculo mental."
         ],
         "itemIds": [
           "word.n5.d05.nedan",
-          "word.n5.d04.yasui",
+          "word.n5.d05.yasui",
           "word.n5.d04.takai",
           "word.n5.d05.hyakuen"
         ],
@@ -1778,6 +2236,12 @@
           "obj.word.n5.d05.nedan.lexical-meaning-retrieval",
           "obj.word.n5.d05.nedan.written-form-production",
           "obj.word.n5.d05.nedan.listening-comprehension",
+          "obj.word.n5.d05.yasui.lexical-meaning-retrieval",
+          "obj.word.n5.d05.yasui.written-form-production",
+          "obj.word.n5.d05.yasui.kana-structure-retrieval",
+          "obj.word.n5.d04.takai.lexical-meaning-retrieval",
+          "obj.word.n5.d04.takai.written-form-production",
+          "obj.word.n5.d04.takai.kana-structure-retrieval",
           "obj.word.n5.d05.hyakuen.lexical-meaning-retrieval",
           "obj.word.n5.d05.hyakuen.written-form-production",
           "obj.word.n5.d05.hyakuen.kana-structure-retrieval",
@@ -1795,7 +2259,7 @@
           },
           {
             "id": "ex.word.n5.d05.yasui.1",
-            "itemId": "word.n5.d04.yasui",
+            "itemId": "word.n5.d05.yasui",
             "context": "安い",
             "note": "barato; de precio bajo",
             "segments": [

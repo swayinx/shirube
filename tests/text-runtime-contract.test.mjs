@@ -47,4 +47,11 @@ describe('text runtime teaching and voice contracts', () => {
     const passages = [{ id: 'text.planned', turns: [{ audioRef: 'audio.planned', voiceId: '2' }, { audioRef: 'audio.other', voiceId: '13' }] }];
     expect(textVoiceIssues(passages, ['2', '13'])).toEqual([]);
   });
+
+  it('does not treat an accepted spelling variant as a displayed introduction', () => {
+    const providers=buildTextCharacterProviders(['lesson.intro'],new Map([['lesson.intro',payload(
+      [{id:'obj.word.read',itemId:'word.known',modality:'reading'}],
+      [{id:'word.known',form:'あ',reading:'あ',forms:['揺']}],[{introducedObjectiveIds:['obj.word.read']}])]]));
+    expect(missingPresentedCharacters({body:'揺。'},0,providers)).toEqual(['揺']);
+  });
 });
