@@ -211,3 +211,11 @@ editable es la tarea curricular del JSON dueño, no una copia de pregunta en UI.
 Check nominal/repasos/builds y cuatro respuestas de repaso Chromium comprobaron
 la corrección. [Evidencia/límites](../plan-curso-final/lote-n5-nominal.md).
 No cambia datos persistidos ni programa memoria espaciada.
+
+## C03 — contrato de memoria en implementación (2026-10-24)
+
+Se fija `ts-fsrs` 5.4.2 (MIT) y el modelo FSRS-6 por separado. `memory-policy.json` conserva los 21 parámetros predeterminados de esa versión, pasos y retención objetivo; se desactiva fuzz para replay determinista. Son parámetros de programación, no confianza inferida del usuario. Acierto independiente observado → Good; fallo/omisión independientes → Again. Hard/Easy no se infieren de velocidad, respuesta o confianza. [Fuente primaria fijada](https://github.com/open-spaced-repetition/ts-fsrs/tree/v5.4.2/packages/fsrs).
+
+El adaptador puro proyectará por objetivo/modalidad/dimensión a partir de eventos reales válidos y vigentes, deduplicados por ID, ordenados por fecha/ID sin cambiar el historial. La primera tarjeta nace en el primer intento observado, nunca en una exposición legacy sin fecha. Estado adicional versionado y reconstruible: Session v1 sigue siendo la fuente de intentos; no se sustituyen eventos por snapshots. Root integrará elegibilidad, vencimientos y límites de reloj, y comprobará perfiles/backup y rendimiento. Todavía no es scheduler integrado ni C03 cerrada.
+
+La inspección C03 identifica un chunk de enseñanza de 1.402,14 kB gzip al importar el catálogo fuente desde UI y una importación estática/dinámica duplicada del índice de payloads. Se corregirán cargas focales preservando el catálogo compacto completo, IDs y cursores; no se elevarán los límites A13.
