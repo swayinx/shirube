@@ -28,6 +28,7 @@ const CourseRouteView=lazy(()=>import('./course-route'));
 const StudyIntroduction=lazy(()=>import('./study-introduction'));
 import {courseLocation} from '../src/course/location';
 import {levelLabel} from '../src/course/labels';
+import {practiceRound} from '../src/course/practice-round';
 import { teachingIndexForLesson as teachingForLesson } from '../src/course/teaching-index';
 import type { TeachingPlan } from '../src/course/teaching';
 
@@ -45,6 +46,7 @@ export default function BeginnerApp() {
   const [fontSize,setFontSize]=useState(readUiFontSize);
   const [storageWarning,setStorageWarning]=useState('');
   const lesson=activeLesson(session);
+  const practiceWindow=practiceRound(session.taskIndex,lesson.tasks.length,lesson.reference);
   const locationInCourse=courseLocation(session);
   const stageLabel=`${locationInCourse.band?levelLabel(locationInCourse.band):'Curso'} → ${locationInCourse.unit?.title??lesson.title}`;
   const task=lesson.tasks[session.taskIndex];
@@ -165,7 +167,7 @@ export default function BeginnerApp() {
 
           {page==='estudio'&&!studyBlocked&&session.phase==='practice'&&<>
             <Title label={`${lesson.reference} · ${lesson.review?'REPASA':'PRACTICA'}`} title={session.feedback?'Tu resultado.':task.kind==='meaning'?'¿Qué significa esta palabra?':writing?'Del significado a la palabra.':item.meaning?'Lee esta palabra.':'Reconoce este signo.'}><a className="text-link" href="#inicio"><ArrowLeft size={16}/>Pausar</a></Title>
-            <div className="beginner-task-progress"><span>{lesson.title}</span><span>Pregunta {session.taskIndex+1} de {lesson.tasks.length}</span><progress aria-label="Avance de preguntas en este tramo" value={session.taskIndex} max={lesson.tasks.length}/></div>
+            <div className="beginner-task-progress"><span>{lesson.title}</span><span>Ronda {practiceWindow.number} de {practiceWindow.count} · Pregunta {practiceWindow.position} de {practiceWindow.size}</span><progress aria-label="Avance de preguntas en esta ronda" value={practiceWindow.position-1} max={practiceWindow.size}/></div>
             <Suspense fallback={<p role="status">Abriendo la práctica…</p>}><BeginnerPractice key={`${lesson.id}:${task.id}:${session.round}`} session={session} lesson={lesson} task={task} access={courseAccess.access} ready={!storage.loading&&!storage.blocked} setSession={setSession} onAdvance={advance}/></Suspense>
           </>}
 

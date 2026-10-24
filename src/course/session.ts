@@ -75,7 +75,7 @@ export function objectiveIdForAttempt(attempt:Pick<Attempt,'lessonId'|'taskId'|'
 export function evaluatedAttempts(session:Pick<Session,'attempts'>):EvaluatedSessionAttempt[] {
   const evaluated:EvaluatedSessionAttempt[]=[];
   for(const [index,attempt] of session.attempts.entries()) {
-    if(objectiveIdForAttempt(attempt))evaluated.push({attempt,index,outcome:meaningTargetMismatch(attempt)?'redirected':attempt.outcome});
+    if(objectiveIdForAttempt(attempt))evaluated.push({attempt,index,outcome:attempt.kind==='open-response'&&!isResponseOutcomeAllowed(attempt.kind,attempt.outcome)?'submitted-for-review':meaningTargetMismatch(attempt)?'redirected':attempt.outcome});
   }
   return evaluated;
 }
@@ -136,9 +136,10 @@ export function openLesson(s:Session,lessonId:string,options:{taskIndex?:number;
     pausedActivities=[...pausedActivities,{lessonId:lessons[s.lessonIndex].id,phase,taskIndex,answer,...(pendingLatin?{pendingLatin}:{}),helpUsed,correctionUsed,feedback,round,...(introStepId?{introStepId}:{}),...(viewedTeachingStepIds?{viewedTeachingStepIds}:{} ),...(reviewTaskIds?{reviewTaskIds:[...reviewTaskIds]}:{})}];
   }
   const round=Math.max(s.round,...s.attempts.map(attempt=>attempt.round),...saved.map(checkpoint=>checkpoint.round))+1;
-  return target
+  const opened:Session=target
     ? {...s,started:true,lessonIndex,phase:target.phase,taskIndex:target.taskIndex,answer:target.answer,pendingLatin:target.pendingLatin,helpUsed:target.helpUsed,correctionUsed:target.correctionUsed,feedback:target.feedback,round:target.round,introStepId:target.introStepId,viewedTeachingStepIds:target.viewedTeachingStepIds,reviewTaskIds:target.reviewTaskIds,pausedActivities}
     : {...s,started:true,lessonIndex,phase:'intro',taskIndex,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null,round,introStepId:undefined,viewedTeachingStepIds:undefined,reviewTaskIds:options.reviewTaskIds?[...options.reviewTaskIds]:undefined,pausedActivities};
+  return projectOpenResponseFeedback(opened);
 }
 /** Confirma el paso mostrado; navegar una explicación no es responder una tarea. */
 export function advanceTeaching(s:Session,verifiedPlan?:TeachingCursorPlan):Session {
@@ -189,6 +190,13 @@ export function evaluateAttempt(attempt:Attempt) {
   const mismatch=meaningTargetMismatch(attempt);
   const outcome=attempt.kind==='open-response'&&!isResponseOutcomeAllowed(attempt.kind,attempt.outcome)?'submitted-for-review':attempt.outcome;
   return {...attempt,...(mismatch?{outcome:'redirected' as const,diagnosis:'target-mismatch' as const,recognizedKind:'meaning' as const}:{}),...(outcome!==attempt.outcome?{outcome}:{}),reclassified:mismatch};
+}
+function projectOpenResponseFeedback(session:Session):Session {
+  if(session.feedback===null)return session;
+  const attempt=activeAttempt(session);
+  if(attempt?.kind!=='open-response')return session;
+  const feedback=evaluateAttempt(attempt).outcome;
+  return feedback===session.feedback?session:{...session,feedback};
 }
 export function recordAnswer(s:Session,omitted=false,itemOverride?:Item,taskOverride?:Task):Session {
   if(s.phase!=='practice'||s.feedback)return s;
@@ -345,11 +353,7 @@ export function decodeSession(value: unknown): Session {
       pausedIds.add(checkpoint.lessonId);
     }
   }
-  let session=s as Session;
-  if(session.feedback!==null&&activeTask.kind==='open-response') {
-    const feedback=evaluateAttempt(activeAttempt(session)!).outcome;
-    if(feedback!==session.feedback)session={...session,feedback};
-  }
+  const session=projectOpenResponseFeedback(s as Session);
   registerAttemptRoot(session.attempts);
   return session;
 }

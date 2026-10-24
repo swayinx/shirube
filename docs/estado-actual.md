@@ -8,7 +8,7 @@
 
 Coordinador T3 `mcp:6bac7807-f705-4e5f-b2a7-b532529035ca`, Sol 6.1 high/default. `get_goal` confirmó estado exacto `active` e identificador nativo `01a16bfa-6d7b-77a0-a671-f6dd314be3a3` (campo `threadId`; la herramienta no devuelve `goalId` separado). Relevo registrado en la cola; el goal anterior se conserva pausado como antecedente.
 
-En ejecución **C02/C04**: recuperar selectivamente el patch parcial de abiertas y revisar AUTH candidato `4f07256` contra la configuración actual. C00/C01 cerradas y candidatos/rutas conservados. No repetir preparación Cloudflare/GitHub ni los audios ya integrados. [Encargo](plan-maestro/encargo-sol-6-1.md).
+En ejecución **C02/C04**: AUTH/API D1 y Static Assets implementados y comprobados localmente; abiertas históricas sin nota, compuerta auditiva y rondas D14 integradas/verificadas. C02 sigue con resolución léxica/aliases, proveedores de textos, densidad y cobertura. C04 espera migración/despliegue y C15 remoto. C00/C01 cerradas; no repetir preparación Cloudflare/GitHub ni los audios integrados. [Encargo](plan-maestro/encargo-sol-6-1.md).
 
 **Gasto cero:** Workers/D1 y Zero Trust Free. R2 retirado y renovación cancelada; no reactivarlo. Medios mediante Static Assets autenticados; rechazar operaciones al agotar cuota Free. La alerta de US$0,01 no impide cargos. [Contrato y evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
 
