@@ -10,7 +10,10 @@
     "states": "states",
     "metadata": "metadata",
     "sources": "sources",
-    "imports": "imports"
+    "imports": "imports",
+    "syncBindings": "sync-bindings",
+    "syncEvents": "sync-events",
+    "syncOutbox": "sync-outbox"
   },
   "keys": {
     "activeProfile": "active-profile"
@@ -18,7 +21,10 @@
   "maxProfiles": 5,
   "defaultProfileName": "Mi perfil",
   "restoredProfileSuffix": " (restaurado)",
-  "nameLength": { "min": 1, "max": 60 },
+  "nameLength": {
+    "min": 1,
+    "max": 60
+  },
   "maxSessionBytes": 33554432,
   "maxBackupBytes": 67108864,
   "maxRecoveryBytes": 67108864,
@@ -26,11 +32,18 @@
     "legacyLocalStorage": "legacy-local-storage",
     "pilotIndexedDb": "pilot-indexeddb"
   },
-  "sourceStatuses": ["migrated", "invalid-pending", "pending-correspondence", "absent", "unavailable"],
+  "sourceStatuses": [
+    "migrated",
+    "invalid-pending",
+    "pending-correspondence",
+    "absent",
+    "unavailable"
+  ],
   "legacy": {
     "localStorageKey": "shirube.ui.beginner.v1",
     "pilotDatabase": "shirube-local-p1",
     "pilotStore": "state",
     "pilotKey": "pilot"
-  }
+  },
+  "databaseVersion": 2
 }

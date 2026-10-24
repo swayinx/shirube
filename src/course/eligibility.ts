@@ -66,7 +66,7 @@ function indexLearningFacts(session: Session, attempts: EvaluatedSessionAttempt[
   const routeAttemptsByObjective = consumer === 'route' ? new Map<string, EvaluatedSessionAttempt[]>() : undefined;
   const reviewAttemptsByObjective = consumer === 'reviews' ? new Map<string, ReviewEvaluationAttempt[]>() : undefined;
   const memoryEvents=consumer==='reviews'?[] as MemoryRatingEvent[]:undefined;
-  const firstMemoryAttempt=new Map<string,Map<Task,Map<number,{evaluated:EvaluatedSessionAttempt;objective:Objective}>>>();
+  const firstMemoryAttempt=new Map<string,Map<Task,Map<number|string,{evaluated:EvaluatedSessionAttempt;objective:Objective}>>>();
   const addAttempt = <T,>(index: Map<string, T[]>, objectiveId: string, value: T) => {
     const current = index.get(objectiveId);
     if (current) current.push(value);
@@ -86,9 +86,10 @@ function indexLearningFacts(session: Session, attempts: EvaluatedSessionAttempt[
       if(!lessonAttempts)firstMemoryAttempt.set(attempt.lessonId,lessonAttempts=new Map());
       let rounds=lessonAttempts.get(task);
       if(!rounds)lessonAttempts.set(task,rounds=new Map());
-      const previous=rounds.get(attempt.round)?.evaluated.attempt;
+      const opportunity=attempt.opportunityId??attempt.round;
+      const previous=rounds.get(opportunity)?.evaluated.attempt;
       const earlier=!previous||(attempt.at===previous.at?attempt.id<previous.id:Date.parse(attempt.at)<Date.parse(previous.at));
-      if(earlier)rounds.set(attempt.round,{evaluated,objective});
+      if(earlier)rounds.set(opportunity,{evaluated,objective});
     }
     if (reviewAttemptsByObjective && attempt.outcome !== 'submitted-for-review') {
       addAttempt(reviewAttemptsByObjective, objective.id, { attempt, index: evaluated.index, outcome, independentSuccess: outcome === 'correct' && independent(attempt) });
@@ -118,6 +119,12 @@ export function learningFacts(session: Session): LearningFacts {
 /** Fresh per projection: callers may mutate sessions or catalog data between synchronous calls. */
 export function createCourseEvaluationContext(session: Session, consumer?: EvaluationConsumer): CourseEvaluationContext {
   const attempts = evaluatedAttempts(session);
+  if(session.syncAttemptOrder){
+    const order=new Map(session.syncAttemptOrder.map((id,index)=>[id,index]));
+    attempts.sort((a,b)=>(order.get(a.attempt.id)??Infinity)-(order.get(b.attempt.id)??Infinity)||a.index-b.index);
+    // These are fresh evaluation wrappers; raw attempt positions stay untouched.
+    attempts.forEach((entry,index)=>{entry.index=index;});
+  }
   return {
     ...indexLearningFacts(session, attempts, consumer),
     evaluatedAttempts: attempts,

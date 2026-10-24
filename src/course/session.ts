@@ -6,15 +6,15 @@ import type { TeachingStep } from './teaching';
 import type { TeachingIndexStep } from './teaching-index';
 export { catalogVersion };
 export type { PendingLatinBuffer };
-export type Attempt = {id:string;at:string;lessonId:string;taskId:string;itemId:string;objectiveId?:string;kind:Task['kind'];mode:Task['mode'];answer:string;outcome:'correct'|'wrong'|'omitted'|'redirected'|'submitted-for-review';assisted:boolean;correction:boolean;round:number;diagnosis?:'near-form'|'target-mismatch';recognizedKind?:Task['kind'];evaluationVersion?:string;evidenceRevision?:number};
+export type Attempt = {id:string;at:string;lessonId:string;taskId:string;itemId:string;objectiveId?:string;kind:Task['kind'];mode:Task['mode'];answer:string;outcome:'correct'|'wrong'|'omitted'|'redirected'|'submitted-for-review';assisted:boolean;correction:boolean;round:number;diagnosis?:'near-form'|'target-mismatch';recognizedKind?:Task['kind'];evaluationVersion?:string;evidenceRevision?:number;opportunityId?:string};
 export const evidenceRevisionOf = (source: { evidenceRevision?: number }) => source.evidenceRevision ?? 1;
 export const evidenceRevisionMatches = (attempt: Pick<Attempt, 'evidenceRevision'>, task: Pick<Task, 'evidenceRevision'>) =>
   evidenceRevisionOf(attempt) === evidenceRevisionOf(task);
 type TeachingCursor = {introStepId?:string;viewedTeachingStepIds?:string[];teachingRevisionPending?:true;phase?:'intro'|'practice'|'complete'};
-type ReviewCursor = {reviewTaskIds?:string[]};
+type ReviewCursor = {reviewTaskIds?:string[];activityId?:string;activeAttemptId?:string};
 export type Presentation = { id:string;at:string;lessonId:string;objectiveIds:string[];source:'lesson-introduction';teachingStepIds?:string[] };
 export type ActivityCheckpoint = TeachingCursor & ReviewCursor & {lessonId:string;phase:'intro'|'practice';taskIndex:number;answer:string;pendingLatin?:PendingLatinBuffer;helpUsed:boolean;correctionUsed:boolean;feedback:Attempt['outcome']|null;round:number};
-export type Session = TeachingCursor & ReviewCursor & {version:1;started:boolean;lessonIndex:number;phase:'intro'|'practice'|'complete';taskIndex:number;answer:string;pendingLatin?:PendingLatinBuffer;helpUsed:boolean;correctionUsed:boolean;feedback:Attempt['outcome']|null;completed:string[];attempts:Attempt[];round:number;presentations?:Presentation[];pausedActivities?:ActivityCheckpoint[]};
+export type Session = TeachingCursor & ReviewCursor & {version:1;started:boolean;lessonIndex:number;phase:'intro'|'practice'|'complete';taskIndex:number;answer:string;pendingLatin?:PendingLatinBuffer;helpUsed:boolean;correctionUsed:boolean;feedback:Attempt['outcome']|null;completed:string[];attempts:Attempt[];round:number;presentations?:Presentation[];pausedActivities?:ActivityCheckpoint[];syncAttemptOrder?:string[]};
 type TeachingCursorPlan = { steps: Array<Pick<TeachingStep, 'id'|'introducedObjectiveIds'> | TeachingIndexStep> };
 export type EvaluatedSessionAttempt = { attempt:Attempt;index:number;outcome:Attempt['outcome'] };
 type AttemptVersion={length:number;parent?:AttemptVersion};
@@ -98,10 +98,11 @@ export function activeLesson(s:Pick<Session,'lessonIndex'|'reviewTaskIds'>) {
 /** El último evento global puede pertenecer a otra actividad pausada. */
 export function activeAttempt(s:Session):Attempt|undefined {
   const lesson=activeLesson(s);
+  if(s.activeAttemptId)return s.attempts.find(event=>event.id===s.activeAttemptId);
   let attempt:Attempt|undefined;
   for(let i=s.attempts.length-1;i>=0;i--) {
     const event=s.attempts[i];
-    if(event.lessonId===lesson.id&&event.round===s.round){attempt=event;break;}
+    if(event.lessonId===lesson.id&&event.round===s.round&&(!s.activityId||event.opportunityId===s.activityId)){attempt=event;break;}
   }
   return attempt?.taskId===lesson.tasks[s.taskIndex].id?attempt:undefined;
 }
@@ -139,13 +140,15 @@ export function openLesson(s:Session,lessonId:string,options:{taskIndex?:number;
   const target=savedTarget&&migrateTeachingCursor(lessonId,savedTarget);
   let pausedActivities=saved.filter(checkpoint=>checkpoint.lessonId!==lessonId&&checkpoint.lessonId!==lessons[s.lessonIndex].id);
   if(s.started&&s.phase!=='complete') {
-    const {phase,taskIndex,answer,pendingLatin,helpUsed,correctionUsed,feedback,round,introStepId,viewedTeachingStepIds,teachingRevisionPending,reviewTaskIds}=s;
-    pausedActivities=[...pausedActivities,{lessonId:lessons[s.lessonIndex].id,phase,taskIndex,answer,...(pendingLatin?{pendingLatin}:{}),helpUsed,correctionUsed,feedback,round,...(introStepId?{introStepId}:{}),...(viewedTeachingStepIds?{viewedTeachingStepIds}:{}),...(teachingRevisionPending?{teachingRevisionPending}:{}),...(reviewTaskIds?{reviewTaskIds:[...reviewTaskIds]}:{})}];
+    const {phase,taskIndex,answer,pendingLatin,helpUsed,correctionUsed,feedback,round,introStepId,viewedTeachingStepIds,teachingRevisionPending,reviewTaskIds,activityId,activeAttemptId}=s;
+    pausedActivities=[...pausedActivities,{lessonId:lessons[s.lessonIndex].id,phase,taskIndex,answer,...(pendingLatin?{pendingLatin}:{}),helpUsed,correctionUsed,feedback,round,...(introStepId?{introStepId}:{}),...(viewedTeachingStepIds?{viewedTeachingStepIds}:{}),...(teachingRevisionPending?{teachingRevisionPending}:{}),...(reviewTaskIds?{reviewTaskIds:[...reviewTaskIds]}:{}),...(activityId?{activityId}:{}),...(activeAttemptId?{activeAttemptId}:{})}];
   }
   const round=Math.max(s.round,...s.attempts.map(attempt=>attempt.round),...saved.map(checkpoint=>checkpoint.round))+1;
   const opened:Session=target
-    ? {...s,started:true,lessonIndex,phase:target.phase,taskIndex:target.taskIndex,answer:target.answer,pendingLatin:target.pendingLatin,helpUsed:target.helpUsed,correctionUsed:target.correctionUsed,feedback:target.feedback,round:target.round,introStepId:target.introStepId,viewedTeachingStepIds:target.viewedTeachingStepIds,teachingRevisionPending:target.teachingRevisionPending,reviewTaskIds:target.reviewTaskIds,pausedActivities}
-    : {...s,started:true,lessonIndex,phase:'intro',taskIndex,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null,teachingRevisionPending:undefined,round,introStepId:undefined,viewedTeachingStepIds:undefined,reviewTaskIds:options.reviewTaskIds?[...options.reviewTaskIds]:undefined,pausedActivities};
+    ? {...s,started:true,lessonIndex,phase:target.phase,taskIndex:target.taskIndex,answer:target.answer,pendingLatin:target.pendingLatin,helpUsed:target.helpUsed,correctionUsed:target.correctionUsed,feedback:target.feedback,round:target.round,introStepId:target.introStepId,viewedTeachingStepIds:target.viewedTeachingStepIds,teachingRevisionPending:target.teachingRevisionPending,reviewTaskIds:target.reviewTaskIds,activityId:target.activityId,activeAttemptId:target.activeAttemptId,pausedActivities}
+    : {...s,started:true,lessonIndex,phase:'intro',taskIndex,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null,teachingRevisionPending:undefined,round,introStepId:undefined,viewedTeachingStepIds:undefined,reviewTaskIds:options.reviewTaskIds?[...options.reviewTaskIds]:undefined,pausedActivities,activityId:crypto.randomUUID()};
+  if (!target?.activeAttemptId)delete opened.activeAttemptId;
+  if (!opened.activityId)delete opened.activityId;
   if (!opened.teachingRevisionPending) delete opened.teachingRevisionPending;
   return projectOpenResponseFeedback(opened);
 }
@@ -171,7 +174,8 @@ export function beginLessonPractice(s:Session,verifiedPlan?:TeachingCursorPlan):
   // Sin cursor se conserva el contrato anterior de introducción completa en una pantalla.
   const objectiveIds=teachingCursor&&plan?[...new Set(plan.steps.filter(step=>teachingStepIds.includes(step.id)).flatMap(step=>step.introducedObjectiveIds))]:lesson.introducedObjectiveIds;
   const presentations=lesson.review?s.presentations??[]:[...(s.presentations??[]),{id:crypto.randomUUID(),at:new Date().toISOString(),lessonId:lesson.id,objectiveIds:[...objectiveIds],source:'lesson-introduction' as const,...(teachingCursor?{teachingStepIds}: {})}];
-  const next={...s,started:true,phase:'practice' as const,presentations};
+  const next={...s,started:true,phase:'practice' as const,presentations,activityId:s.activityId??crypto.randomUUID()};
+  delete next.activeAttemptId;
   delete next.teachingRevisionPending;
   return next;
 }
@@ -217,13 +221,14 @@ export function recordAnswer(s:Session,omitted=false,itemOverride?:Item,taskOver
   const mismatch=!omitted&&q.kind==='reading'&&!correct&&matchesMeaning(item,s.answer);
   const outcome=omitted?'omitted':q.kind==='open-response'?'submitted-for-review':correct?'correct':mismatch?'redirected':'wrong';
   if(!omitted&&!s.answer.trim())return s;
-  const attempt:Attempt={id:crypto.randomUUID(),at:new Date().toISOString(),lessonId:lesson.id,taskId:q.id,itemId:q.itemId,objectiveId:q.objectiveId,kind:q.kind,mode:q.mode,answer:s.answer,outcome,assisted:q.mode==='guided'||s.helpUsed||s.correctionUsed,correction:s.correctionUsed,round:s.round,...(q.kind==='open-response'?{}:{evaluationVersion:q.kind==='short-answer'?'declared-answer-v1':'typed-target-v2'}),...(q.evidenceRevision!==undefined?{evidenceRevision:q.evidenceRevision}:{}),...(mismatch?{diagnosis:'target-mismatch' as const,recognizedKind:'meaning' as const}:!omitted&&outcome==='wrong'&&isNearForm(s.answer,expected,q.kind)?{diagnosis:'near-form' as const}:{})};
-  return {...s,feedback:outcome,attempts:appendAttempt(s.attempts,attempt)};
+  const attempt:Attempt={id:crypto.randomUUID(),at:new Date().toISOString(),lessonId:lesson.id,taskId:q.id,itemId:q.itemId,objectiveId:q.objectiveId,kind:q.kind,mode:q.mode,answer:s.answer,outcome,assisted:q.mode==='guided'||s.helpUsed||s.correctionUsed,correction:s.correctionUsed,round:s.round,...(s.activityId?{opportunityId:s.activityId}:{}),...(q.kind==='open-response'?{}:{evaluationVersion:q.kind==='short-answer'?'declared-answer-v1':'typed-target-v2'}),...(q.evidenceRevision!==undefined?{evidenceRevision:q.evidenceRevision}:{}),...(mismatch?{diagnosis:'target-mismatch' as const,recognizedKind:'meaning' as const}:!omitted&&outcome==='wrong'&&isNearForm(s.answer,expected,q.kind)?{diagnosis:'near-form' as const}:{})};
+  return {...s,feedback:outcome,activeAttemptId:attempt.id,attempts:appendAttempt(s.attempts,attempt)};
 }
 export function nextTask(s:Session):Session {
   if(!s.feedback)return s;
   const lesson=activeLesson(s);
   const base={...s,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null};
+  delete base.activeAttemptId;
   if(s.taskIndex+1<lesson.tasks.length)return {...base,taskIndex:s.taskIndex+1};
   const fullBank=lesson.tasks.length===lessons[s.lessonIndex].tasks.length;
   return {...base,phase:'complete',completed:fullBank?[...new Set([...s.completed,lesson.id])]:s.completed};
@@ -236,6 +241,8 @@ export function nextLesson(s:Session):Session {
   const nextIndex=nextId?lessonIndexById.get(nextId)??-1:s.lessonIndex;
   const next:Session={...s,lessonIndex:nextIndex>=0?nextIndex:s.lessonIndex,phase:'intro',taskIndex:0,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null,round:nextId?s.round:s.round+1,introStepId:undefined,viewedTeachingStepIds:undefined,reviewTaskIds:undefined};
   delete next.teachingRevisionPending;
+  delete next.activeAttemptId;
+  next.activityId=crypto.randomUUID();
   return next;
 }
 export const independent = (attempt:Attempt) => attempt.kind!=='open-response'&&attempt.mode!=='guided'&&!attempt.assisted&&!attempt.correction;
@@ -282,6 +289,7 @@ export function decodeSession(value: unknown): Session {
     throw new TypeError('Invalid demo state');
   }
 
+  if ([s.activityId,s.activeAttemptId].some(id=>id!==undefined&&(typeof id!=='string'||!id))) throw new TypeError('Invalid activity identity');
   let pendingMode: 'latin' | 'hiragana' | 'katakana';
   try {
     validateTaskContract(activeTask);
@@ -309,6 +317,7 @@ export function decodeSession(value: unknown): Session {
         (event.outcome === 'submitted-for-review' && event.answer.trim().length === 0) ||
         typeof event.assisted !== 'boolean' || typeof event.correction !== 'boolean' ||
         !Number.isInteger(event.round) || (event.round as number) < 0 ||
+        (event.opportunityId !== undefined && (typeof event.opportunityId !== 'string' || !event.opportunityId)) ||
         (event.diagnosis !== undefined && event.diagnosis !== 'near-form' && event.diagnosis !== 'target-mismatch') ||
         (event.recognizedKind !== undefined && !taskKinds.includes(event.recognizedKind as Task['kind'])) ||
         (event.evaluationVersion !== undefined && typeof event.evaluationVersion !== 'string') ||
@@ -319,6 +328,8 @@ export function decodeSession(value: unknown): Session {
     }
     eventIds.add(event.id);
   }
+  if (s.activeAttemptId !== undefined && !eventIds.has(s.activeAttemptId as string)) throw new TypeError('Unknown active attempt');
+  if (s.syncAttemptOrder !== undefined && (!Array.isArray(s.syncAttemptOrder) || new Set(s.syncAttemptOrder).size !== s.syncAttemptOrder.length || !s.syncAttemptOrder.every(id=>typeof id==='string'&&eventIds.has(id)))) throw new TypeError('Invalid synchronized attempt order');
   if (s.presentations !== undefined) {
     if (!Array.isArray(s.presentations)) throw new TypeError('Invalid demo state');
     const presentationIds = new Set<string>();
@@ -365,7 +376,7 @@ export function decodeSession(value: unknown): Session {
       const lessonIndex=lessonIndexById.get(checkpoint.lessonId);
       if(lessonIndex===undefined)throw new TypeError('Invalid paused activity');
       decodeSession({...s,lessonIndex,phase:checkpoint.phase,taskIndex:checkpoint.taskIndex,answer:checkpoint.answer,pendingLatin:checkpoint.pendingLatin,
-        helpUsed:checkpoint.helpUsed,correctionUsed:checkpoint.correctionUsed,feedback:checkpoint.feedback,round:checkpoint.round,introStepId:checkpoint.introStepId,viewedTeachingStepIds:checkpoint.viewedTeachingStepIds,teachingRevisionPending:checkpoint.teachingRevisionPending,reviewTaskIds:checkpoint.reviewTaskIds,pausedActivities:undefined});
+        helpUsed:checkpoint.helpUsed,correctionUsed:checkpoint.correctionUsed,feedback:checkpoint.feedback,round:checkpoint.round,introStepId:checkpoint.introStepId,viewedTeachingStepIds:checkpoint.viewedTeachingStepIds,teachingRevisionPending:checkpoint.teachingRevisionPending,reviewTaskIds:checkpoint.reviewTaskIds,activityId:checkpoint.activityId,activeAttemptId:checkpoint.activeAttemptId,pausedActivities:undefined});
       pausedIds.add(checkpoint.lessonId);
     }
   }

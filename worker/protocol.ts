@@ -15,6 +15,13 @@ const record = (value: unknown): value is Record<string, unknown> =>
 function keysExactly(value: Record<string, unknown>, keys: string[]) {
   return Object.keys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key));
 }
+function validEventDate(value: unknown, payload: unknown): value is string {
+  if (typeof value !== 'string' || !Number.isFinite(Date.parse(value))) return false;
+  if (/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/u.test(value)) return true;
+  // Explicit legacy precision is immutable too; never manufacture an import hour.
+  return record(payload) && payload.timestampSource === 'legacy-record' &&
+    record(payload.record) && payload.record.at === value;
+}
 /** JSON wire identity: object order is irrelevant; array order and all values are immutable. */
 export function canonicalJson(value: unknown, depth = 0): string {
   if (depth > limits.maxJsonDepth) throw invalid();
@@ -31,8 +38,7 @@ export function parseEventBatch(value: unknown): LearningEvent[] {
     if (!record(event) || !keysExactly(event, ['id', 'type', 'occurredAt', 'payload']) ||
         typeof event.id !== 'string' || !event.id.trim() || event.id.length > limits.maxIdLength ||
         /[\u0000-\u001f]/u.test(event.id) || typeof event.type !== 'string' || !limits.eventTypes.includes(event.type) ||
-        typeof event.occurredAt !== 'string' || !/^\d{4}-\d{2}-\d{2}T.*(?:Z|[+-]\d{2}:\d{2})$/u.test(event.occurredAt) ||
-        !Number.isFinite(Date.parse(event.occurredAt)) || !record(event.payload) ||
+        !validEventDate(event.occurredAt, event.payload) || !record(event.payload) ||
         new TextEncoder().encode(canonicalJson(event.payload)).byteLength > limits.maxPayloadBytes) throw invalid();
     return event as LearningEvent;
   });

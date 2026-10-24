@@ -22,7 +22,7 @@ const putPilot = value => new Promise((resolve, reject) => {
   r.onsuccess = () => { const db = r.result, tx = db.transaction('state', 'readwrite'); tx.objectStore('state').put(value, 'pilot'); tx.oncomplete = () => { db.close(); resolve(); }; tx.onerror = () => reject(tx.error); };
 });
 const profileCount = async store => (await store.bootstrap()).profiles.length;
-const putCorruptState = (profileId, value) => new Promise((resolve, reject) => { const r = indexedDB.open('shirube-profiles-v1', 1); r.onerror = () => reject(r.error); r.onsuccess = () => { const db = r.result, tx = db.transaction('states', 'readwrite'); tx.objectStore('states').put({ profileId, ...value }); tx.oncomplete = () => { db.close(); resolve(); }; tx.onerror = () => reject(tx.error); }; });
+const putCorruptState = (profileId, value) => new Promise((resolve, reject) => { const r = indexedDB.open('shirube-profiles-v1'); r.onerror = () => reject(r.error); r.onsuccess = () => { const db = r.result, tx = db.transaction('states', 'readwrite'); tx.objectStore('states').put({ profileId, ...value }); tx.oncomplete = () => { db.close(); resolve(); }; tx.onerror = () => reject(tx.error); }; });
 try {
   const store = await server.ssrLoadModule('/src/learning/profile-store.ts');
   const backups = await server.ssrLoadModule('/src/learning/profile-backup.ts');
