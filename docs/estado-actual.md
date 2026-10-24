@@ -17,10 +17,11 @@ C05 integra UI, caché privada, eventos, perfiles y sincronización con evidenci
 **Candidatos del relevo integrados por piezas:** reintentos C05 (`8425ce1`) y
 compactas/motivos de audio C07, con pruebas y derivados. El checkpoint original
 sigue en `output/verification/usage-limited-20261024/state.json`; los ocho
-informes ajenos se preservan sin seguimiento. F08 corregida `d80be45` y F09 `06bc149` se integran mediante adaptador común;
+informes ajenos se preservan sin seguimiento. F08 corregida `d80be45` y F09 `06bc149` integradas draft mediante adaptador común;
 35 clips F08 y 12 F09 ya comprobados, 25 F09 siguen planned. C06 tiene matriz
 de 90 casos en tres motores sin desbordes; entrada/zoom/perfiles pendientes.
-Nuevas tareas Luna max completan controles F10 y suplemento N5; máximo dos hijos,
+F10 con controles `7a44743` espera integración y hay un ajuste de etiquetas de
+respuesta F08 pendiente. Luna max produce suplemento N5 y cierra QA focal C06; máximo dos hijos,
 sin nietos. La cola conserva la siguiente acción y los límites exactos.
 
 **Gasto cero:** Workers/D1 y Zero Trust Free, R2 retirado y renovación cancelada. Static Assets autenticados; conservar privacidad al agotar cuota. Alerta US$0,01 no es tope duro. [Contrato/evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).

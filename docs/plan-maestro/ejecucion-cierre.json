@@ -418,15 +418,17 @@
         "A11",
         "A12"
       ],
-      "taskIds": [],
+      "taskIds": [
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c06-input-acceptance-r1-max-20261024"
+      ],
       "commits": [],
       "evidence": [
         "output/playwright/c06-matrix-20261024/{chromium,firefox,webkit}.json",
         "output/playwright/c06-matrix-20261024/{chromium,firefox,webkit}-study.json"
       ],
       "blocker": null,
-      "progress": "Matriz compilada de 6 vistas × 5 tamaños × 3 motores: 90 casos, sin overflow/error de carga; estudio hidratado repetido 15 casos sin fallos. Chromium/Firefox156 y WebKit26.6 locales; no dispositivo físico. Entrada/IME/tacto/zoom/perfiles aún pendientes.",
-      "nextAction": "Comprobar entrada/IME sintético, tacto, zoom y gestión de perfiles en los tres motores; corregir solo fallos concretos."
+      "progress": "Matriz compilada de 6 vistas × 5 tamaños × 3 motores: 90 casos, sin overflow/error de carga; estudio hidratado repetido 15 casos sin fallos. Chromium/Firefox156 y WebKit26.6 locales; no dispositivo físico. Entrada/IME/tacto/zoom/perfiles aún pendientes. Firefox/WebKit entrada/IME sintético y foco pasan. Chromium afectado por reemplazo de chunks del entorno; QA faltante delegada sobre artefacto congelado5192, sin fallo producto confirmado.",
+      "nextAction": "Integrar dictamen focal Luna max de entrada/zoom/perfiles; corregir solo defectos concretos, conservando matriz UI y límites físicos."
     },
     {
       "id": "C07",
@@ -480,11 +482,23 @@
         "output/verification/c07-f08-audio-check.log",
         "output/verification/c07-f09-audio-check.log",
         "output/verification/c07-audio-recording-policy-green.log",
-        "output/verification/c07-phonetic-stimulus.log"
+        "output/verification/c07-phonetic-stimulus.log",
+        "output/verification/c07-foundation-inputs.json",
+        "output/verification/c07-foundation-counts.json",
+        "output/verification/c07-foundation-disposition.json",
+        "output/verification/c07-foundation-build-ui.log",
+        "output/playwright/c07-foundation-20261024/f08-final-browser.json"
       ],
       "blocker": null,
-      "progress": "Compactas/motivos integrados 94ea5e4. F08 d80be45 y F09 06bc149 recuperados e integrándose con adaptador común; 13 unidades/lecciones, 57 tareas auditivas. Rol phonetic-stimulus evita inflar léxico y añadir prerequisitos a ejemplos previos. 35 clips F08 y 12 F09 sintetizados localmente; grabaciones no sustituibles conservan planned. Regeneración final/build pendientes. F10 8f0e7c4 recibido sin integrar; suplemento N5 activo. Se detuvo un build al detectar metadatos anteriores a fin de síntesis; regeneración secuencial final en curso, sin afirmar build de esta pieza. Engine local0.26.0 CPU vivo. F10 nueva tarea de controles y preguntas abiertas activada; no hay más de dos hijos.",
-      "nextAction": "Terminar generación/medios/prefijos/build y navegación F08/F09; integrar F10 con controles acústicos explícitos y el suplemento N5, después cobertura/portadas/muestra final."
+      "progress": "F08/F09 integrados draft: 13 lecciones/18 objetivos/57 tareas; 54 estímulos fonéticos sin inflar lemas ni prerequisitos antiguos, 13 disposiciones parciales recíprocas. 35+12 clips disponibles, 25 F09 planned. Build/typecheck/guardias y navegador real F08 pasan. C07-F08-RESP P2 de etiquetas/formato pendiente. F10 controles 7a44743 recibido; suplemento N5 activo.",
+      "nextAction": "Integrar F10 y controles TTS; adaptar formato de respuesta/etiquetas y abierta auditiva española compartidos. Integrar suplemento N5 al recibirlo; cerrar cobertura/medios/portadas/muestra F/N5.",
+      "remainingIssues": [
+        {
+          "id": "C07-F08-RESP",
+          "severity": "P2",
+          "description": "Transcripción latina etiquetada español y título de lectura en escucha; prompt específico/evaluación funcionan. Usar ja/romaji existente y presentación por contrato, junto a abiertas auditivas F10."
+        }
+      ]
     },
     {
       "id": "C08",
@@ -1498,7 +1512,7 @@
         "scripts/check-f08-source.mjs"
       ],
       "isolation": "worktree",
-      "integration": "in_progress",
+      "integration": "integrated_draft",
       "evidence": "/home/chris/.t3/worktrees/shirube/t3-4feed747/output/verification/c07-f08-complete-20261024/README.md"
     },
     {
@@ -1519,7 +1533,7 @@
       ],
       "isolation": "worktree",
       "candidateCommit": "06bc149",
-      "integration": "in_progress",
+      "integration": "integrated_draft",
       "evidence": "/home/chris/.t3/worktrees/shirube/t3-0db3bab9/output/verification/c07-f09-source-20261024/README.md"
     },
     {
@@ -1566,7 +1580,7 @@
       "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f10-controls-r2-max-20261024",
       "deliverable": "C07",
       "title": "F10 controles TTS y límites de evaluación",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "providerInstanceId": "codex",
       "options": {
@@ -1574,10 +1588,29 @@
         "serviceTier": "default"
       },
       "baseCommit": "795d77c",
-      "candidateCommit": "8f0e7c4",
+      "candidateCommit": "7a44743287d50bb80ae48378fc24a04689e47079",
       "ownership": [
         "src/course/f10-batch.json",
         "src/content/audio-references/f10.json"
+      ],
+      "isolation": "worktree",
+      "integration": "pending",
+      "evidence": "/home/chris/.t3/worktrees/shirube/t3-1346b6e1/output/verification/c07-f10-controls-20261024/README.md"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c06-input-acceptance-r1-max-20261024",
+      "deliverable": "C06",
+      "title": "Entrada/zoom/perfiles focales en artefacto congelado",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
+      "baseCommit": "0189c42",
+      "ownership": [
+        "output/verification/c06-input-acceptance-20261024/"
       ],
       "isolation": "worktree"
     }

@@ -133,6 +133,7 @@ async function main() {
   const patterns = new Map();
   for (const payload of payloads) {
     for (const item of payload.items ?? []) {
+      if (item.contentRole === 'phonetic-stimulus') continue;
       if (item.id?.startsWith('word.') || lexiconLevelById.has(item.id)) {
         if (supportEntryIds.has(item.id)) continue;
         const key = metricKey(item.form, item.reading);
@@ -181,7 +182,7 @@ async function main() {
     const modelMedia=(mediaCatalog.resources??[]).filter(media=>media.kind==='audio'&&media.itemIds?.includes(id)&&media.uses?.includes('teaching-audio'));
     const exact=modelMedia.filter(media=>[item.form,item.reading].map(clean).includes(clean(media.transcript)));
     const selected=exact.find(media=>media.status==='available'&&audioFileExists(media))??exact[0];
-    teachingModelsById.set(id,{id,category:id.startsWith('word.')?'lemmas':'foundations',level:itemLevelById.get(id)??'F',source:`src/course/${payloadIndex.payloads[payload.lessonId].path.replace(/^\.\//,'')}`,form:item.form,reading:item.reading,audioRef:selected?.id});
+    teachingModelsById.set(id,{id,category:item.contentRole !== 'phonetic-stimulus' && id.startsWith('word.')?'lemmas':'foundations',level:itemLevelById.get(id)??'F',source:`src/course/${payloadIndex.payloads[payload.lessonId].path.replace(/^\.\//,'')}`,form:item.form,reading:item.reading,audioRef:selected?.id});
   }
   const audioModelInventory = buildAudioModelInventory({
     lexiconTables, grammarTables, textTables, teachingModels:[...teachingModelsById.values()], mediaResources: mediaCatalog.resources ?? [],

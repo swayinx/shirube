@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f08.f08-6",
+  "lessonContent": {
+    "intro": "Compara きゃ (kya, き + ゃ pequeño) con きや (kiya, き + や grande), y しゃ (sha) con しや (shiya). ゃ/や cambian la secuencia; las respuestas se ocultan al recuperar. Los modelos se presentan antes de responder y se ocultan durante recuperación. La tarea pide transcripción libre por teclado, sin pistas ni opciones.",
+    "note": "Borrador parcial. Pares controlados de fragmentos; no agotan todas las combinaciones yōon ni acreditan duración acústica antes de generar e inspeccionar los recursos. Los modelos de esta muestra son TTS identificados; no constituyen pronunciación aprobada."
+  },
+  "items": [
+    {
+      "id": "pattern.f08.6.yoon-vs-sequence",
+      "type": "pattern",
+      "form": "Yōon frente a secuencia de kana grandes",
+      "reading": "",
+      "meaning": "Reconoce si el fragmento oído contiene un kana pequeño de yōon o dos kana grandes y escribe su transcripción latina.",
+      "context": "Transcripción auditiva contrastiva de yōon frente a dos kana grandes: きゃ/きや y しゃ/しや. Las parejas difieren en la secuencia y se escuchan como estímulos separados, sin opción múltiple.",
+      "source": "temario-01-fundamentos.md#F-08",
+      "license": "Autoría curricular propia de Shirube; guiones asociados listados en src/content/audio-references/f08.json.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular; no acredita audio disponible, pronunciación revisada ni uso humano."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "fragment.f08.6.kya",
+      "type": "phonetic-fragment",
+      "form": "きゃ",
+      "reading": "",
+      "context": "Fragmento yōon: き + ゃ pequeño.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.6.sample.01",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "fragment.f08.6.kiya",
+      "type": "phonetic-fragment",
+      "form": "きや",
+      "reading": "",
+      "context": "Secuencia de dos kana grandes: き + や.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.6.sample.02",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "fragment.f08.6.sha",
+      "type": "phonetic-fragment",
+      "form": "しゃ",
+      "reading": "",
+      "context": "Fragmento yōon: し + ゃ pequeño.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.6.sample.03",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "fragment.f08.6.shiya",
+      "type": "phonetic-fragment",
+      "form": "しや",
+      "reading": "",
+      "context": "Secuencia de dos kana grandes: し + や; fragmento, no palabra afirmada.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.6.sample.04",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.pattern.f08.6.01",
+      "itemId": "pattern.f08.6.yoon-vs-sequence",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.6.yoon-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "kya"
+      ],
+      "audioRef": "audio.f08.6.sample.01"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.6.02",
+      "itemId": "pattern.f08.6.yoon-vs-sequence",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.6.yoon-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "kiya"
+      ],
+      "audioRef": "audio.f08.6.sample.02"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.6.03",
+      "itemId": "pattern.f08.6.yoon-vs-sequence",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.6.yoon-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "sha",
+        "sya"
+      ],
+      "audioRef": "audio.f08.6.sample.03"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.6.04",
+      "itemId": "pattern.f08.6.yoon-vs-sequence",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.6.yoon-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "shiya",
+        "siya"
+      ],
+      "audioRef": "audio.f08.6.sample.04"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.f08.6.yoon-listening",
+      "editorialId": "F.08.6",
+      "itemId": "pattern.f08.6.yoon-vs-sequence",
+      "unitId": "ud.fund.f08-6",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Recepción como respuesta escrita libre por teclado en al menos dos estímulos distintos; alcance seleccionado de F.08.6; modelos TTS identificados."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f08.f08-6",
+    "steps": [
+      {
+        "id": "f08-6.model",
+        "kind": "explanation",
+        "title": "Yōon frente a secuencia de kana grandes",
+        "paragraphs": [
+          "Compara きゃ (kya, き + ゃ pequeño) con きや (kiya, き + や grande), y しゃ (sha) con しや (shiya). ゃ/や cambian la secuencia; las respuestas se ocultan al recuperar.",
+          "La recuperación muestra audio sin transcripción, modelo ni opciones; se escribe por teclado lo oído."
+        ],
+        "itemIds": [
+          "pattern.f08.6.yoon-vs-sequence",
+          "fragment.f08.6.kya",
+          "fragment.f08.6.kiya",
+          "fragment.f08.6.sha",
+          "fragment.f08.6.shiya"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.f08.6.yoon-listening"
+        ],
+        "examples": [
+          {
+            "id": "example.f08.6.01",
+            "itemId": "fragment.f08.6.kya",
+            "audioRef": "audio.f08.6.sample.01",
+            "transcript": "きゃ",
+            "answer": "kya",
+            "context": "Modelo previo visible: きゃ → kya; referencia audio.f08.6.sample.01. Fragmento yōon: き + ゃ pequeño.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.6.02",
+            "itemId": "fragment.f08.6.kiya",
+            "audioRef": "audio.f08.6.sample.02",
+            "transcript": "きや",
+            "answer": "kiya",
+            "context": "Modelo previo visible: きや → kiya; referencia audio.f08.6.sample.02. Secuencia de dos kana grandes: き + や.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.6.03",
+            "itemId": "fragment.f08.6.sha",
+            "audioRef": "audio.f08.6.sample.03",
+            "transcript": "しゃ",
+            "answer": "sha",
+            "context": "Modelo previo visible: しゃ → sha; referencia audio.f08.6.sample.03. Fragmento yōon: し + ゃ pequeño.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.6.04",
+            "itemId": "fragment.f08.6.shiya",
+            "audioRef": "audio.f08.6.sample.04",
+            "transcript": "しや",
+            "answer": "shiya",
+            "context": "Modelo previo visible: しや → shiya; referencia audio.f08.6.sample.04. Secuencia de dos kana grandes: し + や; fragmento, no palabra afirmada.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.f08.editorial",
+        "title": "Shirube — Temario de Fundamentos F.08",
+        "url": "temario-01-fundamentos.md#F-08",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "F.08.1–F.08.7 fijan los descriptores; las recepciones de este lote son selecciones, no una reescritura del temario."
+        ],
+        "license": "Autoría curricular interna de Shirube; la referencia no incorpora recursos de terceros."
+      },
+      {
+        "id": "source.f08.original-transcriptions",
+        "title": "Shirube — guiones y transcripciones originales de audio F.08",
+        "url": "src/content/audio-references/f08.json",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Los kana, pares y fragmentos se redactaron para este lote; no se copia audio ni transcripción de terceros.",
+          "Los archivos, hashes, licencias de voz y revisiones del audio se registran en media-catalog.json."
+        ],
+        "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo."
+      },
+      {
+        "id": "source.f08.voice-plan",
+        "title": "Shirube — catálogo configurado de voces VOICEVOX",
+        "url": "src/course/audio-voice-catalog.json",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "La voz prevista por referencia sigue el selector SHA-256 existente de scripts/generate-audio.mjs y las voces configuradas.",
+          "El plan de voz no implica motor activo, síntesis ni pronunciación revisada."
+        ],
+        "license": "La licencia y crédito de voz se copiarán del catálogo al registrar el audio sintetizado."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Modelo previo completo en texto; audio y revisión humana pendientes."
+    }
+  }
+}

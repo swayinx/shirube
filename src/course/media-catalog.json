@@ -131436,6 +131436,4519 @@
           "note": "Revisión didáctica pendiente."
         }
       }
+    },
+    {
+      "id": "audio.f08.1.sample.01",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.1.cv-reception",
+        "word.f08.1.kasa"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "かさ",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.1.cv-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/0/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.1.sample.01",
+        "title": "Audio sintetizado en kana: かさ",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.1.sample.01; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.1.sample.01.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "9d3177f03675594dd6fd3fc3aec05af376c17e90d57a74651e8ef1ff1fe23070",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.1.sample.02",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.1.cv-reception",
+        "word.f08.1.tako"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "たこ",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.1.cv-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/1/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.1.sample.02",
+        "title": "Audio sintetizado en kana: たこ",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.1.sample.02; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.1.sample.02.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "663fde3a9755f9edd5f0355919eed9249c83dcb4ba385993326765603b512f9c",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.1.sample.03",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.1.cv-reception",
+        "word.f08.1.neko"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ねこ",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.1.cv-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/2/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.1.sample.03",
+        "title": "Audio sintetizado en kana: ねこ",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.1.sample.03; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.1.sample.03.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "6ecfe16c93a36d0e95d4b4544f930d7e9e0508b7c905489e846f07fc3ea6dccd",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.1.sample.04",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.1.cv-reception",
+        "word.f08.1.hana"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "はな",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.1.cv-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/3/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.1.sample.04",
+        "title": "Audio sintetizado en kana: はな",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.1.sample.04; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.1.sample.04.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "264b91c782f9f0349cb50bd44601381a2cdda96857b7bf1a5a32dff4438fa39f",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.1.sample.05",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.1.cv-reception",
+        "word.f08.1.mizu"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "みず",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.1.cv-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/4/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.1.sample.05",
+        "title": "Audio sintetizado en kana: みず",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.1.sample.05; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.1.sample.05.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "7a40523f284c083db5e544006c27c1f6d2df1651712f17203ec796291db71b98",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.2.sample.01",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.2.target-sounds",
+        "word.f08.2.shiro"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "しろ",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.2.target-sound-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/5/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.2.sample.01",
+        "title": "Audio sintetizado en kana: しろ",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.2.sample.01; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.2.sample.01.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "24c38a73c272187c26e359041d16ea12534e6af94669451862ef7dc80fae621d",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.2.sample.02",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.2.target-sounds",
+        "word.f08.2.chizu"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ちず",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.2.target-sound-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/6/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.2.sample.02",
+        "title": "Audio sintetizado en kana: ちず",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.2.sample.02; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.2.sample.02.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "efc056bbb94bacb5493151b5f8b9f6aff3049009aceaead0a363abd66d6f060d",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.2.sample.03",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.2.target-sounds",
+        "word.f08.2.tsuki"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "つき",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.2.target-sound-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/7/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.2.sample.03",
+        "title": "Audio sintetizado en kana: つき",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.2.sample.03; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.2.sample.03.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "2c7e12b7c690eba26075a9317c6735ec2f0e76fc5649d8cd10be0edb70d8f6de",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.2.sample.04",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.2.target-sounds",
+        "word.f08.2.fune"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ふね",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.2.target-sound-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/8/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.2.sample.04",
+        "title": "Audio sintetizado en kana: ふね",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.2.sample.04; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.2.sample.04.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "2a07cb1a29240192a293571139b8bd4b952195be3e4ad55441242562a0e861c5",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.2.sample.05",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.2.target-sounds",
+        "word.f08.2.jisho"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "じしょ",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.2.target-sound-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/9/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.2.sample.05",
+        "title": "Audio sintetizado en kana: じしょ",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.2.sample.05; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.2.sample.05.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "7fb59957af6c317d402f30061a5efcd6325d94c9fe25578333c1774a7c052d66",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.3.sample.01",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "kana.f08.3.ka",
+        "pattern.f08.3.voicing-contrasts"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "か",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.3.voicing-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/10/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.3.sample.01",
+        "title": "Audio sintetizado en kana: か",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.3.sample.01; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.3.sample.01.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "735bfff5b13def5a79aa6b3f03561a5976389702d381183127a716a2901296e6",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.3.sample.02",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "kana.f08.3.ga",
+        "pattern.f08.3.voicing-contrasts"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "が",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.3.voicing-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/11/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.3.sample.02",
+        "title": "Audio sintetizado en kana: が",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.3.sample.02; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.3.sample.02.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "e1732a4b2443769d2024bc172a887ae992e92f0f4a63033a3541d920081ce88d",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.3.sample.03",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "kana.f08.3.sa",
+        "pattern.f08.3.voicing-contrasts"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "さ",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.3.voicing-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/12/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.3.sample.03",
+        "title": "Audio sintetizado en kana: さ",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.3.sample.03; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.3.sample.03.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "da706d6d81357c65c599ed0c35440c7b2fe335b47a330635b21f784200c28e7a",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.3.sample.04",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "kana.f08.3.za",
+        "pattern.f08.3.voicing-contrasts"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ざ",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.3.voicing-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/13/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.3.sample.04",
+        "title": "Audio sintetizado en kana: ざ",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.3.sample.04; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.3.sample.04.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "fdc5aee7af77366838241eeade0ca435514ccddaabc0719f93ff2f300eacb76f",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.3.sample.05",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "kana.f08.3.ta",
+        "pattern.f08.3.voicing-contrasts"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "た",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.3.voicing-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/14/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.3.sample.05",
+        "title": "Audio sintetizado en kana: た",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.3.sample.05; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.3.sample.05.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "c8a2b23194a3db38005b6a0fc066de523848fc13da7d575f82a71b4e886ec859",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.3.sample.06",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "kana.f08.3.da",
+        "pattern.f08.3.voicing-contrasts"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "だ",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.3.voicing-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/15/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.3.sample.06",
+        "title": "Audio sintetizado en kana: だ",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.3.sample.06; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.3.sample.06.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "6d88379551a0aa5f6f35e6ab37265abb9513c4abfd83a792d7ac1abb1df9dbb7",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.3.sample.07",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "kana.f08.3.ha",
+        "pattern.f08.3.voicing-contrasts"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "は",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.3.voicing-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/16/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.3.sample.07",
+        "title": "Audio sintetizado en kana: は",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.3.sample.07; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.3.sample.07.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "defd8a55c679155d5966193838c5c5e9d578ff7379245157e8ebcedb9979c201",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.3.sample.08",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "kana.f08.3.ba",
+        "pattern.f08.3.voicing-contrasts"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ば",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.3.voicing-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/17/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.3.sample.08",
+        "title": "Audio sintetizado en kana: ば",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.3.sample.08; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.3.sample.08.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "27010ac1480fc5dfa8579ff5c1381ddfb18b1dd8fd8ef37786dd53fcd45eb203",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.3.sample.09",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "kana.f08.3.pa",
+        "pattern.f08.3.voicing-contrasts"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ぱ",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.3.voicing-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/18/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.3.sample.09",
+        "title": "Audio sintetizado en kana: ぱ",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.3.sample.09; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.3.sample.09.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "dce2be0da711135bc8392140d78e3ca9dd15553ba9ac0e831307123aadfda5af",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.4.sample.01",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.4.ra-row-listening",
+        "word.f08.4.kara"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "から",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.4.ra-row-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/19/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.4.sample.01",
+        "title": "Audio sintetizado en kana: から",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.4.sample.01; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.4.sample.01.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "63bf8d9d9a7321f09cdf905755f4764e3b4ad9a2915fc7789f62c4126aa2b41e",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.4.sample.02",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.4.ra-row-listening",
+        "word.f08.4.tora"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "とら",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.4.ra-row-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/20/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.4.sample.02",
+        "title": "Audio sintetizado en kana: とら",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.4.sample.02; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.4.sample.02.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "6dddb07813bd0d4a4ea76e9a95efbf8f266e0fdff1ecfa7e61961867122304fb",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.4.sample.03",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.4.ra-row-listening",
+        "word.f08.4.kuruma"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "くるま",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.4.ra-row-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/21/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.4.sample.03",
+        "title": "Audio sintetizado en kana: くるま",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.4.sample.03; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.4.sample.03.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "0d9d6029b09e27a76052ceb2ed1403bf25fab6133f7e312d43ca5350de0ae1f2",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.4.sample.04",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.4.ra-row-listening",
+        "word.f08.4.tori"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "とり",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.4.ra-row-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/34/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.4.sample.04",
+        "title": "Audio sintetizado en kana: とり",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.4.sample.04; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.4.sample.04.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "672fe83003a110083f509160a9a6f9b20dbcf9d529b66bec2b127d990fc7980a",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.5.sample.01",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.5.consonant-variation",
+        "word.f08.5.fuyu"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ふゆ",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.5.variation-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/22/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.5.sample.01",
+        "title": "Audio sintetizado en kana: ふゆ",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.5.sample.01; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.5.sample.01.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "e1a46b66ecaa3d7676af191458f4f1f01f3b94734af8d8466f4bbd398b771faf",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.5.sample.02",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.5.consonant-variation",
+        "word.f08.5.shio"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "しお",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.5.variation-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/23/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.5.sample.02",
+        "title": "Audio sintetizado en kana: しお",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.5.sample.02; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.5.sample.02.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "df2d922ce039bdc6140af9620794a5e3d7755d0a6575c7e49befb5c4a3d696c8",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.5.sample.03",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.5.consonant-variation",
+        "word.f08.5.chika"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ちか",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.5.variation-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/24/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.5.sample.03",
+        "title": "Audio sintetizado en kana: ちか",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.5.sample.03; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.5.sample.03.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "1a6e0baa9e6bddc654f393adc477627e04c84b9b20cbcc8e83c71dc93e1e7421",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.5.sample.04",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "pattern.f08.5.consonant-variation",
+        "word.f08.5.tsuna"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "つな",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.5.variation-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/25/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.5.sample.04",
+        "title": "Audio sintetizado en kana: つな",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.5.sample.04; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.5.sample.04.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "870db516f4f464022925c91594fe8d119ac4a92195d78cd60f13442e10b4bee7",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.6.sample.01",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "fragment.f08.6.kya",
+        "pattern.f08.6.yoon-vs-sequence"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "きゃ",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.6.yoon-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/26/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.6.sample.01",
+        "title": "Audio sintetizado en kana: きゃ",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.6.sample.01; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.6.sample.01.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "daa62c49e2af1debcbd970542c2102901c94c680439c3d2136837512647e44d7",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.6.sample.02",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "fragment.f08.6.kiya",
+        "pattern.f08.6.yoon-vs-sequence"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "きや",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.6.yoon-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/27/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.6.sample.02",
+        "title": "Audio sintetizado en kana: きや",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.6.sample.02; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.6.sample.02.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "20fac7c2ed7a227ce875e33c43214fcf8057a57091d9ba681908250c420b952c",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.6.sample.03",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "fragment.f08.6.sha",
+        "pattern.f08.6.yoon-vs-sequence"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "しゃ",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.6.yoon-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/28/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.6.sample.03",
+        "title": "Audio sintetizado en kana: しゃ",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.6.sample.03; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.6.sample.03.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "bd7e304f03c862722f4382ef7990565468ca696a268679f94e3231fc763690e3",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.6.sample.04",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "fragment.f08.6.shiya",
+        "pattern.f08.6.yoon-vs-sequence"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "しや",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.6.yoon-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/29/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.6.sample.04",
+        "title": "Audio sintetizado en kana: しや",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.6.sample.04; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.6.sample.04.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "6917f13cb612c563ef4031242102748f64a543bf61bb8408acd3ceef108eae26",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.7.sample.01",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "kana.f08.7.su",
+        "pattern.f08.7.near-sound-contrasts"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "す",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.7.near-sound-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/30/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.7.sample.01",
+        "title": "Audio sintetizado en kana: す",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.7.sample.01; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.7.sample.01.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "0f473e70a9b829e1e25b6670e8fff25c165e57334a59190d534abb30c16fb4cc",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.7.sample.02",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "kana.f08.7.tsu",
+        "pattern.f08.7.near-sound-contrasts"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "つ",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.7.near-sound-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/31/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.7.sample.02",
+        "title": "Audio sintetizado en kana: つ",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.7.sample.02; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.7.sample.02.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "be76717b0ce22553523594a6546048c91a12ac715a90ca27828ac07967d1dab3",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.7.sample.03",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "kana.f08.7.ji",
+        "pattern.f08.7.near-sound-contrasts"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "じ",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.7.near-sound-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/32/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f08.7.sample.03",
+        "title": "Audio sintetizado en kana: じ",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.7.sample.03; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.7.sample.03.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "55adabd4f4028aadb66b08dbc818261ec7c5edd1383da89dea3119f22d7ba62a",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f08.7.sample.04",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "kana.f08.7.zu",
+        "pattern.f08.7.near-sound-contrasts"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ず",
+      "system": "kana",
+      "objective": {
+        "id": "obj.pattern.f08.7.near-sound-listening",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f08.json#/entries/33/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f08.7.sample.04",
+        "title": "Audio sintetizado en kana: ず",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f08.7.sample.04; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f08-listening-reception/audio.f08.7.sample.04.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "58a200f8330883a8127d20a7d670701b655066a3ada6e60ca9bd367ca191152b",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f09.1.model.obaasan",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "word.f09.obaasan"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "おばあさん",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.obaasan.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/5/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f09.1.model.obaasan",
+        "title": "Audio sintetizado en kana: おばあさん",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f09.1.model.obaasan; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f09-listening/audio.f09.1.model.obaasan.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "0cab23c69f08090b8bc0ceb7a2c4b5a3462d7ec50a5e18a9d9a379ee88f7a09a",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f09.1.model.obasan",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "word.f09.obasan"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "おばさん",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.obasan.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/4/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f09.1.model.obasan",
+        "title": "Audio sintetizado en kana: おばさん",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f09.1.model.obasan; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f09-listening/audio.f09.1.model.obasan.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "c51cb4cc4421d28c7cbcc94c6eb9f8cfcabffbf6ddfc5b2be755e671eb91882c",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f09.1.practice.obaasan.take-a",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "word.f09.obaasan"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "おばあさん",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.obaasan.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/2/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f09.1.practice.obaasan.take-a",
+        "title": "Audio sintetizado en kana: おばあさん",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f09.1.practice.obaasan.take-a; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f09-listening/audio.f09.1.practice.obaasan.take-a.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "0cab23c69f08090b8bc0ceb7a2c4b5a3462d7ec50a5e18a9d9a379ee88f7a09a",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f09.1.practice.obaasan.take-b",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "word.f09.obaasan"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "おばあさん",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.obaasan.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/3/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f09.1.practice.obaasan.take-b",
+        "title": "Audio sintetizado en kana: おばあさん",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f09.1.practice.obaasan.take-b; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f09-listening/audio.f09.1.practice.obaasan.take-b.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "6b2070e98291e0918c972783e90502af3d1cf2ba1b98119d26469710794493ef",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f09.1.practice.obasan.take-a",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "word.f09.obasan"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "おばさん",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.obasan.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/0/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f09.1.practice.obasan.take-a",
+        "title": "Audio sintetizado en kana: おばさん",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f09.1.practice.obasan.take-a; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f09-listening/audio.f09.1.practice.obasan.take-a.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "c51cb4cc4421d28c7cbcc94c6eb9f8cfcabffbf6ddfc5b2be755e671eb91882c",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f09.1.practice.obasan.take-b",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "word.f09.obasan"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "おばさん",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.obasan.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/1/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f09.1.practice.obasan.take-b",
+        "title": "Audio sintetizado en kana: おばさん",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f09.1.practice.obasan.take-b; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f09-listening/audio.f09.1.practice.obasan.take-b.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "db3694e458dea346db8227aa4c1d66cff1581edfad85d7b04ab7e8a0d3574136",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f09.2.model.kiku.clear",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.kiku"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "きく",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.kiku.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/12/audioRef"
+      },
+      "plannedReason": "audio.f09.2.model.kiku.clear: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.2.model.kiku.devoiced",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.kiku"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "きく",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.kiku.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/13/audioRef"
+      },
+      "plannedReason": "audio.f09.2.model.kiku.devoiced: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.2.model.suki.clear",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.suki"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "すき",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.suki.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/10/audioRef"
+      },
+      "plannedReason": "audio.f09.2.model.suki.clear: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.2.model.suki.devoiced",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.suki"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "すき",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.suki.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/11/audioRef"
+      },
+      "plannedReason": "audio.f09.2.model.suki.devoiced: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.2.practice.kiku.clear",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.kiku"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "きく",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.kiku.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/8/audioRef"
+      },
+      "plannedReason": "audio.f09.2.practice.kiku.clear: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.2.practice.kiku.devoiced",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.kiku"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "きく",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.kiku.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/9/audioRef"
+      },
+      "plannedReason": "audio.f09.2.practice.kiku.devoiced: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.2.practice.suki.clear",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.suki"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "すき",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.suki.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/6/audioRef"
+      },
+      "plannedReason": "audio.f09.2.practice.suki.clear: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.2.practice.suki.devoiced",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.suki"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "すき",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.suki.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/7/audioRef"
+      },
+      "plannedReason": "audio.f09.2.practice.suki.devoiced: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.3.model.kite",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "phrase.f09.kite"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ここにきて",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.kite.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/18/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f09.3.model.kite",
+        "title": "Audio sintetizado en kana: ここにきて",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f09.3.model.kite; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f09-listening/audio.f09.3.model.kite.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "6479bee155431d185d0246d8497e682837b25c17aac74aea3f4d0d0dcd99e028",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f09.3.model.kitte",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "phrase.f09.kitte"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "きってをください",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.kitte.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/19/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f09.3.model.kitte",
+        "title": "Audio sintetizado en kana: きってをください",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f09.3.model.kitte; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f09-listening/audio.f09.3.model.kitte.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "4d9c34f187cf8e724c8550f31ceb07491a9e84e5c78d58dd24b5a4c4168df32b",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f09.3.practice.kite.take-a",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "phrase.f09.kite"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ここにきて",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.kite.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/14/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f09.3.practice.kite.take-a",
+        "title": "Audio sintetizado en kana: ここにきて",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f09.3.practice.kite.take-a; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f09-listening/audio.f09.3.practice.kite.take-a.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "20a05409ef1bad8f7ca90eec9c5db10164ac41c47579322a5fecfc2f38ae2eb8",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f09.3.practice.kite.take-b",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "phrase.f09.kite"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ここにきて",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.kite.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/15/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f09.3.practice.kite.take-b",
+        "title": "Audio sintetizado en kana: ここにきて",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f09.3.practice.kite.take-b; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f09-listening/audio.f09.3.practice.kite.take-b.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "6479bee155431d185d0246d8497e682837b25c17aac74aea3f4d0d0dcd99e028",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f09.3.practice.kitte.take-a",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "phrase.f09.kitte"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "きってをください",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.kitte.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/16/audioRef",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:2:audio.f09.3.practice.kitte.take-a",
+        "title": "Audio sintetizado en kana: きってをください",
+        "creator": "Tohoku Zunko Project",
+        "speaker": "VOICEVOX:四国めたん",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f09.3.practice.kitte.take-a; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-SHIKOKU-METAN-TERMS",
+        "name": "Términos de uso de la voz de 四国めたん",
+        "redistribution": "Se permite uso comercial y no comercial con crédito visible; también aplican las restricciones comunes y los términos de la voz.",
+        "url": "https://zunko.jp/con_ongen_kiyaku.html"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f09-listening/audio.f09.3.practice.kitte.take-a.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "6917912a6ef7285b87efb3448742eb1acef4a2f51494988326c3e14c368f305e",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "2",
+        "voiceVersion": "7ffcb7ce-00ec-4bdc-82cd-45a8889e43ff:2:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f09.3.practice.kitte.take-b",
+      "kind": "audio",
+      "status": "available",
+      "itemIds": [
+        "phrase.f09.kitte"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "きってをください",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.kitte.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/17/audioRef",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84",
+        "provider": "VOICEVOX",
+        "workId": "voicevox:13:audio.f09.3.practice.kitte.take-b",
+        "title": "Audio sintetizado en kana: きってをください",
+        "creator": "VirVox Project",
+        "speaker": "VOICEVOX:青山龍星",
+        "recordedAt": "2026-10-24",
+        "licenseUrl": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "plannedReason": "Pendiente de síntesis para audio.f09.3.practice.kitte.take-b; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.",
+      "license": {
+        "id": "VOICEVOX-AOYAMA-RYUSEI-TERMS",
+        "name": "Términos de uso de la voz de 青山龍星",
+        "redistribution": "Requiere crédito visible; uso por empresa, persona empresaria o bajo patrocinio requiere autorización previa de ななはぴ. Aplican además las restricciones de los términos.",
+        "url": "https://www.virvoxproject.com/voicevox%E3%81%AE%E5%88%A9%E7%94%A8%E8%A6%8F%E7%B4%84"
+      },
+      "intendedUse": "Modelo TTS para enseñanza y práctica de escucha en preview; no es pronunciación aprobada.",
+      "reviews": {
+        "asset": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Ogg/Opus, tamaño, MIME y SHA-256 verificados."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Pendiente de revisión humana competente; generación sintética no aprueba pronunciación."
+        },
+        "didactic": {
+          "status": "checked",
+          "reviewer": "scripts/generate-audio.mjs",
+          "reviewedAt": "2026-10-24",
+          "scope": "Correspondencia transcript/itemId/objetivo verificada contra src/content."
+        }
+      },
+      "file": "public/course-audio/f/f09-listening/audio.f09.3.practice.kitte.take-b.ogg",
+      "mimeType": "audio/ogg",
+      "sha256": "4d9c34f187cf8e724c8550f31ceb07491a9e84e5c78d58dd24b5a4c4168df32b",
+      "production": {
+        "method": "synthesized",
+        "engine": "voicevox-engine",
+        "engineVersion": "0.26.0",
+        "voiceId": "13",
+        "voiceVersion": "4f51116a-d9ee-4516-925d-21f183e2afad:13:ノーマル",
+        "settings": {
+          "container": "ogg",
+          "codec": "libopus",
+          "sampleRateHz": 24000,
+          "channels": 1,
+          "bitrateKbps": 32
+        }
+      }
+    },
+    {
+      "id": "audio.f09.4.model.genki",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.genki"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "げんき",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.genki.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/25/audioRef"
+      },
+      "plannedReason": "audio.f09.4.model.genki: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.4.model.hon",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.hon"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ほん",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.hon.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/26/audioRef"
+      },
+      "plannedReason": "audio.f09.4.model.hon: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.4.model.shinbun",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.shinbun"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "しんぶん",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.shinbun.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/24/audioRef"
+      },
+      "plannedReason": "audio.f09.4.model.shinbun: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.4.practice.hon.take-a",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.hon"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ほん",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.hon.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/22/audioRef"
+      },
+      "plannedReason": "audio.f09.4.practice.hon.take-a: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.4.practice.hon.take-b",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.hon"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "ほん",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.hon.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/23/audioRef"
+      },
+      "plannedReason": "audio.f09.4.practice.hon.take-b: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.4.practice.shinbun.take-a",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.shinbun"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "しんぶん",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.shinbun.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/20/audioRef"
+      },
+      "plannedReason": "audio.f09.4.practice.shinbun.take-a: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.4.practice.shinbun.take-b",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "word.f09.shinbun"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "しんぶん",
+      "system": "kana",
+      "objective": {
+        "id": "obj.word.f09.shinbun.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/21/audioRef"
+      },
+      "plannedReason": "audio.f09.4.practice.shinbun.take-b: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.5.model.ikimasu.careful",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "phrase.f09.ikimasu"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "いまいきます",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.ikimasu.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/29/audioRef"
+      },
+      "plannedReason": "audio.f09.5.model.ikimasu.careful: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.5.model.ikimasu.connected",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "phrase.f09.ikimasu"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "いまいきます",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.ikimasu.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/30/audioRef"
+      },
+      "plannedReason": "audio.f09.5.model.ikimasu.connected: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.5.practice.ikimasu.careful",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "phrase.f09.ikimasu"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "いまいきます",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.ikimasu.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/27/audioRef"
+      },
+      "plannedReason": "audio.f09.5.practice.ikimasu.careful: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.5.practice.ikimasu.connected",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "phrase.f09.ikimasu"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "いまいきます",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.ikimasu.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/28/audioRef"
+      },
+      "plannedReason": "audio.f09.5.practice.ikimasu.connected: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.6.model.ame",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "phrase.f09.ame"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "あめがふります",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.ame.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/36/audioRef"
+      },
+      "plannedReason": "audio.f09.6.model.ame: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.6.model.sakura",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "phrase.f09.sakura"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "さくらがさいた",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.sakura.listening-comprehension",
+        "statement": "Comprender de forma auditiva el contenido asociado a esta pregunta."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/35/audioRef"
+      },
+      "plannedReason": "audio.f09.6.model.sakura: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.6.practice.ame.take-a",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "phrase.f09.ame"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "あめがふります",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.ame.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/33/audioRef"
+      },
+      "plannedReason": "audio.f09.6.practice.ame.take-a: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.6.practice.ame.take-b",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "phrase.f09.ame"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "あめがふります",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.ame.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/34/audioRef"
+      },
+      "plannedReason": "audio.f09.6.practice.ame.take-b: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.6.practice.sakura.take-a",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "phrase.f09.sakura"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "さくらがさいた",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.sakura.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/31/audioRef"
+      },
+      "plannedReason": "audio.f09.6.practice.sakura.take-a: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
+    },
+    {
+      "id": "audio.f09.6.practice.sakura.take-b",
+      "kind": "audio",
+      "status": "planned",
+      "itemIds": [
+        "phrase.f09.sakura"
+      ],
+      "uses": [
+        "listening-model",
+        "listening-practice-unverified",
+        "teaching-audio"
+      ],
+      "language": "ja",
+      "transcript": "さくらがさいた",
+      "system": "kana",
+      "objective": {
+        "id": "obj.phrase.f09.sakura.listening-comprehension",
+        "statement": "Modelo auditivo asociado al objetivo declarado en la tabla de recursos."
+      },
+      "source": {
+        "proposal": "src/content/audio-references/f09.json#/entries/32/audioRef"
+      },
+      "plannedReason": "audio.f09.6.practice.sakura.take-b: Grabación humana de japonés competente, dos tomas/timbres diferenciables y control acústico indicado; VOICEVOX no satisface este requisito.",
+      "license": null,
+      "intendedUse": "Audio generado pendiente de revisión técnica, didáctica y de pronunciación.",
+      "reviews": {
+        "asset": {
+          "status": "pending",
+          "note": "Archivo todavía no generado o verificado."
+        },
+        "pronunciation": {
+          "status": "pending",
+          "note": "Revisión humana competente de pronunciación pendiente."
+        },
+        "didactic": {
+          "status": "pending",
+          "note": "Revisión didáctica pendiente."
+        }
+      }
     }
   ]
 }

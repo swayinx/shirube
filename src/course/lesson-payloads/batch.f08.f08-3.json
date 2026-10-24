@@ -1,0 +1,472 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f08.f08-3",
+  "lessonContent": {
+    "intro": "Se contrastan tokens por pares: か (ka) / が (ga), さ (sa) / ざ (za), た (ta) / だ (da), は (ha) / ば (ba) / ぱ (pa). La recuperación pide transcribir un token sin menú de alternativas. Los modelos se presentan antes de responder y se ocultan durante recuperación. La tarea pide transcripción libre por teclado, sin pistas ni opciones.",
+    "note": "Borrador parcial. Cada par aparece como tokens separados; no agota realizaciones por contexto, velocidad o voz. Los modelos de esta muestra son TTS identificados; no constituyen pronunciación aprobada."
+  },
+  "items": [
+    {
+      "id": "pattern.f08.3.voicing-contrasts",
+      "type": "pattern",
+      "form": "Contrastes sordos/sonoros y serie H/B/P",
+      "reading": "",
+      "meaning": "Escribe la secuencia oída en pares controlados de kana sordo/sonoro; la actividad no infiere dominio de pronunciación.",
+      "context": "Transcripción auditiva de los pares か/が, さ/ざ, た/だ y は/ば/ぱ para observar sonoridad escrita; no se evalúa producción ni articulación.",
+      "source": "temario-01-fundamentos.md#F-08",
+      "license": "Autoría curricular propia de Shirube; guiones asociados listados en src/content/audio-references/f08.json.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular; no acredita audio disponible, pronunciación revisada ni uso humano."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "kana.f08.3.ka",
+      "type": "phonetic-fragment",
+      "form": "か",
+      "reading": "",
+      "context": "Miembro sordo de か/が.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.3.sample.01",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "kana.f08.3.ga",
+      "type": "phonetic-fragment",
+      "form": "が",
+      "reading": "",
+      "context": "Miembro sonoro de か/が.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.3.sample.02",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "kana.f08.3.sa",
+      "type": "phonetic-fragment",
+      "form": "さ",
+      "reading": "",
+      "context": "Miembro sordo de さ/ざ.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.3.sample.03",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "kana.f08.3.za",
+      "type": "phonetic-fragment",
+      "form": "ざ",
+      "reading": "",
+      "context": "Miembro sonoro de さ/ざ.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.3.sample.04",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "kana.f08.3.ta",
+      "type": "phonetic-fragment",
+      "form": "た",
+      "reading": "",
+      "context": "Miembro sordo de た/だ.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.3.sample.05",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "kana.f08.3.da",
+      "type": "phonetic-fragment",
+      "form": "だ",
+      "reading": "",
+      "context": "Miembro sonoro de た/だ.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.3.sample.06",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "kana.f08.3.ha",
+      "type": "phonetic-fragment",
+      "form": "は",
+      "reading": "",
+      "context": "Miembro sordo de は/ば/ぱ.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.3.sample.07",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "kana.f08.3.ba",
+      "type": "phonetic-fragment",
+      "form": "ば",
+      "reading": "",
+      "context": "Miembro sonoro de は/ば/ぱ.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.3.sample.08",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "kana.f08.3.pa",
+      "type": "phonetic-fragment",
+      "form": "ぱ",
+      "reading": "",
+      "context": "Miembro con handakuten de は/ば/ぱ.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.3.sample.09",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.pattern.f08.3.01",
+      "itemId": "pattern.f08.3.voicing-contrasts",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.3.voicing-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "ka"
+      ],
+      "audioRef": "audio.f08.3.sample.01"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.3.02",
+      "itemId": "pattern.f08.3.voicing-contrasts",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.3.voicing-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "ga"
+      ],
+      "audioRef": "audio.f08.3.sample.02"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.3.03",
+      "itemId": "pattern.f08.3.voicing-contrasts",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.3.voicing-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "sa"
+      ],
+      "audioRef": "audio.f08.3.sample.03"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.3.04",
+      "itemId": "pattern.f08.3.voicing-contrasts",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.3.voicing-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "za"
+      ],
+      "audioRef": "audio.f08.3.sample.04"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.3.05",
+      "itemId": "pattern.f08.3.voicing-contrasts",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.3.voicing-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "ta"
+      ],
+      "audioRef": "audio.f08.3.sample.05"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.3.06",
+      "itemId": "pattern.f08.3.voicing-contrasts",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.3.voicing-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "da"
+      ],
+      "audioRef": "audio.f08.3.sample.06"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.3.07",
+      "itemId": "pattern.f08.3.voicing-contrasts",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.3.voicing-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "ha"
+      ],
+      "audioRef": "audio.f08.3.sample.07"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.3.08",
+      "itemId": "pattern.f08.3.voicing-contrasts",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.3.voicing-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "ba"
+      ],
+      "audioRef": "audio.f08.3.sample.08"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.3.09",
+      "itemId": "pattern.f08.3.voicing-contrasts",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.3.voicing-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "pa"
+      ],
+      "audioRef": "audio.f08.3.sample.09"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.f08.3.voicing-listening",
+      "editorialId": "F.08.3",
+      "itemId": "pattern.f08.3.voicing-contrasts",
+      "unitId": "ud.fund.f08-3",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Recepción como respuesta escrita libre por teclado en al menos dos estímulos distintos; alcance seleccionado de F.08.3; modelos TTS identificados."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f08.f08-3",
+    "steps": [
+      {
+        "id": "f08-3.model",
+        "kind": "explanation",
+        "title": "Contrastes sordos/sonoros y serie H/B/P",
+        "paragraphs": [
+          "Se contrastan tokens por pares: か (ka) / が (ga), さ (sa) / ざ (za), た (ta) / だ (da), は (ha) / ば (ba) / ぱ (pa). La recuperación pide transcribir un token sin menú de alternativas.",
+          "La recuperación muestra audio sin transcripción, modelo ni opciones; se escribe por teclado lo oído."
+        ],
+        "itemIds": [
+          "pattern.f08.3.voicing-contrasts",
+          "kana.f08.3.ka",
+          "kana.f08.3.ga",
+          "kana.f08.3.sa",
+          "kana.f08.3.za",
+          "kana.f08.3.ta",
+          "kana.f08.3.da",
+          "kana.f08.3.ha",
+          "kana.f08.3.ba",
+          "kana.f08.3.pa"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.f08.3.voicing-listening"
+        ],
+        "examples": [
+          {
+            "id": "example.f08.3.01",
+            "itemId": "kana.f08.3.ka",
+            "audioRef": "audio.f08.3.sample.01",
+            "transcript": "か",
+            "answer": "ka",
+            "context": "Modelo previo visible: か → ka; referencia audio.f08.3.sample.01. Miembro sordo de か/が.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.3.02",
+            "itemId": "kana.f08.3.ga",
+            "audioRef": "audio.f08.3.sample.02",
+            "transcript": "が",
+            "answer": "ga",
+            "context": "Modelo previo visible: が → ga; referencia audio.f08.3.sample.02. Miembro sonoro de か/が.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.3.03",
+            "itemId": "kana.f08.3.sa",
+            "audioRef": "audio.f08.3.sample.03",
+            "transcript": "さ",
+            "answer": "sa",
+            "context": "Modelo previo visible: さ → sa; referencia audio.f08.3.sample.03. Miembro sordo de さ/ざ.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.3.04",
+            "itemId": "kana.f08.3.za",
+            "audioRef": "audio.f08.3.sample.04",
+            "transcript": "ざ",
+            "answer": "za",
+            "context": "Modelo previo visible: ざ → za; referencia audio.f08.3.sample.04. Miembro sonoro de さ/ざ.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.3.05",
+            "itemId": "kana.f08.3.ta",
+            "audioRef": "audio.f08.3.sample.05",
+            "transcript": "た",
+            "answer": "ta",
+            "context": "Modelo previo visible: た → ta; referencia audio.f08.3.sample.05. Miembro sordo de た/だ.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.3.06",
+            "itemId": "kana.f08.3.da",
+            "audioRef": "audio.f08.3.sample.06",
+            "transcript": "だ",
+            "answer": "da",
+            "context": "Modelo previo visible: だ → da; referencia audio.f08.3.sample.06. Miembro sonoro de た/だ.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.3.07",
+            "itemId": "kana.f08.3.ha",
+            "audioRef": "audio.f08.3.sample.07",
+            "transcript": "は",
+            "answer": "ha",
+            "context": "Modelo previo visible: は → ha; referencia audio.f08.3.sample.07. Miembro sordo de は/ば/ぱ.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.3.08",
+            "itemId": "kana.f08.3.ba",
+            "audioRef": "audio.f08.3.sample.08",
+            "transcript": "ば",
+            "answer": "ba",
+            "context": "Modelo previo visible: ば → ba; referencia audio.f08.3.sample.08. Miembro sonoro de は/ば/ぱ.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.3.09",
+            "itemId": "kana.f08.3.pa",
+            "audioRef": "audio.f08.3.sample.09",
+            "transcript": "ぱ",
+            "answer": "pa",
+            "context": "Modelo previo visible: ぱ → pa; referencia audio.f08.3.sample.09. Miembro con handakuten de は/ば/ぱ.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.f08.editorial",
+        "title": "Shirube — Temario de Fundamentos F.08",
+        "url": "temario-01-fundamentos.md#F-08",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "F.08.1–F.08.7 fijan los descriptores; las recepciones de este lote son selecciones, no una reescritura del temario."
+        ],
+        "license": "Autoría curricular interna de Shirube; la referencia no incorpora recursos de terceros."
+      },
+      {
+        "id": "source.f08.original-transcriptions",
+        "title": "Shirube — guiones y transcripciones originales de audio F.08",
+        "url": "src/content/audio-references/f08.json",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Los kana, pares y fragmentos se redactaron para este lote; no se copia audio ni transcripción de terceros.",
+          "Los archivos, hashes, licencias de voz y revisiones del audio se registran en media-catalog.json."
+        ],
+        "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo."
+      },
+      {
+        "id": "source.f08.voice-plan",
+        "title": "Shirube — catálogo configurado de voces VOICEVOX",
+        "url": "src/course/audio-voice-catalog.json",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "La voz prevista por referencia sigue el selector SHA-256 existente de scripts/generate-audio.mjs y las voces configuradas.",
+          "El plan de voz no implica motor activo, síntesis ni pronunciación revisada."
+        ],
+        "license": "La licencia y crédito de voz se copiarán del catálogo al registrar el audio sintetizado."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Modelo previo completo en texto; audio y revisión humana pendientes."
+    }
+  }
+}

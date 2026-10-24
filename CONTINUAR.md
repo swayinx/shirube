@@ -12,8 +12,8 @@ archivo. No lee chats, inventa progreso ni ejecuta tests/builds. Los cambios
 todavía sin registrar no son un avance confirmado. No editar el bloque AUTO.
 
 <!-- BEGIN CONTINUAR AUTO -->
-<!-- inputs-sha256: 453e90f19b778d0b563d45896d9d472de8e566860dc477f9b5263fde9f694da5 -->
-**Actualización:** 2026-10-24T15:04:43.986Z. **Base Git anterior a esta generación:** `795d77c`.
+<!-- inputs-sha256: b7e15befcaf9374b2ae5f6d4cb78303932c34d0d5a9d3960ce8774534a87ad7c -->
+**Actualización:** 2026-10-24T15:31:10.782Z. **Base Git anterior a esta generación:** `0189c42`.
 **Origen:** registro de entregas, plan, reglas y AGENTS del mismo corte. Este bloque se regenera; no editarlo a mano.
 
 ## Estado y siguiente trabajo
@@ -74,14 +74,14 @@ Alcance comprobado: C05 local: outbox transaccional, deltas idempotentes, conver
 Últimos commits: `7181a54`, `f73e0c5`, `8425ce1`.
 Evidencia reciente: `output/verification/c05-20261024/retry-typecheck.log`; `output/verification/c05-20261024/retry-identity-red.log`; `/home/chris/.t3/worktrees/shirube/t3-eb352d87/output/verification/c05-retry-review-20261024/README.md`.
 
-**C06 — UI completa, movilidad y entrada.** Matriz compilada de 6 vistas × 5 tamaños × 3 motores: 90 casos, sin overflow/error de carga; estudio hidratado repetido 15 casos sin fallos. Chromium/Firefox156 y WebKit26.6 locales; no dispositivo físico. Entrada/IME/tacto/zoom/perfiles aún pendientes.
-Siguiente acción: Comprobar entrada/IME sintético, tacto, zoom y gestión de perfiles en los tres motores; corregir solo fallos concretos.
+**C06 — UI completa, movilidad y entrada.** Matriz compilada de 6 vistas × 5 tamaños × 3 motores: 90 casos, sin overflow/error de carga; estudio hidratado repetido 15 casos sin fallos. Chromium/Firefox156 y WebKit26.6 locales; no dispositivo físico. Entrada/IME/tacto/zoom/perfiles aún pendientes. Firefox/WebKit entrada/IME sintético y foco pasan. Chromium afectado por reemplazo de chunks del entorno; QA faltante delegada sobre artefacto congelado5192, sin fallo producto confirmado.
+Siguiente acción: Integrar dictamen focal Luna max de entrada/zoom/perfiles; corregir solo defectos concretos, conservando matriz UI y límites físicos.
 Evidencia reciente: `output/playwright/c06-matrix-20261024/{chromium,firefox,webkit}.json`; `output/playwright/c06-matrix-20261024/{chromium,firefox,webkit}-study.json`.
 
-**C07 — Reparar y completar F más N5.** Compactas/motivos integrados 94ea5e4. F08 d80be45 y F09 06bc149 recuperados e integrándose con adaptador común; 13 unidades/lecciones, 57 tareas auditivas. Rol phonetic-stimulus evita inflar léxico y añadir prerequisitos a ejemplos previos. 35 clips F08 y 12 F09 sintetizados localmente; grabaciones no sustituibles conservan planned. Regeneración final/build pendientes. F10 8f0e7c4 recibido sin integrar; suplemento N5 activo. Se detuvo un build al detectar metadatos anteriores a fin de síntesis; regeneración secuencial final en curso, sin afirmar build de esta pieza. Engine local0.26.0 CPU vivo. F10 nueva tarea de controles y preguntas abiertas activada; no hay más de dos hijos.
-Siguiente acción: Terminar generación/medios/prefijos/build y navegación F08/F09; integrar F10 con controles acústicos explícitos y el suplemento N5, después cobertura/portadas/muestra final.
+**C07 — Reparar y completar F más N5.** F08/F09 integrados draft: 13 lecciones/18 objetivos/57 tareas; 54 estímulos fonéticos sin inflar lemas ni prerequisitos antiguos, 13 disposiciones parciales recíprocas. 35+12 clips disponibles, 25 F09 planned. Build/typecheck/guardias y navegador real F08 pasan. C07-F08-RESP P2 de etiquetas/formato pendiente. F10 controles 7a44743 recibido; suplemento N5 activo.
+Siguiente acción: Integrar F10 y controles TTS; adaptar formato de respuesta/etiquetas y abierta auditiva española compartidos. Integrar suplemento N5 al recibirlo; cerrar cobertura/medios/portadas/muestra F/N5.
 Últimos commits: `07d9671`, `b2e130c`, `94ea5e4`.
-Evidencia reciente: `output/verification/c07-f09-audio-check.log`; `output/verification/c07-audio-recording-policy-green.log`; `output/verification/c07-phonetic-stimulus.log`.
+Evidencia reciente: `output/verification/c07-foundation-disposition.json`; `output/verification/c07-foundation-build-ui.log`; `output/playwright/c07-foundation-20261024/f08-final-browser.json`.
 
 ### Tramos pendientes del curso
 
@@ -113,9 +113,8 @@ Si otro modelo asume el relevo, debe existir un único coordinador escritor. Est
 
 - **N5 suplemento léxico práctico** — gpt-6-luna, `{"reasoningEffort":"max","serviceTier":"default"}`, estado `running`.
   Task ID: `node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-n5-supplement-60-source-r1-max-20261024`. Propiedad: `src/content/lexicon/d13-vida-cotidiana-complementaria.json`, `src/content/grammar/d13-vida-cotidiana-complementaria.json`.
-- **F10 controles TTS y límites de evaluación** — gpt-6-luna, `{"reasoningEffort":"max","serviceTier":"default"}`, estado `running`.
-  Task ID: `node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f10-controls-r2-max-20261024`. Propiedad: `src/course/f10-batch.json`, `src/content/audio-references/f10.json`.
-  Candidato preservado: `8f0e7c4`; candidato no significa aceptado.
+- **Entrada/zoom/perfiles focales en artefacto congelado** — gpt-6-luna, `{"reasoningEffort":"max","serviceTier":"default"}`, estado `running`.
+  Task ID: `node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c06-input-acceptance-r1-max-20261024`. Propiedad: `output/verification/c06-input-acceptance-20261024/`.
 
 ## 1. Una definición de terminado
 

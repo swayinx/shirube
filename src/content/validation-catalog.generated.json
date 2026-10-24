@@ -2,15 +2,15 @@
   "schema": 1,
   "inputHashes": {
     "scripts/generate-validation-catalog.mjs": "7a3ac6e21b6fab40c9b21f6aa09990406bc91a771ee975611b154bbdf04741b8",
-    "scripts/lib/content-validation-catalog.mjs": "52ef2c1399172373e1199a4fde3bdd603b9b0e481e7cc09bfdec1102dfdce168",
+    "scripts/lib/content-validation-catalog.mjs": "410ef8c9286629c4007d5b51e656ee90f97f2c116072ce367e902a50e7212f14",
     "src/content/lexicon-pool.generated.json": "d5b3491cc523e7237c9445eabc2b44a493fe1088ed9f9e924b381912dade7dd2",
     "src/course/audio-playback.ts": "afd28da62a28b73850ab4e142e8fadd2975159a1bdcdb7540dc011005738840b",
     "src/course/audio-voice-catalog.json": "0930351a55e29d2b4c319348a98bdfb91a33d8605c73cac118f1c555563d39da",
-    "src/course/catalog-order.json": "1ac437b6e44419c2baa22e955ecf3aaa7f01ebd0033f081a8630ce788a758a2c",
+    "src/course/catalog-order.json": "d3c18affc371dce52e2b5011cdbb5b72c63ca86eafc938e1401ef00f88d6daad",
     "src/course/catalog-order.ts": "f3b16cd2d53bb6335519fb2a969fc55d06911a6ab9c306aa67df463d6019d0a5",
     "src/course/catalog-runtime.ts": "ca41e8c4ef7492973bec92c0bf9c583e90f67e1939322426e568d1139ff99320",
-    "src/course/catalog-sources.json": "ed28a4474fbadc339f00ebce9f0988ad32c6b975d2b9183cdb1080c7a7a6ceb8",
-    "src/course/catalog.ts": "594c4fba6b4dd0ca18d511c58f10129ff8b28f4ceefb24d7d26833fd1b5a7385",
+    "src/course/catalog-sources.json": "3c2f97d65371955bb7de7031baa4596ea291056a4779eef140419c92292bfd4a",
+    "src/course/catalog.ts": "d79aeea954619382d2115186b9a3bc70b621b280592bb4fde7b0671f96d67118",
     "src/course/content-batches.generated.json": "3eb9edd9835a36cf13831172f859184f6cd612ff177d262dbd4bea3d28e4d010",
     "src/course/course-batch-adapter.ts": "f0186ad69a943f560ea50fa1c1328072bb3b8d4596d4f33ff827d731466eb315",
     "src/course/course-shard-hydration.ts": "0fb6166e3a70e92795a5963580501f5ce87757998bdaa0e1861316dc0cfa4acf",
@@ -23,6 +23,8 @@
     "src/course/f07-batch.teaching.json": "535e536e6bf78831ec10bd8c90d3148589e2b033ba447d0eb85fa695ce9cd0fd",
     "src/course/f07-batch.ts": "bcceb4bfb4f756a32c025fe3e89338e8fc523449cc7ee5c4879c1a5f5ccdeba1",
     "src/course/f07-teaching.ts": "5f513cba206731ee1b5d0dbdf4c604af31ea35993139d6e5e244ae62f97d23e5",
+    "src/course/f08-batch.json": "a7ccba54b83b239c74220aaa0264f97ce40b67404418fa052e9502de8a4c4f94",
+    "src/course/f09-batch.json": "78ab6e6523adfad13f21292fc84de1c7926ec65f119c64733916c1d95c73dc4b",
     "src/course/f12-catalog-metadata.json": "68f2c09eb4cee4dcfc39e8fc8bf27759ae2f3ea5cdc4218656bc81778f09d997",
     "src/course/f12-particles-batch.json": "e4ef50bc157a81fee450fad9a3e9b4715d09373f41e79ac7806265fc1638cc4b",
     "src/course/f12-particles-batch.runtime.json": "e82e0c313ee1cfb1dafa02b60de585fd95aecdc291df45f308be1ad5690c97c0",
@@ -43,8 +45,8 @@
     "src/course/learning-report.ts": "06e0f55e8746ffe228847a45536736eff327d4247129bab07a7dfffa070f3665",
     "src/course/lesson-payload-contract.ts": "81475fe0f46718f44b7255884a5abfda9657601799a9a120846ca0f79370f188",
     "src/course/location.ts": "5b07829e00cbf3b3eab607a72b03567800ce8ebc9c46de4177f28305e8a83b32",
-    "src/course/media-catalog.json": "4318b9587f80984dc287a96711c32b376224b98f9fe1f1436fc32c032eebcad7",
-    "src/course/media-runtime.json": "e42f8b6c0142b3326156af0175338644c68f0ceeba6793cf3c5ef1ec75ff3930",
+    "src/course/media-catalog.json": "4aef9e3af4547da46c1be5d25f210ca1a3bb2b79af16a5fa7ef23e1d7fb50afa",
+    "src/course/media-runtime.json": "a08d9543994ea6eaa3794d32221dd7087c7acb980473ee80daf51872348b7eac",
     "src/course/media.ts": "3bb896286aeaa672badd87ef82a237ca076da72fd35cb858dbd54c8b16db24ef",
     "src/course/memory-policy.json": "8bd1f8174ae358a7fdf82a788ba62add6b61e396493172e7c9d66cb87a1caa31",
     "src/course/memory-scheduler.ts": "7fb33e99cf2f6ae47f8e460147de911dcd4ac2e32e32b5bb5c5caa30b86feba2",
@@ -88,13 +90,15 @@
     "src/course/selection-policy.json": "e57d02450e819efd98faaf872e8a5f988746392b059c269644c60e402e92e932",
     "src/course/selection-priority.ts": "b1c27740f5842288184f633b4b1b8c3d0da9b3bdd3560a1b66a92d3639592f72",
     "src/course/session.ts": "00e56bc7e9bb484ea0f478c7590a9a5d8be5bc49678b7d4fcfa66dc0d0aedd11",
+    "src/course/supplemental-batches.json": "35adb34a3777bc04d526b825b17529372670cfb89774e667941ff460a43f5bad",
+    "src/course/supplemental-batches.ts": "aa32ee3689941880619a6f032291304bb4f67e5629f05a1c9928cc4ac4212487",
     "src/course/syllabus-art-catalog.json": "eceb9040036071fb2d229c7e261bbe326d83d9e89ae4950091d895bd7716b74a",
-    "src/course/teaching-index.generated.json": "88e0869de549db67491fc5df247a9f91d1b0c0793e9474f5b9eb63a9e46e50b3",
+    "src/course/teaching-index.generated.json": "8573fca5567ed33949635d2aba422c2dfd7a77e279918d5c2ef38beef3923bed",
     "src/course/teaching-index.ts": "28625799c337406eb012601b9a202128d8160db04613e8c56c0e558fe0c23488",
-    "src/course/teaching.ts": "e12d14d7692aa9674051ac21ba50655328e984b9235caae6e2b22da9e29c3599",
+    "src/course/teaching.ts": "ea4d7c1e25d3177340fca2544ee206abb74b33cea41a4267a262e932a44fe1d1",
     "src/course/texts-runtime.generated.json": "eb17b7f106ee16a64fa41f57459a468a299f968f01cbb3415349e793c3fada72",
     "src/course/texts.ts": "026ea66cd211043f981daba57c8ad14f7a8b0cc27ca981e7a339c1d7c9a6ad4f",
-    "src/course/unit-requirements.runtime.json": "9e038e25c6512dbc1a6859d2d4b16690ae083f6ddd8455c640119057524a0785",
+    "src/course/unit-requirements.runtime.json": "e48067151137f0808fd4692cd639b2280e4ef0ca39dfd43386f72a119090cc2d",
     "src/course/yoon-batch.json": "726ad307f67e0178522adea5af2920e1f17e05f3c944e27d518a13c8fde08a01",
     "src/course/yoon-batch.runtime.json": "58ec40fd2ebbe20025c4f029a355ca37618dd4ebaffc56e6f23cb849ce85013b",
     "src/course/yoon-batch.teaching.json": "90adce5e642cfe08e1379f88ac116566caedf8e21a944bd234fa34a4d0738fed",
@@ -1894,6 +1898,330 @@
         "id": "form.ta.iku",
         "form": "",
         "reading": ""
+      },
+      {
+        "id": "pattern.f08.1.cv-reception",
+        "form": "Combinaciones consonante-vocal",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.1.kasa",
+        "form": "かさ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.1.tako",
+        "form": "たこ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.1.neko",
+        "form": "ねこ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.1.hana",
+        "form": "はな",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.1.mizu",
+        "form": "みず",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "pattern.f08.2.target-sounds",
+        "form": "Contrastes iniciales し・ち・つ・ふ・じ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.2.shiro",
+        "form": "しろ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.2.chizu",
+        "form": "ちず",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.2.tsuki",
+        "form": "つき",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.2.fune",
+        "form": "ふね",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.2.jisho",
+        "form": "じしょ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "pattern.f08.3.voicing-contrasts",
+        "form": "Contrastes sordos/sonoros y serie H/B/P",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "kana.f08.3.ka",
+        "form": "か",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "kana.f08.3.ga",
+        "form": "が",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "kana.f08.3.sa",
+        "form": "さ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "kana.f08.3.za",
+        "form": "ざ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "kana.f08.3.ta",
+        "form": "た",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "kana.f08.3.da",
+        "form": "だ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "kana.f08.3.ha",
+        "form": "は",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "kana.f08.3.ba",
+        "form": "ば",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "kana.f08.3.pa",
+        "form": "ぱ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "pattern.f08.4.ra-row-listening",
+        "form": "ら行: escucha y límite de la muestra",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.4.kara",
+        "form": "から",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.4.tora",
+        "form": "とら",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.4.kuruma",
+        "form": "くるま",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "pattern.f08.5.consonant-variation",
+        "form": "ふ y variación de し・ち・つ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.5.fuyu",
+        "form": "ふゆ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.5.shio",
+        "form": "しお",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.5.chika",
+        "form": "ちか",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.5.tsuna",
+        "form": "つな",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "pattern.f08.6.yoon-vs-sequence",
+        "form": "Yōon frente a secuencia de kana grandes",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "fragment.f08.6.kya",
+        "form": "きゃ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "fragment.f08.6.kiya",
+        "form": "きや",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "fragment.f08.6.sha",
+        "form": "しゃ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "fragment.f08.6.shiya",
+        "form": "しや",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "pattern.f08.7.near-sound-contrasts",
+        "form": "Contrastes de sonidos próximos",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "kana.f08.7.su",
+        "form": "す",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "kana.f08.7.tsu",
+        "form": "つ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "kana.f08.7.ji",
+        "form": "じ",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "kana.f08.7.zu",
+        "form": "ず",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f08.4.tori",
+        "form": "とり",
+        "reading": "",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f09.obasan",
+        "form": "おばさん",
+        "reading": "おばさん",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f09.obaasan",
+        "form": "おばあさん",
+        "reading": "おばあさん",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f09.suki",
+        "form": "すき",
+        "reading": "すき",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f09.kiku",
+        "form": "きく",
+        "reading": "きく",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "phrase.f09.kite",
+        "form": "ここにきて",
+        "reading": "ここにきて",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "phrase.f09.kitte",
+        "form": "きってをください",
+        "reading": "きってをください",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f09.shinbun",
+        "form": "しんぶん",
+        "reading": "しんぶん",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f09.hon",
+        "form": "ほん",
+        "reading": "ほん",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "word.f09.genki",
+        "form": "げんき",
+        "reading": "げんき",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "phrase.f09.ikimasu",
+        "form": "いまいきます",
+        "reading": "いまいきます",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "phrase.f09.sakura",
+        "form": "さくらがさいた",
+        "reading": "さくらがさいた",
+        "contentRole": "phonetic-stimulus"
+      },
+      {
+        "id": "phrase.f09.ame",
+        "form": "あめがふります",
+        "reading": "あめがふります",
+        "contentRole": "phonetic-stimulus"
       }
     ],
     "objectiveIds": [
@@ -2396,7 +2724,25 @@
       "obj.form.ta.kuru.meaning",
       "obj.form.ta.kuru.writing",
       "obj.form.ta.iku.meaning",
-      "obj.form.ta.iku.writing"
+      "obj.form.ta.iku.writing",
+      "obj.pattern.f08.1.cv-listening",
+      "obj.pattern.f08.2.target-sound-listening",
+      "obj.pattern.f08.3.voicing-listening",
+      "obj.pattern.f08.4.ra-row-listening",
+      "obj.pattern.f08.5.variation-listening",
+      "obj.pattern.f08.6.yoon-listening",
+      "obj.pattern.f08.7.near-sound-listening",
+      "obj.word.f09.obasan.listening-comprehension",
+      "obj.word.f09.obaasan.listening-comprehension",
+      "obj.word.f09.suki.listening-comprehension",
+      "obj.word.f09.kiku.listening-comprehension",
+      "obj.phrase.f09.kite.listening-comprehension",
+      "obj.phrase.f09.kitte.listening-comprehension",
+      "obj.word.f09.shinbun.listening-comprehension",
+      "obj.word.f09.hon.listening-comprehension",
+      "obj.phrase.f09.ikimasu.listening-comprehension",
+      "obj.phrase.f09.sakura.listening-comprehension",
+      "obj.phrase.f09.ame.listening-comprehension"
     ],
     "lessonIds": [
       "demo.vowels",
@@ -2560,7 +2906,33 @@
       "review.unit.ud.n5.counters",
       "lesson.n5journey.route",
       "lesson.n5journey.route-actions",
-      "review.unit.ud.n5.journeys-action-place"
+      "review.unit.ud.n5.journeys-action-place",
+      "batch.f08.f08-1",
+      "review.unit.ud.fund.f08-1",
+      "batch.f08.f08-2",
+      "review.unit.ud.fund.f08-2",
+      "batch.f08.f08-3",
+      "review.unit.ud.fund.f08-3",
+      "batch.f08.f08-4",
+      "review.unit.ud.fund.f08-4",
+      "batch.f08.f08-5",
+      "review.unit.ud.fund.f08-5",
+      "batch.f08.f08-6",
+      "review.unit.ud.fund.f08-6",
+      "batch.f08.f08-7",
+      "review.unit.ud.fund.f08-7",
+      "batch.f09.f09-1",
+      "review.unit.ud.fund.f09-1",
+      "batch.f09.f09-2",
+      "review.unit.ud.fund.f09-2",
+      "batch.f09.f09-3",
+      "review.unit.ud.fund.f09-3",
+      "batch.f09.f09-4",
+      "review.unit.ud.fund.f09-4",
+      "batch.f09.f09-5",
+      "review.unit.ud.fund.f09-5",
+      "batch.f09.f09-6",
+      "review.unit.ud.fund.f09-6"
     ],
     "unitIds": [
       "ud.fund.hiragana.vocales",
@@ -2616,7 +2988,20 @@
       "ud.n5.numbers-prices",
       "ud.n5.time-agenda",
       "ud.n5.counters",
-      "ud.n5.journeys-action-place"
+      "ud.n5.journeys-action-place",
+      "ud.fund.f08-1",
+      "ud.fund.f08-2",
+      "ud.fund.f08-3",
+      "ud.fund.f08-4",
+      "ud.fund.f08-5",
+      "ud.fund.f08-6",
+      "ud.fund.f08-7",
+      "ud.fund.f09-1",
+      "ud.fund.f09-2",
+      "ud.fund.f09-3",
+      "ud.fund.f09-4",
+      "ud.fund.f09-5",
+      "ud.fund.f09-6"
     ],
     "taughtKanaSupportItemIds": [
       "kana.a",
@@ -40549,6 +40934,114 @@
         "itemId": "word.n5.d09.yomu",
         "modality": "reading",
         "dimension": "kana-structure-retrieval"
+      },
+      {
+        "id": "obj.pattern.f08.1.cv-listening",
+        "itemId": "pattern.f08.1.cv-reception",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.pattern.f08.2.target-sound-listening",
+        "itemId": "pattern.f08.2.target-sounds",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.pattern.f08.3.voicing-listening",
+        "itemId": "pattern.f08.3.voicing-contrasts",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.pattern.f08.4.ra-row-listening",
+        "itemId": "pattern.f08.4.ra-row-listening",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.pattern.f08.5.variation-listening",
+        "itemId": "pattern.f08.5.consonant-variation",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.pattern.f08.6.yoon-listening",
+        "itemId": "pattern.f08.6.yoon-vs-sequence",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.pattern.f08.7.near-sound-listening",
+        "itemId": "pattern.f08.7.near-sound-contrasts",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.word.f09.obasan.listening-comprehension",
+        "itemId": "word.f09.obasan",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.word.f09.obaasan.listening-comprehension",
+        "itemId": "word.f09.obaasan",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.word.f09.suki.listening-comprehension",
+        "itemId": "word.f09.suki",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.word.f09.kiku.listening-comprehension",
+        "itemId": "word.f09.kiku",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.phrase.f09.kite.listening-comprehension",
+        "itemId": "phrase.f09.kite",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.phrase.f09.kitte.listening-comprehension",
+        "itemId": "phrase.f09.kitte",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.word.f09.shinbun.listening-comprehension",
+        "itemId": "word.f09.shinbun",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.word.f09.hon.listening-comprehension",
+        "itemId": "word.f09.hon",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.phrase.f09.ikimasu.listening-comprehension",
+        "itemId": "phrase.f09.ikimasu",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.phrase.f09.sakura.listening-comprehension",
+        "itemId": "phrase.f09.sakura",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
+      },
+      {
+        "id": "obj.phrase.f09.ame.listening-comprehension",
+        "itemId": "phrase.f09.ame",
+        "modality": "listening",
+        "dimension": "listening-comprehension"
       }
     ],
     "lexicalCandidates": [

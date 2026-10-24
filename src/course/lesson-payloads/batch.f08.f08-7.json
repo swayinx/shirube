@@ -1,0 +1,269 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f08.f08-7",
+  "lessonContent": {
+    "intro": "Modelo por pares: す (su) / つ (tsu), y じ (ji) / ず (zu). Aquí se compara sonido; la semejanza gráfica pertenece a otra modalidad y no se cuenta como escucha. Los modelos se presentan antes de responder y se ocultan durante recuperación. La tarea pide transcripción libre por teclado, sin pistas ni opciones.",
+    "note": "Borrador parcial. Muestra de dos pares sonoros; no mide reconocimiento visual de kana parecidos ni agota los pares cercanos del temario. Los modelos de esta muestra son TTS identificados; no constituyen pronunciación aprobada."
+  },
+  "items": [
+    {
+      "id": "pattern.f08.7.near-sound-contrasts",
+      "type": "pattern",
+      "form": "Contrastes de sonidos próximos",
+      "reading": "",
+      "meaning": "Escribe los fragmentos oídos en los pares す/つ y じ/ず; no elijas opciones ni identifiques kana por su forma visual.",
+      "context": "Transcripción auditiva de los pares de sonido す/つ y じ/ず. Se limita a la proximidad sonora; la semejanza visual de otros kana no se presenta como evidencia auditiva.",
+      "source": "temario-01-fundamentos.md#F-08",
+      "license": "Autoría curricular propia de Shirube; guiones asociados listados en src/content/audio-references/f08.json.",
+      "review": {
+        "status": "draft",
+        "note": "Borrador curricular; no acredita audio disponible, pronunciación revisada ni uso humano."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "kana.f08.7.su",
+      "type": "phonetic-fragment",
+      "form": "す",
+      "reading": "",
+      "context": "Primer miembro del par sonoro す/つ.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.7.sample.01",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "kana.f08.7.tsu",
+      "type": "phonetic-fragment",
+      "form": "つ",
+      "reading": "",
+      "context": "Segundo miembro del par sonoro す/つ.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.7.sample.02",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "kana.f08.7.ji",
+      "type": "phonetic-fragment",
+      "form": "じ",
+      "reading": "",
+      "context": "Primer miembro del par sonoro じ/ず.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.7.sample.03",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "kana.f08.7.zu",
+      "type": "phonetic-fragment",
+      "form": "ず",
+      "reading": "",
+      "context": "Segundo miembro del par sonoro じ/ず.",
+      "source": "src/content/audio-references/f08.json#/entries/audio.f08.7.sample.04",
+      "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo.",
+      "review": {
+        "status": "draft",
+        "note": "Forma redactada para esta muestra; revisión humana lingüística y de pronunciación pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.pattern.f08.7.01",
+      "itemId": "pattern.f08.7.near-sound-contrasts",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.7.near-sound-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "su"
+      ],
+      "audioRef": "audio.f08.7.sample.01"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.7.02",
+      "itemId": "pattern.f08.7.near-sound-contrasts",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.7.near-sound-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "tsu",
+        "tu"
+      ],
+      "audioRef": "audio.f08.7.sample.02"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.7.03",
+      "itemId": "pattern.f08.7.near-sound-contrasts",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.7.near-sound-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "ji",
+        "zi"
+      ],
+      "audioRef": "audio.f08.7.sample.03"
+    },
+    {
+      "id": "independent.short-answer.pattern.f08.7.04",
+      "itemId": "pattern.f08.7.near-sound-contrasts",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.pattern.f08.7.near-sound-listening",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha el audio y escribe en letras latinas la secuencia japonesa que oíste. No traduzcas ni elijas entre opciones.",
+      "acceptedAnswers": [
+        "zu"
+      ],
+      "audioRef": "audio.f08.7.sample.04"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.pattern.f08.7.near-sound-listening",
+      "editorialId": "F.08.7",
+      "itemId": "pattern.f08.7.near-sound-contrasts",
+      "unitId": "ud.fund.f08-7",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Recepción como respuesta escrita libre por teclado en al menos dos estímulos distintos; alcance seleccionado de F.08.7; modelos TTS identificados."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f08.f08-7",
+    "steps": [
+      {
+        "id": "f08-7.model",
+        "kind": "explanation",
+        "title": "Contrastes de sonidos próximos",
+        "paragraphs": [
+          "Modelo por pares: す (su) / つ (tsu), y じ (ji) / ず (zu). Aquí se compara sonido; la semejanza gráfica pertenece a otra modalidad y no se cuenta como escucha.",
+          "La recuperación muestra audio sin transcripción, modelo ni opciones; se escribe por teclado lo oído."
+        ],
+        "itemIds": [
+          "pattern.f08.7.near-sound-contrasts",
+          "kana.f08.7.su",
+          "kana.f08.7.tsu",
+          "kana.f08.7.ji",
+          "kana.f08.7.zu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.pattern.f08.7.near-sound-listening"
+        ],
+        "examples": [
+          {
+            "id": "example.f08.7.01",
+            "itemId": "kana.f08.7.su",
+            "audioRef": "audio.f08.7.sample.01",
+            "transcript": "す",
+            "answer": "su",
+            "context": "Modelo previo visible: す → su; referencia audio.f08.7.sample.01. Primer miembro del par sonoro す/つ.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.7.02",
+            "itemId": "kana.f08.7.tsu",
+            "audioRef": "audio.f08.7.sample.02",
+            "transcript": "つ",
+            "answer": "tsu",
+            "context": "Modelo previo visible: つ → tsu; referencia audio.f08.7.sample.02. Segundo miembro del par sonoro す/つ.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.7.03",
+            "itemId": "kana.f08.7.ji",
+            "audioRef": "audio.f08.7.sample.03",
+            "transcript": "じ",
+            "answer": "ji",
+            "context": "Modelo previo visible: じ → ji; referencia audio.f08.7.sample.03. Primer miembro del par sonoro じ/ず.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          },
+          {
+            "id": "example.f08.7.04",
+            "itemId": "kana.f08.7.zu",
+            "audioRef": "audio.f08.7.sample.04",
+            "transcript": "ず",
+            "answer": "zu",
+            "context": "Modelo previo visible: ず → zu; referencia audio.f08.7.sample.04. Segundo miembro del par sonoro じ/ず.",
+            "note": "Modelo TTS de enseñanza; pronunciación pendiente de revisión."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.f08.editorial",
+        "title": "Shirube — Temario de Fundamentos F.08",
+        "url": "temario-01-fundamentos.md#F-08",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "F.08.1–F.08.7 fijan los descriptores; las recepciones de este lote son selecciones, no una reescritura del temario."
+        ],
+        "license": "Autoría curricular interna de Shirube; la referencia no incorpora recursos de terceros."
+      },
+      {
+        "id": "source.f08.original-transcriptions",
+        "title": "Shirube — guiones y transcripciones originales de audio F.08",
+        "url": "src/content/audio-references/f08.json",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Los kana, pares y fragmentos se redactaron para este lote; no se copia audio ni transcripción de terceros.",
+          "Los archivos, hashes, licencias de voz y revisiones del audio se registran en media-catalog.json."
+        ],
+        "license": "Transcripciones y fragmentos redactados por Shirube para este lote; no se incorpora audio ni texto de terceros. La licencia del archivo sintetizado dependerá de la voz configurada y se registrará al generarlo."
+      },
+      {
+        "id": "source.f08.voice-plan",
+        "title": "Shirube — catálogo configurado de voces VOICEVOX",
+        "url": "src/course/audio-voice-catalog.json",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "La voz prevista por referencia sigue el selector SHA-256 existente de scripts/generate-audio.mjs y las voces configuradas.",
+          "El plan de voz no implica motor activo, síntesis ni pronunciación revisada."
+        ],
+        "license": "La licencia y crédito de voz se copiarán del catálogo al registrar el audio sintetizado."
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Modelo previo completo en texto; audio y revisión humana pendientes."
+    }
+  }
+}

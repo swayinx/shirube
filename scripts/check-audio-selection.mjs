@@ -225,6 +225,26 @@ try {
   const globalCheck = await run(['--check'], url);
   assert.equal(globalCheck.status, 0, globalCheck.stderr || globalCheck.stdout);
   assert.equal(hash(await readFile(catalogPath)), beforeUnknown, 'El --check global dejó de ser de solo lectura.');
+  // A recording requirement must stop before even contacting a synthesis engine.
+  const recordingId='audio.fixture.human-required',recordingItem='word.fixture.human',recordingOwner='pattern.fixture.contrast';
+  await mkdir(path.join(temp,'src/content/audio-references'),{recursive:true});
+  await mkdir(path.join(temp,'src/course/lesson-payloads'),{recursive:true});
+  await writeFile(path.join(temp,'src/course/lesson-payloads/catalog-index.json'),JSON.stringify({items:[[recordingItem,transcript,transcript],[recordingOwner,'コントラスト','コントラスト']]}));
+  await writeFile(path.join(temp,'src/content/audio-references/recording.json'),JSON.stringify({
+    schema:'shirube.audio-reference-table.v1',level:'N5',domainId:'fixture-recording',transcriptField:'form',
+    entries:[{audioRef:recordingId,itemId:recordingItem,transcript,productionMethod:'human-recording',associatedItemIds:[recordingOwner],recordingRequirement:'Contraste acústico con realización humana controlada; TTS no acredita el rasgo.'}],
+  }));
+  const beforeRecording=engineRequests;
+  const recording=await run(['--id',recordingId],url);
+  assert.equal(recording.status,0,recording.stderr||recording.stdout);
+  assert.equal(engineRequests,beforeRecording,'Un recurso que requiere grabación humana no debe contactar el motor.');
+  const recordingMedia=JSON.parse(await readFile(catalogPath,'utf8')).resources.find(resource=>resource.id===recordingId);
+  assert.equal(recordingMedia.status,'planned');
+  assert.match(recordingMedia.plannedReason,/Contraste acústico/u);
+  assert.equal(recordingMedia.file,undefined);
+  assert(recordingMedia.itemIds.includes(recordingOwner),'El recurso mantiene la asociación al objetivo de contraste, además de su transcripción canónica.');
+  const recordingCheck=await run(['--check','--id',recordingId],url);
+  assert.equal(recordingCheck.status,0,recordingCheck.stderr||recordingCheck.stdout);
   console.log(`Selección de audio: 2 IDs exactos deduplicados; voces explícita/fallback ${expectedFallbackSpeaker}; intersección level/domain/id procesa solo N4; N3/JSON/hash fuera del lote intactos; --check focal/global de solo lectura; negativos de nivel, dominio inexistente y selecciones vacías sin red/escritura.`);
 } finally {
   if (server) await new Promise(resolve => server.close(resolve));

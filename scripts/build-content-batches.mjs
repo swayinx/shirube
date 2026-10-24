@@ -54,7 +54,7 @@ function sourceSnapshot(catalog, additionalObjectives = []) {
     }
   }
   return {
-    items: catalog.items.map(({ id, form, forms, reading, readings }) => ({ id, form, forms, reading, readings })),
+    items: catalog.items.map(({ id, form, forms, reading, readings, contentRole }) => ({ id, form, forms, reading, readings, ...(contentRole ? {contentRole} : {}) })),
     objectiveIds: catalog.objectives.map(objective => objective.id),
     lessonIds: catalog.lessons.map(lesson => lesson.id),
     unitIds: catalog.didacticUnits.map(unit => unit.id),

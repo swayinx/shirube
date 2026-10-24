@@ -1,0 +1,133 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f09.f09-5",
+  "lessonContent": {
+    "intro": "Primero escucha y lee los modelos guiados de esta unidad; después responde por escrito en español a grabaciones independientes. No necesitas hablar ni trazar kana.",
+    "note": "Lección draft y parcial. Los audioRefs siguen planned; no habilita recuperación hasta integrar recursos y completar la revisión requerida. Habla y trazo no son gates N5. Portada pendiente."
+  },
+  "items": [
+    {
+      "id": "phrase.f09.ikimasu",
+      "form": "いまいきます",
+      "reading": "いまいきます",
+      "meaning": "ahora voy",
+      "context": "Frase original corta para contrastar articulación cuidadosa y flujo conectado.",
+      "source": "Autoría original de este lote F.09; no se reutiliza audio existente.",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original del lote F.09; revisión lingüística/contextual pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.listening.obj.phrase.f09.ikimasu.listening-comprehension.opportunity-1",
+      "itemId": "phrase.f09.ikimasu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.phrase.f09.ikimasu.listening-comprehension",
+      "audioRef": "audio.f09.5.practice.ikimasu.careful",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Describe cómo se perciben los límites entre palabras en la frase: ¿qué ocurre cuando pasa de una palabra a la siguiente?",
+      "acceptedAnswers": [
+        "se conservan límites claros",
+        "articulación cuidadosa",
+        "cuidadosa",
+        "los límites se oyen claros"
+      ]
+    },
+    {
+      "id": "independent.listening.obj.phrase.f09.ikimasu.listening-comprehension.opportunity-2",
+      "itemId": "phrase.f09.ikimasu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.phrase.f09.ikimasu.listening-comprehension",
+      "audioRef": "audio.f09.5.practice.ikimasu.connected",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Describe cómo se perciben los límites entre palabras en la frase: ¿qué ocurre cuando pasa de una palabra a la siguiente?",
+      "acceptedAnswers": [
+        "se enlazan",
+        "habla conectada",
+        "enlazada",
+        "hay enlace natural",
+        "los segmentos se conectan"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.phrase.f09.ikimasu.listening-comprehension",
+      "itemId": "phrase.f09.ikimasu",
+      "unitId": "ud.fund.f09-5",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Distinguir articulación cuidadosa y enlace/reducción natural en habla conectada. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f09.f09-5",
+    "steps": [
+      {
+        "id": "f09-5.teaching",
+        "kind": "explanation",
+        "title": "Habla conectada frente a habla cuidadosa",
+        "paragraphs": [
+          "En una frase conectada los límites no siempre se oyen como pausas. Los segmentos pueden enlazarse y algunas vocales pueden reducirse; una articulación más cuidadosa puede hacerlos más nítidos. No se elimina un segmento de la transcripción ni se afirma que todas las realizaciones reduzcan igual.",
+          "Para enseñar esta diferencia se necesitan grabaciones humanas en contexto, con versiones conversacional y cuidadosa del mismo material y revisión competente. Un TTS corriente no demuestra reducción natural. La consigna pide describir lo oído por escrito; no califica una imitación oral."
+        ],
+        "itemIds": [
+          "phrase.f09.ikimasu"
+        ],
+        "introducedObjectiveIds": [
+          "obj.phrase.f09.ikimasu.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "example.f09.5.1",
+            "itemId": "phrase.f09.ikimasu",
+            "audioRef": "audio.f09.5.model.ikimasu.careful",
+            "context": "Modelo humano pendiente: いまいきます en habla cuidadosa. Observa cómo se perciben los límites sin convertir cada mora en una pausa.",
+            "note": "Transcripción mostrada solo en la enseñanza."
+          },
+          {
+            "id": "example.f09.5.2",
+            "itemId": "phrase.f09.ikimasu",
+            "audioRef": "audio.f09.5.model.ikimasu.connected",
+            "context": "Segundo modelo humano pendiente: いまいきます en habla conectada. La reducción depende de la frase y del hablante; debe oírse una realización real, no inferirse por escribirla junta.",
+            "note": "TTS no acredita reducción natural ni enlace."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.temario.f09-descriptors",
+        "title": "Shirube — Fundamentos, F.09",
+        "url": "temario-01-fundamentos.md#F-09",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Alcance editorial de F.09.1–F.09.6: duración moraica, ensordecimiento de /i,u/, sokuon, variación contextual de ん, habla conectada y ritmo moraico.",
+          "No fija estas capacidades como requisito oficial JLPT N5 ni como evaluación de habla."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Explicación y ejemplos redactados; revisión lingüística/didáctica y medios pendientes."
+    }
+  }
+}

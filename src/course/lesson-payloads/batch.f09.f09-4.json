@@ -1,0 +1,230 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f09.f09-4",
+  "lessonContent": {
+    "intro": "Primero escucha y lee los modelos guiados de esta unidad; después responde por escrito en español a grabaciones independientes. No necesitas hablar ni trazar kana.",
+    "note": "Lección draft y parcial. Los audioRefs siguen planned; no habilita recuperación hasta integrar recursos y completar la revisión requerida. Habla y trazo no son gates N5. Portada pendiente."
+  },
+  "items": [
+    {
+      "id": "word.f09.shinbun",
+      "form": "しんぶん",
+      "reading": "しんぶん",
+      "meaning": "periódico",
+      "context": "La primera ん aparece antes de /b/; el modelo de esta unidad escucha el ajuste nasal contextual.",
+      "source": "Autoría original de este lote F.09; no se reutiliza audio existente.",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original del lote F.09; revisión lingüística/contextual pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f09.hon",
+      "form": "ほん",
+      "reading": "ほん",
+      "meaning": "libro",
+      "context": "Palabra que termina en ん; el recorte deja una pausa y no añade consonante posterior.",
+      "source": "Autoría original de este lote F.09; no se reutiliza audio existente.",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original del lote F.09; revisión lingüística/contextual pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f09.genki",
+      "form": "げんき",
+      "reading": "げんき",
+      "meaning": "bienestar / energía",
+      "context": "Modelo adicional original; nasal antes de /k/.",
+      "source": "Autoría original de este lote F.09; no se reutiliza audio existente.",
+      "review": {
+        "status": "draft",
+        "note": "Autoría original del lote F.09; revisión lingüística/contextual pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.listening.obj.word.f09.shinbun.listening-comprehension.opportunity-1",
+      "itemId": "word.f09.shinbun",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f09.shinbun.listening-comprehension",
+      "audioRef": "audio.f09.4.practice.shinbun.take-a",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En la nasal inmediatamente anterior a /b/, ¿qué región se aproxima más al articularla? Nombra el punto en español.",
+      "acceptedAnswers": [
+        "bilabial",
+        "los labios",
+        "labial",
+        "cierre de labios"
+      ]
+    },
+    {
+      "id": "independent.listening.obj.word.f09.shinbun.listening-comprehension.opportunity-2",
+      "itemId": "word.f09.shinbun",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f09.shinbun.listening-comprehension",
+      "audioRef": "audio.f09.4.practice.shinbun.take-b",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En la nasal inmediatamente anterior a /b/, ¿qué región se aproxima más al articularla? Nombra el punto en español.",
+      "acceptedAnswers": [
+        "bilabial",
+        "los labios",
+        "labial",
+        "cierre de labios"
+      ]
+    },
+    {
+      "id": "independent.listening.obj.word.f09.hon.listening-comprehension.opportunity-1",
+      "itemId": "word.f09.hon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f09.hon.listening-comprehension",
+      "audioRef": "audio.f09.4.practice.hon.take-a",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Después de la nasal final, ¿qué evento sigue en el recorte? Descríbelo en español.",
+      "acceptedAnswers": [
+        "una pausa",
+        "pausa",
+        "silencio",
+        "termina la palabra y hay una pausa"
+      ]
+    },
+    {
+      "id": "independent.listening.obj.word.f09.hon.listening-comprehension.opportunity-2",
+      "itemId": "word.f09.hon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f09.hon.listening-comprehension",
+      "audioRef": "audio.f09.4.practice.hon.take-b",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Después de la nasal final, ¿qué evento sigue en el recorte? Descríbelo en español.",
+      "acceptedAnswers": [
+        "una pausa",
+        "pausa",
+        "silencio",
+        "termina la palabra y hay una pausa"
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.f09.shinbun.listening-comprehension",
+      "itemId": "word.f09.shinbun",
+      "unitId": "ud.fund.f09-4",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Reconocer la aproximación bilabial contextual de ん antes de /b/. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+      }
+    },
+    {
+      "id": "obj.word.f09.hon.listening-comprehension",
+      "itemId": "word.f09.hon",
+      "unitId": "ud.fund.f09-4",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Reconocer la pausa después de la mora nasal final sin imponer un alófono único. Grabaciones, criterio de suficiencia y pronunciación pendientes de revisión competente."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f09.f09-4",
+    "steps": [
+      {
+        "id": "f09-4.teaching",
+        "kind": "explanation",
+        "title": "ん contextual: consonantes siguientes y pausas",
+        "paragraphs": [
+          "ん ocupa una mora, pero su gesto nasal varía con el contexto. Antes de sonidos bilabiales como /b/, /p/ o /m/ puede aproximarse a los labios; antes de velares como /k/ o /g/ puede desplazarse hacia atrás. La realización al final de palabra o ante una pausa también varía.",
+          "No hay un único alófono obligatorio para todos los hablantes, posiciones y velocidades. Los modelos y las dos oportunidades por objetivo requieren hablantes competentes, grabación contextual y revisión acústica. Los archivos TTS ordinarios no acreditan alofonía nasal; no se pide producirla al hablar."
+        ],
+        "itemIds": [
+          "word.f09.shinbun",
+          "word.f09.hon",
+          "word.f09.genki"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.f09.shinbun.listening-comprehension",
+          "obj.word.f09.hon.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "example.f09.4.1",
+            "itemId": "word.f09.shinbun",
+            "audioRef": "audio.f09.4.model.shinbun",
+            "context": "Modelo humano pendiente: しんぶん. La primera nasal precede /b/; puede acercarse al punto bilabial, con participación de los labios.",
+            "note": "No enseñar este alófono con TTS estándar."
+          },
+          {
+            "id": "example.f09.4.2",
+            "itemId": "word.f09.genki",
+            "audioRef": "audio.f09.4.model.genki",
+            "context": "Modelo humano pendiente: げんき. Antes de /k/, el punto nasal puede desplazarse hacia la región velar.",
+            "note": "Patrón aproximado, no realización única."
+          },
+          {
+            "id": "example.f09.4.3",
+            "itemId": "word.f09.hon",
+            "audioRef": "audio.f09.4.model.hon",
+            "context": "Modelo humano pendiente: ほん [pausa]. Al final no hay una consonante siguiente que imponga el alófono del ejemplo anterior.",
+            "note": "Debe revisarse la nasal real antes de explicar su calidad acústica."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.temario.f09-descriptors",
+        "title": "Shirube — Fundamentos, F.09",
+        "url": "temario-01-fundamentos.md#F-09",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Alcance editorial de F.09.1–F.09.6: duración moraica, ensordecimiento de /i,u/, sokuon, variación contextual de ん, habla conectada y ritmo moraico.",
+          "No fija estas capacidades como requisito oficial JLPT N5 ni como evaluación de habla."
+        ]
+      },
+      {
+        "id": "source.coelang.f09-nasal",
+        "title": "Tokyo University of Foreign Studies — Mora nasal 1",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/02-03-01.php",
+        "accessedAt": "2026-10-17",
+        "claims": [
+          "La mora nasal ん tiene realizaciones que varían según el contexto consonántico."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Explicación y ejemplos redactados; revisión lingüística/didáctica y medios pendientes."
+    }
+  }
+}

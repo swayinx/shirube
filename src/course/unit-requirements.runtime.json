@@ -3794,6 +3794,526 @@
         "part.ud.n4.d12.deferencia-integracion.N4.40.6": "Selección implementada; revisión editorial pendiente. No declara cubierto todo el apartado: N4.40.6 (Deferencia y comunicación integrada).",
         "part.ud.n4.d12.deferencia-integracion.N4.40.7": "Selección implementada; revisión editorial pendiente. No declara cubierto todo el apartado: N4.40.7 (Deferencia y comunicación integrada)."
       }
+    },
+    "ud.fund.f08-1": {
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "La evidencia seleccionada es escucha; no se evalúa reconocimiento visual."
+        },
+        {
+          "modality": "listening",
+          "status": "present-demo",
+          "basis": "Se especifican 5 tareas escritas independientes con audioRef únicos; los clips TTS están registrados y comprobados por archivo/hash, sin revisión de pronunciación."
+        },
+        {
+          "modality": "keyboard",
+          "status": "present-demo",
+          "basis": "Respuesta libre por teclado; no evalúa destreza de teclado ni IME."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta latina evidencia recepción auditiva, no producción japonesa."
+        },
+        {
+          "modality": "speaking",
+          "status": "not-applicable",
+          "basis": "Articulación/habla se propone aparte, sin puntuación y sin requisito N5."
+        }
+      ],
+      "description": "Reconoce por escucha palabras breves con combinaciones consonante-vocal y transcríbelas por teclado en letras latinas.",
+      "coverNote": "Portada pendiente de asignación editorial; no usar fallback.",
+      "reviewNote": "Modelos TTS comprobados técnicamente; revisión editorial/fonética y portada propia pendientes.",
+      "partScopes": {
+        "part.f08.1": "Transcripción auditiva libre de cinco palabras breves con consonantes combinadas con vocales: かさ・たこ・ねこ・はな・みず. Es una muestra de combinaciones consonante-vocal, no una demostración del inventario completo."
+      }
+    },
+    "ud.fund.f08-2": {
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "La evidencia seleccionada es escucha; no se evalúa reconocimiento visual."
+        },
+        {
+          "modality": "listening",
+          "status": "present-demo",
+          "basis": "Se especifican 5 tareas escritas independientes con audioRef únicos; los clips TTS están registrados y comprobados por archivo/hash, sin revisión de pronunciación."
+        },
+        {
+          "modality": "keyboard",
+          "status": "present-demo",
+          "basis": "Respuesta libre por teclado; no evalúa destreza de teclado ni IME."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta latina evidencia recepción auditiva, no producción japonesa."
+        },
+        {
+          "modality": "speaking",
+          "status": "not-applicable",
+          "basis": "Articulación/habla se propone aparte, sin puntuación y sin requisito N5."
+        }
+      ],
+      "description": "Transcribe palabras breves que contienen cada kana objetivo; cada estímulo aporta una forma identificable.",
+      "coverNote": "Portada pendiente de asignación editorial; no usar fallback.",
+      "reviewNote": "Modelos TTS comprobados técnicamente; revisión editorial/fonética y portada propia pendientes.",
+      "partScopes": {
+        "part.f08.2": "Transcripción auditiva de una palabra clara por cada kana objetivo: し・ち・つ・ふ・じ. し se muestra en kana grande mediante しろ; しゃしん no se usa para adjudicar し aislado ni yōon."
+      }
+    },
+    "ud.fund.f08-3": {
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "La evidencia seleccionada es escucha; no se evalúa reconocimiento visual."
+        },
+        {
+          "modality": "listening",
+          "status": "present-demo",
+          "basis": "Se especifican 9 tareas escritas independientes con audioRef únicos; los clips TTS están registrados y comprobados por archivo/hash, sin revisión de pronunciación."
+        },
+        {
+          "modality": "keyboard",
+          "status": "present-demo",
+          "basis": "Respuesta libre por teclado; no evalúa destreza de teclado ni IME."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta latina evidencia recepción auditiva, no producción japonesa."
+        },
+        {
+          "modality": "speaking",
+          "status": "not-applicable",
+          "basis": "Articulación/habla se propone aparte, sin puntuación y sin requisito N5."
+        }
+      ],
+      "description": "Escribe la secuencia oída en pares controlados de kana sordo/sonoro; la actividad no infiere dominio de pronunciación.",
+      "coverNote": "Portada pendiente de asignación editorial; no usar fallback.",
+      "reviewNote": "Modelos TTS comprobados técnicamente; revisión editorial/fonética y portada propia pendientes.",
+      "partScopes": {
+        "part.f08.3": "Transcripción auditiva de los pares か/が, さ/ざ, た/だ y は/ば/ぱ para observar sonoridad escrita; no se evalúa producción ni articulación."
+      }
+    },
+    "ud.fund.f08-4": {
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "La evidencia seleccionada es escucha; no se evalúa reconocimiento visual."
+        },
+        {
+          "modality": "listening",
+          "status": "present-demo",
+          "basis": "Se especifican 4 tareas escritas independientes con audioRef únicos; los clips TTS están registrados y comprobados por archivo/hash, sin revisión de pronunciación."
+        },
+        {
+          "modality": "keyboard",
+          "status": "present-demo",
+          "basis": "Respuesta libre por teclado; no evalúa destreza de teclado ni IME."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta latina evidencia recepción auditiva, no producción japonesa."
+        },
+        {
+          "modality": "speaking",
+          "status": "not-applicable",
+          "basis": "Articulación/habla se propone aparte, sin puntuación y sin requisito N5."
+        }
+      ],
+      "description": "Escucha tres palabras con ら行 y las transcribe por teclado. El ejercicio no acredita por sí solo la cualidad de golpe alveolar.",
+      "coverNote": "Portada pendiente de asignación editorial; no usar fallback.",
+      "reviewNote": "Modelos TTS comprobados técnicamente; revisión editorial/fonética y portada propia pendientes.",
+      "partScopes": {
+        "part.f08.4": "Transcripción de palabras con ら・り・る en distintas posiciones (から・とら・くるま・とり). Reconocer su realización como golpe breve alveolar y diferenciarla de r/l del español requiere grabación humana revisada."
+      }
+    },
+    "ud.fund.f08-5": {
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "La evidencia seleccionada es escucha; no se evalúa reconocimiento visual."
+        },
+        {
+          "modality": "listening",
+          "status": "present-demo",
+          "basis": "Se especifican 4 tareas escritas independientes con audioRef únicos; los clips TTS están registrados y comprobados por archivo/hash, sin revisión de pronunciación."
+        },
+        {
+          "modality": "keyboard",
+          "status": "present-demo",
+          "basis": "Respuesta libre por teclado; no evalúa destreza de teclado ni IME."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta latina evidencia recepción auditiva, no producción japonesa."
+        },
+        {
+          "modality": "speaking",
+          "status": "not-applicable",
+          "basis": "Articulación/habla se propone aparte, sin puntuación y sin requisito N5."
+        }
+      ],
+      "description": "Transcribe palabras breves con los kana objetivo. La guía articulatoria no se presenta como diferencia acústica garantizada por TTS.",
+      "coverNote": "Portada pendiente de asignación editorial; no usar fallback.",
+      "reviewNote": "Modelos TTS comprobados técnicamente; revisión editorial/fonética y portada propia pendientes.",
+      "partScopes": {
+        "part.f08.5": "Transcripción de tokens con ふ・し・ち・つ como apoyo a la escucha de las formas; la comparación de realizaciones articulatorias queda parcial hasta disponer de grabaciones humanas variadas."
+      }
+    },
+    "ud.fund.f08-6": {
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "La evidencia seleccionada es escucha; no se evalúa reconocimiento visual."
+        },
+        {
+          "modality": "listening",
+          "status": "present-demo",
+          "basis": "Se especifican 4 tareas escritas independientes con audioRef únicos; los clips TTS están registrados y comprobados por archivo/hash, sin revisión de pronunciación."
+        },
+        {
+          "modality": "keyboard",
+          "status": "present-demo",
+          "basis": "Respuesta libre por teclado; no evalúa destreza de teclado ni IME."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta latina evidencia recepción auditiva, no producción japonesa."
+        },
+        {
+          "modality": "speaking",
+          "status": "not-applicable",
+          "basis": "Articulación/habla se propone aparte, sin puntuación y sin requisito N5."
+        }
+      ],
+      "description": "Reconoce si el fragmento oído contiene un kana pequeño de yōon o dos kana grandes y escribe su transcripción latina.",
+      "coverNote": "Portada pendiente de asignación editorial; no usar fallback.",
+      "reviewNote": "Modelos TTS comprobados técnicamente; revisión editorial/fonética y portada propia pendientes.",
+      "partScopes": {
+        "part.f08.6": "Transcripción auditiva contrastiva de yōon frente a dos kana grandes: きゃ/きや y しゃ/しや. Las parejas difieren en la secuencia y se escuchan como estímulos separados, sin opción múltiple."
+      }
+    },
+    "ud.fund.f08-7": {
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "La evidencia seleccionada es escucha; no se evalúa reconocimiento visual."
+        },
+        {
+          "modality": "listening",
+          "status": "present-demo",
+          "basis": "Se especifican 4 tareas escritas independientes con audioRef únicos; los clips TTS están registrados y comprobados por archivo/hash, sin revisión de pronunciación."
+        },
+        {
+          "modality": "keyboard",
+          "status": "present-demo",
+          "basis": "Respuesta libre por teclado; no evalúa destreza de teclado ni IME."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta latina evidencia recepción auditiva, no producción japonesa."
+        },
+        {
+          "modality": "speaking",
+          "status": "not-applicable",
+          "basis": "Articulación/habla se propone aparte, sin puntuación y sin requisito N5."
+        }
+      ],
+      "description": "Escribe los fragmentos oídos en los pares す/つ y じ/ず; no elijas opciones ni identifiques kana por su forma visual.",
+      "coverNote": "Portada pendiente de asignación editorial; no usar fallback.",
+      "reviewNote": "Modelos TTS comprobados técnicamente; revisión editorial/fonética y portada propia pendientes.",
+      "partScopes": {
+        "part.f08.7": "Transcripción auditiva de los pares de sonido す/つ y じ/ず. Se limita a la proximidad sonora; la semejanza visual de otros kana no se presenta como evidencia auditiva."
+      }
+    },
+    "ud.fund.f09-1": {
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "La lectura de kana no sustituye la percepción auditiva."
+        },
+        {
+          "modality": "listening",
+          "status": "present-demo",
+          "basis": "Modelos y dos oportunidades TTS por objetivo; archivos comprobados y voces declaradas, sin revisión de pronunciación."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "Teclado solo recibe la respuesta en español; no se puntúa como habilidad."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No hay tarea de trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta escrita es breve y en español; no evalúa producción japonesa."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Imitación y producción oral quedan separadas, sin puntuación automática ni gate N5."
+        }
+      ],
+      "description": "Escucha y cuenta la diferencia de una mora en el par familiar おばさん／おばあさん.",
+      "coverNote": "Portada pendiente de asignación editorial; no usar fallback.",
+      "reviewNote": "Alcance parcial. Audio y revisión humana pendientes; portada propia pendiente, sin imagen de relleno.",
+      "partScopes": {
+        "part.f09.1": "Escucha y cuenta la diferencia de una mora en el par familiar おばさん／おばあさん."
+      }
+    },
+    "ud.fund.f09-2": {
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "La lectura de kana no sustituye la percepción auditiva."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "La distinción de sonoridad solo se podrá evaluar con dos realizaciones humanas controladas por objetivo; los modelos y las tareas permanecen planned."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "Teclado solo recibe la respuesta en español; no se puntúa como habilidad."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No hay tarea de trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta escrita es breve y en español; no evalúa producción japonesa."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Imitación y producción oral quedan separadas, sin puntuación automática ni gate N5."
+        }
+      ],
+      "description": "Compara una vocal alta sonora y una realización ensordecida en un entorno de consonantes sordas, sin convertir la tendencia en regla absoluta.",
+      "coverNote": "Portada pendiente de asignación editorial; no usar fallback.",
+      "reviewNote": "Alcance parcial. Audio y revisión humana pendientes; portada propia pendiente, sin imagen de relleno.",
+      "partScopes": {
+        "part.f09.2": "Compara una vocal alta sonora y una realización ensordecida en un entorno de consonantes sordas, sin convertir la tendencia en regla absoluta."
+      }
+    },
+    "ud.fund.f09-3": {
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "La lectura de kana no sustituye la percepción auditiva."
+        },
+        {
+          "modality": "listening",
+          "status": "present-demo",
+          "basis": "Modelos y dos oportunidades TTS por objetivo; archivos comprobados y voces declaradas, sin revisión de pronunciación."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "Teclado solo recibe la respuesta en español; no se puntúa como habilidad."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No hay tarea de trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta escrita es breve y en español; no evalúa producción japonesa."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Imitación y producción oral quedan separadas, sin puntuación automática ni gate N5."
+        }
+      ],
+      "description": "Escucha formas con y sin っ; cuenta el cierre como mora propia y no añadas una vocal para leerlo.",
+      "coverNote": "Portada pendiente de asignación editorial; no usar fallback.",
+      "reviewNote": "Alcance parcial. Audio y revisión humana pendientes; portada propia pendiente, sin imagen de relleno.",
+      "partScopes": {
+        "part.f09.3": "Escucha formas con y sin っ; cuenta el cierre como mora propia y no añadas una vocal para leerlo."
+      }
+    },
+    "ud.fund.f09-4": {
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "La lectura de kana no sustituye la percepción auditiva."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "Dos oportunidades escritas por objetivo están preparadas con audioRefs distintos, pero exigen toma humana contextual y revisión de alofonía; no se afirma que TTS las produzca."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "Teclado solo recibe la respuesta en español; no se puntúa como habilidad."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No hay tarea de trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta escrita es breve y en español; no evalúa producción japonesa."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Imitación y producción oral quedan separadas, sin puntuación automática ni gate N5."
+        }
+      ],
+      "description": "Reconoce cómo cambia la realización aproximada de ん antes de consonantes y al final de un recorte.",
+      "coverNote": "Portada pendiente de asignación editorial; no usar fallback.",
+      "reviewNote": "Alcance parcial. Audio y revisión humana pendientes; portada propia pendiente, sin imagen de relleno.",
+      "partScopes": {
+        "part.f09.4": "Reconoce cómo cambia la realización aproximada de ん antes de consonantes y al final de un recorte."
+      }
+    },
+    "ud.fund.f09-5": {
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "La lectura de kana no sustituye la percepción auditiva."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "El par cuidado/conectado necesita grabación humana contextual y revisión; ni los modelos ni las dos tareas están disponibles hasta producirlos."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "Teclado solo recibe la respuesta en español; no se puntúa como habilidad."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No hay tarea de trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta escrita es breve y en español; no evalúa producción japonesa."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Imitación y producción oral quedan separadas, sin puntuación automática ni gate N5."
+        }
+      ],
+      "description": "Escucha una frase original en dos estilos naturales y describe el enlace entre palabras sin asumir que cada reducción sea obligatoria.",
+      "coverNote": "Portada pendiente de asignación editorial; no usar fallback.",
+      "reviewNote": "Alcance parcial. Audio y revisión humana pendientes; portada propia pendiente, sin imagen de relleno.",
+      "partScopes": {
+        "part.f09.5": "Escucha una frase original en dos estilos naturales y describe el enlace entre palabras sin asumir que cada reducción sea obligatoria."
+      }
+    },
+    "ud.fund.f09-6": {
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "La lectura de kana no sustituye la percepción auditiva."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "El ritmo se mantiene como objetivo propuesto: grabaciones humanas y revisión acústica contrastiva pendientes; la explicación escrita no acredita escucha."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "Teclado solo recibe la respuesta en español; no se puntúa como habilidad."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No hay tarea de trazo manual."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta escrita es breve y en español; no evalúa producción japonesa."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Imitación y producción oral quedan separadas, sin puntuación automática ni gate N5."
+        }
+      ],
+      "description": "Reconoce la mora como unidad temporal de referencia del japonés, separándola del acento de intensidad del español.",
+      "coverNote": "Portada pendiente de asignación editorial; no usar fallback.",
+      "reviewNote": "Alcance parcial. Audio y revisión humana pendientes; portada propia pendiente, sin imagen de relleno.",
+      "partScopes": {
+        "part.f09.6": "Reconoce la mora como unidad temporal de referencia del japonés, separándola del acento de intensidad del español."
+      }
     }
   },
   "lessons": {
@@ -4292,6 +4812,32 @@
     "batch.n3.d04.l13": "Realiza pedidos y consulta existencias, reposición y fechas de envío.",
     "batch.n3.d04.l14": "Presenta un reclamo y comprende la respuesta de la tienda.",
     "batch.n3.d04.l15": "Conserva comprobantes y verifica el resultado de una operación comercial.",
-    "review.unit.ud.n3.d04.alimentacion-compras": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados."
+    "review.unit.ud.n3.d04.alimentacion-compras": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados.",
+    "batch.f08.f08-1": "Reconoce por escucha palabras breves con combinaciones consonante-vocal y transcríbelas por teclado en letras latinas.",
+    "review.unit.ud.fund.f08-1": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados.",
+    "batch.f08.f08-2": "Transcribe palabras breves que contienen cada kana objetivo; cada estímulo aporta una forma identificable.",
+    "review.unit.ud.fund.f08-2": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados.",
+    "batch.f08.f08-3": "Escribe la secuencia oída en pares controlados de kana sordo/sonoro; la actividad no infiere dominio de pronunciación.",
+    "review.unit.ud.fund.f08-3": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados.",
+    "batch.f08.f08-4": "Escucha tres palabras con ら行 y las transcribe por teclado. El ejercicio no acredita por sí solo la cualidad de golpe alveolar.",
+    "review.unit.ud.fund.f08-4": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados.",
+    "batch.f08.f08-5": "Transcribe palabras breves con los kana objetivo. La guía articulatoria no se presenta como diferencia acústica garantizada por TTS.",
+    "review.unit.ud.fund.f08-5": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados.",
+    "batch.f08.f08-6": "Reconoce si el fragmento oído contiene un kana pequeño de yōon o dos kana grandes y escribe su transcripción latina.",
+    "review.unit.ud.fund.f08-6": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados.",
+    "batch.f08.f08-7": "Escribe los fragmentos oídos en los pares す/つ y じ/ず; no elijas opciones ni identifiques kana por su forma visual.",
+    "review.unit.ud.fund.f08-7": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados.",
+    "batch.f09.f09-1": "Escucha y cuenta la diferencia de una mora en el par familiar おばさん／おばあさん.",
+    "review.unit.ud.fund.f09-1": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados.",
+    "batch.f09.f09-2": "Compara una vocal alta sonora y una realización ensordecida en un entorno de consonantes sordas, sin convertir la tendencia en regla absoluta.",
+    "review.unit.ud.fund.f09-2": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados.",
+    "batch.f09.f09-3": "Escucha formas con y sin っ; cuenta el cierre como mora propia y no añadas una vocal para leerlo.",
+    "review.unit.ud.fund.f09-3": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados.",
+    "batch.f09.f09-4": "Reconoce cómo cambia la realización aproximada de ん antes de consonantes y al final de un recorte.",
+    "review.unit.ud.fund.f09-4": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados.",
+    "batch.f09.f09-5": "Escucha una frase original en dos estilos naturales y describe el enlace entre palabras sin asumir que cada reducción sea obligatoria.",
+    "review.unit.ud.fund.f09-5": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados.",
+    "batch.f09.f09-6": "Reconoce la mora como unidad temporal de referencia del japonés, separándola del acento de intensidad del español.",
+    "review.unit.ud.fund.f09-6": "Recuperación escrita de objetivos presentados, filtrada por tarea y sus requisitos observados."
   }
 }

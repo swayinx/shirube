@@ -21,16 +21,26 @@ async function jsonFiles(dir) {
   catch (error) { if (error.code === 'ENOENT') return []; throw error; }
 }
 
-function addReference(groups, { audioRef, transcript, itemId, level, domainId, location, voiceId, uses = audioUses }) {
+function addReference(groups, { audioRef, transcript, itemId, level, domainId, location, voiceId, uses = audioUses, productionMethod = 'voicevox', recordingRequirement, associatedItemIds = [], objectiveId }) {
   if (!audioRef) return;
   if (!/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(audioRef)) throw new Error(`${location}: audioRef inválido: ${audioRef}`);
   if (typeof transcript !== 'string' || !kanaOnly.test(transcript)) throw new Error(`${location}: reading debe contener solo kana y puntuación japonesa: ${JSON.stringify(transcript)}`);
   if (!/^[A-Z][A-Z0-9]*$/.test(level)) throw new Error(`${location}: level inválido: ${level}`);
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(domainId)) throw new Error(`${location}: domainId no es seguro como directorio: ${domainId}`);
+  if (!['voicevox','human-recording'].includes(productionMethod) || (productionMethod === 'human-recording' && (typeof recordingRequirement !== 'string' || !recordingRequirement.trim()))) throw new Error(`${location}: productionMethod/recordingRequirement inválidos`);
   const current = groups.get(audioRef) ?? { audioRef, transcript, levels: new Set(), itemIds: new Set(), domainIds: new Set(), voiceIds: new Set(), uses: new Set(), locations: [] };
   if (current.transcript !== transcript) throw new Error(`${audioRef}: se declaró con transcripciones distintas (${current.transcript} / ${transcript})`);
+  if (current.productionMethod && current.productionMethod !== productionMethod) throw new Error(`${audioRef}: métodos de producción incompatibles`);
+  current.productionMethod = productionMethod;
+  if (recordingRequirement) current.recordingRequirement = recordingRequirement;
   current.levels.add(level);
   current.itemIds.add(itemId);
+  current.additionalItemIds ??= new Set();
+  for (const id of associatedItemIds) current.additionalItemIds.add(id);
+  if (objectiveId) {
+    if (current.objective?.id && current.objective.id !== objectiveId) throw new Error(`${audioRef}: objetivos de audio incompatibles`);
+    current.objective = {id:objectiveId,statement:'Modelo auditivo asociado al objetivo declarado en la tabla de recursos.'};
+  }
   current.domainIds.add(domainId);
   if (voiceId) current.voiceIds.add(String(voiceId));
   for (const use of uses) current.uses.add(use);
@@ -80,6 +90,8 @@ async function discoverReferences() {
       if (table.schema !== 'shirube.audio-reference-table.v1' || !['form', 'reading'].includes(table.transcriptField) || !Array.isArray(table.entries)) {
         throw new Error(`${path.relative(root, file)}: esquema de referencias de audio inválido`);
       }
+      const objectiveIds = table.entries.some(entry => entry.objectiveId !== undefined)
+        ? new Set((await readJson(path.join(root,'src/course/catalog-order.json'))).objectiveIds) : undefined;
       if (table.domainId) domainIds.add(table.domainId);
       for (const [entryIndex, entry] of table.entries.entries()) {
         if (entry.domainId) domainIds.add(entry.domainId);
@@ -91,16 +103,22 @@ async function discoverReferences() {
         if (!item || canonicalTranscript !== entry.transcript) {
           throw new Error(`${location}: transcript no coincide con ${entry.itemId}.${transcriptField} del catálogo generado`);
         }
+        if (entry.associatedItemIds !== undefined && (!Array.isArray(entry.associatedItemIds) || entry.associatedItemIds.some(id => typeof id !== 'string' || !itemById.has(id)))) throw new Error(`${location}: associatedItemIds debe referenciar ítems del catálogo`);
+        if (entry.objectiveId !== undefined && !objectiveIds?.has(entry.objectiveId)) throw new Error(`${location}: objetivo auditivo desconocido`);
         const existing = groups.get(entry.audioRef);
         if (existing) {
+          if (entry.productionMethod && entry.productionMethod !== existing.productionMethod) throw new Error(`${location}: métodos de producción incompatibles`);
           if (existing.transcript !== entry.transcript) throw new Error(`${location}: ${entry.audioRef} ya declara otra transcripción`);
           existing.additionalItemIds ??= new Set();
           existing.additionalItemIds.add(entry.itemId);
+          for (const id of entry.associatedItemIds ?? []) existing.additionalItemIds.add(id);
           existing.locations.push(`${location}/audioRef`);
           continue;
         }
         addReference(groups, {
           audioRef: entry.audioRef,
+          productionMethod: entry.productionMethod, recordingRequirement: entry.recordingRequirement, voiceId: entry.plannedVoiceId,
+          associatedItemIds: entry.associatedItemIds, objectiveId: entry.objectiveId,
           transcript: entry.transcript,
           itemId: entry.itemId,
           level: entry.level ?? table.level,
@@ -145,7 +163,7 @@ function plannedResource(reference) {
     id: reference.audioRef,
     kind: 'audio',
     status: 'planned',
-    itemIds: reference.itemIds,
+    itemIds: [...new Set([...reference.itemIds, ...reference.additionalItemIds])].sort(),
     uses: reference.uses,
     language: 'ja',
     transcript: reference.transcript,
@@ -155,7 +173,9 @@ function plannedResource(reference) {
       statement: 'Comprender de forma auditiva el contenido asociado a esta pregunta.',
     },
     source: { proposal: reference.locations.join(' | ') },
-    plannedReason: `Pendiente de síntesis para ${reference.audioRef}; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.`,
+    plannedReason: reference.productionMethod === 'human-recording'
+      ? `${reference.audioRef}: ${reference.recordingRequirement}`
+      : `Pendiente de síntesis para ${reference.audioRef}; el archivo no se declara disponible hasta generar y verificar su Ogg/Opus.`,
     license: null,
     intendedUse: 'Audio generado pendiente de revisión técnica, didáctica y de pronunciación.',
     reviews: {
@@ -333,6 +353,7 @@ async function checkState(references, catalog, voiceCatalog, { selectedIds } = {
   for (const reference of references) {
     const media = byId.get(reference.audioRef);
     if (!media) { errors.push(`${reference.audioRef}: falta medio declarado en media-catalog.json`); continue; }
+    if (reference.productionMethod === 'human-recording' && media.status === 'available' && media.production?.method !== 'recorded') errors.push(`${media.id}: requiere grabación humana, no síntesis`);
     if (media.kind !== 'audio') errors.push(`${reference.audioRef}: el audioRef no apunta a kind audio`);
     if (media.transcript !== reference.transcript) errors.push(`${reference.audioRef}: transcript no coincide con reading`);
     const expectedObjective = plannedResource(reference).objective;
@@ -427,7 +448,7 @@ async function main(argv = process.argv.slice(2)) {
   const { checkOnly, requestedIds, level, domain } = options;
   const [{ references, domainIds }, catalog, voiceCatalog] = await Promise.all([discoverReferences(), readJson(catalogPath), readJson(voicesPath)]);
   const mediaById = new Map(catalog.resources.map(media => [media.id, media]));
-  for (const reference of references) reference.objective = mediaById.get(reference.audioRef)?.objective;
+  for (const reference of references) reference.objective ??= mediaById.get(reference.audioRef)?.objective;
   validateVoiceCatalog(voiceCatalog);
   // Assign every voice from the complete canonical plan before applying any CLI selection.
   const fullPlan = references.map(reference => ({ reference, voice: selectedVoice(reference, voiceCatalog.voices) }));
@@ -455,6 +476,10 @@ async function main(argv = process.argv.slice(2)) {
   for (const planItem of plan) {
     const { reference } = planItem;
     const media = catalog.resources.find(candidate => candidate.id === reference.audioRef);
+    if (reference.productionMethod === 'human-recording') {
+      if (media.status === 'available' && media.production?.method !== 'recorded') throw new Error(`${media.id}: requiere grabación humana, no síntesis`);
+      continue;
+    }
     if (media?.status !== 'available' || !media.file || !/^[a-f0-9]{64}$/.test(media.sha256 ?? '')) {
       pending.push(planItem);
       continue;
@@ -466,7 +491,7 @@ async function main(argv = process.argv.slice(2)) {
   }
   if (!pending.length) {
     if (changed) await saveCatalog(catalog);
-    console.log(`Sin medios pendientes de síntesis; ${selectedReferences.length} referencias seleccionadas ya disponibles.`);
+    console.log(`Sin medios pendientes de síntesis; ${selectedReferences.length} referencias seleccionadas, incluidas grabaciones humanas que conservan su estado planned.`);
     return;
   }
   const engine = await engineInfo();

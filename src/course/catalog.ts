@@ -5,6 +5,7 @@ import { kanaExtensionItems, kanaExtensionObjectives, kanaExtensionLessons, kana
 import { buildYoonBatch } from './yoon-batch';
 import { buildN5NominalBatch } from './n5-nominal-batch';
 import { buildF07Batch } from './f07-batch';
+import { buildSupplementalBatches } from './supplemental-batches';
 import { buildN5CommunicationBatch } from './n5-communication-batch';
 import n5Content from './n5-content.runtime.json';
 import f12Metadata from './f12-catalog-metadata.json';
@@ -22,7 +23,7 @@ export type ObjectivePrerequisite = { objectiveId: string; modality: Modality; r
 export type EditorialReviewScope = 'objective'|'prerequisites'|'form'|'reading'|'meaning'|'structure'|'source';
 export type EditorialReview = { status: 'draft'; note: string } | { status: 'approved'; reviewer: string; reviewedAt: string; scope: EditorialReviewScope[]; note?: string };
 export type Objective = { id: string; itemId: string; unitId: string; modality: Modality; dimension: ObjectiveDimension; status: 'draft' | 'published'; prerequisites: ObjectivePrerequisite[]; supportEditorialIds?: string[]; review: EditorialReview };
-export type Item = { id: string; form: string; forms?: string[]; reading: string; readings?:string[]; meaning?: string; meanings?: string[]; context?: string; source?: string; componentIds?: string[]; review: EditorialReview; payloadLoading?: 'deferred' };
+export type Item = { contentRole?: 'phonetic-stimulus'; id: string; form: string; forms?: string[]; reading: string; readings?:string[]; meaning?: string; meanings?: string[]; context?: string; source?: string; componentIds?: string[]; review: EditorialReview; payloadLoading?: 'deferred' };
 export type Task = { id: string; itemId: string; kind: 'reading' | 'writing' | 'meaning' | 'short-answer' | 'open-response'; mode: 'guided' | 'independent' | 'review'; objectiveId: string; responseSpec: ResponseSpec; prompt?: string; stimulus?: string; acceptedAnswers?: string[]; rubricRef?: string; modelAnswer?: string; selfCheckCriteria?: string[]; textRef?: string; audioRef?: string; evidenceRevision?: number; payloadLoading?: 'deferred' };
 export type Lesson = { id: string; reference: string; title: string; description: string; intro?: string; note: string; art?: string; coverMediaId?: string; coverStatus?:'selected-preview'|'pending-selection'; payloadLoading?: 'deferred'; introducedObjectiveIds: string[]; requiredIntroducedObjectiveIds?: string[]; selectionFrequency?: {source:'JMdict priority tags';lemmaCount:number;sampleSize:number;commonCount:number;newsRankMedian?:number}; coverTone: 'foundation'|'vocabulary'|'review'|'pattern'|'application'|'mixed'; items: Item[]; tasks: Task[]; review?: boolean; reviewForUnitId?:string; reviewBank?:boolean };
 type ContentBatchArtifact = {
@@ -76,6 +77,8 @@ const n5SmallObjectives: Objective[] = n5SmallIndex.objectives;
 const n5SmallLessons: Lesson[] = n5SmallIndex.lessons.map(lesson => ({ ...lesson, coverStatus: 'pending-selection', items: lesson.itemIds.map(id => n5SmallItems.find(item => item.id === id)!), tasks: lesson.tasks.map(task => ({ ...task, payloadLoading: 'deferred' })) }));
 const n5SmallUnits: DidacticUnit[] = n5SmallIndex.units.map(unit => ({ ...unit, cover: { status: 'pending-selection', unique: true, note: 'Portada propia pendiente de selección; derechos y revisión humana pendientes, sin relleno.' } }));
 const baseItems: Item[] = [...previousItems,...yoonBatch.items,...n5NominalBatch.items,...f07Batch.items,...n5CommunicationBatch.items,...f12Batch.items,...n4Batch.items,...n5SmallItems,...contentBatch.items];
+const supplementalBatch = buildSupplementalBatches(baseItems);
+baseItems.push(...supplementalBatch.items);
 let itemRegistry: Item[] = baseItems;
 export function itemFor(id: string): Item {
   const item = itemRegistry.find(candidate => candidate.id === id);
@@ -110,7 +113,7 @@ const lexicalObjectives: Objective[] = [...vowelWords, ...kWords].flatMap(item =
     { id: meaningObjective(item.id), itemId: item.id, unitId, modality: 'reading' as const, dimension: 'lexical-meaning-retrieval' as const, status: 'draft' as const, prerequisites: componentPrerequisites, review: draftObjectiveReview },
   ];
 });
-const baseObjectives: Objective[] = [...kanaObjectives, ...lexicalObjectives, ...batchObjectives, ...kanaExtensionObjectives, ...yoonBatch.objectives, ...n5NominalBatch.objectives, ...f07Batch.objectives, ...n5CommunicationBatch.objectives, ...f12Batch.objectives,...n4Batch.objectives,...n5SmallObjectives,...contentBatch.objectives];
+const baseObjectives: Objective[] = [...kanaObjectives, ...lexicalObjectives, ...batchObjectives, ...kanaExtensionObjectives, ...yoonBatch.objectives, ...n5NominalBatch.objectives, ...f07Batch.objectives, ...n5CommunicationBatch.objectives, ...f12Batch.objectives,...n4Batch.objectives,...n5SmallObjectives,...contentBatch.objectives, ...supplementalBatch.objectives];
 const n5UsagePackage = n5Content.units[0] as DidacticUnit;
 const catalogOrder = catalogOrderSource as { itemIds: string[]; objectiveIds: string[]; lessonIds: string[] };
 export const items: Item[] = orderCatalogRecords([...baseItems, ...n5Content.items] as Item[], catalogOrder.itemIds, 'item');
@@ -270,7 +273,7 @@ didacticUnits.push({ id:koUnit,title:'Hiragana: こ',description:'Lee y recupera
 ]});
 didacticUnits.push(...n4Batch.units);
 didacticUnits.push(...n5SmallUnits);
-didacticUnits.push(...contentBatch.units);
+didacticUnits.push(...contentBatch.units, ...supplementalBatch.units);
 
 for (const [lessonId, unitId, editorialId] of [
   ['batch.n5.communication.identity','ud.n5.nominal.identity','N5.01.1'],
@@ -288,7 +291,7 @@ for (const [lessonId, unitId, editorialId] of [
 const originalCurricularLessons = [...lessons];
 const extensionCurricularLessons = kanaExtensionLessons;
 const n5RuntimeLessons = n5Content.lessons as unknown as Lesson[];
-lessons.push(...extensionCurricularLessons, ...yoonBatch.lessons, ...n5NominalBatch.lessons, ...f07Batch.lessons, ...n5CommunicationBatch.lessons, ...n5RuntimeLessons, ...f12Batch.lessons, ...n4Batch.lessons, ...contentBatch.lessons);
+lessons.push(...extensionCurricularLessons, ...yoonBatch.lessons, ...n5NominalBatch.lessons, ...f07Batch.lessons, ...n5CommunicationBatch.lessons, ...n5RuntimeLessons, ...f12Batch.lessons, ...n4Batch.lessons, ...contentBatch.lessons, ...supplementalBatch.lessons);
 const generatedReviewLessons = buildUnitReviews(
   didacticUnits,
   lessons,
@@ -338,8 +341,8 @@ const journeyUnits = n5SmallUnits.filter(unit => unit.id === 'ud.n5.journeys-act
 const journeyLessons = n5SmallLessons.filter(lesson => journeyLessonIds.has(lesson.id));
 lessons.push(...journeyLessons);
 lessons.push(...buildUnitReviews(journeyUnits, journeyLessons, objectives, items).filter(lesson => lesson.id === 'review.unit.ud.n5.journeys-action-place'));
-const contentBatchLessonById = new Map(contentBatch.lessons.map(lesson => [lesson.id, lesson]));
-for (const unit of contentBatch.units) {
+const contentBatchLessonById = new Map([...contentBatch.lessons, ...supplementalBatch.lessons].map(lesson => [lesson.id, lesson]));
+for (const unit of [...contentBatch.units, ...supplementalBatch.units]) {
   lessons.push(...unit.lessons.flatMap(lessonId => {
     const lesson = contentBatchLessonById.get(lessonId);
     return lesson ? [lesson] : [];
@@ -386,7 +389,7 @@ const routeCandidates = [
   ...batchLearningPathLessonIds, ...kanaExtensionLearningPathLessonIds, ...yoonBatch.learningPathLessonIds,
   ...n5CommunicationBatch.learningPathLessonIds, ...f07Batch.learningPathLessonIds,
   'curriculum.hiragana.ko-recovery', 'curriculum.hiragana.k-recovery', ...n5Content.learningPathLessonIds,
-  ...f12Batch.learningPathLessonIds, ...n4Batch.learningPathLessonIds, ...n5SmallIndex.learningPathLessonIds, ...contentBatch.learningPathLessonIds,
+  ...f12Batch.learningPathLessonIds, ...n4Batch.learningPathLessonIds, ...n5SmallIndex.learningPathLessonIds, ...contentBatch.learningPathLessonIds, ...supplementalBatch.learningPathLessonIds,
 ];
 export type LearningPathOrderIssue = {
   kind: 'duplicate-lesson'|'unknown-lesson'|'unknown-objective'|'unknown-prerequisite'|'modality-mismatch'|'missing-provider'|'provider-not-before';
