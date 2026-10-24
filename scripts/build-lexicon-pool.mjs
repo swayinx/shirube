@@ -5,7 +5,7 @@ import { gunzipSync } from 'node:zlib';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { allowedForms, excludedFormInfoTags, excludedSenseTags, parseJmdictEntries } from './lexicon-jmdict.mjs';
+import { allowedForms, excludedFormInfoTags, excludedSenseTags, isCommonPriority as priority, parseJmdictEntries } from './lexicon-jmdict.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const upstream = path.join(root, 'docs/material/kanji/upstream');
@@ -28,7 +28,6 @@ const relationshipsPath = path.join(upstream, 'vocab/relationships.json');
 const relationshipBytes = await readFile(relationshipsPath);
 assert.equal(sha256(relationshipBytes), sourceManifest.local_sha256['vocab/relationships.json'], 'Snapshot local de OpenJLPT cambió.');
 const relationships = JSON.parse(relationshipBytes);
-const priority = tag => ['ichi1', 'news1'].includes(tag) || /^nf(?:0[1-9]|[1-3][0-9]|4[0-8])$/u.test(tag);
 const posForKanaPool = new Set(['adv', 'conj', 'vs', 'v1', 'v5aru', 'v5b', 'v5g', 'v5k', 'v5m', 'v5n', 'v5r', 'v5s', 'v5t', 'v5u', 'v5u-s', 'adj-i', 'adj-na', 'adj-no', 'adj-pn', 'adj-t']);
 const inventory = JSON.parse(await readFile(path.join(root, 'docs/material/kanji/inventario.json'), 'utf8'));
 const kanjiLevel = new Map(Object.entries(inventory.characters ?? {}).flatMap(([level, rows]) => rows.map(row => [row.character, level])));
@@ -91,7 +90,9 @@ for (const [jmdictId, entry] of entries) {
     if (!priorityTags.some(priority)) continue;
     const kanaOnly = !/\p{Script=Han}/u.test(form.word);
     const bandFromForm = [...new Set([...form.word].map(character => kanjiLevel.get(character)).filter(level => levelRank.has(level)))].sort((a, b) => levelRank.get(b) - levelRank.get(a))[0];
-    const band = kanaOnly ? kanaPositionLevel(priorityTags, form.senses) : bandFromForm;
+    const hasUnmappedHan = [...form.word].some(character => /\p{Script=Han}/u.test(character) && !kanjiLevel.has(character));
+    // Candidate band only: an unmapped common graph must not make a valid word unresolvable.
+    const band = kanaOnly ? kanaPositionLevel(priorityTags, form.senses) : bandFromForm ?? (hasUnmappedHan ? 'N1' : undefined);
     if (!band) continue;
     addCandidate(form.word, form.reading, band, jmdictId, priorityTags, form.senseIds, kanaOnly ? 'jmdict-kana-frequency' : 'jmdict-kanji-frequency');
   }
@@ -113,7 +114,7 @@ const result = {
     { id: 'jmdict-ng', file: 'docs/material/kanji/upstream/jmdict-ng/JMdict_e_NG.gz', sha256: sha256(archive), license: jmManifest.license },
     { id: 'jmdict-kanji-candidates', file: 'docs/material/kanji/jmdict-candidatos.json', sha256: sha256(Buffer.from(JSON.stringify(kanjiCandidates))), license: 'Derived candidate links; meanings not copied.' },
   ],
-  selection: { bands: ['N4', 'N3', 'N2', 'N1'], tagsPrioritized: ['ichi1', 'news1', 'nf01..nf48'], tagsExcluded: excludedSenseTags, excludedFormInfo: excludedFormInfoTags, candidateSources: ['OpenJLPT relationships', 'jmdict-candidatos.json', 'JMdict NG direct'], meaningsCopied: false, corpusSourcesUsed: [] },
+  selection: { bands: ['N4', 'N3', 'N2', 'N1'], tagsPrioritized: ['ichi1', 'news1', 'nf01..nf48'], tagsExcluded: excludedSenseTags, excludedFormInfo: excludedFormInfoTags, atejiPolicy: 'exact-spelling-with-common-priority', unmappedCommonHanCandidateBand: 'N1 (heuristic; not official JLPT or teaching assignment)', candidateSources: ['OpenJLPT relationships', 'jmdict-candidatos.json', 'JMdict NG direct'], meaningsCopied: false, corpusSourcesUsed: [] },
   candidatesByBand: Object.fromEntries(candidatesByBand),
   kanjiWordOverrides,
 };

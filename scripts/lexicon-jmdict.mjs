@@ -1,7 +1,11 @@
 export const excludedSenseTags = ['arch', 'obs', 'obsc', 'vulg', 'derog', 'sl', 'm-sl', 'rare', 'name'];
-export const excludedFormInfoTags = ['ateji', 'rK', 'oK', 'ok', 'ik', 'iK'];
+export const excludedFormInfoTags = ['rK', 'oK', 'ok', 'ik', 'iK'];
+export const isCommonPriority = tag => ['ichi1', 'news1'].includes(tag) || /^nf(?:0[1-9]|[1-3][0-9]|4[0-8])$/u.test(tag);
 const excluded = new Set(excludedSenseTags);
 const excludedFormInfo = new Set(excludedFormInfoTags);
+// Ateji describes the spelling's origin, not rarity. Retain only the exact common spelling.
+const eligibleVariant = row => !row.info.some(tag => excludedFormInfo.has(tag))
+  && (!row.info.includes('ateji') || row.tags.some(isCommonPriority));
 
 const blocks = (block, tag) => [...block.matchAll(new RegExp(`<${tag}>([\\s\\S]*?)</${tag}>`, 'gu'))].map(match => match[1]);
 const value = (block, tag) => block.match(new RegExp(`<${tag}>([^<]+)</${tag}>`, 'u'))?.[1];
@@ -33,10 +37,10 @@ const excludedSense = sense => sense.tags.some(tag => excluded.has(tag))
   || sense.pos.some(pos => /(?:name|surname|company|place-name)/u.test(pos));
 
 export function allowedForms(entry) {
-  const kanji = entry.kanji.filter(row => !row.info.some(tag => excludedFormInfo.has(tag)));
+  const kanji = entry.kanji.filter(eligibleVariant);
   const output = [];
   for (const reading of entry.readings) {
-    if (reading.info.some(tag => excludedFormInfo.has(tag))) continue;
+    if (!eligibleVariant(reading)) continue;
     const forms = reading.noKanji || entry.kanji.length === 0
       ? [{ word: reading.reading, kanaOnly: true }]
       : kanji.filter(row => !reading.restrictions.length || reading.restrictions.includes(row.word))
