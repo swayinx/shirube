@@ -365,7 +365,7 @@
         "C03",
         "C04"
       ],
-      "status": "in_progress",
+      "status": "done",
       "owner": "Sol 6.1",
       "ownership": "Eventos, outbox, conflictos, caché y migración de perfiles",
       "acceptanceIds": [
@@ -379,14 +379,16 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c05-sync-ui-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c05-offline-review-r2-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c05-sync-ui-r2-20261024",
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c05-bounded-retry-20261024"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c05-bounded-retry-20261024",
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c05-retry-review-r1-solhandoff-20261024"
       ],
       "commits": [
         "8f70c1d",
         "cce24b6",
         "972e5a6",
         "7181a54",
-        "f73e0c5"
+        "f73e0c5",
+        "8425ce1"
       ],
       "evidence": [
         "output/verification/c05-browser-20261024/browser-results.json",
@@ -395,10 +397,12 @@
         "output/verification/c05-20261024/retry-integration-first.log",
         "output/verification/c05-20261024/retry-final-tests.log",
         "output/verification/c05-20261024/retry-typecheck.log",
-        "output/verification/c05-20261024/retry-identity-red.log"
+        "output/verification/c05-20261024/retry-identity-red.log",
+        "/home/chris/.t3/worktrees/shirube/t3-eb352d87/output/verification/c05-retry-review-20261024/README.md"
       ],
       "blocker": null,
-      "progress": "Reintentos recuperados y corregidos: timers IDB aislados, versión inválida sin retry e identidad con timeout/cancelación. 32 pruebas y typecheck pasan; revisión focal pendiente. UI/cache/guardas previas conservan evidencia local; remoto C15."
+      "progress": "Cerrada localmente tras 32 pruebas focales y typecheck; revisión Luna max 0 hallazgos, 8/8 cliente. Evidencia UI/cache/identidad local inmutable reutilizada.",
+      "completionScope": "C05 local: outbox transaccional, deltas idempotentes, convergencia de dos clientes, identidad/caché/offline/guardas UI y reintentos acotados. Revisión focal 0 hallazgos. Access/D1 remoto en C15; motores y movilidad C06/C14."
     },
     {
       "id": "C06",
@@ -445,7 +449,8 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-compact-opportunities-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-lesson-audio-reasons-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-f08-receptive-source-20261024",
-        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f08-source-r2-20261024-solhandoff"
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f08-source-r2-20261024-solhandoff",
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f08-complete-source-r3-max-20261024"
       ],
       "commits": [
         "d71683e",
@@ -1418,7 +1423,7 @@
       "childThreadId": "thread:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f08-source-r2-20261024-solhandoff",
       "deliverable": "C07",
       "title": "F08 fuente receptiva, nueva tarea tras límite previo",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "providerInstanceId": "codex",
       "options": {
@@ -1426,6 +1431,48 @@
         "serviceTier": "default"
       },
       "baseCommit": "1eb2d54",
+      "ownership": [
+        "src/course/f08-batch.json",
+        "src/content/audio-references/f08.json",
+        "scripts/check-f08-source.mjs"
+      ],
+      "isolation": "worktree",
+      "candidateCommit": "a31d4d0d22e510371fc9521b3c97c117936034df",
+      "integration": "pending_correction",
+      "finding": "F.08.1 consonante-vocal usa solo いえ/あお; fuente parcial. Nueva tarea conserva y corrige candidato, no integrado."
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c05-retry-review-r1-solhandoff-20261024",
+      "deliverable": "C05",
+      "title": "Revisión focal reintentos e identidad",
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
+      "baseCommit": "8425ce1",
+      "ownership": [
+        "output/verification/c05-retry-review-20261024/README.md"
+      ],
+      "isolation": "worktree",
+      "evidence": "/home/chris/.t3/worktrees/shirube/t3-eb352d87/output/verification/c05-retry-review-20261024/README.md",
+      "result": "0 hallazgos reproducibles; 8/8 pruebas cliente; worktree sin Vitest, ejecución raíz."
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f08-complete-source-r3-max-20261024",
+      "deliverable": "C07",
+      "title": "F08 completar y corregir fuente conservando candidato",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
+      "baseCommit": "8425ce1",
+      "candidateCommit": "a31d4d0d22e510371fc9521b3c97c117936034df",
       "ownership": [
         "src/course/f08-batch.json",
         "src/content/audio-references/f08.json",
