@@ -1,6 +1,7 @@
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
+import { courseShardOutput } from '../vite.config';
 
 export default defineConfig({
   root: fileURLToPath(new URL('.', import.meta.url)),
@@ -12,7 +13,7 @@ export default defineConfig({
     manifest: true,
     assetsInlineLimit: 0,
     outDir: fileURLToPath(new URL('../dist/ui', import.meta.url)), emptyOutDir: true,
-    rolldownOptions: { input: {
+    rolldownOptions: { output: courseShardOutput, input: {
       inicio: fileURLToPath(new URL('index.html', import.meta.url)),
     } },
   },

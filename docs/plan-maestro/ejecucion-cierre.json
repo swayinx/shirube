@@ -272,7 +272,7 @@
       "dependsOn": [
         "C02"
       ],
-      "status": "in_progress",
+      "status": "done",
       "owner": "Sol 6.1",
       "ownership": "Motor/selector/repasos, adaptador de memoria y benchmark",
       "acceptanceIds": [
@@ -294,13 +294,17 @@
         "f8c50dc",
         "7e87a5e",
         "8e70ffc",
-        "9ea6afc"
+        "9ea6afc",
+        "20033f8",
+        "6dca19a"
       ],
       "evidence": [
         "/home/chris/.t3/worktrees/shirube/t3-7aea9662/output/verification/c03-memory-map-20261024/README.md",
-        "output/verification/c03-20261024/"
+        "output/verification/c03-20261024/",
+        "output/verification/c03-20261024/README.md"
       ],
-      "blocker": null
+      "blocker": null,
+      "completionScope": "Implementación local A05/A06/A07/A13: selección, FSRS versionado y replay, backup/cursores y partes compiladas acotadas. C05 aporta convergencia remota; C06/C14 UI/plataformas y C14 repite A13 con contenido final."
     },
     {
       "id": "C04",
@@ -400,7 +404,9 @@
       ],
       "taskIds": [
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-reading-models-20261024",
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-hidden-models-d09d12-20261024"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-hidden-models-d09d12-20261024",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d01d06-20261024",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d07d12-20261024"
       ],
       "commits": [
         "d71683e",
@@ -1175,6 +1181,36 @@
       "status": "completed_integrated",
       "commit": "7746b24",
       "integratedCommit": "880526f"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d01d06-20261024",
+      "deliverable": "C07",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "6dca19a",
+      "owner": "Luna: léxico N5 D01–D06",
+      "status": "completed_candidate_pending_integration",
+      "commit": "fca9a2b",
+      "limits": "7 candidatas; integrar fuentes/derivados/ledger desde raíz."
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d07d12-20261024",
+      "deliverable": "C07",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "6dca19a",
+      "owner": "Luna: léxico N5 D07–D12",
+      "status": "completed_partial_candidate_pending_integration",
+      "commit": "468e340",
+      "limits": "9 correcciones conocidas; 130 filas con motivo genérico siguen sin resolución individual. No aceptar como cierre H01."
     }
   ],
   "executionPause": {

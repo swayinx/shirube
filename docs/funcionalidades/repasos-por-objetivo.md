@@ -216,7 +216,7 @@ No cambia datos persistidos ni programa memoria espaciada.
 
 Se fija `ts-fsrs` 5.4.2 (MIT) y el modelo FSRS-6 por separado. `memory-policy.json` conserva los 21 parámetros predeterminados de esa versión, pasos y retención objetivo; se desactiva fuzz para replay determinista. Son parámetros de programación, no confianza inferida del usuario. Acierto independiente observado → Good; fallo/omisión independientes → Again. Hard/Easy no se infieren de velocidad, respuesta o confianza. [Fuente primaria fijada](https://github.com/open-spaced-repetition/ts-fsrs/tree/v5.4.2/packages/fsrs).
 
-El adaptador puro proyectará por objetivo/modalidad/dimensión a partir de eventos reales válidos y vigentes, deduplicados por ID, ordenados por fecha/ID sin cambiar el historial. La primera tarjeta nace en el primer intento observado, nunca en una exposición legacy sin fecha. Estado adicional versionado y reconstruible: Session v1 sigue siendo la fuente de intentos; no se sustituyen eventos por snapshots. Root integrará elegibilidad, vencimientos y límites de reloj, y comprobará perfiles/backup y rendimiento. Todavía no es scheduler integrado ni C03 cerrada.
+El adaptador puro proyecta por objetivo/modalidad/dimensión a partir de eventos reales válidos y vigentes, deduplicados por ID, ordenados por fecha/ID sin cambiar el historial. La primera tarjeta nace en el primer intento observado, nunca en una exposición legacy sin fecha. Estado adicional versionado y reconstruible: Session v1 sigue siendo la fuente de intentos; no se sustituyen eventos por snapshots. Elegibilidad y vencimientos consumen esta proyección; las comprobaciones de perfiles/backup y rendimiento se detallan en el cierre C03 más abajo.
 
 La inspección C03 identifica un chunk de enseñanza de 1.402,14 kB gzip al importar el catálogo fuente desde UI y una importación estática/dinámica duplicada del índice de payloads. Se corregirán cargas focales preservando el catálogo compacto completo, IDs y cursores; no se elevarán los límites A13.
 
@@ -239,3 +239,35 @@ con fallback legacy de seis archivos y guardias de identidad/duplicación.
 El glob excluye el manifiesto. Las pruebas fuerzan particionado, unión íntegra y
 errores de partes/índices/presupuestos. Tras integrar D12: 359.700 B gzip total,
 137.005 B la parte mayor; el build y la navegación C03 siguen pendientes.
+
+## C03 — cierre de implementación (2026-10-24)
+
+Selección A05, memoria A06, compatibilidad A07 y escala A13 quedan integradas
+y comprobadas en su contrato local. `ts-fsrs` 5.4.2 / FSRS-6, política versionada,
+eventos vigentes independientes y fechas reales reconstruyen la cola sin añadir
+confianza ni modificar Session v1. La restauración de 20.000 intentos detectó una
+marca opcional `undefined`: `openLesson`/`nextLesson` ahora la eliminan cuando no
+aplica. Pasan backup, migración de 17 pasos y 49 objetivos, y 109 pruebas.
+
+La salida compilada conserva cada parte del curso mediante `courseShardOutput`
+en `vite.config.ts`, compartido con la entrada elegida. `check-budget.mjs` exige
+las partes emitidas y mide CSS/JS del bootstrap completo, además de la entrada:
+69.237 B iniciales, 136.859 B la mayor parte, 520.633 B de arranque; límites
+204.800 B, 153.600 B y 1,2 MiB. Un negativo de manifiesto rechaza una parte ausente.
+La guardia de frontera sigue también el bootstrap dinámico, ignora exports de
+tipos y rechaza importaciones fuente incluso por efecto lateral. No se elevó
+el aviso genérico de 500 kB del bundler; los límites efectivos anteriores pasan.
+
+Benchmark contractual sin alterar fixture/umbral: 129,9/150 ms; catálogo completo
+con 20k intentos: 120,8 ms de mediana en esta máquina. Sustituye las mediciones
+preliminares para este corte. Navegación Chromium T3: Inicio sin payload didáctico,
+explicación con un payload verificado (1.728 B gzip), chunk docente 3.024 B gzip,
+práctica enfocada y sin portadas. Se usaron clicks DOM vía evaluate: snapshot
+falló dos veces con `Preview automation snapshot timed out after 15000ms` y click
+nativo agotó 15 s; no se afirma prueba de teclado físico ni de otros navegadores.
+
+`check-mixed-review-payloads.mjs` prueba las 5.570 preguntas de mezcla mediante
+80 payloads unitarios verificados y rechaza descargar el banco completo.
+Evidencia: `output/verification/c03-20261024/README.md`. C05 debe añadir transporte,
+outbox y proyección canónica de recibos sincronizados; C06/C14 comprueban UI
+integrada/plataformas. A13 se repetirá sobre el contenido final en C14.

@@ -146,6 +146,7 @@ export function openLesson(s:Session,lessonId:string,options:{taskIndex?:number;
   const opened:Session=target
     ? {...s,started:true,lessonIndex,phase:target.phase,taskIndex:target.taskIndex,answer:target.answer,pendingLatin:target.pendingLatin,helpUsed:target.helpUsed,correctionUsed:target.correctionUsed,feedback:target.feedback,round:target.round,introStepId:target.introStepId,viewedTeachingStepIds:target.viewedTeachingStepIds,teachingRevisionPending:target.teachingRevisionPending,reviewTaskIds:target.reviewTaskIds,pausedActivities}
     : {...s,started:true,lessonIndex,phase:'intro',taskIndex,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null,teachingRevisionPending:undefined,round,introStepId:undefined,viewedTeachingStepIds:undefined,reviewTaskIds:options.reviewTaskIds?[...options.reviewTaskIds]:undefined,pausedActivities};
+  if (!opened.teachingRevisionPending) delete opened.teachingRevisionPending;
   return projectOpenResponseFeedback(opened);
 }
 /** Confirma el paso mostrado; navegar una explicación no es responder una tarea. */
@@ -233,7 +234,9 @@ export function nextLesson(s:Session):Session {
   const pathIndex=activeId?learningPathLessonIds.indexOf(activeId):-1;
   const nextId=pathIndex>=0?learningPathLessonIds[pathIndex+1]:learningPathLessonIds.find(id=>!s.completed.includes(id));
   const nextIndex=nextId?lessonIndexById.get(nextId)??-1:s.lessonIndex;
-  return {...s,lessonIndex:nextIndex>=0?nextIndex:s.lessonIndex,phase:'intro',taskIndex:0,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null,teachingRevisionPending:undefined,round:nextId?s.round:s.round+1,introStepId:undefined,viewedTeachingStepIds:undefined,reviewTaskIds:undefined};
+  const next:Session={...s,lessonIndex:nextIndex>=0?nextIndex:s.lessonIndex,phase:'intro',taskIndex:0,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null,round:nextId?s.round:s.round+1,introStepId:undefined,viewedTeachingStepIds:undefined,reviewTaskIds:undefined};
+  delete next.teachingRevisionPending;
+  return next;
 }
 export const independent = (attempt:Attempt) => attempt.kind!=='open-response'&&attempt.mode!=='guided'&&!attempt.assisted&&!attempt.correction;
 
