@@ -151,7 +151,8 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-pool-r1-20261023",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-resolution-r1-20261023",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-texts-r1-20261023",
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-resolution-r2-20261023"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-resolution-r2-20261023",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-audio-scope-r1-20261023"
       ],
       "commits": [
         "e52d1b1",
@@ -229,7 +230,7 @@
       "dependsOn": [
         "C01"
       ],
-      "status": "in_progress",
+      "status": "done",
       "owner": "Sol 6.1",
       "ownership": "Worker, D1, Static Assets autenticados, identidad y despliegue Free preparado",
       "acceptanceIds": [
@@ -244,7 +245,8 @@
       ],
       "commits": [
         "522d9a8",
-        "10e7a57"
+        "10e7a57",
+        "d5d0fe3"
       ],
       "evidence": [
         "output/verification/c04-access-app-attempt.json",
@@ -256,9 +258,12 @@
         "output/verification/cloudflare-zero-spend-account-20261023.json",
         "output/verification/cloudflare-zero-spend-20261023.json",
         "output/verification/c04-api-local-20261023/",
-        "output/verification/c04-api-local-20261023/wrangler-dry-run.log"
+        "output/verification/c04-api-local-20261023/wrangler-dry-run.log",
+        "output/verification/c04-api-local-20261023/wrangler-dry-run-current.log",
+        "/home/chris/.t3/worktrees/shirube/t3-0e2b4b41/output/verification/c04-api-review-20261023/review.md"
       ],
-      "blocker": null
+      "blocker": null,
+      "completionScope": "Implementación Worker/JWT/API/D1 y activos autenticados preparada y comprobada localmente; C15 verifica migración y despliegue remotos/dos contextos. No certifica A14 remoto."
     },
     {
       "id": "C05",
@@ -863,8 +868,9 @@
       },
       "baseCommit": "af47ef7",
       "owner": "Luna: proveedores de textos y voces",
-      "status": "completed_candidate_not_integrated",
-      "commit": "354ca1e477bf0ac999e620d663962094dc181d45"
+      "status": "integrated_sources_pending_provider_repairs",
+      "commit": "354ca1e477bf0ac999e620d663962094dc181d45",
+      "integratedCommit": "fd8a7f8"
     },
     {
       "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-resolution-r2-20261023",
@@ -877,7 +883,24 @@
       },
       "baseCommit": "af47ef7",
       "owner": "Luna: H05 prefijos, alias y compuestos R2",
-      "status": "running"
+      "status": "integrated_with_coordinator_contract_refinement",
+      "commit": "d9f0830b177ae74d22c9671151a83ddccd755de2",
+      "integratedCommit": "e7766af"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-audio-scope-r1-20261023",
+      "deliverable": "C02",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "af47ef7",
+      "owner": "Luna: selección CLI de audio",
+      "status": "integrated",
+      "commit": "22cbcf419e2e79c81bdcf99d5e3d5ec6583dc4fe",
+      "integratedCommit": "026c43d"
     }
   ],
   "executionPause": {
