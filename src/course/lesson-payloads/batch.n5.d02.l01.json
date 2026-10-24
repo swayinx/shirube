@@ -783,6 +783,38 @@
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "entrada de casa",
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.01.genkan.meaning.context",
+      "itemId": "word.n5.d02.g2.01.genkan",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.01.genkan.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «玄関» en esta oración.",
+      "stimulus": "玄関です。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.01.genkan.form.context",
+      "itemId": "word.n5.d02.g2.01.genkan",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.01.genkan.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «entrada de casa» según este contexto.",
+      "stimulus": "＿＿です。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [

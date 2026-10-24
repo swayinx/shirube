@@ -16,6 +16,8 @@ const coverPlanPath = path.join(root, 'src/course/cover-plan.json');
 const catalogOrderPath = path.join(root, 'src/course/catalog-order.json');
 const checkOnly = process.argv.includes('--check');
 const selfCheck = process.argv.includes('--self-check');
+const artifactOutputArg = process.argv.indexOf('--artifact-output');
+const artifactOutputPath = artifactOutputArg < 0 ? null : path.resolve(root, process.argv[artifactOutputArg + 1] ?? '');
 const hash = value => createHash('sha256').update(value).digest('hex').slice(0, 12);
 const pretty = value => `${JSON.stringify(value, null, 2)}\n`;
 const isRecord = value => typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -447,17 +449,17 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       const formContextStimulus = hidesTarget
         ? firstExample.ja.split(entry.lemma).join('＿＿')
         : firstExample.ja;
-      const includeContextTasks = entry.practiceDepth !== 'compact';
-      if (includeContextTasks) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.guided`, itemId, kind: 'meaning', mode: 'guided', objectiveId: meaning.id,
+      const includeGuidedTasks = entry.practiceDepth !== 'compact';
+      if (includeGuidedTasks) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.guided`, itemId, kind: 'meaning', mode: 'guided', objectiveId: meaning.id,
         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Observa ${entry.lemma} y escribe su significado.`, stimulus: entry.lemma, payloadLoading: 'deferred' });
       addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.isolated`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Escribe el significado de ${entry.lemma}.`, stimulus: entry.lemma, payloadLoading: 'deferred' });
-      if (includeContextTasks) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.context`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
+      addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.context`, itemId, kind: 'meaning', mode: 'independent', objectiveId: meaning.id,
         responseSpec: { language: 'es', system: 'free-text', input: 'keyboard' }, prompt: `Escribe en español qué significa «${entry.lemma}» en esta oración.`, stimulus: firstExample.ja,
         ...(entry.contextAcceptedMeaningsEs?{acceptedAnswers:[...entry.contextAcceptedMeaningsEs]}:{}), evidenceRevision: 2, payloadLoading: 'deferred' });
       addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.gloss`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
         responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: 'Escribe la forma japonesa correspondiente al significado.', stimulus: entry.meaningEs, payloadLoading: 'deferred' });
-      if (includeContextTasks) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.context`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
+      addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.form.context`, itemId, kind: 'writing', mode: 'independent', objectiveId: form.id,
         responseSpec: { language: 'ja', system: formSystem, input: 'keyboard' }, prompt: `Escribe en japonés la forma de diccionario que corresponde a «${entry.meaningEs}» según este contexto.`, stimulus: formContextStimulus, evidenceRevision: hidesTarget ? 3 : 2, payloadLoading: 'deferred' });
       if (kanji) {
         for (const [mode, suffix, stimulus] of [
@@ -679,7 +681,7 @@ function fixtureFiles() {
     id: `word.fixture.${index + 1}`, lessonId, lemma, reading, romaji,
     meaningEs: `significado ${index + 1}`, acceptedMeaningsEs: [`significado ${index + 1}`], pos: 'noun', level: 'N5',
     editorialIds: [editorialId], kanji: index === 0 ? [{ char: '家', role: 'recognition', readingInWord: 'いえ' }] : [], prerequisiteItemIds, registerBand: 'consenso-registros',
-    contextNoteEs: `Contexto de fixture ${index + 1}.`, examples: [{ id: `example.fixture.${index + 1}`, ja: lemma, reading, segments: [lemma], es: `significado ${index + 1}`, ...(exampleAudioRef ? { audioRef: exampleAudioRef, alternateAnswersEs: [`otra expresión ${index + 1}`], evidenceRevision: 2 } : {}) }],
+    contextNoteEs: `Contexto de fixture ${index + 1}.`, examples: [{ id: `example.fixture.${index + 1}`, ja: `${lemma}です。`, reading, segments: [lemma, 'です。'], es: `significado ${index + 1}`, ...(exampleAudioRef ? { audioRef: exampleAudioRef, alternateAnswersEs: [`otra expresión ${index + 1}`], evidenceRevision: 2 } : {}) }],
     ...(audioRef ? { audioRef } : {}),
     source: { lexicon: 'Fixture', url: 'https://example.org/fixture', accessedAt: '2026-10-19', examplesAuthor: 'Fixture' },
     license: { lexicon: 'Fixture-1.0', examples: 'Fixture-1.0' }, status: 'generado', review: { status: 'draft', note: 'Fixture estructural.' },
@@ -721,6 +723,7 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
   const fixture = fixtureFiles();
   fixture.lexiconFiles[0].data.entries[0].acceptedMeaningsEs.push('sentido alternativo');
   fixture.lexiconFiles[0].data.entries[0].contextAcceptedMeaningsEs = ['significado 1'];
+  fixture.lexiconFiles[0].data.entries[0].practiceDepth = 'compact';
   const emptyArtifact = { items: [], objectives: [], lessons: [], units: [] };
   const projection = buildProjection(fixture.lexiconFiles, fixture.grammarFiles, catalog, editorialIndex, coverPlan, schema, emptyArtifact, fixture.textFiles);
   const generated = projection.artifact;
@@ -763,15 +766,22 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
   const revisedTextTask = generated.lessons[0].tasks.find(task => task.id === 'text.task.fixture.content.1');
   assert.equal(revisedTextTask.evidenceRevision, 2, 'la revisión de una respuesta abierta se propaga desde su tabla de texto.');
   const hiddenFormContext = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.1.form.context');
-  assert.equal(hiddenFormContext.stimulus, '＿＿', 'la producción contextual no muestra el lema que se acepta como respuesta.');
+  assert.equal(hiddenFormContext.stimulus, '＿＿です。', 'la producción contextual no muestra el lema que se acepta como respuesta.');
   assert.equal(hiddenFormContext.mode, 'independent', 'la tarea contextual conserva su oportunidad independiente.');
   assert.match(hiddenFormContext.prompt, /significado 1/u, 'el cloze contextual identifica el significado que debe recuperarse.');
   assert.equal(hiddenFormContext.evidenceRevision, 3, 'el estímulo y la pista nuevos separan intentos históricos de la nueva atribución.');
+  assert.notEqual(hiddenFormContext.stimulus, 'significado 1', 'la forma contextual usa el ejemplo enmascarado, no la misma pista de la glosa.');
   const contextualMeaning = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.1.meaning.context');
   assert.deepEqual(contextualMeaning.acceptedAnswers, ['significado 1'], 'el contexto conserva su selección declarada sin quitar variantes de la entrada aislada');
   assert(generated.items.find(item=>item.id==='word.fixture.1').meanings.includes('sentido alternativo'));
   assert.match(contextualMeaning.prompt, /家/u, 'la pregunta contextual identifica el lema cuyo significado se recupera.');
   assert.equal(contextualMeaning.evidenceRevision, 2, 'el nuevo objetivo contextual queda versionado.');
+  assert.notEqual(contextualMeaning.stimulus, '家', 'el significado contextual usa el ejemplo, no el lema aislado.');
+  assert.equal(generated.lessons[0].tasks.some(task => task.id === 'content.word.fixture.1.meaning.guided'), false, 'compact reduce la tarea guiada sin omitir contextos independientes.');
+  const legacyTasks = generated.lessons[0].tasks.filter(task => ['content.word.fixture.1.meaning.isolated', 'content.word.fixture.1.form.gloss'].includes(task.id));
+  const legacyProjection = buildProjection(fixture.lexiconFiles, fixture.grammarFiles, catalog, editorialIndex, coverPlan, schema,
+    { ...emptyArtifact, lessons: [{ ...generated.lessons[0], tasks: legacyTasks }] }, fixture.textFiles).artifact;
+  assert.deepEqual(legacyProjection.lessons[0].tasks.slice(0, legacyTasks.length).map(task => task.id), legacyTasks.map(task => task.id), 'las tareas previas siguen como prefijo para cursores legacy; contextos nuevos se anexan.');
   const contextualReading = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.1.reading.context');
   assert.match(contextualReading.prompt, /家/u, 'la pregunta contextual identifica la palabra cuya lectura se recupera.');
   assert.match(contextualReading.prompt, /diccionario/u, 'la lectura de una forma flexionada queda definida como lectura del lema.');
@@ -874,15 +884,18 @@ try {
     objectiveIds: [...catalog.objectives.map(objective => objective.id), ...projection.artifact.objectives.map(objective => objective.id)],
     lessonIds: [...catalog.lessons.map(lesson => lesson.id), ...projection.artifact.lessons.map(lesson => lesson.id), ...projection.artifact.units.map(unit => `review.unit.${unit.id}`)],
   });
-  const outputs = new Map([
-    [artifactPath, pretty(projection.artifact)],
-    [coverPlanPath, pretty(projection.coverPlan)],
-    [catalogOrderPath, pretty(nextOrder)],
-  ]);
+  if (artifactOutputArg >= 0 && !process.argv[artifactOutputArg + 1]) throw new Error('--artifact-output requiere una ruta.');
+  const outputs = artifactOutputPath
+    ? new Map([[artifactOutputPath, pretty(projection.artifact)]])
+    : new Map([
+      [artifactPath, pretty(projection.artifact)],
+      [coverPlanPath, pretty(projection.coverPlan)],
+      [catalogOrderPath, pretty(nextOrder)],
+    ]);
   if (selfCheck) await runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPlan, nextOrder, orderTools);
 
   const stale = [];
-  if (!checkOnly) await mkdir(path.dirname(artifactPath), { recursive: true });
+  if (!checkOnly) await mkdir(path.dirname(artifactOutputPath ?? artifactPath), { recursive: true });
   for (const [file, content] of outputs) {
     let existing = '';
     try { existing = await readFile(file, 'utf8'); } catch { /* generated file is missing */ }

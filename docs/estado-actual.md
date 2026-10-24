@@ -10,9 +10,14 @@ Coordinador vigente T3 `mcp:60aec804-14f3-46e0-9bf1-f7334b1adde9`, Sol 6.1 high/
 
 **Continuar C07 y C06. C00–C05 permanecen cerradas en su alcance local.** C02 cerró contratos/familias/compatibilidad; C03 selección/FSRS/escala; C04 AUTH/API D1/activos y preparación local. No repetir esas entregas. C14/C15 conservan aceptación integrada y comprobaciones remotas; la URL aún sirve el Worker temporal 503.
 
-C05 integra UI, caché privada, eventos, perfiles y sincronización con evidencia en dos navegadores/Worker D1 locales (`f73e0c5`). Reintentos corregidos en `8425ce1`: 32 pruebas focales/typecheck y revisión Luna max sin hallazgos; C05 cerrada localmente. C07 tiene variantes/contexto integrados; oportunidades compactas `d543ee6` y motivos auditivos `4152870` están recuperados en el árbol, con fuente focal verificada y derivados/integración pendientes. F08 se detuvo por límite antes de escribir producto; su mapa F08–F10 ya existe.
+C05 integra UI, caché privada, eventos, perfiles y sincronización con evidencia en dos navegadores/Worker D1 locales (`f73e0c5`). Reintentos corregidos en `8425ce1`: 32 pruebas focales/typecheck y revisión Luna max sin hallazgos; C05 cerrada localmente. C07 tiene variantes/contexto integrados; oportunidades compactas `d543ee6` y motivos auditivos `4152870` integrados con derivados, prefijos y build/navegación focales. F08 se detuvo por límite antes de escribir producto; su mapa F08–F10 ya existe.
 
-**Preservar siete archivos de producto sin commit:** cuatro modificados y tres nuevos, además de los ocho informes ajenos. El [encargo actualizado](plan-maestro/encargo-sol-6-1.md) enumera paths, commits, worktrees, fallos y orden de continuación. Respaldo/hash: `output/verification/usage-limited-20261024/state.json`; el diff contra HEAD y los archivos nuevos coinciden con ese corte. No descartar ni confirmar como correctas las piezas pendientes. No hay hijos/coordinadores anteriores activos al preparar el relevo.
+**Candidatos del relevo integrados por piezas:** reintentos C05 (`8425ce1`) y
+compactas/motivos de audio C07, con pruebas y derivados. El checkpoint original
+sigue en `output/verification/usage-limited-20261024/state.json`; los ocho
+informes ajenos se preservan sin seguimiento. F08 inicial parcial está guardada
+en `a31d4d0`, sin integrar por fallo semántico concreto. Nuevas tareas Luna max
+corrigen/completan F08 y producen F09; máximo dos hijos, sin nietos.
 
 **Gasto cero:** Workers/D1 y Zero Trust Free, R2 retirado y renovación cancelada. Static Assets autenticados; conservar privacidad al agotar cuota. Alerta US$0,01 no es tope duro. [Contrato/evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
 

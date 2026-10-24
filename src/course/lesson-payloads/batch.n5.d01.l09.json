@@ -710,6 +710,38 @@
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "hotel",
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.06.hoteru.meaning.context",
+      "itemId": "word.n5.d01.g2.06.hoteru",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.06.hoteru.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «ホテル» en esta oración.",
+      "stimulus": "ホテルです。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d01.g2.06.hoteru.form.context",
+      "itemId": "word.n5.d01.g2.06.hoteru",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d01.g2.06.hoteru.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «hotel» según este contexto.",
+      "stimulus": "＿＿です。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [
