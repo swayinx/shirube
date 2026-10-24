@@ -1,14 +1,14 @@
 # Shirube — estado vigente
 
-**Actualizado:** 2026-10-23. **Situación:** relevo a un nuevo coordinador/goal solicitado expresamente; C00/C01 cerradas, aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
+**Actualizado:** 2026-10-23. **Situación:** nuevo coordinador y goal nativa active verificados; C00/C01 cerradas, aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
 
 **Autoridad:** [plan único C00–C16 y criterios A01–A15](plan-maestro/plan-final-curso-completo.md). **Estado de entregas:** [ejecucion-cierre.json](plan-maestro/ejecucion-cierre.json). **Pruebas/delegación:** [reglas proporcionales](plan-maestro/reglas-de-ejecucion.md). El orden antiguo G0–G8 y sus aprobaciones se sustituyen; sus defectos/resultados permanecen como evidencia.
 
 ## Siguiente acción
 
-El usuario interrumpió el chat Sol anterior y pidió **crear otro chat que continúe el cierre**, porque su goal nativa pausada no podía reanudarse. El [encargo actualizado](plan-maestro/encargo-sol-6-1.md) reemplaza las órdenes de conservar el mismo hilo/goal. El nuevo Sol 6.1 debe crear y verificar su goal `active`, registrar sus IDs en la cola y continuar **C02/C04**, conservando C00/C01 cerradas. El goal anterior queda como antecedente pausado, sin declararlo completo.
+Coordinador T3 `mcp:6bac7807-f705-4e5f-b2a7-b532529035ca`, Sol 6.1 high/default. `get_goal` confirmó estado exacto `active` e identificador nativo `01a16bfa-6d7b-77a0-a671-f6dd314be3a3` (campo `threadId`; la herramienta no devuelve `goalId` separado). Relevo registrado en la cola; el goal anterior se conserva pausado como antecedente.
 
-Astra leyó los dos chats: coordinador `mcp:babf5cf2-8b67-4a78-8791-c531d1496f45` interrumpido y preparación `mcp:aea6fb6d-c88e-46cd-bad9-8d3061a706f4` completada. No hay otros coordinadores/hijos activos al preparar este relevo. Se preservan AUTH candidato `4f07256` y C02 parcial en sus worktrees; rutas, estado y comprobaciones pendientes en el encargo. No reiniciar C00/C01 ni volver a sintetizar sus audios.
+En ejecución **C02/C04**: recuperar selectivamente el patch parcial de abiertas y revisar AUTH candidato `4f07256` contra la configuración actual. C00/C01 cerradas y candidatos/rutas conservados. No repetir preparación Cloudflare/GitHub ni los audios ya integrados. [Encargo](plan-maestro/encargo-sol-6-1.md).
 
 **Gasto cero:** Workers/D1 y Zero Trust Free. R2 retirado y renovación cancelada; no reactivarlo. Medios mediante Static Assets autenticados; rechazar operaciones al agotar cuota Free. La alerta de US$0,01 no impide cargos. [Contrato y evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
 
