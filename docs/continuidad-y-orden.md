@@ -3225,3 +3225,5 @@ Diagnóstico medido y plan por fases (propuesta, sin cambios de runtime): [plan 
 2026-10-24 · C05 integra UI/caché con dos navegadores y Worker/D1 locales: offline, pendientes, reconexión e identidad; [contrato/evidencia/límites](funcionalidades/acceso-y-sincronizacion.md#c05--ui-identidad-y-caché-integradas-2026-10-24). Reintentos y QA final pendientes; sin despliegue.
 
 2026-10-24 · `get_goal` devuelve `usageLimited`; C05/C07 y candidatos preservados con hashes, sin completar ni recrear goal. [Estado y siguiente acción](estado-actual.md), evidencia `output/verification/usage-limited-20261024/state.json`.
+
+- 2026-10-24 — Relevo S documental: Sol 6.1 high/default registrado con goal nativo `01a16e3f-77f0-7751-ab57-ed7d12aaae8b` confirmado `active`; C00–C04 y candidatos C05/C07 preservados. [Cola vigente](plan-maestro/ejecucion-cierre.json). Sin comprobación nueva de producto.
