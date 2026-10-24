@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from 'vitest';
 import { allowedForms, parseJmdictEntries } from '../scripts/lexicon-jmdict.mjs';
 
 const parse = entry => parseJmdictEntries(`<JMdict>${entry}</JMdict>`);
@@ -55,4 +55,12 @@ test('no inventa fallback kana si re_restr no tiene grafías admisibles', () => 
     <sense><s_ord>1</s_ord><pos>n</pos></sense>
   </entry>`);
   assert.deepEqual(allowedForms(entries.get(3)), []);
+});
+
+test('conserva entradas solo kana sin exigir re_nokanji', () => {
+  const entry = parse(`<entry><ent_seq>4</ent_seq>
+    <r_ele><reb>いつも</reb><re_pri>ichi1</re_pri></r_ele>
+    <sense><s_ord>1</s_ord><pos>adv</pos></sense></entry>`).get(4);
+  assert.deepEqual(allowedForms(entry).map(({word, reading, senseIds}) => ({word, reading, senseIds})),
+    [{word:'いつも',reading:'いつも',senseIds:['1']}]);
 });

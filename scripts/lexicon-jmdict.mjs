@@ -37,7 +37,7 @@ export function allowedForms(entry) {
   const output = [];
   for (const reading of entry.readings) {
     if (reading.info.some(tag => excludedFormInfo.has(tag))) continue;
-    const forms = reading.noKanji
+    const forms = reading.noKanji || entry.kanji.length === 0
       ? [{ word: reading.reading, kanaOnly: true }]
       : kanji.filter(row => !reading.restrictions.length || reading.restrictions.includes(row.word))
         .map(row => ({ word: row.word, kanaOnly: false }));
