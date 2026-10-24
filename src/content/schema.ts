@@ -1,5 +1,6 @@
 import { sameLexicalDecision, validateLexicalResolution } from './lexical-resolution';
 import { contentEntryObjectiveIds } from './entry-objectives';
+import { productionDensityIssues, type ProductionLessonKind } from './production-density';
 
 export type ContentStatus = 'generado' | 'validado' | 'revisado' | 'usado';
 export type ContentLevel = 'F' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
@@ -11,7 +12,7 @@ export type EditorialReview = {
   reviewedAt?: string;
   scope?: string;
 };
-export type ContentLesson = { id: string; editorialId: string; title: string; description: string; intro: string };
+export type ContentLesson = { id: string; editorialId: string; title: string; description: string; intro: string; densityKind?: ProductionLessonKind };
 export type ContentExample = { id: string; ja: string; reading: string; segments: string[]; es: string; audioRef?: string; alternateAnswersEs?: string[]; evidenceRevision?: number };
 export type LexiconEntry = {
   id: string;
@@ -37,6 +38,7 @@ export type LexiconEntry = {
   status: ContentStatus;
   review: EditorialReview;
   reusesCanonicalItemId?: string;
+  densityRole?: 'new-lemma' | 'support' | 'reuse';
   evidenceRevision?: number;
   lexicalResolution?: LexicalResolution;
 };
@@ -567,6 +569,21 @@ export function validateContentBatchSet(
   }
   for (const [domainId, source] of grammarByDomain) {
     if (!lexByDomain.has(domainId)) report(source.file, '$.domainId', `falta src/content/lexicon/${domainId}.json`);
+  }
+
+  for (const { file, batch } of lexicons) {
+    const grammar = grammarByDomain.get(batch.domainId)?.batch;
+    for (const [index, lesson] of (Array.isArray(batch.lessons) ? batch.lessons : []).entries()) {
+      if (!isRecord(lesson)) continue;
+      const entries = (Array.isArray(batch.entries) ? batch.entries : []).filter(entry => isRecord(entry) && entry.lessonId === lesson.id) as LexiconEntry[];
+      const patterns = (grammar && Array.isArray(grammar.patterns) ? grammar.patterns : []).filter(pattern => isRecord(pattern) && pattern.lessonId === lesson.id);
+      if (lesson.densityKind !== undefined && !['lexical', 'grammar', 'reading', 'review'].includes(String(lesson.densityKind)))
+        report(file, `$.lessons[${index}].densityKind`, 'debe ser lexical, grammar, reading o review');
+      for (const [entryIndex, entry] of entries.entries()) if (entry.densityRole !== undefined && !['new-lemma', 'support', 'reuse'].includes(String(entry.densityRole)))
+        report(file, `$.entries[${entryIndex}].densityRole`, 'debe ser new-lemma, support o reuse');
+      if (lesson.densityKind !== undefined) for (const message of productionDensityIssues({ level: batch.level, kind: lesson.densityKind as ProductionLessonKind, entries, patternCount: patterns.length }))
+        report(file, `$.lessons[${index}]`, message);
+    }
   }
 
   const catalogItems = new Map(catalog.items.map(item => [item.id, item]));
