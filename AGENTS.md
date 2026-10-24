@@ -1,7 +1,8 @@
 # Shirube — continuidad del proyecto
 
-Empieza por `docs/estado-actual.md`: paso, pendientes con ID, evidencia y mapa de
-archivos. Consulta la cabecera y la sección pertinente de
+Empieza por `CONTINUAR.md`: relevo autosuficiente sin chats, con entregas,
+pendientes, contratos, evidencia y mapa de archivos. `docs/estado-actual.md`
+conserva la orientación breve. Consulta la cabecera y la sección pertinente de
 `docs/continuidad-y-orden.md` como historial; no releas todo por cada cambio.
 Al cerrar, actualiza el estado vigente y añade al historial un enlace breve;
 distingue propuestas, implementación y comprobaciones.
@@ -9,6 +10,25 @@ Para alcance global/lotes, lee `docs/construccion-del-curso-completo.md`; para
 elegibilidad, frecuencia, JLPT o migración, consulta
 `docs/metodo-adaptativo-frecuencia-kanji-y-despliegue.md`. No reconstruir el motor
 por bloque.
+
+## Relevo automático obligatorio para cualquier modelo (2026-10-24)
+
+- El coordinador registra al cerrar cada pieza o dejarla interrumpida el estado,
+  avance concreto, bloqueo, siguiente acción (`nextAction`), commits y evidencia
+  en `docs/plan-maestro/ejecucion-cierre.json`. Los hijos entregan esos datos al
+  coordinador sin editar su cola. No dejar avances únicamente en el chat.
+- `CONTINUAR.md` se regenera al commit desde cola/plan/reglas/AGENTS preparados
+  en Git mediante `.githooks/pre-commit`. No editar su bloque AUTO ni crear otra
+  cola o plan de relevo. El hook no ejecuta tests, builds ni métricas del curso.
+- En un clon nuevo, `node scripts/update-continuation.mjs --install` instala
+  el hook; `npm run setup:worktree` también lo hace. No sustituir hooks ajenos.
+  Si la herramienta omite hooks, ejecutar el generador y confirmar el derivado.
+  `--check` comprueba vigencia sin escribir; sin flags refresca antes del commit.
+- Al cerrar un nivel, actualizar la medición fechada del inventario en la parte
+  manual de `CONTINUAR.md` con el script existente. El porcentaje de entregas
+  es automático; no presentarlo como porcentaje de contenido o esfuerzo.
+- Un relevo real conserva un único coordinador y el trabajo de hijos activos.
+  Leer este MD no autoriza iniciar otro escritor simultáneo ni reabrir C00–C16.
 
 ## Plan único y ritmo de trabajo (2026-10-23)
 

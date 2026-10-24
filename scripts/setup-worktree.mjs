@@ -14,6 +14,7 @@ const run = (command, params) => {
   if (result.error) throw result.error;
   if (result.status !== 0) process.exit(result.status ?? 1);
 };
+run(process.execPath, [fileURLToPath(new URL('update-continuation.mjs', import.meta.url)), '--install']);
 run('npm', ['ci']);
 const manifest = JSON.parse(await readFile(new URL('../src/course/media-catalog.json', import.meta.url), 'utf8'));
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');

@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+# Los worktrees anteriores a esta capacidad conservan su flujo hasta integrarla.
+if [ -f scripts/update-continuation.mjs ] && [ -f CONTINUAR.md ]; then
+  node scripts/update-continuation.mjs --staged
+fi
