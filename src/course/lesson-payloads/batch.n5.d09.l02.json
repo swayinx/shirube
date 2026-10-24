@@ -10,9 +10,10 @@
       "id": "word.n5.d09.asobu",
       "form": "遊ぶ",
       "reading": "あそぶ",
-      "meaning": "jugar; divertirse",
+      "meaning": "jugar",
       "meanings": [
-        "jugar; divertirse"
+        "jugar",
+        "divertirse"
       ],
       "forms": [
         "あそぶ"
@@ -148,7 +149,8 @@
       },
       "prompt": "Observa 遊ぶ y escribe su significado.",
       "stimulus": "遊ぶ",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.asobu.meaning.isolated",
@@ -163,7 +165,8 @@
       },
       "prompt": "Escribe el significado de 遊ぶ.",
       "stimulus": "遊ぶ",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.asobu.meaning.context",
@@ -178,7 +181,7 @@
       },
       "prompt": "Escribe en español qué significa «遊ぶ» en esta oración.",
       "stimulus": "ここで遊びます。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -193,8 +196,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "jugar; divertirse",
-      "payloadLoading": "deferred"
+      "stimulus": "jugar",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.asobu.form.context",
@@ -207,9 +211,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «jugar; divertirse» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «jugar» según este contexto.",
       "stimulus": "ここで遊びます。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -226,9 +230,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "jugar; divertirse"
+        "jugar",
+        "divertirse"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.asobu.listening.example.ex.word.n5.d09.asobu.1",
@@ -246,7 +252,8 @@
       "acceptedAnswers": [
         "Juego aquí."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.yobu.meaning.guided",
@@ -1607,7 +1614,7 @@
     ],
     "steps": [
       {
-        "id": "teach.batch.n5.d09.l02.lexicon.1",
+        "id": "teach.batch.n5.d09.l02.lexicon.1.rev-e6b746775125eb2c",
         "kind": "model",
         "title": "Observa las palabras y sus sentidos",
         "paragraphs": [
@@ -1665,6 +1672,22 @@
               "空",
               "を",
               "飛びます。"
+            ]
+          }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d09.l02.lexicon.1",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d09.asobu.lexical-meaning-retrieval",
+              "obj.word.n5.d09.asobu.written-form-production",
+              "obj.word.n5.d09.asobu.listening-comprehension",
+              "obj.word.n5.d09.yobu.lexical-meaning-retrieval",
+              "obj.word.n5.d09.yobu.written-form-production",
+              "obj.word.n5.d09.yobu.listening-comprehension",
+              "obj.word.n5.d09.tobu.lexical-meaning-retrieval",
+              "obj.word.n5.d09.tobu.written-form-production",
+              "obj.word.n5.d09.tobu.listening-comprehension"
             ]
           }
         ]

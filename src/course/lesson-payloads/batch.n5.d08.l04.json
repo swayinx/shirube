@@ -86,9 +86,10 @@
       "id": "word.n5.d08.kisetsu",
       "form": "季節",
       "reading": "きせつ",
-      "meaning": "estación del año; temporada",
+      "meaning": "estación del año",
       "meanings": [
-        "estación del año; temporada"
+        "estación del año",
+        "temporada"
       ],
       "forms": [
         "きせつ"
@@ -619,7 +620,8 @@
       },
       "prompt": "Observa 季節 y escribe su significado.",
       "stimulus": "季節",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.kisetsu.meaning.isolated",
@@ -634,7 +636,8 @@
       },
       "prompt": "Escribe el significado de 季節.",
       "stimulus": "季節",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.kisetsu.meaning.context",
@@ -649,7 +652,7 @@
       },
       "prompt": "Escribe en español qué significa «季節» en esta oración.",
       "stimulus": "この季節は寒いです。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -664,8 +667,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "estación del año; temporada",
-      "payloadLoading": "deferred"
+      "stimulus": "estación del año",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.kisetsu.form.context",
@@ -678,9 +682,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «estación del año; temporada» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «estación del año» según este contexto.",
       "stimulus": "この＿＿は寒いです。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -697,9 +701,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "estación del año; temporada"
+        "estación del año",
+        "temporada"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.kisetsu.listening.example.ex.word.n5.d08.kisetsu.1",
@@ -717,7 +723,8 @@
       "acceptedAnswers": [
         "Esta temporada es fría."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.yuki.meaning.guided",
@@ -1948,7 +1955,7 @@
         ]
       },
       {
-        "id": "teach.batch.n5.d08.l04.lexicon.2",
+        "id": "teach.batch.n5.d08.l04.lexicon.2.rev-01dcb4bc6afa63ed",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
@@ -2006,6 +2013,21 @@
               "です。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d08.l04.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d08.kisetsu.lexical-meaning-retrieval",
+              "obj.word.n5.d08.kisetsu.written-form-production",
+              "obj.word.n5.d08.kisetsu.listening-comprehension",
+              "obj.word.n5.d08.yuki.lexical-meaning-retrieval",
+              "obj.word.n5.d08.yuki.written-form-production",
+              "obj.word.n5.d08.yuki.listening-comprehension",
+              "obj.word.n5.d08.g2.06.jimen.lexical-meaning-retrieval",
+              "obj.word.n5.d08.g2.06.jimen.written-form-production"
+            ]
+          }
         ]
       },
       {
@@ -2052,6 +2074,29 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d08.haru.lexical-meaning-retrieval",
+      "obj.word.n5.d08.haru.written-form-production",
+      "obj.word.n5.d08.haru.listening-comprehension",
+      "obj.word.n5.d08.natsu.lexical-meaning-retrieval",
+      "obj.word.n5.d08.natsu.written-form-production",
+      "obj.word.n5.d08.natsu.listening-comprehension",
+      "obj.word.n5.d08.aki.lexical-meaning-retrieval",
+      "obj.word.n5.d08.aki.written-form-production",
+      "obj.word.n5.d08.aki.listening-comprehension",
+      "obj.word.n5.d08.fuyu.lexical-meaning-retrieval",
+      "obj.word.n5.d08.fuyu.written-form-production",
+      "obj.word.n5.d08.fuyu.listening-comprehension",
+      "obj.word.n5.d08.kisetsu.lexical-meaning-retrieval",
+      "obj.word.n5.d08.kisetsu.written-form-production",
+      "obj.word.n5.d08.kisetsu.listening-comprehension",
+      "obj.word.n5.d08.yuki.lexical-meaning-retrieval",
+      "obj.word.n5.d08.yuki.written-form-production",
+      "obj.word.n5.d08.yuki.listening-comprehension",
+      "obj.word.n5.d08.g2.06.jimen.lexical-meaning-retrieval",
+      "obj.word.n5.d08.g2.06.jimen.written-form-production",
+      "obj.pat.n5.d08.ka-choice.written-structure-retrieval"
     ]
   }
 }

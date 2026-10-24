@@ -127,11 +127,12 @@
       "id": "word.n5.d04.g2.09.kakkoii",
       "form": "かっこいい",
       "reading": "かっこいい",
-      "meaning": "genial; atractivo/a",
+      "meaning": "atractivo/a",
       "meanings": [
-        "genial; atractivo/a"
+        "atractivo/a",
+        "genial"
       ],
-      "context": "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
+      "context": "Valoración de aspecto o estilo: «atractivo/a» para la apariencia y «genial» como elogio coloquial.",
       "source": "JMdict:1577490 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -752,7 +753,8 @@
       },
       "prompt": "Escribe el significado de かっこいい.",
       "stimulus": "かっこいい",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d04.g2.09.kakkoii.form.gloss",
@@ -766,8 +768,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "genial; atractivo/a",
-      "payloadLoading": "deferred"
+      "stimulus": "atractivo/a",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     }
   ],
   "objectives": [
@@ -1392,13 +1395,13 @@
         ]
       },
       {
-        "id": "teach.batch.n5.d04.l04.lexicon.2",
+        "id": "teach.batch.n5.d04.l04.lexicon.2.rev-6548fc519c515de3",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Adjetivo い de uso cotidiano; se presenta con un ejemplo original que muestra su sentido en contexto.",
           "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado.",
-          "Término cotidiano del tema adjetivos: descripción y valoración; ejemplo limitado al sentido indicado."
+          "Valoración de aspecto o estilo: «atractivo/a» para la apariencia y «genial» como elogio coloquial."
         ],
         "itemIds": [
           "word.n5.d04.atatakai",
@@ -1447,8 +1450,43 @@
               "です。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d04.l04.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d04.atatakai.lexical-meaning-retrieval",
+              "obj.word.n5.d04.atatakai.written-form-production",
+              "obj.word.n5.d04.atatakai.listening-comprehension",
+              "obj.word.n5.d04.g2.03.yowai.lexical-meaning-retrieval",
+              "obj.word.n5.d04.g2.03.yowai.written-form-production",
+              "obj.word.n5.d04.g2.09.kakkoii.lexical-meaning-retrieval",
+              "obj.word.n5.d04.g2.09.kakkoii.written-form-production"
+            ]
+          }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d04.atsui-weather.lexical-meaning-retrieval",
+      "obj.word.n5.d04.atsui-weather.written-form-production",
+      "obj.word.n5.d04.atsui-weather.listening-comprehension",
+      "obj.word.n5.d04.samui.lexical-meaning-retrieval",
+      "obj.word.n5.d04.samui.written-form-production",
+      "obj.word.n5.d04.samui.listening-comprehension",
+      "obj.word.n5.d04.atsui-object.lexical-meaning-retrieval",
+      "obj.word.n5.d04.atsui-object.written-form-production",
+      "obj.word.n5.d04.atsui-object.listening-comprehension",
+      "obj.word.n5.d04.tsumetai.lexical-meaning-retrieval",
+      "obj.word.n5.d04.tsumetai.written-form-production",
+      "obj.word.n5.d04.tsumetai.listening-comprehension",
+      "obj.word.n5.d04.atatakai.lexical-meaning-retrieval",
+      "obj.word.n5.d04.atatakai.written-form-production",
+      "obj.word.n5.d04.atatakai.listening-comprehension",
+      "obj.word.n5.d04.g2.03.yowai.lexical-meaning-retrieval",
+      "obj.word.n5.d04.g2.03.yowai.written-form-production",
+      "obj.word.n5.d04.g2.09.kakkoii.lexical-meaning-retrieval",
+      "obj.word.n5.d04.g2.09.kakkoii.written-form-production"
     ]
   }
 }

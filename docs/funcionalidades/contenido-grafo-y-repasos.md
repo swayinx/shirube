@@ -1232,3 +1232,37 @@ La guardia D07–D12 conserva las otras 130 candidatas como `pending-individual-
 el motivo genérico del candidato no acredita una decisión semántica individual.
 Los derivados/ledger se integrarán al terminar esa familia; no se declara H01
 cerrada ni se altera el evaluador por palabra.
+
+## C07 — sentidos aislados y contextuales (2026-10-24)
+
+Las 146 candidatas con glosa española compuesta recibieron decisión explícita:
+7 de D01–D06, 9 conocidas de D07–D12 y las 130 restantes (68 + 62). La integración
+revisó 25 decisiones donde un único ejemplo eliminaba sinónimos o sentidos
+docentes de la palabra aislada; 7 entradas delimitan además el primer ejemplo
+con `contextAcceptedMeaningsEs`. No se separaron todas las glosas automáticamente.
+JMdict NG local respalda forma/sentidos citados; la selección española sigue
+siendo autoría del curso, sin atribuir revisión humana.
+
+`schema.ts` comprueba que la lista contextual no esté vacía y sea subconjunto
+de `acceptedMeaningsEs`. El generador conserva las alternativas del ítem y
+proyecta la lista contextual en `Task.acceptedAnswers`; evaluación y feedback
+comunes la consumen para meaning. Sin esa lista se conserva el contrato previo.
+Por ejemplo, 確か admite certeza y recuerdo tentativo aislados, mientras el primer
+ejemplo adverbial evalúa solo recuerdo tentativo. No hay ramas por palabra en
+el evaluador. Se sustituyó la notación editorial «opuesto/a» por respuestas
+naturales de género, y se corrigieron tres traducciones españolas provisionales.
+
+Las revisiones de entrada invalidan evidencia anterior en tareas/bancos, no
+reescriben intentos. El ledger conserva 1.806 transiciones exactas contra la
+fixture original: 147 ítems (incluido 通り anterior), 3 objetivos y 1.656 tareas.
+Pasan prefijos 432/81/20.922, cursores legacy y 20k. El chequeo docente detectó
+un caso intermedio revisado con pasos posteriores ya vistos: `advanceTeaching`
+ahora busca el primer paso pendiente y vuelve a práctica al no quedar ninguno;
+98 pasos históricos y 49 objetivos añadidos conservan su migración.
+
+Evidencia focal: `output/verification/c05-20261024/c07-*`, scripts de decisiones
+por grupos y `tests/contextual-meaning.test.ts`; 139+127 respuestas positivas y
+68+62 contrastes negativos de la segunda ronda. El build integrado pasa y la
+parte compilada mayor mide 140.243 B gzip. C07 no está cerrada: quedan densidad de
+oportunidades, otros hallazgos, bases receptivas F08–F10, portadas y medios,
+producción y muestra independiente F/N5.

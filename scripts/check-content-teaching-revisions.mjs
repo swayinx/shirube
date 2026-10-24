@@ -79,7 +79,7 @@ try {
         if (reintroduced.viewedTeachingStepIds?.includes(livePlan.steps[index].id)) continue;
         reintroduced = session.advanceTeaching(reintroduced, livePlan);
       }
-      assert.equal(reintroduced.phase, 'practice');
+      assert.equal(reintroduced.phase, 'practice', JSON.stringify({lessonId:lesson.id,cursor:reintroduced.introStepId,viewed:reintroduced.viewedTeachingStepIds,required:livePlan.steps.map(step=>step.id),expanded:revisedPlan.steps.map(step=>step.id)}));
       assert.equal(reintroduced.presentations.length, oldCount + 1, 'Ver el contenido revisado crea una presentación fechada; migrar no lo hace.');
       assert.equal(reintroduced.taskIndex, legacyPresentation.taskIndex);
       assert.equal(reintroduced.round, legacyPresentation.round);

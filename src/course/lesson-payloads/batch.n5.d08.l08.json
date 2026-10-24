@@ -10,9 +10,10 @@
       "id": "word.n5.d08.keshiki",
       "form": "景色",
       "reading": "けしき",
-      "meaning": "paisaje; vista",
+      "meaning": "paisaje",
       "meanings": [
-        "paisaje; vista"
+        "paisaje",
+        "vista"
       ],
       "forms": [
         "けしき"
@@ -148,7 +149,8 @@
       },
       "prompt": "Observa 景色 y escribe su significado.",
       "stimulus": "景色",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.keshiki.meaning.isolated",
@@ -163,7 +165,8 @@
       },
       "prompt": "Escribe el significado de 景色.",
       "stimulus": "景色",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.keshiki.meaning.context",
@@ -178,7 +181,7 @@
       },
       "prompt": "Escribe en español qué significa «景色» en esta oración.",
       "stimulus": "山の景色はきれいです。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -193,8 +196,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "paisaje; vista",
-      "payloadLoading": "deferred"
+      "stimulus": "paisaje",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.keshiki.form.context",
@@ -207,9 +211,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «paisaje; vista» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «paisaje» según este contexto.",
       "stimulus": "山の＿＿はきれいです。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -226,9 +230,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "paisaje; vista"
+        "paisaje",
+        "vista"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.keshiki.listening.example.ex.word.n5.d08.keshiki.1",
@@ -246,7 +252,8 @@
       "acceptedAnswers": [
         "El paisaje de la montaña es bonito."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.shizen.meaning.guided",
@@ -1728,7 +1735,7 @@
     ],
     "steps": [
       {
-        "id": "teach.batch.n5.d08.l08.lexicon.1",
+        "id": "teach.batch.n5.d08.l08.lexicon.1.rev-2595fe5f52f5ea7a",
         "kind": "model",
         "title": "Observa las palabras y sus sentidos",
         "paragraphs": [
@@ -1789,6 +1796,22 @@
               "砂浜",
               "を",
               "歩きます。"
+            ]
+          }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d08.l08.lexicon.1",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d08.keshiki.lexical-meaning-retrieval",
+              "obj.word.n5.d08.keshiki.written-form-production",
+              "obj.word.n5.d08.keshiki.listening-comprehension",
+              "obj.word.n5.d08.shizen.lexical-meaning-retrieval",
+              "obj.word.n5.d08.shizen.written-form-production",
+              "obj.word.n5.d08.shizen.listening-comprehension",
+              "obj.word.n5.d08.sunahama.lexical-meaning-retrieval",
+              "obj.word.n5.d08.sunahama.written-form-production",
+              "obj.word.n5.d08.sunahama.listening-comprehension"
             ]
           }
         ]
@@ -1902,6 +1925,26 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d08.keshiki.lexical-meaning-retrieval",
+      "obj.word.n5.d08.keshiki.written-form-production",
+      "obj.word.n5.d08.keshiki.listening-comprehension",
+      "obj.word.n5.d08.shizen.lexical-meaning-retrieval",
+      "obj.word.n5.d08.shizen.written-form-production",
+      "obj.word.n5.d08.shizen.listening-comprehension",
+      "obj.word.n5.d08.sunahama.lexical-meaning-retrieval",
+      "obj.word.n5.d08.sunahama.written-form-production",
+      "obj.word.n5.d08.sunahama.listening-comprehension",
+      "obj.word.n5.d08.nami.lexical-meaning-retrieval",
+      "obj.word.n5.d08.nami.written-form-production",
+      "obj.word.n5.d08.nami.listening-comprehension",
+      "obj.word.n5.d08.hanabi.lexical-meaning-retrieval",
+      "obj.word.n5.d08.hanabi.written-form-production",
+      "obj.word.n5.d08.hanabi.listening-comprehension",
+      "obj.word.n5.d08.g2.02.hatake.lexical-meaning-retrieval",
+      "obj.word.n5.d08.g2.02.hatake.written-form-production",
+      "obj.pat.n5.d08.kara-reason.written-structure-retrieval"
     ]
   }
 }

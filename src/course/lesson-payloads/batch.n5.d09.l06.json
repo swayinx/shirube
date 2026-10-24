@@ -10,9 +10,10 @@
       "id": "word.n5.d09.shukudai",
       "form": "宿題",
       "reading": "しゅくだい",
-      "meaning": "tarea; deberes",
+      "meaning": "tarea",
       "meanings": [
-        "tarea; deberes"
+        "tarea",
+        "deberes"
       ],
       "forms": [
         "しゅくだい"
@@ -129,7 +130,8 @@
       },
       "prompt": "Observa 宿題 y escribe su significado.",
       "stimulus": "宿題",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.shukudai.meaning.isolated",
@@ -144,7 +146,8 @@
       },
       "prompt": "Escribe el significado de 宿題.",
       "stimulus": "宿題",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.shukudai.meaning.context",
@@ -159,7 +162,7 @@
       },
       "prompt": "Escribe en español qué significa «宿題» en esta oración.",
       "stimulus": "宿題があります。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -174,8 +177,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "tarea; deberes",
-      "payloadLoading": "deferred"
+      "stimulus": "tarea",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.shukudai.form.context",
@@ -188,9 +192,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «tarea; deberes» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «tarea» según este contexto.",
       "stimulus": "＿＿があります。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -207,9 +211,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "tarea; deberes"
+        "tarea",
+        "deberes"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.shukudai.listening.example.ex.word.n5.d09.shukudai.1",
@@ -227,7 +233,8 @@
       "acceptedAnswers": [
         "Hay deberes."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.jisho.meaning.guided",
@@ -1710,7 +1717,7 @@
     ],
     "steps": [
       {
-        "id": "teach.batch.n5.d09.l06.lexicon.1",
+        "id": "teach.batch.n5.d09.l06.lexicon.1.rev-1a6989f0eee8d0f1",
         "kind": "model",
         "title": "Observa las palabras y sus sentidos",
         "paragraphs": [
@@ -1768,6 +1775,24 @@
               "新聞",
               "を",
               "読みます。"
+            ]
+          }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d09.l06.lexicon.1",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d09.shukudai.lexical-meaning-retrieval",
+              "obj.word.n5.d09.shukudai.written-form-production",
+              "obj.word.n5.d09.shukudai.listening-comprehension",
+              "obj.word.n5.d09.jisho.lexical-meaning-retrieval",
+              "obj.word.n5.d09.jisho.written-form-production",
+              "obj.word.n5.d09.jisho.kana-structure-retrieval",
+              "obj.word.n5.d09.jisho.listening-comprehension",
+              "obj.word.n5.d09.shinbun.lexical-meaning-retrieval",
+              "obj.word.n5.d09.shinbun.written-form-production",
+              "obj.word.n5.d09.shinbun.kana-structure-retrieval",
+              "obj.word.n5.d09.shinbun.listening-comprehension"
             ]
           }
         ]
@@ -1853,6 +1878,26 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d09.shukudai.lexical-meaning-retrieval",
+      "obj.word.n5.d09.shukudai.written-form-production",
+      "obj.word.n5.d09.shukudai.listening-comprehension",
+      "obj.word.n5.d09.jisho.lexical-meaning-retrieval",
+      "obj.word.n5.d09.jisho.written-form-production",
+      "obj.word.n5.d09.jisho.kana-structure-retrieval",
+      "obj.word.n5.d09.jisho.listening-comprehension",
+      "obj.word.n5.d09.shinbun.lexical-meaning-retrieval",
+      "obj.word.n5.d09.shinbun.written-form-production",
+      "obj.word.n5.d09.shinbun.kana-structure-retrieval",
+      "obj.word.n5.d09.shinbun.listening-comprehension",
+      "obj.word.n5.d09.kami.lexical-meaning-retrieval",
+      "obj.word.n5.d09.kami.written-form-production",
+      "obj.word.n5.d09.kami.listening-comprehension",
+      "obj.word.n5.d09.tegami.lexical-meaning-retrieval",
+      "obj.word.n5.d09.tegami.written-form-production",
+      "obj.word.n5.d09.tegami.listening-comprehension",
+      "obj.pat.n5.d09.polite-requests.written-structure-retrieval"
     ]
   }
 }

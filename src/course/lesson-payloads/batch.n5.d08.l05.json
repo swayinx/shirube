@@ -86,14 +86,15 @@
       "id": "word.n5.d08.midori",
       "form": "緑",
       "reading": "みどり",
-      "meaning": "verde; color verde",
+      "meaning": "verde",
       "meanings": [
-        "verde; color verde"
+        "verde",
+        "color verde"
       ],
       "forms": [
         "みどり"
       ],
-      "context": "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+      "context": "Aquí 緑 se usa como color (JMdict s1), como muestra 葉は緑です; se aceptan «verde» y «color verde», no «vegetación» (s2).",
       "source": "JMdict:1555300 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -661,7 +662,8 @@
       },
       "prompt": "Observa 緑 y escribe su significado.",
       "stimulus": "緑",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.midori.meaning.isolated",
@@ -676,7 +678,8 @@
       },
       "prompt": "Escribe el significado de 緑.",
       "stimulus": "緑",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.midori.meaning.context",
@@ -691,7 +694,7 @@
       },
       "prompt": "Escribe en español qué significa «緑» en esta oración.",
       "stimulus": "葉は緑です。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -706,8 +709,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "verde; color verde",
-      "payloadLoading": "deferred"
+      "stimulus": "verde",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.midori.form.context",
@@ -720,9 +724,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «verde; color verde» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «verde» según este contexto.",
       "stimulus": "葉は＿＿です。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -739,9 +743,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "verde; color verde"
+        "verde",
+        "color verde"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.midori.listening.example.ex.word.n5.d08.midori.1",
@@ -759,7 +765,8 @@
       "acceptedAnswers": [
         "La hoja es verde."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.iro.meaning.guided",
@@ -1830,11 +1837,11 @@
         ]
       },
       {
-        "id": "teach.batch.n5.d08.l05.lexicon.2",
+        "id": "teach.batch.n5.d08.l05.lexicon.2.rev-31dbd124a76e4ec4",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "Aquí 緑 se usa como color (JMdict s1), como muestra 葉は緑です; se aceptan «verde» y «color verde», no «vegetación» (s2).",
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
           "Término cotidiano del tema coordinación y naturaleza; ejemplo limitado al sentido indicado."
         ],
@@ -1889,8 +1896,46 @@
               "です。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d08.l05.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d08.midori.lexical-meaning-retrieval",
+              "obj.word.n5.d08.midori.written-form-production",
+              "obj.word.n5.d08.midori.listening-comprehension",
+              "obj.word.n5.d08.iro.lexical-meaning-retrieval",
+              "obj.word.n5.d08.iro.written-form-production",
+              "obj.word.n5.d08.iro.listening-comprehension",
+              "obj.word.n5.d08.g2.07.suna.lexical-meaning-retrieval",
+              "obj.word.n5.d08.g2.07.suna.written-form-production"
+            ]
+          }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d08.shiroi.lexical-meaning-retrieval",
+      "obj.word.n5.d08.shiroi.written-form-production",
+      "obj.word.n5.d08.shiroi.kana-structure-retrieval",
+      "obj.word.n5.d08.shiroi.listening-comprehension",
+      "obj.word.n5.d08.kuroi.lexical-meaning-retrieval",
+      "obj.word.n5.d08.kuroi.written-form-production",
+      "obj.word.n5.d08.kuroi.listening-comprehension",
+      "obj.word.n5.d08.akai.lexical-meaning-retrieval",
+      "obj.word.n5.d08.akai.written-form-production",
+      "obj.word.n5.d08.akai.listening-comprehension",
+      "obj.word.n5.d08.aoi.lexical-meaning-retrieval",
+      "obj.word.n5.d08.aoi.written-form-production",
+      "obj.word.n5.d08.aoi.listening-comprehension",
+      "obj.word.n5.d08.midori.lexical-meaning-retrieval",
+      "obj.word.n5.d08.midori.written-form-production",
+      "obj.word.n5.d08.midori.listening-comprehension",
+      "obj.word.n5.d08.iro.lexical-meaning-retrieval",
+      "obj.word.n5.d08.iro.written-form-production",
+      "obj.word.n5.d08.iro.listening-comprehension",
+      "obj.word.n5.d08.g2.07.suna.lexical-meaning-retrieval",
+      "obj.word.n5.d08.g2.07.suna.written-form-production"
     ]
   }
 }

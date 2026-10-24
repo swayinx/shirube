@@ -128,11 +128,12 @@
       "id": "word.n5.d03.g2.10.ojisan",
       "form": "おじさん",
       "reading": "おじさん",
-      "meaning": "tío; señor adulto",
+      "meaning": "tío",
       "meanings": [
-        "tío; señor adulto"
+        "tío",
+        "señor"
       ],
-      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+      "context": "Puede nombrar al tío o referirse a un hombre adulto/mayor como «señor»; el ejemplo no fija parentesco.",
       "source": "JMdict:2261490 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -799,7 +800,8 @@
       },
       "prompt": "Escribe el significado de おじさん.",
       "stimulus": "おじさん",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d03.g2.10.ojisan.form.gloss",
@@ -813,8 +815,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "tío; señor adulto",
-      "payloadLoading": "deferred"
+      "stimulus": "tío",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d03.g2.12.toshokan.meaning.isolated",
@@ -2158,13 +2161,13 @@
         ]
       },
       {
-        "id": "teach.batch.n5.d03.l06.lexicon.2",
+        "id": "teach.batch.n5.d03.l06.lexicon.2.rev-8acf7cdd785e1906",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "No asigna valor social a los trabajos.",
           "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
-          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+          "Puede nombrar al tío o referirse a un hombre adulto/mayor como «señor»; el ejemplo no fija parentesco.",
           "Establecimiento público de consulta y préstamo de libros, útil para ubicar servicios en la ciudad."
         ],
         "itemIds": [
@@ -2222,6 +2225,22 @@
             "segments": [
               "図書館",
               "です。"
+            ]
+          }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d03.l06.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d03.shokugyou.lexical-meaning-retrieval",
+              "obj.word.n5.d03.shokugyou.written-form-production",
+              "obj.word.n5.d03.shokugyou.listening-comprehension",
+              "obj.word.n5.d03.g2.03.oniisan.lexical-meaning-retrieval",
+              "obj.word.n5.d03.g2.03.oniisan.written-form-production",
+              "obj.word.n5.d03.g2.10.ojisan.lexical-meaning-retrieval",
+              "obj.word.n5.d03.g2.10.ojisan.written-form-production",
+              "obj.word.n5.d03.g2.12.toshokan.lexical-meaning-retrieval",
+              "obj.word.n5.d03.g2.12.toshokan.written-form-production"
             ]
           }
         ]
@@ -2313,6 +2332,32 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d03.daigaku.lexical-meaning-retrieval",
+      "obj.word.n5.d03.daigaku.written-form-production",
+      "obj.word.n5.d03.daigaku.listening-comprehension",
+      "obj.word.n5.d03.gakkou.lexical-meaning-retrieval",
+      "obj.word.n5.d03.gakkou.written-form-production",
+      "obj.word.n5.d03.gakkou.listening-comprehension",
+      "obj.word.n5.d03.kaishain.lexical-meaning-retrieval",
+      "obj.word.n5.d03.kaishain.written-form-production",
+      "obj.word.n5.d03.kaishain.listening-comprehension",
+      "obj.word.n5.d03.shigoto.lexical-meaning-retrieval",
+      "obj.word.n5.d03.shigoto.written-form-production",
+      "obj.word.n5.d03.shigoto.listening-comprehension",
+      "obj.word.n5.d03.shokugyou.lexical-meaning-retrieval",
+      "obj.word.n5.d03.shokugyou.written-form-production",
+      "obj.word.n5.d03.shokugyou.listening-comprehension",
+      "obj.word.n5.d03.g2.03.oniisan.lexical-meaning-retrieval",
+      "obj.word.n5.d03.g2.03.oniisan.written-form-production",
+      "obj.word.n5.d03.g2.10.ojisan.lexical-meaning-retrieval",
+      "obj.word.n5.d03.g2.10.ojisan.written-form-production",
+      "obj.word.n5.d03.g2.12.toshokan.lexical-meaning-retrieval",
+      "obj.word.n5.d03.g2.12.toshokan.written-form-production",
+      "obj.pat.n5.d03.nominal-identity.written-structure-retrieval",
+      "obj.pat.n5.d03.nominal-identity.inferential-comprehension",
+      "obj.pat.n5.d03.locative-presence.written-structure-retrieval"
     ]
   }
 }

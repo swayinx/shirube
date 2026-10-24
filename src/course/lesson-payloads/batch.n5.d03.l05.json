@@ -130,11 +130,12 @@
       "id": "word.n5.d03.g2.09.obaasan",
       "form": "おばあさん",
       "reading": "おばあさん",
-      "meaning": "abuela; señora mayor",
+      "meaning": "abuela",
       "meanings": [
-        "abuela; señora mayor"
+        "abuela",
+        "señora mayor"
       ],
-      "context": "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
+      "context": "Puede nombrar a la abuela propia o a una mujer mayor; sin referente familiar explícito, ambas traducciones son válidas.",
       "source": "JMdict:1002330 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -978,7 +979,8 @@
       },
       "prompt": "Escribe el significado de おばあさん.",
       "stimulus": "おばあさん",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d03.g2.09.obaasan.form.gloss",
@@ -992,8 +994,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "abuela; señora mayor",
-      "payloadLoading": "deferred"
+      "stimulus": "abuela",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     }
   ],
   "objectives": [
@@ -1742,13 +1745,13 @@
         ]
       },
       {
-        "id": "teach.batch.n5.d03.l05.lexicon.2",
+        "id": "teach.batch.n5.d03.l05.lexicon.2.rev-66c804697ef8c1c6",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
           "Relación de menor antigüedad en escuela o trabajo; no indica necesariamente edad.",
           "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado.",
-          "Término cotidiano del tema entorno inmediato, familia, personas y pertenencia; ejemplo limitado al sentido indicado."
+          "Puede nombrar a la abuela propia o a una mujer mayor; sin referente familiar explícito, ambas traducciones son válidas."
         ],
         "itemIds": [
           "word.n5.d03.kouhai",
@@ -1794,8 +1797,47 @@
               "です。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d03.l05.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d03.kouhai.lexical-meaning-retrieval",
+              "obj.word.n5.d03.kouhai.written-form-production",
+              "obj.word.n5.d03.kouhai.listening-comprehension",
+              "obj.word.n5.d03.g2.02.okaasan.lexical-meaning-retrieval",
+              "obj.word.n5.d03.g2.02.okaasan.written-form-production",
+              "obj.word.n5.d03.g2.09.obaasan.lexical-meaning-retrieval",
+              "obj.word.n5.d03.g2.09.obaasan.written-form-production"
+            ]
+          }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d03.sensei.lexical-meaning-retrieval",
+      "obj.word.n5.d03.sensei.written-form-production",
+      "obj.word.n5.d03.sensei.kana-structure-retrieval",
+      "obj.word.n5.d03.sensei.listening-comprehension",
+      "obj.word.n5.d03.gakusei.lexical-meaning-retrieval",
+      "obj.word.n5.d03.gakusei.written-form-production",
+      "obj.word.n5.d03.gakusei.kana-structure-retrieval",
+      "obj.word.n5.d03.gakusei.listening-comprehension",
+      "obj.word.n5.d03.seito.lexical-meaning-retrieval",
+      "obj.word.n5.d03.seito.written-form-production",
+      "obj.word.n5.d03.seito.kana-structure-retrieval",
+      "obj.word.n5.d03.seito.listening-comprehension",
+      "obj.word.n5.d03.senpai.lexical-meaning-retrieval",
+      "obj.word.n5.d03.senpai.written-form-production",
+      "obj.word.n5.d03.senpai.kana-structure-retrieval",
+      "obj.word.n5.d03.senpai.listening-comprehension",
+      "obj.word.n5.d03.kouhai.lexical-meaning-retrieval",
+      "obj.word.n5.d03.kouhai.written-form-production",
+      "obj.word.n5.d03.kouhai.listening-comprehension",
+      "obj.word.n5.d03.g2.02.okaasan.lexical-meaning-retrieval",
+      "obj.word.n5.d03.g2.02.okaasan.written-form-production",
+      "obj.word.n5.d03.g2.09.obaasan.lexical-meaning-retrieval",
+      "obj.word.n5.d03.g2.09.obaasan.written-form-production"
     ]
   }
 }

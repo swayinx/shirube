@@ -10,9 +10,10 @@
       "id": "word.n5.d08.hare",
       "form": "晴れ",
       "reading": "はれ",
-      "meaning": "cielo despejado; tiempo soleado",
+      "meaning": "cielo despejado",
       "meanings": [
-        "cielo despejado; tiempo soleado"
+        "cielo despejado",
+        "tiempo soleado"
       ],
       "forms": [
         "はれ"
@@ -48,14 +49,14 @@
       "id": "word.n5.d08.kaminari",
       "form": "雷",
       "reading": "かみなり",
-      "meaning": "trueno; tormenta eléctrica",
+      "meaning": "trueno",
       "meanings": [
-        "trueno; tormenta eléctrica"
+        "trueno"
       ],
       "forms": [
         "かみなり"
       ],
-      "context": "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+      "context": "雷が多いです cuenta los truenos; se evalúa «trueno» (JMdict s1), no la tormenta meteorológica completa.",
       "source": "JMdict:1585060 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -86,9 +87,10 @@
       "id": "word.n5.d08.hikari",
       "form": "光",
       "reading": "ひかり",
-      "meaning": "luz; resplandor",
+      "meaning": "luz",
       "meanings": [
-        "luz; resplandor"
+        "luz",
+        "resplandor"
       ],
       "forms": [
         "ひかり"
@@ -107,7 +109,8 @@
       "reading": "さくら",
       "meaning": "cerezo; flor de cerezo",
       "meanings": [
-        "cerezo; flor de cerezo"
+        "cerezo",
+        "flor de cerezo"
       ],
       "forms": [
         "さくら"
@@ -124,9 +127,10 @@
       "id": "word.n5.d08.g2.08.inaka",
       "form": "田舎",
       "reading": "いなか",
-      "meaning": "campo; zona rural",
+      "meaning": "campo",
       "meanings": [
-        "campo; zona rural"
+        "campo",
+        "zona rural"
       ],
       "forms": [
         "いなか"
@@ -180,7 +184,8 @@
       },
       "prompt": "Observa 晴れ y escribe su significado.",
       "stimulus": "晴れ",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.hare.meaning.isolated",
@@ -195,7 +200,8 @@
       },
       "prompt": "Escribe el significado de 晴れ.",
       "stimulus": "晴れ",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.hare.meaning.context",
@@ -210,7 +216,7 @@
       },
       "prompt": "Escribe en español qué significa «晴れ» en esta oración.",
       "stimulus": "今日は晴れです。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -225,8 +231,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "cielo despejado; tiempo soleado",
-      "payloadLoading": "deferred"
+      "stimulus": "cielo despejado",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.hare.form.context",
@@ -239,9 +246,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «cielo despejado; tiempo soleado» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «cielo despejado» según este contexto.",
       "stimulus": "今日は＿＿です。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -258,9 +265,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "cielo despejado; tiempo soleado"
+        "cielo despejado",
+        "tiempo soleado"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.hare.listening.example.ex.word.n5.d08.hare.1",
@@ -278,7 +287,8 @@
       "acceptedAnswers": [
         "Hoy está despejado."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.kumori.meaning.guided",
@@ -406,7 +416,8 @@
       },
       "prompt": "Observa 雷 y escribe su significado.",
       "stimulus": "雷",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.kaminari.meaning.isolated",
@@ -421,7 +432,8 @@
       },
       "prompt": "Escribe el significado de 雷.",
       "stimulus": "雷",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.kaminari.meaning.context",
@@ -436,7 +448,7 @@
       },
       "prompt": "Escribe en español qué significa «雷» en esta oración.",
       "stimulus": "雷が多いです。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -451,8 +463,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "trueno; tormenta eléctrica",
-      "payloadLoading": "deferred"
+      "stimulus": "trueno",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.kaminari.form.context",
@@ -465,9 +478,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «trueno; tormenta eléctrica» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «trueno» según este contexto.",
       "stimulus": "＿＿が多いです。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -484,9 +497,10 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "trueno; tormenta eléctrica"
+        "trueno"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.kaminari.listening.example.ex.word.n5.d08.kaminari.1",
@@ -504,7 +518,8 @@
       "acceptedAnswers": [
         "Hay muchos truenos."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.kiri.meaning.guided",
@@ -632,7 +647,8 @@
       },
       "prompt": "Observa 光 y escribe su significado.",
       "stimulus": "光",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.hikari.meaning.isolated",
@@ -647,7 +663,8 @@
       },
       "prompt": "Escribe el significado de 光.",
       "stimulus": "光",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.hikari.meaning.context",
@@ -662,7 +679,7 @@
       },
       "prompt": "Escribe en español qué significa «光» en esta oración.",
       "stimulus": "太陽の光です。",
-      "evidenceRevision": 2,
+      "evidenceRevision": 3,
       "payloadLoading": "deferred"
     },
     {
@@ -677,8 +694,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "luz; resplandor",
-      "payloadLoading": "deferred"
+      "stimulus": "luz",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.hikari.form.context",
@@ -691,9 +709,9 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «luz; resplandor» según este contexto.",
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «luz» según este contexto.",
       "stimulus": "太陽の＿＿です。",
-      "evidenceRevision": 3,
+      "evidenceRevision": 4,
       "payloadLoading": "deferred"
     },
     {
@@ -710,9 +728,11 @@
       },
       "prompt": "Escucha la palabra y escribe su significado en español.",
       "acceptedAnswers": [
-        "luz; resplandor"
+        "luz",
+        "resplandor"
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.hikari.listening.example.ex.word.n5.d08.hikari.1",
@@ -730,7 +750,8 @@
       "acceptedAnswers": [
         "Es la luz del sol."
       ],
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.g2.01.sakura.meaning.isolated",
@@ -745,7 +766,8 @@
       },
       "prompt": "Escribe el significado de 桜.",
       "stimulus": "桜",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.g2.01.sakura.form.gloss",
@@ -760,7 +782,8 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "cerezo; flor de cerezo",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.g2.08.inaka.meaning.isolated",
@@ -775,7 +798,8 @@
       },
       "prompt": "Escribe el significado de 田舎.",
       "stimulus": "田舎",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d08.g2.08.inaka.form.gloss",
@@ -789,8 +813,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "campo; zona rural",
-      "payloadLoading": "deferred"
+      "stimulus": "campo",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "drill.pat.n5.d08.weather-desu-past.guided",
@@ -2040,13 +2065,13 @@
     ],
     "steps": [
       {
-        "id": "teach.batch.n5.d08.l06.lexicon.1",
+        "id": "teach.batch.n5.d08.l06.lexicon.1.rev-c0c839521a2bccfd",
         "kind": "model",
         "title": "Observa las palabras y sus sentidos",
         "paragraphs": [
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
-          "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico.",
+          "雷が多いです cuenta los truenos; se evalúa «trueno» (JMdict s1), no la tormenta meteorológica completa.",
           "Uso cotidiano en descripciones del paisaje, el cielo o el tiempo atmosférico."
         ],
         "itemIds": [
@@ -2119,10 +2144,29 @@
               "あります。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d08.l06.lexicon.1",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d08.hare.lexical-meaning-retrieval",
+              "obj.word.n5.d08.hare.written-form-production",
+              "obj.word.n5.d08.hare.listening-comprehension",
+              "obj.word.n5.d08.kumori.lexical-meaning-retrieval",
+              "obj.word.n5.d08.kumori.written-form-production",
+              "obj.word.n5.d08.kumori.listening-comprehension",
+              "obj.word.n5.d08.kaminari.lexical-meaning-retrieval",
+              "obj.word.n5.d08.kaminari.written-form-production",
+              "obj.word.n5.d08.kaminari.listening-comprehension",
+              "obj.word.n5.d08.kiri.lexical-meaning-retrieval",
+              "obj.word.n5.d08.kiri.written-form-production",
+              "obj.word.n5.d08.kiri.listening-comprehension"
+            ]
+          }
         ]
       },
       {
-        "id": "teach.batch.n5.d08.l06.lexicon.2",
+        "id": "teach.batch.n5.d08.l06.lexicon.2.rev-93b57ba0ea1bb30f",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
@@ -2175,6 +2219,20 @@
             "segments": [
               "田舎",
               "です。"
+            ]
+          }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d08.l06.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d08.hikari.lexical-meaning-retrieval",
+              "obj.word.n5.d08.hikari.written-form-production",
+              "obj.word.n5.d08.hikari.listening-comprehension",
+              "obj.word.n5.d08.g2.01.sakura.lexical-meaning-retrieval",
+              "obj.word.n5.d08.g2.01.sakura.written-form-production",
+              "obj.word.n5.d08.g2.08.inaka.lexical-meaning-retrieval",
+              "obj.word.n5.d08.g2.08.inaka.written-form-production"
             ]
           }
         ]
@@ -2267,6 +2325,29 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d08.hare.lexical-meaning-retrieval",
+      "obj.word.n5.d08.hare.written-form-production",
+      "obj.word.n5.d08.hare.listening-comprehension",
+      "obj.word.n5.d08.kumori.lexical-meaning-retrieval",
+      "obj.word.n5.d08.kumori.written-form-production",
+      "obj.word.n5.d08.kumori.listening-comprehension",
+      "obj.word.n5.d08.kaminari.lexical-meaning-retrieval",
+      "obj.word.n5.d08.kaminari.written-form-production",
+      "obj.word.n5.d08.kaminari.listening-comprehension",
+      "obj.word.n5.d08.kiri.lexical-meaning-retrieval",
+      "obj.word.n5.d08.kiri.written-form-production",
+      "obj.word.n5.d08.kiri.listening-comprehension",
+      "obj.word.n5.d08.hikari.lexical-meaning-retrieval",
+      "obj.word.n5.d08.hikari.written-form-production",
+      "obj.word.n5.d08.hikari.listening-comprehension",
+      "obj.word.n5.d08.g2.01.sakura.lexical-meaning-retrieval",
+      "obj.word.n5.d08.g2.01.sakura.written-form-production",
+      "obj.word.n5.d08.g2.08.inaka.lexical-meaning-retrieval",
+      "obj.word.n5.d08.g2.08.inaka.written-form-production",
+      "obj.pat.n5.d08.weather-desu-past.written-structure-retrieval",
+      "obj.pat.n5.d08.adjective-link-te.written-structure-retrieval"
     ]
   }
 }

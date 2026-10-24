@@ -12,10 +12,11 @@
       "reading": "つける",
       "meaning": "encender; poner",
       "meanings": [
-        "encender; poner"
+        "encender",
+        "poner"
       ],
       "context": "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
-      "source": "JMdict:2100600 (https://www.edrdg.org/edrdg/licence.html)",
+      "source": "JMdict:1495770 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
         "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
@@ -45,14 +46,15 @@
       "id": "word.n5.d09.g2.03.oku",
       "form": "置く",
       "reading": "おく",
-      "meaning": "poner; dejar",
+      "meaning": "poner",
       "meanings": [
-        "poner; dejar"
+        "poner",
+        "colocar"
       ],
       "forms": [
         "おく"
       ],
-      "context": "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
+      "context": "Aquí se evalúa 置く como poner/colocar (JMdict s1); el ejemplo solo presenta la forma cortés, sin un contexto que enseñe «dejar atrás» (s2).",
       "source": "JMdict:1421850 (https://www.edrdg.org/edrdg/licence.html)",
       "review": {
         "status": "draft",
@@ -66,7 +68,8 @@
       "reading": "みがく",
       "meaning": "pulir; cepillar",
       "meanings": [
-        "pulir; cepillar"
+        "pulir",
+        "cepillar"
       ],
       "forms": [
         "みがく"
@@ -126,7 +129,8 @@
       },
       "prompt": "Escribe el significado de つける.",
       "stimulus": "つける",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.g2.01.tsukeru.form.gloss",
@@ -141,7 +145,8 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "encender; poner",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.g2.02.naraberu.meaning.isolated",
@@ -186,7 +191,8 @@
       },
       "prompt": "Escribe el significado de 置く.",
       "stimulus": "置く",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.g2.03.oku.form.gloss",
@@ -200,8 +206,9 @@
         "input": "keyboard"
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
-      "stimulus": "poner; dejar",
-      "payloadLoading": "deferred"
+      "stimulus": "poner",
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.g2.04.migaku.meaning.isolated",
@@ -216,7 +223,8 @@
       },
       "prompt": "Escribe el significado de 磨く.",
       "stimulus": "磨く",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.g2.04.migaku.form.gloss",
@@ -231,7 +239,8 @@
       },
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "pulir; cepillar",
-      "payloadLoading": "deferred"
+      "payloadLoading": "deferred",
+      "evidenceRevision": 2
     },
     {
       "id": "content.word.n5.d09.g2.05.isogu.meaning.isolated",
@@ -802,12 +811,20 @@
     },
     "sourceRefs": [
       {
+        "id": "source.content.d4f1992ddc2b",
+        "title": "JMdict:1495770",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Fuente declarada para つける; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      },
+      {
         "id": "source.content.846bef7668b2",
-        "title": "JMdict:2100600",
+        "title": "JMdict:1508390",
         "url": "https://www.edrdg.org/edrdg/licence.html",
         "accessedAt": "2026-10-20",
         "claims": [
-          "Fuente declarada para つける; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 並べる; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 置く; la tabla mantiene pendiente la aprobación lingüística.",
           "Fuente declarada para 磨く; la tabla mantiene pendiente la aprobación lingüística.",
@@ -826,13 +843,13 @@
     ],
     "steps": [
       {
-        "id": "teach.batch.n5.d09.l10.lexicon.1",
+        "id": "teach.batch.n5.d09.l10.lexicon.1.rev-5c16b643ed902107",
         "kind": "model",
         "title": "Observa las palabras y sus sentidos",
         "paragraphs": [
           "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
           "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado.",
-          "Término cotidiano del tema forma て: acciones y peticiones; ejemplo limitado al sentido indicado."
+          "Aquí se evalúa 置く como poner/colocar (JMdict s1); el ejemplo solo presenta la forma cortés, sin un contexto que enseñe «dejar atrás» (s2)."
         ],
         "itemIds": [
           "word.n5.d09.g2.01.tsukeru",
@@ -870,15 +887,28 @@
             "id": "ex.word.n5.d09.g2.03.oku.1",
             "itemId": "word.n5.d09.g2.03.oku",
             "context": "おきます。",
-            "note": "Forma cortés no pasada de poner; dejar.",
+            "note": "Forma cortés no pasada de poner; colocar.",
             "segments": [
               "おきます。"
+            ]
+          }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d09.l10.lexicon.1",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d09.g2.01.tsukeru.lexical-meaning-retrieval",
+              "obj.word.n5.d09.g2.01.tsukeru.written-form-production",
+              "obj.word.n5.d09.g2.02.naraberu.lexical-meaning-retrieval",
+              "obj.word.n5.d09.g2.02.naraberu.written-form-production",
+              "obj.word.n5.d09.g2.03.oku.lexical-meaning-retrieval",
+              "obj.word.n5.d09.g2.03.oku.written-form-production"
             ]
           }
         ]
       },
       {
-        "id": "teach.batch.n5.d09.l10.lexicon.2",
+        "id": "teach.batch.n5.d09.l10.lexicon.2.rev-967d86302426b901",
         "kind": "application",
         "title": "Aplica las palabras en contexto",
         "paragraphs": [
@@ -912,6 +942,17 @@
             "note": "Forma cortés no pasada de darse prisa.",
             "segments": [
               "いそぎます。"
+            ]
+          }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d09.l10.lexicon.2",
+            "introducedObjectiveIds": [
+              "obj.word.n5.d09.g2.04.migaku.lexical-meaning-retrieval",
+              "obj.word.n5.d09.g2.04.migaku.written-form-production",
+              "obj.word.n5.d09.g2.05.isogu.lexical-meaning-retrieval",
+              "obj.word.n5.d09.g2.05.isogu.written-form-production"
             ]
           }
         ]
@@ -952,6 +993,19 @@
           }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d09.g2.01.tsukeru.lexical-meaning-retrieval",
+      "obj.word.n5.d09.g2.01.tsukeru.written-form-production",
+      "obj.word.n5.d09.g2.02.naraberu.lexical-meaning-retrieval",
+      "obj.word.n5.d09.g2.02.naraberu.written-form-production",
+      "obj.word.n5.d09.g2.03.oku.lexical-meaning-retrieval",
+      "obj.word.n5.d09.g2.03.oku.written-form-production",
+      "obj.word.n5.d09.g2.04.migaku.lexical-meaning-retrieval",
+      "obj.word.n5.d09.g2.04.migaku.written-form-production",
+      "obj.word.n5.d09.g2.05.isogu.lexical-meaning-retrieval",
+      "obj.word.n5.d09.g2.05.isogu.written-form-production",
+      "obj.pat.n5.d09.permission-introduction.written-structure-retrieval"
     ]
   }
 }

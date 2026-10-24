@@ -421,9 +421,13 @@
         "880526f"
       ],
       "evidence": [
-        "output/verification/c03-20261024/c07-h03.log"
+        "output/verification/c03-20261024/c07-h03.log",
+        "output/verification/c05-20261024/c07-history-check.log",
+        "output/verification/c05-20261024/teaching-final.log",
+        "output/verification/c05-20261024/build-ui.log"
       ],
-      "blocker": null
+      "blocker": null,
+      "progress": "H01: 146 decisiones revisadas; variantes aisladas conservadas y siete listas contextuales. 1806 transiciones históricas exactas; familia integrada sin cerrar C07. H07, F08–F10, medios, portadas y muestra final pendientes."
     },
     {
       "id": "C08",
@@ -1233,7 +1237,7 @@
       },
       "baseCommit": "07d9671",
       "owner": "Luna: decisiones semánticas d07d09",
-      "status": "completed_candidate_pending_integration",
+      "status": "integrated_with_root_semantic_review",
       "commit": "30d904b",
       "limits": "68 decisiones; revisar fuentes/evidencia e integrar derivados/ledger."
     },
@@ -1248,7 +1252,7 @@
       },
       "baseCommit": "07d9671",
       "owner": "Luna: decisiones semánticas d10d12",
-      "status": "completed_candidate_pending_integration",
+      "status": "integrated_with_root_semantic_review",
       "commit": "571e5e7",
       "limits": "62 decisiones; revisar variantes de género y evidencia antes de integrar derivados/ledger."
     },
@@ -1332,7 +1336,7 @@
     "threadId": "mcp:6bac7807-f705-4e5f-b2a7-b532529035ca",
     "goalThreadId": "01a16bfa-6d7b-77a0-a671-f6dd314be3a3",
     "nativeGoalStatusAtLastRead": "active",
-    "verifiedOn": "2026-10-23",
+    "verifiedOn": "2026-10-24",
     "startCommit": "95c017a01505860048bb923cb9ad524be359eae1"
   }
 }
