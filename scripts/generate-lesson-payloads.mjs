@@ -332,7 +332,7 @@ try {
   for (const sourceItem of n5Small.items) if (sourceItem.source) itemSources[sourceItem.id] = sourceItem.source;
   const sourceIndexContent = `${JSON.stringify({ schema: 1, itemSources }, null, 2)}\n`;
   files.set('catalog-index.json', catalogIndexContent);
-  const index = `${JSON.stringify({ schema: 1, catalogLessonIds: lessons.map(x => x.id), lessonIds: Object.keys(payloadIndex), payloads: payloadIndex }, null, 2)}\n`;
+  const index = `${JSON.stringify({ schema: 1, catalogLessonIds: lessons.map(x => x.id), learningPathLessonIds: catalog.learningPathLessonIds, lessonIds: Object.keys(payloadIndex), payloads: payloadIndex }, null, 2)}\n`;
   files.set('index.json', index);
   const stale = [];
   if (!check) await mkdir(dir, { recursive: true });
