@@ -445,5 +445,7 @@ avanzar el reloj. Esto permitió detectar la versión incompatible reintentada.
 La nueva regresión de `/me` falla sin su límite (exit 1) y pasa con el helper común.
 32 pruebas cliente/store/eventos/cache y `tsc --noEmit` pasan; evidencia
 `output/verification/c05-20261024/retry-{reproduce-handoff,timers-isolated,classification,identity-red,final-tests,typecheck}.log`.
-La navegación de C05 UI/identidad/cache anterior conserva sus entradas. Pendiente
-revisión focal del transporte; C15 conserva aceptación remota real y C06 motores.
+La navegación de C05 UI/identidad/cache anterior conserva sus entradas. Revisión focal Luna max terminada con 0 hallazgos reproducibles y 8/8 pruebas
+cliente (ejecutadas en raíz; el worktree no tenía Vitest, exit 127). Informe:
+`/home/chris/.t3/worktrees/shirube/t3-eb352d87/output/verification/c05-retry-review-20261024/README.md`.
+C05 cerrada localmente; C15 conserva aceptación remota real y C06 motores.

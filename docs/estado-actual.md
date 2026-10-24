@@ -1,6 +1,6 @@
 # Shirube — estado vigente
 
-**Actualizado:** 2026-10-24. **Situación:** nuevo coordinador con goal confirmado `active` tras el relevo por `usageLimited`; C00–C04 cerradas localmente, C05/C07 en curso; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
+**Actualizado:** 2026-10-24. **Situación:** nuevo coordinador con goal confirmado `active` tras el relevo por `usageLimited`; C00–C04 cerradas localmente, C05 cerrada localmente; C07 en curso; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
 
 **Autoridad:** [plan único C00–C16 y criterios A01–A15](plan-maestro/plan-final-curso-completo.md). **Estado de entregas:** [ejecucion-cierre.json](plan-maestro/ejecucion-cierre.json). **Pruebas/delegación:** [reglas proporcionales](plan-maestro/reglas-de-ejecucion.md). El orden antiguo G0–G8 y sus aprobaciones se sustituyen; sus defectos/resultados permanecen como evidencia.
 
@@ -8,9 +8,9 @@
 
 Coordinador vigente T3 `mcp:60aec804-14f3-46e0-9bf1-f7334b1adde9`, Sol 6.1 high/default. Goal nativo `01a16e3f-77f0-7751-ab57-ed7d12aaae8b`, comprobado `active` mediante `get_goal` el 2026-10-24, sin presupuesto añadido. El anterior `01a16bfa-6d7b-77a0-a671-f6dd314be3a3` conserva `usageLimited`, sin completar el curso; las cuotas del proveedor siguen aplicándose.
 
-**Continuar C05/C07. C00–C04 permanecen cerradas en su alcance local.** C02 cerró contratos/familias/compatibilidad; C03 selección/FSRS/escala; C04 AUTH/API D1/activos y preparación local. No repetir esas entregas. C14/C15 conservan aceptación integrada y comprobaciones remotas; la URL aún sirve el Worker temporal 503.
+**Continuar C07 y C06. C00–C05 permanecen cerradas en su alcance local.** C02 cerró contratos/familias/compatibilidad; C03 selección/FSRS/escala; C04 AUTH/API D1/activos y preparación local. No repetir esas entregas. C14/C15 conservan aceptación integrada y comprobaciones remotas; la URL aún sirve el Worker temporal 503.
 
-C05 integra UI, caché privada, eventos, perfiles y sincronización con evidencia en dos navegadores/Worker D1 locales (`f73e0c5`). Falta resolver **tres tests de reintentos con timeout** del candidato `63e78a6`. C07 tiene variantes/contexto integrados; oportunidades compactas `d543ee6` y motivos auditivos `4152870` están recuperados en el árbol, con fuente focal verificada y derivados/integración pendientes. F08 se detuvo por límite antes de escribir producto; su mapa F08–F10 ya existe.
+C05 integra UI, caché privada, eventos, perfiles y sincronización con evidencia en dos navegadores/Worker D1 locales (`f73e0c5`). Reintentos corregidos en `8425ce1`: 32 pruebas focales/typecheck y revisión Luna max sin hallazgos; C05 cerrada localmente. C07 tiene variantes/contexto integrados; oportunidades compactas `d543ee6` y motivos auditivos `4152870` están recuperados en el árbol, con fuente focal verificada y derivados/integración pendientes. F08 se detuvo por límite antes de escribir producto; su mapa F08–F10 ya existe.
 
 **Preservar siete archivos de producto sin commit:** cuatro modificados y tres nuevos, además de los ocho informes ajenos. El [encargo actualizado](plan-maestro/encargo-sol-6-1.md) enumera paths, commits, worktrees, fallos y orden de continuación. Respaldo/hash: `output/verification/usage-limited-20261024/state.json`; el diff contra HEAD y los archivos nuevos coinciden con ese corte. No descartar ni confirmar como correctas las piezas pendientes. No hay hijos/coordinadores anteriores activos al preparar el relevo.
 
