@@ -2,8 +2,14 @@ import { useCallback, useEffect, useRef, useState, type Dispatch, type SetStateA
 import { freshSession, type Session } from '../src/course/session';
 import * as store from '../src/learning/profile-store';
 import { encodeProfileBackup, exportProfileBackup, restoreProfileBackup } from '../src/learning/profile-backup';
+import { readSyncBinding, pendingEvents, bindProfile, type SyncIdentity, type SyncBinding } from '../src/learning/profile-sync-store';
+import { SyncHttpError, synchronizeProfile, verifiedSyncIdentity } from '../src/learning/sync-client';
+import { clearOfflineCacheOnLogout, registerOfflineCache, subscribeOfflineCacheStatus, type OfflineWorkerMessage } from '../src/learning/offline-cache';
 
 const message = (cause: unknown) => cause instanceof Error ? cause.message : String(cause);
+const networkFailure = (cause: unknown) => cause instanceof TypeError && /offline|network|conexi[oó]n|load failed/iu.test(cause.message);
+const offlineFailure = (cause: unknown) => networkFailure(cause) || (typeof navigator !== 'undefined' && !navigator.onLine);
+export type SyncUiState = 'local' | 'pending' | 'syncing' | 'synced' | 'offline' | 'error' | 'auth-required';
 
 export function downloadText(text: string, filename: string) {
   const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
@@ -14,16 +20,24 @@ export function downloadText(text: string, filename: string) {
   setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
-/** Una cola por pestaña. Conserva la última edición y agrupa las que llegan durante una escritura. */
+/** Una cola por pestaña. La identidad validada nunca se infiere de datos locales. */
 export function useProfileSession() {
   const [session, displaySession] = useState(freshSession);
   const [profiles, setProfiles] = useState<store.Profile[]>([]);
   const [archivedProfiles, setArchivedProfiles] = useState<store.Profile[]>([]);
   const [activeProfile, setActiveProfile] = useState<store.Profile | null>(null);
   const [loading, setLoading] = useState(true);
+  const [identityChecking, setIdentityChecking] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [notices, setNotices] = useState<string[]>([]);
+  const [identity, setIdentity] = useState<SyncIdentity | null>(null);
+  const [binding, setBinding] = useState<SyncBinding | null>(null);
+  const [profileBindings, setProfileBindings] = useState<Record<string, SyncBinding | undefined>>({});
+  const [syncState, setSyncState] = useState<SyncUiState>('local');
+  const [syncMessage, setSyncMessage] = useState('');
+  const [pendingCount, setPendingCount] = useState(0);
+  const [offlineMessage, setOfflineMessage] = useState('');
   const current = useRef(session);
   const persisted = useRef<store.ProfileState | null>(null);
   const profile = useRef<store.Profile | null>(null);
@@ -33,6 +47,10 @@ export function useProfileSession() {
   const busy = useRef(true);
   const mounted = useRef(false);
   const bootSequence = useRef(0);
+  const syncSequence = useRef(0);
+  const syncBusy = useRef(false);
+  const backupConfirmation = useRef<{ profileId: string; revision: number; checksum: string } | null>(null);
+  const authBlocked = useRef(false);
 
   function adopt(state: store.ProfileState, selected: store.Profile) {
     persisted.current = state;
@@ -45,6 +63,62 @@ export function useProfileSession() {
     setError('');
   }
 
+  function lockForIdentity(cause: unknown) {
+    authBlocked.current = true;
+    setIdentityChecking(false);
+    setIdentity(null);
+    setSyncState('auth-required');
+    setSyncMessage(cause instanceof SyncHttpError && cause.status === 403
+      ? 'La cuenta actual no corresponde a este perfil. El aprendizaje permanece guardado en este navegador.'
+      : 'Se necesita volver a validar el acceso. El aprendizaje permanece guardado en este navegador.');
+    void clearOfflineCacheOnLogout();
+  }
+
+  async function validateBinding(selected: store.Profile): Promise<SyncBinding | undefined> {
+    const linked = await readSyncBinding(selected.id);
+    if (!linked) {
+      authBlocked.current = false;
+      setIdentity(null);
+      setBinding(null);
+      setSyncState('local');
+      setSyncMessage('Guardado localmente en este navegador.');
+      return undefined;
+    }
+    try {
+      const verified = await verifiedSyncIdentity();
+      if (verified.ownerId !== linked.ownerId) throw new SyncHttpError(403, 'PROFILE_IDENTITY_MISMATCH');
+      setIdentity(verified);
+      setBinding(linked);
+      authBlocked.current = false;
+      setSyncMessage(`${linked.email} está validado para este perfil.`);
+      const outbox = await pendingEvents(selected.id, verified.ownerId);
+      setPendingCount(outbox.count);
+      setSyncState(outbox.count ? 'pending' : linked.lastSyncAt ? 'synced' : 'pending');
+      return linked;
+    } catch (cause) {
+      if (cause instanceof SyncHttpError && [401, 403].includes(cause.status)) {
+        lockForIdentity(cause);
+        throw cause;
+      }
+      if (offlineFailure(cause)) {
+        setIdentity(null);
+        setBinding(linked);
+        setPendingCount((await pendingEvents(selected.id, linked.ownerId)).count);
+        setSyncState('offline');
+        setSyncMessage('Sin conexión. Mostramos el aprendizaje guardado anteriormente en este perfil.');
+        return linked;
+      }
+      setSyncState('error');
+      setSyncMessage(message(cause));
+      return linked;
+    }
+  }
+
+  async function refreshProfileBindings(items: store.Profile[]) {
+    const entries = await Promise.all(items.map(async item => [item.id, await readSyncBinding(item.id)] as const));
+    setProfileBindings(Object.fromEntries(entries));
+  }
+
   function adoptLoaded(loaded: Awaited<ReturnType<typeof store.bootstrap>>) {
     const selected = loaded.profiles.find(p => p.id === loaded.activeProfileId);
     if (!selected) throw new Error('El perfil activo no está disponible.');
@@ -52,24 +126,33 @@ export function useProfileSession() {
     setProfiles(loaded.profiles);
     setArchivedProfiles(loaded.archivedProfiles);
     setNotices(loaded.notices);
+    return selected;
   }
 
   const boot = useCallback(async () => {
-    const sequence=++bootSequence.current;
+    const sequence = ++bootSequence.current;
     busy.current = true;
+    authBlocked.current = false;
+    setIdentityChecking(true);
     setLoading(true);
+    setIdentity(null);
     try {
       const loaded = await store.bootstrap();
-      if (!mounted.current || sequence!==bootSequence.current) return;
-      adoptLoaded(loaded);
+      if (!mounted.current || sequence !== bootSequence.current) return;
+      const selected = adoptLoaded(loaded);
+      await refreshProfileBindings(loaded.profiles);
+      if (sequence !== bootSequence.current) return;
+      try { await validateBinding(selected); }
+      catch (cause) { if (!(cause instanceof SyncHttpError && [401, 403].includes(cause.status))) throw cause; }
     } catch (cause) {
-      if (mounted.current && sequence===bootSequence.current) {
+      if (mounted.current && sequence === bootSequence.current) {
         failed.current = true;
         setError(message(cause));
       }
     } finally {
-      if(sequence===bootSequence.current){
+      if (sequence === bootSequence.current) {
         busy.current = false;
+        setIdentityChecking(false);
         if (mounted.current) setLoading(false);
       }
     }
@@ -84,10 +167,19 @@ export function useProfileSession() {
         event.returnValue = '';
       }
     };
+    const unsubscribe = subscribeOfflineCacheStatus((event: OfflineWorkerMessage) => {
+      setOfflineMessage(event.messageEs);
+      if (event.state === 'identity-changed') lockForIdentity(new SyncHttpError(403, event.state));
+      else if (event.state === 'error') { setSyncState('error'); setSyncMessage(event.messageEs); }
+      else if (event.state === 'offline') setSyncState(currentState => currentState === 'auth-required' ? currentState : 'offline');
+    });
+    if (import.meta.env.PROD) void registerOfflineCache();
     window.addEventListener('beforeunload', preventLoss);
     return () => {
       mounted.current = false;
       bootSequence.current++;
+      syncSequence.current++;
+      unsubscribe();
       window.removeEventListener('beforeunload', preventLoss);
     };
   }, [boot]);
@@ -102,9 +194,13 @@ export function useProfileSession() {
         const previous = persisted.current;
         try {
           persisted.current = await store.saveProfileState({ ...previous, session: next }, previous.revision);
+          if (binding) {
+            const queued = await pendingEvents(binding.profileId, binding.ownerId);
+            setPendingCount(queued.count);
+            setSyncState('pending');
+          }
         } catch (cause) {
           failed.current = true;
-          // El borrador vigente sigue en current; no se reemplaza con el último commit.
           if (mounted.current) setError(`${message(cause)} Conservamos tus cambios en esta pestaña. Descarga una copia antes de recargar.`);
         }
       }
@@ -115,7 +211,7 @@ export function useProfileSession() {
   }
 
   const setSession: Dispatch<SetStateAction<Session>> = update => {
-    if (busy.current || failed.current || !persisted.current) return;
+    if (busy.current || failed.current || authBlocked.current || !persisted.current) return;
     const next = typeof update === 'function' ? update(current.current) : update;
     if (next === current.current) return;
     current.current = next;
@@ -131,83 +227,84 @@ export function useProfileSession() {
 
   async function switchProfile(id: string) {
     if (busy.current) return;
-    busy.current = true;
-    setLoading(true);
+    busy.current = true; setLoading(true); setIdentityChecking(true);
     try {
       await flush();
-      const selected = profiles.find(p => p.id === id);
+      const selected = profiles.find(item => item.id === id);
       if (!selected) throw new Error('No encontramos ese perfil.');
+      const nextBinding = await readSyncBinding(id);
+      if (nextBinding) {
+        const verified = await verifiedSyncIdentity();
+        if (verified.ownerId !== nextBinding.ownerId) throw new SyncHttpError(403, 'PROFILE_IDENTITY_MISMATCH');
+        setIdentity(verified); setBinding(nextBinding); authBlocked.current = false;
+      } else { setIdentity(null); setBinding(null); authBlocked.current = false; }
       adopt(await store.selectProfile(id), selected);
       setNotices([]);
-    } finally {
-      busy.current = false;
-      setLoading(false);
-    }
+      await validateBinding(selected);
+    } catch (cause) {
+      if (cause instanceof SyncHttpError && [401, 403].includes(cause.status)) lockForIdentity(cause);
+      throw cause;
+    } finally { busy.current = false; setIdentityChecking(false); setLoading(false); }
   }
 
   async function addProfile(name: string) {
     if (busy.current) return;
-    busy.current = true;
-    setLoading(true);
+    busy.current = true; setLoading(true);
     try {
       await flush();
       const added = await store.createProfile(name);
       const state = await store.selectProfile(added.id);
       setProfiles(previous => [...previous, added]);
-      adopt(state, added);
-      setNotices([]);
-    } finally {
-      busy.current = false;
-      setLoading(false);
-    }
+      adopt(state, added); setNotices([]); setBinding(null); setIdentity(null); authBlocked.current = false;
+      setSyncState('local'); setSyncMessage('Perfil nuevo vacío. Puedes vincularlo a la cuenta validada.');
+      await refreshProfileBindings([...profiles, added]);
+    } finally { busy.current = false; setLoading(false); }
   }
 
   async function renameActiveProfile(name: string) {
-    if (busy.current) return;
-    if (!profile.current) return;
+    if (busy.current || !profile.current) return;
     const renamed = await store.renameProfile(profile.current.id, name);
-    profile.current = renamed;
-    setActiveProfile(renamed);
+    profile.current = renamed; setActiveProfile(renamed);
     setProfiles(previous => previous.map(p => p.id === renamed.id ? renamed : p));
   }
 
   async function archiveActiveProfile() {
     if (busy.current || !profile.current || !persisted.current) return;
-    busy.current = true;
-    setLoading(true);
-    let committed = false;
+    busy.current = true; setLoading(true); let committed = false;
+    try {
+      await flush(); await store.archiveProfile(profile.current.id, persisted.current.revision); committed = true;
+      const loaded = await store.bootstrap(); const selected = adoptLoaded(loaded);
+      await refreshProfileBindings(loaded.profiles); await validateBinding(selected);
+    } catch (cause) {
+      if (committed) { failed.current = true; setError('El perfil se archivó, pero no pudimos abrir el siguiente. Descarga una copia de esta pestaña y vuelve a cargar los perfiles.'); }
+      throw cause;
+    } finally { busy.current = false; setLoading(false); }
+  }
+
+  async function archiveProfileById(id: string) {
+    if (busy.current || !profiles.some(item => item.id === id)) return;
+    busy.current = true; setLoading(true);
     try {
       await flush();
-      await store.archiveProfile(profile.current.id, persisted.current.revision);
-      committed = true;
-      adoptLoaded(await store.bootstrap());
-    } catch (cause) {
-      if (committed) {
-        failed.current = true;
-        setError('El perfil se archivó, pero no pudimos abrir el siguiente. Descarga una copia de esta pestaña y vuelve a cargar los perfiles.');
-      }
-      throw cause;
-    } finally {
-      busy.current = false;
-      setLoading(false);
-    }
+      const state = await store.readProfileState(id);
+      await store.archiveProfile(id, state.revision);
+      const loaded = await store.bootstrap();
+      const selected = adoptLoaded(loaded);
+      await refreshProfileBindings(loaded.profiles); await validateBinding(selected);
+    } finally { busy.current = false; setIdentityChecking(false); setLoading(false); }
   }
 
   async function restoreArchivedProfile(id: string) {
     if (busy.current) return;
-    busy.current = true;
-    setLoading(true);
+    busy.current = true; setLoading(true);
     try {
       await flush();
       if (!archivedProfiles.some(p => p.id === id)) throw new Error('No encontramos ese perfil archivado.');
-      const state = await store.readProfileState(id);
-      const restored = await store.unarchiveProfile(id, state.revision);
-      adopt(await store.selectProfile(id), restored);
-      adoptLoaded(await store.bootstrap());
-    } finally {
-      busy.current = false;
-      setLoading(false);
-    }
+      const state = await store.readProfileState(id), restored = await store.unarchiveProfile(id, state.revision);
+      const selectedState = await store.selectProfile(id); adopt(selectedState, restored);
+      const loaded = await store.bootstrap(); setProfiles(loaded.profiles); setArchivedProfiles(loaded.archivedProfiles);
+      await refreshProfileBindings(loaded.profiles); await validateBinding(restored);
+    } finally { busy.current = false; setLoading(false); }
   }
 
   async function exportArchivedBackup(id: string) {
@@ -216,45 +313,123 @@ export function useProfileSession() {
   }
 
   async function exportBackup() {
-    // Espera escrituras sanas; ante un fallo exporta también el borrador vigente.
     if (drain.current) await drain.current;
     if (!profile.current || !persisted.current) throw new Error('No hay un perfil abierto para exportar.');
-    const snapshot={ ...persisted.current, session: current.current };
+    const snapshot = { ...persisted.current, session: current.current };
     let text: string;
-    try {
-      text = await encodeProfileBackup(profile.current, snapshot,
-        { origin: failed.current ? 'draft' : 'committed', committedRevision: persisted.current.revision });
-    } catch {
-      text = await encodeProfileBackup(profile.current, snapshot, { origin: 'draft', committedRevision: persisted.current.revision });
-      setNotices(['La copia contiene los cambios de esta pestaña como borrador; el guardado no pudo confirmarse.']);
-    }
+    try { text = await encodeProfileBackup(profile.current, snapshot, { origin: failed.current ? 'draft' : 'committed', committedRevision: persisted.current.revision }); }
+    catch { text = await encodeProfileBackup(profile.current, snapshot, { origin: 'draft', committedRevision: persisted.current.revision }); setNotices(['La copia contiene los cambios de esta pestaña como borrador; el guardado no pudo confirmarse.']); }
     downloadText(text, `shirube-${profile.current.id}.json`);
+  }
+
+  async function prepareSyncImportBackup() {
+    await flush();
+    if (!profile.current) throw new Error('No hay un perfil abierto para exportar.');
+    const text = await exportProfileBackup(profile.current.id);
+    const revision = persisted.current?.revision;
+    if (revision === undefined) throw new Error('No se pudo confirmar la revisión de esta copia.');
+    const digest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+    const checksum = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+    downloadText(text, `shirube-${profile.current.id}.json`);
+    backupConfirmation.current = { profileId: profile.current.id, revision, checksum };
+    return checksum;
+  }
+
+  async function linkCurrentProfile(importExisting: boolean) {
+    if (!profile.current || busy.current) return;
+    busy.current = true; setLoading(true); setIdentityChecking(true);
+    try {
+      await flush();
+      const verified = await verifiedSyncIdentity();
+      const backup = backupConfirmation.current;
+      if (importExisting && (backup?.profileId !== profile.current.id || backup.revision !== persisted.current?.revision))
+        throw new Error('El perfil cambió después de descargar la copia. Descárgala de nuevo para confirmar el historial actual.');
+      const backupChecksum = importExisting && backup?.profileId === profile.current.id ? backup.checksum : undefined;
+      const state = await bindProfile(profile.current.id, verified, { importExisting, backupChecksum });
+      adopt(state, profile.current); setIdentity(verified);
+      const linked = await readSyncBinding(profile.current.id); setBinding(linked ?? null);
+      setProfileBindings(previous => ({ ...previous, [profile.current!.id]: linked }));
+      backupConfirmation.current = null; authBlocked.current = false;
+      setSyncState('pending'); setSyncMessage('Perfil vinculado. Sincroniza para confirmar el envío de cambios pendientes.');
+      setPendingCount((await pendingEvents(profile.current.id, verified.ownerId)).count);
+    } catch (cause) {
+      if (cause instanceof SyncHttpError && [401, 403].includes(cause.status)) lockForIdentity(cause);
+      setSyncState(cause instanceof SyncHttpError && [401, 403].includes(cause.status) ? 'auth-required' : 'error');
+      setSyncMessage(message(cause)); throw cause;
+    } finally { busy.current = false; setIdentityChecking(false); setLoading(false); }
+  }
+
+  async function syncNow() {
+    if (!profile.current || syncBusy.current || authBlocked.current) return;
+    const selectedId = profile.current.id;
+    syncBusy.current = true; busy.current = true; setLoading(true);
+    setIdentityChecking(true);
+    const run = ++syncSequence.current;
+    setSyncState('syncing'); setSyncMessage('Sincronizando el perfil…');
+    try {
+      await flush();
+      const state = await synchronizeProfile(selectedId, { onProgress: count => {
+        if (run === syncSequence.current) { setPendingCount(count); setSyncMessage(`Sincronizando · ${count} cambios pendientes por confirmar.`); }
+      } });
+      if (run !== syncSequence.current || profile.current?.id !== selectedId) return;
+      adopt(state, profile.current!);
+      const linked = await readSyncBinding(selectedId); setBinding(linked ?? null);
+      const remaining = linked ? await pendingEvents(selectedId, linked.ownerId) : { count: 0, entries: [] };
+      setPendingCount(remaining.count); setSyncState('synced'); setSyncMessage(`Sincronización completada${identity?.email ? ` para ${identity.email}` : ''}.`);
+    } catch (cause) {
+      if (run === syncSequence.current && profile.current?.id === selectedId) {
+        if (cause instanceof SyncHttpError && [401, 403].includes(cause.status)) lockForIdentity(cause);
+        else if (offlineFailure(cause)) { setSyncState('offline'); setSyncMessage('Sin conexión. Los cambios siguen guardados localmente y pendientes de envío.'); }
+        else { setSyncState('error'); setSyncMessage(message(cause)); }
+      }
+    } finally {
+      if (run === syncSequence.current) { syncBusy.current = false; busy.current = false; setIdentityChecking(false); if (mounted.current) setLoading(false); }
+    }
+  }
+
+  async function recheckAccess() {
+    authBlocked.current = true;
+    setIdentityChecking(true);
+    setSyncState('auth-required'); setSyncMessage('Volviendo a comprobar el acceso…');
+    try {
+      const verified = await verifiedSyncIdentity();
+      if (binding && verified.ownerId !== binding.ownerId) throw new SyncHttpError(403, 'PROFILE_IDENTITY_MISMATCH');
+      setIdentity(verified); authBlocked.current = false;
+      if (profile.current) await validateBinding(profile.current);
+      else setSyncState('local');
+    } catch (cause) { lockForIdentity(cause); }
+    finally { setIdentityChecking(false); }
+  }
+
+  async function reloadAccess() {
+    authBlocked.current = true;
+    syncSequence.current++;
+    setSyncState('auth-required'); setSyncMessage('Recargando la comprobación de acceso…');
+    await clearOfflineCacheOnLogout();
+    location.reload();
   }
 
   async function importBackup(text: string) {
     if (busy.current) return;
-    busy.current = true;
-    setLoading(true);
+    busy.current = true; setLoading(true);
     try {
-      await flush();
-      const restored = await restoreProfileBackup(text);
-      const state = await store.selectProfile(restored.profile.id);
-      const loaded = await store.bootstrap();
-      setProfiles(loaded.profiles);
-      setArchivedProfiles(loaded.archivedProfiles);
-      adopt(state, restored.profile);
+      await flush(); const restored = await restoreProfileBackup(text);
+      const state = await store.selectProfile(restored.profile.id), loaded = await store.bootstrap();
+      setProfiles(loaded.profiles); setArchivedProfiles(loaded.archivedProfiles); adopt(state, restored.profile);
       setNotices([restored.unchanged ? 'Esta copia ya estaba restaurada. No se duplicaron los intentos.' : 'Copia restaurada. Se conservaron los otros perfiles.']);
-    } finally {
-      busy.current = false;
-      setLoading(false);
-    }
+      await refreshProfileBindings(loaded.profiles); await validateBinding(restored.profile);
+    } finally { busy.current = false; setLoading(false); }
   }
 
-  async function rescueOriginals() {
-    downloadText(await store.exportRawRecovery(), 'shirube-originales-sin-validar.json');
-  }
+  async function rescueOriginals() { downloadText(await store.exportRawRecovery(), 'shirube-originales-sin-validar.json'); }
 
-  return { session, setSession, profiles, archivedProfiles, activeProfile, loading, saving, error, notices,
-    blocked: failed.current, boot, switchProfile, addProfile, renameActiveProfile, archiveActiveProfile,
-    restoreArchivedProfile, exportArchivedBackup, exportBackup, importBackup, rescueOriginals };
+  const safeProfiles = profiles.filter(item => {
+    const owner = profileBindings[item.id]?.ownerId;
+    return !owner || (identity !== null && owner === identity.ownerId);
+  });
+
+  return { session, setSession, profiles, safeProfiles, archivedProfiles, activeProfile, loading, saving, error, notices,
+    blocked: failed.current || authBlocked.current, boot, switchProfile, addProfile, renameActiveProfile, archiveActiveProfile, archiveProfileById,
+    restoreArchivedProfile, exportArchivedBackup, exportBackup, prepareSyncImportBackup, linkCurrentProfile, importBackup, rescueOriginals,
+    identity, binding, syncState, syncMessage, pendingCount, offlineMessage, syncNow, recheckAccess, reloadAccess, identityChecking, authBlocked: authBlocked.current };
 }

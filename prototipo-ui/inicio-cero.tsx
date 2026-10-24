@@ -11,6 +11,7 @@ import uiSettings from './ui-settings.json';
 import './inicio-cero.css';
 import './theme-bridge.css';
 import { useProfileSession } from './use-profile-session';
+import SyncPanel from './sync-panel';
 const LearningHistory=lazy(()=>import('./learning-history'));
 const AppSettings=lazy(()=>import('./app-settings'));
 const ReviewHub=lazy(()=>import('./review-hub'));
@@ -45,6 +46,8 @@ export default function BeginnerApp() {
   const [theme,setTheme]=useState(readUiTheme);
   const [fontSize,setFontSize]=useState(readUiFontSize);
   const [storageWarning,setStorageWarning]=useState('');
+  const bootSyncProfile=useRef('');
+  const wasPracticing=useRef(false);
   const lesson=activeLesson(session);
   const practiceWindow=practiceRound(session.taskIndex,lesson.tasks.length,lesson.reference);
   const locationInCourse=courseLocation(session);
@@ -84,6 +87,26 @@ export default function BeginnerApp() {
     update();window.addEventListener('resize',update);window.visualViewport?.addEventListener('resize',update);
     return()=>{window.removeEventListener('resize',update);window.visualViewport?.removeEventListener('resize',update);};
   },[]);
+  useEffect(()=>{
+    const profileId=storage.activeProfile?.id;
+    if(!storage.loading&&profileId&&storage.binding&&storage.identity&&bootSyncProfile.current!==profileId){
+      bootSyncProfile.current=profileId;
+      void storage.syncNow();
+    }
+  },[storage.loading,storage.activeProfile?.id,storage.binding?.profileId,storage.identity?.ownerId]);
+  useEffect(()=>{
+    const syncIfSafe=()=>{if(storage.binding&&session.phase!=='practice'){if(storage.authBlocked)void storage.recheckAccess();else void storage.syncNow();}};
+    window.addEventListener('online',syncIfSafe);
+    window.addEventListener('focus',syncIfSafe);
+    const visibility=()=>{if(document.visibilityState==='hidden')syncIfSafe();};
+    document.addEventListener('visibilitychange',visibility);
+    return()=>{window.removeEventListener('online',syncIfSafe);window.removeEventListener('focus',syncIfSafe);document.removeEventListener('visibilitychange',visibility);};
+  },[storage.binding?.profileId,storage.authBlocked,session.phase]);
+  useEffect(()=>{
+    const practicing=page==='estudio'&&session.phase==='practice';
+    if(wasPracticing.current&&!practicing&&storage.binding)void storage.syncNow();
+    wasPracticing.current=practicing;
+  },[page,session.phase,storage.binding?.profileId]);
   const continueStudy=()=>{
     const step=overview.next;
     if(courseAccess.access==='published'&&step.lessonId&&!(step.kind==='resume'?eligibilityForActiveLesson(session,courseAccess):eligibilityForLesson(step.lessonId,session,courseAccess)).eligible){setStorageWarning('El contenido de esta actividad todavía necesita revisión antes de estar disponible.');go('inicio');return;}
@@ -138,11 +161,13 @@ export default function BeginnerApp() {
   const lessonAttempts=evaluatedAttempts.filter(a=>a.lessonId===lesson.id&&a.round===session.round);
   const cleanAttempts=lessonAttempts.filter(a=>independent(a)&&a.outcome==='correct');
   const assistedAttempts=lessonAttempts.filter(a=>a.assisted||a.correction);
+  if(storage.identityChecking)return <main className="app-loading"><h1>Shirube</h1><SyncPanel storage={storage} locked/><p role="status">Comprobando el acceso antes de mostrar este perfil…</p></main>;
+  if(storage.authBlocked)return <main className="app-loading"><h1>Shirube</h1><SyncPanel storage={storage} locked/><p>El progreso anterior sigue guardado en este navegador.</p></main>;
   if(!storage.activeProfile)return <main className="app-loading"><h1>Shirube</h1><p role="status">{storage.loading?'Abriendo tu aprendizaje…':storage.error}</p>{!storage.loading&&<><button className="btn btn-primary" onClick={()=>void storage.boot()}>Reintentar apertura</button><button className="btn btn-outline-secondary" onClick={()=>void storage.rescueOriginals().catch(cause=>setStorageWarning(String(cause)))}>Descargar originales para recuperar</button>{storageWarning&&<p role="alert">{storageWarning}</p>}</>}</main>;
   return <div className={`prototype beginner-demo ${page==='estudio'&&(session.phase==='practice'||(session.phase==='intro'&&lesson.review))?'beginner-focus-mode':''} ${page==='repasos'?'beginner-review-page':''}`}>
     <a href="#main" className="skip-link" onClick={event=>{event.preventDefault();document.getElementById('main')?.focus();}}>Ir al contenido</a>
     <div className="page">
-      <aside className={`navbar navbar-vertical navbar-expand-lg sidebar ${menu?'is-open':''}`} aria-label="Navegación principal"><div className="container-fluid"><a className="navbar-brand" href="#inicio"><span className="brand-sign" lang="ja">道</span><span>shirube<small>JAPONÉS EN CONTEXTO</small></span></a><button className="navbar-toggler" aria-label={menu?'Cerrar navegación':'Abrir navegación'} aria-expanded={menu} aria-controls="beginner-nav" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button><div className="sidebar-content" id="beginner-nav"><div className="nav-section-title">TU APRENDIZAJE</div><ul className="navbar-nav">{nav.map(([id,NavIcon])=><li className={`nav-item ${page===id?'active':''}`} key={id}><a className="nav-link" href={`#${id}`} aria-current={page===id?'page':undefined}><span className="nav-link-icon"><NavIcon size={19}/></span><span className="nav-link-title">{pages[id]}</span></a></li>)}</ul><div className="sidebar-footer"><a className="sidebar-stage" href="#temario" aria-label={`Ubicación actual: ${stageLabel}. Ver temario`}><small>UBICACIÓN ACTUAL</small><span>{stageLabel}</span></a><a className="nav-link" href="#ajustes" aria-current={page==='ajustes'?'page':undefined}><span className="nav-link-icon"><Settings size={19}/></span><span className="nav-link-title">Ajustes</span></a><div className="profile"><span className="avatar avatar-sm">S</span><div>{storage.activeProfile?.name}<small>{storage.saving?'Guardando cambios…':storage.blocked?'Guardado sin confirmar':'Guardado en este navegador'}</small></div></div></div></div></div></aside>
+      <aside className={`navbar navbar-vertical navbar-expand-lg sidebar ${menu?'is-open':''}`} aria-label="Navegación principal"><div className="container-fluid"><a className="navbar-brand" href="#inicio"><span className="brand-sign" lang="ja">道</span><span>shirube<small>JAPONÉS EN CONTEXTO</small></span></a><button className="navbar-toggler" aria-label={menu?'Cerrar navegación':'Abrir navegación'} aria-expanded={menu} aria-controls="beginner-nav" onClick={()=>setMenu(!menu)}>{menu?<X/>:<Menu/>}</button><div className="sidebar-content" id="beginner-nav"><div className="nav-section-title">TU APRENDIZAJE</div><ul className="navbar-nav">{nav.map(([id,NavIcon])=><li className={`nav-item ${page===id?'active':''}`} key={id}><a className="nav-link" href={`#${id}`} aria-current={page===id?'page':undefined}><span className="nav-link-icon"><NavIcon size={19}/></span><span className="nav-link-title">{pages[id]}</span></a></li>)}</ul><div className="sidebar-footer"><a className="sidebar-stage" href="#temario" aria-label={`Ubicación actual: ${stageLabel}. Ver temario`}><small>UBICACIÓN ACTUAL</small><span>{stageLabel}</span></a><a className="nav-link" href="#ajustes" aria-current={page==='ajustes'?'page':undefined}><span className="nav-link-icon"><Settings size={19}/></span><span className="nav-link-title">Ajustes</span></a><div className="profile"><span className="avatar avatar-sm">S</span><div>{storage.activeProfile?.name}<small>{storage.syncState==='syncing'?'Sincronizando…':storage.syncState==='pending'?`${storage.pendingCount} cambios pendientes`:storage.syncState==='synced'?'Sincronizado':storage.syncState==='offline'?'Sin conexión':storage.saving?'Guardando cambios…':storage.blocked?'Guardado sin confirmar':'Guardado localmente'}</small></div></div></div></div></div></aside>
       <div className={`page-wrapper ${page==='temario'?'syllabus-page':''}`}><header className="content-header"><span><span className="breadcrumb-parent">Shirube</span><ChevronRight size={14}/>{pages[page]}</span>{page!=='temario'&&<a className="header-status" href="#temario" aria-label={`Ubicación actual: ${stageLabel}. Ver temario`}>{stageLabel}</a>}</header>
         <main id="main" tabIndex={-1} className="page-body" style={{'--reader-size':`${fontSize}px`} as CSSProperties}><div className="container-fluid main-container">
           {storageWarning&&<div className="alert alert-warning" role="status">{storageWarning}</div>}
