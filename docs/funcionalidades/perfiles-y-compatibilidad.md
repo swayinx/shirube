@@ -180,3 +180,53 @@ y [preferencias](temas-y-presentacion.md). La gestión de restauración al alcan
 cinco perfiles y el paso a eventos indexados antes de superar 32 MiB de sesión
 siguen pendientes; este cambio no los da por resueltos ni modifica el esquema de
 perfiles.
+
+
+## C06 — cierre local de UI y entrada (2026-10-24)
+
+C06 cierra A11/A12 en los motores de escritorio disponibles; C14 conserva la
+aceptación del artefacto final y C15 la operación remota. No cambia código ni datos.
+La matriz de seis vistas × cinco tamaños × tres motores pasó90 casos y15 casos
+adicionales de Estudio hidratado. La QA focal pasó103 checks de teclado, mouse,
+tacto emulado, IME sintético, foco, edición y perfiles, sin errores runtime.
+El informe original mantiene sus cinco NA; los seguimientos siguientes aportan
+la evidencia faltante sin reescribir ese corte.
+
+- Chromium: zoom nativo200% en seis vistas, sobre perfil aislado; reflow320CSSpx
+  comprobado en los tres motores. Evidencia de Luna en
+  `/home/chris/.t3/worktrees/shirube/t3-be7e06b2/output/verification/c06-zoom-acceptance-20261024/`.
+- Firefox156: preferencia nativa `browser.content.full-zoom=2` en la base SQLite
+  de un perfil QA propio; seis vistas sin desbordes ni controles fuera del ancho.
+  Viewport683CSSpx, DPR2, escala visual1 y sin CSS zoom. El nombre de preferencia
+  se cotejó con `browser-fullZoom.js` del `omni.ja` instalado y el esquema con
+  [ContentPrefService2 de Mozilla](https://github.com/mozilla-firefox/firefox/blob/main/toolkit/components/contentprefs/ContentPrefService2.sys.mjs).
+- WebKit26.6/WPE: API pública `webkit_web_view_set_zoom_level(view,2)` aplicada
+  por una biblioteca temporal al cargar la vista del navegador de pruebas.
+  Seis vistas pasan, viewport512CSSpx sobre ventana1024, DPR2 y escala visual1;
+  no se usa CSS zoom ni pinch. [Implementación pública de WebKit](https://github.com/WebKit/WebKit/blob/main/Source/WebKit/UIProcess/API/glib/WebKitWebView.cpp).
+- Firefox y WebKit: copia de texto QA y pegado por teclado en el campo real,
+  con `paste.isTrusted=true` e `inputType=insertFromPaste` confiable, valor `a`.
+  No se concedieron permisos de lectura del portapapeles ni se leyeron contenidos
+  previos del usuario. Firefox usa su
+  [portapapeles headless en memoria](https://github.com/mozilla-firefox/firefox/blob/main/widget/headless/HeadlessClipboard.cpp).
+
+Las pruebas finales están en `output/verification/c06-native-probe-20261024/`:
+`firefox-six-r2.json`, `webkit-six.json`, `firefox-paste-keyboard.json`,
+`webkit-paste-keyboard.json` y `artifact.json`. Se usó la copia congelada del build
+`1656d17`; los scripts, perfiles y capturas quedan en esa misma carpeta. La matriz
+anterior usa el artefacto e7c200d; entre ambos, los estilos y las seis vistas no
+cambiaron de estructura, y las nuevas respuestas auditivas tienen QA focal C07.
+
+El primer arnés de Firefox esperó un título equivocado. También se diagnosticó
+que su protocolo entrega coordenadas a mitad de las pedidas con el zoom nativo:
+el hit-test DOM encuentra el botón, pero el evento crudo alcanza otro elemento.
+`firefox-coordinate-check.json` mide la relación2 y confirma el clic confiable
+sobre el botón al usar la escala medida. El teclado y el pegado funcionan con
+sus coordenadas normales; no se cambió producto para corregir el arnés.
+
+No se certifican IME físico, teclado virtual ni dispositivos iOS/Android reales;
+el tacto es emulado. Estos límites se permiten expresamente en A12 y no se
+promueven a pruebas físicas. Tampoco se atribuye WebKit/WPE a un Safari instalado.
+No hay P0/P1/P2 de producto reproducible en este alcance. Cambios posteriores de
+layout, entrada o perfiles invalidarán la evidencia afectada, sin repetir por
+sistema toda la matriz. La disponibilidad multimedia pertenece a C07–C13.
