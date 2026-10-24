@@ -163,7 +163,11 @@
         "06a15ca",
         "e7766af",
         "026c43d",
-        "fd8a7f8"
+        "fd8a7f8",
+        "601c02c",
+        "8b5e83e",
+        "7da6172",
+        "15265ec"
       ],
       "evidence": [
         "output/verification/c02-playback-20261023/browser.json",
@@ -174,7 +178,8 @@
         "output/verification/c02-pool-20261023/prefix-check.json",
         "output/verification/c02-pool-20261023/validate-integrated.log",
         "output/verification/c02-pool-20261023/check-texts-integrated.log",
-        "output/verification/c02-pool-20261023/prepare-integrated.log"
+        "output/verification/c02-pool-20261023/prepare-integrated.log",
+        "output/verification/c02-pool-20261023/check-global-integrated.log"
       ],
       "blocker": null,
       "familyProgress": [
@@ -210,12 +215,17 @@
           "id": "D14-rounds",
           "status": "verified",
           "evidence": "output/verification/c02-rounds-20261023/browser.json"
+        },
+        {
+          "id": "AU03a-H07/H08",
+          "status": "verified_current_catalog",
+          "evidence": "output/verification/c02-pool-20261023/check-global-integrated.log",
+          "limits": "Sin producción N2/N1; no demuestra semántica ni cobertura completa."
         }
       ],
       "teachingRevisionBaselineCommit": "29d8fad",
       "remainingFamilies": [
         "densidad de fuentes D14",
-        "coherencia editorial todas las bandas/T y proveedores globales",
         "revisión de modelos y migración de cursor docente"
       ]
     },

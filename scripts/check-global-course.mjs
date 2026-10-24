@@ -5,6 +5,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { createServer } from 'vite';
+import { dispositionLinkIssues } from './lib/curriculum-disposition-links.mjs';
 
 const root = process.cwd();
 const levels = ['F', 'N5', 'N4', 'N3', 'N2', 'N1'];
@@ -105,24 +106,8 @@ try {
   for (const objective of objectives) if (!itemLevelById.has(objective.itemId)) itemLevelById.set(objective.itemId, levelForObjective(objective));
   const itemLevel = item => itemLevelById.get(item.id) ?? item.id.match(/(?:^|\.)(n[1-5])(?:\.|-)/iu)?.[1]?.toUpperCase() ?? 'F';
 
-  const n5Ids = new Set(curriculum.filter(chapter => chapter.level === 'N5').flatMap(chapter => chapter.subtopics));
-  const n5Parts = new Map();
-  for (const unit of catalog.didacticUnits) for (const part of unit.parts) if (n5Ids.has(part.editorialId)) {
-    const rows = n5Parts.get(part.editorialId) ?? [];
-    rows.push({ unitId: unit.id, status: part.status, lessonIds: part.lessonIds });
-    n5Parts.set(part.editorialId, rows);
-  }
-  for (const id of n5Ids) {
-    const row = dispositionById.get(id);
-    const parts = n5Parts.get(id) ?? [];
-    const implementedUnits = parts.filter(part => part.status === 'implemented');
-    if (!row.unitIds.length || !parts.some(part => row.unitIds.includes(part.unitId))) throw new Error(`${id}: subtema N5 sin enlace a unidad con parte.`);
-    for (const part of implementedUnits) {
-      const independentTasks = part.lessonIds.reduce((count, lessonId) => count + (lessonById.get(lessonId)?.tasks.filter(task => task.mode === 'independent').length ?? 0), 0);
-      if (independentTasks < 2) throw new Error(`${id}: implemented part ${part.unitId} requires at least two independent tasks.`);
-    }
-    if (row.disposition !== 'implemented-in-demo' || !implementedUnits.some(part => row.unitIds.includes(part.unitId))) throw new Error(`${id}: parte N5 debe estar implemented y enlazada desde curriculum-disposition.`);
-  }
+  const dispositionIssues = dispositionLinkIssues([...dispositionById.values()], catalog.didacticUnits, catalog.lessons);
+  assert.deepEqual(dispositionIssues, [], 'Disposición y partes deben enlazarse en todas las bandas y T.');
   const objectiveCycle = new Set();
   const visiting = new Set();
   const visitObjective = id => {
@@ -261,7 +246,8 @@ try {
 
   console.log(`Cobertura: ${fn1.length}/1.444 IDs F–N1 y ${transversal.length}/160 IDs T; sin duplicados.`);
   console.log(`Prerequisitos: ${objectives.length} objetivos validados, sin referencias rotas ni ciclos; ${catalog.lessons.filter(lesson => !lesson.review).length} planes con orden revisado.`);
-  const n5ImplementedCount = [...n5Ids].filter(id => (n5Parts.get(id) ?? []).some(part => part.status === 'implemented' && dispositionById.get(id).unitIds.includes(part.unitId))).length;
+  const n5ImplementedCount = [...dispositionById.values()].filter(row => row.level === 'N5' &&
+    catalog.didacticUnits.some(unit => row.unitIds.includes(unit.id) && unit.parts.some(part => part.editorialId === row.id && part.status === 'implemented'))).length;
   assert.equal(n5ImplementedCount, 156, 'G2 requires all 156 N5 editorial parts implemented and linked.');
   assert.equal(textRuntime.passages.filter(passage => passage.level === 'N5' && passage.kind === 'reading').length, 24, 'G2 requires 24 N5 reading passages in texts.');
   const n5ListeningTasks = catalog.lessons.filter(lesson => !lesson.review && lessonLevelMap.get(lesson.id) === 'N5').flatMap(lesson => lesson.tasks).filter(task => task.mode === 'independent' && task.audioRef && task.objectiveId.endsWith('.listening-comprehension')).length;
