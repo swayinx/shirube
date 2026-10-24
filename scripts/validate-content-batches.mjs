@@ -188,6 +188,9 @@ try {
     ...texts.parseIssues,
     ...schema.validateContentBatchSet(lexicon.files, grammar.files, catalog, texts.files, selectedFiles),
   ];
+  if ((domain || level) && selectedFiles.size === 0) {
+    issues.push({ file: 'src/content', path: '$selection', message: `el filtro explícito no coincide con tablas JSON parseables (0 léxicas, 0 gramaticales, 0 de textos)${domain ? `; dominio ${domain}` : ''}${level ? `; nivel ${level}` : ''}` });
+  }
   if (issues.length) {
     for (const error of issues) process.stderr.write(`${error.file}:${error.path}: ${error.message}\n`);
     process.exitCode = 1;

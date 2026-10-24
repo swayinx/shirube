@@ -4,7 +4,7 @@ import path from 'node:path';
 
 export const validationCatalogPath = 'src/content/validation-catalog.generated.json';
 
-export function extractValidationCatalog(catalog, generatedArtifact) {
+export function extractValidationCatalog(catalog, generatedArtifact, lexiconPool) {
   const generatedItemIds = new Set(generatedArtifact.items.map(item => item.id));
   const generatedObjectiveIds = new Set(generatedArtifact.objectives.map(objective => objective.id));
   const generatedLessonIds = new Set(generatedArtifact.lessons.map(lesson => lesson.id));
@@ -32,6 +32,12 @@ export function extractValidationCatalog(catalog, generatedArtifact) {
     lessonIds: lessons.map(lesson => lesson.id),
     unitIds: units.map(unit => unit.id),
     taughtKanaSupportItemIds: [...taughtKanaSupportItemIds],
+    canonicalObjectives: [...new Map([...catalog.objectives, ...generatedArtifact.objectives]
+      .map(objective => [objective.id, objective])).values()]
+      .map(({ id, itemId, modality, dimension }) => ({ id, itemId, modality, dimension })),
+    lexicalCandidates: Object.values(lexiconPool?.candidatesByBand ?? {}).flat()
+      .map(({ word, reading, jmdictId, senseIds }) => ({ word, reading, jmdictId, senseIds }))
+      .sort((a, b) => a.word.localeCompare(b.word, 'ja') || a.reading.localeCompare(b.reading, 'ja') || a.jmdictId - b.jmdictId),
   };
 }
 
@@ -41,7 +47,7 @@ export async function validationCatalogInputs(root) {
   const courseSources = entries
     .filter(entry => entry.isFile() && (entry.name.endsWith('.ts') || entry.name.endsWith('.json')))
     .map(entry => `src/course/${entry.name}`);
-  return [...courseSources, 'src/generated/curriculum-index.json', 'scripts/lib/content-validation-catalog.mjs', 'scripts/generate-validation-catalog.mjs']
+  return [...courseSources, 'src/generated/curriculum-index.json', 'src/content/lexicon-pool.generated.json', 'scripts/lib/content-validation-catalog.mjs', 'scripts/generate-validation-catalog.mjs']
     .sort();
 }
 

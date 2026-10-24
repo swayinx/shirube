@@ -1,3 +1,5 @@
+import { sameLexicalDecision, validateLexicalResolution } from './lexical-resolution';
+
 export type ContentStatus = 'generado' | 'validado' | 'revisado' | 'usado';
 export type ContentLevel = 'F' | 'N5' | 'N4' | 'N3' | 'N2' | 'N1';
 export type RegisterBand = 'consenso-registros' | 'sesgo-escrito' | 'sesgo-conversacional' | 'funcional-n5';
@@ -34,6 +36,17 @@ export type LexiconEntry = {
   status: ContentStatus;
   review: EditorialReview;
   reusesCanonicalItemId?: string;
+  lexicalResolution?: LexicalResolution;
+};
+export type LexicalResolution = {
+  decisionId: string;
+  jmdictId?: number;
+  senseIds?: string[];
+  exception?: {
+    kind: 'transparent-compound';
+    justification: string;
+    components: Array<{ form: string; reading: string; jmdictId: number; senseIds: string[] }>;
+  };
 };
 export type LexiconBatch = {
   schema: 1;
@@ -88,6 +101,8 @@ export type CatalogSnapshot = {
   lessonIds: string[];
   unitIds: string[];
   taughtKanaSupportItemIds: string[];
+  lexicalCandidates?: Array<{ word: string; reading: string; jmdictId: number; senseIds: string[] }>;
+  canonicalObjectives?: Array<{ id: string; itemId: string; modality: string; dimension?: string }>;
 };
 export type KanaPrerequisiteResolution = {
   canonicalItemIds: string[];
@@ -563,6 +578,7 @@ export function validateContentBatchSet(
   const lexEntries = new Map<string, { file: string; domainId: string; entry: LexiconEntry; lessonOrder: number }>();
   const patterns = new Map<string, { file: string; domainId: string; pattern: GrammarPattern; lessonOrder: number; patternOrder: number }>();
   const allIds = new Map<string, string>();
+  const lexicalDecisionIds = new Map<string, string>();
   const registerId = (id: unknown, file: string, path: string): void => {
     if (!isText(id)) return;
     const previous = allIds.get(id);
@@ -590,6 +606,16 @@ export function validateContentBatchSet(
       registerId(entry.id, file, `${path}.id`);
       for (const example of Array.isArray(entry.examples) ? entry.examples : []) registerId(example?.id, file, `${path}.examples[].id`);
       if (entry.id) lexEntries.set(entry.id, { file, domainId, entry, lessonOrder: lessonOrder.get(entry.lessonId) ?? -1 });
+      if (['N4', 'N3', 'N2', 'N1'].includes(String(batch.level)) && selected(file)) {
+        const resolution = entry.lexicalResolution;
+        const resolutionIssue = validateLexicalResolution(resolution, entry.lemma, entry.reading, catalog.lexicalCandidates ?? []);
+        if (resolutionIssue) report(file, `entries.${entry.id}.lexicalResolution`, resolutionIssue);
+        if (resolution?.decisionId) {
+          const previous = lexicalDecisionIds.get(resolution.decisionId);
+          if (previous) report(file, `entries.${entry.id}.lexicalResolution.decisionId`, `decisionId duplicado con ${previous}: ${resolution.decisionId}`);
+          else lexicalDecisionIds.set(resolution.decisionId, `${file}:${entry.id}`);
+        }
+      }
     }
   }
   for (const { file, batch } of grammars) {
@@ -675,6 +701,25 @@ export function validateContentBatchSet(
       if (!canonical) report(file, `entries.${entry.id}.reusesCanonicalItemId`, 'debe apuntar a un ítem canónico existente');
       else if (!(canonical.form === entry.lemma || canonical.forms?.includes(entry.lemma)) || !(canonical.reading === entry.reading || canonical.readings?.includes(entry.reading))) {
         report(file, `entries.${entry.id}.reusesCanonicalItemId`, 'la forma y lectura deben coincidir exactamente con el ítem canónico; el generador no debe crear objetivos nuevos para esta entrada');
+      }
+      else if (['N4', 'N3', 'N2', 'N1'].includes(String(lexByDomain.get(domainId)?.batch.level))) {
+        const canonicalResolution = canonicalEntry?.lexicalResolution;
+        if (!sameLexicalDecision(entry.lexicalResolution, canonicalResolution)) {
+          report(file, `entries.${entry.id}.reusesCanonicalItemId`, `sentido/decisión incompatible o no documentada frente a ${entry.reusesCanonicalItemId}; use una fila propia si cambia el sentido`);
+        }
+        const canonicalObjectives = [...new Map((catalog.canonicalObjectives ?? [])
+          .filter(objective => objective.itemId === entry.reusesCanonicalItemId)
+          .map(objective => [objective.id, objective])).values()];
+        const dimensions = canonicalObjectives.map(({ dimension, modality }) => `${dimension ?? ''}:${modality}`).sort();
+        const required = [
+          'lexical-meaning-retrieval:reading',
+          'written-form-production:written-production',
+          ...(entry.kanji.some(value => value.role === 'recognition') && entry.lemma !== entry.reading ? ['kana-structure-retrieval:reading'] : []),
+          ...(entry.listeningMode !== 'resource-only' && [...(entry.audioRef ? [entry.audioRef] : []), ...(entry.examples ?? []).flatMap(example => example.audioRef ? [example.audioRef] : [])].length ? ['listening-comprehension:listening'] : []),
+        ].sort();
+        if (JSON.stringify(dimensions) !== JSON.stringify(required)) {
+          report(file, `entries.${entry.id}.reusesCanonicalItemId`, `objetivos/modalidades requeridos no coinciden con el canónico ${entry.reusesCanonicalItemId}; quite reusesCanonicalItemId y use una fila propia.`);
+        }
       }
     }
   }
