@@ -344,35 +344,14 @@
         "kana.su",
         "word.n5.d02.dochira",
         "word.n5.d04.chikai",
-        "word.n5.d12.chigau",
-        "word.n5.d12.gaikokugo",
         "word.n5.d12.hidari",
-        "word.n5.d12.hidarigawa",
-        "word.n5.d12.hidarite",
-        "word.n5.d12.higashi",
-        "word.n5.d12.ichiban",
         "word.n5.d12.kita",
-        "word.n5.d12.kokunai",
-        "word.n5.d12.kuni",
-        "word.n5.d12.kuraberu",
-        "word.n5.d12.mannaka",
         "word.n5.d12.migi",
-        "word.n5.d12.migigawa",
-        "word.n5.d12.migite",
-        "word.n5.d12.minami",
-        "word.n5.d12.motto",
-        "word.n5.d12.mukai",
-        "word.n5.d12.mukougawa",
-        "word.n5.d12.nihon",
-        "word.n5.d12.nishi",
-        "word.n5.d12.onaji",
-        "word.n5.d12.ryouhou",
-        "word.n5.d12.sekai",
-        "word.n5.d12.touhoku"
+        "word.n5.d12.minami"
       ],
       "explanationEs": [
-        "どちら pregunta por una de dos alternativas; se puede mencionar ambas con と.",
-        "La respuesta puede usar la opción seguida de のほうが."
+        "Se nombran las dos alternativas con と y では; どちら pregunta cuál posee la característica indicada.",
+        "La respuesta nombra la opción elegida. La forma のほうが aparece en lecciones posteriores."
       ],
       "contrastNoteEs": "どちらが limita la elección a dos opciones en este patrón; 何が pregunta por una opción abierta.",
       "examples": [
@@ -398,7 +377,7 @@
             "どちらが",
             "近いですか。"
           ],
-          "es": "¿Qué lado queda frente a la estación, el derecho o el izquierdo?",
+          "es": "¿Qué lado está más cerca, el derecho o el izquierdo?",
           "audioRef": "audio.n5.d12.example.pattern.dochira.2"
         }
       ],
@@ -426,7 +405,7 @@
           "kind": "short-answer",
           "modality": "written-production",
           "dimension": "written-structure-retrieval",
-          "prompt": "Pregunta cuál lado queda frente a la estación: derecha o izquierda.",
+          "prompt": "Pregunta cuál lado está más cerca: derecha o izquierda.",
           "stimulus": "右と左では、どちらが近いですか。",
           "responseSpec": {
             "language": "ja",
@@ -434,8 +413,9 @@
             "input": "keyboard"
           },
           "acceptedAnswers": [
-            "みぎとひだりとどちらがえきまえですか"
-          ]
+            "みぎとひだりではどちらがちかいですか"
+          ],
+          "evidenceRevision": 2
         },
         {
           "id": "drill.pat.n5.d12.dochira.independent.2",
@@ -466,7 +446,8 @@
       "review": {
         "status": "draft",
         "note": "Explicación y tareas originales provisionales; pendiente de revisión lingüística humana."
-      }
+      },
+      "teachingLessonId": "batch.n5.d12.l03"
     },
     {
       "id": "pat.n5.d12.ichiban",

@@ -87,11 +87,13 @@ async function main() {
     .map(objective => catalog.items[objective[1]]?.[0]).filter(Boolean));
   const audioRefs = audioRefsByLevel();
   const lexiconLevelById = new Map();
+  const supportEntryIds = new Set();
   const kanjiByItemId = new Map();
   for (const file of await jsonFiles('src/content/lexicon')) {
     const batch = await readJson(file);
     for (const entry of batch.entries ?? []) {
       lexiconLevelById.set(entry.id, batch.level);
+      if (entry.densityRole === 'support') supportEntryIds.add(entry.id);
       kanjiByItemId.set(entry.id, (entry.kanji ?? []).map(kanji => kanji.char).filter(Boolean));
       addAudioRef(audioRefs, batch.level, 'lemmas', entry.audioRef);
       collectAudioRefs(audioRefs, batch.level, 'examples', entry.examples ?? []);
@@ -126,6 +128,7 @@ async function main() {
   for (const payload of payloads) {
     for (const item of payload.items ?? []) {
       if (item.id?.startsWith('word.') || lexiconLevelById.has(item.id)) {
+        if (supportEntryIds.has(item.id)) continue;
         const key = metricKey(item.form, item.reading);
         if (!key) continue;
         const metric = lexicalItems.get(key) ?? { n5: false, reviewed: false, itemIds: new Set(), kanji: new Set() };

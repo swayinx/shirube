@@ -195,6 +195,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       const canonicalObjectives = entry.reusesCanonicalItemId
         ? baseline.canonicalObjectives.filter(objective => objective.itemId === itemId)
         : undefined;
+      if (entry.densityRole === 'support') continue;
       objectiveForItem.set(entry.id, {
         ...contentEntryObjectiveIds(entry, audioTasks.length > 0, canonicalObjectives),
         itemId,
@@ -372,12 +373,13 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       const directlyLinkedLessons = batch.lessons.filter(lesson => lesson.editorialId === editorialId);
       const directLessonIds = new Set(directlyLinkedLessons.map(lesson => lesson.id));
       const partEntries = batch.entries.filter(entry => directLessonIds.has(entry.lessonId) || entry.editorialIds.includes(editorialId));
-      const partPatterns = grammar.patterns.filter(pattern => directLessonIds.has(pattern.lessonId) || pattern.editorialIds.includes(editorialId));
+      const partPatterns = grammar.patterns.filter(pattern => directLessonIds.has(pattern.lessonId) || directLessonIds.has(pattern.teachingLessonId ?? pattern.lessonId) || pattern.editorialIds.includes(editorialId));
       const partPassages = (texts.get(domainId)?.batch.passages ?? []).filter(passage => passage.editorialIds.includes(editorialId));
       const linkedLessons = [...new Set([
         ...directlyLinkedLessons.map(lesson => lesson.id),
         ...partEntries.map(entry => entry.lessonId),
         ...partPatterns.map(pattern => pattern.lessonId),
+        ...partPatterns.map(pattern => pattern.teachingLessonId ?? pattern.lessonId),
         ...partPassages.map(passage => passage.lessonId),
       ])];
       const independentTasks = partEntries.reduce((count, entry) => count + (entry.practiceDepth === 'compact' ? 2 : 4) + (entry.kanji.some(value => value.role === 'recognition') ? 2 : 0) + audioTasksForEntry(entry).length, 0)
@@ -421,6 +423,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
     const tasksByLesson = new Map(batch.lessons.map(lesson => [lesson.id, []]));
     const itemIdsByLesson = new Map(batch.lessons.map(lesson => [lesson.id, new Set()]));
     const introducedByLesson = new Map(batch.lessons.map(lesson => [lesson.id, []]));
+    const requiredByLesson = new Map(batch.lessons.map(lesson => [lesson.id, []]));
     const addTask = task => {
       tasksByLesson.get(task.lessonId).push(task);
       itemIdsByLesson.get(task.lessonId).add(task.itemId);
@@ -479,8 +482,14 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
     for (const pattern of grammar.patterns) {
       const itemId = pattern.id;
       itemIdsByLesson.get(pattern.lessonId).add(itemId);
+      const teachingLessonId = pattern.teachingLessonId ?? pattern.lessonId;
+      itemIdsByLesson.get(teachingLessonId).add(itemId);
       const objectiveId = objectiveForPattern.get(pattern.id);
-      introducedByLesson.get(pattern.lessonId).push(objectiveId);
+      if (teachingLessonId === pattern.lessonId) introducedByLesson.get(teachingLessonId).push(objectiveId);
+      else {
+        introducedByLesson.get(teachingLessonId).push(objectiveId);
+        requiredByLesson.get(pattern.lessonId).push(objectiveId);
+      }
       for (const drill of pattern.drills) addTask({ lessonId: pattern.lessonId, id: drill.id, itemId, kind: 'short-answer', mode: drill.mode, objectiveId,
         responseSpec: drill.responseSpec, prompt: drill.prompt, stimulus: drill.stimulus, acceptedAnswers: drill.acceptedAnswers, ...(drill.evidenceRevision !== undefined ? { evidenceRevision: drill.evidenceRevision } : {}), payloadLoading: 'deferred' });
       const listeningObjectiveId = listeningObjectiveForPattern.get(pattern.id);
@@ -508,7 +517,11 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         if (independentTasks.length < 2) throw new Error(`${textFile}:${passage.id}: requiere dos tareas independent.`);
         if (passage.kind === 'listening' && passage.tasks.some(task => task.kind !== 'short-answer')) throw new Error(`${textFile}:${passage.id}: la escucha requiere tareas short-answer.`);
         if (passage.kind === 'reading' && passage.tasks.some(task => task.kind !== 'open-response')) throw new Error(`${textFile}:${passage.id}: la lectura inferencial requiere open-response.`);
-        if (passage.kind === 'reading') introducedByLesson.get(pattern.lessonId).push(textObjectiveId);
+        if (passage.kind === 'reading') {
+          const teachingLessonId = pattern.teachingLessonId ?? pattern.lessonId;
+          introducedByLesson.get(teachingLessonId).push(textObjectiveId);
+          if (teachingLessonId !== pattern.lessonId) requiredByLesson.get(pattern.lessonId).push(textObjectiveId);
+        }
         for (const textTask of passage.tasks) addTask({
           lessonId: pattern.lessonId, id: textTask.id, itemId: pattern.id, kind: textTask.kind, mode: textTask.mode, objectiveId: textObjectiveId,
           responseSpec: passage.kind === 'reading' ? { language: 'ja', system: 'free-text', input: 'keyboard' } : { language: 'es', system: 'free-text', input: 'keyboard' },
@@ -523,7 +536,6 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
     const sourceItem = id => sourceItemMap.get(id) ?? catalogItems.get(id);
     for (const lesson of batch.lessons) {
       const entryRows = batch.entries.filter(entry => entry.lessonId === lesson.id);
-      const patternRows = grammar.patterns.filter(pattern => pattern.lessonId === lesson.id);
       const maxEntries = ['N3', 'N2', 'N1'].includes(batch.level) ? 10 : 8;
       if (entryRows.length && (entryRows.length < 5 || entryRows.length > maxEntries)) throw new Error(`${lesson.id}: ${batch.level} admite 5–${maxEntries} entradas léxicas; recibió ${entryRows.length}.`);
       const itemIds = [...itemIdsByLesson.get(lesson.id)];
@@ -543,6 +555,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         ...(coverMediaId(lesson.id) ? { coverMediaId: coverMediaId(lesson.id) } : {}),
         payloadLoading: 'deferred',
         introducedObjectiveIds,
+        ...(requiredByLesson.get(lesson.id).length ? { requiredIntroducedObjectiveIds: [...new Set(requiredByLesson.get(lesson.id))] } : {}),
         coverTone: batch.coverTone,
         items,
         tasks: tasks.map(({ lessonId: _lessonId, ...task }) => task),
@@ -570,13 +583,17 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
           });
         }
       }
-      for (const pattern of patternRows) steps.push({
+      const teachingPatterns = grammar.patterns.filter(pattern => (pattern.teachingLessonId ?? pattern.lessonId) === lesson.id);
+      const reviewPatterns = grammar.patterns.filter(pattern => pattern.lessonId === lesson.id && (pattern.teachingLessonId ?? pattern.lessonId) !== lesson.id);
+      for (const pattern of [...teachingPatterns, ...reviewPatterns]) steps.push({
         id: `teach.${lesson.id}.grammar.${pattern.id}`,
-        kind: 'explanation',
+        kind: 'model',
         title: pattern.pattern,
         paragraphs: [...pattern.explanationEs, pattern.contrastNoteEs],
         itemIds: [pattern.id],
-        introducedObjectiveIds: [objectiveForPattern.get(pattern.id), ...objectiveRows.filter(objective => objective.itemId === pattern.id && objective.dimension === 'inferential-comprehension').map(objective => objective.id)],
+        introducedObjectiveIds: teachingPatterns.includes(pattern)
+          ? [objectiveForPattern.get(pattern.id), ...objectiveRows.filter(objective => objective.itemId === pattern.id && objective.dimension === 'inferential-comprehension').map(objective => objective.id)]
+          : [],
         examples: examplesForTeaching(pattern.examples, pattern.id),
       });
       const sourceRefsByUrl = new Map();
@@ -590,7 +607,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       const ref = sourceRefFor(entry.source.lexicon, entry.source.url, entry.source.accessedAt, `Fuente declarada para ${entry.lemma}; la tabla mantiene pendiente la aprobación lingüística.`);
         addSourceRef(ref);
       }
-      for (const pattern of patternRows) {
+      for (const pattern of grammar.patterns.filter(pattern => [pattern.lessonId, pattern.teachingLessonId ?? pattern.lessonId].includes(lesson.id))) {
       const ref = sourceRefFor(pattern.source.reference, pattern.source.reference, pattern.source.accessedAt, `Referencia declarada para ${pattern.id}; el patrón sigue pendiente de revisión editorial.`);
         addSourceRef(ref);
       }
