@@ -26,7 +26,7 @@ export function requireLessonPayload(payload: LessonPayload | undefined, lessonI
 }
 
 const payloadIndex = generatedIndex as LessonPayloadIndex;
-const modules = import.meta.glob<{ default: LessonPayload }>('./lesson-payloads/*.json');
+const modules = import.meta.glob<{ default: LessonPayload }>(['./lesson-payloads/*.json', '!./lesson-payloads/index.json']);
 const loaded = new Map<string, Promise<LessonPayload>>();
 
 /** Load and verify only the selected lesson; metadata and catalog order stay eager. */
@@ -36,7 +36,7 @@ export function loadLessonPayload(lessonId: string): Promise<LessonPayload | und
   const entry = payloadIndex.payloads[lessonId];
   if (!entry) return Promise.resolve(undefined);
   const pending = (async () => {
-    const load = modules[entry.path.replace('./lesson-payloads/', './lesson-payloads/')];
+    const load = modules[entry.path];
     if (!load) throw new RangeError(`Missing lesson payload module: ${lessonId}`);
     const { default: payload } = await load();
     const bytes = new TextEncoder().encode(`${JSON.stringify(payload, null, 2)}\n`);
