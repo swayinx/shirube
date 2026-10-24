@@ -411,8 +411,8 @@
         "C00",
         "C05"
       ],
-      "status": "pending",
-      "owner": null,
+      "status": "in_progress",
+      "owner": "Sol 6.1",
       "ownership": "Seis vistas, responsive, teclado/IME y estados de red",
       "acceptanceIds": [
         "A11",
@@ -420,8 +420,13 @@
       ],
       "taskIds": [],
       "commits": [],
-      "evidence": [],
-      "blocker": null
+      "evidence": [
+        "output/playwright/c06-matrix-20261024/{chromium,firefox,webkit}.json",
+        "output/playwright/c06-matrix-20261024/{chromium,firefox,webkit}-study.json"
+      ],
+      "blocker": null,
+      "progress": "Matriz compilada de 6 vistas × 5 tamaños × 3 motores: 90 casos, sin overflow/error de carga; estudio hidratado repetido 15 casos sin fallos. Chromium/Firefox156 y WebKit26.6 locales; no dispositivo físico. Entrada/IME/tacto/zoom/perfiles aún pendientes.",
+      "nextAction": "Comprobar entrada/IME sintético, tacto, zoom y gestión de perfiles en los tres motores; corregir solo fallos concretos."
     },
     {
       "id": "C07",
@@ -451,13 +456,17 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-f08-receptive-source-20261024",
         "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f08-source-r2-20261024-solhandoff",
         "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f08-complete-source-r3-max-20261024",
-        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-source-r1-max-20261024"
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-source-r1-max-20261024",
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f10-source-r1-max-20261024",
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-n5-supplement-60-source-r1-max-20261024",
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f10-controls-r2-max-20261024"
       ],
       "commits": [
         "d71683e",
         "880526f",
         "07d9671",
-        "b2e130c"
+        "b2e130c",
+        "94ea5e4"
       ],
       "evidence": [
         "output/verification/c03-20261024/c07-h03.log",
@@ -467,10 +476,15 @@
         "output/verification/c07-handoff-check-compact-opportunities.mjs.log",
         "output/verification/c07-handoff-check-review-session.mjs.log",
         "output/verification/c07-handoff-build-ui.log",
-        "output/playwright/c07-handoff-20261024/browser-result.txt"
+        "output/playwright/c07-handoff-20261024/browser-result.txt",
+        "output/verification/c07-f08-audio-check.log",
+        "output/verification/c07-f09-audio-check.log",
+        "output/verification/c07-audio-recording-policy-green.log",
+        "output/verification/c07-phonetic-stimulus.log"
       ],
       "blocker": null,
-      "progress": "H01: 146 decisiones revisadas; variantes aisladas conservadas y siete listas contextuales. 1806 transiciones históricas exactas; familia integrada sin cerrar C07. H07, F08–F10, medios, portadas y muestra final pendientes. Oportunidades compactas/motivos auditivos integrados: 105 canónicas, 210 tareas nuevas, prefijos 432/81/20922 intactos; build y Chromium focal pasan. F08 candidato preservado pero requiere corrección semántica; F08/F09 nuevas tareas max en curso."
+      "progress": "Compactas/motivos integrados 94ea5e4. F08 d80be45 y F09 06bc149 recuperados e integrándose con adaptador común; 13 unidades/lecciones, 57 tareas auditivas. Rol phonetic-stimulus evita inflar léxico y añadir prerequisitos a ejemplos previos. 35 clips F08 y 12 F09 sintetizados localmente; grabaciones no sustituibles conservan planned. Regeneración final/build pendientes. F10 8f0e7c4 recibido sin integrar; suplemento N5 activo. Se detuvo un build al detectar metadatos anteriores a fin de síntesis; regeneración secuencial final en curso, sin afirmar build de esta pieza. Engine local0.26.0 CPU vivo. F10 nueva tarea de controles y preguntas abiertas activada; no hay más de dos hijos.",
+      "nextAction": "Terminar generación/medios/prefijos/build y navegación F08/F09; integrar F10 con controles acústicos explícitos y el suplemento N5, después cobertura/portadas/muestra final."
     },
     {
       "id": "C08",
@@ -1469,7 +1483,7 @@
       "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f08-complete-source-r3-max-20261024",
       "deliverable": "C07",
       "title": "F08 completar y corregir fuente conservando candidato",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "providerInstanceId": "codex",
       "options": {
@@ -1477,19 +1491,21 @@
         "serviceTier": "default"
       },
       "baseCommit": "8425ce1",
-      "candidateCommit": "a31d4d0d22e510371fc9521b3c97c117936034df",
+      "candidateCommit": "d80be45d1646b396c48a96fc12b82b22934195f0",
       "ownership": [
         "src/course/f08-batch.json",
         "src/content/audio-references/f08.json",
         "scripts/check-f08-source.mjs"
       ],
-      "isolation": "worktree"
+      "isolation": "worktree",
+      "integration": "in_progress",
+      "evidence": "/home/chris/.t3/worktrees/shirube/t3-4feed747/output/verification/c07-f08-complete-20261024/README.md"
     },
     {
       "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-source-r1-max-20261024",
       "deliverable": "C07",
       "title": "F09 fuente duración/ritmo y límites acústicos",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "providerInstanceId": "codex",
       "options": {
@@ -1500,6 +1516,68 @@
       "ownership": [
         "src/course/f09-batch.json",
         "src/content/audio-references/f09.json"
+      ],
+      "isolation": "worktree",
+      "candidateCommit": "06bc149",
+      "integration": "in_progress",
+      "evidence": "/home/chris/.t3/worktrees/shirube/t3-0db3bab9/output/verification/c07-f09-source-20261024/README.md"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f10-source-r1-max-20261024",
+      "deliverable": "C07",
+      "title": "F10 acento/entonación fuente",
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
+      "baseCommit": "94ea5e4",
+      "ownership": [
+        "src/course/f10-batch.json",
+        "src/content/audio-references/f10.json"
+      ],
+      "isolation": "worktree",
+      "candidateCommit": "8f0e7c4",
+      "integration": "pending"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-n5-supplement-60-source-r1-max-20261024",
+      "deliverable": "C07",
+      "title": "N5 suplemento léxico práctico",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
+      "baseCommit": "94ea5e4",
+      "ownership": [
+        "src/content/lexicon/d13-vida-cotidiana-complementaria.json",
+        "src/content/grammar/d13-vida-cotidiana-complementaria.json"
+      ],
+      "isolation": "worktree",
+      "candidateCommit": null,
+      "integration": "pending"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f10-controls-r2-max-20261024",
+      "deliverable": "C07",
+      "title": "F10 controles TTS y límites de evaluación",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
+      "baseCommit": "795d77c",
+      "candidateCommit": "8f0e7c4",
+      "ownership": [
+        "src/course/f10-batch.json",
+        "src/content/audio-references/f10.json"
       ],
       "isolation": "worktree"
     }

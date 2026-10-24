@@ -1,3 +1,5 @@
+2026-10-24 — C06 matriz inicial: 90 navegaciones y 15 comprobaciones de Estudio hidratado en Chromium/Firefox/WebKit, sin desborde; entrada/zoom/perfiles pendientes. [Evidencia](funcionalidades/integracion-app-real.md#c06--matriz-inicial-de-motores-y-formatos-2026-10-24). [CONTINUAR.md](../CONTINUAR.md) refleja la cola al commit; encargo inicial actualizado, C05 cerrada localmente.
+
 2026-10-24 — C07 compactas/motivos auditivos M integrados: 105 canónicas/210 tareas nuevas, prefijos 432/81/20922, build y Chromium focal; C07 sigue abierta. [Contrato/evidencia](funcionalidades/contenido-grafo-y-repasos.md#c07--oportunidades-compactas-y-motivos-auditivos-integrados-2026-10-24).
 
 2026-10-24 — C05 cerrada localmente: revisión focal Luna max 0 hallazgos, 8/8 cliente; 32 pruebas/typecheck y navegación local previa conservados. Access/D1 remoto C15; siguiente C06/C07. [Contrato/evidencia](funcionalidades/acceso-y-sincronizacion.md#c05--reintentos-acotados-e-identidad-2026-10-24). Medición read-only comunicada por Astra: 5/17 al corte anterior, inventario ≠ calidad; no repetida.

@@ -4,6 +4,8 @@
 
 **Autoridad:** [plan único C00–C16 y criterios A01–A15](plan-maestro/plan-final-curso-completo.md). **Estado de entregas:** [ejecucion-cierre.json](plan-maestro/ejecucion-cierre.json). **Pruebas/delegación:** [reglas proporcionales](plan-maestro/reglas-de-ejecucion.md). El orden antiguo G0–G8 y sus aprobaciones se sustituyen; sus defectos/resultados permanecen como evidencia.
 
+Entrada autosuficiente sin chats: [CONTINUAR.md](../CONTINUAR.md), actualizado al commit desde la cola.
+
 ## Siguiente acción
 
 Coordinador vigente T3 `mcp:60aec804-14f3-46e0-9bf1-f7334b1adde9`, Sol 6.1 high/default. Goal nativo `01a16e3f-77f0-7751-ab57-ed7d12aaae8b`, comprobado `active` mediante `get_goal` el 2026-10-24, sin presupuesto añadido. El anterior `01a16bfa-6d7b-77a0-a671-f6dd314be3a3` conserva `usageLimited`, sin completar el curso; las cuotas del proveedor siguen aplicándose.
@@ -15,9 +17,11 @@ C05 integra UI, caché privada, eventos, perfiles y sincronización con evidenci
 **Candidatos del relevo integrados por piezas:** reintentos C05 (`8425ce1`) y
 compactas/motivos de audio C07, con pruebas y derivados. El checkpoint original
 sigue en `output/verification/usage-limited-20261024/state.json`; los ocho
-informes ajenos se preservan sin seguimiento. F08 inicial parcial está guardada
-en `a31d4d0`, sin integrar por fallo semántico concreto. Nuevas tareas Luna max
-corrigen/completan F08 y producen F09; máximo dos hijos, sin nietos.
+informes ajenos se preservan sin seguimiento. F08 corregida `d80be45` y F09 `06bc149` se integran mediante adaptador común;
+35 clips F08 y 12 F09 ya comprobados, 25 F09 siguen planned. C06 tiene matriz
+de 90 casos en tres motores sin desbordes; entrada/zoom/perfiles pendientes.
+Nuevas tareas Luna max completan controles F10 y suplemento N5; máximo dos hijos,
+sin nietos. La cola conserva la siguiente acción y los límites exactos.
 
 **Gasto cero:** Workers/D1 y Zero Trust Free, R2 retirado y renovación cancelada. Static Assets autenticados; conservar privacidad al agotar cuota. Alerta US$0,01 no es tope duro. [Contrato/evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
 

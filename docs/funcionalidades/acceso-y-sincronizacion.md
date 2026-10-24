@@ -87,7 +87,7 @@ alternativas. Al agotar la cuota Free se rechaza la petición. C04/C15 deberán
 comprobar volumen, número/tamaño de archivos y la integración real; este cambio
 de contrato no implementa todavía ese servicio de medios. R2 queda excluido.
 
-## Cliente/offline (C05, pendiente)
+## Cliente/offline (contrato inicial; C05 cerrada localmente más abajo)
 
 Outbox durable antes de confirmar guardado, reintentos idempotentes y
 reconstrucción determinista desde eventos. Importar perfil local es una elección
@@ -327,8 +327,8 @@ original; dos importaciones producen el mismo evento. FSRS excluye esas fechas
 imprecisas. Los cierres legacy sin fecha llevan observación explícita del cierre
 conocido, que no se presenta como fecha original de aprendizaje. La
 proyección de recibos canónicos vive aparte del array histórico de intentos,
-conservando cursor/borrador local. C05 sigue abierta; estas frases fijan el
-contrato que se comprobará, no declaran sincronización ni offline implementados.
+conservando cursor/borrador local. Este es el contrato inicial; las secciones posteriores registran implementación,
+comprobaciones y cierre local de C05.
 
 **Primitivas C05 comprobadas, sin transporte/UI todavía.** `profile-db.ts` posee el
 upgrade y helpers IDB compartidos; `profile-sync-store.ts` vincula/importa y
@@ -347,7 +347,7 @@ simulada, upgrade v1→v2 y backup explícito; typecheck y `check:profiles` comp
 (20k, checkpoints, backup, CAS y rescate) pasan. El helper de corrupción del check
 abre la versión existente de DB, no intenta bajarla a v1. Evidencia:
 `output/verification/c05-20261024/`. Pendientes: cliente HTTP, hook/UI de estados,
-caché por versión/identidad y navegación/red; C05 sigue abierta.
+caché por versión/identidad y navegación/red en ese corte, resueltos más abajo.
 
 **Cliente HTTP C05 en integración.** `sync-client.ts` verifica `/me`, compara la
 vinculación y envía la precondición de propietario `protocol.ownerHeader` en cada
@@ -415,7 +415,7 @@ mismatch y logout con caché vacía. Verificador de cuenta sintético, sin crede
 reales; no acredita Access/D1 remoto, teclado físico ni otros navegadores.
 Evidencia: `output/verification/c05-browser-20261024/{browser-results,identity-results}.json`
 y `output/verification/c05-20261024/{offline-html-*,offline-parallel-*,recovery-*}`.
-C05 continúa abierta por la revisión final de reintentos acotados y guardas UI;
+La revisión final de reintentos y guardas UI cerró C05 localmente (sección siguiente);
 C15 conserva migración/remoto/dos contextos autenticados reales.
 
 La guarda de mismatch también se aplica a «Volver a comprobar acceso», no solo a
