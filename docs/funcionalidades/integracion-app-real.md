@@ -133,3 +133,27 @@ recarga completa al cambiar contratos o estructura de hooks.
 
 Compilación, comprobación estructural, navegación, revisión lingüística y
 aprobación visual son afirmaciones diferentes.
+
+## C06 — matriz inicial de motores y formatos (2026-10-24)
+
+Comprobación M sobre el artefacto compilado de `94ea5e4`, con Worker/D1 locales
+y verificador de cuenta sintético. Las seis vistas (Inicio, Recorrido, Estudio,
+Repasos, Mi aprendizaje y Ajustes) se navegaron con controles reales a
+320×800, 390×844, 768×1024, 1024×768 y 1440×900 en Chromium 156, Firefox 156
+y WebKit 26.6 de Playwright: 90 casos, cero errores de carga y cero desborde
+horizontal del documento. Estudio se repitió hidratado en los quince tamaños
+por motor/viewport para no medir un placeholder. Son motores de escritorio y
+emulación, no iOS/Android físicos ni un dictamen completo de accesibilidad.
+
+Evidencia: `output/playwright/c06-matrix-20261024/{chromium,firefox,webkit}.json`,
+`{chromium,firefox,webkit}-study.json`; scripts reproducibles `matrix.js` y
+`study-layout.js` en esa carpeta. Preview T3 agotó dos snapshots (15 s), por lo
+que se usó Playwright CLI. WebKit usa un wrapper y bibliotecas Ubuntu extraídas
+solo en la carpeta de evidencia, con URLs/hashes en `webkit-deps.json`, sin
+instalación del sistema ni sudo. El UA de WebKit se presenta como Safari/Mac;
+el ejecutable real es WebKit Linux de Playwright.
+
+C06 sigue en curso: entrada/IME sintético, tacto, zoom/reflow, foco y gestión de
+perfiles/archivos. Reutilizar las guardas de identidad/red C05 cuyas entradas no
+cambiaron; esta matriz no equivale a su aceptación remota C15. No cambió producto
+ni se repitió un build para este registro documental.
