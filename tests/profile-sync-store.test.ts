@@ -3,7 +3,7 @@ import { IDBFactory, IDBKeyRange, IDBObjectStore } from 'fake-indexeddb';
 import contract from '../src/learning/profile-contract.json';
 import { open, request, complete } from '../src/learning/profile-db';
 import { createProfile, readProfileState, saveProfileState } from '../src/learning/profile-store';
-import { applyRemotePage, bindProfile, pendingEvents, readSyncBinding } from '../src/learning/profile-sync-store';
+import { applyRemotePage, bindProfile, pendingEvents, readSyncBinding, requireOnlineAuth } from '../src/learning/profile-sync-store';
 import { sessionEventDelta } from '../src/learning/sync-events';
 import { lessons } from '../src/course/catalog-runtime';
 import type { Attempt } from '../src/course/session';
@@ -86,6 +86,17 @@ describe('durable profile sync store', () => {
     expect((await readSyncBinding(profile.id))?.cursor).toBe(3);
     await expect(applyRemotePage(profile.id,identity.ownerId,0,[receipt],3)).rejects.toThrow('cursor cambió');
     expect((await readProfileState(profile.id)).revision).toBe(merged.revision);
+  });
+
+  it('persists revoked online authorization without deleting the binding or pending events', async () => {
+    const {profile,state} = await bound();
+    await saveProfileState({...state,session:{...state.session,attempts:[attempt]}},state.revision);
+    await requireOnlineAuth(profile.id,true);
+    expect((await readSyncBinding(profile.id))?.requiresOnlineAuth).toBe(true);
+    expect((await pendingEvents(profile.id,identity.ownerId)).count).toBe(1);
+    await requireOnlineAuth(profile.id,false);
+    expect((await readSyncBinding(profile.id))?.requiresOnlineAuth).toBeUndefined();
+    expect((await pendingEvents(profile.id,identity.ownerId)).count).toBe(1);
   });
 
   it('upgrades a version-1 database without losing existing metadata', async () => {

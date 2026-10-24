@@ -6,7 +6,7 @@ import { mergeReceivedEvents, sameEventValue, sessionEventDelta, SyncConflictErr
 
 const STORE = contract.stores;
 export type SyncIdentity = { ownerId: string; email: string };
-export type SyncBinding = SyncIdentity & { profileId: string; cursor: number; lastSyncAt?: string };
+export type SyncBinding = SyncIdentity & { profileId: string; cursor: number; lastSyncAt?: string; requiresOnlineAuth?: true };
 export type OutboxEntry = { key: [string, string]; profileId: string; ownerId: string; event: LearningEvent };
 type StoredEvent = { key: [string, string]; ownerId: string; event: LearningEvent; cursor?: number };
 const scope = (id: string) => IDBKeyRange.bound([id], [id, '\uffff']);
@@ -15,6 +15,22 @@ export async function readSyncBinding(profileId: string): Promise<SyncBinding | 
   const db = await open();
   try { return await request(db.transaction(STORE.syncBindings).objectStore(STORE.syncBindings).get(profileId)); }
   finally { db.close(); }
+}
+
+/** Persists revocation state without touching the profile, cursor, or outbox. */
+export async function requireOnlineAuth(profileId: string, required: boolean): Promise<void> {
+  const db = await open();
+  try {
+    const tx = db.transaction(STORE.syncBindings, 'readwrite');
+    const done = complete(tx); void done.catch(() => undefined);
+    const store = tx.objectStore(STORE.syncBindings);
+    const binding = await request(store.get(profileId)) as SyncBinding | undefined;
+    if (binding) {
+      if (required) store.put({ ...binding, requiresOnlineAuth: true });
+      else { const verified = { ...binding }; delete verified.requiresOnlineAuth; store.put(verified); }
+    }
+    await done;
+  } finally { db.close(); }
 }
 
 /** Queue insertion shares the caller's profile transaction. No network or async hashing here. */
