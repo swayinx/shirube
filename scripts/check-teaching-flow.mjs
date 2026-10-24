@@ -67,7 +67,10 @@ try {
   const review=engine.advanceTeaching({...original,lessonIndex:reviewIndex});
   assert.equal(review.phase,'practice');assert.equal(review.presentations.length,0);
   const routeLesson=catalog.lessons.find(lesson=>lesson.id==='batch.n5.communication.identity');
-  const routeMarkup=renderToStaticMarkup(React.createElement(studyIntroduction.default,{session:original,lesson:routeLesson,access:'preview',canPractice:false,onContinue(){},onPrevious(){}}));
+  const routePayload=payloads.requireLessonPayload(await payloads.loadLessonPayload(routeLesson.id),routeLesson.id);
+  const routePlan=routePayload.teachingPlan;
+  assert.ok(routePlan,'La vista usa el plan real del payload de la lección.');
+  const routeMarkup=renderToStaticMarkup(React.createElement(studyIntroduction.StudyIntroductionView,{session:original,lesson:routeLesson,payload:routePayload,plan:routePlan,access:'preview',canPractice:false,onContinue(){},onPrevious(){}}));
   const routeList=routeMarkup.match(/<h3>Actividades del recorrido<\/h3>[\s\S]*?<ol class="teaching-sequence">([\s\S]*?)<\/ol>/)?.[1];
   assert.ok(routeList,'La información plegable conserva la lista del recorrido.');
   const renderedRouteIds=[...routeList.matchAll(/<li>([\s\S]*?)<\/li>/g)].map(match=>match[1]);
