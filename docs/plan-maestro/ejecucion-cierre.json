@@ -16,7 +16,7 @@
     "maxActiveChildren": 2,
     "grandchildren": false,
     "goalThreadId": "01a16bfa-6d7b-77a0-a671-f6dd314be3a3",
-    "nativeGoalStatusAtLastRead": "active",
+    "nativeGoalStatusAtLastRead": "usageLimited",
     "executionAuthorization": "Petición expresa del usuario del 2026-10-23: leer el coordinador interrumpido y preparación Cloudflare y crear un nuevo chat con goal nueva para continuar C02–C16; gasto cero y C00/C01 cerradas."
   },
   "stateAuthority": "Este archivo: entregas y tramos. El plan posee criterios, las fichas poseen contratos/evidencia.",
@@ -368,16 +368,24 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c05-offline-cache-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c05-sync-ui-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c05-offline-review-r2-20261024",
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c05-sync-ui-r2-20261024"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c05-sync-ui-r2-20261024",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c05-bounded-retry-20261024"
       ],
       "commits": [
         "8f70c1d",
         "cce24b6",
         "972e5a6",
-        "7181a54"
+        "7181a54",
+        "f73e0c5"
       ],
-      "evidence": [],
-      "blocker": null
+      "evidence": [
+        "output/verification/c05-browser-20261024/browser-results.json",
+        "output/verification/c05-browser-20261024/identity-results.json",
+        "output/verification/c05-hook-browser-20261024/root-guard-results.json",
+        "output/verification/c05-20261024/retry-integration-first.log"
+      ],
+      "blocker": null,
+      "progress": "UI/cache integración local guardada f73e0c5: dos navegadores, offline/borrador/outbox/reconexión/identidad/logout. Guardas montadas y backup al logout verificadas. Retry 63e78a6 recuperado pero tres tests con timeout; no cerrado. Goal nativa usageLimited."
     },
     {
       "id": "C06",
@@ -422,7 +430,8 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d10d12-r2-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-f08f10-map-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-compact-opportunities-20261024",
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-lesson-audio-reasons-20261024"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-lesson-audio-reasons-20261024",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-f08-receptive-source-20261024"
       ],
       "commits": [
         "d71683e",
@@ -1346,8 +1355,8 @@
         "serviceTier": "default"
       },
       "baseCommit": "b2e130c",
-      "status": "running",
-      "commit": null,
+      "status": "candidate_focal_verified_derivatives_pending",
+      "commit": "d543ee69cabcf0a3a6c77ccbe0a955e801ae0bc5",
       "integratedCommit": null
     },
     {
@@ -1360,9 +1369,35 @@
         "serviceTier": "default"
       },
       "baseCommit": "b2e130c",
-      "status": "running",
-      "commit": null,
+      "status": "candidate_focal_verified_integration_pending",
+      "commit": "415287007fb97fe5831133a428d43c026c6eec42",
       "integratedCommit": null
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c05-bounded-retry-20261024",
+      "deliverable": "C05",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "f73e0c5",
+      "status": "candidate_tests_failed",
+      "commit": "63e78a681197d2ecc390869506f0dd2a02c07cf8"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-f08-receptive-source-20261024",
+      "deliverable": "C07",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "f73e0c5",
+      "status": "failed_provider_usage_limit",
+      "commit": null
     }
   ],
   "executionPause": {
@@ -1401,7 +1436,7 @@
     "requestedOn": "2026-10-23",
     "fromThreadId": "mcp:babf5cf2-8b67-4a78-8791-c531d1496f45",
     "setupThreadId": "mcp:aea6fb6d-c88e-46cd-bad9-8d3061a706f4",
-    "status": "launched_and_goal_active",
+    "status": "launched_goal_usage_limited",
     "brief": "docs/plan-maestro/encargo-sol-6-1.md",
     "sourceCommit": "4eaa0537a70a0a9e6a4d3007c22c324c5cd55325",
     "preservedCompleted": [
@@ -1415,8 +1450,22 @@
     "activePriorChildrenAtCheck": 0,
     "threadId": "mcp:6bac7807-f705-4e5f-b2a7-b532529035ca",
     "goalThreadId": "01a16bfa-6d7b-77a0-a671-f6dd314be3a3",
-    "nativeGoalStatusAtLastRead": "active",
+    "nativeGoalStatusAtLastRead": "usageLimited",
     "verifiedOn": "2026-10-24",
-    "startCommit": "95c017a01505860048bb923cb9ad524be359eae1"
+    "startCommit": "95c017a01505860048bb923cb9ad524be359eae1",
+    "lastGoalObservation": {
+      "on": "2026-10-24",
+      "nativeGoalThreadId": "01a16bfa-6d7b-77a0-a671-f6dd314be3a3",
+      "status": "usageLimited",
+      "evidence": "output/verification/usage-limited-20261024/state.json"
+    },
+    "previousConfirmedStatus": "launched_and_goal_active"
+  },
+  "executionLimit": {
+    "observedOn": "2026-10-24",
+    "status": "usageLimited",
+    "nativeGoalThreadId": "01a16bfa-6d7b-77a0-a671-f6dd314be3a3",
+    "evidence": "output/verification/usage-limited-20261024/state.json",
+    "nextAction": "Cuando el control nativo permita continuar, get_goal debe confirmar active. Resolver primero tests de reintentos C05 (reloj simulado bloquea seed IDB; distinguir TypeError de versión inválida de fallo de red), luego integrar C07 compactas/motivos y derivados. No recrear goal ni repetir infra."
   }
 }

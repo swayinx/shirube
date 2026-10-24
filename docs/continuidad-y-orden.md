@@ -3221,3 +3221,5 @@ Diagnóstico medido y plan por fases (propuesta, sin cambios de runtime): [plan 
 2026-10-24 · C07 H01: 146 decisiones, variantes contextuales y 1.806 transiciones históricas verificadas; [contrato y límites](funcionalidades/contenido-grafo-y-repasos.md#c07--sentidos-aislados-y-contextuales-2026-10-24). C07 sigue abierta.
 
 2026-10-24 · C05 integra UI/caché con dos navegadores y Worker/D1 locales: offline, pendientes, reconexión e identidad; [contrato/evidencia/límites](funcionalidades/acceso-y-sincronizacion.md#c05--ui-identidad-y-caché-integradas-2026-10-24). Reintentos y QA final pendientes; sin despliegue.
+
+2026-10-24 · `get_goal` devuelve `usageLimited`; C05/C07 y candidatos preservados con hashes, sin completar ni recrear goal. [Estado y siguiente acción](estado-actual.md), evidencia `output/verification/usage-limited-20261024/state.json`.
