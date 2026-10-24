@@ -4,6 +4,7 @@ import { readProfileState, type ProfileState } from './profile-store';
 import type { ReceivedEvent } from './sync-events';
 
 type Fetcher = typeof fetch;
+const ajaxHeaders = {'X-Requested-With':'XMLHttpRequest'};
 export class SyncHttpError extends Error {
   constructor(readonly status: number, readonly code: string) { super(code); }
 }
@@ -21,7 +22,7 @@ async function readJson(response: Response): Promise<Record<string, unknown>> {
 }
 
 export async function verifiedSyncIdentity(fetcher: Fetcher = fetch): Promise<SyncIdentity> {
-  const value = await readJson(await fetcher('/api/v1/me', {credentials:'same-origin',cache:'no-store',redirect:'error'}));
+  const value = await readJson(await fetcher('/api/v1/me', {credentials:'same-origin',cache:'no-store',redirect:'error',headers:ajaxHeaders}));
   if (typeof value.ownerId !== 'string' || !/^[a-f0-9]{64}$/u.test(value.ownerId) || typeof value.email !== 'string' || !value.email) throw new TypeError('Invalid authenticated identity response');
   return {ownerId:value.ownerId,email:value.email};
 }
@@ -54,7 +55,7 @@ async function synchronize(profileId: string, options: SyncOptions): Promise<Pro
   const identity = await verifiedSyncIdentity(fetcher);
   const binding = await readSyncBinding(profileId);
   if (!binding || binding.ownerId !== identity.ownerId) throw new SyncHttpError(403,'PROFILE_IDENTITY_MISMATCH');
-  const headers = {[limits.ownerHeader]:identity.ownerId};
+  const headers = {...ajaxHeaders,[limits.ownerHeader]:identity.ownerId};
   const request = async (url:string,init:RequestInit={}) => readJson(await fetcher(url,
     {...init,credentials:'same-origin',cache:'no-store',redirect:'error',signal:options.signal,headers:{...headers,...init.headers}}));
   let state = await readProfileState(profileId);
