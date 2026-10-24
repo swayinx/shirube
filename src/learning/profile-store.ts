@@ -1,6 +1,9 @@
+import { open, request, complete } from './profile-db';
 import contract from './profile-contract.json';
 import { catalogVersion } from '../course/catalog-runtime';
 import { attemptListExtends, decodeSession, freshSession, snapshotAttemptList, type Session } from '../course/session';
+import { queueEvents, readSyncBinding, type SyncBinding } from './profile-sync-store';
+import { sessionEventDelta } from './sync-events';
 
 export type Profile = { id: string; name: string; createdAt: string; archivedAt?: string };
 export type ProfileState = { schemaVersion: 1; profileId: string; revision: number; catalogVersion: string; updatedAt: string; session: Session };
@@ -11,42 +14,6 @@ const STORE = contract.stores;
 const ACTIVE = contract.keys.activeProfile;
 const LEGACY = contract.legacy;
 const latestSavedAttempts = new Map<string, { revision: number; attempts: Session['attempts'] }>();
-
-function open(): Promise<IDBDatabase> {
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB, 1);
-    let settled = false;
-    request.onupgradeneeded = () => {
-      const db = request.result;
-      if (!db.objectStoreNames.contains(STORE.profiles)) db.createObjectStore(STORE.profiles, { keyPath: 'id' });
-      if (!db.objectStoreNames.contains(STORE.states)) db.createObjectStore(STORE.states, { keyPath: 'profileId' });
-      if (!db.objectStoreNames.contains(STORE.metadata)) db.createObjectStore(STORE.metadata, { keyPath: 'key' });
-      if (!db.objectStoreNames.contains(STORE.sources)) db.createObjectStore(STORE.sources, { keyPath: 'id' });
-      if (!db.objectStoreNames.contains(STORE.imports)) db.createObjectStore(STORE.imports, { keyPath: 'checksum' });
-    };
-    request.onsuccess = () => {
-      if (settled) { request.result.close(); return; }
-      settled = true;
-      resolve(request.result);
-    };
-    request.onerror = () => { if (!settled) { settled = true; reject(request.error ?? new Error('No se pudo abrir el almacenamiento de perfiles.')); } };
-    request.onblocked = () => { if (!settled) { settled = true; reject(new Error('Otra pestaña bloquea la apertura del almacenamiento de perfiles.')); } };
-  });
-}
-
-function request<T>(value: IDBRequest<T>): Promise<T> {
-  return new Promise((resolve, reject) => {
-    value.onsuccess = () => resolve(value.result);
-    value.onerror = () => reject(value.error ?? new Error('Falló una lectura del almacenamiento.'));
-  });
-}
-
-function complete(tx: IDBTransaction): Promise<void> {
-  return new Promise((resolve, reject) => {
-    tx.oncomplete = () => resolve();
-    tx.onabort = tx.onerror = () => reject(tx.error ?? new Error('No se confirmó la transacción.'));
-  });
-}
 
 function cleanName(value: string): string {
   if (typeof value !== 'string') throw new TypeError('El nombre del perfil debe ser texto.');
@@ -87,7 +54,7 @@ function preservesPresentations(previous: Session, next: Session): boolean {
   return candidate.length >= confirmed.length && confirmed.every((presentation, index) => sameValue(presentation, candidate[index]));
 }
 
-function decodeState(value: unknown, profileId?: string): ProfileState {
+export function decodeState(value: unknown, profileId?: string): ProfileState {
   if (!value || typeof value !== 'object' || Array.isArray(value)) throw new TypeError('El guardado de perfil no es válido.');
   const state = value as ProfileState;
   if (state.schemaVersion !== contract.schemaVersion || typeof state.profileId !== 'string' || (profileId !== undefined && state.profileId !== profileId) ||
@@ -345,15 +312,23 @@ export async function saveProfileState(next: ProfileState, expectedRevision: num
   // already carry frozen arrays, so their O(1) lineage path stays intact.
   const candidate = snapshotAttempts(decodeState(next, next?.profileId));
   if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0) throw new TypeError('La revisión esperada no es válida.');
+  const binding = await readSyncBinding(candidate.profileId);
+  const before = binding ? await readProfileState(candidate.profileId) : undefined;
+  if (before && before.revision !== expectedRevision) throw new Error('Otra pestaña cambió este perfil. Recarga antes de continuar.');
+  const observedAt = new Date().toISOString();
+  const events = binding ? await sessionEventDelta(candidate.profileId, before!.session, candidate.session, observedAt) : [];
   const db = await open();
   try {
-    const tx = db.transaction([STORE.profiles, STORE.states], 'readwrite');
+    const tx = db.transaction([STORE.profiles, STORE.states, STORE.syncBindings, STORE.syncEvents, STORE.syncOutbox], 'readwrite');
     const done = complete(tx);
     void done.catch(() => undefined);
+    try {
     const states = tx.objectStore(STORE.states);
-    const [profile, currentValue] = await Promise.all([
+    const [profile, currentValue, currentBinding] = await Promise.all([
       request(tx.objectStore(STORE.profiles).get(candidate.profileId)), request(states.get(candidate.profileId)),
-    ]);
+      request(tx.objectStore(STORE.syncBindings).get(candidate.profileId)),
+    ]) as [unknown, unknown, SyncBinding | undefined];
+    if (binding?.ownerId !== currentBinding?.ownerId) { tx.abort(); throw new Error('La vinculación cambió durante el guardado. Recarga antes de continuar.'); }
     if (!profile || !currentValue) { tx.abort(); throw new Error('No existe ese perfil o su estado.'); }
     const decodedProfile = decodeProfile(profile);
     if (decodedProfile.archivedAt !== undefined) { tx.abort(); throw new Error('El perfil está archivado; no se puede guardar en él.'); }
@@ -364,11 +339,16 @@ export async function saveProfileState(next: ProfileState, expectedRevision: num
     if (!preservesAttempts(previousSession, candidate.session) || !preservesPresentations(current.session, candidate.session)) {
       tx.abort(); throw new Error('El guardado no puede borrar, reordenar ni modificar intentos o presentaciones ya confirmados.');
     }
-    const committed = { ...candidate, revision: expectedRevision + 1, updatedAt: new Date().toISOString() };
+    const committed = { ...candidate, revision: expectedRevision + 1, updatedAt: observedAt };
+    if (binding) {
+      try { await queueEvents(tx, binding, events); }
+      catch (error) { tx.abort(); throw error; }
+    }
     states.put(committed);
     await done;
     latestSavedAttempts.set(candidate.profileId, { revision: committed.revision, attempts: committed.session.attempts });
     return committed;
+    } catch (error) { try { tx.abort(); } catch { /* already aborted */ } throw error; }
   } finally { db.close(); }
 }
 

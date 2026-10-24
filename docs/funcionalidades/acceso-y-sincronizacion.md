@@ -310,3 +310,41 @@ Fuentes:
 [cancelación al final del periodo](https://developers.cloudflare.com/billing/manage/cancel-subscription/),
 [D1 Free al superar cuota](https://developers.cloudflare.com/d1/platform/pricing/),
 [Static Assets y límites de Free](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/).
+
+## C05 — contrato de implementación en curso (2026-10-24)
+
+IndexedDB añade stores de vinculación, eventos y outbox mediante upgrade a versión
+2, conservando los stores y Session v1 existentes. Un perfil se vincula
+explícitamente a una identidad comprobada por `/api/v1/me`; importar historial
+requiere copia previa y no ocurre al consultar Inicio. El save vinculado confirma
+sesión y deltas pendientes en una transacción. Transporte posterior: lotes y
+páginas limitados por el protocolo existente, reintentos inmutables, errores
+explícitos de ID/catálogo/login, sin sobrescritura por última escritura.
+
+Los eventos antiguos conservan registro y precisión originales. Cuando falta una
+fecha completa, el sobre marca `legacy-record` y conserva literalmente la fecha
+original; dos importaciones producen el mismo evento. FSRS excluye esas fechas
+imprecisas. Los cierres legacy sin fecha llevan observación explícita del cierre
+conocido, que no se presenta como fecha original de aprendizaje. La
+proyección de recibos canónicos vive aparte del array histórico de intentos,
+conservando cursor/borrador local. C05 sigue abierta; estas frases fijan el
+contrato que se comprobará, no declaran sincronización ni offline implementados.
+
+**Primitivas C05 comprobadas, sin transporte/UI todavía.** `profile-db.ts` posee el
+upgrade y helpers IDB compartidos; `profile-sync-store.ts` vincula/importa y
+confirma eventos, outbox y cursor con CAS/transacciones. `saveProfileState` de un
+perfil vinculado escribe deltas y sesión en la misma transacción, abortando
+ambos ante conflicto o fallo de estado. El protocolo admite fechas incompletas
+solo con `legacy-record` y fecha original coincidente en el registro; el mismo
+backup no genera timestamps de envío diferentes. Session v1 incorpora opcionales
+`activityId`, `activeAttemptId`, `syncAttemptOrder` y `Attempt.opportunityId`:
+episodios nuevos de dos dispositivos no colisionan por compartir ronda; feedback
+local queda enlazado a su intento exacto. El array histórico mantiene su prefijo;
+solo los wrappers de evaluación siguen el orden canónico de recibos.
+
+Once pruebas de codec/store cubren replay, orden, conflicto, rollback de cuota
+simulada, upgrade v1→v2 y backup explícito; typecheck y `check:profiles` completo
+(20k, checkpoints, backup, CAS y rescate) pasan. El helper de corrupción del check
+abre la versión existente de DB, no intenta bajarla a v1. Evidencia:
+`output/verification/c05-20261024/`. Pendientes: cliente HTTP, hook/UI de estados,
+caché por versión/identidad y navegación/red; C05 sigue abierta.

@@ -296,7 +296,8 @@
         "8e70ffc",
         "9ea6afc",
         "20033f8",
-        "6dca19a"
+        "6dca19a",
+        "a56c922"
       ],
       "evidence": [
         "/home/chris/.t3/worktrees/shirube/t3-7aea9662/output/verification/c03-memory-map-20261024/README.md",
@@ -354,8 +355,8 @@
         "C03",
         "C04"
       ],
-      "status": "pending",
-      "owner": null,
+      "status": "in_progress",
+      "owner": "Sol 6.1",
       "ownership": "Eventos, outbox, conflictos, caché y migración de perfiles",
       "acceptanceIds": [
         "A07",
@@ -406,7 +407,9 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-reading-models-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-hidden-models-d09d12-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d01d06-20261024",
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d07d12-20261024"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d07d12-20261024",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d07d09-r2-20261024",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d10d12-r2-20261024"
       ],
       "commits": [
         "d71683e",
@@ -1193,9 +1196,10 @@
       },
       "baseCommit": "6dca19a",
       "owner": "Luna: léxico N5 D01–D06",
-      "status": "completed_candidate_pending_integration",
+      "status": "completed_partially_integrated_pending_global_derivatives",
       "commit": "fca9a2b",
-      "limits": "7 candidatas; integrar fuentes/derivados/ledger desde raíz."
+      "limits": "7 candidatas; integrar fuentes/derivados/ledger desde raíz.",
+      "integratedCommit": "07d9671"
     },
     {
       "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d07d12-20261024",
@@ -1208,9 +1212,40 @@
       },
       "baseCommit": "6dca19a",
       "owner": "Luna: léxico N5 D07–D12",
-      "status": "completed_partial_candidate_pending_integration",
+      "status": "completed_partially_integrated_pending_global_derivatives",
       "commit": "468e340",
-      "limits": "9 correcciones conocidas; 130 filas con motivo genérico siguen sin resolución individual. No aceptar como cierre H01."
+      "limits": "9 correcciones conocidas; 130 filas con motivo genérico siguen sin resolución individual. No aceptar como cierre H01.",
+      "integratedCommit": "07d9671"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d07d09-r2-20261024",
+      "deliverable": "C07",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "07d9671",
+      "owner": "Luna: decisiones semánticas d07d09",
+      "status": "completed_candidate_pending_integration",
+      "commit": "30d904b",
+      "limits": "68 decisiones; revisar fuentes/evidencia e integrar derivados/ledger."
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-meanings-d10d12-r2-20261024",
+      "deliverable": "C07",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "07d9671",
+      "owner": "Luna: decisiones semánticas d10d12",
+      "status": "completed_candidate_pending_integration",
+      "commit": "571e5e7",
+      "limits": "62 decisiones; revisar variantes de género y evidencia antes de integrar derivados/ledger."
     }
   ],
   "executionPause": {
