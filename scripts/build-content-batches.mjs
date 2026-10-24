@@ -5,6 +5,8 @@ import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createTeachingSourceServer } from './lib/teaching-source-server.mjs';
+import { contentEntryObjectiveIds } from './lib/content-entry-objectives.mjs';
+import { preserveContentTaskPrefix } from './lib/content-task-order.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const artifactPath = path.join(root, 'src/course/content-batches.generated.json');
@@ -36,7 +38,7 @@ async function readBatchFiles(directory) {
   return files;
 }
 
-function sourceSnapshot(catalog) {
+function sourceSnapshot(catalog, additionalObjectives = []) {
   const objectives = new Map(catalog.objectives.map(objective => [objective.id, objective]));
   const taughtKanaSupportItemIds = new Set();
   for (const lesson of catalog.lessons) {
@@ -53,6 +55,9 @@ function sourceSnapshot(catalog) {
     lessonIds: catalog.lessons.map(lesson => lesson.id),
     unitIds: catalog.didacticUnits.map(unit => unit.id),
     taughtKanaSupportItemIds: [...taughtKanaSupportItemIds],
+    canonicalObjectives: [...new Map([...catalog.objectives, ...additionalObjectives]
+      .map(objective => [objective.id, objective])).values()]
+      .map(({ id, itemId, modality, dimension }) => ({ id, itemId, modality, dimension })),
   };
 }
 
@@ -98,7 +103,7 @@ function sourceHrefFor(editorialId, editorialIndex) {
   return `${chapter.source}#${chapter.id.replaceAll('.', '-')}`;
 }
 
-function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, coverPlan, schema, currentArtifact, textFiles = []) {
+function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, coverPlan, schema, currentArtifact, textFiles = [], lexiconPool) {
   for (const { data } of lexiconFiles) for (const entry of data.entries) {
     if (!entry.reusesCanonicalItemId) formSystemForReading(entry);
   }
@@ -122,7 +127,11 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
     lessons: catalog.lessons.filter(lesson => !generatedLessonIds.has(lesson.id)),
     didacticUnits: catalog.didacticUnits.filter(unit => !generatedUnitIds.has(unit.id)),
   };
-  const baseline = sourceSnapshot(baselineCatalog);
+  const baseline = {
+    ...sourceSnapshot(baselineCatalog, currentArtifact.objectives),
+    lexicalCandidates: Object.values(lexiconPool?.candidatesByBand ?? {}).flat()
+      .map(({ word, reading, jmdictId, senseIds }) => ({ word, reading, jmdictId, senseIds })),
+  };
   const issues = schema.validateContentBatchSet(lexiconFiles, grammarFiles, baseline, textFiles);
   if (issues.length) throw new Error(issues.map(value => `${value.file}:${value.path}: ${value.message}`).join('\n'));
 
@@ -182,11 +191,11 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         review: { status: 'draft', note: 'Borrador generado desde tabla; revisión del catálogo pendiente.' },
         payloadLoading: 'deferred',
       });
-      if (!entry.reusesCanonicalItemId) objectiveForItem.set(entry.id, {
-        meaning: `obj.${entry.id}.lexical-meaning-retrieval`,
-        form: `obj.${entry.id}.written-form-production`,
-        kanji: entry.kanji.some(value => value.role === 'recognition') && entry.lemma !== entry.reading ? `obj.${entry.id}.kana-structure-retrieval` : undefined,
-        listening: audioTasks.length ? `obj.${entry.id}.listening-comprehension` : undefined,
+      const canonicalObjectives = entry.reusesCanonicalItemId
+        ? baseline.canonicalObjectives.filter(objective => objective.itemId === itemId)
+        : undefined;
+      objectiveForItem.set(entry.id, {
+        ...contentEntryObjectiveIds(entry, audioTasks.length > 0, canonicalObjectives),
         itemId,
         entry,
       });
@@ -262,7 +271,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
     const objectivesByEntry = new Map();
     for (const entry of batch.entries) {
       const ids = objectiveForItem.get(entry.id);
-      if (entry.reusesCanonicalItemId || !ids) continue;
+      if (!ids) continue;
       const kanaResolution = schema.resolveKanaPrerequisites(entry.reading, baseline);
       const kanaPrerequisites = kanaResolution.canonicalItemIds;
       const prerequisiteItemIds = [...new Set([...entry.prerequisiteItemIds, ...kanaPrerequisites])];
@@ -310,8 +319,10 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         review: { status: 'draft', note: 'Objetivo auditivo generado; audio y pronunciación requieren revisión.' },
       } : undefined;
       if (listening) objectives.push(listening);
-      objectiveRows.push(...objectives);
-      unitObjectiveIds.push(...objectives.map(objective => objective.id));
+      if (!entry.reusesCanonicalItemId) {
+        objectiveRows.push(...objectives);
+        unitObjectiveIds.push(...objectives.map(objective => objective.id));
+      }
       objectivesByEntry.set(entry.id, { meaning, form, kanji, listening });
     }
     for (const pattern of grammar.patterns) {
@@ -599,7 +610,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       note: `Portada propia pendiente; definirla desde el contenido real de ${targetId}, sin relleno.`,
     });
   }
-  return {
+  const artifact = {
     artifact: {
       schema: 1,
       items: itemRows,
@@ -614,6 +625,8 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
     },
     coverPlan: { ...coverPlan, covers: [...coverPlan.covers, ...pendingCovers] },
   };
+  preserveContentTaskPrefix(currentArtifact, artifact.artifact);
+  return artifact;
 }
 
 function fixtureFiles() {
@@ -792,7 +805,7 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
 const sourceServer = await createTeachingSourceServer(root, 'content-batches');
 const { server } = sourceServer;
 try {
-  const [schema, catalog, editorialIndex, coverPlan, lexiconFiles, grammarFiles, textFiles, catalogOrder, orderTools] = await Promise.all([
+  const [schema, catalog, editorialIndex, coverPlan, lexiconFiles, grammarFiles, textFiles, catalogOrder, orderTools, lexiconPool] = await Promise.all([
     server.ssrLoadModule('/src/content/schema.ts'),
     server.ssrLoadModule('/src/course/catalog.ts'),
     readJson('src/generated/curriculum-index.json'),
@@ -802,9 +815,10 @@ try {
     readBatchFiles('src/content/texts'),
     readJson('src/course/catalog-order.json'),
     server.ssrLoadModule('/src/course/catalog-order.ts'),
+    readJson('src/content/lexicon-pool.generated.json'),
   ]);
   const currentArtifact = await readJson('src/course/content-batches.generated.json');
-  const projection = buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, coverPlan, schema, currentArtifact, textFiles);
+  const projection = buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, coverPlan, schema, currentArtifact, textFiles, lexiconPool);
   const nextOrder = orderTools.appendCatalogOrder(catalogOrder, {
     itemIds: [...catalog.items.map(item => item.id), ...projection.artifact.items.map(item => item.id)],
     objectiveIds: [...catalog.objectives.map(objective => objective.id), ...projection.artifact.objectives.map(objective => objective.id)],
