@@ -1,30 +1,18 @@
 # Shirube — estado vigente
 
-**Actualizado:** 2026-10-23. **Situación:** cierre general reanudado por orden expresa del usuario; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
+**Actualizado:** 2026-10-23. **Situación:** relevo a un nuevo coordinador/goal solicitado expresamente; C00/C01 cerradas, aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
 
 **Autoridad:** [plan único C00–C16 y criterios A01–A15](plan-maestro/plan-final-curso-completo.md). **Estado de entregas:** [ejecucion-cierre.json](plan-maestro/ejecucion-cierre.json). **Pruebas/delegación:** [reglas proporcionales](plan-maestro/reglas-de-ejecucion.md). El orden antiguo G0–G8 y sus aprobaciones se sustituyen; sus defectos/resultados permanecen como evidencia.
 
 ## Siguiente acción
 
-**Cierre general reanudado, 2026-10-23.** El usuario ordenó en el chat de
-preparación «listo, continua entonces ene l chat principal» y trasladó la
-autorización a este coordinador original. La pausa queda revocada. C00/C01
-siguen cerradas; siguiente trabajo: C02 (respuestas abiertas/familias) y C04
-(revisar AUTH e implementar API/D1/activos autenticados). Sin otro coordinador
-ni otra goal. [Relevo vigente](plan-maestro/relevo-preparacion-cloudflare.md).
+El usuario interrumpió el chat Sol anterior y pidió **crear otro chat que continúe el cierre**, porque su goal nativa pausada no podía reanudarse. El [encargo actualizado](plan-maestro/encargo-sol-6-1.md) reemplaza las órdenes de conservar el mismo hilo/goal. El nuevo Sol 6.1 debe crear y verificar su goal `active`, registrar sus IDs en la cola y continuar **C02/C04**, conservando C00/C01 cerradas. El goal anterior queda como antecedente pausado, sin declararlo completo.
 
-**Gasto cero:** Workers/D1 y Zero Trust Free. R2 retirado y renovación cancelada;
-no reactivarlo. Medios mediante Static Assets autenticados; rechazar operaciones
-al agotar cuota Free. La alerta de US$0,01 no impide cargos.
-[Contrato y evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
+Astra leyó los dos chats: coordinador `mcp:babf5cf2-8b67-4a78-8791-c531d1496f45` interrumpido y preparación `mcp:aea6fb6d-c88e-46cd-bad9-8d3061a706f4` completada. No hay otros coordinadores/hijos activos al preparar este relevo. Se preservan AUTH candidato `4f07256` y C02 parcial en sus worktrees; rutas, estado y comprobaciones pendientes en el encargo. No reiniciar C00/C01 ni volver a sintetizar sus audios.
 
-Cuenta, Access/OTP y D1 preparados; solo está publicada una respuesta temporal
-503. Repositorio privado en origin/main sin despliegue automático. No hace falta
-repetir preparación ni pedir credenciales ya disponibles.
+**Gasto cero:** Workers/D1 y Zero Trust Free. R2 retirado y renovación cancelada; no reactivarlo. Medios mediante Static Assets autenticados; rechazar operaciones al agotar cuota Free. La alerta de US$0,01 no impide cargos. [Contrato y evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
 
-La goal nativa original conserva el estado técnico `paused` en la última lectura:
-la API expone pausa/cierre/bloqueo, sin operación de reanudación. Se conserva su
-identidad y se ejecuta esta orden expresa sin crear otra ni declararla completa.
+Cuenta, Access/OTP y D1 preparados; únicamente está publicado un Worker temporal 503. Repositorio privado en origin/main, con SSH y sin despliegue automático. No repetir preparación ni pedir credenciales/correos ya disponibles. La app, API y sincronización aún deben implementarse y verificarse; [relevo de infraestructura](plan-maestro/relevo-preparacion-cloudflare.md).
 
 ## Base comprobada y límites
 
@@ -63,4 +51,4 @@ C01 cerrada: API focal con índice global de referencias y ciclos relacionados i
 (`c4f286d`, `fdcc2d5`), incluido ciclo externo aguas arriba. El baseline con hashes (`ff7c082`) retira la reconstrucción del CLI;
 focal exit 0, obsolescencia rechazada. Véase ficha/evidencia para el ámbito;
 no se declara mejora de rendimiento de producto. C02 corrige familias y C04
-conserva el acceso/API pendiente; la preparación Cloudflare ya terminó y el cierre general continúa aquí.
+conserva el acceso/API pendiente; la preparación Cloudflare ya terminó y el cierre general continúa en el nuevo coordinador autorizado.
