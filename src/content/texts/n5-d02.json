@@ -50,14 +50,15 @@
           "id": "text.task.n5.d02.reading.01.2",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "¿Qué dos objetos localiza el texto? Responde en japonés y usa el texto como evidencia.",
+          "prompt": "¿Qué dos objetos no están encima del escritorio y qué relación tiene cada uno con él? Responde en japonés y justifica con el texto.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "ほんはつくえのうえで、いすはつくえのまえです。",
+          "modelAnswer": "かばんはつくえのしたです。いすはつくえのまえです。",
           "selfCheckCriteria": [
-            "Responde con el dato pertinente: ほんはつくえのうえで、いすはつくえのまえです。",
-            "Incluye una información que aparece en el pasaje.",
-            "No añade datos que el pasaje no afirma."
-          ]
+            "Nombra el bolso y la silla como los dos objetos que no están encima del escritorio.",
+            "Expresa la relación que el texto da para cada uno: el bolso está debajo y la silla delante del escritorio.",
+            "Usa datos del pasaje sin añadir una ubicación que no aparece."
+          ],
+          "evidenceRevision": 2
         }
       ]
     },
@@ -96,25 +97,27 @@
           "mode": "independent",
           "prompt": "¿Qué hay cerca de la ventana? Responde en japonés y usa el texto como evidencia.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "へやのそとはにわです。",
+          "modelAnswer": "まどのちかくにいすがあります。",
           "selfCheckCriteria": [
-            "Responde con el dato pertinente: へやのそとはにわです。",
-            "Incluye una información que aparece en el pasaje.",
-            "No añade datos que el pasaje no afirma."
-          ]
+            "Responde a qué hay cerca de la ventana: まどのちかくにいすがあります。",
+            "Conserva la relación entre la ventana y la silla que afirma el pasaje.",
+            "No sustituye la respuesta por la ubicación del jardín ni añade datos no afirmados."
+          ],
+          "evidenceRevision": 2
         },
         {
           "id": "text.task.n5.d02.reading.02.2",
           "kind": "open-response",
           "mode": "independent",
-          "prompt": "¿Qué permite ubicar el libro? Responde en japonés y usa el texto como evidencia.",
+          "prompt": "¿Dónde está el libro según el texto? Responde en japonés y usa el pasaje como evidencia.",
           "rubricRef": "rubric.inferential-reading.v1",
-          "modelAnswer": "まどのちかくにいすがあり、たなにほんがあります。",
+          "modelAnswer": "たなにはほんがあります。",
           "selfCheckCriteria": [
-            "Responde con el dato pertinente: まどのちかくにいすがあり、たなにほんがあります。",
-            "Incluye una información que aparece en el pasaje.",
-            "No añade datos que el pasaje no afirma."
-          ]
+            "Indica que el libro está en la estantería: たなにはほんがあります。",
+            "Responde por la ubicación del libro y no por la silla junto a la ventana.",
+            "Usa datos del pasaje sin añadir una ubicación que no aparece."
+          ],
+          "evidenceRevision": 2
         }
       ]
     }
