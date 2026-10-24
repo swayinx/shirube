@@ -1,6 +1,6 @@
 # ACCESO-01 / SYNC-01 / OFFLINE-01 — acceso privado y datos remotos
 
-Estado 2026-10-23: **AUTH y API/D1 implementados y comprobados localmente; infraestructura Free preparada y protegida; integración de activos y despliegue de producto pendientes**. R2 sigue excluido por gasto cero. C05 posee sincronización del cliente/offline;
+Estado 2026-10-23: **AUTH y API/D1 implementados y comprobados localmente; infraestructura Free preparada y protegida; activos integrados en configuración y bundle local; despliegue de producto pendiente**. R2 sigue excluido por gasto cero. C05 posee sincronización del cliente/offline;
 C04 no acredita por sí solo convergencia ni uso desde dos dispositivos.
 
 ## Finalidad y fuentes
@@ -26,12 +26,12 @@ se eliminó su binding y se canceló la renovación; véase la restricción de g
 |---|---|
 | `worker/auth.ts` | JWT verificado, lista permitida y propietario estable; lo consume cada operación del Worker. |
 | `worker/access-policy.json` | Máximo de identidades y configuración de autorización, sin tokens ni claves. |
-| `worker/preparation.ts` | Entrada temporal de infraestructura: toda petición devuelve 503 vacío y `no-store`. C04 la sustituirá por su Worker final; no sirve el producto. |
+| `worker/preparation.ts` | Entrada temporal de infraestructura: toda petición devuelve 503 vacío y `no-store`. conservada como entrada de reversión; Wrangler local apunta a index.ts, mientras el remoto mantiene el 503. |
 | `worker/protocol.ts`, `worker/protocol.json` | Versión y límites de transporte, sobre de evento y JSON canónico. |
 | `worker/events.ts`, `worker/migrations/0001_events.sql` | Persistencia append-only por propietario, deduplicación/conflictos y deltas paginados. |
 | `worker/index.ts` | Enrutado autenticado, respuestas, activos y medios; ningún propietario se toma de un parámetro del cliente. |
 | `worker/media-index.generated.json` | Proyección mínima de medios disponibles y su ruta/MIME; derivada del catálogo de medios. |
-| `wrangler.jsonc`, `worker/tsconfig.json` | Wrangler posee DB, ACCESS_ISSUER/ACCESS_AUD y previews deshabilitados; AUDIO/R2 se retiró. C04 añadirá tsconfig, activos con `run_worker_first` y entrada final antes de servir el producto. |
+| `wrangler.jsonc`, `worker/tsconfig.json` | Wrangler posee DB, ACCESS_ISSUER/ACCESS_AUD y previews deshabilitados; AUDIO/R2 se retiró. tsconfig, ASSETS y `run_worker_first: true` ya integrados; despliegue remoto de producto pendiente. |
 | `tests/worker-*.test.ts` | Contratos de identidad, autorización, SQL, rutas y transporte; datos exclusivamente sintéticos. |
 
 Sol posee lockfile, configuración, derivados, API/SQL y documentación centrales.
@@ -139,10 +139,16 @@ instalado requiere `convertV4MiniflareOptions`; la primera ejecución usó la AP
 antigua y fue rechazada antes de ejecutar pruebas. Corregida la preparación, las
 pruebas pasan. Evidencia: `output/verification/c04-api-local-20261023/`.
 
+**Activos integrados localmente:** Vite escribe en `dist/ui` por checkout,
+Wrangler apunta a `worker/index.ts` y binding ASSETS con `run_worker_first: true`.
+`npm run build:ui` y `wrangler deploy --dry-run` exit 0; inventario por script
+con hashes en `output/verification/c04-api-local-20261023/assets.json`. El dry-run
+no migra D1 remoto ni publica producto. No hay R2 ni binding facturable adicional.
+
 **Modificar:** política de identidad en `access-policy.json`; límites/tipos en
 `protocol.json`; persistencia con migración nueva, sin reescribir intentos. Regenerar
 el índice con `npm run generate:worker-media-index` al cambiar medios. Antes de
-publicar, configurar Static Assets con `run_worker_first`, migrar D1 y comprobar
+publicar, migrar D1 y comprobar
 la URL privada; las pruebas locales no acreditan el despliegue ni sync/offline.
 No hay datos remotos anteriores que migrar en esta pieza y el Worker 503 publicado
 permanece intacto. C04 sigue en progreso.
