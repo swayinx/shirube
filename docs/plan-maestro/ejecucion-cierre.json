@@ -5,7 +5,7 @@
   "rules": "docs/plan-maestro/reglas-de-ejecucion.md",
   "scope": "F–N1, hasta cinco personas, privada, PC/tableta/móvil, sincronización y recuperación de red",
   "coordinator": {
-    "threadId": "mcp:babf5cf2-8b67-4a78-8791-c531d1496f45",
+    "threadId": null,
     "model": "gpt-6.1-sol",
     "providerInstanceId": "codex",
     "options": {
@@ -15,9 +15,9 @@
     "goal": "one_native_goal",
     "maxActiveChildren": 2,
     "grandchildren": false,
-    "goalThreadId": "01a16a72-e744-7061-a154-0e5a35525e4c",
-    "nativeGoalStatusAtLastRead": "paused_no_resume_operation_exposed",
-    "executionAuthorization": "Reanudación expresa trasladada del usuario: «listo, continua entonces ene l chat principal». Pausa revocada; mismo coordinador y goal original; gasto cero vigente."
+    "goalThreadId": null,
+    "nativeGoalStatusAtLastRead": "pending_new_thread",
+    "executionAuthorization": "Petición expresa del usuario del 2026-10-23: leer el coordinador interrumpido y preparación Cloudflare y crear un nuevo chat con goal nueva para continuar C02–C16; gasto cero y C00/C01 cerradas."
   },
   "stateAuthority": "Este archivo: entregas y tramos. El plan posee criterios, las fichas poseen contratos/evidencia.",
   "baselineCommit": "86c353d2104679d581bda08210b8ca3bc2dcaa78",
@@ -723,13 +723,50 @@
   "executionPause": {
     "requestedBy": "user",
     "date": "2026-10-23",
-    "status": "revoked_by_user_resume",
-    "generalGoalStatus": "native_paused_no_resume_api_execution_authorized",
-    "reason": "Usuario ordena continuar el cierre general en el chat principal después de completar preparación Cloudflare.",
-    "handoff": "docs/plan-maestro/relevo-preparacion-cloudflare.md",
+    "status": "superseded_by_user_requested_new_coordinator",
+    "generalGoalStatus": "previous_native_goal_paused_new_goal_authorized",
+    "reason": "Usuario solicita explícitamente reemplazar el chat interrumpido con otro coordinador/goal; las órdenes anteriores de conservar el mismo hilo ya no rigen.",
+    "handoff": "docs/plan-maestro/encargo-sol-6-1.md",
     "setupThreadId": "mcp:aea6fb6d-c88e-46cd-bad9-8d3061a706f4",
     "setupStatus": "done",
     "setupScope": "Workers/D1 Free, Access/OTP Free y Worker temporal 503; R2 retirado, renovación cancelada y medios estáticos pendientes de implementar. Gasto cero; alerta de US$0,01 no es tope duro.",
-    "resumedOn": "2026-10-23"
+    "resumedOn": "2026-10-23",
+    "setupHandoff": "docs/plan-maestro/relevo-preparacion-cloudflare.md"
+  },
+  "previousCoordinators": [
+    {
+      "threadId": "mcp:babf5cf2-8b67-4a78-8791-c531d1496f45",
+      "model": "gpt-6.1-sol",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "goal": "one_native_goal",
+      "maxActiveChildren": 2,
+      "grandchildren": false,
+      "goalThreadId": "01a16a72-e744-7061-a154-0e5a35525e4c",
+      "nativeGoalStatusAtLastRead": "paused_no_resume_operation_exposed",
+      "executionAuthorization": "Reanudación expresa trasladada del usuario: «listo, continua entonces ene l chat principal». Pausa revocada; mismo coordinador y goal original; gasto cero vigente.",
+      "supersededOn": "2026-10-23",
+      "replacementReason": "Usuario interrumpió el chat y pidió uno nuevo porque la goal pausada no podía reanudarse; avance conservado."
+    }
+  ],
+  "coordinatorHandoff": {
+    "requestedOn": "2026-10-23",
+    "fromThreadId": "mcp:babf5cf2-8b67-4a78-8791-c531d1496f45",
+    "setupThreadId": "mcp:aea6fb6d-c88e-46cd-bad9-8d3061a706f4",
+    "status": "launch_pending",
+    "brief": "docs/plan-maestro/encargo-sol-6-1.md",
+    "sourceCommit": "4eaa0537a70a0a9e6a4d3007c22c324c5cd55325",
+    "preservedCompleted": [
+      "C00",
+      "C01"
+    ],
+    "nextDeliverables": [
+      "C02",
+      "C04"
+    ],
+    "activePriorChildrenAtCheck": 0
   }
 }

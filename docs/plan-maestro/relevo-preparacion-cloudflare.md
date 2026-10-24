@@ -1,14 +1,10 @@
 # Relevo — preparación de Cloudflare
 
-## Reanudación vigente — 2026-10-23
+## Relevo vigente a nuevo coordinador — 2026-10-23
 
-El usuario ordenó «listo, continua entonces ene l chat principal» y trasladó
-la autorización expresa al coordinador original
-`mcp:babf5cf2-8b67-4a78-8791-c531d1496f45`. La pausa anterior queda revocada.
-Continúan C02/C04 y las dependencias C00–C16 con la misma goal original.
-Las menciones de pausa en las secciones históricas describen su momento,
-no una instrucción vigente. La restricción de gasto cero siguiente sigue activa.
-El chat de preparación terminó y no edita en paralelo.
+El usuario interrumpió el coordinador original `mcp:babf5cf2-8b67-4a78-8791-c531d1496f45` y pidió crear otro chat para continuar, porque su goal nativa seguía pausada sin operación de reanudación disponible. Manda el [encargo actualizado de Sol](encargo-sol-6-1.md): nuevo chat/goal, C00/C01 conservadas, continuación C02/C04, gasto cero. La petición posterior sustituye la orden anterior de conservar el mismo hilo/goal.
+
+Las menciones a pausa, espera, activación o vuelta al chat original en el resto del documento describen los encargos anteriores; **no ordenan detener al nuevo coordinador ni reabrir configuración terminada**. El chat de preparación terminó y no edita en paralelo. El historial del goal antiguo queda preservado, sin declararlo completado.
 
 ## Vigente: gasto cero — 2026-10-23
 
@@ -26,7 +22,7 @@ actual cuenta 1.402 archivos/5,72 MiB; el artefacto final se verificará en C14/
 Nueva versión remota de preparación: `bdc6252b-2613-413e-8293-bc52605a8d74`.
 El panel muestra US$0,00 observado/proyectado; no es una factura final.
 [Contrato, evidencias y fuentes](../funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
-La goal general permanece pausada. La creación R2 descrita más abajo es histórica
+La goal antigua quedó pausada; el nuevo cierre está autorizado según la cabecera. La creación R2 descrita más abajo es histórica
 y no autoriza recrearlo. Se corrigió la afirmación imprecisa de «ningún plan de
 pago contratado» de la preparación inicial: R2 sí permitía facturación por uso.
 
@@ -62,7 +58,7 @@ Workers/Zero Trust conservan Free; la facturación por uso R2 se retiró como se
 indica arriba. No se tocaron recursos de otros proyectos. AUTH candidato y
 C02 parcial permanecen preservados, sin integrar. No hay credenciales en Git.
 
-**Siguiente acción, solo cuando el usuario reanude el chat original:** revisar
+**Siguiente acción del nuevo coordinador ya autorizado:** revisar
 AUTH candidato, implementar C04/C05 y reemplazar la entrada temporal por
 `worker/index.ts` con autorización previa a todas las rutas/activos. Conservar
 bindings, issuer/AUD y previews deshabilitados; ejecutar C15 sobre el producto
