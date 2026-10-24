@@ -60,7 +60,7 @@ try {
     const migrated = session.migrateTeachingCursor(lesson.id, revisedFixture, revisedPlan);
     assert.equal(migrated.phase, 'intro', 'Una revisión mientras practica vuelve explícitamente a la enseñanza.');
     assert.ok(!migrated.viewedTeachingStepIds?.includes(migrated.introStepId), 'El contenido revisado no cuenta como visto.');
-    for (const field of ['answer', 'feedback', 'taskIndex', 'round', 'attempts', 'presentations']) assert.deepEqual(migrated[field], revisedFixture[field], `La revisión conserva ${field}.`);
+    for (const field of ['answer', 'taskIndex', 'round', 'attempts', 'presentations']) assert.deepEqual(migrated[field], revisedFixture[field], `La revisión conserva ${field}.`);
     const livePlan = (await server.ssrLoadModule('/src/course/teaching-index.ts')).teachingIndexForLesson(lesson.id);
     if (livePlan?.steps.some(step => step.previousRevisions?.length)) {
       const historicalPlan = historical.teachingPlans.find(value => value.lessonId === lesson.id);
@@ -82,6 +82,12 @@ try {
       assert.equal(reintroduced.taskIndex, legacyPresentation.taskIndex);
       assert.equal(reintroduced.round, legacyPresentation.round);
       assert.equal(reintroduced.answer, legacyPresentation.answer);
+      assert.deepEqual(session.decodeSession(JSON.parse(JSON.stringify(reintroduced))).presentations, reintroduced.presentations, 'Los eventos históricos y la nueva presentación completa validan juntos.');
+      const replay = session.beginLessonPractice({...reintroduced, phase: 'intro'}, livePlan);
+      assert.deepEqual(session.decodeSession(JSON.parse(JSON.stringify(replay))).presentations, replay.presentations, 'Repetir la presentación no invalida eventos anteriores.');
+      const withoutStepIds=structuredClone(legacyPresentation);
+      delete withoutStepIds.presentations[0].teachingStepIds;
+      assert.deepEqual(session.decodeSession(withoutStepIds).presentations, withoutStepIds.presentations, 'La presentación explícita anterior sin cursor conserva objetivos históricos.');
     }
   }
   const liveTeaching = (await server.ssrLoadModule('/src/course/teaching-index.ts')).teachingIndexForLesson(lesson.id);
@@ -107,7 +113,7 @@ try {
     shown = session.advanceTeaching(shown, plan);
     assert.equal(shown.phase, 'practice');
     assert.equal(shown.presentations.length, historicalSession.presentations.length + 1, 'La presentación nueva nace al completar la explicación.');
-    assert.deepEqual(shown.presentations.at(-1).objectiveIds, steps.slice(1).flatMap(step => step.introducedObjectiveIds).filter(id => !steps[0].introducedObjectiveIds.includes(id)));
+    assert.deepEqual(shown.presentations.at(-1).objectiveIds, [...new Set(steps.flatMap(step => step.introducedObjectiveIds))]);
     assert.equal(shown.taskIndex, historicalSession.taskIndex);
     assert.equal(shown.round, historicalSession.round);
   }

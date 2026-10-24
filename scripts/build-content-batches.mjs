@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { versionTeachingPlans } from './lib/content-teaching-revisions.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
@@ -823,6 +824,7 @@ try {
   ]);
   const currentArtifact = await readJson('src/course/content-batches.generated.json');
   const projection = buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, coverPlan, schema, currentArtifact, textFiles, lexiconPool);
+  versionTeachingPlans(currentArtifact, projection.artifact);
   const nextOrder = orderTools.appendCatalogOrder(catalogOrder, {
     itemIds: [...catalog.items.map(item => item.id), ...projection.artifact.items.map(item => item.id)],
     objectiveIds: [...catalog.objectives.map(objective => objective.id), ...projection.artifact.objectives.map(objective => objective.id)],

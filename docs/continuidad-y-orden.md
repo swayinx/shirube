@@ -1,3 +1,5 @@
+2026-10-24 — C02 revisiones docentes (L, fuente integrada): historial por revisión y cobertura legacy congelada, dos regresiones red→green, typecheck/guardia focal pasan. Índice/decoder integrado pendientes de densidad y regeneración desde baseline. [Contrato](funcionalidades/ensenanza-y-aplicacion.md#c02--revisiones-docentes-e-historial-2026-10-24).
+
 2026-10-24 — C02 coherencia editorial (M): enlaces recíprocos en todas las bandas/T, 3 pruebas y chequeo integral sin violaciones; N3/T enlazado permanece parcial. Densidad/migración pendientes. [Contrato](funcionalidades/contenido-grafo-y-repasos.md#c02--coherencia-editorial-fn1t-2026-10-24).
 
 2026-10-23 — C02 anclaje/textos (L, integrado sin cerrar entrega): 1.253 decisiones mecánicas, aliases por objetivo compartido, prefijos 14.537 posiciones intactos, 通り→どおり con revisión y siete textos reparados; prepare/checks de tablas/textos y 70 pruebas/typecheck pasan. Densidad, coherencia global y cursor docente siguen pendientes. [Contrato/evidencia](funcionalidades/contenido-grafo-y-repasos.md#c02--resolución-alias-y-prefijos-2026-10-23).

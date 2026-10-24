@@ -48,7 +48,7 @@ const plans = new Map<string, Omit<TeachingPlanIndex, 'publicationReady'>>(
     });
     return [lessonId, {
       lessonId, steps, review,
-      ...(previousIntroducedObjectiveIndices?.length ? { previousIntroducedObjectiveIds: previousIntroducedObjectiveIndices.map(index => objectives[index]?.id).filter((id): id is string => !!id) } : {}),
+      ...(previousIntroducedObjectiveIndices !== undefined ? { previousIntroducedObjectiveIds: previousIntroducedObjectiveIndices.map(index => objectives[index]?.id).filter((id): id is string => !!id) } : {}),
       publicationIssues: publicationIssueIndices.map(index => {
       const value = data.publicationIssueStrings[index];
       if (typeof value !== 'string') throw new RangeError(`Unknown publication issue index for ${lessonId}`);

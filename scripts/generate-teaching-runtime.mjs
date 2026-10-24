@@ -111,7 +111,7 @@ try {
       if (index === undefined) throw new Error(`${plan.lessonId}: unknown previous objective ${objectiveId}`);
       return index;
     });
-    return previousIntroduced.length ? [lessonIndex, steps, reviewRecordIndex(plan.review), issues, previousIntroduced] : [lessonIndex, steps, reviewRecordIndex(plan.review), issues];
+    return plan.previousIntroducedObjectiveIds !== undefined ? [lessonIndex, steps, reviewRecordIndex(plan.review), issues, previousIntroduced] : [lessonIndex, steps, reviewRecordIndex(plan.review), issues];
   });
   const lessonIds = catalog.lessons.map(lesson => lesson.id);
   const activeItemIds = new Set(catalog.items.map(item => item.id));

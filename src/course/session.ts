@@ -169,9 +169,7 @@ export function beginLessonPractice(s:Session,verifiedPlan?:TeachingCursorPlan):
   if(teachingCursor&&plan&&plan.steps.some(step=>!teachingStepIds.includes(step.id)))return s;
   // Sin cursor se conserva el contrato anterior de introducción completa en una pantalla.
   const objectiveIds=teachingCursor&&plan?[...new Set(plan.steps.filter(step=>teachingStepIds.includes(step.id)).flatMap(step=>step.introducedObjectiveIds))]:lesson.introducedObjectiveIds;
-  const previouslyPresented=new Set((s.presentations??[]).filter(event=>event.lessonId===lesson.id).flatMap(event=>event.objectiveIds));
-  const newlyIntroduced=s.teachingRevisionPending?objectiveIds.filter(id=>!previouslyPresented.has(id)):objectiveIds;
-  const presentations=lesson.review?s.presentations??[]:[...(s.presentations??[]),...(s.teachingRevisionPending&&!newlyIntroduced.length?[]:[{id:crypto.randomUUID(),at:new Date().toISOString(),lessonId:lesson.id,objectiveIds:newlyIntroduced,source:'lesson-introduction' as const,...(teachingCursor?{teachingStepIds}: {})}])];
+  const presentations=lesson.review?s.presentations??[]:[...(s.presentations??[]),{id:crypto.randomUUID(),at:new Date().toISOString(),lessonId:lesson.id,objectiveIds:[...objectiveIds],source:'lesson-introduction' as const,...(teachingCursor?{teachingStepIds}: {})}];
   return {...s,started:true,phase:'practice',presentations,teachingRevisionPending:undefined};
 }
 export const normalise = (answer:string,kind:Task['kind']) => kind==='writing'?answer.normalize('NFKC').trim():answer.normalize('NFKC').trim().toLocaleLowerCase('es').replace(/\s+/gu,' ');
@@ -327,7 +325,9 @@ export function decodeSession(value: unknown): Session {
           !presentation.objectiveIds.every(id => typeof id === 'string' && objectiveById.has(id)) ||
           new Set(presentation.objectiveIds).size !== presentation.objectiveIds.length) throw new TypeError('Invalid demo state');
       const presentedLesson = lessonById.get(presentation.lessonId)!;
-      if (presentation.teachingStepIds === undefined && !presentation.objectiveIds.every(id => presentedLesson.introducedObjectiveIds.includes(id))) throw new TypeError('Invalid demo state');
+      const historicalPlan=teachingForLesson(presentedLesson.id);
+      const knownCoverage=new Set([...presentedLesson.introducedObjectiveIds,...(historicalPlan?.previousIntroducedObjectiveIds??[]),...(historicalPlan?.steps.flatMap(step=>(step.previousRevisions??[]).flatMap(revision=>revision.introducedObjectiveIds))??[])]);
+      if (presentation.teachingStepIds === undefined && !presentation.objectiveIds.every(id => knownCoverage.has(id))) throw new TypeError('Invalid demo state');
       if(presentation.teachingStepIds!==undefined) {
         const plan=teachingForLesson(presentedLesson.id);
         if(!plan||!Array.isArray(presentation.teachingStepIds)||presentation.teachingStepIds.length===0||new Set(presentation.teachingStepIds).size!==presentation.teachingStepIds.length||
@@ -335,10 +335,7 @@ export function decodeSession(value: unknown): Session {
         const historicalCoverage=new Map<string,string[]>();
         for(const step of plan.steps) for(const revision of step.previousRevisions??[]) historicalCoverage.set(revision.id,revision.introducedObjectiveIds);
         const covered=new Set(presentation.teachingStepIds.flatMap(id=>historicalCoverage.get(id)??plan.steps.find(step=>step.id===canonicalTeachingStepId(plan,id))?.introducedObjectiveIds??[]));
-        const priorLessonEvents=(s.presentations??[]).filter(event=>event.id!==presentation.id&&event.lessonId===presentation.lessonId);
-        const revisedReplay=priorLessonEvents.length>0&&presentation.teachingStepIds.some(id=>plan.steps.find(step=>step.id===canonicalTeachingStepId(plan,id))?.previousRevisions?.length);
-        const alreadyPresented=new Set(priorLessonEvents.flatMap(event=>event.objectiveIds));
-        const expected=revisedReplay?[...covered].filter(id=>!alreadyPresented.has(id)):[...covered];
+        const expected=[...covered];
         if(presentation.objectiveIds.length!==expected.length||!presentation.objectiveIds.every(id=>expected.includes(id)))throw new TypeError('Invalid teaching coverage');
       }
       presentationIds.add(presentation.id);
