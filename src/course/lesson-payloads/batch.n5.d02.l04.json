@@ -949,14 +949,15 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué dos objetos localiza el texto? Responde en japonés y usa el texto como evidencia.",
+      "prompt": "¿Qué dos objetos no están encima del escritorio y qué relación tiene cada uno con él? Responde en japonés y justifica con el texto.",
       "stimulus": "かばんはつくえのしたです。ほんはつくえのうえです。いすはつくえのまえです。",
+      "evidenceRevision": 2,
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "ほんはつくえのうえで、いすはつくえのまえです。",
+      "modelAnswer": "かばんはつくえのしたです。いすはつくえのまえです。",
       "selfCheckCriteria": [
-        "Responde con el dato pertinente: ほんはつくえのうえで、いすはつくえのまえです。",
-        "Incluye una información que aparece en el pasaje.",
-        "No añade datos que el pasaje no afirma."
+        "Nombra el bolso y la silla como los dos objetos que no están encima del escritorio.",
+        "Expresa la relación que el texto da para cada uno: el bolso está debajo y la silla delante del escritorio.",
+        "Usa datos del pasaje sin añadir una ubicación que no aparece."
       ],
       "textRef": "text.n5.d02.reading.01",
       "payloadLoading": "deferred"

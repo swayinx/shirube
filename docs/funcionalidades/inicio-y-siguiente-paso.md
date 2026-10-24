@@ -128,3 +128,11 @@ conservan copy del lote inicial; no se declara eliminada toda deuda de contenido
 Pendientes: currículo completo, selección parcial por tarea, programación de
 memoria, revisiones de contenido/medios, IME físico,
 otros navegadores y dispositivos. Un build correcto no cierra esos trabajos.
+
+## C03 — utilidad y frecuencia (2026-10-24)
+
+La selección deja de usar `coverTone` como prioridad pedagógica. `selection-priority.ts` consume tareas/objetivos: ofrece aplicación escrita o receptiva disponible tras recuperar sus bases; luego desempata por nivel editorial, proporción de formas comunes documentadas, mediana NF disponible y orden estable de ruta. Un nivel es desempate, no una puerta artificial. `selection-policy.json` posee dimensiones y textos de explicación.
+
+`lesson-frequency.mjs` indexa una vez el pool congelado por forma/lectura/JMdict y el generador proyecta `Lesson.selectionFrequency`. No se copia el pool al cliente ni se infiere frecuencia desde la lista JLPT. Se deduplican parejas y se excluye apoyo del conjunto principal. Un dato ausente es desconocido; no es «raro». Cambiar prioridad requiere editar política o fuente responsable y regenerar, sin excepciones por palabra. Consultar/recomendar no añade intentos.
+
+Seis pruebas focales pasan. Al integrar se corrigieron dos expectativas erróneas del candidato: la mediana de NF12/NF20 es 16; 橋 y 箸 son grafías distintas, no candidatos ambiguos de una misma pareja. Se conservaron esos datos y se añadió un caso realmente ambiguo con dos IDs para la misma forma/lectura. No se alteraron muestras curriculares para buscar verde. Evidencia: `output/verification/c03-20261024/{selection-tests.log,frequency-metadata-test.log}`. C03 y aceptación global continúan abiertas.

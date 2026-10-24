@@ -1,8 +1,31 @@
 {
-  "id": "shirube-curriculum-observed-v1",
+  "id": "shirube-available-use-and-documented-frequency-v2",
   "access": "preview",
   "maxSuggestions": 3,
   "maxPreviewItems": 5,
-  "preferredNextStepUnitTones": ["application"],
-  "preferredNextStepRequiresIndependentRecall": true
+  "preferredNextStepRequiresIndependentRecall": true,
+  "preferredObjectiveDimensions": [
+    "written-form-production",
+    "written-structure-retrieval",
+    "inferential-comprehension",
+    "register-production",
+    "listening-comprehension"
+  ],
+  "levelTieBreakOrder": [
+    "F",
+    "N5",
+    "N4",
+    "N3",
+    "N2",
+    "N1"
+  ],
+  "priorityOrder": [
+    "available-application",
+    "editorial-level-tie-break",
+    "documented-common-ratio",
+    "documented-news-rank",
+    "stable-route-order"
+  ],
+  "applicationReason": "Aplicación disponible con las bases que ya recuperaste.",
+  "frequencySource": "JMdict priority tags; absence is unknown, not rare"
 }

@@ -14,6 +14,7 @@ type CatalogIndex = {
   prerequisiteTemplates: number[][];
   taskTemplates: number[][];
   globalReviewExcludedObjectiveIndices: number[];
+  globalReviewObjectiveOrder?: number[];
   items: unknown[][];
   objectives: unknown[][];
   lessons: unknown[][];
@@ -194,6 +195,14 @@ if (!Array.isArray(excludedGlobalReviewObjectives) || excludedGlobalReviewObject
 const excludedGlobalReviewObjectiveIndices = new Set(excludedGlobalReviewObjectives);
 const generatedGlobalReview = buildUnitReviews([], curricularLessons, objectives.filter((_, index) => !excludedGlobalReviewObjectiveIndices.has(index)), items).at(-1);
 if (!generatedGlobalReview?.reviewBank) throw new RangeError('Generated global review bank is missing.');
+if(catalog.globalReviewObjectiveOrder!==undefined) {
+  const order=catalog.globalReviewObjectiveOrder;
+  const byObjective=new Map(generatedGlobalReview.tasks.map(task=>[task.objectiveId,task]));
+  if(!Array.isArray(order)||order.length!==byObjective.size||new Set(order).size!==order.length||order.some(index=>!Number.isInteger(index)||!byObjective.has(objectiveIds[index])))throw new RangeError('Invalid explicit global review objective order.');
+  generatedGlobalReview.tasks=order.map(index=>byObjective.get(objectiveIds[index])!);
+  generatedGlobalReview.items=[...new Set(generatedGlobalReview.tasks.map(task=>task.itemId))].map(id=>itemById.get(id)!);
+}
+
 const unitReviewById = new Map(generatedUnitReviews.filter(lesson => lesson.reviewForUnitId).map(lesson => [lesson.id, lesson]));
 const completedLessons = lessonSlots.map((lesson, index) => {
   if (lesson) return lesson;

@@ -858,12 +858,13 @@
       },
       "prompt": "¿Qué hay cerca de la ventana? Responde en japonés y usa el texto como evidencia.",
       "stimulus": "へやのそとはにわです。まどのちかくにいすがあります。たなにはほんがあります。",
+      "evidenceRevision": 2,
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "へやのそとはにわです。",
+      "modelAnswer": "まどのちかくにいすがあります。",
       "selfCheckCriteria": [
-        "Responde con el dato pertinente: へやのそとはにわです。",
-        "Incluye una información que aparece en el pasaje.",
-        "No añade datos que el pasaje no afirma."
+        "Responde a qué hay cerca de la ventana: まどのちかくにいすがあります。",
+        "Conserva la relación entre la ventana y la silla que afirma el pasaje.",
+        "No sustituye la respuesta por la ubicación del jardín ni añade datos no afirmados."
       ],
       "textRef": "text.n5.d02.reading.02",
       "payloadLoading": "deferred"
@@ -879,14 +880,15 @@
         "system": "free-text",
         "input": "keyboard"
       },
-      "prompt": "¿Qué permite ubicar el libro? Responde en japonés y usa el texto como evidencia.",
+      "prompt": "¿Dónde está el libro según el texto? Responde en japonés y usa el pasaje como evidencia.",
       "stimulus": "へやのそとはにわです。まどのちかくにいすがあります。たなにはほんがあります。",
+      "evidenceRevision": 2,
       "rubricRef": "rubric.inferential-reading.v1",
-      "modelAnswer": "まどのちかくにいすがあり、たなにほんがあります。",
+      "modelAnswer": "たなにはほんがあります。",
       "selfCheckCriteria": [
-        "Responde con el dato pertinente: まどのちかくにいすがあり、たなにほんがあります。",
-        "Incluye una información que aparece en el pasaje.",
-        "No añade datos que el pasaje no afirma."
+        "Indica que el libro está en la estantería: たなにはほんがあります。",
+        "Responde por la ubicación del libro y no por la silla junto a la ventana.",
+        "Usa datos del pasaje sin añadir una ubicación que no aparece."
       ],
       "textRef": "text.n5.d02.reading.02",
       "payloadLoading": "deferred"

@@ -6,6 +6,7 @@ relicencian por estar incluidos en este repositorio.
 
 | Recurso | Avisos y fuente responsable |
 |---|---|
+| ts-fsrs 5.4.2 / FSRS-6 | Open Spaced Repetition; [licencia MIT conservada](public/licenses/ts-fsrs-MIT.txt), [fuente fijada](https://github.com/open-spaced-repetition/ts-fsrs/tree/v5.4.2). Parámetros/versiones en `src/course/memory-policy.json`. |
 | Tabler Core | [Licencia MIT conservada](prototipo-ui/vendor/tabler-LICENSE.txt) y [procedencia](prototipo-ui/assets/procedencia.json). |
 | Open Doodles | Obras de Pablo Stanley bajo CC0; originales, enlaces y hashes en [procedencia de ilustraciones](prototipo-ui/assets/procedencia.json). |
 | KanjiVG, OpenMoji y recursos de Wikimedia Commons | Autor, licencia específica, URL original y modificaciones por ID en [catálogo de procedencia](prototipo-ui/assets/sources/provenance.json). Incluye obras CC BY-SA; se conservan sus obligaciones de atribución y licencia. |

@@ -16,7 +16,7 @@ export type LessonPayload = {
 export type LessonPayloadIndex = {
   schema: 1;
   lessonIds: string[];
-  payloads: Record<string, { path: string; sha256: string }>;
+  payloads: Record<string, { path: string; sha256: string; loadStrategy?: 'unit-by-objective' }>;
 };
 
 /** Convierte una referencia ausente en fallo explícito para consumidores de UI. */
@@ -26,7 +26,7 @@ export function requireLessonPayload(payload: LessonPayload | undefined, lessonI
 }
 
 const payloadIndex = generatedIndex as LessonPayloadIndex;
-const modules = import.meta.glob<{ default: LessonPayload }>(['./lesson-payloads/*.json', '!./lesson-payloads/index.json']);
+const modules = import.meta.glob<{ default: LessonPayload }>(['./lesson-payloads/*.json', '!./lesson-payloads/index.json', '!./lesson-payloads/catalog-index.json', '!./lesson-payloads/unit-requirements.json', '!./lesson-payloads/review.all-introduced.json']);
 const loaded = new Map<string, Promise<LessonPayload>>();
 
 /** Load and verify only the selected lesson; metadata and catalog order stay eager. */
@@ -35,6 +35,7 @@ export function loadLessonPayload(lessonId: string): Promise<LessonPayload | und
   if (cached) return cached;
   const entry = payloadIndex.payloads[lessonId];
   if (!entry) return Promise.resolve(undefined);
+  if(entry.loadStrategy==='unit-by-objective')return Promise.reject(new RangeError('Mixed reviews load the selected objective unit payload.'));
   const pending = (async () => {
     const load = modules[entry.path];
     if (!load) throw new RangeError(`Missing lesson payload module: ${lessonId}`);

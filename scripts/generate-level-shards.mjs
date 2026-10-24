@@ -100,6 +100,7 @@ const manifest = {
     prerequisiteTemplates: catalog.prerequisiteTemplates,
     taskTemplates: catalog.taskTemplates,
     globalReviewExcludedObjectiveIndices: catalog.globalReviewExcludedObjectiveIndices,
+    ...(catalog.globalReviewObjectiveOrder?{globalReviewObjectiveOrder:catalog.globalReviewObjectiveOrder}:{}),
     itemIds,
     objectiveIds,
     lessonIds,
