@@ -53,8 +53,9 @@ try {
   assert.equal(resumed.introStepId, before.introStepId);
   assert.deepEqual(resumed.viewedTeachingStepIds, before.viewedTeachingStepIds);
   assert.deepEqual(resumed.attempts, before.attempts, 'La reanudación de Session real conserva los eventos append-only.');
-  const revisedFixture = { ...before, phase: 'practice', introStepId: changed.find(value => value.plan.lessonId === lesson.id)?.step.previousRevisions[0].id,
-    viewedTeachingStepIds: changed.filter(value => value.plan.lessonId === lesson.id).flatMap(value => value.step.previousRevisions.map(revision => revision.id)) };
+  const previousPlan = historical.teachingPlans.find(value => value.lessonId === lesson.id);
+  const revisedFixture = { ...before, phase: 'practice', introStepId: previousPlan.steps.at(-1).id,
+    viewedTeachingStepIds: previousPlan.steps.map(step=>step.id) };
   const revisedPlan = expanded.teachingPlans.find(value => value.lessonId === lesson.id);
   if (revisedPlan) {
     const migrated = session.migrateTeachingCursor(lesson.id, revisedFixture, revisedPlan);
@@ -62,7 +63,8 @@ try {
     assert.ok(!migrated.viewedTeachingStepIds?.includes(migrated.introStepId), 'El contenido revisado no cuenta como visto.');
     for (const field of ['answer', 'taskIndex', 'round', 'attempts', 'presentations']) assert.deepEqual(migrated[field], revisedFixture[field], `La revisión conserva ${field}.`);
     const livePlan = (await server.ssrLoadModule('/src/course/teaching-index.ts')).teachingIndexForLesson(lesson.id);
-    if (livePlan?.steps.some(step => step.previousRevisions?.length)) {
+    assert.ok(livePlan?.steps.some(step => step.previousRevisions?.length), 'La prueba requiere el índice histórico regenerado, sin omitir el decoder real.');
+    {
       const historicalPlan = historical.teachingPlans.find(value => value.lessonId === lesson.id);
       const oldStepIds = historicalPlan.steps.map(step => step.id);
       const legacyPresentation = { ...session.freshSession(), started: true, lessonIndex: (await server.ssrLoadModule('/src/course/catalog-runtime.ts')).lessonIndexById.get(lesson.id), phase: 'practice',

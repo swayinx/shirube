@@ -1,3 +1,5 @@
+2026-10-24 — C02 cerrada en contratos y muestras (L): densidad obligatoria, modelos previos sin mover bancos, alias/revisiones/denominadores, rutas de audio compartidas y baseline histórico intacto con transiciones exactas. 91 pruebas, build UI, decoder y 432/81/20.922 pasan; Chromium confirma borrador e historial. Semántica/contenido/medios completos siguen C07–C13; escala C03. [Contrato/evidencia](funcionalidades/contenido-grafo-y-repasos.md#c02--densidad-y-revisiones-2026-10-24).
+
 2026-10-24 — C02 revisiones docentes (L, fuente integrada): historial por revisión y cobertura legacy congelada, dos regresiones red→green, typecheck/guardia focal pasan. Índice/decoder integrado pendientes de densidad y regeneración desde baseline. [Contrato](funcionalidades/ensenanza-y-aplicacion.md#c02--revisiones-docentes-e-historial-2026-10-24).
 
 2026-10-24 — C02 coherencia editorial (M): enlaces recíprocos en todas las bandas/T, 3 pruebas y chequeo integral sin violaciones; N3/T enlazado permanece parcial. Densidad/migración pendientes. [Contrato](funcionalidades/contenido-grafo-y-repasos.md#c02--coherencia-editorial-fn1t-2026-10-24).

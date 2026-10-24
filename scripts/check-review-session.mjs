@@ -1,9 +1,15 @@
 import assert from 'node:assert/strict';
+import { assertHistoricalContent, contentRevisionKey } from './lib/session-content-revisions.mjs';
 import {createHash} from 'node:crypto';
 import {readFileSync} from 'node:fs';
 import {createTemporarySsrServer} from './lib/teaching-source-server.mjs';
 const root=process.cwd();
 const baseline=JSON.parse(readFileSync(new URL('./fixtures/session-v1-order-baseline.json',import.meta.url),'utf8'));
+const revisions=JSON.parse(readFileSync(new URL('./fixtures/session-v1-content-revisions.json',import.meta.url),'utf8'));
+assert.equal(revisions.schema,'shirube.session-content-revisions.v1');
+assert.equal(revisions.baselineCommit,baseline.source.commit);
+assert.equal(new Set(revisions.changes.map(change=>contentRevisionKey(change.kind,change.id,change.lessonId))).size,revisions.changes.length);
+const consumedRevisions=new Set();
 const order=JSON.parse(readFileSync(new URL('../src/course/catalog-order.json',import.meta.url),'utf8'));
 const digest=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex');
 assert.equal(baseline.catalog.lessonIds.length,432);
@@ -29,16 +35,17 @@ try {
   const itemById=new Map(catalog.items.map(value=>[value.id,value]));
   const objectiveById=new Map(catalog.objectives.map(value=>[value.id,value]));
   const lessonById=new Map(catalog.lessons.map(value=>[value.id,value]));
-  for(const [id,hash] of Object.entries(baseline.hashes.itemsById))assert.equal(digest(itemById.get(id)),hash,`ítem histórico alterado: ${id}`);
-  for(const [id,hash] of Object.entries(baseline.hashes.objectivesById))assert.equal(digest(objectiveById.get(id)),hash,`objetivo histórico alterado: ${id}`);
+  for(const [id,hash] of Object.entries(baseline.hashes.itemsById))assertHistoricalContent({kind:'item',id,baselineHash:hash,current:itemById.get(id),changes:revisions.changes,consumed:consumedRevisions});
+  for(const [id,hash] of Object.entries(baseline.hashes.objectivesById))assertHistoricalContent({kind:'objective',id,baselineHash:hash,current:objectiveById.get(id),changes:revisions.changes,consumed:consumedRevisions});
   const currentTasks=new Map();
   for(const lesson of catalog.lessons)for(const task of lesson.tasks)currentTasks.set(`${lesson.id}\t${task.id}`,task);
   for(const [lessonId,records] of Object.entries(baseline.hashes.tasksByLesson)){
     const lesson=lessonById.get(lessonId);
     assert.ok(lesson,`lección histórica ausente: ${lessonId}`);
     assert.deepEqual(lesson.tasks.slice(0,records.length).map(task=>task.id),records.map(([id])=>id),`tareas Session v1 reordenadas: ${lessonId}`);
-    for(const [id,hash] of records)assert.equal(digest(currentTasks.get(`${lessonId}\t${id}`)),hash,`tarea histórica alterada: ${lessonId}/${id}`);
+    for(const [id,hash] of records)assertHistoricalContent({kind:'task',id,lessonId,baselineHash:hash,current:currentTasks.get(`${lessonId}\t${id}`),changes:revisions.changes,consumed:consumedRevisions});
   }
+  assert.equal(consumedRevisions.size,revisions.changes.length,'Todas las revisiones deben corresponder a cambios exactos del baseline, sin excepciones vacías.');
   const currentBanks=catalog.lessons.filter(lesson=>lesson.review).map(lesson=>lesson.id);
   assert.deepEqual(currentBanks.slice(0,baseline.catalog.reviewBankIds.length),baseline.catalog.reviewBankIds,'Los 81 bancos previos conservan su prefijo.');
   for(const bank of baseline.reviewBanks){

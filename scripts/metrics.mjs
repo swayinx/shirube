@@ -3,7 +3,7 @@ import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
-import { buildAudioModelInventory } from './lib/audio-model-inventory.mjs';
+import { audioModelCategories, buildAudioModelInventory } from './lib/audio-model-inventory.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const levels = ['F', 'N5', 'N4', 'N3', 'N2', 'N1'];
@@ -46,7 +46,7 @@ function metricKey(form, reading) {
 
 async function initialGzipBytes() {
   let manifest;
-  try { manifest = await readJson('dist/.vite/manifest.json'); }
+  try { manifest = await readJson('dist/ui/.vite/manifest.json'); }
   catch (error) { if (error.code === 'ENOENT') return undefined; throw error; }
   const files = new Set();
   const visit = key => {
@@ -58,7 +58,7 @@ async function initialGzipBytes() {
   };
   for (const [key, entry] of Object.entries(manifest)) if (entry.isEntry) visit(key);
   let total = 0;
-  for (const file of files) total += gzipSync(await readFile(path.join(root, 'dist', file))).byteLength;
+  for (const file of files) total += gzipSync(await readFile(path.join(root, 'dist/ui', file))).byteLength;
   return total;
 }
 
@@ -172,8 +172,19 @@ async function main() {
     const table = await readJson(file);
     textTables.push({ ...table, sourcePath: file });
   }
+  const tableItemIds=new Set([...lexiconTables.flatMap(table=>table.entries.map(entry=>entry.id)),...grammarTables.flatMap(table=>table.patterns.map(pattern=>pattern.id))]);
+  const teachingModelsById=new Map();
+  for(const payload of payloads) for(const step of payload.teachingPlan?.steps??[]) for(const id of step.itemIds) {
+    if(tableItemIds.has(id)||teachingModelsById.has(id))continue;
+    const item=payload.items.find(item=>item.id===id);
+    if(!item)throw new Error(`${payload.lessonId}: falta el modelo ${id}.`);
+    const modelMedia=(mediaCatalog.resources??[]).filter(media=>media.kind==='audio'&&media.itemIds?.includes(id)&&media.uses?.includes('teaching-audio'));
+    const exact=modelMedia.filter(media=>[item.form,item.reading].map(clean).includes(clean(media.transcript)));
+    const selected=exact.find(media=>media.status==='available'&&audioFileExists(media))??exact[0];
+    teachingModelsById.set(id,{id,category:id.startsWith('word.')?'lemmas':'foundations',level:itemLevelById.get(id)??'F',source:`src/course/${payloadIndex.payloads[payload.lessonId].path.replace(/^\.\//,'')}`,form:item.form,reading:item.reading,audioRef:selected?.id});
+  }
   const audioModelInventory = buildAudioModelInventory({
-    lexiconTables, grammarTables, textTables, mediaResources: mediaCatalog.resources ?? [],
+    lexiconTables, grammarTables, textTables, teachingModels:[...teachingModelsById.values()], mediaResources: mediaCatalog.resources ?? [],
     existingFiles: new Set((mediaCatalog.resources ?? []).filter(media => media.kind === 'audio' && media.status === 'available' && audioFileExists(media)).map(media => media.file)),
   });
   const audioByLevel = new Map(levels.map(level => [level, { available: 0, planned: 0, plannedWithReason: 0, missing: 0 }]));
@@ -287,7 +298,7 @@ async function main() {
     return [`IDs editoriales por disposición · ${source}`, dispositionNames.map(name => `${name} ${counts.get(name)}`).join(' · ')];
   });
   dispositionRows.push(['IDs editoriales por disposición · Total', dispositionNames.map(name => `${name} ${dispositionTotals.get(name)}`).join(' · ')]);
-  const audioTypeLabel = { lemmas: 'lemas', examples: 'ejemplos', texts: 'texts' };
+  const audioTypeLabel = { foundations: 'otros modelos heredados', lemmas: 'lemas', examples: 'ejemplos', texts: 'texts' };
   const audioCoverageRows = audioTypes.map(type => [
     `Refs de audio ${audioTypeLabel[type]} por nivel (disponible / planned con motivo / total)`,
     levels.map(level => {
@@ -296,7 +307,7 @@ async function main() {
       return `${level} ${count.available}/${count.plannedWithReason}/${count.total} · ${pct(count.available + count.plannedWithReason, count.total)} contabilizado${missing}`;
     }).join(' · '),
   ]);
-  const inventoryRows = ['lemmas', 'examples', 'texts'].map(category => [
+  const inventoryRows = audioModelCategories.map(category => [
     `Modelos de audio esperados ${audioTypeLabel[category]} por nivel (expected / available / planned / missing-reference / missing-asset)`,
     levels.map(level => {
       const count = audioModelInventory.summary[category][level];
@@ -329,7 +340,7 @@ async function main() {
     ...inventoryRows,
     ['Portadas asignadas / total', `${assignedCovers}/${coverPlan.covers.length} (${coverPlan.covers.length ? (100 * assignedCovers / coverPlan.covers.length).toFixed(1) : 'n/a'}%)`],
     ['Léxico/gramática revisados por persona', pct(reviewed, reviewedSubjects.length)],
-    ['Entrada inicial gzip', initialBytes === undefined ? 'no medida (falta dist/.vite/manifest.json)' : `${initialBytes} bytes`],
+    ['Entrada inicial gzip', initialBytes === undefined ? 'no medida (falta dist/ui/.vite/manifest.json)' : `${initialBytes} bytes`],
     ...dispositionRows,
   ];
   console.log(['| Métrica | Valor |', '|---|---:|', ...rows.map(([name, value]) => `| ${name} | ${value} |`)].join('\n'));

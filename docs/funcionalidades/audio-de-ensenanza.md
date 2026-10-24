@@ -188,3 +188,13 @@ planned sin archivo/hash/producción; ningún medio disponible ni archivo cambi�
 Fuente y evidencia: `text-runtime-contract.mjs`, `check-audio-selection.mjs`,
 `output/verification/c02-pool-20261023/audio-selector.log` y
 `output/verification/c02-rounds-20261023/text-source-repairs.json`.
+
+## C02 — modelos esperados y referencias ausentes (2026-10-24)
+
+`scripts/lib/audio-model-inventory.mjs` enumera modelos por ID desde tablas léxicas, ejemplos japoneses y turnos/cuerpos de textos, además de modelos heredados realmente declarados en pasos docentes. Los alias comparten modelo canónico; sus ejemplos contextuales siguen separados. Los candidatos de diccionario no son enseñanza. Las referencias descriptivas de patrones se inventarían aparte. Lecturas `kind=reading` conservan una exención explícita del audio del cuerpo conforme a su contrato; no se convierten en escucha evaluada.
+
+`metrics.mjs` añade fundamentos, lemas, ejemplos y textos por nivel: esperado, archivo disponible, planned, referencia ausente y activo ausente. Para los modelos heredados usa la relación explícita `itemIds` del catálogo de audio, transcripción exacta y uso de enseñanza; no busca coincidencias aproximadas. Los slots sin `audioRef` permanecen en el denominador. `planned` no es disponible. Archivos existentes no prueban pronunciación ni semántica; el checker de medios conserva hash/licencia/procedencia como control separado.
+
+`node scripts/metrics.mjs --audio-inventory-output <ruta>` emite el inventario detallado para completar C07–C13. Por defecto no escribe. Para ampliar, editar las tablas/modelos dueños y recursos, regenerar y volver a emitir; no reducir el denominador a referencias ya registradas. Las sesiones no cambian. Cuatro pruebas focales cubren ausencia de ref/archivo, planned, turnos, candidatos y alias a un modelo heredado. Evidencia integrada en `output/verification/c02-integrated-20261024/{audio-inventory.json,audio-inventory-test.log,metrics.log}`; los huecos se conservan y no acreditan A03 completo.
+
+Se corrigió una divergencia de ruta observada durante C02: el componente de enseñanza solo resolvía los originales empaquetados y ocultaba los OGG disponibles de `public/course-audio/`. `prototipo-ui/course-audio-url.ts` resuelve ambas rutas y lo consumen enseñanza y escucha. La nota distingue voz sintética y grabación, conservando créditos/licencia. Test focal exit 0; Chromium reprodujo de principio a fin el modelo estático de `word.ao`, con duración y rango `played` registrados en `output/verification/c02-model-audio-browser-20261024/browser.json`. No se sintetizó ni cambió ningún archivo; Access remoto se verifica en C15.

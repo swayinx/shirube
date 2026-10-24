@@ -122,9 +122,9 @@ export function migrateTeachingCursor<T extends TeachingCursor>(lessonId:string,
   const hasTeachingCursor=cursor.introStepId!==undefined||cursor.viewedTeachingStepIds!==undefined;
   const firstPending=hasTeachingCursor?plan.steps.find(step=>!viewedTeachingStepIds?.includes(step.id)):undefined;
   const phase = revised && cursor.phase === 'practice' ? 'intro' : cursor.phase;
-  const nextIntro = revised?.id ?? (phase==='intro' && firstPending ? firstPending.id : introStepId);
+  const nextIntro = phase==='intro' && firstPending ? firstPending.id : introStepId;
   const teachingRevisionPending = revised ? true : cursor.teachingRevisionPending;
-  return sameIntro&&sameViewed&&phase===cursor.phase&&nextIntro===introStepId&&teachingRevisionPending===cursor.teachingRevisionPending?cursor:{...cursor,introStepId:nextIntro,viewedTeachingStepIds,teachingRevisionPending,...(phase?{phase}: {}),...(revised?{feedback:null,helpUsed:false,correctionUsed:false}: {})} as T;
+  return sameIntro&&sameViewed&&phase===cursor.phase&&nextIntro===introStepId&&teachingRevisionPending===cursor.teachingRevisionPending?cursor:{...cursor,introStepId:nextIntro,viewedTeachingStepIds,...(teachingRevisionPending?{teachingRevisionPending}:{}),...(phase?{phase}: {}),...(revised?{feedback:null,helpUsed:false,correctionUsed:false}: {})} as T;
 }
 /** Cambia de actividad sin borrar su borrador. Los intentos/eventos siguen siendo globales e inmutables. */
 export function openLesson(s:Session,lessonId:string,options:{taskIndex?:number;reviewTaskIds?:string[]}={}):Session {
@@ -170,7 +170,9 @@ export function beginLessonPractice(s:Session,verifiedPlan?:TeachingCursorPlan):
   // Sin cursor se conserva el contrato anterior de introducción completa en una pantalla.
   const objectiveIds=teachingCursor&&plan?[...new Set(plan.steps.filter(step=>teachingStepIds.includes(step.id)).flatMap(step=>step.introducedObjectiveIds))]:lesson.introducedObjectiveIds;
   const presentations=lesson.review?s.presentations??[]:[...(s.presentations??[]),{id:crypto.randomUUID(),at:new Date().toISOString(),lessonId:lesson.id,objectiveIds:[...objectiveIds],source:'lesson-introduction' as const,...(teachingCursor?{teachingStepIds}: {})}];
-  return {...s,started:true,phase:'practice',presentations,teachingRevisionPending:undefined};
+  const next={...s,started:true,phase:'practice' as const,presentations};
+  delete next.teachingRevisionPending;
+  return next;
 }
 export const normalise = (answer:string,kind:Task['kind']) => kind==='writing'?answer.normalize('NFKC').trim():answer.normalize('NFKC').trim().toLocaleLowerCase('es').replace(/\s+/gu,' ');
 export const expectedAnswer = (item:Item,kind:Task['kind'],task?:Task) => kind==='reading'?item.reading:kind==='meaning'?item.meaning??'':kind==='short-answer'?task?.acceptedAnswers?.[0]??'':item.form;

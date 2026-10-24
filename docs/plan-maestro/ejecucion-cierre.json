@@ -136,7 +136,7 @@
         "C00",
         "C01"
       ],
-      "status": "in_progress",
+      "status": "done",
       "owner": "Sol 6.1",
       "ownership": "Esquemas, generación, evaluación, densidad y evidencia",
       "acceptanceIds": [
@@ -157,7 +157,8 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-density-r1-20261023",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-density-r2-20261023",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-teaching-revision-r1-20261023",
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-teaching-revision-r2-20261023"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-teaching-revision-r2-20261023",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c02-audio-denominator-20261024"
       ],
       "commits": [
         "e52d1b1",
@@ -174,7 +175,9 @@
         "7da6172",
         "15265ec",
         "ca4af6f",
-        "179e9fe"
+        "179e9fe",
+        "5efaeb9",
+        "52e1473"
       ],
       "evidence": [
         "output/verification/c02-playback-20261023/browser.json",
@@ -186,7 +189,9 @@
         "output/verification/c02-pool-20261023/validate-integrated.log",
         "output/verification/c02-pool-20261023/check-texts-integrated.log",
         "output/verification/c02-pool-20261023/prepare-integrated.log",
-        "output/verification/c02-pool-20261023/check-global-integrated.log"
+        "output/verification/c02-pool-20261023/check-global-integrated.log",
+        "output/verification/c02-integrated-20261024/",
+        "output/verification/c02-teaching-browser-20261024/browser.json"
       ],
       "blocker": null,
       "familyProgress": [
@@ -215,10 +220,6 @@
           "evidence": "output/verification/c01-focal-indexed-root.json"
         },
         {
-          "id": "AU03a-H05/H06/H07/H01/H08,AU03b-H01/H05/H06",
-          "status": "pending_or_requires_focal_recheck"
-        },
-        {
           "id": "D14-rounds",
           "status": "verified",
           "evidence": "output/verification/c02-rounds-20261023/browser.json"
@@ -228,13 +229,41 @@
           "status": "verified_current_catalog",
           "evidence": "output/verification/c02-pool-20261023/check-global-integrated.log",
           "limits": "Sin producción N2/N1; no demuestra semántica ni cobertura completa."
+        },
+        {
+          "id": "AU03a-H01/H08",
+          "status": "verified_contract_and_current_sample",
+          "scope": "Coherencia editorial F–N1/T y modelos esperados frente a refs ausentes; producción incompleta visible.",
+          "evidence": "output/verification/c02-integrated-20261024/"
+        },
+        {
+          "id": "AU03a-H05",
+          "status": "verified_contract_and_current_sample",
+          "scope": "Resolución JMdict/alias por sentido/dimensión, decisiones mecánicas explícitas sin aprobación semántica automática; revisión de fuentes por nivel sigue en C07–C12.",
+          "evidence": "output/verification/c02-integrated-20261024/"
+        },
+        {
+          "id": "AU03a-H06",
+          "status": "verified_contract_and_current_sample",
+          "scope": "Densidad obligatoria D14 y enseñanza anterior al banco, tareas/prefijos conservados.",
+          "evidence": "output/verification/c02-integrated-20261024/"
+        },
+        {
+          "id": "AU03b-H01/H05/H06",
+          "status": "verified_contract_and_current_sample",
+          "scope": "Proveedores docentes reales, voces planned y selectores CLI comprobados.",
+          "evidence": "output/verification/c02-integrated-20261024/"
+        },
+        {
+          "id": "A1-R2-compatibility",
+          "status": "verified_contract_and_current_sample",
+          "scope": "Baseline intacto, 432 posiciones/81 bancos/20922 tareas y cursores legacy; 34 transiciones exactas versionadas, guardias negativas y 20k.",
+          "evidence": "output/verification/c02-integrated-20261024/"
         }
       ],
       "teachingRevisionBaselineCommit": "29d8fad",
-      "remainingFamilies": [
-        "densidad de fuentes D14",
-        "revisión de modelos y migración de cursor docente"
-      ]
+      "remainingFamilies": [],
+      "completionScope": "Contratos compartidos, guardias y muestras end-to-end. No aprueba toda la semántica curricular ni satisface A01/A03 globales: reparación/producción C07–C13 y aceptación C14 siguen pendientes."
     },
     {
       "id": "C03",
@@ -946,8 +975,9 @@
         "serviceTier": "default"
       },
       "baseCommit": "179e9fe",
-      "status": "running",
-      "owner": "Luna: densidad/fuentes/generador (C02)"
+      "status": "completed_integrated_with_followup",
+      "owner": "Luna: densidad/fuentes/generador (C02)",
+      "integratedCommit": "5efaeb9"
     },
     {
       "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-memory-map-20261024",
@@ -1018,6 +1048,20 @@
       "commit": "de122911d90d51b697a3a969f7e126313cb0eb54",
       "integratedCommit": "15265ec",
       "limits": "C02 abierta; integración/derivados y pruebas finales por Sol."
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c02-audio-denominator-20261024",
+      "deliverable": "C02",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "5efaeb9",
+      "owner": "Luna: helper inventario/metrics/tests",
+      "status": "completed_integrated_with_followup",
+      "integratedCommit": "52e1473"
     }
   ],
   "executionPause": {

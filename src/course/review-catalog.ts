@@ -42,6 +42,7 @@ export function buildUnitReviews(
         ...(declaredTask?.prompt ? { prompt: declaredTask.prompt } : {}),
         ...(declaredTask?.stimulus ? { stimulus: declaredTask.stimulus } : {}),
         ...(declaredTask?.kind === 'short-answer' ? { acceptedAnswers: declaredTask.acceptedAnswers } : {}),
+        ...(declaredTask?.evidenceRevision !== undefined ? { evidenceRevision: declaredTask.evidenceRevision } : {}),
         ...(declaredTask?.payloadLoading === 'deferred' ? { payloadLoading: 'deferred' as const } : {}),
       } satisfies Task,
     };

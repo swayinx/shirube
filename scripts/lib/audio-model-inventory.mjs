@@ -1,3 +1,4 @@
+export const audioModelCategories = ['foundations', 'lemmas', 'examples', 'texts'];
 const clean = value => typeof value === 'string' ? value.normalize('NFC').trim() : '';
 const levels = new Set(['F', 'N5', 'N4', 'N3', 'N2', 'N1']);
 
@@ -25,10 +26,11 @@ function classify(audioRef, mediaById, existingFiles) {
 }
 
 /** Enumerates expected teaching audio slots from authored tables; no filesystem access. */
-export function buildAudioModelInventory({ lexiconTables = [], grammarTables = [], textTables = [], mediaResources = [], existingFiles = new Set() }) {
+export function buildAudioModelInventory({ lexiconTables = [], grammarTables = [], textTables = [], teachingModels = [], mediaResources = [], existingFiles = new Set() }) {
   const mediaById = new Map(mediaResources.map(media => [media.id, media]));
   const lexiconEntries = lexiconTables.flatMap(table => (table.entries ?? []).map(entry => ({ entry, level: table.level, domainId: table.domainId, sourcePath: table.sourcePath })));
   const canonicalById = new Map(lexiconEntries.filter(({ entry }) => !entry.reusesCanonicalItemId && !isCandidate(entry)).map(value => [value.entry.id, value]));
+  const teachingById = new Map(teachingModels.map(model => [model.id, model]));
   const slots = [];
   const references = [];
   const seenCanonical = new Set();
@@ -36,7 +38,8 @@ export function buildAudioModelInventory({ lexiconTables = [], grammarTables = [
   for (const { entry, level: tableLevel, domainId, sourcePath } of lexiconEntries) {
     if (isCandidate(entry)) continue;
     const canonicalId = entry.reusesCanonicalItemId || entry.id;
-    const canonical = canonicalById.get(canonicalId) ?? { entry, level: tableLevel, domainId, sourcePath };
+    const legacy=teachingById.get(canonicalId);
+    const canonical = canonicalById.get(canonicalId) ?? (legacy ? {entry:{...legacy,lemma:legacy.form},level:legacy.level,sourcePath:legacy.source} : { entry, level: tableLevel, domainId, sourcePath });
     if (!seenCanonical.has(canonicalId)) {
       seenCanonical.add(canonicalId);
       const { entry: modelEntry } = canonical;
@@ -58,6 +61,13 @@ export function buildAudioModelInventory({ lexiconTables = [], grammarTables = [
         role: entry.densityRole === 'support' ? 'support' : 'context', ...state,
       }));
     }
+  }
+
+  for(const model of teachingModels) {
+    if(seenCanonical.has(model.id))continue;
+    seenCanonical.add(model.id);
+    slots.push(record({id:`model:${model.id}`,category:model.category,level:model.level,source:model.source,sourceId:model.id,
+      audioRef:model.audioRef,model:{form:model.form,reading:model.reading},role:'primary',...classify(model.audioRef,mediaById,existingFiles)}));
   }
 
   for (const table of grammarTables) for (const pattern of table.patterns ?? []) {
@@ -102,7 +112,7 @@ export function buildAudioModelInventory({ lexiconTables = [], grammarTables = [
 
   for (const slot of slots) if (!levels.has(slot.level)) throw new Error(`${slot.id}: nivel inválido ${slot.level}`);
   const summary = {};
-  for (const category of ['lemmas', 'examples', 'texts']) {
+  for (const category of audioModelCategories) {
     summary[category] = {};
     for (const level of levels) {
       const entries = slots.filter(slot => slot.category === category && slot.level === level);

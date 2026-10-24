@@ -89,3 +89,15 @@ describe('inventario de modelos de audio derivados de las tablas fuente', () => 
     expect(inventory.slots.some(slot => slot.model?.patternId === grammar.patterns[0].id)).toBe(false);
   });
 });
+
+it('includes explicitly taught legacy models and resolves an external canonical alias without duplicate models', () => {
+  const result=buildAudioModelInventory({
+    lexiconTables:[{level:'N4',domainId:'later',entries:[{id:'alias',reusesCanonicalItemId:'word.legacy',examples:[]}]}],
+    teachingModels:[{id:'word.legacy',category:'lemmas',level:'F',source:'legacy-payload.json',form:'いえ',reading:'ie',audioRef:'voice.word'}, {id:'kana.a',category:'foundations',level:'F',source:'legacy-payload.json',form:'あ',reading:'a',audioRef:'voice.a'}],
+    mediaResources:[{id:'voice.word',kind:'audio',status:'available',file:'word.ogg'},{id:'voice.a',kind:'audio',status:'planned',plannedReason:'pendiente'}],existingFiles:new Set(['word.ogg']),
+  });
+  expect(result.summary.lemmas.F).toMatchObject({expected:1,available:1});
+  expect(result.summary.lemmas.N4.expected).toBe(0);
+  expect(result.summary.foundations.F).toMatchObject({expected:1,available:0,planned:1});
+  expect(result.slots).toHaveLength(2);
+});
