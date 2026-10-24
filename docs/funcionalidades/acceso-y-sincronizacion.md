@@ -1,8 +1,6 @@
 # ACCESO-01 / SYNC-01 / OFFLINE-01 — acceso privado y datos remotos
 
-Estado 2026-10-23: **infraestructura Free preparada y protegida; R2 retirado por
-restricción expresa de gasto cero; producto
-remoto aún no implementado ni desplegado**. C05 posee sincronización del cliente/offline;
+Estado 2026-10-23: **AUTH y API/D1 implementados y comprobados localmente; infraestructura Free preparada y protegida; integración de activos y despliegue de producto pendientes**. R2 sigue excluido por gasto cero. C05 posee sincronización del cliente/offline;
 C04 no acredita por sí solo convergencia ni uso desde dos dispositivos.
 
 ## Finalidad y fuentes
@@ -117,6 +115,37 @@ Evidencia actual de cuenta: preparación descrita abajo; pendientes código,
 pruebas y despliegue del producto. Los recursos `nihongo-app` y `nihongo-db` anteriores se
 retiraron por petición del usuario después de respaldo privado y restauración
 SQLite comprobada; no se reaprovechan como datos de Shirube.
+
+## C04 — AUTH y API local (2026-10-23)
+
+**Implementación:** candidato AUTH recuperado selectivamente, firma RS256/JWKS,
+issuer/AUD/exp/nbf, allowlist y propietario SHA-256 de issuer+sub. API autentica
+antes de toda ruta; no acepta propietario por query ni sobre. Respuestas y activos
+usan `private, no-store`. El índice de audio deriva solo rutas disponibles de
+`media-catalog.json`, sin modificar sus IDs ni licencias.
+
+`protocol.json` posee versión y límites (cuerpo, payload, lote, página, ID y
+profundidad JSON). `protocol.ts` valida el sobre y limita también cuerpos sin
+Content-Length. Eventos `{id,type,occurredAt,payload}` mantienen fecha original;
+D1 añade secuencia y fecha de recepción. El JSON canónico ordena claves sin
+cambiar arrays. La clave `(owner_id,event_id)` y trigger SQL detectan conflicto
+incluso entre peticiones concurrentes; `batch()` revierte todo el lote. La API
+no interpreta el payload como calificación. C05 validará/reconstruirá los eventos
+curriculares y conservará cursor/borrador local por dispositivo.
+
+**Comprobación local:** `npm run check:worker` verifica índice, firma/autorización,
+transporte y SQL real en Miniflare/workerd incluido en Wrangler. El runtime
+instalado requiere `convertV4MiniflareOptions`; la primera ejecución usó la API
+antigua y fue rechazada antes de ejecutar pruebas. Corregida la preparación, las
+pruebas pasan. Evidencia: `output/verification/c04-api-local-20261023/`.
+
+**Modificar:** política de identidad en `access-policy.json`; límites/tipos en
+`protocol.json`; persistencia con migración nueva, sin reescribir intentos. Regenerar
+el índice con `npm run generate:worker-media-index` al cambiar medios. Antes de
+publicar, configurar Static Assets con `run_worker_first`, migrar D1 y comprobar
+la URL privada; las pruebas locales no acreditan el despliegue ni sync/offline.
+No hay datos remotos anteriores que migrar en esta pieza y el Worker 503 publicado
+permanece intacto. C04 sigue en progreso.
 
 ## Preparación de cuenta — 2026-10-23 (America/Lima)
 

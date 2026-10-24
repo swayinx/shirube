@@ -1,0 +1,65 @@
+import { AccessVerificationError, createAccessVerifier, type AccessIdentity } from './auth';
+import accessPolicy from './access-policy.json' with { type: 'json' };
+import mediaIndex from './media-index.generated.json' with { type: 'json' };
+import { appendEvents, readEvents, type EventDatabase } from './events';
+import { ApiError, limits, readEventBatch } from './protocol';
+
+export interface WorkerEnv {
+  DB: EventDatabase;
+  ASSETS: { fetch(request: Request): Promise<Response> };
+  ACCESS_ISSUER: string;
+  ACCESS_AUD: string;
+}
+const noStore = (response: Response) => {
+  const headers = new Headers(response.headers);
+  headers.set('Cache-Control', 'private, no-store');
+  headers.set('X-Content-Type-Options', 'nosniff');
+  headers.set('Referrer-Policy', 'same-origin');
+  return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
+};
+const verifiers = new WeakMap<WorkerEnv, ReturnType<typeof createAccessVerifier>>();
+async function authenticate(request: Request, env: WorkerEnv) {
+  let verifier = verifiers.get(env);
+  if (!verifier) {
+    verifier = createAccessVerifier({ issuer: env.ACCESS_ISSUER, audience: env.ACCESS_AUD, allowedEmails: accessPolicy.allowedEmails });
+    verifiers.set(env, verifier);
+  }
+  return verifier(request);
+}
+const mediaPaths = new Set<string>(mediaIndex.resources.map(resource => resource.path));
+/** Dependency injection is local test plumbing; the deployed entry always uses JWT verification. */
+export async function handleRequest(request: Request, env: WorkerEnv,
+  verify: (request: Request, env: WorkerEnv) => Promise<AccessIdentity> = authenticate): Promise<Response> {
+  try {
+    const identity = await verify(request, env);
+    const url = new URL(request.url);
+    if (url.pathname.startsWith('/api/')) {
+      if (url.pathname === '/api/v1/me' && request.method === 'GET' && !url.search)
+        return noStore(Response.json({ version: limits.version, ownerId: identity.ownerId, email: identity.email }));
+      if (url.pathname !== '/api/v1/events') throw new ApiError(404, 'NOT_FOUND');
+      if (request.method === 'GET') {
+        if ([...url.searchParams.keys()].some(key => key !== 'after') || url.searchParams.getAll('after').length > 1)
+          throw new ApiError(400, 'INVALID_CURSOR');
+        const value = url.searchParams.get('after') ?? '0';
+        const after = Number(value);
+        if (!/^\d+$/u.test(value) || !Number.isSafeInteger(after)) throw new ApiError(400, 'INVALID_CURSOR');
+        return noStore(Response.json(await readEvents(env.DB, identity.ownerId, after)));
+      }
+      if (request.method === 'POST' && !url.search) {
+        const origin = request.headers.get('Origin');
+        if (origin && origin !== url.origin || request.headers.get('Sec-Fetch-Site') === 'cross-site')
+          throw new ApiError(403, 'ORIGIN_FORBIDDEN');
+        return noStore(Response.json(await appendEvents(env.DB, identity.ownerId, await readEventBatch(request))));
+      }
+      throw new ApiError(405, 'METHOD_NOT_ALLOWED');
+    }
+    if (request.method !== 'GET' && request.method !== 'HEAD') throw new ApiError(405, 'METHOD_NOT_ALLOWED');
+    if (url.pathname.startsWith('/course-audio/') && !mediaPaths.has(url.pathname)) throw new ApiError(404, 'NOT_FOUND');
+    return noStore(await env.ASSETS.fetch(request));
+  } catch (error) {
+    if (error instanceof AccessVerificationError || error instanceof ApiError)
+      return noStore(Response.json({ error: error.code }, { status: error.status }));
+    return noStore(Response.json({ error: 'SERVICE_UNAVAILABLE' }, { status: 503 }));
+  }
+}
+export default { fetch: (request: Request, env: WorkerEnv) => handleRequest(request, env) };

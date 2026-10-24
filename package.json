@@ -79,7 +79,9 @@
     "setup:worktree": "node scripts/setup-worktree.mjs",
     "check:runtime": "node scripts/check-runtime.mjs",
     "generate:validation-catalog": "node scripts/generate-validation-catalog.mjs",
-    "check:validation-catalog": "node scripts/generate-validation-catalog.mjs --check"
+    "check:validation-catalog": "node scripts/generate-validation-catalog.mjs --check",
+    "generate:worker-media-index": "node scripts/generate-worker-media-index.mjs",
+    "check:worker": "node scripts/generate-worker-media-index.mjs --check && vitest run tests/worker-auth.test.ts tests/worker-events.test.ts && tsc --noEmit -p worker/tsconfig.json"
   },
   "dependencies": {
     "cmdk": "^1.1.1",
