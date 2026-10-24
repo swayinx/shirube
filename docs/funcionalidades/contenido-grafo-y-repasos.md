@@ -1406,3 +1406,52 @@ la repetición pasó sin cambiar producto. Evidencia:
 F10 mientras ese clip siga pendiente; el outcome guardado/replay está probado
 por contrato. Notas de disponibilidad F10 aún requieren actualización al resolver
 sus cuatro clips, y F09 sigue en producción.
+
+
+## C07 — F01 y convenciones escritas compartidas (2026-10-24)
+
+F01 incorpora seis lecciones, seis objetivos y28 situaciones de respuesta escrita:
+funciones de hiragana, katakana y kanji; escritura mixta/okurigana; apoyos de lectura;
+y separación de modalidades. Los modelos son originales, con referencias JF/Bunka.
+Seis clips TTS apoyan los modelos sin convertir la lectura de conceptos en escucha,
+trazo o habla evaluados. Las lecciones que comparan sistemas requieren únicamente
+su presentación; las demás están disponibles sin terminar un capítulo artificial.
+
+`orthographic-understanding` identifica esta evidencia conceptual. Es `reading`
+con `short-answer` por teclado y claves declaradas, español o japonés según la tarea;
+no equivale a lectura de palabras, producción léxica japonesa ni destreza del IME.
+`review-policy.json` deriva su banco de repaso sin otro scheduler. Los títulos de
+práctica no contienen las claves; las explicaciones se retiran en recuperación.
+
+Fuentes responsables: `f01-batch.json` y el registro `supplemental-batches.json`;
+`audio-references/f01.json`; `labels.ts`; contratos/repasos compartidos.
+`src/content/item-roles.json` define estímulos no léxicos (`phonetic-stimulus`,
+`instructional-stimulus`); catálogo/esquema/métricas consumen esa clasificación.
+No se cuentan como lemas/construcciones ni se convierten en prerrequisitos léxicos
+implícitos de ejemplos anteriores. Ampliar tablas y el registro; añadir un rol solo
+cuando su semántica sea distinta. No crear evaluadores por palabra/unidad.
+
+Focales:28 tareas, modelos previos y seis tareas de banco pasan el adaptador/contrato;
+dos pruebas de convención/roles, paridad fuente-runtime y typecheck pasan. Navegador
+real completó la primera recuperación conceptual sin modelo, guardó un intento
+con ID/fecha reales y conservó feedback al recargar. Evidencia en
+`output/verification/c07-orthography-source-20261024/results.json`,
+`c07-f01-final-tests.log`, `output/playwright/c07-f01-20261024/f01-result.json`.
+Son borradores sin revisión humana ni prueba de las otras habilidades. Siete
+portadas F01 siguen pendientes y se conserva el resto de fundamentos por producir.
+
+La validación de tareas estaba duplicada: la copia del runtime aún rechazaba
+escucha latina y abierta española al hidratar. La prueba reproduce ese rechazo
+con el runtime previo y pasa con el contrato único de `response-contract.ts`;
+catálogo fuente/runtime delegan y conservan sus APIs exportadas. La preparación
+asíncrona de módulos se movió fuera del caso de prueba, sin subir timeout.
+`practiceHeadings` de `response-instructions.json` posee títulos por dimensión;
+las vistas consumen el contrato. Session v1 no cambia de formato ni se reescribe.
+
+Los controles F10 generan ya los12 clips. La medición de F0 del audio real no
+demuestra una rampa lenta a lo largo de toda la mora final del ejemplo de duda;
+por eso el modelo/rúbrica no le atribuye ese rasgo a la toma. La referencia TUFS
+sigue describiendo su ejemplo propio. La interpretación de nuestra toma permanece
+abierta, contextual y sin nota. También se corrigió un contexto que adelantaba
+la acción propuesta; ambos cambios conservan IDs y declaran revisión2. La
+compilación y navegación de ese ajuste final se registrarán al confirmar la pieza.

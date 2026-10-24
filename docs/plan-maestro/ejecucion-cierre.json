@@ -477,7 +477,9 @@
         "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-d13-sample-review-r1-max-20261024",
         "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-realizable-controls-r2-max-20261024",
         "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f10-final-audio-controls-r3-max-20261024",
-        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-fn5-covers-r1-max-20261024"
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-fn5-covers-r1-max-20261024",
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-human-assets-r3-max-20261024",
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-controlled-completion-r4-max-20261024"
       ],
       "commits": [
         "d71683e",
@@ -517,21 +519,36 @@
         "output/verification/c07-f10-tts-controls-final.log",
         "output/verification/c07-d13-f10-links.json",
         "output/playwright/c07-d13-f10-20261024/f08-browser.json",
-        "output/playwright/c07-d13-f10-20261024/open-listening-r2.json"
+        "output/playwright/c07-d13-f10-20261024/open-listening-r2.json",
+        "output/verification/c07-fn5-covers-final-check.log",
+        "output/verification/c07-f01-final-pipeline.log",
+        "output/verification/c07-f01-final-tests.log",
+        "output/verification/c07-f01-final-history.log",
+        "output/verification/c07-f01-covers-build-ui.log",
+        "output/verification/c07-listening-contract-parity-red-r2.log",
+        "output/verification/c07-listening-contract-parity-green-r2.log",
+        "output/verification/c07-f10-acoustic-trace.json",
+        "output/verification/c07-orthography-source-20261024/results.json",
+        "output/playwright/c07-f01-20261024/f01-result.json"
       ],
       "blocker": null,
-      "progress": "F08/F09 draft e7c200d:47 clips/25 F09 planned. Integración F10:6 lecciones/12 tareas,8 clips controlados disponibles y4 planned; contrato auditivo ja/romaji y abierta española pasa fuente/UI. D13:60 lemas/10 lecciones,134 variantes contextuales aceptadas en proyección real; dos familias P1 resueltas,122 clips disponibles; aplicación gramatical marcada reutilización. Build/UI/typecheck/5 pruebas/fixture/prefijos432-81-20922 pasan; F08 escucha real y abierta bloqueada F10 comprobadas en navegador. No revisión humana ni cierre F/N5. Producción posterior:208 clips N5 previos completados;1727refs N5 disponibles y comprobadas. Controles677369e/fb474db integrados en fuente y7 clips generados, derivados pendientes. F conserva78 IDs planned, que necesitan producción explícita; N5 tiene156 disposiciones implemented, sin equipararlas a revisión humana.",
-      "nextAction": "Integrar portadas del hijo activo, verificar salida acústica F10 y completar derivados. Producir fundamentos planned (F01 y convenciones escritas primero) mediante tablas/contrato común; después cierre de cobertura/muestra C07.",
+      "progress": "C00–C06 conservadas done locales; C07 fuente integrada sin commit de esta pieza:77 portadas nuevas/321 SVG globales,10 pendientes F/N5 heredadas+7 F01. F01 aporta6 lecciones/6 objetivos/28 tareas y6 modelos TTS; conocimiento de escrituras separado de habilidades y presupuesto léxico. Validación común fuente/runtime unificada con red→green;5 pruebas/typecheck/prefijos432-81-20922 pasan. Primer build UI y navegador F01 pasan; contexto F10 corregido que adelantaba acción y segunda compilación/escucha abierta final pendientes.208 clips N5 previos completados,1727refs N5 verificadas.12 F10 y3 pausa F09 generados;22 F09 aún planned. Humanos144381 preservados como candidato:6 grabaciones/8refs preparadas,14faltan; contar moras no cierra ritmoF09.6. Quedan72 IDs F planned; nuevo hijo restaura objetivo acústico y completa controles.",
+      "nextAction": "Terminar build/navegación F10 corregido y confirmar integración actual con derivados y docs; continuar producción de fundamentos planned desde tablas/contrato común y resolución F09. No cerrar C07 por mínimos sin cobertura/medios/portadas/muestra final.",
       "remainingIssues": [
-        {
-          "id": "C07-F10-MEDIA",
-          "severity": "P2",
-          "description": "Cuatro clips F10 siguen planned con requisitos humanos del autor; resolver realización preservando objetivos acústicos y actualizar notas draft que aún dicen que no hay clips."
-        },
         {
           "id": "C07-F09-MEDIA",
           "severity": "P2",
-          "description": "25 refs F09 planned; Luna max analiza realización/controles sin síntesis paralela."
+          "description": "22 refs F09 siguen planned en raíz.144381 aporta archivos pero su sustitución de ritmo por conteo no está aceptada; nueva tarea max preserva objetivos y realiza contrastes."
+        },
+        {
+          "id": "C07-FN5-COVERS",
+          "severity": "P2",
+          "description": "17 portadas F/N5 siguen pendientes tras77 selecciones nuevas:10 heredadas más7 nuevas F01. No usar relleno ni simple recoloración."
+        },
+        {
+          "id": "C07-F-COVERAGE",
+          "severity": "P2",
+          "description": "72 IDs F todavía planned; se continúa producción, no basta el mínimo léxico N5."
         }
       ]
     },
@@ -1699,7 +1716,7 @@
         "src/content/audio-references/f09.json"
       ],
       "isolation": "worktree",
-      "integration": "pending_generator_terminalPauseMs",
+      "integration": "three_tts_pause_clips_integrated",
       "candidateCommit": "fb474db2430bb6b4e57b7b8148f363984824e758",
       "evidence": "/home/chris/.t3/worktrees/shirube/t3-bc584737/output/verification/c07-f09-controls-20261024/README.md",
       "result": "3 refs TTS con pausa terminal400ms;22 conservan exigencia humana por rasgos no comprobados."
@@ -1723,15 +1740,16 @@
         "scripts/check-audio-selection.mjs"
       ],
       "isolation": "worktree",
-      "integration": "source_integrated_synthesis_seven_refs_done",
+      "integration": "integrated_source_and_four_f10_clips_three_f09_clips",
       "candidateCommit": "677369e",
-      "evidence": "/home/chris/.t3/worktrees/shirube/t3-7820ea05/output/verification/c07-f10-final-controls-20261024/README.md"
+      "evidence": "/home/chris/.t3/worktrees/shirube/t3-7820ea05/output/verification/c07-f10-final-controls-20261024/README.md",
+      "result": "Señal real generada. F10.5 no demuestra rampa lenta en toda la mora; Sol ajusta modelo/rúbrica para no atribuir ese rasgo a la toma."
     },
     {
       "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-fn5-covers-r1-max-20261024",
       "deliverable": "C07",
       "title": "Portadas semánticas pendientes F/N5",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "providerInstanceId": "codex",
       "options": {
@@ -1747,6 +1765,49 @@
         "scripts/check-semantic-covers.mjs",
         "src/course/media.ts"
       ],
+      "isolation": "worktree",
+      "integration": "source_and_321_svg_integrated_pending_commit",
+      "candidateCommit": "b4bc3d7c2e216d8f921eff12df44be893ad4cd21",
+      "evidence": "/home/chris/.t3/worktrees/shirube/t3-e405aa56/output/verification/c07-fn5-covers-20261024/semantic-map.json",
+      "result": "77 selecciones nuevas;10 F/N5 pendientes en el corte, más7 F01 nuevas conservadas por Sol.20 originales añadidos con licencia/hash."
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-human-assets-r3-max-20261024",
+      "deliverable": "C07",
+      "title": "F09 archivos humanos reutilizables",
+      "status": "completed",
+      "candidateCommit": "1443817578e11101a819b3986c0bd3b0f4d8eafe",
+      "ownership": [
+        "src/course/f09-batch.json",
+        "src/content/audio-references/f09.json"
+      ],
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
+      "isolation": "worktree",
+      "integration": "assets_preserved_source_not_integrated_due_rhythm_scope"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-controlled-completion-r4-max-20261024",
+      "deliverable": "C07",
+      "title": "F09 contrastes controlados conservando objetivos",
+      "status": "running",
+      "candidateCommit": null,
+      "ownership": [
+        "src/course/f09-batch.json",
+        "src/content/audio-references/f09.json",
+        "scripts/generate-audio.mjs",
+        "scripts/check-audio-selection.mjs"
+      ],
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
       "isolation": "worktree",
       "integration": "pending"
     }
