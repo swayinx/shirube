@@ -1,23 +1,26 @@
 # ACCESO-01 / SYNC-01 / OFFLINE-01 — acceso privado y datos remotos
 
-Estado 2026-10-23: **infraestructura de preparación creada y protegida; producto
+Estado 2026-10-23: **infraestructura Free preparada y protegida; R2 retirado por
+restricción expresa de gasto cero; producto
 remoto aún no implementado ni desplegado**. C05 posee sincronización del cliente/offline;
 C04 no acredita por sí solo convergencia ni uso desde dos dispositivos.
 
 ## Finalidad y fuentes
 
 Hasta cinco identidades autorizadas, inicialmente capazape@unsa.edu.pe y
-krisrk10@gmail.com. Worker con Static Assets, D1 para eventos inmutables y R2
-privado para audio. Zero Trust Free activado, equipo `wispy-disk-3d8d`.
+krisrk10@gmail.com. Worker con Static Assets, D1 para eventos inmutables y medios
+estáticos autenticados. Zero Trust Free activado, equipo `wispy-disk-3d8d`.
 La sesión Wrangler puede consultar Access pero crear OTP devolvió
-`auth.forbidden` (1010). D1 y R2 ya tienen recursos propios vacíos; Access y OTP
-se verificaron desde el panel tras login del usuario con GitHub. Ningún plan de
-pago contratado.
+`auth.forbidden` (1010). D1 tiene un recurso propio vacío; Access y OTP se
+verificaron desde el panel tras login del usuario con GitHub. La referencia
+anterior a «ningún plan de pago contratado» era imprecisa: R2 se activó con
+facturación por uso, aunque la cuota base fuese US$0. Se retiró su bucket vacío,
+se eliminó su binding y se canceló la renovación; véase la restricción de gasto.
 
 - [Validar JWT Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/validating-json/): firma/JWKS, emisor y audiencia de la aplicación. Usar `jose` con versión fijada, no un decodificador de JWT propio.
 - [Workers con activos](https://developers.cloudflare.com/workers/static-assets/routing/worker-script/): el router de activos no propaga `ctx.access`. Todas las rutas ejecutan el Worker antes de servir activos.
 - [D1 batch](https://developers.cloudflare.com/d1/worker-api/d1-database/#batch): operaciones por lote transaccionales; un conflicto revierte el lote.
-- [R2](https://developers.cloudflare.com/r2/pricing/): incluido gratuito con límites propios; no activar acceso público al bucket.
+- [Static Assets](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/): almacenamiento sin coste adicional; las peticiones autenticadas con `run_worker_first` consumen cuota Workers Free y se rechazan al agotarla.
 
 ## Responsabilidades exactas
 
@@ -30,7 +33,7 @@ pago contratado.
 | `worker/events.ts`, `worker/migrations/0001_events.sql` | Persistencia append-only por propietario, deduplicación/conflictos y deltas paginados. |
 | `worker/index.ts` | Enrutado autenticado, respuestas, activos y medios; ningún propietario se toma de un parámetro del cliente. |
 | `worker/media-index.generated.json` | Proyección mínima de medios disponibles y su ruta/MIME; derivada del catálogo de medios. |
-| `wrangler.jsonc`, `worker/tsconfig.json` | Wrangler ya posee los bindings reales DB/AUDIO, ACCESS_ISSUER/ACCESS_AUD y previews deshabilitados. C04 añadirá tsconfig, activos con `run_worker_first` y entrada final antes de servir el producto. |
+| `wrangler.jsonc`, `worker/tsconfig.json` | Wrangler posee DB, ACCESS_ISSUER/ACCESS_AUD y previews deshabilitados; AUDIO/R2 se retiró. C04 añadirá tsconfig, activos con `run_worker_first` y entrada final antes de servir el producto. |
 | `tests/worker-*.test.ts` | Contratos de identidad, autorización, SQL, rutas y transporte; datos exclusivamente sintéticos. |
 
 Sol posee lockfile, configuración, derivados, API/SQL y documentación centrales.
@@ -77,11 +80,14 @@ que una sincronización del cliente se declare implementada.
 
 ## Medios y activos (C04)
 
-R2 permanece privado. Las rutas actuales `/course-audio/...` se conservan como
-fachada autenticada para no cambiar IDs ni respuestas del curso; el Worker
-resuelve únicamente claves conocidas por el índice de medios. No se entrega
-una URL pública del bucket ni se permite enumerar claves arbitrarias.
-Los WAV/activos del bundle pasan por la misma autorización previa.
+Las rutas actuales `/course-audio/...` se conservan como fachada autenticada
+sobre Workers Static Assets, sin cambiar IDs ni respuestas del curso. El Worker
+valida identidad/lista y resuelve solo los archivos conocidos por el índice de
+medios antes de delegar al binding de activos. Audio, WAV y demás activos pasan
+por la misma autorización previa con `run_worker_first`; no hay rutas públicas
+alternativas. Al agotar la cuota Free se rechaza la petición. C04/C15 deberán
+comprobar volumen, número/tamaño de archivos y la integración real; este cambio
+de contrato no implementa todavía ese servicio de medios. R2 queda excluido.
 
 ## Cliente/offline (C05, pendiente)
 
@@ -113,6 +119,10 @@ retiraron por petición del usuario después de respaldo privado y restauración
 SQLite comprobada; no se reaprovechan como datos de Shirube.
 
 ## Preparación de cuenta — 2026-10-23 (America/Lima)
+
+**Evidencia histórica de preparación:** la creación de R2 y el binding AUDIO
+que se describen abajo fueron sustituidos por la restricción de gasto cero al
+final de esta ficha. No recrearlos al reproducir operaciones históricas.
 
 Tramo **M de infraestructura**, separado del cierre general pausado. El usuario
 activó este encargo con «preparar cloudfare». No se integró AUTH candidato ni C02.
@@ -206,3 +216,56 @@ Fuentes de operaciones:
 [dominios R2](https://developers.cloudflare.com/api/resources/r2/),
 [Access para Workers](https://developers.cloudflare.com/workers/configuration/cloudflare-access/) y
 [CORS de Access](https://developers.cloudflare.com/cloudflare-one/access-controls/applications/http-apps/authorization-cookie/cors/).
+
+## Restricción de gasto cero — 2026-10-23
+
+**Petición expresa:** «no quiero pagar nada» y límite de un céntimo tras haber
+introducido tarjeta. La prioridad es gasto cero, no una cuota gratuita con
+excesos facturables. No se reanuda el cierre curricular/general.
+
+**Cuenta comprobada:** el panel de suscripciones muestra Workers Free activo;
+API de suscripciones confirma `teams_free`, precio base US$0. R2 figuraba como
+`r2_paid`, precio base US$0, con cobros por uso por encima de su franquicia.
+Ese último servicio no cumplía una garantía de gasto cero. La alerta existente
+«Billing Budget Alert» tiene umbral US$0,01, pero solo notifica: no detiene
+consumo ni cargos. No se creó un tope duro ni se presenta la alerta como tal.
+El panel Billable Usage muestra US$0,00 observado y proyectado; es una lectura
+fechada de estimaciones, no una factura final ni garantía de cargos anteriores.
+
+**Cambios ejecutados:** se retiró `r2_buckets` de Wrangler y se desplegó el
+Worker temporal (exit 0), versión `bdc6252b-2613-413e-8293-bc52605a8d74`.
+GET settings confirma únicamente DB y las dos variables de Access, sin AUDIO
+ni otro binding facturable por uso. El único bucket R2 era `shirube-audio`:
+UI 0 B y GET de objetos `[]`; se eliminó sin datos (DELETE exit HTTP 200) y
+GET posterior de buckets devuelve `[]`. Se canceló la renovación de R2 desde
+su fila de suscripción: API confirma `cancel_at_period_end=true`, con fin de
+periodo **2026-11-23 00:00 UTC**. La cancelación no corta el servicio antes de
+esa fecha; quitar el bucket y su binding impide consumo R2 de Shirube durante
+ese intervalo. No se cambió el método de pago ni Zero Trust Free.
+
+**Contrato vigente:** Workers/D1 Free y Zero Trust Free; medios como Static
+Assets autenticados, sin R2. Inventario por script del audio local: 1.402
+archivos, 5,72 MiB totales, máximo 0,03 MiB por archivo. Esto encaja en los
+límites actuales por tamaño/número para esos audios; C14/C15 comprobarán el
+artefacto completo y su número de activos antes de publicar. La cuota de
+Workers/D1 Free se agota con errores/rechazo de operaciones; no se autoriza
+subir de plan para evitar esos límites. No reactivar R2 ni otra modalidad
+facturable por uso sin una nueva orden que cambie la restricción económica.
+
+**Reproducir y límites:** releer suscripciones y configuración, comprobar
+`cancel_at_period_end`, inventario R2 vacío, ausencia de AUDIO/R2 en Worker y
+plan Workers Free en el panel. No ejecutar la receta histórica de recreación
+R2 de la sección anterior. La implementación de medios estáticos, JWT, sync y
+QA del producto sigue pendiente de C04/C05/C15. No se tocó contenido/motor ni
+se integraron candidatos. Verificación de esta pieza: despliegue, lecturas API,
+redirecciones sin sesión y diff/enlaces; no requiere build curricular/UI.
+
+Evidencia no secreta:
+[`cloudflare-zero-spend-account-20261023.json`](../../output/verification/cloudflare-zero-spend-account-20261023.json),
+[`cloudflare-zero-spend-20261023.json`](../../output/verification/cloudflare-zero-spend-20261023.json).
+Fuentes:
+[alertas sin corte de consumo](https://developers.cloudflare.com/billing/manage/budget-alerts/),
+[cuota y excesos R2](https://developers.cloudflare.com/r2/pricing/),
+[cancelación al final del periodo](https://developers.cloudflare.com/billing/manage/cancel-subscription/),
+[D1 Free al superar cuota](https://developers.cloudflare.com/d1/platform/pricing/),
+[Static Assets y límites de Free](https://developers.cloudflare.com/workers/static-assets/billing-and-limitations/).

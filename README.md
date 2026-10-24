@@ -13,7 +13,7 @@ los pendientes y las evidencias se mantienen en [docs/estado-actual.md](docs/est
 - Interfaz en React y TypeScript, con Vite, temas y controles de práctica.
 - Catálogos, generadores y validadores del curso de japonés.
 - Registro de intentos, perfiles locales y copias de seguridad.
-- Preparación de Cloudflare: Worker, D1, R2 privado y acceso por correo autorizado.
+- Preparación de Cloudflare: Worker, D1 y acceso por correo autorizado.
 - Documentación de contratos, fuentes, comprobaciones y trabajo pendiente.
 
 La URL [shirube.swayinx.workers.dev](https://shirube.swayinx.workers.dev) solo
@@ -73,6 +73,11 @@ queda pendiente; estos comandos no significan que el producto esté terminado.
 de Cloudflare. Su entrada actual es [`worker/preparation.ts`](worker/preparation.ts).
 Desplegarla vuelve a publicar el Worker temporal 503. La entrada de producto,
 sus migraciones, activos autenticados y pruebas se completarán en C04/C15.
+
+El requisito es gasto cero: Workers/D1 y Zero Trust Free. R2 se retiró por su
+facturación por uso; los medios se prepararán como Static Assets autenticados.
+La alerta de US$0,01 de la cuenta solo avisa, no detiene cargos.
+[Restricción de gasto y comprobaciones](docs/funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
 
 Las credenciales de Wrangler, `.env*`, `.dev.vars*`, `.wrangler/`, dependencias,
 builds, audios generados y `output/` quedan fuera de Git. No guardar tokens,

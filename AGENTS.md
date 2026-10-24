@@ -53,6 +53,11 @@ por bloque.
 ## Preferencias y alcance
 
 - Responder en español. No usar skills de UI.
+- Gasto cero (petición expresa 2026-10-23): usar Workers/D1 y Zero Trust Free;
+  no activar servicios con excesos facturables, aunque tengan cuota gratuita.
+  R2 se retiró y su renovación quedó cancelada. Una alerta de US$0,01 no es
+  un tope duro. No reactivar R2 ni subir de plan sin nueva orden expresa que
+  modifique esta restricción; conservar privacidad y detenerse al agotar cuotas.
 - App privada de japonés para hasta cinco personas, accesible desde PC, tableta
   y móvil, con progreso sincronizado y recuperación ante cortes de red.
   Teclado, mouse y tacto son vías completas según dispositivo.
