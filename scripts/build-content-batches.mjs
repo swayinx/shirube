@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { createTeachingSourceServer } from './lib/teaching-source-server.mjs';
 import { contentEntryObjectiveIds, contentEntryTaskRevision } from './lib/content-entry-objectives.mjs';
 import { preserveContentTaskPrefix } from './lib/content-task-order.mjs';
+import { indexFrequencyCandidates, lessonSelectionFrequency } from './lib/lesson-frequency.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const artifactPath = path.join(root, 'src/course/content-batches.generated.json');
@@ -105,6 +106,7 @@ function sourceHrefFor(editorialId, editorialIndex) {
 }
 
 function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, coverPlan, schema, currentArtifact, textFiles = [], lexiconPool) {
+  const frequencyCandidates = indexFrequencyCandidates(lexiconPool?.candidatesByBand);
   for (const { data } of lexiconFiles) for (const entry of data.entries) {
     if (!entry.reusesCanonicalItemId) formSystemForReading(entry);
   }
@@ -541,6 +543,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       if (items.some(item => !item)) throw new Error(`${lesson.id}: referencia a Item que no pudo resolverse.`);
       const tasks = tasksByLesson.get(lesson.id);
       const introducedObjectiveIds = [...new Set(introducedByLesson.get(lesson.id))];
+      const selectionFrequency = lessonSelectionFrequency(entryRows, frequencyCandidates);
       if (!tasks.length || !introducedObjectiveIds.length) throw new Error(`${lesson.id}: una lección curricular generada debe introducir objetivos y tareas.`);
       lessonRows.push({
         id: lesson.id,
@@ -554,6 +557,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         payloadLoading: 'deferred',
         introducedObjectiveIds,
         ...(requiredByLesson.get(lesson.id).length ? { requiredIntroducedObjectiveIds: [...new Set(requiredByLesson.get(lesson.id))] } : {}),
+        ...(selectionFrequency ? { selectionFrequency } : {}),
         coverTone: batch.coverTone,
         items,
         tasks: tasks.map(({ lessonId: _lessonId, ...task }) => task),
