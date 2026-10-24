@@ -1,5 +1,5 @@
 import manifestSource from './level-shards/manifest.json';
-const shardModules = import.meta.glob('./level-shards/*.json', { eager: true, import: 'default' }) as Record<string, unknown>;
+const shardModules = import.meta.glob(['./level-shards/*.json', '!./level-shards/manifest.json'], { eager: true, import: 'default' }) as Record<string, unknown>;
 import { resolveShardFiles, restoreIndexedRows, type IndexedRow } from './course-shard-hydration';
 
 type LevelShard = {

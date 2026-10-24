@@ -285,14 +285,16 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-memory-map-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-memory-adapter-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-teaching-load-20261024",
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-frequency-metadata-20261024"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-frequency-metadata-20261024",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-bounded-shards-20261024"
       ],
       "commits": [
         "499e659",
         "447445e",
         "f8c50dc",
         "7e87a5e",
-        "8e70ffc"
+        "8e70ffc",
+        "9ea6afc"
       ],
       "evidence": [
         "/home/chris/.t3/worktrees/shirube/t3-7aea9662/output/verification/c03-memory-map-20261024/README.md",
@@ -397,10 +399,12 @@
         "A04"
       ],
       "taskIds": [
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-reading-models-20261024"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-reading-models-20261024",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-hidden-models-d09d12-20261024"
       ],
       "commits": [
-        "d71683e"
+        "d71683e",
+        "880526f"
       ],
       "evidence": [
         "output/verification/c03-20261024/c07-h03.log"
@@ -1141,6 +1145,36 @@
       "status": "completed_integrated",
       "commit": "eae4e1d",
       "integratedCommit": "d71683e"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-bounded-shards-20261024",
+      "deliverable": "C03",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "20033f8",
+      "owner": "Luna: sharder/runtime/tests",
+      "status": "completed_integrated",
+      "commit": "a1ac928",
+      "integratedCommit": "9ea6afc"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-hidden-models-d09d12-20261024",
+      "deliverable": "C07",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "20033f8",
+      "owner": "Luna: D09–D12 estímulos independientes",
+      "status": "completed_integrated",
+      "commit": "7746b24",
+      "integratedCommit": "880526f"
     }
   ],
   "executionPause": {

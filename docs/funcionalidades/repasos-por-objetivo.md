@@ -229,3 +229,13 @@ Los índices estructurales de bancos/orden se construyen una vez por versión ca
 Se anexaron 35 objetivos con banco unitario que faltaban en la mezcla. `catalog.ts` copia sus plantillas unitarias al final; el índice compacto transmite `globalReviewObjectiveOrder` y las particiones lo conservan. No se insertan preguntas entre cursores antiguos. La carga de un repaso mixto se resuelve por la unidad del objetivo seleccionado (`loadStrategy=unit-by-objective`), no descarga el banco completo. El registro JSON global se conserva para validación/compatibilidad.
 
 El benchmark contractual, sin cambiar fixture ni límite, pasó tras retirar índices estructurales repetidos: 143,4/150 ms. Catálogo real completo más 20k intentos sintéticos: mediana 131,3 ms en esta máquina (i5-7300HQ, Node 26.8.2). No es una prueba de hardware móvil ni de alumnado. Enseñanza carga siempre un payload individual verificado; el catálogo fuente queda fuera del código de UI. La entrada elegida usa `src/main.tsx` y su bootstrap diferido, con manifest/budget sobre `dist/ui`, no sobre el artefacto anterior de `dist`. Sigue pendiente el build final de C03 y la capacidad de dividir niveles grandes sin superar 153.600 B por parte.
+
+**Partes acotadas C03.** `partition-level-shards.mjs` conserva el nivel entero si
+cabe; en otro caso empaqueta filas, planes, medios y notas completos en partes
+numeradas deterministas. Un registro imposible o un arranque fuera de presupuesto
+falla sin truncar ni aumentar límites. `manifest.shardFilesByLevel` declara los
+archivos; `course-shards.ts` los hidrata completos antes de publicar índices,
+con fallback legacy de seis archivos y guardias de identidad/duplicación.
+El glob excluye el manifiesto. Las pruebas fuerzan particionado, unión íntegra y
+errores de partes/índices/presupuestos. Tras integrar D12: 359.700 B gzip total,
+137.005 B la parte mayor; el build y la navegación C03 siguen pendientes.
