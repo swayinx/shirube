@@ -17,7 +17,17 @@
     "grandchildren": false,
     "goalThreadId": "01a16e3f-77f0-7751-ab57-ed7d12aaae8b",
     "nativeGoalStatusAtLastRead": "active",
-    "executionAuthorization": "Petición expresa 2026-10-24 de leer el último chat y crear otro que continúe tras límite de uso; preservar C00–C04 y trabajo sin commit C05/C07, gasto cero y plan C00–C16."
+    "executionAuthorization": "Petición expresa 2026-10-24 de leer el último chat y crear otro que continúe tras límite de uso; preservar C00–C04 y trabajo sin commit C05/C07, gasto cero y plan C00–C16.",
+    "childModelPreference": {
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
+      "requestedOn": "2026-10-24",
+      "appliesTo": "new_delegations",
+      "preserveExistingChildren": true
+    }
   },
   "stateAuthority": "Este archivo: entregas y tramos. El plan posee criterios, las fichas poseen contratos/evidencia.",
   "baselineCommit": "86c353d2104679d581bda08210b8ca3bc2dcaa78",
@@ -382,10 +392,13 @@
         "output/verification/c05-browser-20261024/browser-results.json",
         "output/verification/c05-browser-20261024/identity-results.json",
         "output/verification/c05-hook-browser-20261024/root-guard-results.json",
-        "output/verification/c05-20261024/retry-integration-first.log"
+        "output/verification/c05-20261024/retry-integration-first.log",
+        "output/verification/c05-20261024/retry-final-tests.log",
+        "output/verification/c05-20261024/retry-typecheck.log",
+        "output/verification/c05-20261024/retry-identity-red.log"
       ],
       "blocker": null,
-      "progress": "UI/cache integración local guardada f73e0c5: dos navegadores, offline/borrador/outbox/reconexión/identidad/logout. Guardas montadas y backup al logout verificadas. Retry 63e78a6 recuperado pero tres tests con timeout; no cerrado. Goal nativa usageLimited."
+      "progress": "Reintentos recuperados y corregidos: timers IDB aislados, versión inválida sin retry e identidad con timeout/cancelación. 32 pruebas y typecheck pasan; revisión focal pendiente. UI/cache/guardas previas conservan evidencia local; remoto C15."
     },
     {
       "id": "C06",
@@ -431,7 +444,8 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-f08f10-map-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-compact-opportunities-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-lesson-audio-reasons-20261024",
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-f08-receptive-source-20261024"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-f08-receptive-source-20261024",
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f08-source-r2-20261024-solhandoff"
       ],
       "commits": [
         "d71683e",
@@ -1398,6 +1412,26 @@
       "baseCommit": "f73e0c5",
       "status": "failed_provider_usage_limit",
       "commit": null
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f08-source-r2-20261024-solhandoff",
+      "childThreadId": "thread:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f08-source-r2-20261024-solhandoff",
+      "deliverable": "C07",
+      "title": "F08 fuente receptiva, nueva tarea tras límite previo",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "1eb2d54",
+      "ownership": [
+        "src/course/f08-batch.json",
+        "src/content/audio-references/f08.json",
+        "scripts/check-f08-source.mjs"
+      ],
+      "isolation": "worktree"
     }
   ],
   "executionPause": {

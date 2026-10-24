@@ -2,11 +2,15 @@ import { limits, type LearningEvent } from '../../worker/protocol';
 import { acknowledgeEvents, applyRemotePage, pendingEvents, readSyncBinding, type OutboxEntry, type SyncIdentity } from './profile-sync-store';
 import { readProfileState, type ProfileState } from './profile-store';
 import type { ReceivedEvent } from './sync-events';
+import policy from './sync-policy.json';
 
 type Fetcher = typeof fetch;
 const ajaxHeaders = {'X-Requested-With':'XMLHttpRequest'};
 export class SyncHttpError extends Error {
   constructor(readonly status: number, readonly code: string) { super(code); }
+}
+export class SyncNetworkError extends TypeError {
+  constructor(message = 'Synchronization network request timed out') { super(message); }
 }
 const object = (value: unknown): value is Record<string, unknown> => !!value && typeof value === 'object' && !Array.isArray(value);
 async function readJson(response: Response): Promise<Record<string, unknown>> {
@@ -21,8 +25,43 @@ async function readJson(response: Response): Promise<Record<string, unknown>> {
   return value;
 }
 
-export async function verifiedSyncIdentity(fetcher: Fetcher = fetch): Promise<SyncIdentity> {
-  const value = await readJson(await fetcher('/api/v1/me', {credentials:'same-origin',cache:'no-store',redirect:'error',headers:ajaxHeaders}));
+async function requestJson(fetcher:Fetcher,url:string,init:RequestInit={},signal?:AbortSignal):Promise<Record<string,unknown>> {
+  for (let attempt=0;;attempt++) {
+    if (signal?.aborted) throw new DOMException('The operation was aborted','AbortError');
+    const controller = new AbortController();
+    const abort = () => controller.abort();
+    signal?.addEventListener('abort',abort,{once:true});
+    let timedOut = false;
+    let response:Response|undefined;
+    const timer = setTimeout(()=>{timedOut=true;controller.abort();},policy.requestTimeoutMs);
+    try {
+      response = await fetcher(url,
+        {...init,credentials:'same-origin',cache:'no-store',redirect:'error',signal:controller.signal,headers:{...ajaxHeaders,...init.headers}});
+      return await readJson(response);
+    } catch (cause) {
+      const cancelled = signal?.aborted || (cause instanceof DOMException && cause.name==='AbortError' && !timedOut);
+      if (cancelled) throw new DOMException('The operation was aborted','AbortError');
+      const transient = timedOut || (!response && cause instanceof TypeError) || (cause instanceof SyncHttpError && cause.status >= 500);
+      const delay = policy.retryDelaysMs[attempt];
+      if (!transient || delay === undefined) {
+        if (timedOut) throw new SyncNetworkError();
+        throw cause;
+      }
+      await new Promise<void>((resolve,reject)=>{
+        const onAbort=()=>{clearTimeout(wait);reject(new DOMException('The operation was aborted','AbortError'));};
+        const wait=setTimeout(()=>{signal?.removeEventListener('abort',onAbort);resolve();},delay);
+        signal?.addEventListener('abort',onAbort,{once:true});
+        if(signal?.aborted)onAbort();
+      });
+    } finally {
+      clearTimeout(timer);
+      signal?.removeEventListener('abort',abort);
+    }
+  }
+}
+
+export async function verifiedSyncIdentity(fetcher: Fetcher = fetch, signal?:AbortSignal): Promise<SyncIdentity> {
+  const value = await requestJson(fetcher,'/api/v1/me',{},signal);
   if (typeof value.ownerId !== 'string' || !/^[a-f0-9]{64}$/u.test(value.ownerId) || typeof value.email !== 'string' || !value.email) throw new TypeError('Invalid authenticated identity response');
   return {ownerId:value.ownerId,email:value.email};
 }
@@ -52,12 +91,11 @@ export function synchronizeProfile(profileId: string, options: SyncOptions = {})
 
 async function synchronize(profileId: string, options: SyncOptions): Promise<ProfileState> {
   const fetcher = options.fetcher ?? fetch;
-  const identity = await verifiedSyncIdentity(fetcher);
+  const identity = await verifiedSyncIdentity(fetcher,options.signal);
   const binding = await readSyncBinding(profileId);
   if (!binding || binding.ownerId !== identity.ownerId) throw new SyncHttpError(403,'PROFILE_IDENTITY_MISMATCH');
   const headers = {...ajaxHeaders,[limits.ownerHeader]:identity.ownerId};
-  const request = async (url:string,init:RequestInit={}) => readJson(await fetcher(url,
-    {...init,credentials:'same-origin',cache:'no-store',redirect:'error',signal:options.signal,headers:{...headers,...init.headers}}));
+  const request = (url:string,init:RequestInit={}) => requestJson(fetcher,url,{...init,headers:{...headers,...init.headers}},options.signal);
   let state = await readProfileState(profileId);
   async function pull() {
     let after = (await readSyncBinding(profileId))!.cursor;

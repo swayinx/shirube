@@ -1,3 +1,5 @@
+2026-10-24 — C05 reintentos L integrados: identidad/deltas acotados, cancelación y errores de protocolo sin retry; 32 pruebas y typecheck. Cierre sujeto a revisión focal, remoto C15. Usuario fija Luna max/default para nuevas tareas, conservando F08 iniciada. [Contrato/evidencia](funcionalidades/acceso-y-sincronizacion.md#c05--reintentos-acotados-e-identidad-2026-10-24).
+
 2026-10-24 — RELEVO-03 (S documental): usuario solicita otro Sol tras límite nativo `usageLimited`. Chat/corte leídos, C00–C04 conservadas, siete archivos C05/C07 sin commit verificados contra respaldo y F08 sin producto nuevo. Encargo actualizado para continuar C05/C07, sin repetir pruebas/builds ni alterar fuentes. [Encargo](plan-maestro/encargo-sol-6-1.md) · [cola](plan-maestro/ejecucion-cierre.json).
 
 2026-10-24 — C03 cerrada localmente (L): selección por requisitos/utilidad/frecuencia, FSRS versionado y replay, mezcla focal y partes compiladas acotadas. 109 pruebas, backup 20k, benchmark 129,9/150 ms y navegador pasan en su ámbito; sync C05 y aceptación final C14 pendientes. [Contrato/evidencia](funcionalidades/repasos-por-objetivo.md#c03--cierre-de-implementación-2026-10-24).

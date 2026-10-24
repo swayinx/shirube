@@ -1,8 +1,8 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { IDBFactory, IDBKeyRange } from 'fake-indexeddb';
 import { createProfile, readProfileState, saveProfileState } from '../src/learning/profile-store';
 import { bindProfile, pendingEvents, readSyncBinding } from '../src/learning/profile-sync-store';
-import { synchronizeProfile } from '../src/learning/sync-client';
+import { SyncNetworkError, synchronizeProfile, verifiedSyncIdentity } from '../src/learning/sync-client';
 import { canonicalJson, limits, parseEventBatch, type LearningEvent } from '../worker/protocol';
 import type { ReceivedEvent } from '../src/learning/sync-events';
 import { lessons } from '../src/course/catalog-runtime';
@@ -16,6 +16,7 @@ const task=lesson.tasks.find(value=>value.mode==='independent')!;
 const attempt=(id:string,extra:Partial<Attempt>={}):Attempt=>({id,at,lessonId:lesson.id,taskId:task.id,itemId:task.itemId,
   objectiveId:task.objectiveId,kind:task.kind,mode:task.mode,answer:'a',outcome:'wrong',assisted:false,correction:false,round:0,opportunityId:id,...extra});
 beforeEach(()=>{globalThis.indexedDB=new IDBFactory();globalThis.IDBKeyRange=IDBKeyRange;});
+afterEach(()=>vi.useRealTimers());
 
 function remote() {
   const rows:ReceivedEvent[]=[],bodies:string[]=[],calls:string[]=[];
@@ -66,17 +67,106 @@ describe('bounded authenticated delta synchronization',()=>{
     expect(server.rows.filter(value=>value.type==='attempt')).toHaveLength(2);
   });
 
-  it('keeps pending events on offline/lost response and confirms committed data on retry',async()=>{
+  it('keeps pending events offline and reconciles a POST committed before its response was lost',async()=>{
     const server=remote(),client=await local([attempt('lost')]);
     server.setOffline(true);await expect(synchronizeProfile(client.profile.id,{fetcher:server.fetcher})).rejects.toThrow('offline');
     expect((await pendingEvents(client.profile.id,identity.ownerId)).count).toBe(2);
     server.setOffline(false);server.loseNextPost();
-    await expect(synchronizeProfile(client.profile.id,{fetcher:server.fetcher})).rejects.toThrow('response lost');
-    expect((await pendingEvents(client.profile.id,identity.ownerId)).count).toBe(2);
-    expect((await readProfileState(client.profile.id)).session.attempts).toEqual(client.state.session.attempts);
     await synchronizeProfile(client.profile.id,{fetcher:server.fetcher});
     expect((await pendingEvents(client.profile.id,identity.ownerId)).count).toBe(0);
-    expect(server.bodies).toHaveLength(1);
+    expect(server.bodies).toHaveLength(2);
+    expect(server.rows).toHaveLength(2);
+    expect((await readProfileState(client.profile.id)).session.attempts).toEqual(client.state.session.attempts);
+  });
+
+  it('waits between transient retries and stops at the configured retry limit',async()=>{
+    vi.useFakeTimers({toFake:['setTimeout','clearTimeout']});
+    const client=await local([]);let calls=0;
+    let start!:()=>void;
+    const started=new Promise<void>(resolve=>{start=resolve;});
+    const fetcher:typeof fetch=async(input)=>{
+      if(String(input).includes('/me'))return Response.json({version:1,...identity});
+      calls++;start();
+      return new Response('{}',{status:503,headers:{'Content-Type':'application/json'}});
+    };
+    const run=synchronizeProfile(client.profile.id,{fetcher});
+    const rejected=expect(run).rejects.toMatchObject({status:503});
+    await started;
+    await vi.advanceTimersByTimeAsync(0);expect(calls).toBe(1);
+    await vi.advanceTimersByTimeAsync(249);expect(calls).toBe(1);
+    await vi.advanceTimersByTimeAsync(1);expect(calls).toBe(2);
+    await vi.advanceTimersByTimeAsync(749);expect(calls).toBe(2);
+    await vi.advanceTimersByTimeAsync(1);expect(calls).toBe(3);
+    await rejected;
+  });
+
+  it('times out a stuck sync request as a recognizable network failure',async()=>{
+    vi.useFakeTimers({toFake:['setTimeout','clearTimeout']});const client=await local([]);let signal:AbortSignal|undefined;
+    let start!:()=>void;
+    const started=new Promise<void>(resolve=>{start=resolve;});
+    const fetcher:typeof fetch=async(input,init)=>{
+      if(String(input).includes('/me'))return Response.json({version:1,...identity});
+      signal=init?.signal as AbortSignal;start();
+      return new Promise<Response>((_resolve,reject)=>init?.signal?.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError'))));
+    };
+    const run=synchronizeProfile(client.profile.id,{fetcher});
+    const rejected=expect(run).rejects.toBeInstanceOf(SyncNetworkError);
+    await started;
+    await vi.advanceTimersByTimeAsync(0);
+    for(const elapsed of [12000,250,12000,750,12000])await vi.advanceTimersByTimeAsync(elapsed);
+    await rejected;
+    expect(signal?.aborted).toBe(true);
+  });
+
+  it('aborts without retrying and never retries auth or conflict responses',async()=>{
+    vi.useFakeTimers({toFake:['setTimeout','clearTimeout']});const client=await local([]);let calls=0;
+    let start!:()=>void;
+    const started=new Promise<void>(resolve=>{start=resolve;});
+    const fetcher:typeof fetch=async(input,init)=>{
+      if(String(input).includes('/me'))return Response.json({version:1,...identity});
+      calls++;start();return new Promise((_resolve,reject)=>init?.signal?.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError'))));
+    };
+    const controller=new AbortController(),run=synchronizeProfile(client.profile.id,{fetcher,signal:controller.signal});
+    await started;
+    await vi.advanceTimersByTimeAsync(0);controller.abort();
+    await expect(run).rejects.toMatchObject({name:'AbortError'});expect(calls).toBe(1);
+    for(const scenario of ['401','403','409','413','invalid-json','wrong-version'] as const){
+      calls=0;
+      const responseFetcher:typeof fetch=async(input)=>{
+        if(String(input).includes('/me'))return Response.json({version:1,...identity});
+        calls++;
+        if(scenario==='invalid-json')return new Response('{',{headers:{'Content-Type':'application/json'}});
+        if(scenario==='wrong-version')return Response.json({version:99,events:[],nextCursor:0,hasMore:false});
+        return Response.json({error:'expected'},{status:Number(scenario)});
+      };
+      await expect(synchronizeProfile(client.profile.id,{fetcher:responseFetcher})).rejects.toThrow();
+      expect(calls).toBe(1);
+    }
+  });
+
+  it('bounds identity lookup before touching the outbox and accepts cancellation during backoff',async()=>{
+    vi.useFakeTimers({toFake:['setTimeout','clearTimeout']});
+    const client=await local([attempt('identity-pending')]);let calls=0;
+    const fetcher:typeof fetch=async(_input,init)=>{
+      calls++;
+      return new Promise((_resolve,reject)=>init?.signal?.addEventListener('abort',()=>reject(new DOMException('Aborted','AbortError'))));
+    };
+    const run=synchronizeProfile(client.profile.id,{fetcher});
+    const rejected=expect(run).rejects.toBeInstanceOf(SyncNetworkError);
+    for(const elapsed of [12000,250,12000,750,12000])await vi.advanceTimersByTimeAsync(elapsed);
+    await rejected;expect(calls).toBe(3);
+    expect((await pendingEvents(client.profile.id,identity.ownerId)).count).toBe(2);
+    expect((await readSyncBinding(client.profile.id))?.cursor).toBe(0);
+
+    const controller=new AbortController();calls=0;
+    const retrying=verifiedSyncIdentity(async()=>{calls++;throw new TypeError('offline');},controller.signal);
+    const cancelled=expect(retrying).rejects.toMatchObject({name:'AbortError'});
+    await vi.advanceTimersByTimeAsync(0);expect(calls).toBe(1);
+    controller.abort();await cancelled;
+    await vi.advanceTimersByTimeAsync(12000);expect(calls).toBe(1);
+    expect(vi.getTimerCount()).toBe(0);
+    await expect(verifiedSyncIdentity(fetcher,controller.signal)).rejects.toMatchObject({name:'AbortError'});
+    expect(calls).toBe(1);
   });
 
   it('enforces both batch count and actual UTF8 body size while consuming paginated receipts',async()=>{
