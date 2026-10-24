@@ -110,10 +110,25 @@ produce `submitted-for-review`, que no acredita acierto ni recuperación
 independiente. La sesión y los IDs históricos siguen en Session v1.
 
 G1-I genera `src/content/lexicon-pool.generated.json` desde las fuentes locales
-OpenJLPT y JMdict NG, sin copiar sentidos ni convertir candidatos en contenido
-del curso. El verificador imprime N4 5.187, N3 11.373, N2 7.272 y N1 15.247
-candidatos; prioriza etiquetas comunes, excluye términos marcados y reemplaza
-段/腹/矢 por 階段/空腹/矢印. No incluye datos CEJC/BCCWJ.
+OpenJLPT y JMdict NG. C02 corrigió entidades XML y resolución por pareja/sentido
+(AU03a-H02/H03): cada candidato conserva `jmdictId` y `senseIds` permitidos,
+restricciones `re_restr/stagk/stagr/re_nokanji` y prioridad de su variante; la
+banda directa usa los kanji de la forma emitida. Se admite cualquier sentido
+no excluido compatible con esa pareja, sin copiar glosas ni afirmar que la glosa
+española de una tabla esté validada. Una entrada puramente kana no requiere
+`re_nokanji`; la revisión de integración detectó y corrigió ese caso ausente del
+candidato original.
+
+Comprobación C02 2026-10-23: cuatro pruebas focales Vitest; generación y `--check`
+exit 0; cotejo integral de 32.542 parejas con la fuente fijada, sus prioridades y
+sentidos permitidos. Por script: N4 5.198, N3 10.752, N2 6.249, N1 10.343.
+Evidencia/hash: `output/verification/c02-pool-20261023/result.json`. Cambiar reglas
+en `scripts/lexicon-jmdict.mjs` y `build-lexicon-pool.mjs`, ampliar las fixtures y
+regenerar el pool una vez; consumidores no deben resolver por palabra especial.
+Los IDs curriculares, tablas, intentos y kanji enseñados no cambian por filtrar
+candidatos. Preserva reemplazos 段/腹/矢 por 階段/空腹/矢印 y no usa CEJC/BCCWJ.
+Resolver las tablas contra el diccionario y disponer aliases por sentido/objetivo
+sigue pendiente de H05; candidato no equivale a contenido enseñado.
 
 **Evidencia de catálogo (`check:global-course`, G2):** cobertura 1.444/1.444 F–N1
 y 160/160 T; 2.783 objetivos, 219 planes, 219 lecciones curriculares, 66 unidades,
