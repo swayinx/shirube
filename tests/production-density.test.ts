@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { newLemmaCount, productionDensityIssues } from '../src/content/production-density';
+import { densityEntryRoleIssue, newLemmaCount, productionDensityIssues } from '../src/content/production-density';
 
 const entries = (lemmas: string[]) => lemmas.map((lemma, index) => ({ lemma, densityRole: 'new-lemma' as 'new-lemma' | 'support' | 'reuse', reusesCanonicalItemId: undefined as string | undefined, id: String(index), lessonId: 'l', reading: '', romaji: '', meaningEs: '', acceptedMeaningsEs: [], pos: '', level: 'N4' as const, editorialIds: [], kanji: [], prerequisiteItemIds: [], registerBand: 'consenso-registros' as const, contextNoteEs: '', examples: [], source: { lexicon: '', url: '', accessedAt: '', examplesAuthor: '' }, license: { lexicon: '', examples: '' }, status: 'generado' as const, review: { status: 'draft' as const, note: '' } }));
 
@@ -26,8 +26,21 @@ describe('D14 production density', () => {
     expect(productionDensityIssues({ level: 'N4', kind: 'lexical', entries: entries(['a','b','c','d','e','f','g']), patternCount: 1 })).toEqual([]);
   });
 
-  it('has no lexical minimum for grammar, reading, or review lessons', () => {
-    for (const kind of ['grammar', 'reading', 'review'] as const)
-      expect(productionDensityIssues({ level: 'N3', kind, entries: [], patternCount: kind === 'grammar' ? 1 : 0 })).toEqual([]);
+  it('infers missing classifications and still enforces reading/review ceilings', () => {
+    expect(productionDensityIssues({ level: 'N4', entries: entries(['a','b','c']), patternCount: 0 })[0]).toContain('mínimo permitido 4');
+    expect(productionDensityIssues({ level: 'N4', kind: 'reading', entries: entries(Array.from({ length: 9 }, (_, i) => String(i))), patternCount: 0 }).join(' ')).toContain('máximo permitido 8');
+    expect(productionDensityIssues({ level: 'N4', kind: 'review', entries: [], patternCount: 3 }).join(' ')).toContain('patrones nuevos 3');
+    expect(productionDensityIssues({ level: 'N4', kind: 'review', entries: entries(['a','b','c','d']), patternCount: 0 })[0]).toContain('contradictoria');
+  });
+
+  it('requires evidence for support and canonical linkage for reuse roles', () => {
+    const [support, reuse] = entries(['support', 'reuse']);
+    support.densityRole = 'support';
+    reuse.densityRole = 'reuse';
+    expect(densityEntryRoleIssue(support)).toContain('justificación');
+    expect(densityEntryRoleIssue(reuse)).toContain('reusesCanonicalItemId');
+    expect(densityEntryRoleIssue({ ...support, supportJustificationEs: 'Contexto contextual, no objetivo principal.' })).toBeUndefined();
+    expect(densityEntryRoleIssue({ ...reuse, reusesCanonicalItemId: 'canonical.id' })).toBeUndefined();
+    expect(densityEntryRoleIssue({ ...reuse, densityRole: 'new-lemma', reusesCanonicalItemId: 'canonical.id' })).toContain('no puede reutilizar');
   });
 });
