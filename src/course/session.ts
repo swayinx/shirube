@@ -1,6 +1,7 @@
 import { validPendingLatin, type PendingLatinBuffer } from '../learning/input-conversion';
 import { catalogVersion, inputModeForResponse, itemFor, lessonById, lessonIndexById, lessons, learningPathLessonIds, objectiveById, taskByLessonAndId, validateTaskContract, type Item, type Task } from './catalog-runtime';
 import { teachingIndexForLesson as teachingForLesson } from './teaching-index';
+import { isResponseOutcomeAllowed } from './response-contract';
 import type { TeachingStep } from './teaching';
 import type { TeachingIndexStep } from './teaching-index';
 export { catalogVersion };
@@ -186,7 +187,8 @@ function meaningTargetMismatch(attempt:Attempt):boolean {
 }
 export function evaluateAttempt(attempt:Attempt) {
   const mismatch=meaningTargetMismatch(attempt);
-  return {...attempt,...(mismatch?{outcome:'redirected' as const,diagnosis:'target-mismatch' as const,recognizedKind:'meaning' as const}:{}),reclassified:mismatch};
+  const outcome=attempt.kind==='open-response'&&!isResponseOutcomeAllowed(attempt.kind,attempt.outcome)?'submitted-for-review':attempt.outcome;
+  return {...attempt,...(mismatch?{outcome:'redirected' as const,diagnosis:'target-mismatch' as const,recognizedKind:'meaning' as const}:{}),...(outcome!==attempt.outcome?{outcome}:{}),reclassified:mismatch};
 }
 export function recordAnswer(s:Session,omitted=false,itemOverride?:Item,taskOverride?:Task):Session {
   if(s.phase!=='practice'||s.feedback)return s;
@@ -216,7 +218,7 @@ export function nextLesson(s:Session):Session {
   const nextIndex=nextId?lessonIndexById.get(nextId)??-1:s.lessonIndex;
   return {...s,lessonIndex:nextIndex>=0?nextIndex:s.lessonIndex,phase:'intro',taskIndex:0,answer:'',pendingLatin:undefined,helpUsed:false,correctionUsed:false,feedback:null,round:nextId?s.round:s.round+1,introStepId:undefined,viewedTeachingStepIds:undefined,reviewTaskIds:undefined};
 }
-export const independent = (attempt:Attempt) => attempt.mode!=='guided'&&!attempt.assisted&&!attempt.correction;
+export const independent = (attempt:Attempt) => attempt.kind!=='open-response'&&attempt.mode!=='guided'&&!attempt.assisted&&!attempt.correction;
 
 function isNearForm(answer:string,expected:string,kind:Task['kind']) {
   // Solo diagnostica una respuesta escrita en kana de al menos dos signos; romaji y kana aislado no admiten esta inferencia.
@@ -323,9 +325,10 @@ export function decodeSession(value: unknown): Session {
   if (s.feedback !== null) {
     // Otra actividad puede haber registrado intentos después de este resultado pausado.
     const latest = activeAttempt(value as Session);
+    const projectedOutcome=record(latest)?evaluateAttempt(latest as Attempt).outcome:undefined;
     if (s.phase !== 'practice' || !record(latest) || latest.lessonId !== lesson.id ||
         latest.taskId !== activeTask.id || latest.itemId !== activeTask.itemId ||
-        latest.kind !== activeTask.kind || latest.mode !== activeTask.mode || latest.outcome !== s.feedback) {
+        latest.kind !== activeTask.kind || latest.mode !== activeTask.mode || (latest.outcome !== s.feedback && projectedOutcome !== s.feedback)) {
       throw new TypeError('Invalid demo state');
     }
   }
@@ -342,7 +345,11 @@ export function decodeSession(value: unknown): Session {
       pausedIds.add(checkpoint.lessonId);
     }
   }
-  const session=s as Session;
+  let session=s as Session;
+  if(session.feedback!==null&&activeTask.kind==='open-response') {
+    const feedback=evaluateAttempt(activeAttempt(session)!).outcome;
+    if(feedback!==session.feedback)session={...session,feedback};
+  }
   registerAttemptRoot(session.attempts);
   return session;
 }
