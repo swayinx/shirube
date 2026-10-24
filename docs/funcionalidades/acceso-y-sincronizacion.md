@@ -1,6 +1,6 @@
 # ACCESO-01 / SYNC-01 / OFFLINE-01 — acceso privado y datos remotos
 
-Estado 2026-10-23: **AUTH y API/D1 implementados y comprobados localmente; infraestructura Free preparada y protegida; activos integrados en configuración y bundle local; despliegue de producto pendiente**. R2 sigue excluido por gasto cero. C05 posee sincronización del cliente/offline;
+Estado 2026-10-23: **C04 de implementación cerrada localmente: AUTH/API/D1 y activos autenticados preparados y comprobados; infraestructura Free protegida; C15 de despliegue de producto pendiente**. R2 sigue excluido por gasto cero. C05 posee sincronización del cliente/offline;
 C04 no acredita por sí solo convergencia ni uso desde dos dispositivos.
 
 ## Finalidad y fuentes
@@ -151,7 +151,13 @@ el índice con `npm run generate:worker-media-index` al cambiar medios. Antes de
 publicar, migrar D1 y comprobar
 la URL privada; las pruebas locales no acreditan el despliegue ni sync/offline.
 No hay datos remotos anteriores que migrar en esta pieza y el Worker 503 publicado
-permanece intacto. C04 sigue en progreso.
+permanece intacto. **C04 cerrada en su alcance de implementación/preparación**:
+26 pruebas locales y typecheck, revisión independiente estática sin P0/P1 confirmado,
+y dry-run actualizado. Los hashes de código/pruebas siguen iguales a la evidencia;
+no se repitieron controles inmutables. La revisión hija no pudo ejecutar Vitest
+por dependencias ausentes (exit127), por lo que no se le atribuyen las 26 pruebas.
+C15 aún debe migrar D1 remoto y verificar login/guardar/sync en dos contextos;
+A08/A14 no se declaran íntegramente conformes con esta pieza.
 
 ## Preparación de cuenta — 2026-10-23 (America/Lima)
 
