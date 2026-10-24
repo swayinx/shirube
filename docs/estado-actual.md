@@ -1,6 +1,12 @@
 # Shirube — estado vigente
 
-**Actualizado:** 2026-10-24. **Situación:** nuevo coordinador con goal confirmado `active` tras el relevo por `usageLimited`; C00–C06 cerradas localmente; C07 en curso; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
+**PARADO POR ORDEN DEL USUARIO — 2026-10-24.** Goal nativo `01a16e3f-77f0-7751-ab57-ed7d12aaae8b` confirmado `paused`. No reanudar automáticamente ni abrir otro goal/chat. C00–C06 siguen cerradas localmente; C07 incompleta.
+
+Punto de parada: HEAD anterior a esta constancia `d997f28eeb1f`; 341 rutas de producto con cambios sin commit, preservadas en raíz. Copia del diff binario y de archivos nuevos, hashes y listado exacto: [checkpoint](../output/verification/stop-20261024/state.json). No resetear ni confirmar todo el árbol: hay ocho informes ajenos preservados.
+
+Último build de UI corregido: exit0, `output/verification/c07-f10-context-build-ui.log`. F01 navegador pasó; F10 abierta quedó en timeout esperando «Empezar práctica», sin diagnóstico final: `output/playwright/c07-f01-20261024/f10-open-result.txt` y `f10-open-diagnostic.txt`. La integración de fuentes/77 portadas/F01/medios/contrato compartido sigue sin commit de producto. El hijo F09 quedó `interrupted` en `/home/chris/.t3/worktrees/shirube/t3-2bd93b7b`, HEAD `32dff647e056`, con trabajo conservado y no aprobado. VOICEVOX, servidores QA y navegadores de esta tarea se detuvieron. Solo una nueva orden del usuario autoriza continuar.
+
+**Actualizado:** 2026-10-24. **Situación anterior al paro:** nuevo coordinador con goal confirmado `active` tras el relevo por `usageLimited`; C00–C06 cerradas localmente; C07 en curso; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
 
 **Autoridad:** [plan único C00–C16 y criterios A01–A15](plan-maestro/plan-final-curso-completo.md). **Estado de entregas:** [ejecucion-cierre.json](plan-maestro/ejecucion-cierre.json). **Pruebas/delegación:** [reglas proporcionales](plan-maestro/reglas-de-ejecucion.md). El orden antiguo G0–G8 y sus aprobaciones se sustituyen; sus defectos/resultados permanecen como evidencia.
 

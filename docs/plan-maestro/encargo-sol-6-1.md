@@ -1,5 +1,7 @@
 # Encargo vigente — continuación del cierre privado F–N1
 
+**PARADO el 2026-10-24 por orden expresa.** Goal nativo `01a16e3f-77f0-7751-ab57-ed7d12aaae8b`: `paused`. No ejecutar las siguientes acciones del encargo hasta que el usuario solicite reanudar. [Constancia y fuentes preservadas](../estado-actual.md); checkpoint `output/verification/stop-20261024/state.json`.
+
 Actualizado 2026-10-24. Leer [CONTINUAR.md](../../CONTINUAR.md), autosuficiente y
 actualizado por hook desde [la cola única](ejecucion-cierre.json), el plan y las
 reglas existentes. Este encargo no crea otro plan ni reactiva secuencias antiguas.

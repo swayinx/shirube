@@ -1,5 +1,7 @@
 # Shirube — leer este archivo para continuar
 
+**PARADO POR ORDEN EXPRESA DEL USUARIO (2026-10-24).** Goal `01a16e3f-77f0-7751-ab57-ed7d12aaae8b`: `paused`. No continuar automáticamente, no crear otro goal/chat. Leer primero la parada en [estado actual](docs/estado-actual.md) y el [checkpoint con fuentes y trabajo del hijo preservados](output/verification/stop-20261024/state.json). Solo una nueva orden autoriza reanudar.
+
 Este es el relevo autosuficiente para cualquier modelo, sin acceso a chats.
 Contiene el estado, trabajo restante, requisitos de cierre, comprobaciones,
 responsables y puntos de entrada. Para implementar hay que abrir el código
@@ -12,8 +14,8 @@ archivo. No lee chats, inventa progreso ni ejecuta tests/builds. Los cambios
 todavía sin registrar no son un avance confirmado. No editar el bloque AUTO.
 
 <!-- BEGIN CONTINUAR AUTO -->
-<!-- inputs-sha256: 313090a1f9ea3ab9b5467d0f16591638bf3d6d45b62af24157789ea98f2413be -->
-**Actualización:** 2026-10-24T17:57:53.826Z. **Base Git anterior a esta generación:** `32dff64`.
+<!-- inputs-sha256: 0047852ebc96506f049c7aea537429fc5a9abd43ae5ddc53e573c88d8ca59cad -->
+**Actualización:** 2026-10-24T18:14:01.551Z. **Base Git anterior a esta generación:** `d997f28`.
 **Origen:** registro de entregas, plan, reglas y AGENTS del mismo corte. Este bloque se regenera; no editarlo a mano.
 
 ## Estado y siguiente trabajo
@@ -79,10 +81,10 @@ Siguiente acción: Reutilizar en C14; repetir solo controles afectados por cambi
 Últimos commits: `e7c200d`, `1656d17`.
 Evidencia reciente: `output/verification/c06-native-probe-20261024/firefox-paste-keyboard.json`; `output/verification/c06-native-probe-20261024/webkit-paste-keyboard.json`; `output/verification/c06-native-probe-20261024/firefox-coordinate-check.json`.
 
-**C07 — Reparar y completar F más N5.** C00–C06 conservadas done locales; C07 fuente integrada sin commit de esta pieza:77 portadas nuevas/321 SVG globales,10 pendientes F/N5 heredadas+7 F01. F01 aporta6 lecciones/6 objetivos/28 tareas y6 modelos TTS; conocimiento de escrituras separado de habilidades y presupuesto léxico. Validación común fuente/runtime unificada con red→green;5 pruebas/typecheck/prefijos432-81-20922 pasan. Primer build UI y navegador F01 pasan; contexto F10 corregido que adelantaba acción y segunda compilación/escucha abierta final pendientes.208 clips N5 previos completados,1727refs N5 verificadas.12 F10 y3 pausa F09 generados;22 F09 aún planned. Humanos144381 preservados como candidato:6 grabaciones/8refs preparadas,14faltan; contar moras no cierra ritmoF09.6. Quedan72 IDs F planned; nuevo hijo restaura objetivo acústico y completa controles.
-Siguiente acción: Terminar build/navegación F10 corregido y confirmar integración actual con derivados y docs; continuar producción de fundamentos planned desde tablas/contrato común y resolución F09. No cerrar C07 por mínimos sin cobertura/medios/portadas/muestra final.
+**C07 — Reparar y completar F más N5.** C00–C06 conservadas done locales; C07 fuente integrada sin commit de esta pieza:77 portadas nuevas/321 SVG globales,10 pendientes F/N5 heredadas+7 F01. F01 aporta6 lecciones/6 objetivos/28 tareas y6 modelos TTS; conocimiento de escrituras separado de habilidades y presupuesto léxico. Validación común fuente/runtime unificada con red→green;5 pruebas/typecheck/prefijos432-81-20922 pasan. Primer build UI y navegador F01 pasan; contexto F10 corregido que adelantaba acción y segunda compilación/escucha abierta final pendientes.208 clips N5 previos completados,1727refs N5 verificadas.12 F10 y3 pausa F09 generados;22 F09 aún planned. Humanos144381 preservados como candidato:6 grabaciones/8refs preparadas,14faltan; contar moras no cierra ritmoF09.6. Quedan72 IDs F planned; nuevo hijo restaura objetivo acústico y completa controles. PARADA EXPRESA: goal pausado, hijo F09 interrumpido sin hijos pendientes, servidores/VOICEVOX detenidos. Último build corregido pasa; navegación F10 abierta no concluyó (timeout esperando Empezar práctica). No continuar depuración ni implementación hasta nueva orden.
+Siguiente acción: Solo tras nueva orden del usuario: leer checkpoint de parada, conservar fuentes sucias y revisar trabajo interrumpido F09; diagnosticar el timeout GUI F10, terminar integración/commit C07 y seguir alcance pendiente.
 Últimos commits: `94ea5e4`, `e7c200d`, `1656d17`.
-Evidencia reciente: `output/verification/c07-f10-acoustic-trace.json`; `output/verification/c07-orthography-source-20261024/results.json`; `output/playwright/c07-f01-20261024/f01-result.json`.
+Evidencia reciente: `output/verification/c07-f10-context-build-ui.log`; `output/playwright/c07-f01-20261024/f10-open-result.txt`; `output/verification/stop-20261024/state.json`.
 
 ### Tramos pendientes del curso
 
@@ -106,14 +108,12 @@ Evidencia reciente: `output/verification/c07-f10-acoustic-trace.json`; `output/v
 ## Coordinación y trabajo ya asignado
 
 Coordinador registrado: **gpt-6.1-sol**, opciones `{"reasoningEffort":"high","serviceTier":"default"}`. Hilo `mcp:60aec804-14f3-46e0-9bf1-f7334b1adde9`.
-Goal registrado: `01a16e3f-77f0-7751-ab57-ed7d12aaae8b`; última lectura guardada: `active`. Esto no consulta su estado vivo ni reactiva goals históricos.
+Goal registrado: `01a16e3f-77f0-7751-ab57-ed7d12aaae8b`; última lectura guardada: `paused`. Esto no consulta su estado vivo ni reactiva goals históricos.
 
 Si otro modelo asume el relevo, debe existir un único coordinador escritor. Este documento permite continuar sin leer chats; no detiene al coordinador ni a los hijos existentes. Conservar sus cambios y consultar las tareas por ID cuando haga falta integrar su resultado.
 
-**Hijos activos registrados: 1.**
+**Hijos activos registrados: 0.**
 
-- **F09 contrastes controlados conservando objetivos** — gpt-6-luna, `{"reasoningEffort":"max","serviceTier":"default"}`, estado `running`.
-  Task ID: `node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-controlled-completion-r4-max-20261024`. Propiedad: `src/course/f09-batch.json`, `src/content/audio-references/f09.json`, `scripts/generate-audio.mjs`, `scripts/check-audio-selection.mjs`.
 
 ## 1. Una definición de terminado
 
