@@ -13,7 +13,7 @@ Coherencia C02 (2026-10-24): relaciones editoriales recíprocas verificadas en t
 
 C02 (2026-10-24): [densidad y revisiones históricas](contenido-grafo-y-repasos.md#c02--densidad-y-revisiones-2026-10-24), [modelos de audio esperados](audio-de-ensenanza.md#c02--modelos-esperados-y-referencias-ausentes-2026-10-24) y [migración docente](ensenanza-y-aplicacion.md#c02--revisiones-docentes-e-historial-2026-10-24) integrados; evidencia final en la cola.
 
-C03 en integración: [memoria/mezcla/carga](repasos-por-objetivo.md#c03--contrato-de-memoria-en-implementación-2026-10-24) y [selección por utilidad/frecuencia](inicio-y-siguiente-paso.md#c03--utilidad-y-frecuencia-2026-10-24). C07 repara [modelos de lectura](contenido-grafo-y-repasos.md#c07--modelos-de-lectura-d02d06-2026-10-24).
+C03 implementada y comprobada localmente: [memoria/mezcla/carga](repasos-por-objetivo.md#c03--contrato-de-memoria-en-implementación-2026-10-24) y [selección por utilidad/frecuencia](inicio-y-siguiente-paso.md#c03--utilidad-y-frecuencia-2026-10-24). [Cierre, carga y límites](repasos-por-objetivo.md#c03--cierre-de-implementación-2026-10-24). C07 repara [modelos de lectura](contenido-grafo-y-repasos.md#c07--modelos-de-lectura-d02d06-2026-10-24).
 
 ## Catálogo
 

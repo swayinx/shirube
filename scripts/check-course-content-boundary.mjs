@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const entry = resolve(root, 'prototipo-ui/start.tsx');
 const eagerContent = /(?:^|\/)src\/course\/(?:f12-particles-batch(?:\.json|\.ts|\.runtime\.json|\.teaching\.json)|f12-particles-teaching\.ts|lesson-payloads\/(?!catalog-index\.json$|index\.json$)[^/]+\.json)$/u;
-const importPattern = /(?:^|\n)\s*(?:import\s+(?!type\b)(?:[^'";]*?\s+from\s+)?|export\s+[^'";]*?\s+from\s+)['"]([^'"]+)['"]/gu;
+const importPattern = /(?:^|\n)\s*(?:import\s+(?!type\b)(?:[^'";]*?\s+from\s+)?|export\s+(?!type\b)[^'";]*?\s+from\s+)['"]([^'"]+)['"]/gu;
 const dynamicPattern = /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)|\brequire\s*\(\s*['"]([^'"]+)['"]\s*\)/gu;
 const visited = new Set();
 const chain = new Map([[entry, [entry]]]);
@@ -28,6 +28,7 @@ while (queue.length) {
   visited.add(file);
   const source = await readFile(file, 'utf8');
   if (eagerContent.test(file.slice(root.length + 1).replaceAll('\\', '/'))) violations.push(chain.get(file));
+  if (file === resolve(root, 'src/course/catalog.ts')) violations.push(chain.get(file));
   const relative = file.slice(root.length + 1).replaceAll('\\', '/');
   if (relative !== 'src/course/catalog.ts' && /(?:^|\n)\s*(?:import\s+(?!type\b)[^;\n]+?\sfrom\s*|export\s+\*\s+from\s*)['"](?:\.\/catalog|\.\.\/src\/course\/catalog)(?:\.ts)?['"]/mu.test(source)) {
     violations.push([...chain.get(file), `${file} [runtime import of source catalog; use generated catalog-runtime]`]);
@@ -57,7 +58,7 @@ while (queue.length) {
 }
 
 if (violations.length) {
-  console.error('Contenido curricular F12 alcanzable desde Inicio o escape dinámico/require no permitido:');
+  console.error('Frontera de contenido vulnerada: catálogo fuente, F12 eager o carga dinámica no permitida:');
   for (const path of violations) console.error(`  ${path.map(file => file.slice(root.length + 1)).join(' -> ')}`);
   process.exitCode = 1;
 } else {
