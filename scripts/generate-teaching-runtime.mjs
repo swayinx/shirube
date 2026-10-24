@@ -98,10 +98,20 @@ try {
         return index;
       });
       const id = step.id.startsWith(stepPrefix) ? `~${step.id.slice(stepPrefix.length)}` : step.id;
-      return step.legacyStepIds?.length ? [id, introduced, step.legacyStepIds] : [id, introduced];
+      const revisions = (step.previousRevisions ?? []).map(revision => [revision.id, revision.introducedObjectiveIds.map(objectiveId => {
+        const index = objectiveIndexes.get(objectiveId);
+        if (index === undefined) throw new Error(`${plan.lessonId}/${step.id}: unknown historical objective ${objectiveId}`);
+        return index;
+      })]);
+      return revisions.length ? [id, introduced, step.legacyStepIds ?? [], revisions] : step.legacyStepIds?.length ? [id, introduced, step.legacyStepIds] : [id, introduced];
     });
     const issues = teaching.teachingSourcePublicationIssues(plan).map(publicationIssueIndex);
-    return [lessonIndex, steps, reviewRecordIndex(plan.review), issues];
+    const previousIntroduced = (plan.previousIntroducedObjectiveIds ?? []).map(objectiveId => {
+      const index = objectiveIndexes.get(objectiveId);
+      if (index === undefined) throw new Error(`${plan.lessonId}: unknown previous objective ${objectiveId}`);
+      return index;
+    });
+    return previousIntroduced.length ? [lessonIndex, steps, reviewRecordIndex(plan.review), issues, previousIntroduced] : [lessonIndex, steps, reviewRecordIndex(plan.review), issues];
   });
   const lessonIds = catalog.lessons.map(lesson => lesson.id);
   const activeItemIds = new Set(catalog.items.map(item => item.id));

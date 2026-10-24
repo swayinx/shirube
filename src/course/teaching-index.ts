@@ -4,16 +4,17 @@ import { lessons, objectives, reviewLessonIds } from './catalog-runtime';
 export type TeachingIndexReview =
   | { status: 'draft'; note: string }
   | { status: 'approved'; reviewer: string; reviewedAt: string; scope: Array<'teaching'|'sources'>; note?: string };
-export type TeachingIndexStep = { id: string; introducedObjectiveIds: string[]; legacyStepIds?: string[] };
+export type TeachingIndexStep = { id: string; introducedObjectiveIds: string[]; legacyStepIds?: string[]; previousRevisions?: Array<{ id: string; introducedObjectiveIds: string[] }> };
 export type TeachingPlanIndex = {
   lessonId: string;
   steps: TeachingIndexStep[];
+  previousIntroducedObjectiveIds?: string[];
   review: TeachingIndexReview;
   publicationIssues: string[];
   publicationReady: boolean;
 };
 
-type GeneratedPlan = [lessonIndex: number, steps: Array<[id: string, introducedObjectiveIndices: number[], legacyStepIds?: string[]]>, reviewIndex: number, publicationIssueIndices: number[]];
+type GeneratedPlan = [lessonIndex: number, steps: Array<[id: string, introducedObjectiveIndices: number[], legacyStepIds?: string[], previousRevisions?: Array<[id: string, objectiveIndices: number[]]>]>, reviewIndex: number, publicationIssueIndices: number[], previousIntroducedObjectiveIndices?: number[]];
 type GeneratedIndex = { publicationIssueStrings: string[]; reviewRecords?: TeachingIndexReview[]; plans: Array<GeneratedPlan | (Omit<TeachingPlanIndex, 'publicationReady'> & { publicationIssueIndices?: number[] })> };
 const data = generated as unknown as GeneratedIndex;
 const knownLessons = new Set(lessons.map(lesson => lesson.id));
@@ -31,21 +32,23 @@ const plans = new Map<string, Omit<TeachingPlanIndex, 'publicationReady'>>(
         }),
       }];
     }
-    const [lessonIndex, compactSteps, reviewIndex, publicationIssueIndices] = value;
+    const [lessonIndex, compactSteps, reviewIndex, publicationIssueIndices, previousIntroducedObjectiveIndices] = value;
     const lessonId = lessons[lessonIndex]?.id;
     const review = data.reviewRecords?.[reviewIndex];
     if (!lessonId || !review) throw new RangeError('Invalid compact teaching plan reference.');
-    const steps = compactSteps.map(([encodedId, objectiveIndices, legacyStepIds]) => {
+    const steps = compactSteps.map(([encodedId, objectiveIndices, legacyStepIds, previousRevisions]) => {
       const id = encodedId.startsWith('~') ? `teach.${lessonId}.${encodedId.slice(1)}` : encodedId;
       const introducedObjectiveIds = objectiveIndices.map(index => {
         const objectiveId = objectives[index]?.id;
         if (!objectiveId) throw new RangeError(`Unknown objective index in teaching plan ${lessonId}`);
         return objectiveId;
       });
-      return { id, introducedObjectiveIds, ...(legacyStepIds?.length ? { legacyStepIds } : {}) };
+      const revisions = previousRevisions?.map(([revisionId, indices]) => ({ id: revisionId, introducedObjectiveIds: indices.map(index => objectives[index]?.id).filter((id): id is string => !!id) }));
+      return { id, introducedObjectiveIds, ...(legacyStepIds?.length ? { legacyStepIds } : {}), ...(revisions?.length ? { previousRevisions: revisions } : {}) };
     });
     return [lessonId, {
       lessonId, steps, review,
+      ...(previousIntroducedObjectiveIndices?.length ? { previousIntroducedObjectiveIds: previousIntroducedObjectiveIndices.map(index => objectives[index]?.id).filter((id): id is string => !!id) } : {}),
       publicationIssues: publicationIssueIndices.map(index => {
       const value = data.publicationIssueStrings[index];
       if (typeof value !== 'string') throw new RangeError(`Unknown publication issue index for ${lessonId}`);
