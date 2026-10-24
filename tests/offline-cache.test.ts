@@ -50,7 +50,7 @@ async function harness(options: { me?: () => Response | Promise<Response>; failP
       return Response.json({ schema: 1, ...current });
     }
     if (options.beforeAsset) await options.beforeAsset(url.pathname);
-    if (url.pathname === '/assets/main.js') return new Response('app-code', { headers: { 'Content-Type': 'text/javascript', 'Content-Length': '8' } });
+    if (/^\/assets\/[^/]+\.js$/u.test(url.pathname)) return new Response('app-code', { headers: { 'Content-Type': 'text/javascript', 'Content-Length': '8' } });
     if (url.pathname === '/course-audio/sample.ogg') return new Response('0123456789', { headers: { 'Content-Type': 'audio/ogg', 'Content-Length': '10' } });
     return new Response('<html>shell</html>', { headers: { 'Content-Type': 'text/html' } });
   };
@@ -70,13 +70,25 @@ async function harness(options: { me?: () => Response | Promise<Response>; failP
   };
   const fetchEvent = async (req: Request) => {
     let result: Promise<Response> | Response | undefined;
-    await dispatch('fetch', { request: req, respondWith(value: Promise<Response> | Response) { result = value; } });
+    const background: Promise<unknown>[] = [];
+    await dispatch('fetch', { request: req, respondWith(value: Promise<Response> | Response) { result = value; },waitUntil(value:Promise<unknown>){background.push(value);} });
+    await Promise.all(background);
     return result ? await result : undefined;
   };
   return { caches, dispatch, fetchEvent, messages, request, requests, stores };
 }
 
 describe('offline service worker', () => {
+  it('forwards Cloudflare endpoints and clears offline access on direct logout', async () => {
+    const h = await harness();
+    let installation: Promise<void> | undefined;
+    await h.dispatch('install',{waitUntil(value:Promise<void>){installation=value;}});
+    await installation;
+    assert.ok((await h.caches.keys()).length);
+    assert.equal(await h.fetchEvent(h.request('/cdn-cgi/access/login')),undefined);
+    assert.equal(await h.fetchEvent(h.request('/cdn-cgi/access/logout')),undefined);
+    assert.deepEqual(await h.caches.keys(),[]);
+  });
   it('instala el shell autenticado, cachea un recurso usado y los sirve offline; falla explícitamente si no se descargó', async () => {
     const h = await harness();
     let install: Promise<void> | undefined;
@@ -93,6 +105,22 @@ describe('offline service worker', () => {
     const missing = await offline.fetchEvent(offline.request('/lesson/not-downloaded.json'));
     assert.equal(missing!.status, 503);
     assert.match(await missing!.text(), /no descargado/u);
+  });
+
+  it('cachea todos los chunks pedidos en paralelo con la misma identidad', async () => {
+    const h = await harness();
+    let install: Promise<void> | undefined;
+    await h.dispatch('install', { waitUntil(value: Promise<void>) { install = value; } });
+    await install;
+    const paths = ['/assets/practice.js', '/assets/input.js', '/assets/audio.js'];
+    await Promise.all(paths.map(value => h.fetchEvent(h.request(value))));
+    const offline = await harness({ failPath: '/api/v1/me' });
+    for (const [name, entries] of h.stores) offline.stores.set(name, entries);
+    for (const value of paths) {
+      const cached = await offline.fetchEvent(offline.request(value));
+      assert.equal(cached!.status, 200, `El chunk usado ${value} debe estar disponible offline`);
+      assert.equal(await cached!.text(), 'app-code');
+    }
   });
 
   it('no intercepta ni guarda APIs y purga el namespace al observar 401', async () => {
@@ -252,7 +280,7 @@ it('genera un hash de artefacto con imports estáticos/css y excluye imports din
     const files = ['index.html', 'assets/main.js', 'assets/main.css', 'assets/bootstrap.js', 'assets/course.js', 'assets/dynamic.js'];
     for (const file of files) await writeFile(path.join(root, file), file);
     await writeFile(path.join(root, '.vite/manifest.json'), JSON.stringify({
-      'index.html': { file: 'index.html', isEntry: true, imports: ['src/main.tsx'], css: ['assets/main.css'] },
+      'index.html': { file: 'assets/main.js', isEntry: true, imports: ['src/main.tsx'], css: ['assets/main.css'] },
       'src/main.tsx': { file: 'assets/main.js', imports: ['prototipo-ui/inicio-cero.tsx'], dynamicImports: ['assets/dynamic.js'] },
       'prototipo-ui/inicio-cero.tsx': { file: 'assets/bootstrap.js', imports: ['assets/course.ts'] },
       'assets/course.ts': { file: 'assets/course.js' },

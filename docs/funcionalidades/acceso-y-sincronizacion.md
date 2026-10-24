@@ -371,3 +371,55 @@ caducada en subpeticiones; `/cdn-cgi/access/logout` es el endpoint oficial del
 dominio de aplicación. Salir revoca la sesión de Access entre aplicaciones,
 no equivale a borrar perfiles ni pendientes locales. La UI debe bloquear el
 perfil anterior y limpiar su caché antes de navegar al cierre de Access.
+
+## C05 — UI, identidad y caché integradas (2026-10-24)
+
+`use-profile-session.ts` enlaza el transporte al perfil abierto y a la cola local;
+`SyncPanel` ofrece sincronización manual, vinculación/importación con copia previa,
+identidad comprobada y estados local/pendiente/sync/offline/error/acceso requerido.
+La apertura y el cambio de perfil comprueban `/me` antes de mostrar aprendizaje.
+La UI solo lista perfiles de la identidad vigente o perfiles locales sin vínculo;
+las activaciones por archivo/restauración/importación también quedan protegidas.
+El error 401/403 y un mismatch conocido persisten `requiresOnlineAuth`, conservando
+perfil y outbox. Una nueva apertura offline no revoca ese bloqueo; la identidad
+correcta comprobada online lo limpia. Las ejecuciones viejas no adoptan otro perfil.
+Al salir con eventos pendientes se descarga una copia antes del logout; los datos
+locales permanecen y la caché privada se elimina.
+
+`public/sw.js` verifica por red la identidad, instala un shell completo con hashes
+y nombre propietario/versión y guarda recursos usados en su caché runtime.
+Las APIs permanecen fuera de Cache API. Actualizar instala antes de cambiar versión;
+un fallo conserva el shell anterior completo. Logout, 401/403 o cambio de cuenta
+invalidan operaciones pendientes y purgan cachés. Audio Range se resuelve desde
+el archivo completo; cuota/archivo ausente nunca se anuncian como descarga lista.
+El generador `generate-offline-manifest.mjs` incorpora HTML de entrada más imports
+estáticos y bootstrap; ambos builds lo ejecutan después de Vite. No descarga todo
+el universo multimedia. Nueva instalación o recurso no visitado pueden requerir red.
+
+Dos defectos de integración se reprodujeron y corrigieron: Vite declara el JS de
+entrada como `file`, por lo que se debe añadir también la clave HTML; comprobaciones
+`/me` paralelas de la misma cuenta impedían cachear varios chunks. Se reutiliza solo
+el propietario actual de la misma generación, conservando el rechazo a respuestas
+antiguas tras logout/cambio. Ambas pruebas fallan antes y pasan después. Una vista
+lazy ausente usa `ContentLoadBoundary` por página para conservar gestor de perfil y
+cola de guardado, con aviso, vuelta a Inicio y reintento; la entrada tiene otro
+boundary para fallos de arranque.
+
+Comprobaciones: 28 pruebas focales store/codec/cliente/SW; typecheck UI; build
+integrado y recompilación focal del corte UI (69.619 B gzip iniciales, mayor parte
+140.243 B, arranque 533.623 B). Navegación compilada en dos perfiles Chromium
+independientes con Worker/D1 locales: tres intentos y una presentación convergen
+exactos, outbox vacío, cursores locales 2/0; recarga offline, borrador, intento
+pendiente, vista no descargada, reconexión, cambio de cuenta, bloqueo offline tras
+mismatch y logout con caché vacía. Verificador de cuenta sintético, sin credenciales
+reales; no acredita Access/D1 remoto, teclado físico ni otros navegadores.
+Evidencia: `output/verification/c05-browser-20261024/{browser-results,identity-results}.json`
+y `output/verification/c05-20261024/{offline-html-*,offline-parallel-*,recovery-*}`.
+C05 continúa abierta por la revisión final de reintentos acotados y guardas UI;
+C15 conserva migración/remoto/dos contextos autenticados reales.
+
+La guarda de mismatch también se aplica a «Volver a comprobar acceso», no solo a
+la apertura. Si el perfil activo no corresponde a la identidad recién comprobada,
+queda marcado para comprobación online antes de permitir otra apertura offline.
+El cierre descarga copia cuando hay outbox confirmado localmente, además del
+rescate de borrador si el guardado local falla; no descarta eventos silenciosamente.

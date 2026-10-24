@@ -66,10 +66,11 @@ function validIdentityResponse(response) {
 
 async function observeMe(request) {
   const sequence = ++observationSequence;
+  const generation = identityGeneration;
   let response;
   try {
     const url = new URL('/api/v1/me', self.location.origin);
-    response = await fetch(new Request(url, { method: 'GET', credentials: 'same-origin', redirect: 'manual', headers: { Accept: 'application/json' } }));
+    response = await fetch(new Request(url, { method: 'GET', credentials: 'same-origin', redirect: 'manual', headers: { Accept: 'application/json', 'X-Requested-With':'XMLHttpRequest' } }));
   } catch { return { identity: null, networkError: true }; }
   if (response.status === 401 || response.status === 403 || response.status >= 300 && response.status < 400) {
     if (sequence === observationSequence) await serializeIdentity(async () => {
@@ -82,7 +83,13 @@ async function observeMe(request) {
   }
   const identity = await validIdentityResponse(response);
   if (!identity) return { identity: null, response };
-  const remembered = await rememberIdentity(identity, sequence);
+  let remembered = await rememberIdentity(identity, sequence);
+  // Parallel asset checks may finish after another check of the same account.
+  // Reuse only the current identical owner, never an observation across logout/change.
+  if (!remembered && generation === identityGeneration) {
+    const current = await readOwner();
+    if (generation === identityGeneration && current?.ownerId === identity.ownerId) remembered = current;
+  }
   return { identity: remembered, response };
 }
 
@@ -292,21 +299,27 @@ async function serveFromCache(request, identity, online = false) {
   return response;
 }
 
+function revokeOfflineAccess() {
+  identityGeneration++;
+  observationSequence++;
+  return serializeIdentity(async () => {
+    await purgeShirubeCaches();
+    await notify('identity-changed', 'Se borró la caché privada al cerrar sesión.');
+  });
+}
 self.addEventListener('message', event => {
-  if (event.data?.type === 'shirube:logout') {
-    identityGeneration++;
-    observationSequence++;
-    event.waitUntil(serializeIdentity(async () => {
-      await purgeShirubeCaches();
-      await notify('identity-changed', 'Se borró la caché privada al cerrar sesión.');
-    }));
-  }
+  if (event.data?.type === 'shirube:logout') event.waitUntil(revokeOfflineAccess());
 });
 
 self.addEventListener('fetch', event => {
   const request = event.request;
   const url = new URL(request.url);
   if (!sameOrigin(url) || request.method !== 'GET') return;
+  if (url.pathname === '/cdn-cgi/access/logout') {
+    event.waitUntil(revokeOfflineAccess());
+    return; // Cloudflare must handle the real logout navigation, never the cached shell.
+  }
+  if (url.pathname.startsWith('/cdn-cgi/')) return;
   if (url.pathname === '/sw.js' || url.pathname === MANIFEST_PATH || url.pathname.startsWith('/__shirube__/')) return;
   if (url.pathname.startsWith('/api/')) {
     // APIs are always network-only. /me is observed solely to validate identity and purge caches.

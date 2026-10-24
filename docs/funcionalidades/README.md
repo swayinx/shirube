@@ -17,6 +17,8 @@ C03 implementada y comprobada localmente: [memoria/mezcla/carga](repasos-por-obj
 
 C07 H01: [sentidos aislados y contextuales](contenido-grafo-y-repasos.md#c07--sentidos-aislados-y-contextuales-2026-10-24), con historial conservado y medios focales; C07 continúa abierta.
 
+C05: [UI, identidad y caché](acceso-y-sincronizacion.md#c05--ui-identidad-y-caché-integradas-2026-10-24), con navegador compilado y Worker/D1 locales; revisión final y C15 remoto pendientes.
+
 ## Catálogo
 
 Los conteos/resultados fechados conservan su alcance histórico. Las menciones G0–G8 y “siguiente paquete” en fichas no ordenan la ejecución actual: manda C00–C16.
