@@ -56,3 +56,26 @@ siguen pendientes. No se declara contenido N2 aprendido ni publicado.
 
 Atribuir los cambios de UI, completar QA de la ruta N2 con teclado e IME real y
 revisar contenido, estímulos y rúbricas antes de habilitar usos curriculares.
+
+## C02 — outcomes históricos y checkpoints (2026-10-23)
+
+Se preservan los intentos v1 antiguos con `correct`, `wrong` o `redirected`, sin
+reescribir ID, fecha, respuesta, orden ni outcome original. Su proyección común
+es `submitted-for-review`; el feedback activo al decodificar y al reabrir un
+checkpoint también usa esa proyección. `independent`, evidencia, elegibilidad,
+informe y repasos excluyen todas las tareas abiertas, incluidas omisiones.
+
+Archivos responsables: `response-contract.ts` define outcomes por familia;
+`session.ts` proyecta y reanuda; `evidence.ts`, `eligibility.ts` y
+`learning-report.ts` separan historial de puntuación. Para ampliar familias,
+modificar ese contrato y sus consumidores sin calificar abiertas desde la UI.
+
+El coordinador recuperó el candidato parcial selectivamente y detectó un caso
+adicional al integrarlo: el decoder proyectaba el feedback activo, pero el
+checkpoint reabierto conservaba `correct`. La guardia añadió ese negativo
+(exit 1 previo) y luego pasó junto con control cerrado y conservación append-only.
+Typecheck raíz exit 0; pruebas de evidencia/elegibilidad/informe/repasos y 20k del
+hijo se reutilizan con procedencia, y se amplía la regresión de checkpoint en raíz.
+Evidencia: `output/verification/c02-open-integration-20261023/` y worktree del hijo
+`/home/chris/.t3/worktrees/shirube/t3-cb518318/output/verification/c02-open-recovery-20261023/`.
+No es revisión humana de respuestas ni cierre completo C02.

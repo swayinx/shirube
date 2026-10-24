@@ -521,3 +521,20 @@ H02/H03 conservan su QA separada. Build UI integrada: exit 0, log
 `output/verification/c00-c01-build-ui.log`; se mantienen avisos Vite de tamaño de
 chunks e import dinámico ineficaz. Las pruebas son Chromium sintético, no IME
 físico, elegibilidad natural ni uso humano. C06 conserva su matriz amplia.
+
+## C02 — rondas D14 sin modificar Session v1 (2026-10-23)
+
+`practice-policy.json` posee el máximo por nivel (12 F–N4, 16 N3–N1) y el
+fallback de bancos mixtos. `practice-round.ts` proyecta ventanas sobre el orden
+íntegro de tareas; `inicio-cero.tsx` muestra ronda/pregunta y
+`beginner-practice.tsx` identifica el paso a la siguiente ronda, también en abiertas.
+No corta ni renumera el banco, no modifica `Session.round` ni marca la lección
+completa al terminar la primera ventana. Recargar conserva el cursor histórico.
+
+Dos pruebas focales cubren 56 tareas en cinco rondas, límites superiores y bancos
+mixtos. Fixture sintética en Chromium T3: índice 11→12, ronda visual 1→2, mismo
+`Session.round`, `completed: []` y foco en el campo siguiente. Evidencia:
+`output/verification/c02-rounds-20261023/browser.json`; build integrado y límites
+en la misma carpeta. No se registró aprendizaje humano en un perfil persistente.
+Para cambiar tamaños, editar la política y comprobar límites/continuidad; para
+cambiar contenido o evidencia, usar sus contratos dueños, no las vistas.

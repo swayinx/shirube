@@ -9,6 +9,7 @@ import { loadLessonPayload, requireLessonPayload, taskFromLessonPayload, type Le
 import { listeningAudioFor } from './listening-practice-audio';
 import ListeningPracticeAudio from './listening-practice-audio';
 import { textForRef } from '../src/course/texts';
+import { practiceRound } from '../src/course/practice-round';
 import './beginner-practice.css';
 
 type Props = {
@@ -28,6 +29,8 @@ function japaneseAwareText(text:string) {
 
 /** Una misma interacción para práctica y repaso; contenido y resultado se conservan en Session. */
 export default function BeginnerPractice({session,lesson,task:taskInput,access,ready,setSession,onAdvance}:Props) {
+  const practiceWindow=practiceRound(session.taskIndex,lesson.tasks.length,lesson.reference);
+  const continueLabel=practiceWindow.endsLesson?'Ver cierre':practiceWindow.endsRound?`Comenzar ronda ${practiceWindow.number+1} de ${practiceWindow.count}`:'Siguiente';
   const field=useRef<HTMLInputElement|HTMLTextAreaElement>(null),continueButton=useRef<HTMLButtonElement>(null),audioAction=useRef<HTMLButtonElement>(null);
   const dialog=useRef<HTMLDialogElement>(null),helpButton=useRef<HTMLButtonElement>(null);
   const composing=useRef(false),imeEnter=useRef(false);
@@ -119,7 +122,7 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,r
           <ul>{task.selfCheckCriteria?.map((criterion,index)=><li key={`${index}-${criterion}`}>{criterion}</li>)}</ul>
           <p>La autoevaluación no cambia el resultado ni registra un acierto.</p>
         </section>
-        <button ref={continueButton} type="button" className="btn btn-primary" onClick={onAdvance}>Continuar <ArrowRight size={16}/></button>
+        <button ref={continueButton} type="button" className="btn btn-primary" onClick={onAdvance}>{continueLabel} <ArrowRight size={16}/></button>
       </div>:<><div className="practice-prompt open-response-prompt" id="open-response-prompt">
         <p lang="ja">{task.stimulus}</p><h2>{task.prompt}</h2>
       </div>
@@ -187,7 +190,7 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,r
         <p>{result.explanation}</p><small>{result.evidenceText}</small>
         <div className="practice-actions">
           {result.outcome!=='correct'&&<button type="button" className="btn btn-outline-secondary" onClick={retry}>{result.kind==='redirected'?'Practicar la lectura':'Reintentar'}</button>}
-          <button ref={continueButton} type="button" className="btn btn-primary" onKeyDown={event=>{if(event.key==='Enter'&&event.repeat)event.preventDefault();}} onClick={onAdvance}>{session.taskIndex===lesson.tasks.length-1?'Ver cierre':'Siguiente'} <ArrowRight size={16}/></button>
+          <button ref={continueButton} type="button" className="btn btn-primary" onKeyDown={event=>{if(event.key==='Enter'&&event.repeat)event.preventDefault();}} onClick={onAdvance}>{continueLabel} <ArrowRight size={16}/></button>
         </div><p className="input-instruction"><kbd>Enter</kbd> continúa. {result.outcome!=='correct'&&(result.kind==='redirected'?'Volver a leer será práctica con apoyo.':'Reintentar cuenta como práctica tras corrección.')}</p>
       </div>}
     </div>

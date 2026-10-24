@@ -148,16 +148,22 @@
       "taskIds": [
         "node:delegated-task:command%3Amcp%3A5c516a54-584f-41e9-86f2-0ca49b691eac%3Adelegate-task%3Ashirube-c02-open-responses-20261023",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-open-r1-20261023",
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-pool-r1-20261023"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-pool-r1-20261023",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-resolution-r1-20261023",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-texts-r1-20261023",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-resolution-r2-20261023"
       ],
       "commits": [
         "e52d1b1",
         "5858119",
-        "31ed187"
+        "31ed187",
+        "af47ef7"
       ],
       "evidence": [
         "output/verification/c02-playback-20261023/browser.json",
-        "output/verification/c02-pool-20261023/result.json"
+        "output/verification/c02-pool-20261023/result.json",
+        "output/verification/c02-open-integration-20261023/",
+        "output/verification/c02-rounds-20261023/"
       ],
       "blocker": null,
       "familyProgress": [
@@ -168,8 +174,9 @@
         },
         {
           "id": "AU03b-H02/H03",
-          "status": "in_progress",
-          "owner": "Luna abiertas"
+          "status": "verified",
+          "owner": "Luna abiertas",
+          "evidence": "output/verification/c02-open-integration-20261023/"
         },
         {
           "id": "AU03a-H02/H03",
@@ -187,6 +194,11 @@
         {
           "id": "AU03a-H05/H06/H07/H01/H08,AU03b-H01/H05/H06",
           "status": "pending_or_requires_focal_recheck"
+        },
+        {
+          "id": "D14-rounds",
+          "status": "verified",
+          "evidence": "output/verification/c02-rounds-20261023/browser.json"
         }
       ]
     },
@@ -226,7 +238,8 @@
       "taskIds": [
         "node:delegated-task:command%3Amcp%3A5c516a54-584f-41e9-86f2-0ca49b691eac%3Adelegate-task%3Ashirube-c04-cloudflare-account-setup-20261023",
         "node:delegated-task:command%3Amcp%3A5c516a54-584f-41e9-86f2-0ca49b691eac%3Adelegate-task%3Ashirube-c04-access-verifier-20261023",
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c04-auth-r1-20261023"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c04-auth-r1-20261023",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c04-api-review-r1-20261023"
       ],
       "commits": [
         "522d9a8",
@@ -774,7 +787,10 @@
       },
       "baseCommit": "a90e8e85eff53638b8b667e07331f93febdfa5ea",
       "owner": "Luna: session/response/evidence/eligibility/report y guardia abiertas",
-      "status": "running"
+      "status": "integrated_with_coordinator_checkpoint_correction",
+      "commit": "c4de5bba1d8c3ae581a5577932a19f107107d6ba",
+      "integratedCommit": "af47ef7",
+      "worktree": "/home/chris/.t3/worktrees/shirube/t3-cb518318"
     },
     {
       "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c04-auth-r1-20261023",
@@ -807,6 +823,60 @@
       "commit": "615ccffaafd9299c0fc9d4b261eff022079b2995",
       "integratedCommit": "e52d1b1",
       "coordinatorCorrection": "5858119"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-resolution-r1-20261023",
+      "deliverable": "C02",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "b9b934b",
+      "owner": "Luna: resolución léxica y alias (R1)",
+      "status": "candidate_under_revision",
+      "commit": "99fcdda8669030f6a16e27ffc32242e165a27256"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c04-api-review-r1-20261023",
+      "deliverable": "C04",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "af47ef7",
+      "owner": "Luna: revisión independiente de Worker/API",
+      "status": "completed_static_review_local_tests_unavailable"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-texts-r1-20261023",
+      "deliverable": "C02",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "af47ef7",
+      "owner": "Luna: proveedores de textos y voces",
+      "status": "completed_candidate_not_integrated",
+      "commit": "354ca1e477bf0ac999e620d663962094dc181d45"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-resolution-r2-20261023",
+      "deliverable": "C02",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "af47ef7",
+      "owner": "Luna: H05 prefijos, alias y compuestos R2",
+      "status": "running"
     }
   ],
   "executionPause": {

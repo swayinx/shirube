@@ -69,6 +69,12 @@ try {
       assert.deepEqual(decoded.attempts.map(event => event.id), [...submitted.attempts.map(event => event.id), historical.id], 'Session v1 conserva el prefijo append-only y no pierde intentos previos.');
       assert.equal(decoded.attempts.at(-1).outcome, outcome, 'Session v1 conserva outcomes corruptos o históricos sin reescribirlos.');
       assert.equal(decoded.feedback, 'submitted-for-review', 'La sesión reanudada no presenta un outcome abierto antiguo como éxito o error evaluado.');
+      const otherLesson = runtime.lessons.find(candidate => candidate.id !== lesson.id && !candidate.review);
+      const paused = sessionApi.openLesson(corrupt, otherLesson.id);
+      const resumed = sessionApi.openLesson(sessionApi.decodeSession(JSON.parse(JSON.stringify(paused))), lesson.id);
+      assert.equal(resumed.feedback, 'submitted-for-review', 'Reabrir un checkpoint abierto antiguo también proyecta el resultado no calificado.');
+      assert.equal(resumed.attempts.at(-1).outcome, outcome, 'Reanudar no reescribe el evento histórico.');
+      assert.equal(sessionApi.evaluatedAttempts(decoded).at(-1).outcome, 'submitted-for-review', 'El índice compartido proyecta el mismo resultado no calificado.');
       assert.equal(decoded.attempts.at(-1).id, historical.id);
       assert.equal(decoded.attempts.at(-1).at, historical.at);
       assert.equal(sessionApi.evaluateAttempt(decoded.attempts.at(-1)).outcome, 'submitted-for-review');
