@@ -52,17 +52,23 @@ export default function SyncPanel({ storage, locked = false }: { storage: Storag
         <button className="btn btn-outline-secondary" disabled={working || storage.profiles.length >= profileLimits.maxProfiles}>Crear perfil vacío</button>
       </form>
       {storage.profiles.length >= profileLimits.maxProfiles && <p role="status">No hay espacio para otro perfil. Libera un lugar con el flujo de archivo de perfiles; el historial archivado se conserva.</p>}
-      {locked && storage.safeProfiles.length > 1 && <details>
+      {locked && storage.safeProfiles.length > 0 && storage.profiles.length > 1 && <details>
         <summary>Archivar un perfil para liberar espacio</summary>
         <p>Archivar conserva el recorrido y permite restaurarlo más adelante. El perfil archivado no se abrirá para estudiar con esta cuenta.</p>
         <label htmlFor="profile-to-archive">Perfil que se archivará</label>
         <select id="profile-to-archive" className="form-select" disabled={working} value={archiveId} onChange={event => setArchiveId(event.target.value)}>
           <option value="">Elige un perfil</option>{storage.safeProfiles.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}
         </select>
-        <button className="btn btn-outline-secondary" disabled={!archiveId || working || storage.safeProfiles.length <= 1} onClick={() => void run(() => storage.archiveProfileById(archiveId))}>Archivar y conservar el recorrido</button>
+        <button className="btn btn-outline-secondary" disabled={!archiveId || working || storage.profiles.length <= 1} onClick={() => void run(() => storage.archiveProfileById(archiveId))}>Archivar y conservar el recorrido</button>
       </details>}
       <button className="btn btn-primary" disabled={working} onClick={() => { void storage.recheckAccess(); }}>Volver a comprobar acceso</button>
       <button className="btn btn-outline-secondary" disabled={working} onClick={() => void run(storage.reloadAccess)}>Recargar acceso</button>
+      {storage.archivedProfiles.length>0&&<section aria-label="Perfiles archivados de esta cuenta">
+        <p>Puedes restaurar un perfil archivado de esta cuenta para volver a abrir su recorrido.</p>
+        {storage.archivedProfiles.map(item=><button key={item.id} className="btn btn-outline-secondary"
+          disabled={working||storage.profiles.length>=profileLimits.maxProfiles}
+          onClick={()=>void run(()=>storage.restoreArchivedProfile(item.id))}>Restaurar y abrir {item.name}</button>)}
+      </section>}
     </> : storage.binding ? <>
       <button className="btn btn-primary" disabled={working || storage.syncState === 'auth-required'} onClick={() => void run(storage.syncNow)}><RefreshCw size={16} />Sincronizar ahora</button>
       {storage.syncState === 'auth-required' && <button className="btn btn-outline-secondary" disabled={working} onClick={() => void storage.recheckAccess()}>Volver a comprobar acceso</button>}
@@ -77,7 +83,7 @@ export default function SyncPanel({ storage, locked = false }: { storage: Storag
         <button className="btn btn-primary" disabled={working} onClick={() => void run(() => storage.linkCurrentProfile(false))}>Vincular perfil vacío</button>
       </>}
     </>}
-    <p>La sesión se comparte con otras aplicaciones de Cloudflare Access. Cerrar sesión conserva el aprendizaje de este navegador.</p>
+    <p>La sesión se comparte con otras aplicaciones de Cloudflare Access. Cerrar sesión conserva el aprendizaje de este navegador. Si quedan cambios pendientes de envío, se descarga una copia antes de salir.</p>
     <button className="btn btn-outline-secondary" disabled={working} onClick={() => void run(storage.logoutAccess)}><LogOut size={16} />Cerrar sesión de acceso</button>
     {notice && <p role="alert">{notice}</p>}
   </Card>;

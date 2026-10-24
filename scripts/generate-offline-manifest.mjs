@@ -23,7 +23,7 @@ const visit = key => {
   visited.add(key);
   const entry = manifest[key];
   if (!entry) throw new Error(`Import estático no definido en manifest: ${key}`);
-  for (const file of [entry.file, ...(entry.css || [])]) {
+  for (const file of [entry.file, ...(entry.isEntry && /\.html$/iu.test(key) ? [key] : []), ...(entry.css || [])]) {
     let invalidPath = typeof file !== 'string' || file.startsWith('/') || file.includes('\\') || file.includes('?') || file.includes('#');
     if (!invalidPath) try {
       invalidPath = file.split('/').some(segment => {

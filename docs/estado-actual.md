@@ -12,7 +12,7 @@ Coordinador T3 `mcp:6bac7807-f705-4e5f-b2a7-b532529035ca`, Sol 6.1 high/default.
 
 **Gasto cero:** Workers/D1 y Zero Trust Free. R2 retirado y renovación cancelada; no reactivarlo. Medios mediante Static Assets autenticados; rechazar operaciones al agotar cuota Free. La alerta de US$0,01 no impide cargos. [Contrato y evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
 
-Cuenta, Access/OTP y D1 preparados; únicamente está publicado un Worker temporal 503. Repositorio privado en origin/main, con SSH y sin despliegue automático. No repetir preparación ni pedir credenciales/correos ya disponibles. La app, API y sincronización aún deben implementarse y verificarse; [relevo de infraestructura](plan-maestro/relevo-preparacion-cloudflare.md).
+Cuenta, Access/OTP y D1 preparados; únicamente está publicado un Worker temporal 503. Repositorio privado en origin/main, con SSH y sin despliegue automático. No repetir preparación ni pedir credenciales/correos ya disponibles. AUTH/API y sync/offline tienen implementación y pruebas locales; resta completar revisión y aceptación integrada/remota; [relevo de infraestructura](plan-maestro/relevo-preparacion-cloudflare.md).
 
 ## Base comprobada y límites
 

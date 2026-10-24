@@ -32,7 +32,7 @@ export default function ProfileSettings({ storage }: { storage: ProfileSession }
       <fieldset disabled={busy || storage.loading}>
         <label htmlFor="settings-profile">Perfil activo</label>
         <select id="settings-profile" className="form-select" value={storage.activeProfile?.id ?? ''} onChange={event => void run(() => storage.switchProfile(event.target.value), 'Perfil abierto.')}>
-          {storage.profiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
+          {storage.safeProfiles.map(profile => <option key={profile.id} value={profile.id}>{profile.name}</option>)}
         </select>
         <form className="profile-form" onSubmit={event => { event.preventDefault(); void run(() => storage.renameActiveProfile(name), 'Nombre actualizado.'); }}>
           <label htmlFor="profile-name">Nombre del perfil</label>
@@ -75,7 +75,7 @@ export default function ProfileSettings({ storage }: { storage: ProfileSession }
           }} />
         </div>
       </fieldset>
-      <p className="small text-secondary">La copia conserva los intentos y su fecha. Un perfil local no sincroniza otros dispositivos.</p>
+      <p className="small text-secondary">La copia conserva los intentos y su fecha. Los perfiles vinculados sincronizan sus eventos con la cuenta validada; los demás permanecen locales.</p>
       {notice && <p role="status" className="profile-notice">{notice}</p>}
     </div>
   </section>;

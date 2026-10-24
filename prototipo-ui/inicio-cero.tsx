@@ -12,6 +12,7 @@ import './inicio-cero.css';
 import './theme-bridge.css';
 import { useProfileSession } from './use-profile-session';
 import SyncPanel from './sync-panel';
+import ContentLoadBoundary from './content-load-boundary';
 const LearningHistory=lazy(()=>import('./learning-history'));
 const AppSettings=lazy(()=>import('./app-settings'));
 const ReviewHub=lazy(()=>import('./review-hub'));
@@ -175,7 +176,7 @@ export default function BeginnerApp() {
           {storage.notices.map((notice,index)=><div className="alert alert-info" role="status" key={index}>{notice}</div>)}
           {storage.error&&<div className="alert alert-danger" role="alert"><p>{storage.error}</p><button className="btn btn-outline-secondary" onClick={()=>void storage.exportBackup().catch(cause=>setStorageWarning(String(cause)))}>Descargar cambios de esta pestaña</button></div>}
           {storage.loading&&<p role="status">Abriendo el perfil…</p>}
-          <fieldset className="session-content" disabled={storage.blocked||storage.loading}>
+          <ContentLoadBoundary key={page} pending={storage.saving} onHome={()=>go('inicio')}><fieldset className="session-content" disabled={storage.blocked||storage.loading}>
           {page==='inicio'&&<HomeView session={session} overview={overview} primary={primary} cards={<UnitCards route={route} onSelectLesson={showLesson}/>} onShowLesson={showLesson}/>}
 
           {page==='curso'&&<Suspense fallback={<p role="status">Abriendo tu recorrido…</p>}><CourseRouteView session={session} route={route} selectedLessonId={lessons[selected].id} onSelectLesson={showLesson} onOpenLesson={openActivity} next={overview.next} onContinue={continueStudy}/></Suspense>}
@@ -204,7 +205,7 @@ export default function BeginnerApp() {
           {page==='historial'&&<Suspense fallback={<p role="status">Abriendo tu aprendizaje…</p>}><LearningHistory key={storage.activeProfile.id} session={session} primary={primary} onShowLesson={showLesson}/></Suspense>}
 
           {page==='ajustes'&&<Suspense fallback={<p role="status">Abriendo ajustes…</p>}><AppSettings storage={storage} theme={theme} setTheme={setTheme} fontSize={fontSize} setFontSize={setFontSize} reset={reset}/></Suspense>}
-        </fieldset></div></main><footer className="prototype-footer"><a href="#ajustes">Guardado local y ajustes<ChevronRight size={13}/></a></footer>
+        </fieldset></ContentLoadBoundary></div></main><footer className="prototype-footer"><a href="#ajustes">Guardado local y ajustes<ChevronRight size={13}/></a></footer>
       </div>
     </div>
   </div>;
