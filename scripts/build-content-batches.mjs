@@ -382,7 +382,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         ...partPatterns.map(pattern => pattern.teachingLessonId ?? pattern.lessonId),
         ...partPassages.map(passage => passage.lessonId),
       ])];
-      const independentTasks = partEntries.reduce((count, entry) => count + (entry.practiceDepth === 'compact' ? 2 : 4) + (entry.kanji.some(value => value.role === 'recognition') ? 2 : 0) + audioTasksForEntry(entry).length, 0)
+      const independentTasks = partEntries.filter(entry => entry.densityRole !== 'support').reduce((count, entry) => count + (entry.practiceDepth === 'compact' ? 2 : 4) + (entry.kanji.some(value => value.role === 'recognition') ? 2 : 0) + audioTasksForEntry(entry).length, 0)
         + partPatterns.reduce((count, pattern) => count + pattern.drills.filter(drill => drill.mode === 'independent').length + audioTasksForPattern(pattern).length, 0)
         + partPassages.reduce((count, passage) => count + passage.tasks.filter(task => task.mode === 'independent').length, 0);
       const implemented = linkedLessons.length > 0 && independentTasks >= 2;
@@ -536,8 +536,6 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
     const sourceItem = id => sourceItemMap.get(id) ?? catalogItems.get(id);
     for (const lesson of batch.lessons) {
       const entryRows = batch.entries.filter(entry => entry.lessonId === lesson.id);
-      const maxEntries = ['N3', 'N2', 'N1'].includes(batch.level) ? 10 : 8;
-      if (entryRows.length && (entryRows.length < 5 || entryRows.length > maxEntries)) throw new Error(`${lesson.id}: ${batch.level} admite 5–${maxEntries} entradas léxicas; recibió ${entryRows.length}.`);
       const itemIds = [...itemIdsByLesson.get(lesson.id)];
       const items = itemIds.map(sourceItem);
       if (items.some(item => !item)) throw new Error(`${lesson.id}: referencia a Item que no pudo resolverse.`);
@@ -587,14 +585,14 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       const reviewPatterns = grammar.patterns.filter(pattern => pattern.lessonId === lesson.id && (pattern.teachingLessonId ?? pattern.lessonId) !== lesson.id);
       for (const pattern of [...teachingPatterns, ...reviewPatterns]) steps.push({
         id: `teach.${lesson.id}.grammar.${pattern.id}`,
-        kind: 'model',
-        title: pattern.pattern,
+        kind: 'explanation',
+        title: teachingPatterns.includes(pattern) ? pattern.pattern : `Repaso: ${pattern.pattern}`,
         paragraphs: [...pattern.explanationEs, pattern.contrastNoteEs],
         itemIds: [pattern.id],
         introducedObjectiveIds: teachingPatterns.includes(pattern)
           ? [objectiveForPattern.get(pattern.id), ...objectiveRows.filter(objective => objective.itemId === pattern.id && objective.dimension === 'inferential-comprehension').map(objective => objective.id)]
           : [],
-        examples: examplesForTeaching(pattern.examples, pattern.id),
+        examples: examplesForTeaching(pattern.examples.map(example => lesson.id === pattern.lessonId ? example : { ...example, id: `${example.id}.teaching.${lesson.id}` }), pattern.id),
       });
       const sourceRefsByUrl = new Map();
       const addSourceRef = ref => {
@@ -618,6 +616,17 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
         steps,
       });
     }
+  }
+
+  // Reused objectives keep their canonical owner; support does not inflate a unit's denominator.
+  const publishedObjectiveOrder = new Map(catalog.objectives.map((objective,index)=>[objective.id,index]));
+  const projectedObjectiveOwners = new Map([...catalogObjectives, ...objectiveRows].map(objective => [objective.id, objective.unitId]));
+  for (const unit of unitRows) {
+    unit.objectiveIds.sort((a,b)=>(publishedObjectiveOrder.get(a)??Infinity)-(publishedObjectiveOrder.get(b)??Infinity));
+    const reused = [...new Set(lessonRows.filter(lesson => unit.lessons.includes(lesson.id))
+      .flatMap(lesson => [...lesson.introducedObjectiveIds, ...lesson.tasks.map(task => task.objectiveId)])
+      .filter(id => projectedObjectiveOwners.has(id) && projectedObjectiveOwners.get(id) !== unit.id))];
+    if (reused.length) unit.supportObjectiveIds = reused;
   }
 
   const existingTargets = new Set(coverPlan.covers.map(cover => cover.targetId));
@@ -708,6 +717,15 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
   const emptyArtifact = { items: [], objectives: [], lessons: [], units: [] };
   const projection = buildProjection(fixture.lexiconFiles, fixture.grammarFiles, catalog, editorialIndex, coverPlan, schema, emptyArtifact, fixture.textFiles);
   const generated = projection.artifact;
+  const fourLemmaFixture=structuredClone(fixture);
+  fourLemmaFixture.lexiconFiles[0].data.entries=fourLemmaFixture.lexiconFiles[0].data.entries.slice(0,4);
+  assert.doesNotThrow(()=>buildProjection(fourLemmaFixture.lexiconFiles,fourLemmaFixture.grammarFiles,catalog,editorialIndex,coverPlan,schema,emptyArtifact,fourLemmaFixture.textFiles),'El generador acepta el mínimo D14 de cuatro lemas N5.');
+  const supportFixture=structuredClone(fixture);
+  Object.assign(supportFixture.lexiconFiles[0].data.entries[1],{densityRole:'support',supportJustificationEs:'Forma de apoyo, sin objetivo principal.'});
+  const supportProjection=buildProjection(supportFixture.lexiconFiles,supportFixture.grammarFiles,catalog,editorialIndex,coverPlan,schema,emptyArtifact,supportFixture.textFiles).artifact;
+  assert.ok(supportProjection.items.some(item=>item.id==='word.fixture.2'));
+  assert.ok(!supportProjection.objectives.some(objective=>objective.itemId==='word.fixture.2'));
+  assert.ok(!supportProjection.lessons[0].tasks.some(task=>task.itemId==='word.fixture.2'));
   const simulatedOrder = orderTools.appendCatalogOrder(catalogOrder, {
     itemIds: generated.items.map(item => item.id),
     objectiveIds: generated.objectives.map(objective => objective.id),

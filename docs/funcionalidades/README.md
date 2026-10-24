@@ -11,6 +11,8 @@ No crear un registro por chat ni copiar esta tabla a otros documentos.
 
 Coherencia C02 (2026-10-24): relaciones editoriales recíprocas verificadas en todas las bandas/T, sin promover cobertura. [Contrato, archivos y límites](contenido-grafo-y-repasos.md#c02--coherencia-editorial-fn1t-2026-10-24).
 
+C02 (2026-10-24): [densidad y revisiones históricas](contenido-grafo-y-repasos.md#c02--densidad-y-revisiones-2026-10-24), [modelos de audio esperados](audio-de-ensenanza.md#c02--modelos-esperados-y-referencias-ausentes-2026-10-24) y [migración docente](ensenanza-y-aplicacion.md#c02--revisiones-docentes-e-historial-2026-10-24) integrados; evidencia final en la cola.
+
 ## Catálogo
 
 Los conteos/resultados fechados conservan su alcance histórico. Las menciones G0–G8 y “siguiente paquete” en fichas no ordenan la ejecución actual: manda C00–C16.

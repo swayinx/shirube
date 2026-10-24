@@ -1899,6 +1899,46 @@
       }
     },
     {
+      "id": "obj.pat.n5.d10.ability-dekiru-wakaru.listening-comprehension",
+      "itemId": "pat.n5.d10.ability-dekiru-wakaru",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d10.ability-dekiru-wakaru.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de Capacidad y comprensión: N が できます／分かります antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.pat.n5.d10.desire-tai.listening-comprehension",
+      "itemId": "pat.n5.d10.desire-tai",
+      "unitId": "ud.n5.d10.likes-skills",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.pat.n5.d10.desire-tai.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "introduced",
+          "reason": "Presentar la estructura de Deseo de acción: raíz de ます + たいです antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d10.desire-hoshii.written-structure-retrieval",
       "itemId": "pat.n5.d10.desire-hoshii",
       "unitId": "ud.n5.d10.likes-skills",
@@ -1982,46 +2022,6 @@
       "review": {
         "status": "draft",
         "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
-      }
-    },
-    {
-      "id": "obj.pat.n5.d10.ability-dekiru-wakaru.listening-comprehension",
-      "itemId": "pat.n5.d10.ability-dekiru-wakaru",
-      "unitId": "ud.n5.d10.likes-skills",
-      "modality": "listening",
-      "dimension": "listening-comprehension",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.pat.n5.d10.ability-dekiru-wakaru.written-structure-retrieval",
-          "modality": "written-production",
-          "relation": "introduced",
-          "reason": "Presentar la estructura de Capacidad y comprensión: N が できます／分かります antes de recuperar su comprensión auditiva."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
-      }
-    },
-    {
-      "id": "obj.pat.n5.d10.desire-tai.listening-comprehension",
-      "itemId": "pat.n5.d10.desire-tai",
-      "unitId": "ud.n5.d10.likes-skills",
-      "modality": "listening",
-      "dimension": "listening-comprehension",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.pat.n5.d10.desire-tai.written-structure-retrieval",
-          "modality": "written-production",
-          "relation": "introduced",
-          "reason": "Presentar la estructura de Deseo de acción: raíz de ます + たいです antes de recuperar su comprensión auditiva."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
       }
     },
     {
@@ -2259,9 +2259,9 @@
         ]
       },
       {
-        "id": "teach.batch.n5.d10.l09.grammar.pat.n5.d10.desire-hoshii",
+        "id": "teach.batch.n5.d10.l09.grammar.pat.n5.d10.desire-hoshii.rev-e86fc5439580888b",
         "kind": "explanation",
-        "title": "Deseo de objeto: N が 欲しいです",
+        "title": "Repaso: Deseo de objeto: N が 欲しいです",
         "paragraphs": [
           "El objeto deseado se marca con が.",
           "欲しい se comporta aquí como adjetivo い y expresa deseo de un objeto.",
@@ -2270,9 +2270,7 @@
         "itemIds": [
           "pat.n5.d10.desire-hoshii"
         ],
-        "introducedObjectiveIds": [
-          "obj.pat.n5.d10.desire-hoshii.written-structure-retrieval"
-        ],
+        "introducedObjectiveIds": [],
         "examples": [
           {
             "id": "ex.pat.n5.d10.desire-hoshii.1",
@@ -2292,8 +2290,37 @@
               "水が欲しいです。"
             ]
           }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d10.l09.grammar.pat.n5.d10.desire-hoshii",
+            "introducedObjectiveIds": [
+              "obj.pat.n5.d10.desire-hoshii.written-structure-retrieval"
+            ]
+          }
         ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d10.hoshii.lexical-meaning-retrieval",
+      "obj.word.n5.d10.hoshii.written-form-production",
+      "obj.word.n5.d10.hoshii.listening-comprehension",
+      "obj.word.n5.d10.dekiru.lexical-meaning-retrieval",
+      "obj.word.n5.d10.dekiru.written-form-production",
+      "obj.word.n5.d10.dekiru.listening-comprehension",
+      "obj.word.n5.d10.shiai.lexical-meaning-retrieval",
+      "obj.word.n5.d10.shiai.written-form-production",
+      "obj.word.n5.d10.shiai.listening-comprehension",
+      "obj.word.n5.d10.ji.lexical-meaning-retrieval",
+      "obj.word.n5.d10.ji.written-form-production",
+      "obj.word.n5.d10.ji.kana-structure-retrieval",
+      "obj.word.n5.d10.ji.listening-comprehension",
+      "obj.word.n5.d10.egaku.lexical-meaning-retrieval",
+      "obj.word.n5.d10.egaku.written-form-production",
+      "obj.word.n5.d10.egaku.listening-comprehension",
+      "obj.pat.n5.d10.ability-dekiru-wakaru.written-structure-retrieval",
+      "obj.pat.n5.d10.desire-tai.written-structure-retrieval",
+      "obj.pat.n5.d10.desire-hoshii.written-structure-retrieval"
     ]
   }
 }

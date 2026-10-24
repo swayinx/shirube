@@ -1,16 +1,13 @@
 import { useEffect, useRef, useState, type Ref } from 'react';
 import { listeningPracticeUsable, mediaResources, type CourseMedia, type MediaAccess } from '../src/course/media';
 import { audioPlayedCompletely } from '../src/course/audio-playback';
-
-const files = import.meta.glob<string>('./assets/audio/**/*', { eager: true, query: '?url', import: 'default' });
+import { courseAudioUrl } from './course-audio-url';
 
 export function listeningAudioFor(id: string | undefined, access: MediaAccess): { media: CourseMedia; url: string } | undefined {
   if (!id) return undefined;
   const media = mediaResources.find(candidate => candidate.id === id);
   if (!media || !listeningPracticeUsable(id, access).usable || !media.file) return undefined;
-  const url = media.file.startsWith('public/')
-    ? `/${media.file.replace(/^public\//u, '')}`
-    : files[`./${media.file.replace(/^prototipo-ui\//u, '')}`];
+  const url = courseAudioUrl(media.file);
   return url ? { media, url } : undefined;
 }
 

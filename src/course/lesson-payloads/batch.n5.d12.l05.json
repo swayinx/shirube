@@ -743,11 +743,12 @@
         "system": "hiragana",
         "input": "keyboard"
       },
-      "prompt": "Pregunta cuál lado queda frente a la estación: derecha o izquierda.",
+      "prompt": "Pregunta cuál lado está más cerca: derecha o izquierda.",
       "stimulus": "右と左では、どちらが近いですか。",
       "acceptedAnswers": [
-        "みぎとひだりとどちらがえきまえですか"
+        "みぎとひだりではどちらがちかいですか"
       ],
+      "evidenceRevision": 2,
       "payloadLoading": "deferred"
     },
     {
@@ -818,8 +819,9 @@
       },
       "prompt": "Escucha la oración y escribe su significado en español.",
       "acceptedAnswers": [
-        "¿Qué lado queda frente a la estación, el derecho o el izquierdo?"
+        "¿Qué lado está más cerca, el derecho o el izquierdo?"
       ],
+      "evidenceRevision": 2,
       "payloadLoading": "deferred"
     },
     {
@@ -1503,230 +1505,6 @@
       }
     },
     {
-      "id": "obj.pat.n5.d12.dochira.written-structure-retrieval",
-      "itemId": "pat.n5.d12.dochira",
-      "unitId": "ud.n5.d12.comparison-reading",
-      "modality": "written-production",
-      "dimension": "written-structure-retrieval",
-      "status": "draft",
-      "prerequisites": [
-        {
-          "objectiveId": "obj.kana.chi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.chi antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.kana.de.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.de antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.kana.do.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.do antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.kana.ga.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ga antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.kana.i.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.i antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.kana.ka.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ka antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.kana.ra.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.ra antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.kana.su.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar kana.su antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d02.dochira.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d02.dochira antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d04.chikai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d04.chikai antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.chigau.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.chigau antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.gaikokugo.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.gaikokugo antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.hidari.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.hidari antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.hidarigawa.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.hidarigawa antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.hidarite.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.hidarite antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.higashi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.higashi antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.ichiban.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.ichiban antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.kita.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.kita antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.kokunai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.kokunai antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.kuni.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.kuni antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.kuraberu.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.kuraberu antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.mannaka.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n5.d12.mannaka antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.migi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.migi antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.migigawa.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.migigawa antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.migite.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.migite antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.minami.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.minami antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.motto.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n5.d12.motto antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.mukai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n5.d12.mukai antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.mukougawa.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n5.d12.mukougawa antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.nihon.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.nihon antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.nishi.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.nishi antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.onaji.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.onaji antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.ryouhou.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "introduced",
-          "reason": "Presentar word.n5.d12.ryouhou antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.sekai.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.sekai antes de pat.n5.d12.dochira."
-        },
-        {
-          "objectiveId": "obj.word.n5.d12.touhoku.lexical-meaning-retrieval",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "Recuperar word.n5.d12.touhoku antes de pat.n5.d12.dochira."
-        }
-      ],
-      "review": {
-        "status": "draft",
-        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
-      }
-    },
-    {
       "id": "obj.pat.n5.d12.ichiban.written-structure-retrieval",
       "itemId": "pat.n5.d12.ichiban",
       "unitId": "ud.n5.d12.comparison-reading",
@@ -2247,6 +2025,104 @@
       }
     },
     {
+      "id": "obj.pat.n5.d12.dochira.written-structure-retrieval",
+      "itemId": "pat.n5.d12.dochira",
+      "unitId": "ud.n5.d12.comparison-reading",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.chi antes de pat.n5.d12.dochira."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.de antes de pat.n5.d12.dochira."
+        },
+        {
+          "objectiveId": "obj.kana.do.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.do antes de pat.n5.d12.dochira."
+        },
+        {
+          "objectiveId": "obj.kana.ga.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ga antes de pat.n5.d12.dochira."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de pat.n5.d12.dochira."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ka antes de pat.n5.d12.dochira."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ra antes de pat.n5.d12.dochira."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.su antes de pat.n5.d12.dochira."
+        },
+        {
+          "objectiveId": "obj.word.n5.d02.dochira.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d02.dochira antes de pat.n5.d12.dochira."
+        },
+        {
+          "objectiveId": "obj.word.n5.d04.chikai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d04.chikai antes de pat.n5.d12.dochira."
+        },
+        {
+          "objectiveId": "obj.word.n5.d12.hidari.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d12.hidari antes de pat.n5.d12.dochira."
+        },
+        {
+          "objectiveId": "obj.word.n5.d12.kita.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d12.kita antes de pat.n5.d12.dochira."
+        },
+        {
+          "objectiveId": "obj.word.n5.d12.migi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d12.migi antes de pat.n5.d12.dochira."
+        },
+        {
+          "objectiveId": "obj.word.n5.d12.minami.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d12.minami antes de pat.n5.d12.dochira."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo gramatical generado; explicación, ejemplos y requisitos requieren revisión."
+      }
+    },
+    {
       "id": "obj.pat.n5.d12.dochira.listening-comprehension",
       "itemId": "pat.n5.d12.dochira",
       "unitId": "ud.n5.d12.comparison-reading",
@@ -2456,47 +2332,6 @@
         ]
       },
       {
-        "id": "teach.batch.n5.d12.l05.grammar.pat.n5.d12.dochira",
-        "kind": "explanation",
-        "title": "二つの中で、どちらが〜ですか",
-        "paragraphs": [
-          "どちら pregunta por una de dos alternativas; se puede mencionar ambas con と.",
-          "La respuesta puede usar la opción seguida de のほうが.",
-          "どちらが limita la elección a dos opciones en este patrón; 何が pregunta por una opción abierta."
-        ],
-        "itemIds": [
-          "pat.n5.d12.dochira"
-        ],
-        "introducedObjectiveIds": [
-          "obj.pat.n5.d12.dochira.written-structure-retrieval"
-        ],
-        "examples": [
-          {
-            "id": "ex.pat.n5.d12.dochira.1",
-            "itemId": "pat.n5.d12.dochira",
-            "context": "北と南では、どちらが近いですか。",
-            "note": "¿Qué queda más cerca, el norte o el sur?",
-            "segments": [
-              "北と南では",
-              "どちらが",
-              "近いですか。"
-            ]
-          },
-          {
-            "id": "ex.pat.n5.d12.dochira.2",
-            "itemId": "pat.n5.d12.dochira",
-            "context": "右と左では、どちらが近いですか。",
-            "note": "¿Qué lado queda frente a la estación, el derecho o el izquierdo?",
-            "segments": [
-              "右と左",
-              "では",
-              "どちらが",
-              "近いですか。"
-            ]
-          }
-        ]
-      },
-      {
         "id": "teach.batch.n5.d12.l05.grammar.pat.n5.d12.ichiban",
         "kind": "explanation",
         "title": "N の中で N が一番〜",
@@ -2577,7 +2412,74 @@
             ]
           }
         ]
+      },
+      {
+        "id": "teach.batch.n5.d12.l05.grammar.pat.n5.d12.dochira.rev-c01ea9e1349bec4f",
+        "kind": "explanation",
+        "title": "Repaso: 二つの中で、どちらが〜ですか",
+        "paragraphs": [
+          "Se nombran las dos alternativas con と y では; どちら pregunta cuál posee la característica indicada.",
+          "La respuesta nombra la opción elegida. La forma のほうが aparece en lecciones posteriores.",
+          "どちらが limita la elección a dos opciones en este patrón; 何が pregunta por una opción abierta."
+        ],
+        "itemIds": [
+          "pat.n5.d12.dochira"
+        ],
+        "introducedObjectiveIds": [],
+        "examples": [
+          {
+            "id": "ex.pat.n5.d12.dochira.1",
+            "itemId": "pat.n5.d12.dochira",
+            "context": "北と南では、どちらが近いですか。",
+            "note": "¿Qué queda más cerca, el norte o el sur?",
+            "segments": [
+              "北と南では",
+              "どちらが",
+              "近いですか。"
+            ]
+          },
+          {
+            "id": "ex.pat.n5.d12.dochira.2",
+            "itemId": "pat.n5.d12.dochira",
+            "context": "右と左では、どちらが近いですか。",
+            "note": "¿Qué lado está más cerca, el derecho o el izquierdo?",
+            "segments": [
+              "右と左",
+              "では",
+              "どちらが",
+              "近いですか。"
+            ]
+          }
+        ],
+        "previousRevisions": [
+          {
+            "id": "teach.batch.n5.d12.l05.grammar.pat.n5.d12.dochira",
+            "introducedObjectiveIds": [
+              "obj.pat.n5.d12.dochira.written-structure-retrieval"
+            ]
+          }
+        ]
       }
+    ],
+    "previousIntroducedObjectiveIds": [
+      "obj.word.n5.d12.motto.lexical-meaning-retrieval",
+      "obj.word.n5.d12.motto.written-form-production",
+      "obj.word.n5.d12.motto.listening-comprehension",
+      "obj.word.n5.d12.ryouhou.lexical-meaning-retrieval",
+      "obj.word.n5.d12.ryouhou.written-form-production",
+      "obj.word.n5.d12.ryouhou.listening-comprehension",
+      "obj.word.n5.d12.mukai.lexical-meaning-retrieval",
+      "obj.word.n5.d12.mukai.written-form-production",
+      "obj.word.n5.d12.mukai.listening-comprehension",
+      "obj.word.n5.d12.mukougawa.lexical-meaning-retrieval",
+      "obj.word.n5.d12.mukougawa.written-form-production",
+      "obj.word.n5.d12.mukougawa.listening-comprehension",
+      "obj.word.n5.d12.mannaka.lexical-meaning-retrieval",
+      "obj.word.n5.d12.mannaka.written-form-production",
+      "obj.word.n5.d12.mannaka.listening-comprehension",
+      "obj.pat.n5.d12.dochira.written-structure-retrieval",
+      "obj.pat.n5.d12.ichiban.written-structure-retrieval",
+      "obj.pat.n5.d12.same-different.written-structure-retrieval"
     ]
   }
 }

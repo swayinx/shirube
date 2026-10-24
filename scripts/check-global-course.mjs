@@ -180,11 +180,13 @@ try {
     addCount(itemLevel(item), 'deferred');
   }
   const lexiconLevelById = new Map();
+  const supportItemIds = new Set();
   const kanjiByItemId = new Map();
   for (const file of await readdir(path.join(root, 'src/content/lexicon'))) if (file.endsWith('.json')) {
     const batch = await read(`src/content/lexicon/${file}`);
     for (const entry of batch.entries ?? []) {
       lexiconLevelById.set(entry.id, batch.level);
+      if(entry.densityRole==='support')supportItemIds.add(entry.id);
       kanjiByItemId.set(entry.id, (entry.kanji ?? []).map(kanji => kanji.char).filter(Boolean));
     }
   }
@@ -195,7 +197,7 @@ try {
   }
   const patternIds = new Set();
   for (const item of payloadItemsById.values()) {
-    if ((item.id.startsWith('word.') || lexiconLevelById.has(item.id)) && item.form && item.reading) {
+    if (!supportItemIds.has(item.id) && (item.id.startsWith('word.') || lexiconLevelById.has(item.id)) && item.form && item.reading) {
       const level = lexiconLevelById.get(item.id) ?? itemLevelById.get(item.id) ?? 'F';
       const metric = metrics.get(level);
       if (metric) {
