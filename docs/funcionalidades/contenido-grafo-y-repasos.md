@@ -1220,3 +1220,15 @@ baseline congelado, incluidas las propagaciones históricas; no se sustituyó la
 fixture original. Evidencia: `output/verification/c03-20261024/` (historial,
 `integrated-hidden-models.log`, `integrated-review-session.log`). C07 sigue abierta
 por las demás familias y la producción/aceptación F–N5.
+
+## C07 — variantes españolas, primera corrección (2026-10-24)
+
+Se recuperan siete correcciones de D01–D06 y nueve de D07–D12: alternativas
+españolas explícitas, revisión de evidencia incrementada y referencias JMdict de
+おばさん/つける corregidas. Las pruebas SSR de los candidatos comprobaron 21 y 28
+respuestas positivas/negativas con `recordAnswer`; la validación N5 combinada se
+registra en `output/verification/c03-20261024/c07-meanings-source-validation.log`.
+La guardia D07–D12 conserva las otras 130 candidatas como `pending-individual-review`:
+el motivo genérico del candidato no acredita una decisión semántica individual.
+Los derivados/ledger se integrarán al terminar esa familia; no se declara H01
+cerrada ni se altera el evaluador por palabra.
