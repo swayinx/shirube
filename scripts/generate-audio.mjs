@@ -40,8 +40,10 @@ function addReference(groups, { audioRef, transcript, itemId, level, domainId, l
 
 async function discoverReferences() {
   const groups = new Map();
+  const domainIds = new Set();
   for (const file of await jsonFiles(path.join(contentRoot, 'lexicon'))) {
     const batch = await readJson(file);
+    if (batch.domainId) domainIds.add(batch.domainId);
     for (const [entryIndex, entry] of (batch.entries ?? []).entries()) {
       const base = `src/content/lexicon/${path.basename(file)}`;
       const uses = entry.listeningMode === 'resource-only' ? ['teaching-audio'] : audioUses;
@@ -53,6 +55,7 @@ async function discoverReferences() {
   }
   for (const file of await jsonFiles(path.join(contentRoot, 'grammar'))) {
     const batch = await readJson(file);
+    if (batch.domainId) domainIds.add(batch.domainId);
     for (const [patternIndex, pattern] of (batch.patterns ?? []).entries()) {
       const base = `src/content/grammar/${path.basename(file)}`;
       addReference(groups, { audioRef: pattern.audioRef, transcript: pattern.reading, itemId: pattern.id, level: batch.level, domainId: batch.domainId, location: `${base}#/patterns/${patternIndex}/audioRef` });
@@ -63,6 +66,7 @@ async function discoverReferences() {
   }
   for (const file of await jsonFiles(path.join(contentRoot, 'texts'))) {
     const batch = await readJson(file);
+    if (batch.domainId) domainIds.add(batch.domainId);
     for (const passage of batch.passages ?? []) for (const [turnIndex, turn] of (passage.turns ?? []).entries()) {
       addReference(groups, { audioRef: turn.audioRef, transcript: turn.audioText ?? turn.transcript, itemId: passage.itemId, level: batch.level, domainId: batch.domainId, voiceId: turn.voiceId, location: `src/content/texts/${path.basename(file)}#/passages/${passage.id}/turns/${turnIndex}` });
     }
@@ -76,7 +80,9 @@ async function discoverReferences() {
       if (table.schema !== 'shirube.audio-reference-table.v1' || !['form', 'reading'].includes(table.transcriptField) || !Array.isArray(table.entries)) {
         throw new Error(`${path.relative(root, file)}: esquema de referencias de audio inválido`);
       }
+      if (table.domainId) domainIds.add(table.domainId);
       for (const [entryIndex, entry] of table.entries.entries()) {
+        if (entry.domainId) domainIds.add(entry.domainId);
         const location = `${path.relative(root, file)}#/entries/${entryIndex}`;
         const item = itemById.get(entry.itemId);
         const transcriptField = entry.transcriptField ?? table.transcriptField;
@@ -104,7 +110,7 @@ async function discoverReferences() {
       }
     }
   }
-  return [...groups.values()].map(reference => ({
+  const references = [...groups.values()].map(reference => ({
     ...reference,
     itemIds: [...reference.itemIds].sort(),
     additionalItemIds: [...(reference.additionalItemIds ?? [])].sort(),
@@ -117,6 +123,7 @@ async function discoverReferences() {
     uses: [...reference.uses].sort(),
     locations: [...new Set(reference.locations)].sort(),
   })).sort((left, right) => left.audioRef.localeCompare(right.audioRef));
+  return { references, domainIds };
 }
 
 function validateVoiceCatalog(catalog) {
@@ -379,26 +386,46 @@ async function checkState(references, catalog, voiceCatalog, { selectedIds } = {
 function parseArgs(argv) {
   const args = argv[0] === '--' ? argv.slice(1) : argv;
   const requestedIds = [];
+  let level;
+  let domain;
   let checkOnly = false;
+  const usage = 'Uso: npm run generate:audio [-- --check] [--level F|N5|N4|N3|N2|N1] [--domain <domainId>] [--id <audioRef> ...]\nLos filtros --level, --domain y --id se combinan por intersección. --id exige un audioRef exacto; referencias compartidas se procesan una sola vez y las voces se asignan sobre el plan completo antes de filtrar. --check solo valida y no escribe.';
   for (let index = 0; index < args.length; index++) {
     const arg = args[index];
+    if (arg === '--help' && args.length === 1) return { help: true, helpText: usage };
     if (arg === '--check' && !checkOnly) { checkOnly = true; continue; }
     if (arg === '--id') {
       const id = args[++index];
       if (!id || id.startsWith('--') || id.trim() !== id || !/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(id)) {
-        throw new Error('--id requiere un audioRef exacto. Uso: npm run generate:audio [-- --check] [--id <audioRef> ...]');
+        throw new Error(`--id requiere un audioRef exacto. ${usage}`);
       }
       requestedIds.push(id);
       continue;
     }
-    throw new Error(`Argumento de generate:audio desconocido: ${arg}. Uso: npm run generate:audio [-- --check] [--id <audioRef> ...]`);
+    if (arg === '--level' || arg === '--domain') {
+      const value = args[++index];
+      if (!value || value.startsWith('--') || value.trim() !== value) throw new Error(`${arg} requiere un valor. ${usage}`);
+      if (arg === '--level') {
+        if (level !== undefined) throw new Error('--level solo puede indicarse una vez.');
+        if (!['F', 'N5', 'N4', 'N3', 'N2', 'N1'].includes(value)) throw new Error(`Nivel inválido: ${value}. Valores admitidos: F, N5, N4, N3, N2, N1.`);
+        level = value;
+      } else {
+        if (domain !== undefined) throw new Error('--domain solo puede indicarse una vez.');
+        if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(value)) throw new Error(`domainId inválido: ${value}. ${usage}`);
+        domain = value;
+      }
+      continue;
+    }
+    throw new Error(`Argumento de generate:audio desconocido: ${arg}. ${usage}`);
   }
-  return { checkOnly, requestedIds: [...new Set(requestedIds)] };
+  return { help: false, checkOnly, requestedIds: [...new Set(requestedIds)], level, domain };
 }
 
 async function main(argv = process.argv.slice(2)) {
-  const { checkOnly, requestedIds } = parseArgs(argv);
-  const [references, catalog, voiceCatalog] = await Promise.all([discoverReferences(), readJson(catalogPath), readJson(voicesPath)]);
+  const options = parseArgs(argv);
+  if (options.help) { console.log(options.helpText ?? ''); return; }
+  const { checkOnly, requestedIds, level, domain } = options;
+  const [{ references, domainIds }, catalog, voiceCatalog] = await Promise.all([discoverReferences(), readJson(catalogPath), readJson(voicesPath)]);
   const mediaById = new Map(catalog.resources.map(media => [media.id, media]));
   for (const reference of references) reference.objective = mediaById.get(reference.audioRef)?.objective;
   validateVoiceCatalog(voiceCatalog);
@@ -407,8 +434,15 @@ async function main(argv = process.argv.slice(2)) {
   const canonicalIds = new Set(fullPlan.map(({ reference }) => reference.audioRef));
   const unknownIds = requestedIds.filter(id => !canonicalIds.has(id));
   if (unknownIds.length) throw new Error(`audioRef desconocido: ${unknownIds.join(', ')}`);
-  const selectedIds = requestedIds.length ? new Set(requestedIds) : undefined;
+  if (domain && !domainIds.has(domain)) throw new Error(`domainId desconocido: ${domain}`);
+  const filtersApplied = level !== undefined || domain !== undefined || requestedIds.length > 0;
+  const selectedIds = filtersApplied ? new Set(fullPlan.filter(({ reference }) =>
+    (level === undefined || reference.level === level) &&
+    (domain === undefined || reference.domainIds.includes(domain)) &&
+    (!requestedIds.length || requestedIds.includes(reference.audioRef)),
+  ).map(({ reference }) => reference.audioRef)) : undefined;
   const plan = selectedIds ? fullPlan.filter(({ reference }) => selectedIds.has(reference.audioRef)) : fullPlan;
+  if (filtersApplied && !plan.length) throw new Error('La selección explícita no contiene audioRef; comprueba la intersección de --level, --domain y --id.');
   const selectedReferences = plan.map(({ reference }) => reference);
   if (checkOnly) { await checkState(selectedReferences, catalog, voiceCatalog, { selectedIds }); return; }
 

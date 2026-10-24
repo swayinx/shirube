@@ -22,6 +22,7 @@ const ids = {
 };
 const itemIds = { explicit: 'item.fixture.explicit', fallback: 'item.fixture.fallback', n4: 'item.fixture.n4', n3: 'item.fixture.n3' };
 const synthesisRequests = [];
+let engineRequests = 0;
 let server;
 
 function wavSilence() {
@@ -120,6 +121,7 @@ try {
   await writeFile(catalogPath, JSON.stringify({ schema: 'shirube.course-media.v1', resources }, null, 2) + '\n');
 
   server = http.createServer(async (request, response) => {
+    engineRequests++;
     const url = new URL(request.url, 'http://127.0.0.1');
     if (url.pathname === '/version') { response.end(JSON.stringify('fixture-voicevox-1')); return; }
     if (url.pathname === '/speakers') {
@@ -154,6 +156,10 @@ try {
 
   const before = new Map(resources.map(resource => [resource.id, structuredClone(resource)]));
   const expectedFallbackSpeaker = [2, 13][createHash('sha256').update(ids.fallback).digest()[0] % 2];
+  const help = await run(['--help'], url);
+  assert.equal(help.status, 0, help.stderr || help.stdout);
+  assert.match(help.stdout, /se combinan por intersección/u);
+  assert.match(help.stdout, /--check solo valida y no escribe/u);
   const generated = await run(['--id', ids.explicit, '--id', ids.fallback, '--id', ids.fallback], url);
   assert.equal(generated.status, 0, generated.stderr || generated.stdout);
   assert.equal(synthesisRequests.length, 2, 'IDs duplicados deben sintetizarse una sola vez.');
@@ -167,20 +173,47 @@ try {
   assert.deepEqual(records.map(record => record.id).sort(), [ids.explicit, ids.fallback].sort());
   assert(records.every(record => record.transcript === transcript && record.path && /^[a-f0-9]{64}$/.test(record.sha256) && record.synthesisParameters));
   assert(records.every(record => afterById.get(record.id).reviews.pronunciation.status === 'pending'));
+  const scoped = await run(['--level', 'N4', '--domain', 'fixture-n4', '--id', ids.n4], url);
+  assert.equal(scoped.status, 0, scoped.stderr || scoped.stdout);
+  assert.equal(synthesisRequests.length, 3, 'La intersección level/domain/id debe procesar solo el lote solicitado.');
+  assert.equal(synthesisRequests[2].speakerId, [2, 13][createHash('sha256').update(ids.n4).digest()[0] % 2], 'Filtrar no debe reasignar la voz del plan completo.');
+  const afterScoped = JSON.parse(await readFile(catalogPath, 'utf8'));
+  const afterScopedById = new Map(afterScoped.resources.map(resource => [resource.id, resource]));
+  for (const id of [ids.n3, ids.extra, ids.untouched]) assert.deepEqual(afterScopedById.get(id), before.get(id), `${id}: recurso fuera del lote cambió.`);
+  assert.equal(hash(await readFile(path.join(temp, untouchedFile))), hash(untouchedBytes), 'Hash fuera de selección cambió.');
   const beforeCheck = hash(await readFile(catalogPath));
   const beforeFiles = await digestFiles(path.join(temp, 'public'));
   const beforeRequests = synthesisRequests.length;
-  const focalCheck = await run(['--check', '--id', ids.explicit], url);
+  const focalCheck = await run(['--check', '--level', 'N4', '--domain', 'fixture-n4'], url);
   assert.equal(focalCheck.status, 0, focalCheck.stderr || focalCheck.stdout);
   assert.equal(hash(await readFile(catalogPath)), beforeCheck, 'El --check focal escribió media-catalog.json.');
   assert.deepEqual(await digestFiles(path.join(temp, 'public')), beforeFiles, 'El --check focal escribió o alteró un archivo.');
   assert.equal(synthesisRequests.length, beforeRequests, 'El --check focal llamó a síntesis.');
 
+  for (const [args, errorText] of [
+    [['--level', 'N7'], /Nivel inválido/u],
+    [['--domain', 'fixture-missing'], /domainId desconocido/u],
+    [['--level', 'F'], /selección explícita no contiene/u],
+    [['--level', 'N4', '--domain', 'fixture-n3'], /selección explícita no contiene/u],
+    [['--level', 'N4', '--id', ids.n3], /selección explícita no contiene/u],
+  ]) {
+    const beforeInvalid = hash(await readFile(catalogPath));
+    const requestsBeforeInvalid = engineRequests;
+    const invalid = await run(args, url);
+    assert.notEqual(invalid.status, 0, `${args.join(' ')} debe fallar.`);
+    assert.match(invalid.stderr, errorText);
+    assert.equal(hash(await readFile(catalogPath)), beforeInvalid, 'Un selector inválido escribió el catálogo.');
+    assert.equal(engineRequests, requestsBeforeInvalid, 'Un selector inválido contactó el motor.');
+    assert.equal(synthesisRequests.length, beforeRequests, 'Un selector inválido llamó a síntesis.');
+  }
+
   const beforeUnknown = hash(await readFile(catalogPath));
+  const requestsBeforeUnknown = engineRequests;
   const unknown = await run(['--id', 'audio.fixture.unknown'], url);
   assert.notEqual(unknown.status, 0, 'Un ID desconocido debe fallar.');
   assert.match(unknown.stderr, /audioRef desconocido/u);
   assert.equal(hash(await readFile(catalogPath)), beforeUnknown, 'Un ID desconocido escribió el catálogo.');
+  assert.equal(engineRequests, requestsBeforeUnknown, 'Un ID desconocido contactó el motor.');
   assert.equal(synthesisRequests.length, beforeRequests, 'Un ID desconocido llamó a síntesis.');
   for (const invalidArgs of [['--id'], ['--unknown']]) {
     const invalid = await run(invalidArgs, url);
@@ -192,7 +225,7 @@ try {
   const globalCheck = await run(['--check'], url);
   assert.equal(globalCheck.status, 0, globalCheck.stderr || globalCheck.stdout);
   assert.equal(hash(await readFile(catalogPath)), beforeUnknown, 'El --check global dejó de ser de solo lectura.');
-  console.log(`Selección de audio: 2 IDs exactos; duplicado deduplicado; voz explícita y fallback ${expectedFallbackSpeaker}; N4/N3, JSON y hash fuera de selección intactos; --check focal/global, ID desconocido y argumentos inválidos sin escrituras.`);
+  console.log(`Selección de audio: 2 IDs exactos deduplicados; voces explícita/fallback ${expectedFallbackSpeaker}; intersección level/domain/id procesa solo N4; N3/JSON/hash fuera del lote intactos; --check focal/global de solo lectura; negativos de nivel, dominio inexistente y selecciones vacías sin red/escritura.`);
 } finally {
   if (server) await new Promise(resolve => server.close(resolve));
   await rm(temp, { recursive: true, force: true });
