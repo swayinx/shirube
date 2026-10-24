@@ -29,6 +29,7 @@ try {
  const retry=event('retry','correct','2026-10-20T09:31:00.000Z');
  const first=e.createCourseEvaluationContext({...base,attempts:[wrong,retry]},'reviews').memoryEvents;
  assert.deepEqual(first.map(x=>x.id),['wrong'],'La misma tarea/revisión/ronda no crea otra recuperación tras feedback.');
+ assert.deepEqual(e.createCourseEvaluationContext({...base,attempts:[retry,wrong]},'reviews').memoryEvents,first,'La llegada tardía de la primera oportunidad no cambia la proyección de memoria.');
  const nextRound={...retry,id:'new-round',round:1};
  assert.equal(e.createCourseEvaluationContext({...base,attempts:[wrong,nextRound]},'reviews').memoryEvents.length,2);
  for(const attempt of [{...success,assisted:true},{...success,correction:true},{...success,evidenceRevision:99},{...success,at:'2026-10-20'}]) {

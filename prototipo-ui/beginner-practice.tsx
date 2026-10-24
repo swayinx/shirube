@@ -37,7 +37,8 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,r
   const selection=useRef<{start:number;end:number}|null>(null);
   const previous=useRef(session.answer),returnToField=useRef(false);
   const deferred=taskInput.payloadLoading==='deferred';
-  const payloadLesson=lesson.payloadLoading==='deferred'?lesson:courseLessons.find(candidate=>candidate.reviewForUnitId===objectiveForTask(taskInput).unitId&&candidate.payloadLoading==='deferred');
+  const unitPayloadLesson=courseLessons.find(candidate=>candidate.reviewForUnitId===objectiveForTask(taskInput).unitId&&candidate.payloadLoading==='deferred');
+  const payloadLesson=lesson.reviewBank?unitPayloadLesson:lesson.payloadLoading==='deferred'?lesson:unitPayloadLesson;
   const payloadId=deferred?payloadLesson?.id:undefined;
   const [empty,setEmpty]=useState(false),[hint,setHint]=useState(false),[pad,setPad]=useState(false),[payload,setPayload]=useState<LessonPayload>(),[payloadError,setPayloadError]=useState(false),[audioFailed,setAudioFailed]=useState(false),[audioHeard,setAudioHeard]=useState(false),[audioEndCount,setAudioEndCount]=useState(0);
   useEffect(()=>{let active=true;setPayload(undefined);setPayloadError(false);if(!deferred)return()=>{active=false;};if(!payloadId){setPayloadError(true);return()=>{active=false;};}loadLessonPayload(payloadId).then(value=>{if(active){try{setPayload(requireLessonPayload(value,payloadId));}catch{setPayloadError(true);}}}).catch(()=>{if(active)setPayloadError(true);});return()=>{active=false;};},[deferred,payloadId]);

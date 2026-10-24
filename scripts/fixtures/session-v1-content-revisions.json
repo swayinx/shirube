@@ -1160,6 +1160,130 @@
       "afterSha256": "b040480431d7262d8be0f615b1126692c9cfc60469a43e5cc96d497f06c5dce5",
       "reason": "Retirar vocabulario futuro; versión nueva de las preguntas afectadas.",
       "evidence": "docs/funcionalidades/contenido-grafo-y-repasos.md#c02--densidad-y-revisiones-2026-10-24"
+    },
+    {
+      "kind": "task",
+      "id": "text.task.n5.d02.reading.01.2",
+      "lessonId": "batch.n5.d02.l04",
+      "before": {
+        "id": "text.task.n5.d02.reading.01.2",
+        "itemId": "pat.n5.d02.position-nouns",
+        "kind": "open-response",
+        "mode": "independent",
+        "objectiveId": "obj.pat.n5.d02.position-nouns.inferential-comprehension",
+        "responseSpec": {
+          "language": "ja",
+          "system": "free-text",
+          "input": "keyboard"
+        },
+        "prompt": "¿Qué dos objetos localiza el texto? Responde en japonés y usa el texto como evidencia.",
+        "stimulus": "かばんはつくえのしたです。ほんはつくえのうえです。いすはつくえのまえです。",
+        "rubricRef": "rubric.inferential-reading.v1",
+        "modelAnswer": "ほんはつくえのうえで、いすはつくえのまえです。",
+        "selfCheckCriteria": [
+          "Responde con el dato pertinente: ほんはつくえのうえで、いすはつくえのまえです。",
+          "Incluye una información que aparece en el pasaje.",
+          "No añade datos que el pasaje no afirma."
+        ],
+        "textRef": "text.n5.d02.reading.01",
+        "payloadLoading": "deferred"
+      },
+      "afterSha256": "39f0f4f8e4601275b25be9ae0f72806d9d17278887d5c3cdbb8cf55eae4bf1a0",
+      "reason": "Corregir modelo/criterios para responder a la ubicación o conservar la distinción temporal indicada en el pasaje.",
+      "evidence": "docs/funcionalidades/contenido-grafo-y-repasos.md#c07--modelos-de-lectura-d02d06-2026-10-24"
+    },
+    {
+      "kind": "task",
+      "id": "text.task.n5.d02.reading.02.1",
+      "lessonId": "batch.n5.d02.l08",
+      "before": {
+        "id": "text.task.n5.d02.reading.02.1",
+        "itemId": "pat.n5.d02.aru-iru",
+        "kind": "open-response",
+        "mode": "independent",
+        "objectiveId": "obj.pat.n5.d02.aru-iru.inferential-comprehension",
+        "responseSpec": {
+          "language": "ja",
+          "system": "free-text",
+          "input": "keyboard"
+        },
+        "prompt": "¿Qué hay cerca de la ventana? Responde en japonés y usa el texto como evidencia.",
+        "stimulus": "へやのそとはにわです。まどのちかくにいすがあります。たなにはほんがあります。",
+        "rubricRef": "rubric.inferential-reading.v1",
+        "modelAnswer": "へやのそとはにわです。",
+        "selfCheckCriteria": [
+          "Responde con el dato pertinente: へやのそとはにわです。",
+          "Incluye una información que aparece en el pasaje.",
+          "No añade datos que el pasaje no afirma."
+        ],
+        "textRef": "text.n5.d02.reading.02",
+        "payloadLoading": "deferred"
+      },
+      "afterSha256": "252e91c53b4f0ef1384a54ff8e28fa2e23b73a3eac720033433b663bf2f073b5",
+      "reason": "Corregir modelo/criterios para responder a la ubicación o conservar la distinción temporal indicada en el pasaje.",
+      "evidence": "docs/funcionalidades/contenido-grafo-y-repasos.md#c07--modelos-de-lectura-d02d06-2026-10-24"
+    },
+    {
+      "kind": "task",
+      "id": "text.task.n5.d02.reading.02.2",
+      "lessonId": "batch.n5.d02.l08",
+      "before": {
+        "id": "text.task.n5.d02.reading.02.2",
+        "itemId": "pat.n5.d02.aru-iru",
+        "kind": "open-response",
+        "mode": "independent",
+        "objectiveId": "obj.pat.n5.d02.aru-iru.inferential-comprehension",
+        "responseSpec": {
+          "language": "ja",
+          "system": "free-text",
+          "input": "keyboard"
+        },
+        "prompt": "¿Qué permite ubicar el libro? Responde en japonés y usa el texto como evidencia.",
+        "stimulus": "へやのそとはにわです。まどのちかくにいすがあります。たなにはほんがあります。",
+        "rubricRef": "rubric.inferential-reading.v1",
+        "modelAnswer": "まどのちかくにいすがあり、たなにほんがあります。",
+        "selfCheckCriteria": [
+          "Responde con el dato pertinente: まどのちかくにいすがあり、たなにほんがあります。",
+          "Incluye una información que aparece en el pasaje.",
+          "No añade datos que el pasaje no afirma."
+        ],
+        "textRef": "text.n5.d02.reading.02",
+        "payloadLoading": "deferred"
+      },
+      "afterSha256": "31d9df6a3d136f78c64c18c61242a8833359f6df25228e209026400b8a675106",
+      "reason": "Corregir modelo/criterios para responder a la ubicación o conservar la distinción temporal indicada en el pasaje.",
+      "evidence": "docs/funcionalidades/contenido-grafo-y-repasos.md#c07--modelos-de-lectura-d02d06-2026-10-24"
+    },
+    {
+      "kind": "task",
+      "id": "text.task.n5.d06.reading.02.2",
+      "lessonId": "batch.n5.d06.l09",
+      "before": {
+        "id": "text.task.n5.d06.reading.02.2",
+        "itemId": "pat.n5.d06.positive-frequency",
+        "kind": "open-response",
+        "mode": "independent",
+        "objectiveId": "obj.pat.n5.d06.positive-frequency.inferential-comprehension",
+        "responseSpec": {
+          "language": "ja",
+          "system": "free-text",
+          "input": "keyboard"
+        },
+        "prompt": "¿Cuándo tiene descanso? Responde en japonés y usa el texto como evidencia.",
+        "stimulus": "きょうはしゅくだいがあります。あしたはやすみです。せんしゅうもやすみでした。",
+        "rubricRef": "rubric.inferential-reading.v1",
+        "modelAnswer": "あしたとせんしゅうはやすみです。",
+        "selfCheckCriteria": [
+          "Responde con el dato pertinente: あしたとせんしゅうはやすみです。",
+          "Incluye una información que aparece en el pasaje.",
+          "No añade datos que el pasaje no afirma."
+        ],
+        "textRef": "text.n5.d06.reading.02",
+        "payloadLoading": "deferred"
+      },
+      "afterSha256": "4b14e186371c6f04ff3e737d2d09b68ec649ec8f104c1debc22dc480ce04686c",
+      "reason": "Corregir modelo/criterios para responder a la ubicación o conservar la distinción temporal indicada en el pasaje.",
+      "evidence": "docs/funcionalidades/contenido-grafo-y-repasos.md#c07--modelos-de-lectura-d02d06-2026-10-24"
     }
   ]
 }

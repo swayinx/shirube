@@ -1,3 +1,4 @@
+import { lessonSelectionPriority, compareSelectionPriority } from './selection-priority';
 import { isValidMemoryTimestamp, type MemoryRatingEvent } from './memory-scheduler';
 import reviewPolicy from './review-policy.json';
 import { teachingIndexForLesson, teachingPublicationIssuesFromIndex as teachingPublicationIssues } from './teaching-index';
@@ -65,7 +66,7 @@ function indexLearningFacts(session: Session, attempts: EvaluatedSessionAttempt[
   const routeAttemptsByObjective = consumer === 'route' ? new Map<string, EvaluatedSessionAttempt[]>() : undefined;
   const reviewAttemptsByObjective = consumer === 'reviews' ? new Map<string, ReviewEvaluationAttempt[]>() : undefined;
   const memoryEvents=consumer==='reviews'?[] as MemoryRatingEvent[]:undefined;
-  const firstMemoryAttempt=new Map<string,Map<Task,Set<number>>>();
+  const firstMemoryAttempt=new Map<string,Map<Task,Map<number,{evaluated:EvaluatedSessionAttempt;objective:Objective}>>>();
   const addAttempt = <T,>(index: Map<string, T[]>, objectiveId: string, value: T) => {
     const current = index.get(objectiveId);
     if (current) current.push(value);
@@ -84,11 +85,10 @@ function indexLearningFacts(session: Session, attempts: EvaluatedSessionAttempt[
       let lessonAttempts=firstMemoryAttempt.get(attempt.lessonId);
       if(!lessonAttempts)firstMemoryAttempt.set(attempt.lessonId,lessonAttempts=new Map());
       let rounds=lessonAttempts.get(task);
-      if(!rounds)lessonAttempts.set(task,rounds=new Set());
-      if(!rounds.has(attempt.round)) {
-        rounds.add(attempt.round);
-        if(independent(attempt)&&isValidMemoryTimestamp(attempt.at)&&(outcome==='correct'||outcome==='wrong'||outcome==='omitted'))memoryEvents.push({id:attempt.id,at:attempt.at,objectiveId:objective.id,modality:objective.modality,dimension:objective.dimension,outcome});
-      }
+      if(!rounds)lessonAttempts.set(task,rounds=new Map());
+      const previous=rounds.get(attempt.round)?.evaluated.attempt;
+      const earlier=!previous||(attempt.at===previous.at?attempt.id<previous.id:Date.parse(attempt.at)<Date.parse(previous.at));
+      if(earlier)rounds.set(attempt.round,{evaluated,objective});
     }
     if (reviewAttemptsByObjective && attempt.outcome !== 'submitted-for-review') {
       addAttempt(reviewAttemptsByObjective, objective.id, { attempt, index: evaluated.index, outcome, independentSuccess: outcome === 'correct' && independent(attempt) });
@@ -96,6 +96,10 @@ function indexLearningFacts(session: Session, attempts: EvaluatedSessionAttempt[
     if (outcome === 'correct' && independent(attempt)) {
       independentRecall.push({ objectiveId: objective.id, modality: objective.modality, lessonId: attempt.lessonId, attemptId: attempt.id, at: attempt.at });
     }
+  }
+  if(memoryEvents)for(const tasks of firstMemoryAttempt.values())for(const rounds of tasks.values())for(const {evaluated,objective} of rounds.values()) {
+    const {attempt,outcome}=evaluated;
+    if(independent(attempt)&&isValidMemoryTimestamp(attempt.at)&&(outcome==='correct'||outcome==='wrong'||outcome==='omitted'))memoryEvents.push({id:attempt.id,at:attempt.at,objectiveId:objective.id,modality:objective.modality,dimension:objective.dimension,outcome});
   }
   const facts = { introduced, independentRecall };
   return {
@@ -377,23 +381,20 @@ export function nextLearningStepInContext(session: Session, options: CourseAcces
 
   const pendingIds = learningPathLessonIds.filter(id => !session.completed.includes(id));
   if (pendingIds.length === 0) return { lessonId: null, reason: 'Terminaste el recorrido editorial de muestra; esto no acredita dominio.', kind: 'complete' };
-  let selected: { lesson: typeof lessons[number]; result: LessonEligibilityEvaluation } | undefined;
-  const preferredTones = new Set(selectionPolicy.preferredNextStepUnitTones);
-  for (const lessonId of pendingIds) {
-    const lesson = lessonById.get(lessonId);
-    if (!lesson) throw new RangeError(`Unknown course lesson: ${lessonId}`);
-    const result = assessLesson(lesson, options, context);
-    if (!result.eligible) continue;
-    selected ??= { lesson, result };
-    const preferred = didacticUnits.some(unit => unit.lessons.includes(lessonId) && preferredTones.has(unit.coverTone))
-      && (!selectionPolicy.preferredNextStepRequiresIndependentRecall || lesson.tasks.some(task =>
-        objectiveById.get(task.objectiveId)?.prerequisites.some(edge => edge.relation === 'independent-recall')));
-    if (preferred) { selected = { lesson, result }; break; }
+  let selected: {lesson:typeof lessons[number];result:LessonEligibilityEvaluation;application:boolean}|undefined;
+  const candidates=pendingIds.map((id,order)=>{
+    const lesson=lessonById.get(id);
+    if(!lesson)throw new RangeError(`Unknown course lesson: ${id}`);
+    return {lesson,order,priority:lessonSelectionPriority(lesson,objectiveById)};
+  }).sort((a,b)=>compareSelectionPriority(a.priority,b.priority)||a.order-b.order);
+  for(const candidate of candidates) {
+    const result=assessLesson(candidate.lesson,options,context);
+    if(result.eligible){selected={lesson:candidate.lesson,result,application:candidate.priority[0]===0};break;}
   }
   if (selected) {
-    const { lesson, result } = selected;
+    const { lesson, result, application } = selected;
     const detail = result.reasons.length ? ` ${result.reasons.join(' ')}` : '';
-    return { lessonId: lesson.id, reason: `${lesson.review ? 'Repaso de objetivos ya presentados.' : 'Siguiente contenido disponible según sus requisitos declarados.'}${detail}`, kind: lesson.review ? 'review' : 'learn' };
+    return { lessonId: lesson.id, reason: `${lesson.review ? 'Repaso de objetivos ya presentados.' : application?selectionPolicy.applicationReason:'Siguiente contenido disponible según sus requisitos declarados.'}${detail}`, kind: lesson.review ? 'review' : 'learn' };
   }
   const blockedLessonId = pendingIds[0];
   const blockedLesson = lessonById.get(blockedLessonId);

@@ -3320,6 +3320,48 @@
       }
     },
     {
+      "id": "pattern.f12.particle-wa",
+      "type": "pattern",
+      "form": "は",
+      "reading": "わ",
+      "meaning": "Partícula de tema: se escribe は y se lee wa en este uso.",
+      "context": "Uso escrito citado en わたしはにほんじんです; la tarea observa únicamente la partícula objetivo.",
+      "source": "temario-01-fundamentos.md#F-12",
+      "license": "Autoría curricular propia; fuentes y ejemplos internos citados por ID.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana y elegibilidad curricular pendientes."
+      }
+    },
+    {
+      "id": "pattern.f12.particle-e",
+      "type": "pattern",
+      "form": "へ",
+      "reading": "え",
+      "meaning": "Partícula direccional: se escribe へ y se lee e en este uso.",
+      "context": "Uso escrito citado en えきへいきます; la tarea observa únicamente la partícula objetivo.",
+      "source": "temario-01-fundamentos.md#F-12",
+      "license": "Autoría curricular propia; fuentes y ejemplos internos citados por ID.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana y elegibilidad curricular pendientes."
+      }
+    },
+    {
+      "id": "pattern.f12.particle-o",
+      "type": "pattern",
+      "form": "を",
+      "reading": "お",
+      "meaning": "Partícula de objeto: se escribe を y generalmente se realiza o en japonés estándar contemporáneo.",
+      "context": "Uso escrito citado en ほんをよみます; la tarea observa únicamente la partícula objetivo.",
+      "source": "temario-01-fundamentos.md#F-12",
+      "license": "Autoría curricular propia; fuentes y ejemplos internos citados por ID.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión humana y elegibilidad curricular pendientes."
+      }
+    },
+    {
       "id": "pattern.n4sf.nomu",
       "form": "のむ",
       "forms": [],
@@ -43988,45 +44030,444 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "pattern.f12.particle-wa",
-      "type": "pattern",
-      "form": "は",
-      "reading": "わ",
-      "meaning": "Partícula de tema: se escribe は y se lee wa en este uso.",
-      "context": "Uso escrito citado en わたしはにほんじんです; la tarea observa únicamente la partícula objetivo.",
-      "source": "temario-01-fundamentos.md#F-12",
-      "license": "Autoría curricular propia; fuentes y ejemplos internos citados por ID.",
+      "id": "pattern.n5num.cardinal-sanbyaku",
+      "form": "さんびゃく",
+      "forms": [],
+      "reading": "sanbyaku",
+      "meaning": "300 (trescientos; irregular de centena con rendaku)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Numeral cardinal 300 con alteración fonética obligatoria びゃく.",
       "review": {
         "status": "draft",
-        "note": "Revisión humana y elegibilidad curricular pendientes."
+        "note": "Revisión lingüística y de fuente pendiente."
       }
     },
     {
-      "id": "pattern.f12.particle-e",
-      "type": "pattern",
-      "form": "へ",
-      "reading": "え",
-      "meaning": "Partícula direccional: se escribe へ y se lee e en este uso.",
-      "context": "Uso escrito citado en えきへいきます; la tarea observa únicamente la partícula objetivo.",
-      "source": "temario-01-fundamentos.md#F-12",
-      "license": "Autoría curricular propia; fuentes y ejemplos internos citados por ID.",
+      "id": "pattern.n5num.cardinal-compound-2900",
+      "form": "にせんきゅうひゃく",
+      "forms": [],
+      "reading": "nisenkyuuhyaku",
+      "meaning": "2.900 (dos mil novecientos; millar + centena)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Numeral compuesto regular de millares (にせん) y centenas (きゅうひゃく).",
       "review": {
         "status": "draft",
-        "note": "Revisión humana y elegibilidad curricular pendientes."
+        "note": "Revisión lingüística y de fuente pendiente."
       }
     },
     {
-      "id": "pattern.f12.particle-o",
-      "type": "pattern",
+      "id": "pattern.n5num.cardinal-transfer-9200",
+      "form": "きゅうせんにひゃく",
+      "forms": [],
+      "reading": "kyuusennihyaku",
+      "meaning": "9.200 (nueve mil doscientos; millar + centena)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Numeral compuesto nuevo dentro del techo inicial de 10.000, formado con millares y centenas ya enseñados.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5num.price-ask-ikura",
+      "form": "いくらですか",
+      "forms": [],
+      "reading": "ikuradesuka",
+      "meaning": "¿cuánto cuesta? (consulta de precio)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Fórmula cortés estándar para consultar el precio de un producto en mostrador.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5num.price-answer-300yen",
+      "form": "さんびゃくえん",
+      "forms": [],
+      "reading": "sanbyakuen",
+      "meaning": "300 yenes (precio con sufijo ～円)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Respuesta de precio uniendo el cardinal irregular 300 con el sufijo えん.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5num.price-answer-2900yen",
+      "form": "にせんきゅうひゃくえん",
+      "forms": [],
+      "reading": "nisenkyuuhyakuen",
+      "meaning": "2.900 yenes (precio compuesto con sufijo ～円)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Respuesta de precio uniendo el cardinal compuesto 2.900 con el sufijo えん.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5num.quantity-takusan",
+      "form": "たくさん",
+      "forms": [],
+      "reading": "takusan",
+      "meaning": "mucho / gran cantidad (cuantificación imprecisa sin valor exacto)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Cuantificación imprecisa en situaciones de compra o disponibilidad.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.clock-half",
+      "form": "しちじはん",
+      "forms": [],
+      "reading": "shichijihan",
+      "meaning": "7:30 (siete y media)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Hora de reloj con sufijo de media hora en una agenda matutina.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.point-ni",
+      "form": "しちじに",
+      "forms": [],
+      "reading": "shichijini",
+      "meaning": "a las 7:00 (punto temporal)",
+      "source": "source.jpf.irodori.starter.grammar",
+      "context": "Hora de inicio fijada con partícula に para anclar la acción.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.calendar-day",
+      "form": "すいようび",
+      "forms": [],
+      "reading": "suiyoubi",
+      "meaning": "miércoles",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Día de la semana fijado en una entrada de calendario.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.relative-day",
+      "form": "あした",
+      "forms": [],
+      "reading": "ashita",
+      "meaning": "mañana (día siguiente)",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "context": "Adverbio temporal relativo que se usa sin partícula de tiempo に.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.duration-hours",
+      "form": "さんじかん",
+      "forms": [],
+      "reading": "sanjikan",
+      "meaning": "tres horas (duración)",
+      "source": "source.jpf.irodori.elementary1.grammar",
+      "context": "Duración temporal acumulada de una actividad; no lleva partícula に.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.span-kara-made",
+      "form": "くじからごじまで",
+      "forms": [],
+      "reading": "kujikaragojimade",
+      "meaning": "de 9 a 5 (desde las 9:00 hasta las 5:00)",
+      "source": "source.jpf.irodori.starter.grammar",
+      "context": "Límites de inicio y fin en un horario de atención o clase (9:00 - 5:00).",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.coordination-agree",
+      "form": "いいです",
+      "forms": [],
+      "reading": "iidesu",
+      "meaning": "está bien / me viene bien",
+      "source": "source.jpf.irodori.starter.grammar",
+      "context": "Expresión cortés de conformidad y disponibilidad ante propuesta de hora.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5time.coordination-decline",
+      "form": "すいようびはちょっと",
+      "forms": [],
+      "reading": "suiyoubiwachotto",
+      "meaning": "el miércoles me resulta difícil / no me viene bien",
+      "source": "source.jpf.irodori.starter.grammar",
+      "context": "Expresión cortés e indirecta de indisponibilidad ante propuesta de día.",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística y de fuente pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5journey.object-wo",
       "form": "を",
-      "reading": "お",
-      "meaning": "Partícula de objeto: se escribe を y generalmente se realiza o en japonés estándar contemporáneo.",
-      "context": "Uso escrito citado en ほんをよみます; la tarea observa únicamente la partícula objetivo.",
-      "source": "temario-01-fundamentos.md#F-12",
-      "license": "Autoría curricular propia; fuentes y ejemplos internos citados por ID.",
+      "forms": [],
+      "reading": "を",
+      "meaning": "objeto directo en un sintagma verbal ya enseñado",
+      "context": "En un mensaje de estudio: «libro ___ leer».",
+      "source": "source.jpf.irodori.starter.grammar",
       "review": {
         "status": "draft",
-        "note": "Revisión humana y elegibilidad curricular pendientes."
+        "note": "Escena/redacción propias; revisión japonesa pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5journey.destination-ni",
+      "form": "に",
+      "forms": [],
+      "reading": "に",
+      "meaning": "destino de いきます; se limita a に en esta tarea",
+      "context": "Escena: el punto final del trayecto es la escuela.",
+      "source": "source.jpf.irodori.starter.grammar",
+      "review": {
+        "status": "draft",
+        "note": "Escena/redacción propias; revisión japonesa pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5journey.spatial-origin-kara",
+      "form": "から",
+      "forms": [],
+      "reading": "から",
+      "meaning": "origen espacial; no el intervalo temporal de N5.06",
+      "context": "Ruta original: desde la estación hasta la escuela.",
+      "source": "source.jpf.irodori.starter.grammar",
+      "review": {
+        "status": "draft",
+        "note": "Escena/redacción propias; revisión japonesa pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5journey.spatial-limit-made",
+      "form": "まで",
+      "forms": [],
+      "reading": "まで",
+      "meaning": "límite/destino de un trayecto espacial; no intervalo temporal",
+      "context": "Ruta original: desde la estación hasta la escuela.",
+      "source": "source.jpf.irodori.starter.grammar",
+      "review": {
+        "status": "draft",
+        "note": "Escena/redacción propias; revisión japonesa pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5journey.transport-de",
+      "form": "で",
+      "forms": [],
+      "reading": "で",
+      "meaning": "medio de transporte; ruta を queda excluida",
+      "context": "Escena: un solo medio, tren, para llegar a la escuela.",
+      "source": "source.jpf.irodori.starter.grammar",
+      "review": {
+        "status": "draft",
+        "note": "Escena/redacción propias; revisión japonesa pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5journey.action-place-de",
+      "form": "で",
+      "forms": [],
+      "reading": "で",
+      "meaning": "lugar donde ocurre la actividad; no destino ni medio",
+      "context": "Escena: estudiar en la escuela.",
+      "source": "source.jpf.irodori.starter.grammar",
+      "review": {
+        "status": "draft",
+        "note": "Escena/redacción propias; revisión japonesa pendiente."
+      }
+    },
+    {
+      "id": "pattern.n5counter.people.1",
+      "form": "ひとり",
+      "reading": "ひとり",
+      "meaning": "～人: una persona",
+      "context": "Una persona está en el grupo. Escribe cuántas personas son.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.people.2",
+      "form": "ふたり",
+      "reading": "ふたり",
+      "meaning": "～人: dos personas",
+      "context": "Dos amistades están en el grupo. Escribe cuántas personas son.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.age.3",
+      "form": "さんさい",
+      "reading": "さんさい",
+      "meaning": "～さい: tres años",
+      "context": "La persona tiene tres años. Escribe la edad con contador.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.age.10",
+      "form": "じゅっさい",
+      "reading": "じゅっさい",
+      "meaning": "～さい: diez años",
+      "context": "La persona tiene diez años. Escribe la edad con contador.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.sheets.2",
+      "form": "にまい",
+      "reading": "にまい",
+      "meaning": "～枚",
+      "context": "Hay dos hojas de papel. Escribe la cantidad y el contador.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.books.2",
+      "form": "にさつ",
+      "reading": "にさつ",
+      "meaning": "～冊",
+      "context": "Hay dos libros. Escribe la cantidad y el contador.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.bottles.3",
+      "form": "さんぼん",
+      "reading": "さんぼん",
+      "meaning": "～本: contraste さんぼん",
+      "context": "Hay tres botellas de agua. Escribe la cantidad y el contador.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.apples.2",
+      "form": "ふたつ",
+      "reading": "ふたつ",
+      "meaning": "～つ",
+      "context": "Hay dos manzanas. Escribe la cantidad con つ.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.question.ikutsu",
+      "form": "いくつ",
+      "reading": "いくつ",
+      "meaning": "いくつ",
+      "context": "Una persona pregunta por la cantidad de manzanas. Escribe solo la palabra interrogativa que se usa para preguntar cuántas unidades hay.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.people.irregular.1",
+      "form": "ひとり",
+      "reading": "ひとり",
+      "meaning": "～人 irregular: ひとり",
+      "context": "Hay una persona. Escribe la cantidad con ～人.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.people.irregular.2",
+      "form": "ふたり",
+      "reading": "ふたり",
+      "meaning": "～人 irregular: ふたり",
+      "context": "Hay dos personas. Escribe la cantidad con ～人.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.units.irregular.1",
+      "form": "ひとつ",
+      "reading": "ひとつ",
+      "meaning": "～つ irregular: ひとつ",
+      "context": "Hay una manzana. Escribe la cantidad con ～つ.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.units.irregular.2",
+      "form": "ふたつ",
+      "reading": "ふたつ",
+      "meaning": "～つ irregular: ふたつ",
+      "context": "Hay dos manzanas. Escribe la cantidad con ～つ.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
+      }
+    },
+    {
+      "id": "pattern.n5counter.bottles.irregular.1",
+      "form": "いっぽん",
+      "reading": "いっぽん",
+      "meaning": "～本 irregular: いっぽん",
+      "context": "Hay una botella de agua. Escribe la cantidad y el contador.",
+      "source": "source.jpf.marugoto.starter.wordbook",
+      "review": {
+        "status": "draft",
+        "note": "Revisión lingüística, alcance y fuente pendientes."
       }
     }
   ],
@@ -48971,6 +49412,54 @@
       "acceptedAnswers": [
         "かいしゃいんですか"
       ]
+    },
+    {
+      "id": "review.all.obj.pattern.f12.particle-wa.written-structure-retrieval",
+      "itemId": "pattern.f12.particle-wa",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.f12.particle-wa.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "acceptedAnswers": [
+        "は"
+      ],
+      "prompt": "En わたし＿にほんじんです, escribe la partícula enseñada. La recuperación observa solo su grafía, no comprensión léxica. No omitas la partícula."
+    },
+    {
+      "id": "review.all.obj.pattern.f12.particle-e.written-structure-retrieval",
+      "itemId": "pattern.f12.particle-e",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.f12.particle-e.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "acceptedAnswers": [
+        "へ"
+      ],
+      "prompt": "En えき＿いきます, escribe la partícula enseñada. La recuperación observa solo su grafía, no comprensión léxica. No omitas la partícula."
+    },
+    {
+      "id": "review.all.obj.pattern.f12.particle-o.written-structure-retrieval",
+      "itemId": "pattern.f12.particle-o",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.f12.particle-o.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "acceptedAnswers": [
+        "を"
+      ],
+      "prompt": "En ほん＿よみます, escribe la partícula enseñada. La recuperación observa solo su grafía, no comprensión léxica. No omitas la partícula."
     },
     {
       "id": "review.all.obj.pattern.n4sf.nomu.written-structure-retrieval",
@@ -129808,52 +130297,601 @@
       "payloadLoading": "deferred"
     },
     {
-      "id": "review.all.obj.pattern.f12.particle-wa.written-structure-retrieval",
-      "itemId": "pattern.f12.particle-wa",
+      "id": "review.all.obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval",
+      "itemId": "pattern.n5num.cardinal-sanbyaku",
       "kind": "short-answer",
       "mode": "review",
-      "objectiveId": "obj.pattern.f12.particle-wa.written-structure-retrieval",
+      "objectiveId": "obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval",
       "responseSpec": {
         "language": "ja",
         "system": "hiragana",
         "input": "keyboard"
       },
+      "prompt": "Escribe en hiragana el número cardinal 300, aplicando la alteración fonética obligatoria (びゃく).",
+      "stimulus": "300",
       "acceptedAnswers": [
-        "は"
-      ],
-      "prompt": "En わたし＿にほんじんです, escribe la partícula enseñada. La recuperación observa solo su grafía, no comprensión léxica. No omitas la partícula."
+        "さんびゃく"
+      ]
     },
     {
-      "id": "review.all.obj.pattern.f12.particle-e.written-structure-retrieval",
-      "itemId": "pattern.f12.particle-e",
+      "id": "review.all.obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval",
+      "itemId": "pattern.n5num.cardinal-compound-2900",
       "kind": "short-answer",
       "mode": "review",
-      "objectiveId": "obj.pattern.f12.particle-e.written-structure-retrieval",
+      "objectiveId": "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval",
       "responseSpec": {
         "language": "ja",
         "system": "hiragana",
         "input": "keyboard"
       },
+      "prompt": "Escribe en hiragana el número cardinal 2.900 (dos mil novecientos), combinando millares y centenas.",
+      "stimulus": "2.900",
       "acceptedAnswers": [
-        "へ"
-      ],
-      "prompt": "En えき＿いきます, escribe la partícula enseñada. La recuperación observa solo su grafía, no comprensión léxica. No omitas la partícula."
+        "にせんきゅうひゃく"
+      ]
     },
     {
-      "id": "review.all.obj.pattern.f12.particle-o.written-structure-retrieval",
-      "itemId": "pattern.f12.particle-o",
+      "id": "review.all.obj.pattern.n5num.cardinal-transfer-9200.written-structure-retrieval",
+      "itemId": "pattern.n5num.cardinal-transfer-9200",
       "kind": "short-answer",
       "mode": "review",
-      "objectiveId": "obj.pattern.f12.particle-o.written-structure-retrieval",
+      "objectiveId": "obj.pattern.n5num.cardinal-transfer-9200.written-structure-retrieval",
       "responseSpec": {
         "language": "ja",
         "system": "hiragana",
         "input": "keyboard"
       },
+      "prompt": "Escribe en hiragana el número cardinal 9.200 (nueve mil doscientos), aplicando la millar y centena para contrastarlo con 2.900.",
+      "stimulus": "9.200",
+      "acceptedAnswers": [
+        "きゅうせんにひゃく"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5num.price-ask-ikura.written-structure-retrieval",
+      "itemId": "pattern.n5num.price-ask-ikura",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5num.price-ask-ikura.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "En una tienda, ante el vendedor y usando trato cortés, pregunta en hiragana cuánto cuesta este cuaderno.",
+      "stimulus": "Cuaderno en una tienda; el vendedor espera una pregunta cortés de precio.",
+      "acceptedAnswers": [
+        "いくらですか"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5num.price-answer-300yen.written-structure-retrieval",
+      "itemId": "pattern.n5num.price-answer-300yen",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5num.price-answer-300yen.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Te preguntan el precio de un cuaderno marcado en 300 円. Responde en hiragana combinando el cardinal irregular con el sufijo de moneda (えん).",
+      "stimulus": "300円",
+      "acceptedAnswers": [
+        "さんびゃくえん"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5num.price-answer-2900yen.written-structure-retrieval",
+      "itemId": "pattern.n5num.price-answer-2900yen",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5num.price-answer-2900yen.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Te preguntan el precio de una prenda marcada en 2.900 円. Responde en hiragana combinando el cardinal compuesto previamente enseñado con el sufijo de moneda (えん).",
+      "stimulus": "2.900円",
+      "acceptedAnswers": [
+        "にせんきゅうひゃくえん"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5num.quantity-takusan.written-structure-retrieval",
+      "itemId": "pattern.n5num.quantity-takusan",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5num.quantity-takusan.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "En una tienda preguntas si hay suficientes unidades de un producto y te indican que hay gran cantidad, sin especificar una cifra exacta. Escribe en hiragana el cuantificador impreciso para 'mucho / gran cantidad'.",
+      "stimulus": "gran cantidad",
+      "acceptedAnswers": [
+        "たくさん"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5time.clock-half.written-structure-retrieval",
+      "itemId": "pattern.n5time.clock-half",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5time.clock-half.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la hora señalada en el horario (7:30) usando la forma con media hora.",
+      "stimulus": "7:30",
+      "acceptedAnswers": [
+        "しちじはん"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5time.point-ni.written-structure-retrieval",
+      "itemId": "pattern.n5time.point-ni",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5time.point-ni.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Responde a qué hora empieza la reunión (a las 7:00), escribiendo la hora y la partícula puntual en hiragana.",
+      "stimulus": "7:00",
+      "acceptedAnswers": [
+        "しちじに"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5time.calendar-day.written-structure-retrieval",
+      "itemId": "pattern.n5time.calendar-day",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5time.calendar-day.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana el día de la semana correspondiente al miércoles en el calendario.",
+      "stimulus": "miercoles",
+      "acceptedAnswers": [
+        "すいようび"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5time.relative-day.written-structure-retrieval",
+      "itemId": "pattern.n5time.relative-day",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5time.relative-day.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la referencia temporal para 'mañana', sin añadir ninguna partícula.",
+      "stimulus": "manana",
+      "acceptedAnswers": [
+        "あした"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5time.duration-hours.written-structure-retrieval",
+      "itemId": "pattern.n5time.duration-hours",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5time.duration-hours.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana la duración de estudio (3 horas), usando el contador de duración sin partícula.",
+      "stimulus": "3 horas",
+      "acceptedAnswers": [
+        "さんじかん"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5time.span-kara-made.written-structure-retrieval",
+      "itemId": "pattern.n5time.span-kara-made",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5time.span-kara-made.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en hiragana el horario de atención: 'desde las 9 hasta las 5', usando から y まで.",
+      "stimulus": "9:00 - 5:00",
+      "acceptedAnswers": [
+        "くじからごじまで"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5time.coordination-agree.written-structure-retrieval",
+      "itemId": "pattern.n5time.coordination-agree",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5time.coordination-agree.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Te proponen las 3:00 para la cita y te resulta conveniente. Confirma tu acuerdo con la expresión cortés estándar.",
+      "stimulus": "さんじは どうですか。",
+      "acceptedAnswers": [
+        "いいです",
+        "いいですよ"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5time.coordination-decline.written-structure-retrieval",
+      "itemId": "pattern.n5time.coordination-decline",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5time.coordination-decline.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Te proponen reunirse el miércoles, pero ese día no puedes. Expresa tu indisponibilidad de forma cortés e indirecta.",
+      "stimulus": "すいようびは どうですか。",
+      "acceptedAnswers": [
+        "すいようびはちょっと",
+        "ちょっと"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5journey.object-wo.written-structure-retrieval",
+      "itemId": "pattern.n5journey.object-wo",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5journey.object-wo.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la partícula de objeto que falta. ほん = libro; よみます = leer.",
+      "stimulus": "ほん＿よみます",
       "acceptedAnswers": [
         "を"
-      ],
-      "prompt": "En ほん＿よみます, escribe la partícula enseñada. La recuperación observa solo su grafía, no comprensión léxica. No omitas la partícula."
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5journey.destination-ni.written-structure-retrieval",
+      "itemId": "pattern.n5journey.destination-ni",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5journey.destination-ni.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la partícula de destino que falta: がっこう = escuela; いきます = ir.",
+      "stimulus": "がっこう＿いきます",
+      "acceptedAnswers": [
+        "に"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5journey.spatial-origin-kara.written-structure-retrieval",
+      "itemId": "pattern.n5journey.spatial-origin-kara",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5journey.spatial-origin-kara.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Completa el punto de partida: えき = estación; がっこう = escuela.",
+      "stimulus": "えき＿がっこうまで",
+      "acceptedAnswers": [
+        "から"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5journey.spatial-limit-made.written-structure-retrieval",
+      "itemId": "pattern.n5journey.spatial-limit-made",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5journey.spatial-limit-made.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Completa el punto final de la ruta desde la estación hasta la escuela.",
+      "stimulus": "えきからがっこう＿",
+      "acceptedAnswers": [
+        "まで"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5journey.transport-de.written-structure-retrieval",
+      "itemId": "pattern.n5journey.transport-de",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5journey.transport-de.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la partícula que marca el transporte: でんしゃ = tren; がっこう = escuela.",
+      "stimulus": "でんしゃ＿がっこうへいきます",
+      "acceptedAnswers": [
+        "で"
+      ]
+    },
+    {
+      "id": "review.all.obj.pattern.n5journey.action-place-de.written-structure-retrieval",
+      "itemId": "pattern.n5journey.action-place-de",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.pattern.n5journey.action-place-de.written-structure-retrieval",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la partícula que marca dónde se realiza la actividad: がっこう = escuela; べんきょうします = estudiar.",
+      "stimulus": "がっこう＿べんきょうします",
+      "acceptedAnswers": [
+        "で"
+      ]
+    },
+    {
+      "id": "review.all.obj.n5counter.people.1",
+      "itemId": "pattern.n5counter.people.1",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.n5counter.people.1",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Una persona está en el grupo. Escribe cuántas personas son.",
+      "stimulus": "Una persona está en el grupo. Escribe cuántas personas son.",
+      "acceptedAnswers": [
+        "ひとり"
+      ]
+    },
+    {
+      "id": "review.all.obj.n5counter.people.2",
+      "itemId": "pattern.n5counter.people.2",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.n5counter.people.2",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Dos amistades están en el grupo. Escribe cuántas personas son.",
+      "stimulus": "Dos amistades están en el grupo. Escribe cuántas personas son.",
+      "acceptedAnswers": [
+        "ふたり"
+      ]
+    },
+    {
+      "id": "review.all.obj.n5counter.age.3",
+      "itemId": "pattern.n5counter.age.3",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.n5counter.age.3",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "La persona tiene tres años. Escribe la edad con contador.",
+      "stimulus": "La persona tiene tres años. Escribe la edad con contador.",
+      "acceptedAnswers": [
+        "さんさい"
+      ]
+    },
+    {
+      "id": "review.all.obj.n5counter.age.10",
+      "itemId": "pattern.n5counter.age.10",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.n5counter.age.10",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "La persona tiene diez años. Escribe la edad con contador.",
+      "stimulus": "La persona tiene diez años. Escribe la edad con contador.",
+      "acceptedAnswers": [
+        "じゅっさい"
+      ]
+    },
+    {
+      "id": "review.all.obj.n5counter.sheets.2",
+      "itemId": "pattern.n5counter.sheets.2",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.n5counter.sheets.2",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Hay dos hojas de papel. Escribe la cantidad y el contador.",
+      "stimulus": "Hay dos hojas de papel. Escribe la cantidad y el contador.",
+      "acceptedAnswers": [
+        "にまい"
+      ]
+    },
+    {
+      "id": "review.all.obj.n5counter.books.2",
+      "itemId": "pattern.n5counter.books.2",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.n5counter.books.2",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Hay dos libros. Escribe la cantidad y el contador.",
+      "stimulus": "Hay dos libros. Escribe la cantidad y el contador.",
+      "acceptedAnswers": [
+        "にさつ"
+      ]
+    },
+    {
+      "id": "review.all.obj.n5counter.bottles.3",
+      "itemId": "pattern.n5counter.bottles.3",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.n5counter.bottles.3",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Hay tres botellas de agua en una reserva nueva. Escribe la cantidad y el contador.",
+      "stimulus": "Hay tres botellas de agua. Escribe la cantidad y el contador.",
+      "acceptedAnswers": [
+        "さんぼん"
+      ]
+    },
+    {
+      "id": "review.all.obj.n5counter.apples.2",
+      "itemId": "pattern.n5counter.apples.2",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.n5counter.apples.2",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Hay dos manzanas. Escribe la cantidad con つ.",
+      "stimulus": "Hay dos manzanas. Escribe la cantidad con つ.",
+      "acceptedAnswers": [
+        "ふたつ"
+      ]
+    },
+    {
+      "id": "review.all.obj.n5counter.question.ikutsu",
+      "itemId": "pattern.n5counter.question.ikutsu",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.n5counter.question.ikutsu",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Una persona pregunta por la cantidad de manzanas. Escribe solo la palabra interrogativa que se usa para preguntar cuántas unidades hay.",
+      "stimulus": "Una persona pregunta por la cantidad de manzanas. Escribe solo la palabra interrogativa que se usa para preguntar cuántas unidades hay.",
+      "acceptedAnswers": [
+        "いくつ"
+      ]
+    },
+    {
+      "id": "review.all.obj.n5counter.people.irregular.1",
+      "itemId": "pattern.n5counter.people.irregular.1",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.n5counter.people.irregular.1",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Hay una persona. Escribe la cantidad con ～人.",
+      "stimulus": "Hay una persona. Escribe la cantidad con ～人.",
+      "acceptedAnswers": [
+        "ひとり"
+      ]
+    },
+    {
+      "id": "review.all.obj.n5counter.people.irregular.2",
+      "itemId": "pattern.n5counter.people.irregular.2",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.n5counter.people.irregular.2",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Hay dos personas. Escribe la cantidad con ～人.",
+      "stimulus": "Hay dos personas. Escribe la cantidad con ～人.",
+      "acceptedAnswers": [
+        "ふたり"
+      ]
+    },
+    {
+      "id": "review.all.obj.n5counter.units.irregular.1",
+      "itemId": "pattern.n5counter.units.irregular.1",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.n5counter.units.irregular.1",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Hay una manzana. Escribe la cantidad con ～つ.",
+      "stimulus": "Hay una manzana. Escribe la cantidad con ～つ.",
+      "acceptedAnswers": [
+        "ひとつ"
+      ]
+    },
+    {
+      "id": "review.all.obj.n5counter.units.irregular.2",
+      "itemId": "pattern.n5counter.units.irregular.2",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.n5counter.units.irregular.2",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Hay dos manzanas. Escribe la cantidad con ～つ.",
+      "stimulus": "Hay dos manzanas. Escribe la cantidad con ～つ.",
+      "acceptedAnswers": [
+        "ふたつ"
+      ]
+    },
+    {
+      "id": "review.all.obj.n5counter.bottles.irregular.1",
+      "itemId": "pattern.n5counter.bottles.irregular.1",
+      "kind": "short-answer",
+      "mode": "review",
+      "objectiveId": "obj.n5counter.bottles.irregular.1",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Hay una botella de agua. Escribe la cantidad y el contador.",
+      "stimulus": "Hay una botella de agua. Escribe la cantidad y el contador.",
+      "acceptedAnswers": [
+        "いっぽん"
+      ]
     }
   ],
   "objectives": [
@@ -140616,6 +141654,186 @@
       "review": {
         "status": "draft",
         "note": "Objetivo escrito propuesto; requiere revisión humana."
+      }
+    },
+    {
+      "id": "obj.pattern.f12.particle-wa.written-structure-retrieval",
+      "itemId": "pattern.f12.particle-wa",
+      "unitId": "ud.fund.f12-1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.wa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Recuperación escrita por teclado; exige recuperar cada kana del modelo. No mide comprensión léxica ni lectura oral."
+      }
+    },
+    {
+      "id": "obj.pattern.f12.particle-e.written-structure-retrieval",
+      "itemId": "pattern.f12.particle-e",
+      "unitId": "ud.fund.f12-2",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Recuperación escrita por teclado; exige recuperar cada kana del modelo. No mide comprensión léxica ni lectura oral."
+      }
+    },
+    {
+      "id": "obj.pattern.f12.particle-o.written-structure-retrieval",
+      "itemId": "pattern.f12.particle-o",
+      "unitId": "ud.fund.f12-3",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.wo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Recuperación escrita por teclado; exige recuperar cada kana del modelo. No mide comprensión léxica ni lectura oral."
       }
     },
     {
@@ -320220,83 +321438,847 @@
       }
     },
     {
-      "id": "obj.pattern.f12.particle-wa.written-structure-retrieval",
-      "itemId": "pattern.f12.particle-wa",
-      "unitId": "ud.fund.f12-1",
+      "id": "obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval",
+      "itemId": "pattern.n5num.cardinal-sanbyaku",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.1",
       "modality": "written-production",
       "dimension": "written-structure-retrieval",
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.kana.wa.kana-decoding",
+          "objectiveId": "obj.kana.sa.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
-        },
-        {
-          "objectiveId": "obj.kana.ta.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
-        },
-        {
-          "objectiveId": "obj.kana.shi.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
-        },
-        {
-          "objectiveId": "obj.kana.ha.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
-        },
-        {
-          "objectiveId": "obj.kana.ni.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
-        },
-        {
-          "objectiveId": "obj.kana.ho.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "La forma さんびゃく exige decodificar y escribir el kana さ."
         },
         {
           "objectiveId": "obj.kana.n.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "La forma さんびゃく exige decodificar y escribir el kana ん."
         },
         {
-          "objectiveId": "obj.kana.ji.kana-decoding",
+          "objectiveId": "obj.kana.bi.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "La forma さんびゃく exige decodificar y escribir el kana sonorizado び."
+        },
+        {
+          "objectiveId": "obj.kana.bya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃく exige decodificar y estructurar el yōon びゃ."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃく exige decodificar y escribir el kana く."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval",
+      "itemId": "pattern.n5num.cardinal-compound-2900",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana に."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana せ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.kyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y estructurar el yōon きゅ."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana う."
+        },
+        {
+          "objectiveId": "obj.kana.hya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y estructurar el yōon ひゃ."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃく exige decodificar y escribir el kana く."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5num.cardinal-transfer-9200.written-structure-retrieval",
+      "itemId": "pattern.n5num.cardinal-transfer-9200",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana に."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana ま."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.kyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y estructurar el yōon きゅ."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana う."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma きゅうせんにひゃく exige decodificar y escribir el kana せ."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5num.price-ask-ikura.written-structure-retrieval",
+      "itemId": "pattern.n5num.price-ask-ikura",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana い."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana く."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana ら."
         },
         {
           "objectiveId": "obj.kana.de.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "La forma いくらですか exige decodificar y escribir el kana sonoro で."
         },
         {
           "objectiveId": "obj.kana.su.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "La forma いくらですか exige decodificar y escribir el kana す."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いくらですか exige decodificar y escribir el kana か."
         }
       ],
       "review": {
         "status": "draft",
-        "note": "Recuperación escrita por teclado; exige recuperar cada kana del modelo. No mide comprensión léxica ni lectura oral."
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
       }
     },
     {
-      "id": "obj.pattern.f12.particle-e.written-structure-retrieval",
-      "itemId": "pattern.f12.particle-e",
-      "unitId": "ud.fund.f12-2",
+      "id": "obj.pattern.n5num.price-answer-300yen.written-structure-retrieval",
+      "itemId": "pattern.n5num.price-answer-300yen",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana さ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana sonoro び."
+        },
+        {
+          "objectiveId": "obj.kana.bya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y estructurar el yōon びゃ."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana く."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんびゃくえん exige decodificar y escribir el kana え."
+        },
+        {
+          "objectiveId": "obj.pattern.n5num.cardinal-sanbyaku.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recupera primero el cardinal correspondiente antes de producir su precio con 円."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5num.price-answer-2900yen.written-structure-retrieval",
+      "itemId": "pattern.n5num.price-answer-2900yen",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana に."
+        },
+        {
+          "objectiveId": "obj.kana.se.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana せ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.kyu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y estructurar el yōon きゅ."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana う."
+        },
+        {
+          "objectiveId": "obj.kana.hya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y estructurar el yōon ひゃ."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana く."
+        },
+        {
+          "objectiveId": "obj.kana.e.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma にせんきゅうひゃくえん exige decodificar y escribir el kana え."
+        },
+        {
+          "objectiveId": "obj.pattern.n5num.cardinal-compound-2900.written-structure-retrieval",
+          "modality": "written-production",
+          "relation": "independent-recall",
+          "reason": "Recupera primero el cardinal correspondiente antes de producir su precio con 円."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5num.quantity-takusan.written-structure-retrieval",
+      "itemId": "pattern.n5num.quantity-takusan",
+      "unitId": "ud.n5.numbers-prices",
+      "editorialId": "N5.05.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たくさん exige decodificar y escribir el kana た."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たくさん exige decodificar y escribir el kana く."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たくさん exige decodificar y escribir el kana さ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma たくさん exige decodificar y escribir el kana ん."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.clock-half.written-structure-retrieval",
+      "itemId": "pattern.n5time.clock-half",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじはん exige decodificar y escribir el kana し."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじはん exige decodificar y escribir el kana ち."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじはん exige decodificar y escribir el kana じ."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじはん exige decodificar y escribir el kana は."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじはん exige decodificar y escribir el kana ん."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.point-ni.written-structure-retrieval",
+      "itemId": "pattern.n5time.point-ni",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.3",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじに exige decodificar y escribir el kana し."
+        },
+        {
+          "objectiveId": "obj.kana.chi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじに exige decodificar y escribir el kana ち."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじに exige decodificar y escribir el kana じ."
+        },
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma しちじに exige decodificar y escribir el kana に."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.calendar-day.written-structure-retrieval",
+      "itemId": "pattern.n5time.calendar-day",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.2",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana す."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana い."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana よ."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana う."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようび exige decodificar y escribir el kana び."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.relative-day.written-structure-retrieval",
+      "itemId": "pattern.n5time.relative-day",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.2",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.a.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma あした exige decodificar y escribir el kana あ."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma あした exige decodificar y escribir el kana し."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma あした exige decodificar y escribir el kana た."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.duration-hours.written-structure-retrieval",
+      "itemId": "pattern.n5time.duration-hours",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.4",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんじかん exige decodificar y escribir el kana さ."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんじかん exige decodificar y escribir el kana ん."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんじかん exige decodificar y escribir el kana じ."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma さんじかん exige decodificar y escribir el kana か."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.span-kara-made.written-structure-retrieval",
+      "itemId": "pattern.n5time.span-kara-made",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.5",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma くじからごじまで exige decodificar y escribir el kana く."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma くじからごじまで exige decodificar y escribir el kana じ."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma くじからごじまで exige decodificar y escribir el kana か."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma くじからごじまで exige decodificar y escribir el kana ら."
+        },
+        {
+          "objectiveId": "obj.kana.go.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma くじからごじまで exige decodificar y escribir el kana ご."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma くじからごじまで exige decodificar y escribir el kana ま."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma くじからごじまで exige decodificar y escribir el kana で."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.coordination-agree.written-structure-retrieval",
+      "itemId": "pattern.n5time.coordination-agree",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いいです / いいですよ exige decodificar y escribir el kana い."
+        },
+        {
+          "objectiveId": "obj.kana.de.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いいです / いいですよ exige decodificar y escribir el kana で."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いいです / いいですよ exige decodificar y escribir el kana す."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma いいです / いいですよ exige decodificar y escribir el kana よ."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5time.coordination-decline.written-structure-retrieval",
+      "itemId": "pattern.n5time.coordination-decline",
+      "unitId": "ud.n5.time-agenda",
+      "editorialId": "N5.06.6",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようびはちょっと exige decodificar y escribir el kana す."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようびはちょっと exige decodificar y escribir el kana い."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようびはちょっと exige decodificar y escribir el kana よ."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようびはちょっと exige decodificar y escribir el kana う."
+        },
+        {
+          "objectiveId": "obj.kana.bi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようびはちょっと exige decodificar y escribir el kana び."
+        },
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma すいようびはちょっと exige decodificar y escribir el kana は."
+        },
+        {
+          "objectiveId": "obj.kana.cho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma ちょっと exige decodificar y recuperar el yōon ちょ."
+        },
+        {
+          "objectiveId": "obj.pattern.f07.sokuon.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma ちょっと exige dominar la estructura ortográfica de sokuon (っ)."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "La forma ちょっと exige decodificar y escribir el kana と."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Prerrequisitos canónicos kana vinculados formalmente; listos para integración runtime."
+      }
+    },
+    {
+      "id": "obj.pattern.n5journey.object-wo.written-structure-retrieval",
+      "itemId": "pattern.n5journey.object-wo",
+      "unitId": "ud.n5.journeys-action-place",
+      "editorialId": "N5.09.1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ho.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana ほ del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana ん del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.yo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana よ del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.mi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana み del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana ま del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana す del estímulo y vocabulario ya presentado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Observa únicamente la partícula marcada; no acredita lectura, habla ni escritura manual."
+      }
+    },
+    {
+      "id": "obj.pattern.n5journey.destination-ni.written-structure-retrieval",
+      "itemId": "pattern.n5journey.destination-ni",
+      "unitId": "ud.n5.journeys-action-place",
+      "editorialId": "N5.09.2",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana こ del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana う del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana い del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana き del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana ま del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana す del estímulo y vocabulario ya presentado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Observa únicamente la partícula marcada; no acredita lectura, habla ni escritura manual."
+      }
+    },
+    {
+      "id": "obj.pattern.n5journey.spatial-origin-kara.written-structure-retrieval",
+      "itemId": "pattern.n5journey.spatial-origin-kara",
+      "unitId": "ud.n5.journeys-action-place",
+      "editorialId": "N5.09.3",
       "modality": "written-production",
       "dimension": "written-structure-retrieval",
       "status": "draft",
@@ -320305,98 +322287,673 @@
           "objectiveId": "obj.kana.e.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "Lee el kana え del estímulo y vocabulario ya presentado."
         },
         {
           "objectiveId": "obj.kana.ki.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "Lee el kana き del estímulo y vocabulario ya presentado."
         },
         {
-          "objectiveId": "obj.kana.he.kana-decoding",
+          "objectiveId": "obj.kana.ko.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "Lee el kana こ del estímulo y vocabulario ya presentado."
         },
         {
-          "objectiveId": "obj.kana.i.kana-decoding",
+          "objectiveId": "obj.kana.u.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "Lee el kana う del estímulo y vocabulario ya presentado."
         },
         {
           "objectiveId": "obj.kana.ma.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
-        },
-        {
-          "objectiveId": "obj.kana.su.kana-decoding",
-          "modality": "reading",
-          "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "Lee el kana ま del estímulo y vocabulario ya presentado."
         }
       ],
       "review": {
         "status": "draft",
-        "note": "Recuperación escrita por teclado; exige recuperar cada kana del modelo. No mide comprensión léxica ni lectura oral."
+        "note": "Observa únicamente la partícula marcada; no acredita lectura, habla ni escritura manual."
       }
     },
     {
-      "id": "obj.pattern.f12.particle-o.written-structure-retrieval",
-      "itemId": "pattern.f12.particle-o",
-      "unitId": "ud.fund.f12-3",
+      "id": "obj.pattern.n5journey.spatial-limit-made.written-structure-retrieval",
+      "itemId": "pattern.n5journey.spatial-limit-made",
+      "unitId": "ud.n5.journeys-action-place",
+      "editorialId": "N5.09.3",
       "modality": "written-production",
       "dimension": "written-structure-retrieval",
       "status": "draft",
       "prerequisites": [
         {
-          "objectiveId": "obj.kana.ho.kana-decoding",
+          "objectiveId": "obj.kana.e.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "Lee el kana え del estímulo y vocabulario ya presentado."
         },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana き del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.ka.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana か del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.ra.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana ら del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana こ del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana う del estímulo y vocabulario ya presentado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Observa únicamente la partícula marcada; no acredita lectura, habla ni escritura manual."
+      }
+    },
+    {
+      "id": "obj.pattern.n5journey.transport-de.written-structure-retrieval",
+      "itemId": "pattern.n5journey.transport-de",
+      "unitId": "ud.n5.journeys-action-place",
+      "editorialId": "N5.09.4",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
         {
           "objectiveId": "obj.kana.n.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "Lee el kana ん del estímulo y vocabulario ya presentado."
         },
         {
-          "objectiveId": "obj.kana.wo.kana-decoding",
+          "objectiveId": "obj.kana.shi.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "Lee el kana し del estímulo y vocabulario ya presentado."
         },
         {
-          "objectiveId": "obj.kana.yo.kana-decoding",
+          "objectiveId": "obj.kana.ko.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "Lee el kana こ del estímulo y vocabulario ya presentado."
         },
         {
-          "objectiveId": "obj.kana.mi.kana-decoding",
+          "objectiveId": "obj.kana.u.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "Lee el kana う del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.he.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana へ del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana い del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana き del estímulo y vocabulario ya presentado."
         },
         {
           "objectiveId": "obj.kana.ma.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "Lee el kana ま del estímulo y vocabulario ya presentado."
         },
         {
           "objectiveId": "obj.kana.su.kana-decoding",
           "modality": "reading",
           "relation": "independent-recall",
-          "reason": "La frase contiene este kana y requiere recuperación independiente previa; no acredita comprensión léxica."
+          "reason": "Lee el kana す del estímulo y vocabulario ya presentado."
         }
       ],
       "review": {
         "status": "draft",
-        "note": "Recuperación escrita por teclado; exige recuperar cada kana del modelo. No mide comprensión léxica ni lectura oral."
+        "note": "Observa únicamente la partícula marcada; no acredita lectura, habla ni escritura manual."
+      }
+    },
+    {
+      "id": "obj.pattern.n5journey.action-place-de.written-structure-retrieval",
+      "itemId": "pattern.n5journey.action-place-de",
+      "unitId": "ud.n5.journeys-action-place",
+      "editorialId": "N5.10.1",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana こ del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.u.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana う del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana ん del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.ki.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana き del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.shi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana し del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana ま del estímulo y vocabulario ya presentado."
+        },
+        {
+          "objectiveId": "obj.kana.su.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Lee el kana す del estímulo y vocabulario ya presentado."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Observa únicamente la partícula marcada; no acredita lectura, habla ni escritura manual."
+      }
+    },
+    {
+      "id": "obj.n5counter.people.1",
+      "itemId": "pattern.n5counter.people.1",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ひ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana と que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana り que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.people.2",
+      "itemId": "pattern.n5counter.people.2",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.fu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ふ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana た que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana り que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.age.3",
+      "itemId": "pattern.n5counter.age.3",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana さ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ん que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana い que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.age.10",
+      "itemId": "pattern.n5counter.age.10",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ju.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana じゅ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.pattern.f07.tsusmall.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Reconoce el sokuon っ incluido en la forma escrita."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana さ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana い que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.sheets.2",
+      "itemId": "pattern.n5counter.sheets.2",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana に que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ま que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana い que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.books.2",
+      "itemId": "pattern.n5counter.books.2",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana に que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana さ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana つ que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.bottles.3",
+      "itemId": "pattern.n5counter.bottles.3",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana さ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ん que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.bo.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ぼ que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.apples.2",
+      "itemId": "pattern.n5counter.apples.2",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.fu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ふ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana た que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana つ que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.question.ikutsu",
+      "itemId": "pattern.n5counter.question.ikutsu",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana い que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana く que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana つ que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.people.irregular.1",
+      "itemId": "pattern.n5counter.people.irregular.1",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ひ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana と que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana り que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.people.irregular.2",
+      "itemId": "pattern.n5counter.people.irregular.2",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.fu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ふ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana た que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.ri.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana り que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.units.irregular.1",
+      "itemId": "pattern.n5counter.units.irregular.1",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.hi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ひ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana と que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana つ que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.units.irregular.2",
+      "itemId": "pattern.n5counter.units.irregular.2",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.fu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ふ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana た que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana つ que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
+      }
+    },
+    {
+      "id": "obj.n5counter.bottles.irregular.1",
+      "itemId": "pattern.n5counter.bottles.irregular.1",
+      "unitId": "ud.n5.counters",
+      "modality": "written-production",
+      "dimension": "written-structure-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana い que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.pattern.f07.tsusmall.kana-structure-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Reconoce el sokuon っ incluido en la forma escrita."
+        },
+        {
+          "objectiveId": "obj.kana.po.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ぽ que aparece en la respuesta escrita."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Decodifica el kana ん que aparece en la respuesta escrita."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo, requisitos y fuente requieren revisión humana."
       }
     }
   ]

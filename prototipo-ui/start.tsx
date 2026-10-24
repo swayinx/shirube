@@ -1,6 +1,2 @@
-import { createRoot, type Root } from 'react-dom/client';
-import BeginnerApp from './inicio-cero';
-
-const root = (import.meta.hot?.data.root as Root | undefined) ?? createRoot(document.getElementById('root')!);
-if (import.meta.hot) import.meta.hot.data.root = root;
-root.render(<BeginnerApp />);
+// The selected UI uses the same entry and bootstrap contract as the application.
+import '../src/main';

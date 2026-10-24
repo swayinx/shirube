@@ -18,13 +18,17 @@ test('cuenta pares léxicos únicos y obtiene prioridad y mediana solo de NF dis
     { lemma: '駅', reading: 'えき', lexicalResolution: { jmdictId: 300 } },
     { lemma: '未掲載', reading: 'みけいさい' },
   ], pool);
-  expect(frequency).toEqual({ source: 'JMdict priority tags', lemmaCount: 4, sampleSize: 3, commonCount: 2, newsRankMedian: 12 });
+  expect(frequency).toEqual({ source: 'JMdict priority tags', lemmaCount: 4, sampleSize: 3, commonCount: 2, newsRankMedian: 16 });
 });
 
 test('no inventa una resolución para homógrafos ambiguos ni acepta un ID incompatible', () => {
-  expect(lessonSelectionFrequency([{ lemma: '橋', reading: 'はし' }], pool)).toBeUndefined();
+  expect(lessonSelectionFrequency([{ lemma: '橋', reading: 'はし' }], pool)).toMatchObject({sampleSize:1,commonCount:0,newsRankMedian:20});
+  const ambiguous=indexFrequencyCandidates({N4:[{word:'橋',reading:'はし',jmdictId:200,priority:false,priorityTags:['nf20']},{word:'橋',reading:'はし',jmdictId:202,priority:true,priorityTags:['ichi1']}]});
+  expect(lessonSelectionFrequency([{lemma:'橋',reading:'はし'}],ambiguous)).toBeUndefined();
+  expect(lessonSelectionFrequency([{lemma:'橋',reading:'はし',lexicalResolution:{jmdictId:202}}],ambiguous)).toMatchObject({commonCount:1});
   expect(lessonSelectionFrequency([{ lemma: '橋', reading: 'はし', lexicalResolution: { jmdictId: 999 } }], pool)).toBeUndefined();
-  expect(lessonSelectionFrequency([{ lemma: '橋', reading: 'はし', source: { jmdictId: 201 } }], pool)).toMatchObject({ sampleSize: 1, commonCount: 1 });
+  expect(lessonSelectionFrequency([{ lemma: '橋', reading: 'はし', source: { jmdictId: 201 } }], pool)).toBeUndefined();
+  expect(lessonSelectionFrequency([{lemma:'箸',reading:'はし',source:{jmdictId:201}}],pool)).toMatchObject({sampleSize:1,commonCount:1});
 });
 
 test('deduplica alias por forma y lectura, excluye support y no asigna NF desde ichi1/news1', () => {

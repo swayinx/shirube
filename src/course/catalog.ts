@@ -24,7 +24,7 @@ export type EditorialReview = { status: 'draft'; note: string } | { status: 'app
 export type Objective = { id: string; itemId: string; unitId: string; modality: Modality; dimension: ObjectiveDimension; status: 'draft' | 'published'; prerequisites: ObjectivePrerequisite[]; supportEditorialIds?: string[]; review: EditorialReview };
 export type Item = { id: string; form: string; forms?: string[]; reading: string; readings?:string[]; meaning?: string; meanings?: string[]; context?: string; source?: string; componentIds?: string[]; review: EditorialReview; payloadLoading?: 'deferred' };
 export type Task = { id: string; itemId: string; kind: 'reading' | 'writing' | 'meaning' | 'short-answer' | 'open-response'; mode: 'guided' | 'independent' | 'review'; objectiveId: string; responseSpec: ResponseSpec; prompt?: string; stimulus?: string; acceptedAnswers?: string[]; rubricRef?: string; modelAnswer?: string; selfCheckCriteria?: string[]; textRef?: string; audioRef?: string; evidenceRevision?: number; payloadLoading?: 'deferred' };
-export type Lesson = { id: string; reference: string; title: string; description: string; intro?: string; note: string; art?: string; coverMediaId?: string; coverStatus?:'selected-preview'|'pending-selection'; payloadLoading?: 'deferred'; introducedObjectiveIds: string[]; requiredIntroducedObjectiveIds?: string[]; coverTone: 'foundation'|'vocabulary'|'review'|'pattern'|'application'|'mixed'; items: Item[]; tasks: Task[]; review?: boolean; reviewForUnitId?:string; reviewBank?:boolean };
+export type Lesson = { id: string; reference: string; title: string; description: string; intro?: string; note: string; art?: string; coverMediaId?: string; coverStatus?:'selected-preview'|'pending-selection'; payloadLoading?: 'deferred'; introducedObjectiveIds: string[]; requiredIntroducedObjectiveIds?: string[]; selectionFrequency?: {source:'JMdict priority tags';lemmaCount:number;sampleSize:number;commonCount:number;newsRankMedian?:number}; coverTone: 'foundation'|'vocabulary'|'review'|'pattern'|'application'|'mixed'; items: Item[]; tasks: Task[]; review?: boolean; reviewForUnitId?:string; reviewBank?:boolean };
 type ContentBatchArtifact = {
   schema: 1;
   items: Item[];
@@ -347,6 +347,19 @@ for (const unit of contentBatch.units) {
   const review = generatedReviewLessons.find(lesson => lesson.reviewForUnitId === unit.id);
   if (review) lessons.push(review);
 }
+// Append supported unit tasks to the mixed bank without moving historical global cursors.
+const mixedBank=lessons.find(lesson=>lesson.reviewBank);
+if(!mixedBank)throw new Error('Missing global review bank.');
+const mixedObjectives=new Set(mixedBank.tasks.map(task=>task.objectiveId));
+const unitReviewTasks=new Map(lessons.filter(lesson=>lesson.reviewForUnitId).flatMap(lesson=>lesson.tasks.map(task=>[task.objectiveId,task] as const)));
+for(const objective of objectives) {
+  const source=unitReviewTasks.get(objective.id);
+  if(!source||mixedObjectives.has(objective.id))continue;
+  mixedBank.tasks.push({...source,id:`review.all.${objective.id}`});
+  mixedObjectives.add(objective.id);
+  if(!mixedBank.items.some(item=>item.id===source.itemId))mixedBank.items.push(itemFor(source.itemId));
+}
+
 const n5CurricularLessons = new Map(lessons.filter(lesson => !lesson.review).map(lesson => [lesson.id, lesson]));
 for (const unit of didacticUnits) for (const part of unit.parts) if (/^N5\./u.test(part.editorialId)) {
   const independentTasks = part.lessonIds.reduce((count, lessonId) => count

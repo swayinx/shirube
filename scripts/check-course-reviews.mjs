@@ -85,9 +85,14 @@ try {
   const bulkOverview = reviews.reviewOverview(bulkSession, { now: '2026-10-21T00:00:00.000Z', access: 'preview' });
   assert.equal(flatten(bulkOverview.due).filter(task=>task.dueSource==='observed-failure').length,35,'Los 35 fallos observados siguen completos, separados de los vencimientos calculados.');
   assert.ok(flatten(bulkOverview.due).some(task=>task.dueSource==='scheduler'),'Los aciertos también pueden vencer por FSRS.');
+  if(bulkOverview.mixedDue?.tasks.length!==flatten(bulkOverview.due).length) {
+    const mixedIds=new Set(bulkOverview.mixedDue?.objectiveIds??[]);
+    console.error('Mixed deadline mismatch',JSON.stringify(flatten(bulkOverview.due).filter(task=>!mixedIds.has(task.objectiveId)).map(task=>({id:task.objectiveId,source:task.dueSource,global:runtime.lessonById.get('review.all-introduced').tasks.some(t=>t.objectiveId===task.objectiveId)}))));
+  }
   assert.equal(bulkOverview.mixedDue?.tasks.length, flatten(bulkOverview.due).length, 'El banco transversal conserva todos los vencimientos.');
-  assert.ok(flatten(bulkOverview.available).length > 25, 'El fixture contiene más tareas voluntarias que el tope diario.');
-  assert.ok((bulkOverview.mixedAvailable?.tasks.length ?? 0) > 25, 'El banco transversal voluntario no se recorta al tope diario.');
+  const beforeDeadlines=reviews.reviewOverview(bulkSession,{now:'2026-10-20T10:00:00.000Z',access:'preview'});
+  assert.ok(flatten(beforeDeadlines.available).length>25,'Antes de vencer, los repasos programados permanecen voluntarios sin recortar la lista.');
+  assert.ok((beforeDeadlines.mixedAvailable?.tasks.length??0)>25,'La mezcla voluntaria anterior al vencimiento tampoco se recorta.');
   assert.equal(flatten(bulkOverview.dailyQueue).length, reviewPolicy.dailyQueueLimit);
   assert.ok(flatten(bulkOverview.dailyQueue).every(task => task.dueAt), 'Las tareas vencidas se priorizan con su fecha observada o calculada identificada.');
   assert.ok(flatten(bulkOverview.dailyQueue).every((task, index, tasks) => index === 0 || Date.parse(tasks[index - 1].dueAt) <= Date.parse(task.dueAt)));

@@ -106,6 +106,20 @@ try {
     if (planMap.has(plan.lessonId)) throw new Error(`Duplicate teaching plan: ${plan.lessonId}`);
     planMap.set(plan.lessonId, plan);
   }
+  const canonicalMixed=catalog.lessons.find(lesson=>lesson.reviewBank);
+  const hydratedMixed=lessons.find(lesson=>lesson.reviewBank);
+  if(!canonicalMixed||!hydratedMixed)throw new Error('Missing mixed review source.');
+  const hydratedMixedTasks=new Map(hydratedMixed.tasks.map(task=>[task.id,task]));
+  const hydratedUnitTasks=new Map(lessons.filter(lesson=>lesson.reviewForUnitId).flatMap(lesson=>lesson.tasks.map(task=>[task.objectiveId,task])));
+  hydratedMixed.tasks=canonicalMixed.tasks.map(task=>{
+    const existing=hydratedMixedTasks.get(task.id);
+    if(existing)return existing;
+    const source=hydratedUnitTasks.get(task.objectiveId);
+    if(!source||source.itemId!==task.itemId||source.kind!==task.kind)throw new Error(`Missing mixed review template ${task.id}.`);
+    return {...source,id:task.id};
+  });
+  hydratedMixed.items=[...new Set(hydratedMixed.tasks.map(task=>task.itemId))].map(id=>itemMap.get(id));
+
   const files = new Map(), payloadIndex = {};
   for (const lesson of lessons) {
     if (!lesson.review && (!lesson.items.length || !lesson.tasks.length)) throw new Error(`${lesson.id}: curriculum lessons require items and tasks.`);
@@ -129,7 +143,7 @@ try {
     const name = `${encodeURIComponent(lesson.id)}.json`;
     const content = `${JSON.stringify({ schema: 1, lessonId: lesson.id, ...(lesson.review ? { review: true } : {}), lessonContent: { ...(lesson.intro ? { intro: lesson.intro } : {}), note: lesson.note }, items: lesson.items.map(item => n5Small.items.find(value => value.id === item.id) ?? item), tasks: lesson.tasks, objectives: lessonObjectives, ...(plan ? { teachingPlan: plan } : {}) }, null, 2)}\n`;
     files.set(name, content);
-    payloadIndex[lesson.id] = { path: `./lesson-payloads/${name}`, sha256: hash(content) };
+    payloadIndex[lesson.id] = { path: `./lesson-payloads/${name}`, sha256: hash(content), ...(lesson.reviewBank?{loadStrategy:'unit-by-objective'}:{}) };
   }
   const catalogItems = items.map(({ context, componentIds, source, review, ...item }) => ({
     ...item,
@@ -220,6 +234,7 @@ try {
     prerequisiteTemplates,
     taskTemplates,
     globalReviewExcludedObjectiveIndices,
+    globalReviewObjectiveOrder: globalReviewObjectiveIds.map(id=>objectiveIds.get(id)),
     items: catalogItems.map(({ id, form, reading, readings, meaning, meanings, forms, type, license, sourceNote: _sourceNote, readingNote: _readingNote, reviewStatus, review, payloadLoading, ...extra }) => {
       const itemExtra = payloadLoading === 'deferred' || readings === undefined ? extra : { ...extra, readings };
       const compactExtra = payloadLoading === 'deferred' && emptyObject(itemExtra) ? 1 : emptyObject(itemExtra) ? null : itemExtra;
