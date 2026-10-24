@@ -1,0 +1,152 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f10.f10-6",
+  "lessonContent": {
+    "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Los controles TTS y requisitos de grabación están declarados; los archivos aún no existen.",
+    "note": "Draft: los 12 clips no se han generado ni grabado; escucha y puntuación siguen bloqueadas hasta que existan y se verifiquen los medios."
+  },
+  "items": [
+    {
+      "id": "dialogue.f10.6.continuous-questions",
+      "form": "あしたは、えきへいきますか。きょうは、かいしゃへいきますか。",
+      "reading": "",
+      "context": "Guion original de habla conectada. La coma indica una pausa que se pretende producir, no demuestra que el archivo la contenga.",
+      "source": "temario-01-fundamentos.md#F-10",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "sentence.f10.model.pause",
+      "form": "きょうは、えきへいきます。",
+      "reading": "",
+      "context": "Modelo escrito de segmentación original; la ubicación de la pausa es una indicación de guion por verificar.",
+      "source": "temario-01-fundamentos.md#F-10",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f10.model.anata",
+      "form": "あなた",
+      "reading": "",
+      "context": "Modelo de fuente: あなた (“tú”), con núcleo interior; el mismo contorno léxico se conserva al añadir una interrogación.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/03-02-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "meaning": "tú",
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.f10.6.first-phrase",
+      "itemId": "dialogue.f10.6.continuous-questions",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.dialogue.f10.6.continuous-questions.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En la primera pregunta, describe dónde percibes el límite de frase y qué movimiento oyes en su mora final.",
+      "acceptedAnswers": [
+        "pausa después del tema y subida final"
+      ],
+      "audioRef": "audio.f10.6.take-a"
+    },
+    {
+      "id": "independent.short-answer.f10.6.second-phrase",
+      "itemId": "dialogue.f10.6.continuous-questions",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.dialogue.f10.6.continuous-questions.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En la segunda pregunta, describe dónde percibes el límite de frase y qué movimiento oyes en su mora final.",
+      "acceptedAnswers": [
+        "pausa después del tema y subida final"
+      ],
+      "audioRef": "audio.f10.6.take-c"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.dialogue.f10.6.continuous-questions.listening-comprehension",
+      "itemId": "dialogue.f10.6.continuous-questions",
+      "unitId": "ud.fund.prosody-f10-6",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f10.f10-6",
+    "steps": [
+      {
+        "id": "f10-6.guided-models",
+        "kind": "model",
+        "title": "Fraseo, pausas y altura en habla continua",
+        "paragraphs": [
+          "En habla conectada se sigue un grupo de sentido por las pausas que realmente se oyen, no por una coma que se muestre al responder.",
+          "Modelo de altura: TUFS muestra que una pregunta puede elevar la última mora y mantener el patrón de acento de la palabra. Ese principio no autoriza a inventar el contorno de cada palabra del guion nuevo.",
+          "Dos grabaciones humanas separadas muestran los mismos límites de frase, pero alternan en cuál pregunta sube la mora final. La pausa requiere una realización oral; ttsControl solo declara altura por mora y subida terminal, por lo que no se atribuye a TTS una pausa no controlada.",
+          "La respuesta escrita describe un hecho acústico del clip. Producción de fraseo, pausas espontáneas y habla quedan fuera y son opcionales, sin scoring ni puerta N5."
+        ],
+        "itemIds": [
+          "dialogue.f10.6.continuous-questions",
+          "sentence.f10.model.pause",
+          "word.f10.model.anata"
+        ],
+        "introducedObjectiveIds": [
+          "obj.dialogue.f10.6.continuous-questions.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "example.f10.6.first-rise",
+            "itemId": "dialogue.f10.6.continuous-questions",
+            "context": "En la primera toma, la pausa sigue a cada tópico y sube la última mora de la primera pregunta.",
+            "note": "Requisito de grabación humana; alcance de F.10.6 parcial."
+          },
+          {
+            "id": "example.f10.6.second-rise",
+            "itemId": "dialogue.f10.6.continuous-questions",
+            "context": "En la segunda toma se conservan las pausas y la subida cambia a la segunda pregunta.",
+            "note": "Requisito de grabación humana; la imitación oral queda como práctica opcional separada."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.coelang.f10-accent-intonation",
+        "title": "Tokyo University of Foreign Studies — Japanese pronunciation 3.2.1 Accent and Intonation",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/03-02-01.php",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "La subida interrogativa final conserva el patrón de acento léxico; el ejemplo あなた mantiene baja-alta-baja antes de elevar la última mora.",
+          "La fuente indica que una subida final lenta y gradual puede sonar escéptica en el ejemplo explicado; no lo presenta como clave universal para cualquier frase o contexto."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+    }
+  }
+}

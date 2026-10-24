@@ -13,7 +13,7 @@ export type EditorialReview = {
   scope?: string;
 };
 export type ContentLesson = { id: string; editorialId: string; title: string; description: string; intro: string; densityKind?: string };
-export type ContentExample = { id: string; ja: string; reading: string; segments: string[]; es: string; audioRef?: string; alternateAnswersEs?: string[]; evidenceRevision?: number };
+export type ContentExample = { id: string; ja: string; reading: string; segments: string[]; es: string; retrievalTarget?: string; audioRef?: string; alternateAnswersEs?: string[]; evidenceRevision?: number };
 export type LexiconEntry = {
   id: string;
   lessonId: string;
@@ -80,6 +80,8 @@ export type GrammarDrill = {
 };
 export type GrammarPattern = {
   id: string;
+  /** A contextual application of an earlier construction is not a new pattern. */
+  reusesPatternId?: string;
   lessonId: string;
   teachingLessonId?: string;
   editorialIds: string[];
@@ -268,6 +270,8 @@ function checkExamples(value: unknown, file: string, path: string, issues: Conte
     requiredText(example.ja, file, `${p}.ja`, issues);
     requiredText(example.reading, file, `${p}.reading`, issues);
     requiredText(example.es, file, `${p}.es`, issues);
+    if (example.retrievalTarget !== undefined && (!isText(example.retrievalTarget) || !isText(example.ja) || !example.ja.includes(example.retrievalTarget)))
+      issue(issues, file, `${p}.retrievalTarget`, 'debe señalar un fragmento no vacío del ejemplo para ocultarlo al recuperar');
     textList(example.segments, file, `${p}.segments`, issues);
     if (example.audioRef !== undefined && !isText(example.audioRef)) issue(issues, file, `${p}.audioRef`, 'si se declara, debe ser texto no vacío');
     if (example.alternateAnswersEs !== undefined) {
@@ -416,6 +420,11 @@ function checkGrammarBatch(value: unknown, file: string, issues: ContentIssue[])
     requiredText(pattern.structure, file, `${path}.structure`, issues);
     if (pattern.level !== value.level) issue(issues, file, `${path}.level`, 'debe coincidir con el nivel del lote');
     textList(pattern.prerequisiteIds, file, `${path}.prerequisiteIds`, issues, 0);
+    if (pattern.reusesPatternId !== undefined) {
+      requiredText(pattern.reusesPatternId, file, `${path}.reusesPatternId`, issues);
+      if (!Array.isArray(pattern.prerequisiteIds) || !pattern.prerequisiteIds.includes(pattern.reusesPatternId))
+        issue(issues, file, `${path}.reusesPatternId`, 'la construcción reutilizada debe ser un prerrequisito explícito');
+    }
     const explanations = textList(pattern.explanationEs, file, `${path}.explanationEs`, issues);
     if (explanations.length > 3) issue(issues, file, `${path}.explanationEs`, 'admite como máximo 3 párrafos');
     requiredText(pattern.contrastNoteEs, file, `${path}.contrastNoteEs`, issues);
@@ -756,6 +765,8 @@ export function validateContentBatchSet(
     const prerequisites = new Set(pattern.prerequisiteIds ?? []);
     dependencyGraph.set(pattern.id, [...prerequisites].filter(id => lexEntries.has(id) || patterns.has(id)));
     if (!selected(file)) continue;
+    if (pattern.reusesPatternId && !patterns.has(pattern.reusesPatternId) && !catalog.canonicalObjectives?.some(objective => objective.itemId === pattern.reusesPatternId && objective.dimension === 'written-structure-retrieval'))
+      report(file, `patterns.${pattern.id}.reusesPatternId`, 'debe enlazar una construcción gramatical existente');
     for (const id of prerequisites) {
       if (!knownPrerequisites.has(id)) report(file, `patterns.${pattern.id}.prerequisiteIds`, `prerrequisito desconocido: ${id}`);
       const item = lexEntries.get(id);

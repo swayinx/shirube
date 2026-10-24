@@ -210,3 +210,22 @@ mutables deshabilitadas. Se generaron solo 35 F08 y 12 F09 nuevos; todos pasan
 archivo/hash y voces declaradas. Las parejas F09 usan voces distintas. Otros 25
 F09 permanecen planned; TTS no acredita sus rasgos. Pronunciación sigue pending.
 [Contrato, modificación, evidencia y límites](contenido-grafo-y-repasos.md#c07--f08f09-declarativos-y-estímulos-fonéticos-2026-10-24).
+
+
+## C07 — controles declarados de F10 (2026-10-24)
+
+La tabla de referencias puede declarar `ttsControl.moraPitchContour` (L/H por
+mora) y `terminalRise`. El generador valida el número contra `/audio_query`,
+conserva duraciones y segmentos sordos, aplica los controles antes de sintetizar
+y guarda la especificación en `production`. Una discrepancia detiene esa síntesis;
+`--check` rechaza controles distintos de los registrados, incluso con archivo
+existente. Los clips que exigen `human-recording` siguen planned y no contactan
+el motor. Especificar un contraste no acredita que el archivo ni la pronunciación
+hayan sido revisados.
+
+Fuentes/consumidores: `audio-references/f10.json`, `generate-audio.mjs`, catálogo
+de medios y reproductor existente. La prueba de selección usa una consulta
+controlada para comprobar contorno, interrogación, rechazo de longitudes,
+regeneración y exclusión de grabaciones humanas. Evidencia focal:
+`output/verification/c07-f10-tts-controls-test.log`. La síntesis real y el cierre
+se registran en la cola; no se promociona revisión humana automáticamente.

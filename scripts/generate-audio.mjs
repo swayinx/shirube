@@ -21,7 +21,7 @@ async function jsonFiles(dir) {
   catch (error) { if (error.code === 'ENOENT') return []; throw error; }
 }
 
-function addReference(groups, { audioRef, transcript, itemId, level, domainId, location, voiceId, uses = audioUses, productionMethod = 'voicevox', recordingRequirement, associatedItemIds = [], objectiveId }) {
+function addReference(groups, { audioRef, transcript, itemId, level, domainId, location, voiceId, uses = audioUses, productionMethod = 'voicevox', recordingRequirement, associatedItemIds = [], objectiveId, ttsControl }) {
   if (!audioRef) return;
   if (!/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test(audioRef)) throw new Error(`${location}: audioRef inválido: ${audioRef}`);
   if (typeof transcript !== 'string' || !kanaOnly.test(transcript)) throw new Error(`${location}: reading debe contener solo kana y puntuación japonesa: ${JSON.stringify(transcript)}`);
@@ -31,6 +31,11 @@ function addReference(groups, { audioRef, transcript, itemId, level, domainId, l
   const current = groups.get(audioRef) ?? { audioRef, transcript, levels: new Set(), itemIds: new Set(), domainIds: new Set(), voiceIds: new Set(), uses: new Set(), locations: [] };
   if (current.transcript !== transcript) throw new Error(`${audioRef}: se declaró con transcripciones distintas (${current.transcript} / ${transcript})`);
   if (current.productionMethod && current.productionMethod !== productionMethod) throw new Error(`${audioRef}: métodos de producción incompatibles`);
+  if (ttsControl !== undefined) {
+    if (!ttsControl || typeof ttsControl !== 'object' || Array.isArray(ttsControl) || productionMethod !== 'voicevox' || Object.keys(ttsControl).some(key => !['moraPitchContour','terminalRise'].includes(key)) || ttsControl.terminalRise !== undefined && typeof ttsControl.terminalRise !== 'boolean' || ttsControl.moraPitchContour !== undefined && (!Array.isArray(ttsControl.moraPitchContour) || !ttsControl.moraPitchContour.length || ttsControl.moraPitchContour.some(tone => !['L','H'].includes(tone)))) throw new Error(`${location}: ttsControl inválido`);
+    if (current.ttsControl && JSON.stringify(current.ttsControl) !== JSON.stringify(ttsControl)) throw new Error(`${audioRef}: controles TTS incompatibles`);
+    current.ttsControl = ttsControl;
+  }
   current.productionMethod = productionMethod;
   if (recordingRequirement) current.recordingRequirement = recordingRequirement;
   current.levels.add(level);
@@ -118,7 +123,7 @@ async function discoverReferences() {
         addReference(groups, {
           audioRef: entry.audioRef,
           productionMethod: entry.productionMethod, recordingRequirement: entry.recordingRequirement, voiceId: entry.plannedVoiceId,
-          associatedItemIds: entry.associatedItemIds, objectiveId: entry.objectiveId,
+          associatedItemIds: entry.associatedItemIds, objectiveId: entry.objectiveId, ttsControl: entry.ttsControl,
           transcript: entry.transcript,
           itemId: entry.itemId,
           level: entry.level ?? table.level,
@@ -272,12 +277,31 @@ function toOggOpus(wav) {
   return result.stdout;
 }
 
+/** Controls authored demonstrations in voiced moras; never fabricates pitch for unvoiced segments. */
+export function applyTtsControl(query, control) {
+  if (!control) return query;
+  const phrases=query.accent_phrases;
+  if (!Array.isArray(phrases) || !phrases.length || phrases.some(phrase=>!Array.isArray(phrase.moras))) throw new Error('TTS control requires accent phrases and moras.');
+  const moras=phrases.flatMap(phrase=>phrase.moras);
+  if (control.moraPitchContour) {
+    if (control.moraPitchContour.length!==moras.length) throw new Error(`TTS contour has ${control.moraPitchContour.length} labels for ${moras.length} moras.`);
+    const voiced=moras.map(mora=>mora.pitch).filter(pitch=>Number.isFinite(pitch)&&pitch>0);
+    if (!voiced.length) throw new Error('TTS contour requires voiced moras.');
+    const center=voiced.reduce((sum,pitch)=>sum+pitch,0)/voiced.length;
+    // Pitch is log(Hz) in the engine; this offset separates the controlled H/L models.
+    const offset=0.25;
+    moras.forEach((mora,index)=>{if(mora.pitch>0)mora.pitch=center+(control.moraPitchContour[index]==='H'?offset:-offset);});
+  }
+  if (control.terminalRise!==undefined)phrases.at(-1).is_interrogative=control.terminalRise;
+  return query;
+}
+
 async function synthesize(reference, voice, voiceVersion, engineVersion) {
   const queryUrl = new URL('/audio_query', engineUrl);
   queryUrl.searchParams.set('speaker', String(voice.speakerId));
   queryUrl.searchParams.set('text', reference.transcript);
   const queryResponse = await request(queryUrl, { method: 'POST' }, 30_000);
-  const query = await queryResponse.json();
+  const query = applyTtsControl(await queryResponse.json(),reference.ttsControl);
   const synthesisUrl = new URL('/synthesis', engineUrl);
   synthesisUrl.searchParams.set('speaker', String(voice.speakerId));
   const synthesisResponse = await request(synthesisUrl, {
@@ -301,6 +325,7 @@ async function synthesize(reference, voice, voiceVersion, engineVersion) {
       method: 'synthesized',
       engine: 'voicevox-engine',
       engineVersion,
+      ...(reference.ttsControl?{ttsControl:reference.ttsControl}:{}),
       voiceId: voice.id,
       voiceVersion,
       settings: { container: 'ogg', codec: 'libopus', sampleRateHz: 24000, channels: 1, bitrateKbps: 32 },
@@ -354,6 +379,7 @@ async function checkState(references, catalog, voiceCatalog, { selectedIds } = {
     const media = byId.get(reference.audioRef);
     if (!media) { errors.push(`${reference.audioRef}: falta medio declarado en media-catalog.json`); continue; }
     if (reference.productionMethod === 'human-recording' && media.status === 'available' && media.production?.method !== 'recorded') errors.push(`${media.id}: requiere grabación humana, no síntesis`);
+    if (media.status === 'available' && JSON.stringify(media.production?.ttsControl) !== JSON.stringify(reference.ttsControl)) errors.push(`${media.id}: controles TTS obsoletos frente a la fuente`);
     if (media.kind !== 'audio') errors.push(`${reference.audioRef}: el audioRef no apunta a kind audio`);
     if (media.transcript !== reference.transcript) errors.push(`${reference.audioRef}: transcript no coincide con reading`);
     const expectedObjective = plannedResource(reference).objective;
@@ -480,7 +506,7 @@ async function main(argv = process.argv.slice(2)) {
       if (media.status === 'available' && media.production?.method !== 'recorded') throw new Error(`${media.id}: requiere grabación humana, no síntesis`);
       continue;
     }
-    if (media?.status !== 'available' || !media.file || !/^[a-f0-9]{64}$/.test(media.sha256 ?? '')) {
+    if (media?.status !== 'available' || !media.file || !/^[a-f0-9]{64}$/.test(media.sha256 ?? '') || JSON.stringify(media.production?.ttsControl) !== JSON.stringify(reference.ttsControl)) {
       pending.push(planItem);
       continue;
     }

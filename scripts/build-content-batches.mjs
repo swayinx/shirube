@@ -445,9 +445,10 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
       };
       const formSystem = formSystemForReading(entry);
       const firstExample = entry.examples[0];
-      const hidesTarget = Boolean(entry.lemma && firstExample.ja.includes(entry.lemma));
+      const retrievalTarget = firstExample.retrievalTarget ?? entry.lemma;
+      const hidesTarget = Boolean(retrievalTarget && firstExample.ja.includes(retrievalTarget));
       const formContextStimulus = hidesTarget
-        ? firstExample.ja.split(entry.lemma).join('＿＿')
+        ? firstExample.ja.split(retrievalTarget).join('＿＿')
         : firstExample.ja;
       const includeGuidedTasks = entry.practiceDepth !== 'compact';
       if (includeGuidedTasks) addEntryTask({ lessonId: entry.lessonId, id: `content.${entry.id}.meaning.guided`, itemId, kind: 'meaning', mode: 'guided', objectiveId: meaning.id,
@@ -638,7 +639,7 @@ function buildProjection(lexiconFiles, grammarFiles, catalog, editorialIndex, co
 
   const existingTargets = new Set(coverPlan.covers.map(cover => cover.targetId));
   const pendingCovers = [];
-  for (const unit of unitRows) for (const targetId of [unit.id, ...unit.lessons]) {
+  for (const unit of [...catalog.didacticUnits, ...unitRows]) for (const targetId of [unit.id, ...unit.lessons]) {
     if (existingTargets.has(targetId)) continue;
     existingTargets.add(targetId);
     pendingCovers.push({
@@ -771,6 +772,13 @@ async function runIntegrationSelfCheck(schema, catalog, editorialIndex, coverPla
   assert.match(hiddenFormContext.prompt, /significado 1/u, 'el cloze contextual identifica el significado que debe recuperarse.');
   assert.equal(hiddenFormContext.evidenceRevision, 3, 'el estímulo y la pista nuevos separan intentos históricos de la nueva atribución.');
   assert.notEqual(hiddenFormContext.stimulus, 'significado 1', 'la forma contextual usa el ejemplo enmascarado, no la misma pista de la glosa.');
+  const alternateSurfaceFixture = structuredClone(fixture.lexiconFiles);
+  alternateSurfaceFixture[0].data.entries[0].prerequisiteItemIds.push('word.ie');
+  Object.assign(alternateSurfaceFixture[0].data.entries[0].examples[0], {
+    ja: 'いえです。', segments: ['いえ', 'です。'], retrievalTarget: 'いえ',
+  });
+  const alternateSurface = buildProjection(alternateSurfaceFixture, fixture.grammarFiles, catalog, editorialIndex, coverPlan, schema, emptyArtifact, fixture.textFiles).artifact;
+  assert.equal(alternateSurface.lessons[0].tasks.find(task => task.id === 'content.word.fixture.1.form.context').stimulus, '＿＿です。', 'la superficie declarada oculta también la respuesta escrita sin kanji o flexionada');
   const contextualMeaning = generated.lessons[0].tasks.find(task => task.id === 'content.word.fixture.1.meaning.context');
   assert.deepEqual(contextualMeaning.acceptedAnswers, ['significado 1'], 'el contexto conserva su selección declarada sin quitar variantes de la entrada aislada');
   assert(generated.items.find(item=>item.id==='word.fixture.1').meanings.includes('sentido alternativo'));

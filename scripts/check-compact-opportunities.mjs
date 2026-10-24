@@ -45,8 +45,9 @@ for (const entry of entries) {
   assert.equal(meaningContext.stimulus, entry.examples[0].ja, `${entry.id}: meaning.context no usa el ejemplo real.`);
   assert.notEqual(normalize(meaningContext.stimulus), normalize(isolated.stimulus), `${entry.id}: estímulo contextual de significado duplicado.`);
   assert.notEqual(normalize(formContext.stimulus), normalize(gloss.stimulus), `${entry.id}: estímulo contextual de forma duplicado.`);
-  assert.equal(formContext.stimulus, entry.examples[0].ja.includes(entry.lemma)
-    ? entry.examples[0].ja.split(entry.lemma).join('＿＿')
+  const retrievalTarget = entry.examples[0].retrievalTarget ?? entry.lemma;
+  assert.equal(formContext.stimulus, entry.examples[0].ja.includes(retrievalTarget)
+    ? entry.examples[0].ja.split(retrievalTarget).join('＿＿')
     : entry.examples[0].ja, `${entry.id}: la máscara contextual no coincide con el ejemplo/contrato compartido.`);
   if (entry.examples[0].ja.includes(entry.lemma)) assert(!formContext.stimulus.includes(entry.lemma), `${entry.id}: la forma objetivo se filtra en el contexto.`);
   if (entry.contextAcceptedMeaningsEs) assert.deepEqual(meaningContext.acceptedAnswers, entry.contextAcceptedMeaningsEs, `${entry.id}: se perdió la selección de significados contextuales.`);

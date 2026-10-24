@@ -17,6 +17,20 @@ export function shortAnswerResponseSupported(spec: ResponseSpec, allowJapaneseFr
   );
 }
 
+/** Una respuesta abierta conserva el formato declarado y nunca implica calificación. */
+export function openResponseSupported(spec: ResponseSpec): boolean {
+  return spec.input === 'keyboard' && spec.system === 'free-text' && ['ja', 'es'].includes(spec.language);
+}
+
+export function responseFormatLabel(spec: ResponseSpec): string {
+  const formats = instructions.formats as Record<string, Record<string, string>>;
+  const label = formats[spec.language]?.[spec.system];
+  if (!label) throw new TypeError(`Unknown response format: ${spec.language}/${spec.system}`);
+  return label;
+}
+
+export const listeningPracticeHeading = instructions.listeningHeading;
+
 /** Idioma del texto de respuesta; no se deduce del estímulo ni del tipo de tarea. */
 export function responseLanguageTag(spec: ResponseSpec): string {
   return spec.language === 'ja' && spec.system === 'romaji' ? 'ja-Latn' : spec.language;

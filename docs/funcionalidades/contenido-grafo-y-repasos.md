@@ -1358,10 +1358,51 @@ Evidencia/entradas: `output/verification/c07-foundation-{inputs,counts,history,d
 (el historial es `.log`), `c07-foundation-build-ui.log`, `c07-f0{8,9}-audio-check.log`,
 `c07-audio-recording-policy-{red,green}.log`, `c07-phonetic-stimulus.log` y
 `output/playwright/c07-foundation-20261024/f08-final-browser.json`.
-**Pendiente C07-F08-RESP (P2):** la fuente/etiquetas actuales describen español
-para transcripciones latinas y el título general conserva una consigna de lectura.
-La consigna específica y evaluación funcionan, pero el próximo tramo debe usar
-el contrato `ja/romaji` ya existente y etiquetas desde el formato declarado.
-F10 añade respuesta auditiva abierta en español; corregir esa familia en la misma
-presentación común. C07 sigue abierta por ese ajuste, F10, complemento N5,
-medios/cobertura/portadas y muestra final; no se acredita cierre global A01–A04.
+**C07-F08-RESP resuelto en el tramo siguiente:** fuente `ja/romaji`, título auditivo
+por objetivo y etiquetas según contrato. Navegador confirma la escucha completa
+antes de responder `kasa`, sin transcripción visible. F10 incorpora seis lecciones,
+12 tareas y ocho clips controlados; cuatro medios siguen planned. D13 añade
+60 lemas y 122 clips; los borradores no acreditan revisión humana. C07 sigue
+abierta por realización acústica, cobertura/portadas y muestra final.
+
+
+## C07 — D13 y reutilización de construcciones (2026-10-24)
+
+D13 aporta 60 lemas originales desde tablas, con procedencia JMdict y ejemplos
+propios. La revisión focal `592ce03` encontró variantes contextuales recortadas
+sin contraste de sentido y tres ejemplos con material no presentado. La fuente
+restaura las alternativas mediante el fallback común, sustituye los ejemplos de
+眼鏡/包帯 y simplifica 忘れる a la estructura de frecuencia ya enseñada; declara
+los prerrequisitos correspondientes. No cambia el evaluador por palabra.
+
+Una aplicación gramatical puede declarar `reusesPatternId`: debe referenciar una
+construcción existente e incluirla entre prerrequisitos. `N が 痛いです` reutiliza
+la predicación de adjetivo い; conserva sus tareas/ID y no incrementa el denominador
+de construcciones nuevas en `metrics.mjs`. Responsable: `src/content/schema.ts`,
+tabla gramatical y script de métricas. Los lotes anteriores sin ese campo mantienen
+su comportamiento. La comprobación cubre vínculo ausente/inválido/válido y las
+variantes restauradas; no promociona borradores a revisión humana.
+
+
+El ejemplo puede declarar `retrievalTarget` cuando la superficie que debe ocultarse
+no coincide con el lema (lectura kana o forma flexionada). El esquema exige que
+sea un fragmento real no vacío; el generador lo sustituye por el hueco de recuperación.
+D13 oculta `忘れます` al pedir 忘れる, sin reglas por palabra en el evaluador.
+Las fuentes anteriores sin el campo conservan su proyección histórica. La fixture
+del generador comprueba una lectura kana distinta de la grafía del lema; el caso
+D13 y el rechazo de un fragmento ausente tienen comprobación focal.
+
+
+Cierre de esta integración: 134 alternativas contextuales D13 pasan sobre tareas
+proyectadas reales; cinco pruebas, typecheck, fixture del generador y prefijos
+432/81/20.922 pasan. Build UI: 69.634 B gzip iniciales, parte mayor153.210 B y
+arranque565.989 B. Ocho clips F10 y122 D13 pasan archivo/hash/procedencia; cuatro
+F10 planned. Navegación: formato F08 correcto y escucha real; abierta F10 española
+bloqueada por audio pendiente y sin modelo/rúbrica. El primer arnés de abierta
+conservó un cursor docente de F08 y fue rechazado; al preparar un cursor válido,
+la repetición pasó sin cambiar producto. Evidencia:
+`output/verification/c07-d13-f10-*`, `c07-d13-projected-evaluation.json`,
+`output/playwright/c07-d13-f10-20261024/`. No se acredita el envío UI de la abierta
+F10 mientras ese clip siga pendiente; el outcome guardado/replay está probado
+por contrato. Notas de disponibilidad F10 aún requieren actualización al resolver
+sus cuatro clips, y F09 sigue en producción.

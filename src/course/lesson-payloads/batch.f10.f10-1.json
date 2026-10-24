@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f10.f10-1",
+  "lessonContent": {
+    "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Los controles TTS y requisitos de grabación están declarados; los archivos aún no existen.",
+    "note": "Draft: los 12 clips no se han generado ni grabado; escucha y puntuación siguen bloqueadas hasta que existan y se verifiquen los medios."
+  },
+  "items": [
+    {
+      "id": "phrase.f10.1.hanaga",
+      "form": "はなが",
+      "reading": "",
+      "context": "Forma homófona con partícula; take-a representa 鼻が (L-H-H) y take-d 花が (L-H-L), según el contraste de altura de TUFS.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f10.model.hashi-bridge",
+      "form": "はし",
+      "reading": "",
+      "context": "Modelo de fuente: 橋, “puente”. La forma kana sola no identifica el patrón.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "meaning": "puente",
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f10.model.hashi-chopsticks",
+      "form": "はし",
+      "reading": "",
+      "context": "Modelo de fuente: 箸, “palillos”. La forma kana sola no identifica el patrón.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "meaning": "palillos",
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.f10.1.hanaga.first-contour",
+      "itemId": "phrase.f10.1.hanaga",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.phrase.f10.1.hanaga.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en orden el contorno relativo que oyes usando solo L y H, separados por guiones. L/H indican altura, no fuerza.",
+      "acceptedAnswers": [
+        "L-H-H"
+      ],
+      "audioRef": "audio.f10.1.take-a"
+    },
+    {
+      "id": "independent.short-answer.f10.1.hanaga.second-contour",
+      "itemId": "phrase.f10.1.hanaga",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.phrase.f10.1.hanaga.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en orden el contorno relativo que oyes usando solo L y H, separados por guiones. L/H indican altura, no fuerza.",
+      "acceptedAnswers": [
+        "L-H-L"
+      ],
+      "audioRef": "audio.f10.1.take-d"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.phrase.f10.1.hanaga.listening-comprehension",
+      "itemId": "phrase.f10.1.hanaga",
+      "unitId": "ud.fund.prosody-f10-1",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f10.f10-1",
+    "steps": [
+      {
+        "id": "f10-1.guided-models",
+        "kind": "model",
+        "title": "Altura alta/baja dentro de la palabra",
+        "paragraphs": [
+          "El descriptor mide cambios de altura relativa dentro de la palabra, no una sílaba más fuerte ni una regla trasladada del español.",
+          "Modelo guiado de TUFS: en el japonés estándar descrito por la fuente, はし con sentido de puente va baja-alta y はし con sentido de palillos va alta-baja. La misma secuencia kana no permite adivinar cuál contorno se oyó.",
+          "La respuesta auditiva describe solo el contraste que la fuente documenta: 鼻が L-H-H frente a 花が L-H-L. Cada take tiene un vector de altura controlado por mora; TTS ilustra el patrón y no certifica una realización humana."
+        ],
+        "itemIds": [
+          "phrase.f10.1.hanaga",
+          "word.f10.model.hashi-bridge",
+          "word.f10.model.hashi-chopsticks"
+        ],
+        "introducedObjectiveIds": [
+          "obj.phrase.f10.1.hanaga.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "example.f10.1.bridge-model",
+            "itemId": "word.f10.model.hashi-bridge",
+            "context": "Modelo fuente: primera mora baja y segunda alta (L-H) para 橋. Esta es altura relativa, no intensidad.",
+            "note": "Contorno parafraseado desde source.coelang.f10-accent; no se incluye audio ni diagrama de TUFS."
+          },
+          {
+            "id": "example.f10.1.chopsticks-model",
+            "itemId": "word.f10.model.hashi-chopsticks",
+            "context": "Modelo fuente: primera mora alta y segunda baja (H-L) para 箸.",
+            "note": "Contorno parafraseado desde source.coelang.f10-accent; revisar japonés antes de publicar."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.coelang.f10-accent",
+        "title": "Tokyo University of Foreign Studies — Japanese pronunciation 1.8.1 Accent",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Define el acento japonés estándar como variación de altura dentro de la palabra y contrasta はし (橋: baja-alta) con はし (箸: alta-baja).",
+          "Explica el núcleo como punto léxico seguido por una caída; presenta みずうみ con núcleo en う y なつやすみ con núcleo en や.",
+          "Distingue 鼻が (baja-alta-alta) de 花が (baja-alta-baja) mediante el acento y la partícula posterior; la transcripción kana no contiene el contorno.",
+          "Presenta あなた con núcleo en な, lo que permite contrastar una caída interior con una inicial o final."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+    }
+  }
+}

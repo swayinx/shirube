@@ -14,7 +14,7 @@ import n5SmallMetadata from './n5-small-catalog-metadata.json';
 import contentBatchMetadata from './content-batches.generated.json';
 import catalogOrderSource from './catalog-order.json';
 import { orderCatalogRecords } from './catalog-order';
-import { shortAnswerResponseSupported } from './response-contract';
+import { openResponseSupported, shortAnswerResponseSupported } from './response-contract';
 import editorialIndex from '../generated/curriculum-index.json';
 export type Modality = 'reading' | 'listening' | 'keyboard' | 'handwriting' | 'written-production' | 'speaking';
 export type ResponseSpec = { language: string; system: string; input: 'keyboard' | 'handwriting' | 'speech' };
@@ -145,7 +145,7 @@ export function validateTaskContract(taskValue: Task): void {
   if (taskValue.payloadLoading === 'deferred') return;
   inputModeForResponse(taskValue.responseSpec);
   if (taskValue.kind === 'short-answer' && (!taskValue.prompt?.trim() || !Array.isArray(taskValue.acceptedAnswers) || !taskValue.acceptedAnswers.length || taskValue.acceptedAnswers.some(answer => typeof answer !== 'string' || !answer.trim()))) throw new TypeError(`Short answer requires a prompt and declared answers: ${taskValue.id}`);
-  if (taskValue.kind === 'open-response' && (!taskValue.prompt?.trim() || !taskValue.stimulus?.trim() || !taskValue.rubricRef?.trim() || !taskValue.modelAnswer?.trim() || !Array.isArray(taskValue.selfCheckCriteria) || !taskValue.selfCheckCriteria.length || taskValue.acceptedAnswers !== undefined || taskValue.responseSpec.input !== 'keyboard' || taskValue.responseSpec.language !== 'ja' || taskValue.responseSpec.system !== 'free-text')) throw new TypeError(`Open response requires a prompt, stimulus, rubric, model answer, self-check criteria, and Japanese keyboard free text: ${taskValue.id}`);
+  if (taskValue.kind === 'open-response' && (!taskValue.prompt?.trim() || !taskValue.stimulus?.trim() || !taskValue.rubricRef?.trim() || !taskValue.modelAnswer?.trim() || !Array.isArray(taskValue.selfCheckCriteria) || !taskValue.selfCheckCriteria.length || taskValue.acceptedAnswers !== undefined || !openResponseSupported(taskValue.responseSpec))) throw new TypeError(`Open response requires a prompt, stimulus, rubric, model answer, self-check criteria, and supported keyboard free text: ${taskValue.id}`);
   const objective = objectiveForTask(taskValue);
   if (taskValue.audioRef && objective.dimension !== 'listening-comprehension') throw new TypeError(`Audio references require a listening objective: ${taskValue.id}`);
   const compatible = objective.itemId === taskValue.itemId && (
@@ -157,9 +157,9 @@ export function validateTaskContract(taskValue: Task): void {
           ? objective.dimension === 'lexical-meaning-retrieval' && objective.modality === 'reading' && taskValue.responseSpec.language === 'es' && taskValue.responseSpec.system === 'free-text'
           : taskValue.kind === 'short-answer'
             ? objective.dimension === 'listening-comprehension' && objective.modality === 'listening'
-              ? taskValue.responseSpec.language === 'es' && taskValue.responseSpec.system === 'free-text' && taskValue.responseSpec.input === 'keyboard' && (!!taskValue.audioRef?.trim() || !!taskValue.textRef?.trim()) && !!taskValue.prompt?.trim() && Array.isArray(taskValue.acceptedAnswers) && taskValue.acceptedAnswers.length > 0
+              ? shortAnswerResponseSupported(taskValue.responseSpec) && (!!taskValue.audioRef?.trim() || !!taskValue.textRef?.trim()) && !!taskValue.prompt?.trim() && Array.isArray(taskValue.acceptedAnswers) && taskValue.acceptedAnswers.length > 0
               : (objective.dimension === 'kana-structure-retrieval' && objective.modality === 'reading' || objective.dimension === 'written-structure-retrieval' && objective.modality === 'written-production') && shortAnswerResponseSupported(taskValue.responseSpec, objective.dimension === 'written-structure-retrieval') && !!taskValue.prompt && Array.isArray(taskValue.acceptedAnswers) && taskValue.acceptedAnswers.length > 0
-            : taskValue.kind === 'open-response' && (objective.dimension === 'inferential-comprehension' && objective.modality === 'reading' || objective.dimension === 'register-production' && objective.modality === 'written-production'));
+            : taskValue.kind === 'open-response' && (objective.dimension === 'listening-comprehension' && objective.modality === 'listening' && (!!taskValue.audioRef?.trim() || !!taskValue.textRef?.trim()) || taskValue.responseSpec.language === 'ja' && (objective.dimension === 'inferential-comprehension' && objective.modality === 'reading' || objective.dimension === 'register-production' && objective.modality === 'written-production')));
   if (!compatible) throw new TypeError(`Task response/objective mismatch: ${taskValue.id}`);
 }
 export const lessons: Lesson[] = [

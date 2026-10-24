@@ -1,0 +1,180 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f10.f10-3",
+  "lessonContent": {
+    "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Los controles TTS y requisitos de grabación están declarados; los archivos aún no existen.",
+    "note": "Draft: los 12 clips no se han generado ni grabado; escucha y puntuación siguen bloqueadas hasta que existan y se verifiquen los medios."
+  },
+  "items": [
+    {
+      "id": "word.f10.3.shinbun",
+      "form": "しんぶん",
+      "reading": "",
+      "context": "Entrada léxica para consulta y escucha; la grafía no contiene por sí sola el acento.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/03-01-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "meaning": "periódico",
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f10.model.anata",
+      "form": "あなた",
+      "reading": "",
+      "context": "Modelo de fuente: あなた (“tú”), con núcleo interior; el mismo contorno léxico se conserva al añadir una interrogación.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/03-02-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "meaning": "tú",
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f10.model.hashi-chopsticks",
+      "form": "はし",
+      "reading": "",
+      "context": "Modelo de fuente: 箸, “palillos”. La forma kana sola no identifica el patrón.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "meaning": "palillos",
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.f10.3.shinbun-reference-a",
+      "itemId": "word.f10.3.shinbun",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f10.3.shinbun.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Después de oír la palabra, anota el contorno L/H que aparece en la referencia de acento consultada. No infieras el patrón de la grafía.",
+      "acceptedAnswers": [
+        "L-H-H-H"
+      ],
+      "audioRef": "audio.f10.3.take-a"
+    },
+    {
+      "id": "independent.short-answer.f10.3.shinbun-reference-b",
+      "itemId": "word.f10.3.shinbun",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.f10.3.shinbun.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Después de oír la palabra, anota el contorno L/H que aparece en la referencia de acento consultada. No infieras el patrón de la grafía.",
+      "acceptedAnswers": [
+        "L-H-H-H"
+      ],
+      "audioRef": "audio.f10.3.take-c"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.f10.3.shinbun.listening-comprehension",
+      "itemId": "word.f10.3.shinbun",
+      "unitId": "ud.fund.prosody-f10-3",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f10.f10-3",
+    "steps": [
+      {
+        "id": "f10-3.guided-models",
+        "kind": "model",
+        "title": "Consulta de patrón léxico de referencia",
+        "paragraphs": [
+          "El acento es información léxica: se consulta en una fuente de acento o audio de referencia antes de fijar cómo se oye una palabra. La lectura en kana no basta.",
+          "Modelo de consulta: la ficha de TUFS da para しんぶん cuatro moras con altura baja-alta-alta-alta. La misma página advierte no reagruparlo como dos palabras shin + bun.",
+          "La respuesta correcta para esta palabra concreta es L-H-H-H en cuatro moras. Los dos clips conservan el patrón y usan las voces catalogadas 13 y 2 para ofrecer tomas acústicamente distintas; no se afirma que el audio TTS sea una pronunciación revisada."
+        ],
+        "itemIds": [
+          "word.f10.3.shinbun",
+          "word.f10.model.anata",
+          "word.f10.model.hashi-chopsticks"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.f10.3.shinbun.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "example.f10.3.lookup-shinbun",
+            "itemId": "word.f10.model.hashi-chopsticks",
+            "context": "Compara una entrada de acento consultada con lo que oyes; la forma はし no expresa el patrón por escrito.",
+            "note": "Modelo de método de consulta; el audio de esta palabra no forma parte de la recuperación F.10.3."
+          },
+          {
+            "id": "example.f10.3.lookup-anata",
+            "itemId": "word.f10.model.anata",
+            "context": "Usa la fuente para ubicar el núcleo de あなた y conserva la caída al describir el patrón.",
+            "note": "Fuente: source.coelang.f10-accent-intonation; ejemplo textual, no una nueva grabación."
+          },
+          {
+            "id": "example.f10.3.shinbun-contour",
+            "itemId": "word.f10.3.shinbun",
+            "context": "Modelo guiado de consulta: la referencia TUFS describe しんぶん como L-H-H-H en cuatro moras.",
+            "note": "Patrón parafraseado desde source.coelang.f10-moras-accent; no se reutiliza su archivo de audio."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.coelang.f10-moras-accent",
+        "title": "Tokyo University of Foreign Studies — Japanese pronunciation 3.1.1 Moras and Accent",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/03-01-01.php",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Describe el ritmo japonés por moras y da para しんぶん el patrón し baja, ん alta, ぶ alta, ん alta; advierte de una segmentación indebida en dos grupos."
+        ]
+      },
+      {
+        "id": "source.coelang.f10-accent-intonation",
+        "title": "Tokyo University of Foreign Studies — Japanese pronunciation 3.2.1 Accent and Intonation",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/03-02-01.php",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "La subida interrogativa final conserva el patrón de acento léxico; el ejemplo あなた mantiene baja-alta-baja antes de elevar la última mora.",
+          "La fuente indica que una subida final lenta y gradual puede sonar escéptica en el ejemplo explicado; no lo presenta como clave universal para cualquier frase o contexto."
+        ]
+      },
+      {
+        "id": "source.coelang.f10-accent",
+        "title": "Tokyo University of Foreign Studies — Japanese pronunciation 1.8.1 Accent",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Define el acento japonés estándar como variación de altura dentro de la palabra y contrasta はし (橋: baja-alta) con はし (箸: alta-baja).",
+          "Explica el núcleo como punto léxico seguido por una caída; presenta みずうみ con núcleo en う y なつやすみ con núcleo en や.",
+          "Distingue 鼻が (baja-alta-alta) de 花が (baja-alta-baja) mediante el acento y la partícula posterior; la transcripción kana no contiene el contorno.",
+          "Presenta あなた con núcleo en な, lo que permite contrastar una caída interior con una inicial o final."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+    }
+  }
+}

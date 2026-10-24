@@ -148,6 +148,7 @@ async function main() {
       }
       if (item.id?.startsWith('pattern.') || grammarById.has(item.id)) {
         const meta = grammarById.get(item.id);
+        if (meta?.reusesPatternId) continue;
         const metric = patterns.get(item.id) ?? { n5: false, reviewed: false };
         metric.n5 ||= n5ItemIds.has(item.id) || meta?.level === 'N5';
         metric.reviewed ||= item.review?.status === 'approved' || meta?.review?.status === 'approved';

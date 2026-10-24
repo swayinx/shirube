@@ -1,0 +1,166 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f10.f10-5",
+  "lessonContent": {
+    "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Los controles TTS y requisitos de grabación están declarados; los archivos aún no existen.",
+    "note": "Draft: los 12 clips no se han generado ni grabado; escucha y puntuación siguen bloqueadas hasta que existan y se verifiquen los medios."
+  },
+  "items": [
+    {
+      "id": "dialogue.f10.5.pragmatic-pair",
+      "form": "みんなじゅんびできました。そろそろいきますか。あなた？",
+      "reading": "",
+      "context": "Diálogo original de práctica con dos contextos pragmáticos; su prosodia no está fijada ni comprobada.",
+      "source": "temario-01-fundamentos.md#F-10",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "sentence.f10.model.taberu",
+      "form": "たべる",
+      "reading": "",
+      "context": "Modelo léxico de TUFS para observar que la subida interrogativa se añade conservando el acento de la palabra.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/03-02-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "sentence.f10.model.suggestion",
+      "form": "いきますか",
+      "reading": "",
+      "context": "Modelo contextual de propuesta: grupo reunido y decisión de salir pronto.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-09-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.f10.5.suggestion",
+      "itemId": "dialogue.f10.5.pragmatic-pair",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.dialogue.f10.5.pragmatic-pair.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "El grupo ya terminó de prepararse para salir. Escucha y escribe qué acción propone la segunda intervención en esta escena.",
+      "acceptedAnswers": [
+        "propone salir juntos",
+        "sugiere ir juntos"
+      ],
+      "audioRef": "audio.f10.5.take-a"
+    },
+    {
+      "id": "independent.short-answer.f10.5.doubt",
+      "itemId": "dialogue.f10.5.pragmatic-pair",
+      "kind": "open-response",
+      "mode": "independent",
+      "objectiveId": "obj.dialogue.f10.5.pragmatic-pair.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Describe qué matiz puede aportar la entonación en esta situación y qué límite tiene esa interpretación.",
+      "audioRef": "audio.f10.5.take-b",
+      "stimulus": "En esta escena, alguien acaba de afirmar que tú serás quien vaya; escucha cómo responde la otra persona.",
+      "rubricRef": "rubric.listening-contextual-prosody.v1",
+      "modelAnswer": "En este contexto concreto, una subida lenta y gradual de la mora final puede sonar escéptica. Eso no permite concluir que toda subida exprese duda, sorpresa o cortesía: la interpretación depende de la frase y la situación.",
+      "selfCheckCriteria": [
+        "Relacioné la realización de este diálogo con el contexto explícito.",
+        "Describí la subida lenta y gradual como un matiz posible de esta toma, no como significado fijo.",
+        "Evité generalizar duda, sorpresa o cortesía a cualquier entonación ascendente."
+      ]
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.dialogue.f10.5.pragmatic-pair.listening-comprehension",
+      "itemId": "dialogue.f10.5.pragmatic-pair",
+      "unitId": "ud.fund.prosody-f10-5",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f10.f10-5",
+    "steps": [
+      {
+        "id": "f10-5.guided-models",
+        "kind": "model",
+        "title": "Matiz pragmático en contexto",
+        "paragraphs": [
+          "La sugerencia se practica en el contexto concreto que TUFS da para そろそろ行きますか: todo el grupo ya está reunido y listo para salir.",
+          "TUFS describe que una subida lenta y gradual al final de あなた？ puede sonar escéptica en el ejemplo específico explicado. Esa observación no establece una clave general para sorpresa, duda o cortesía.",
+          "La primera respuesta conserva una clave breve porque el contexto fija la acción propuesta. La segunda es abierta: se envía sin nota y después muestra un modelo y criterios de autoevaluación que no registran acierto."
+        ],
+        "itemIds": [
+          "dialogue.f10.5.pragmatic-pair",
+          "sentence.f10.model.taberu",
+          "sentence.f10.model.suggestion"
+        ],
+        "introducedObjectiveIds": [
+          "obj.dialogue.f10.5.pragmatic-pair.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "example.f10.5.contextual-suggestion",
+            "itemId": "dialogue.f10.5.pragmatic-pair",
+            "context": "Grupo reunido y preparado; la frase de salida funciona como propuesta en ese contexto concreto.",
+            "note": "Paráfrasis de source.coelang.f10-intonation. El archivo final requiere grabación humana contextual; no se afirma naturalidad antes de revisar."
+          },
+          {
+            "id": "example.f10.5.contextual-skepticism",
+            "itemId": "dialogue.f10.5.pragmatic-pair",
+            "context": "Una afirmación previa sobre quién irá recibe una respuesta con subida final lenta en un contexto delimitado.",
+            "note": "Paráfrasis de source.coelang.f10-accent-intonation; la toma no crea una regla universal de duda."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.coelang.f10-intonation",
+        "title": "Tokyo University of Foreign Studies — Japanese pronunciation 1.9.1 Intonation",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-09-01.php",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Distingue acento de palabra e intonación de oración; el ejemplo interrogativo eleva la última mora sin cambiar el acento léxico.",
+          "Contrasta そうですか con subida final como pregunta y sin subida como respuesta, acuerdo o decepción; 行きますか sin subida puede funcionar como confirmación o sugerencia según el contexto."
+        ]
+      },
+      {
+        "id": "source.coelang.f10-accent-intonation",
+        "title": "Tokyo University of Foreign Studies — Japanese pronunciation 3.2.1 Accent and Intonation",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/03-02-01.php",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "La subida interrogativa final conserva el patrón de acento léxico; el ejemplo あなた mantiene baja-alta-baja antes de elevar la última mora.",
+          "La fuente indica que una subida final lenta y gradual puede sonar escéptica en el ejemplo explicado; no lo presenta como clave universal para cualquier frase o contexto."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+    }
+  }
+}

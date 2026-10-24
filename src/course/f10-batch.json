@@ -1,0 +1,1378 @@
+{
+  "schema": 1,
+  "status": "draft",
+  "editorialSource": "F.10.1–F.10.6: producción receptiva inicial con escucha y respuesta breve escrita. Modelos de contorno ligados a fuentes primarias; pronunciación TTS, muestras y lecciones no verificadas ni publicadas. Habla/articulación opcional y separada; ningún patrón es gate N5.",
+  "sourceRefs": [
+    {
+      "id": "source.coelang.f10-accent",
+      "title": "Tokyo University of Foreign Studies — Japanese pronunciation 1.8.1 Accent",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+      "accessedAt": "2026-10-24",
+      "claims": [
+        "Define el acento japonés estándar como variación de altura dentro de la palabra y contrasta はし (橋: baja-alta) con はし (箸: alta-baja).",
+        "Explica el núcleo como punto léxico seguido por una caída; presenta みずうみ con núcleo en う y なつやすみ con núcleo en や.",
+        "Distingue 鼻が (baja-alta-alta) de 花が (baja-alta-baja) mediante el acento y la partícula posterior; la transcripción kana no contiene el contorno.",
+        "Presenta あなた con núcleo en な, lo que permite contrastar una caída interior con una inicial o final."
+      ]
+    },
+    {
+      "id": "source.coelang.f10-intonation",
+      "title": "Tokyo University of Foreign Studies — Japanese pronunciation 1.9.1 Intonation",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-09-01.php",
+      "accessedAt": "2026-10-24",
+      "claims": [
+        "Distingue acento de palabra e intonación de oración; el ejemplo interrogativo eleva la última mora sin cambiar el acento léxico.",
+        "Contrasta そうですか con subida final como pregunta y sin subida como respuesta, acuerdo o decepción; 行きますか sin subida puede funcionar como confirmación o sugerencia según el contexto."
+      ]
+    },
+    {
+      "id": "source.coelang.f10-intonation-practice",
+      "title": "Tokyo University of Foreign Studies — Japanese pronunciation 1.9.2 Intonation practice",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-09-02.php",
+      "accessedAt": "2026-10-24",
+      "claims": [
+        "Contrasta ejemplos declarativos, interrogativos y de verificación para 行きます, 食べます, 飲みます, 始めます y 困ります."
+      ]
+    },
+    {
+      "id": "source.coelang.f10-accent-intonation",
+      "title": "Tokyo University of Foreign Studies — Japanese pronunciation 3.2.1 Accent and Intonation",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/03-02-01.php",
+      "accessedAt": "2026-10-24",
+      "claims": [
+        "La subida interrogativa final conserva el patrón de acento léxico; el ejemplo あなた mantiene baja-alta-baja antes de elevar la última mora.",
+        "La fuente indica que una subida final lenta y gradual puede sonar escéptica en el ejemplo explicado; no lo presenta como clave universal para cualquier frase o contexto."
+      ]
+    },
+    {
+      "id": "source.coelang.f10-moras-accent",
+      "title": "Tokyo University of Foreign Studies — Japanese pronunciation 3.1.1 Moras and Accent",
+      "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/03-01-01.php",
+      "accessedAt": "2026-10-24",
+      "claims": [
+        "Describe el ritmo japonés por moras y da para しんぶん el patrón し baja, ん alta, ぶ alta, ん alta; advierte de una segmentación indebida en dos grupos."
+      ]
+    }
+  ],
+  "supportItemIds": [],
+  "items": [
+    {
+      "id": "phrase.f10.1.hanaga",
+      "form": "はなが",
+      "reading": "",
+      "context": "Forma homófona con partícula; take-a representa 鼻が (L-H-H) y take-d 花が (L-H-L), según el contraste de altura de TUFS.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f10.model.hashi-bridge",
+      "form": "はし",
+      "reading": "",
+      "context": "Modelo de fuente: 橋, “puente”. La forma kana sola no identifica el patrón.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "meaning": "puente",
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f10.model.hashi-chopsticks",
+      "form": "はし",
+      "reading": "",
+      "context": "Modelo de fuente: 箸, “palillos”. La forma kana sola no identifica el patrón.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "meaning": "palillos",
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "phrase.f10.2.accent-list",
+      "form": "あなた、はし",
+      "reading": "",
+      "context": "Lista de あなた y はし; en take-a はし representa 橋 (puente, L-H) y en take-c 箸 (palillos, H-L). La coma solo separa modelos; kana no distingue esos sentidos.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f10.model.mizuumi",
+      "form": "みずうみ",
+      "reading": "",
+      "context": "Modelo de fuente: la referencia ubica el núcleo en う.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "meaning": "lago",
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f10.model.natsuyasumi",
+      "form": "なつやすみ",
+      "reading": "",
+      "context": "Modelo de fuente: la referencia ubica el núcleo en や.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "meaning": "vacaciones de verano",
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f10.3.shinbun",
+      "form": "しんぶん",
+      "reading": "",
+      "context": "Entrada léxica para consulta y escucha; la grafía no contiene por sí sola el acento.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/03-01-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "meaning": "periódico",
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f10.model.anata",
+      "form": "あなた",
+      "reading": "",
+      "context": "Modelo de fuente: あなた (“tú”), con núcleo interior; el mismo contorno léxico se conserva al añadir una interrogación.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/03-02-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "meaning": "tú",
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "sentence.f10.4.ikimasuka",
+      "form": "いきますか",
+      "reading": "",
+      "context": "Frase original de práctica que admite funciones distintas según entonación y situación.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-09-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "sentence.f10.model.ikimasu",
+      "form": "いきます",
+      "reading": "",
+      "context": "Modelo de frase declarativa usado en la práctica de TUFS.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-09-02.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "sentence.f10.model.soudesuka",
+      "form": "そうですか",
+      "reading": "",
+      "context": "Modelo de contraste entre pregunta con subida y respuesta/confirmación sin ella.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-09-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "dialogue.f10.5.pragmatic-pair",
+      "form": "みんなじゅんびできました。そろそろいきますか。あなた？",
+      "reading": "",
+      "context": "Diálogo original de práctica con dos contextos pragmáticos; su prosodia no está fijada ni comprobada.",
+      "source": "temario-01-fundamentos.md#F-10",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "sentence.f10.model.taberu",
+      "form": "たべる",
+      "reading": "",
+      "context": "Modelo léxico de TUFS para observar que la subida interrogativa se añade conservando el acento de la palabra.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/03-02-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "sentence.f10.model.suggestion",
+      "form": "いきますか",
+      "reading": "",
+      "context": "Modelo contextual de propuesta: grupo reunido y decisión de salir pronto.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-09-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "dialogue.f10.6.continuous-questions",
+      "form": "あしたは、えきへいきますか。きょうは、かいしゃへいきますか。",
+      "reading": "",
+      "context": "Guion original de habla conectada. La coma indica una pausa que se pretende producir, no demuestra que el archivo la contenga.",
+      "source": "temario-01-fundamentos.md#F-10",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "sentence.f10.model.pause",
+      "form": "きょうは、えきへいきます。",
+      "reading": "",
+      "context": "Modelo escrito de segmentación original; la ubicación de la pausa es una indicación de guion por verificar.",
+      "source": "temario-01-fundamentos.md#F-10",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.phrase.f10.1.hanaga.listening-comprehension",
+      "itemId": "phrase.f10.1.hanaga",
+      "unitId": "ud.fund.prosody-f10-1",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
+      }
+    },
+    {
+      "id": "obj.phrase.f10.2.accent-list.listening-comprehension",
+      "itemId": "phrase.f10.2.accent-list",
+      "unitId": "ud.fund.prosody-f10-2",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
+      }
+    },
+    {
+      "id": "obj.word.f10.3.shinbun.listening-comprehension",
+      "itemId": "word.f10.3.shinbun",
+      "unitId": "ud.fund.prosody-f10-3",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
+      }
+    },
+    {
+      "id": "obj.sentence.f10.4.ikimasuka.listening-comprehension",
+      "itemId": "sentence.f10.4.ikimasuka",
+      "unitId": "ud.fund.prosody-f10-4",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
+      }
+    },
+    {
+      "id": "obj.dialogue.f10.5.pragmatic-pair.listening-comprehension",
+      "itemId": "dialogue.f10.5.pragmatic-pair",
+      "unitId": "ud.fund.prosody-f10-5",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
+      }
+    },
+    {
+      "id": "obj.dialogue.f10.6.continuous-questions.listening-comprehension",
+      "itemId": "dialogue.f10.6.continuous-questions",
+      "unitId": "ud.fund.prosody-f10-6",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
+      }
+    }
+  ],
+  "lessons": [
+    {
+      "id": "batch.f10.f10-1",
+      "reference": "F.10.1",
+      "unitId": "ud.fund.prosody-f10-1",
+      "title": "Altura alta/baja dentro de la palabra",
+      "description": "Oye un contraste léxico con transcripción homófona y registra la secuencia relativa de altura.",
+      "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Los controles TTS y requisitos de grabación están declarados; los archivos aún no existen.",
+      "note": "Draft: los 12 clips no se han generado ni grabado; escucha y puntuación siguen bloqueadas hasta que existan y se verifiquen los medios.",
+      "coverTone": "pattern",
+      "introducedObjectiveIds": [
+        "obj.phrase.f10.1.hanaga.listening-comprehension"
+      ],
+      "items": [
+        "phrase.f10.1.hanaga",
+        "word.f10.model.hashi-bridge",
+        "word.f10.model.hashi-chopsticks"
+      ],
+      "tasks": [
+        {
+          "id": "independent.short-answer.f10.1.hanaga.first-contour",
+          "itemId": "phrase.f10.1.hanaga",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.phrase.f10.1.hanaga.listening-comprehension",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en orden el contorno relativo que oyes usando solo L y H, separados por guiones. L/H indican altura, no fuerza.",
+          "acceptedAnswers": [
+            "L-H-H"
+          ],
+          "audioRef": "audio.f10.1.take-a"
+        },
+        {
+          "id": "independent.short-answer.f10.1.hanaga.second-contour",
+          "itemId": "phrase.f10.1.hanaga",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.phrase.f10.1.hanaga.listening-comprehension",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Escribe en orden el contorno relativo que oyes usando solo L y H, separados por guiones. L/H indican altura, no fuerza.",
+          "acceptedAnswers": [
+            "L-H-L"
+          ],
+          "audioRef": "audio.f10.1.take-d"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "batch.f10.f10-2",
+      "reference": "F.10.2",
+      "unitId": "ud.fund.prosody-f10-2",
+      "title": "Núcleo de acento y caída tonal",
+      "description": "Localiza la mora del núcleo y la caída posterior en dos palabras de referencia.",
+      "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Los controles TTS y requisitos de grabación están declarados; los archivos aún no existen.",
+      "note": "Draft: los 12 clips no se han generado ni grabado; escucha y puntuación siguen bloqueadas hasta que existan y se verifiquen los medios.",
+      "coverTone": "pattern",
+      "introducedObjectiveIds": [
+        "obj.phrase.f10.2.accent-list.listening-comprehension"
+      ],
+      "items": [
+        "phrase.f10.2.accent-list",
+        "word.f10.model.mizuumi",
+        "word.f10.model.natsuyasumi"
+      ],
+      "tasks": [
+        {
+          "id": "independent.short-answer.f10.2.first-nucleus",
+          "itemId": "phrase.f10.2.accent-list",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.phrase.f10.2.accent-list.listening-comprehension",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "En la primera palabra de la lista, escribe el ordinal de la mora que lleva el núcleo de acento.",
+          "acceptedAnswers": [
+            "segunda mora"
+          ],
+          "audioRef": "audio.f10.2.take-a"
+        },
+        {
+          "id": "independent.short-answer.f10.2.second-nucleus",
+          "itemId": "phrase.f10.2.accent-list",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.phrase.f10.2.accent-list.listening-comprehension",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "En la segunda palabra, la que nombra los palillos, escribe el ordinal de la mora con núcleo de acento.",
+          "acceptedAnswers": [
+            "primera mora"
+          ],
+          "audioRef": "audio.f10.2.take-c"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "batch.f10.f10-3",
+      "reference": "F.10.3",
+      "unitId": "ud.fund.prosody-f10-3",
+      "title": "Consulta de patrón léxico de referencia",
+      "description": "Contrasta la escucha con un patrón léxico de diccionario/audio y anota la referencia verificada.",
+      "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Los controles TTS y requisitos de grabación están declarados; los archivos aún no existen.",
+      "note": "Draft: los 12 clips no se han generado ni grabado; escucha y puntuación siguen bloqueadas hasta que existan y se verifiquen los medios.",
+      "coverTone": "pattern",
+      "introducedObjectiveIds": [
+        "obj.word.f10.3.shinbun.listening-comprehension"
+      ],
+      "items": [
+        "word.f10.3.shinbun",
+        "word.f10.model.anata",
+        "word.f10.model.hashi-chopsticks"
+      ],
+      "tasks": [
+        {
+          "id": "independent.short-answer.f10.3.shinbun-reference-a",
+          "itemId": "word.f10.3.shinbun",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f10.3.shinbun.listening-comprehension",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Después de oír la palabra, anota el contorno L/H que aparece en la referencia de acento consultada. No infieras el patrón de la grafía.",
+          "acceptedAnswers": [
+            "L-H-H-H"
+          ],
+          "audioRef": "audio.f10.3.take-a"
+        },
+        {
+          "id": "independent.short-answer.f10.3.shinbun-reference-b",
+          "itemId": "word.f10.3.shinbun",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.word.f10.3.shinbun.listening-comprehension",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Después de oír la palabra, anota el contorno L/H que aparece en la referencia de acento consultada. No infieras el patrón de la grafía.",
+          "acceptedAnswers": [
+            "L-H-H-H"
+          ],
+          "audioRef": "audio.f10.3.take-c"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "batch.f10.f10-4",
+      "reference": "F.10.4",
+      "unitId": "ud.fund.prosody-f10-4",
+      "title": "Declaración, pregunta y confirmación",
+      "description": "Distingue una pregunta informativa de una confirmación con el mismo guion y contextos explícitos; el control altera solo la subida final.",
+      "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Los controles TTS y requisitos de grabación están declarados; los archivos aún no existen.",
+      "note": "Draft: los 12 clips no se han generado ni grabado; escucha y puntuación siguen bloqueadas hasta que existan y se verifiquen los medios.",
+      "coverTone": "application",
+      "introducedObjectiveIds": [
+        "obj.sentence.f10.4.ikimasuka.listening-comprehension"
+      ],
+      "items": [
+        "sentence.f10.4.ikimasuka",
+        "sentence.f10.model.ikimasu",
+        "sentence.f10.model.soudesuka"
+      ],
+      "tasks": [
+        {
+          "id": "independent.short-answer.f10.4.information-question",
+          "itemId": "sentence.f10.4.ikimasuka",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.sentence.f10.4.ikimasuka.listening-comprehension",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "El interlocutor aún no ha dicho si irá. Escucha y escribe qué función cumple la frase en esta escena.",
+          "acceptedAnswers": [
+            "pregunta"
+          ],
+          "audioRef": "audio.f10.4.take-a"
+        },
+        {
+          "id": "independent.short-answer.f10.4.confirmation",
+          "itemId": "sentence.f10.4.ikimasuka",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.sentence.f10.4.ikimasuka.listening-comprehension",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Acabas de oír un plan y repites la frase para comprobar que lo entendiste. Escucha y escribe qué función cumple aquí.",
+          "acceptedAnswers": [
+            "confirmación"
+          ],
+          "audioRef": "audio.f10.4.take-d"
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "batch.f10.f10-5",
+      "reference": "F.10.5",
+      "unitId": "ud.fund.prosody-f10-5",
+      "title": "Matiz pragmático en contexto",
+      "description": "Practica una propuesta en el contexto concreto de un grupo listo para salir y una lectura escéptica específica; no convierte una curva en clave pragmática universal.",
+      "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Los controles TTS y requisitos de grabación están declarados; los archivos aún no existen.",
+      "note": "Draft: los 12 clips no se han generado ni grabado; escucha y puntuación siguen bloqueadas hasta que existan y se verifiquen los medios.",
+      "coverTone": "application",
+      "introducedObjectiveIds": [
+        "obj.dialogue.f10.5.pragmatic-pair.listening-comprehension"
+      ],
+      "items": [
+        "dialogue.f10.5.pragmatic-pair",
+        "sentence.f10.model.taberu",
+        "sentence.f10.model.suggestion"
+      ],
+      "tasks": [
+        {
+          "id": "independent.short-answer.f10.5.suggestion",
+          "itemId": "dialogue.f10.5.pragmatic-pair",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.dialogue.f10.5.pragmatic-pair.listening-comprehension",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "El grupo ya terminó de prepararse para salir. Escucha y escribe qué acción propone la segunda intervención en esta escena.",
+          "acceptedAnswers": [
+            "propone salir juntos",
+            "sugiere ir juntos"
+          ],
+          "audioRef": "audio.f10.5.take-a"
+        },
+        {
+          "id": "independent.short-answer.f10.5.doubt",
+          "itemId": "dialogue.f10.5.pragmatic-pair",
+          "kind": "open-response",
+          "mode": "independent",
+          "objectiveId": "obj.dialogue.f10.5.pragmatic-pair.listening-comprehension",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "Describe qué matiz puede aportar la entonación en esta situación y qué límite tiene esa interpretación.",
+          "audioRef": "audio.f10.5.take-b",
+          "stimulus": "En esta escena, alguien acaba de afirmar que tú serás quien vaya; escucha cómo responde la otra persona.",
+          "rubricRef": "rubric.listening-contextual-prosody.v1",
+          "modelAnswer": "En este contexto concreto, una subida lenta y gradual de la mora final puede sonar escéptica. Eso no permite concluir que toda subida exprese duda, sorpresa o cortesía: la interpretación depende de la frase y la situación.",
+          "selfCheckCriteria": [
+            "Relacioné la realización de este diálogo con el contexto explícito.",
+            "Describí la subida lenta y gradual como un matiz posible de esta toma, no como significado fijo.",
+            "Evité generalizar duda, sorpresa o cortesía a cualquier entonación ascendente."
+          ]
+        }
+      ],
+      "status": "draft"
+    },
+    {
+      "id": "batch.f10.f10-6",
+      "reference": "F.10.6",
+      "unitId": "ud.fund.prosody-f10-6",
+      "title": "Fraseo, pausas y altura en habla continua",
+      "description": "Localiza pausas después del tema y compara la subida final en dos grabaciones humanas con el mismo texto y movimientos distintos.",
+      "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Los controles TTS y requisitos de grabación están declarados; los archivos aún no existen.",
+      "note": "Draft: los 12 clips no se han generado ni grabado; escucha y puntuación siguen bloqueadas hasta que existan y se verifiquen los medios.",
+      "coverTone": "mixed",
+      "introducedObjectiveIds": [
+        "obj.dialogue.f10.6.continuous-questions.listening-comprehension"
+      ],
+      "items": [
+        "dialogue.f10.6.continuous-questions",
+        "sentence.f10.model.pause",
+        "word.f10.model.anata"
+      ],
+      "tasks": [
+        {
+          "id": "independent.short-answer.f10.6.first-phrase",
+          "itemId": "dialogue.f10.6.continuous-questions",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.dialogue.f10.6.continuous-questions.listening-comprehension",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "En la primera pregunta, describe dónde percibes el límite de frase y qué movimiento oyes en su mora final.",
+          "acceptedAnswers": [
+            "pausa después del tema y subida final"
+          ],
+          "audioRef": "audio.f10.6.take-a"
+        },
+        {
+          "id": "independent.short-answer.f10.6.second-phrase",
+          "itemId": "dialogue.f10.6.continuous-questions",
+          "kind": "short-answer",
+          "mode": "independent",
+          "objectiveId": "obj.dialogue.f10.6.continuous-questions.listening-comprehension",
+          "responseSpec": {
+            "language": "es",
+            "system": "free-text",
+            "input": "keyboard"
+          },
+          "prompt": "En la segunda pregunta, describe dónde percibes el límite de frase y qué movimiento oyes en su mora final.",
+          "acceptedAnswers": [
+            "pausa después del tema y subida final"
+          ],
+          "audioRef": "audio.f10.6.take-c"
+        }
+      ],
+      "status": "draft"
+    }
+  ],
+  "units": [
+    {
+      "id": "ud.fund.prosody-f10-1",
+      "title": "Altura alta/baja dentro de la palabra",
+      "description": "Oye un contraste léxico con transcripción homófona y registra la secuencia relativa de altura.",
+      "coverTone": "pattern",
+      "status": "draft",
+      "editorialIds": [
+        "F.10.1"
+      ],
+      "parts": [
+        {
+          "id": "part.f10.1",
+          "editorialId": "F.10.1",
+          "sourceHref": "temario-01-fundamentos.md#F-10",
+          "scope": "Percibe un contraste de altura relativo en palabra con contorno léxico documentado; no se evalúa producción oral.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.f10.f10-1"
+          ]
+        }
+      ],
+      "lessons": [
+        "batch.f10.f10-1"
+      ],
+      "objectiveIds": [
+        "obj.phrase.f10.1.hanaga.listening-comprehension"
+      ],
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "Se observa un estímulo auditivo; la lectura no es evidencia de este objetivo."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "Dos audioRefs con parámetros de producción declarados; todavía no existe archivo reproducible, así que la escucha evaluada permanece bloqueada."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "El teclado es canal de respuesta libre en español; no se puntúa habilidad de teclado."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manuscrito."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta escrita en español registra escucha, no producción japonesa escrita."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Habla/articulación es práctica opcional separada, sin scoring ficticio y sin gate N5."
+        }
+      ],
+      "cover": {
+        "status": "pending-selection",
+        "unique": true,
+        "note": "Portada propia pendiente de selección editorial; no se asigna relleno ni se comparte una cubierta."
+      },
+      "review": {
+        "status": "draft",
+        "note": "F.10.1 queda parcial hasta disponer de clips con los dos contornos verificados. Audio, pronunciación, revisión humana y derechos de medios pendientes."
+      }
+    },
+    {
+      "id": "ud.fund.prosody-f10-2",
+      "title": "Núcleo de acento y caída tonal",
+      "description": "Localiza la mora del núcleo y la caída posterior en dos palabras de referencia.",
+      "coverTone": "pattern",
+      "status": "draft",
+      "editorialIds": [
+        "F.10.2"
+      ],
+      "parts": [
+        {
+          "id": "part.f10.2",
+          "editorialId": "F.10.2",
+          "sourceHref": "temario-01-fundamentos.md#F-10",
+          "scope": "Reconoce posición del núcleo/caída en palabras concretas con fuente léxica; los demás patrones permanecen graduales.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.f10.f10-2"
+          ]
+        }
+      ],
+      "lessons": [
+        "batch.f10.f10-2"
+      ],
+      "objectiveIds": [
+        "obj.phrase.f10.2.accent-list.listening-comprehension"
+      ],
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "Se observa un estímulo auditivo; la lectura no es evidencia de este objetivo."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "Dos audioRefs con parámetros de producción declarados; todavía no existe archivo reproducible, así que la escucha evaluada permanece bloqueada."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "El teclado es canal de respuesta libre en español; no se puntúa habilidad de teclado."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manuscrito."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta escrita en español registra escucha, no producción japonesa escrita."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Habla/articulación es práctica opcional separada, sin scoring ficticio y sin gate N5."
+        }
+      ],
+      "cover": {
+        "status": "pending-selection",
+        "unique": true,
+        "note": "Portada propia pendiente de selección editorial; no se asigna relleno ni se comparte una cubierta."
+      },
+      "review": {
+        "status": "draft",
+        "note": "No declarar una regla de acento desde kana ni elevar una lista de patrones a gate N5. Audio, pronunciación, revisión humana y derechos de medios pendientes."
+      }
+    },
+    {
+      "id": "ud.fund.prosody-f10-3",
+      "title": "Consulta de patrón léxico de referencia",
+      "description": "Contrasta la escucha con un patrón léxico de diccionario/audio y anota la referencia verificada.",
+      "coverTone": "pattern",
+      "status": "draft",
+      "editorialIds": [
+        "F.10.3"
+      ],
+      "parts": [
+        {
+          "id": "part.f10.3",
+          "editorialId": "F.10.3",
+          "sourceHref": "temario-01-fundamentos.md#F-10",
+          "scope": "Consulta una entrada de referencia concreta y registra su contorno auditivo; no se exige conocer todos los patrones del vocabulario.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.f10.f10-3"
+          ]
+        }
+      ],
+      "lessons": [
+        "batch.f10.f10-3"
+      ],
+      "objectiveIds": [
+        "obj.word.f10.3.shinbun.listening-comprehension"
+      ],
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "Se observa un estímulo auditivo; la lectura no es evidencia de este objetivo."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "Dos audioRefs con parámetros de producción declarados; todavía no existe archivo reproducible, así que la escucha evaluada permanece bloqueada."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "El teclado es canal de respuesta libre en español; no se puntúa habilidad de teclado."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manuscrito."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta escrita en español registra escucha, no producción japonesa escrita."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Habla/articulación es práctica opcional separada, sin scoring ficticio y sin gate N5."
+        }
+      ],
+      "cover": {
+        "status": "pending-selection",
+        "unique": true,
+        "note": "Portada propia pendiente de selección editorial; no se asigna relleno ni se comparte una cubierta."
+      },
+      "review": {
+        "status": "draft",
+        "note": "Los patrones son apoyo léxico y no prerrequisito general N5. Clips aún planned. Audio, pronunciación, revisión humana y derechos de medios pendientes."
+      }
+    },
+    {
+      "id": "ud.fund.prosody-f10-4",
+      "title": "Declaración, pregunta y confirmación",
+      "description": "Interpreta una frase breve según la subida final y el contexto, sin depender solo de la partícula.",
+      "coverTone": "application",
+      "status": "draft",
+      "editorialIds": [
+        "F.10.4"
+      ],
+      "parts": [
+        {
+          "id": "part.f10.4",
+          "editorialId": "F.10.4",
+          "sourceHref": "temario-01-fundamentos.md#F-10",
+          "scope": "Comprensión receptiva de pregunta informativa con subida terminal frente a confirmación sin subida, en dos contextos explícitos; no se extrapola el significado a otras frases.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.f10.f10-4"
+          ]
+        }
+      ],
+      "lessons": [
+        "batch.f10.f10-4"
+      ],
+      "objectiveIds": [
+        "obj.sentence.f10.4.ikimasuka.listening-comprehension"
+      ],
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "Se observa un estímulo auditivo; la lectura no es evidencia de este objetivo."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "Dos audioRefs con parámetros de producción declarados; todavía no existe archivo reproducible, así que la escucha evaluada permanece bloqueada."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "El teclado es canal de respuesta libre en español; no se puntúa habilidad de teclado."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manuscrito."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta escrita en español registra escucha, no producción japonesa escrita."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Habla/articulación es práctica opcional separada, sin scoring ficticio y sin gate N5."
+        }
+      ],
+      "cover": {
+        "status": "pending-selection",
+        "unique": true,
+        "note": "Portada propia pendiente de selección editorial; no se asigna relleno ni se comparte una cubierta."
+      },
+      "review": {
+        "status": "draft",
+        "note": "Parcial hasta generar y verificar los dos clips; patrones y contextos de la clave están ligados a TUFS 1.9.1/1.9.2."
+      }
+    },
+    {
+      "id": "ud.fund.prosody-f10-5",
+      "title": "Matiz pragmático en contexto",
+      "description": "Interpreta propuestas y duda en un guion breve; sorpresa y cortesía se enseñan como objetivos contextuales pendientes de muestras adecuadas.",
+      "coverTone": "application",
+      "status": "draft",
+      "editorialIds": [
+        "F.10.5"
+      ],
+      "parts": [
+        {
+          "id": "part.f10.5",
+          "editorialId": "F.10.5",
+          "sourceHref": "temario-01-fundamentos.md#F-10",
+          "scope": "Reconoce una propuesta en el contexto de grupo listo para salir y reflexiona en práctica abierta sobre un ejemplo escéptico específico; sorpresa/cortesía y claves pragmáticas generales no se enseñan ni puntúan.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.f10.f10-5"
+          ]
+        }
+      ],
+      "lessons": [
+        "batch.f10.f10-5"
+      ],
+      "objectiveIds": [
+        "obj.dialogue.f10.5.pragmatic-pair.listening-comprehension"
+      ],
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "Se observa un estímulo auditivo; la lectura no es evidencia de este objetivo."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "Dos audioRefs con parámetros de producción declarados; todavía no existe archivo reproducible, así que la escucha evaluada permanece bloqueada."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "El teclado es canal de respuesta libre en español; no se puntúa habilidad de teclado."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manuscrito."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta escrita en español registra escucha, no producción japonesa escrita."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Habla/articulación es práctica opcional separada, sin scoring ficticio y sin gate N5."
+        }
+      ],
+      "cover": {
+        "status": "pending-selection",
+        "unique": true,
+        "note": "Portada propia pendiente de selección editorial; no se asigna relleno ni se comparte una cubierta."
+      },
+      "review": {
+        "status": "draft",
+        "note": "F.10.5 es parcial: el segundo ejercicio es abierto y sin nota; las grabaciones humanas contextualizadas y la revisión prosódica siguen pendientes."
+      }
+    },
+    {
+      "id": "ud.fund.prosody-f10-6",
+      "title": "Fraseo, pausas y altura en habla continua",
+      "description": "Sigue dos límites de frase y la subida interrogativa en una secuencia continua, respondiendo por escrito.",
+      "coverTone": "mixed",
+      "status": "draft",
+      "editorialIds": [
+        "F.10.6"
+      ],
+      "parts": [
+        {
+          "id": "part.f10.6",
+          "editorialId": "F.10.6",
+          "sourceHref": "temario-01-fundamentos.md#F-10",
+          "scope": "Recepción de pausas después del tópico y comparación de subida final con dos grabaciones distintas; no se evalúa habla ni se atribuye una pausa a controles TTS.",
+          "status": "partial",
+          "lessonIds": [
+            "batch.f10.f10-6"
+          ]
+        }
+      ],
+      "lessons": [
+        "batch.f10.f10-6"
+      ],
+      "objectiveIds": [
+        "obj.dialogue.f10.6.continuous-questions.listening-comprehension"
+      ],
+      "requirements": [
+        {
+          "modality": "reading",
+          "status": "not-applicable",
+          "basis": "Se observa un estímulo auditivo; la lectura no es evidencia de este objetivo."
+        },
+        {
+          "modality": "listening",
+          "status": "proposed",
+          "basis": "Dos audioRefs con parámetros de producción declarados; todavía no existe archivo reproducible, así que la escucha evaluada permanece bloqueada."
+        },
+        {
+          "modality": "keyboard",
+          "status": "not-applicable",
+          "basis": "El teclado es canal de respuesta libre en español; no se puntúa habilidad de teclado."
+        },
+        {
+          "modality": "handwriting",
+          "status": "not-applicable",
+          "basis": "No se solicita trazo manuscrito."
+        },
+        {
+          "modality": "written-production",
+          "status": "not-applicable",
+          "basis": "La respuesta escrita en español registra escucha, no producción japonesa escrita."
+        },
+        {
+          "modality": "speaking",
+          "status": "proposed",
+          "basis": "Habla/articulación es práctica opcional separada, sin scoring ficticio y sin gate N5."
+        }
+      ],
+      "cover": {
+        "status": "pending-selection",
+        "unique": true,
+        "note": "Portada propia pendiente de selección editorial; no se asigna relleno ni se comparte una cubierta."
+      },
+      "review": {
+        "status": "draft",
+        "note": "La habilidad sigue parcial hasta que existan dos grabaciones humanas que realicen los límites y contornos especificados."
+      }
+    }
+  ],
+  "learningPathLessonIds": [
+    "batch.f10.f10-1",
+    "batch.f10.f10-2",
+    "batch.f10.f10-3",
+    "batch.f10.f10-4",
+    "batch.f10.f10-5",
+    "batch.f10.f10-6"
+  ],
+  "teachingPlans": [
+    {
+      "lessonId": "batch.f10.f10-1",
+      "steps": [
+        {
+          "id": "f10-1.guided-models",
+          "kind": "model",
+          "title": "Altura alta/baja dentro de la palabra",
+          "paragraphs": [
+            "El descriptor mide cambios de altura relativa dentro de la palabra, no una sílaba más fuerte ni una regla trasladada del español.",
+            "Modelo guiado de TUFS: en el japonés estándar descrito por la fuente, はし con sentido de puente va baja-alta y はし con sentido de palillos va alta-baja. La misma secuencia kana no permite adivinar cuál contorno se oyó.",
+            "La respuesta auditiva describe solo el contraste que la fuente documenta: 鼻が L-H-H frente a 花が L-H-L. Cada take tiene un vector de altura controlado por mora; TTS ilustra el patrón y no certifica una realización humana."
+          ],
+          "itemIds": [
+            "phrase.f10.1.hanaga",
+            "word.f10.model.hashi-bridge",
+            "word.f10.model.hashi-chopsticks"
+          ],
+          "introducedObjectiveIds": [
+            "obj.phrase.f10.1.hanaga.listening-comprehension"
+          ],
+          "examples": [
+            {
+              "id": "example.f10.1.bridge-model",
+              "itemId": "word.f10.model.hashi-bridge",
+              "context": "Modelo fuente: primera mora baja y segunda alta (L-H) para 橋. Esta es altura relativa, no intensidad.",
+              "note": "Contorno parafraseado desde source.coelang.f10-accent; no se incluye audio ni diagrama de TUFS."
+            },
+            {
+              "id": "example.f10.1.chopsticks-model",
+              "itemId": "word.f10.model.hashi-chopsticks",
+              "context": "Modelo fuente: primera mora alta y segunda baja (H-L) para 箸.",
+              "note": "Contorno parafraseado desde source.coelang.f10-accent; revisar japonés antes de publicar."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f10-accent"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+      }
+    },
+    {
+      "lessonId": "batch.f10.f10-2",
+      "steps": [
+        {
+          "id": "f10-2.guided-models",
+          "kind": "model",
+          "title": "Núcleo de acento y caída tonal",
+          "paragraphs": [
+            "Cada palabra puede tener un patrón léxico propio. El núcleo es el punto tras el cual cae la altura; no significa que esa mora deba decirse con más fuerza.",
+            "Modelos consultados en TUFS: みずうみ lleva el núcleo en う y なつやすみ en や. Se identifica la posición respecto a las moras; no se copia la respuesta desde la escritura.",
+            "La primera pista conserva あなた L-H-L y la segunda cambia はし según el sentido de “puente” (L-H) o “palillos” (H-L). Estos dos objetivos concretos no se convierten en prerrequisito general de vocabulario ni de N5."
+          ],
+          "itemIds": [
+            "phrase.f10.2.accent-list",
+            "word.f10.model.mizuumi",
+            "word.f10.model.natsuyasumi"
+          ],
+          "introducedObjectiveIds": [
+            "obj.phrase.f10.2.accent-list.listening-comprehension"
+          ],
+          "examples": [
+            {
+              "id": "example.f10.2.mizuumi-nucleus",
+              "itemId": "word.f10.model.mizuumi",
+              "context": "La página de acento sitúa el núcleo en う; la caída se reconoce después de ese punto conforme a la definición de la misma fuente.",
+              "note": "Fuente: source.coelang.f10-accent. La posición es léxica; no inferirla de kana."
+            },
+            {
+              "id": "example.f10.2.natsuyasumi-nucleus",
+              "itemId": "word.f10.model.natsuyasumi",
+              "context": "La página de acento sitúa el núcleo en や; contar moras ayuda a describir dónde ocurre la caída.",
+              "note": "Fuente: source.coelang.f10-accent. No se traslada el patrón a otra palabra."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f10-accent"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+      }
+    },
+    {
+      "lessonId": "batch.f10.f10-3",
+      "steps": [
+        {
+          "id": "f10-3.guided-models",
+          "kind": "model",
+          "title": "Consulta de patrón léxico de referencia",
+          "paragraphs": [
+            "El acento es información léxica: se consulta en una fuente de acento o audio de referencia antes de fijar cómo se oye una palabra. La lectura en kana no basta.",
+            "Modelo de consulta: la ficha de TUFS da para しんぶん cuatro moras con altura baja-alta-alta-alta. La misma página advierte no reagruparlo como dos palabras shin + bun.",
+            "La respuesta correcta para esta palabra concreta es L-H-H-H en cuatro moras. Los dos clips conservan el patrón y usan las voces catalogadas 13 y 2 para ofrecer tomas acústicamente distintas; no se afirma que el audio TTS sea una pronunciación revisada."
+          ],
+          "itemIds": [
+            "word.f10.3.shinbun",
+            "word.f10.model.anata",
+            "word.f10.model.hashi-chopsticks"
+          ],
+          "introducedObjectiveIds": [
+            "obj.word.f10.3.shinbun.listening-comprehension"
+          ],
+          "examples": [
+            {
+              "id": "example.f10.3.lookup-shinbun",
+              "itemId": "word.f10.model.hashi-chopsticks",
+              "context": "Compara una entrada de acento consultada con lo que oyes; la forma はし no expresa el patrón por escrito.",
+              "note": "Modelo de método de consulta; el audio de esta palabra no forma parte de la recuperación F.10.3."
+            },
+            {
+              "id": "example.f10.3.lookup-anata",
+              "itemId": "word.f10.model.anata",
+              "context": "Usa la fuente para ubicar el núcleo de あなた y conserva la caída al describir el patrón.",
+              "note": "Fuente: source.coelang.f10-accent-intonation; ejemplo textual, no una nueva grabación."
+            },
+            {
+              "id": "example.f10.3.shinbun-contour",
+              "itemId": "word.f10.3.shinbun",
+              "context": "Modelo guiado de consulta: la referencia TUFS describe しんぶん como L-H-H-H en cuatro moras.",
+              "note": "Patrón parafraseado desde source.coelang.f10-moras-accent; no se reutiliza su archivo de audio."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f10-moras-accent",
+        "source.coelang.f10-accent-intonation",
+        "source.coelang.f10-accent"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+      }
+    },
+    {
+      "lessonId": "batch.f10.f10-4",
+      "steps": [
+        {
+          "id": "f10-4.guided-models",
+          "kind": "model",
+          "title": "Declaración, pregunta y confirmación",
+          "paragraphs": [
+            "Acento de palabra e entonación de oración son dimensiones separadas: la pregunta puede elevar la última mora sin rehacer el patrón léxico anterior.",
+            "La figura de práctica de TUFS para 行きますか representa el contorno base de cinco moras L-L-H-H-L; la pregunta eleva solo la mora final (terminalRise), mientras la verificación conserva la base sin subida.",
+            "Las dos escenas acotan el significado: una persona que aún no conoce el plan pregunta; otra repite un plan recién oído para confirmarlo. Así la clave “pregunta / confirmación” depende del patrón controlado y del contexto explícito, no del signo ni de una regla pragmática universal."
+          ],
+          "itemIds": [
+            "sentence.f10.4.ikimasuka",
+            "sentence.f10.model.ikimasu",
+            "sentence.f10.model.soudesuka"
+          ],
+          "introducedObjectiveIds": [
+            "obj.sentence.f10.4.ikimasuka.listening-comprehension"
+          ],
+          "examples": [
+            {
+              "id": "example.f10.4.question-rise",
+              "itemId": "sentence.f10.4.ikimasuka",
+              "context": "Toma TTS ilustrativa: base L-L-H-H-L y subida terminal solo en か; en la escena el hablante aún no sabe si la otra persona irá.",
+              "note": "Fuente TUFS: source.coelang.f10-intonation y source.coelang.f10-intonation-practice. No es evaluación de naturalidad humana."
+            },
+            {
+              "id": "example.f10.4.confirmation-no-rise",
+              "itemId": "sentence.f10.4.ikimasuka",
+              "context": "Toma TTS ilustrativa: el mismo contorno léxico base sin subida terminal; el hablante repite un plan recién oído para confirmar.",
+              "note": "La fuente distingue esta función por contexto; no se infiere de la transcripción sola."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f10-intonation",
+        "source.coelang.f10-intonation-practice",
+        "source.coelang.f10-accent-intonation"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+      }
+    },
+    {
+      "lessonId": "batch.f10.f10-5",
+      "steps": [
+        {
+          "id": "f10-5.guided-models",
+          "kind": "model",
+          "title": "Matiz pragmático en contexto",
+          "paragraphs": [
+            "La sugerencia se practica en el contexto concreto que TUFS da para そろそろ行きますか: todo el grupo ya está reunido y listo para salir.",
+            "TUFS describe que una subida lenta y gradual al final de あなた？ puede sonar escéptica en el ejemplo específico explicado. Esa observación no establece una clave general para sorpresa, duda o cortesía.",
+            "La primera respuesta conserva una clave breve porque el contexto fija la acción propuesta. La segunda es abierta: se envía sin nota y después muestra un modelo y criterios de autoevaluación que no registran acierto."
+          ],
+          "itemIds": [
+            "dialogue.f10.5.pragmatic-pair",
+            "sentence.f10.model.taberu",
+            "sentence.f10.model.suggestion"
+          ],
+          "introducedObjectiveIds": [
+            "obj.dialogue.f10.5.pragmatic-pair.listening-comprehension"
+          ],
+          "examples": [
+            {
+              "id": "example.f10.5.contextual-suggestion",
+              "itemId": "dialogue.f10.5.pragmatic-pair",
+              "context": "Grupo reunido y preparado; la frase de salida funciona como propuesta en ese contexto concreto.",
+              "note": "Paráfrasis de source.coelang.f10-intonation. El archivo final requiere grabación humana contextual; no se afirma naturalidad antes de revisar."
+            },
+            {
+              "id": "example.f10.5.contextual-skepticism",
+              "itemId": "dialogue.f10.5.pragmatic-pair",
+              "context": "Una afirmación previa sobre quién irá recibe una respuesta con subida final lenta en un contexto delimitado.",
+              "note": "Paráfrasis de source.coelang.f10-accent-intonation; la toma no crea una regla universal de duda."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f10-intonation",
+        "source.coelang.f10-accent-intonation"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+      }
+    },
+    {
+      "lessonId": "batch.f10.f10-6",
+      "steps": [
+        {
+          "id": "f10-6.guided-models",
+          "kind": "model",
+          "title": "Fraseo, pausas y altura en habla continua",
+          "paragraphs": [
+            "En habla conectada se sigue un grupo de sentido por las pausas que realmente se oyen, no por una coma que se muestre al responder.",
+            "Modelo de altura: TUFS muestra que una pregunta puede elevar la última mora y mantener el patrón de acento de la palabra. Ese principio no autoriza a inventar el contorno de cada palabra del guion nuevo.",
+            "Dos grabaciones humanas separadas muestran los mismos límites de frase, pero alternan en cuál pregunta sube la mora final. La pausa requiere una realización oral; ttsControl solo declara altura por mora y subida terminal, por lo que no se atribuye a TTS una pausa no controlada.",
+            "La respuesta escrita describe un hecho acústico del clip. Producción de fraseo, pausas espontáneas y habla quedan fuera y son opcionales, sin scoring ni puerta N5."
+          ],
+          "itemIds": [
+            "dialogue.f10.6.continuous-questions",
+            "sentence.f10.model.pause",
+            "word.f10.model.anata"
+          ],
+          "introducedObjectiveIds": [
+            "obj.dialogue.f10.6.continuous-questions.listening-comprehension"
+          ],
+          "examples": [
+            {
+              "id": "example.f10.6.first-rise",
+              "itemId": "dialogue.f10.6.continuous-questions",
+              "context": "En la primera toma, la pausa sigue a cada tópico y sube la última mora de la primera pregunta.",
+              "note": "Requisito de grabación humana; alcance de F.10.6 parcial."
+            },
+            {
+              "id": "example.f10.6.second-rise",
+              "itemId": "dialogue.f10.6.continuous-questions",
+              "context": "En la segunda toma se conservan las pausas y la subida cambia a la segunda pregunta.",
+              "note": "Requisito de grabación humana; la imitación oral queda como práctica opcional separada."
+            }
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "source.coelang.f10-accent-intonation"
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+      }
+    }
+  ]
+}

@@ -1,4 +1,5 @@
 #!/usr/bin/env node
+import { applyTtsControl } from './generate-audio.mjs';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { spawn } from 'node:child_process';
@@ -136,7 +137,7 @@ try {
       const speakerId = Number(url.searchParams.get('speaker'));
       const text = url.searchParams.get('text');
       response.setHeader('content-type', 'application/json');
-      response.end(JSON.stringify({ text, speaker: speakerId, speedScale: 1, pitchScale: 0, intonationScale: 1, volumeScale: 1, prePhonemeLength: 0.1, postPhonemeLength: 0.1, outputSamplingRate: 24000, outputStereo: false, kana: text }));
+      response.end(JSON.stringify({ text, speaker: speakerId, speedScale: 1, pitchScale: 0, intonationScale: 1, volumeScale: 1, prePhonemeLength: 0.1, postPhonemeLength: 0.1, outputSamplingRate: 24000, outputStereo: false, kana: text, accent_phrases:[{moras:[{vowel:'a',pitch:5,vowel_length:0.1},{vowel:'a',pitch:5.2,vowel_length:0.2}],is_interrogative:false}] }));
       return;
     }
     if (url.pathname === '/synthesis') {
@@ -245,7 +246,35 @@ try {
   assert(recordingMedia.itemIds.includes(recordingOwner),'El recurso mantiene la asociación al objetivo de contraste, además de su transcripción canónica.');
   const recordingCheck=await run(['--check','--id',recordingId],url);
   assert.equal(recordingCheck.status,0,recordingCheck.stderr||recordingCheck.stdout);
-  console.log(`Selección de audio: 2 IDs exactos deduplicados; voces explícita/fallback ${expectedFallbackSpeaker}; intersección level/domain/id procesa solo N4; N3/JSON/hash fuera del lote intactos; --check focal/global de solo lectura; negativos de nivel, dominio inexistente y selecciones vacías sin red/escritura.`);
+  const control={moraPitchContour:['L','H'],terminalRise:true};
+  const query={accent_phrases:[{moras:[{pitch:5,vowel_length:0.1},{pitch:5.2,vowel_length:0.2},{pitch:0,vowel_length:0.3}],is_interrogative:false}]};
+  applyTtsControl(query,{moraPitchContour:['L','H','L'],terminalRise:true});
+  assert(query.accent_phrases[0].moras[0].pitch<query.accent_phrases[0].moras[1].pitch);
+  assert.equal(query.accent_phrases[0].moras[2].pitch,0,'No se inventa tono en un segmento sordo.');
+  assert.deepEqual(query.accent_phrases[0].moras.map(mora=>mora.vowel_length),[0.1,0.2,0.3]);
+  assert.throws(()=>applyTtsControl(query,{moraPitchContour:['H']}),/labels for/u);
+  const controlledId='audio.fixture.pitch-controlled';
+  const referencePath=path.join(temp,'src/content/audio-references/recording.json');
+  const referenceTable=JSON.parse(await readFile(referencePath,'utf8'));
+  const controlledEntry={audioRef:controlledId,itemId:recordingItem,transcript,productionMethod:'voicevox',plannedVoiceId:'2',ttsControl:control};
+  referenceTable.entries.push(controlledEntry);await writeFile(referencePath,JSON.stringify(referenceTable));
+  const controlled=await run(['--id',controlledId],url);
+  assert.equal(controlled.status,0,controlled.stderr||controlled.stdout);
+  const actualQuery=synthesisRequests.at(-1).query;
+  assert(actualQuery.accent_phrases[0].moras[0].pitch<actualQuery.accent_phrases[0].moras[1].pitch,'La consulta enviada al motor aplica el contorno.');
+  assert.equal(actualQuery.accent_phrases.at(-1).is_interrogative,true);
+  const controlledMedia=JSON.parse(await readFile(catalogPath,'utf8')).resources.find(resource=>resource.id===controlledId);
+  assert.deepEqual(controlledMedia.production.ttsControl,control);
+  controlledEntry.ttsControl={moraPitchContour:['H']};await writeFile(referencePath,JSON.stringify(referenceTable));
+  const beforeInvalidContour=synthesisRequests.length;
+  const staleControl=await run(['--check','--id',controlledId],url);
+  assert.notEqual(staleControl.status,0,'Cambiar el contorno invalida un recurso sintetizado anterior.');
+  assert.match(staleControl.stderr,/controles TTS obsoletos/u);
+  const invalidContour=await run(['--id',controlledId],url);
+  assert.notEqual(invalidContour.status,0,'El contorno debe coincidir con las moras reales del motor.');
+  assert.match(invalidContour.stderr,/labels for/u);
+  assert.equal(synthesisRequests.length,beforeInvalidContour,'El contorno inválido no llega a síntesis.');
+  console.log(`Selección de audio: 2 IDs exactos deduplicados; voces explícita/fallback ${expectedFallbackSpeaker}; intersección level/domain/id procesa solo N4; N3/JSON/hash fuera del lote intactos; --check focal/global de solo lectura; negativos de nivel, dominio inexistente y selecciones vacías sin red/escritura; grabación humana sin síntesis y contornos TTS aplicados/invalidación/moras verificadas.`);
 } finally {
   if (server) await new Promise(resolve => server.close(resolve));
   await rm(temp, { recursive: true, force: true });

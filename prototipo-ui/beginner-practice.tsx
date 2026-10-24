@@ -1,4 +1,4 @@
-import { responseInstruction } from '../src/course/response-contract';
+import { responseFormatLabel, responseInstruction } from '../src/course/response-contract';
 import { useEffect, useLayoutEffect, useRef, useState, type Dispatch, type KeyboardEvent, type SetStateAction } from 'react';
 import { ArrowRight, Check, CircleHelp, Keyboard, RotateCcw, X } from 'lucide-react';
 import { itemFor, items, recordAnswer, type Lesson, type Session, type Task } from './beginner-course';
@@ -53,6 +53,10 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,r
   const listeningReady=!!playback&&!audioFailed&&audioHeard;
   const structuredAnswer=shortAnswer&&objectiveForTask(task).dimension==='written-structure-retrieval';
   const result=session.feedback?feedbackFor(session,item,task):null;
+  const responseFormat=responseFormatLabel(task.responseSpec);
+  const listeningPlayer=listening?(playback
+    ? <ListeningPracticeAudio key={task.id} media={playback.media} url={playback.url} sequence={completeSequence} actionRef={audioAction} onError={()=>setAudioFailed(true)} onEnded={()=>{setAudioHeard(true);setAudioEndCount(count=>count+1);}}/>
+    : <p className="listening-audio-status" role="status">Audio no disponible o pendiente de revisión. Esta pregunta todavía no se puede responder.</p>):null;
   const introducedKanaIds=new Set([...(session.presentations??[]).flatMap(event=>event.objectiveIds),...lesson.introducedObjectiveIds]);
   const supportKana=items.filter(candidate=>candidate.id.startsWith('kana.')&&introducedKanaIds.has(`obj.${candidate.id}.kana-decoding`));
 
@@ -111,12 +115,12 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,r
 
   if(openResponse) return <section className="card practice-card open-response-card" aria-label="Respuesta abierta">
     <div className="card-body">
-      <div className="task-meta"><span><Keyboard size={16}/>Respuesta escrita · japonés</span><span>Por tu cuenta</span></div>
+      <div className="task-meta"><span><Keyboard size={16}/>{listening?'Comprensión auditiva':'Respuesta escrita'} · {responseFormat}</span><span>Por tu cuenta</span></div>
       {session.feedback==='submitted-for-review'?<div className="open-response-status" role="status" aria-live="polite">
         <h2>Respuesta enviada</h2><p>Tu respuesta quedó pendiente de revisión humana. Aún no tiene evaluación.</p>
-        <p className="open-response-submission"><span>Tu respuesta:</span><span lang="ja">{session.answer}</span></p>
+        <p className="open-response-submission"><span>Tu respuesta:</span><span lang={responseLanguageTag(task.responseSpec)}>{session.answer}</span></p>
         <section aria-labelledby="open-response-model-title">
-          <h3 id="open-response-model-title">Respuesta modelo</h3><p lang="ja" className="open-response-model">{task.modelAnswer}</p>
+          <h3 id="open-response-model-title">Respuesta modelo</h3><p lang={responseLanguageTag(task.responseSpec)} className="open-response-model">{task.modelAnswer}</p>
         </section>
         <section aria-labelledby="open-response-self-check-title">
           <h3 id="open-response-self-check-title">Criterios de la rúbrica · {task.rubricRef}</h3>
@@ -125,11 +129,12 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,r
         </section>
         <button ref={continueButton} type="button" className="btn btn-primary" onClick={onAdvance}>{continueLabel} <ArrowRight size={16}/></button>
       </div>:<><div className="practice-prompt open-response-prompt" id="open-response-prompt">
-        <p lang="ja">{task.stimulus}</p><h2>{task.prompt}</h2>
+        <p>{japaneseAwareText(task.stimulus??'')}</p><h2>{task.prompt}</h2>
+        {listeningPlayer}
       </div>
       <form onSubmit={event=>{event.preventDefault();submit(false,true);}} data-task-id={task.id}>
-        <label className="form-label" htmlFor="beginner-open-response">Tu respuesta en japonés</label>
-        <textarea id="beginner-open-response" ref={node=>{field.current=node;}} className="form-control beginner-answer open-response-answer" lang="ja" value={session.answer}
+        <label className="form-label" htmlFor="beginner-open-response">Tu respuesta en {responseFormat}</label>
+        <textarea id="beginner-open-response" ref={node=>{field.current=node;}} className="form-control beginner-answer open-response-answer" lang={responseLanguageTag(task.responseSpec)} value={session.answer} disabled={listening&&!listeningReady}
           aria-describedby={`open-response-prompt open-response-instruction${empty?' open-response-empty':''}`} aria-invalid={empty||undefined}
           autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} rows={5}
           placeholder="Escribe tu respuesta…" onChange={event=>{setEmpty(false);setSession(s=>({...s,answer:event.currentTarget.value,pendingLatin:undefined}));}}
@@ -137,28 +142,26 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,r
           onCompositionEnd={()=>{composing.current=false;imeEnter.current=true;}}
           onKeyDown={handleAnswerKeyDown}
           onKeyUp={event=>{if(event.key==='Enter')imeEnter.current=false;}}/>
-        <p id="open-response-instruction" className="input-instruction">Escribe libremente en japonés. Enter añade una línea. Para enviar, usa el botón o Ctrl+Enter (Windows/Linux) o Cmd+Enter (Mac).</p>
+        <p id="open-response-instruction" className="input-instruction">{listening&&!listeningReady?'Primero reproduce el audio completo. ':''}Escribe libremente en {responseFormat}. Enter añade una línea. Para enviar, usa el botón o Ctrl+Enter (Windows/Linux) o Cmd+Enter (Mac).</p>
         {empty&&<p id="open-response-empty" className="empty-answer" role="status">Escribe una respuesta antes de enviarla.</p>}
-        <div className="practice-actions"><button type="submit" className="btn btn-primary">Enviar para revisión <ArrowRight size={16}/></button></div>
+        <div className="practice-actions"><button type="submit" className="btn btn-primary" disabled={listening&&!listeningReady}>Enviar para revisión <ArrowRight size={16}/></button></div>
       </form></>}
     </div>
   </section>;
 
   return <section className="card practice-card" aria-label={lesson.review?'Actividad de repaso':'Actividad de práctica'}>
     <div className="card-body">
-    <div className="task-meta"><span><Keyboard size={16}/>{listening?'Comprensión auditiva · español':meaning?'Significado · español':shortAnswer?structuredAnswer?'Construcción escrita':'Respuesta breve':mode==='latin'?'Lectura · letras latinas':mode==='katakana'?'Producción por teclado · katakana':'Producción por teclado · hiragana'}</span><span>{task.mode==='guided'?'Con apoyo':task.mode==='review'?'Repaso':'Por tu cuenta'}</span></div>
+    <div className="task-meta"><span><Keyboard size={16}/>{listening?`Comprensión auditiva · ${responseFormat}`:meaning?'Significado · español':shortAnswer?structuredAnswer?'Construcción escrita':'Respuesta breve':mode==='latin'?'Lectura · letras latinas':mode==='katakana'?'Producción por teclado · katakana':'Producción por teclado · hiragana'}</span><span>{task.mode==='guided'?'Con apoyo':task.mode==='review'?'Repaso':'Por tu cuenta'}</span></div>
       {!result?<>
         <div className="practice-prompt" id="practice-prompt">
           <p>{responseInstruction(task)}</p>
-          {listening ? playback
-            ? <ListeningPracticeAudio key={task.id} media={playback.media} url={playback.url} sequence={completeSequence} actionRef={audioAction} onError={()=>setAudioFailed(true)} onEnded={()=>{setAudioHeard(true);setAudioEndCount(count=>count+1);}}/>
-            : <p className="listening-audio-status" role="status">Audio no disponible o pendiente de revisión. Esta pregunta todavía no se puede responder.</p>
+          {listening ? listeningPlayer
             : <h2 lang={writing||shortAnswer?'es':meaning?'ja':'ja'} className={writing||meaning||shortAnswer?'meaning-stimulus':'kana-stimulus'}>{shortAnswer?japaneseAwareText(task.stimulus??item.form):task.stimulus??(writing?item.meaning:item.form)}</h2>}
           {writing&&!task.stimulus&&<span>{item.context}</span>}
         </div>
         {task.mode==='guided'&&<p className="practice-guided"><span>Ejemplo con apoyo: </span><strong lang="ja">{item.form}</strong> → {writing||meaning?item.meaning:item.reading}</p>}
         <form onSubmit={event=>{event.preventDefault();submit();}} data-task-id={task.id}>
-          <label className="form-label" htmlFor="beginner-answer">{listening?'Respuesta en español':writing?`Respuesta en ${mode==='katakana'?'katakana':'hiragana'}`:meaning?'Significado en español':shortAnswer?task.responseSpec.language==='ja'&&task.responseSpec.system==='free-text'?'Respuesta breve en japonés':task.responseSpec.system==='romaji'?'Respuesta breve en letras latinas':task.responseSpec.system==='hiragana'?'Respuesta breve en hiragana':task.responseSpec.system==='katakana'?'Respuesta breve en katakana':'Respuesta breve':'Lectura en letras latinas'}</label>
+          <label className="form-label" htmlFor="beginner-answer">{listening?`Respuesta en ${responseFormat}`:writing?`Respuesta en ${mode==='katakana'?'katakana':'hiragana'}`:meaning?'Significado en español':shortAnswer?task.responseSpec.language==='ja'&&task.responseSpec.system==='free-text'?'Respuesta breve en japonés':task.responseSpec.system==='romaji'?'Respuesta breve en letras latinas':task.responseSpec.system==='hiragana'?'Respuesta breve en hiragana':task.responseSpec.system==='katakana'?'Respuesta breve en katakana':'Respuesta breve':'Lectura en letras latinas'}</label>
           <input id="beginner-answer" ref={node=>{field.current=node;}} type="text" className="form-control beginner-answer" lang={responseLanguageTag(task.responseSpec)} value={session.answer} disabled={listening&&!listeningReady}
             aria-describedby={`practice-prompt input-instruction${empty?' empty-answer':''}`} aria-invalid={empty||undefined}
             autoComplete="off" autoCorrect="off" autoCapitalize="none" spellCheck={false} enterKeyHint="done"
@@ -174,7 +177,7 @@ export default function BeginnerPractice({session,lesson,task:taskInput,access,r
             onCompositionEnd={()=>{composing.current=false;imeEnter.current=true;}}
             onKeyDown={handleAnswerKeyDown}
             onKeyUp={event=>{if(event.key==='Enter')imeEnter.current=false;}}/>
-          <p id="input-instruction" className="input-instruction">{listening?listeningReady?'Responde en español. Puedes reproducir el audio de nuevo.':'Primero reproduce el audio completo; luego podrás responder en español.':writing?`Romaji → ${mode==='katakana'?'katakana':'hiragana'} automáticamente.`:shortAnswer?task.responseSpec.language==='ja'&&task.responseSpec.system==='free-text'?'Responde en japonés; se aceptan las variantes declaradas.':task.responseSpec.system==='hiragana'?'Responde en hiragana.':task.responseSpec.system==='katakana'?'Responde en katakana.':task.responseSpec.language==='es'?'Responde en español.':'Responde según el sistema indicado.':'Aquí la respuesta se conserva en letras latinas.'} {!listening&&<><kbd>Enter</kbd> comprueba.</>}</p>
+          <p id="input-instruction" className="input-instruction">{listening?listeningReady?`Responde en ${responseFormat}. Puedes reproducir el audio de nuevo.`:`Primero reproduce el audio completo; luego podrás responder en ${responseFormat}.`:writing?`Romaji → ${mode==='katakana'?'katakana':'hiragana'} automáticamente.`:shortAnswer?task.responseSpec.language==='ja'&&task.responseSpec.system==='free-text'?'Responde en japonés; se aceptan las variantes declaradas.':task.responseSpec.system==='hiragana'?'Responde en hiragana.':task.responseSpec.system==='katakana'?'Responde en katakana.':task.responseSpec.language==='es'?'Responde en español.':'Responde según el sistema indicado.':'Aquí la respuesta se conserva en letras latinas.'} {!listening&&<><kbd>Enter</kbd> comprueba.</>}</p>
           {empty&&<p id="empty-answer" className="empty-answer" role="status">Escribe una respuesta o elige «No lo recuerdo».</p>}
           <div className="practice-actions">
             <button className="btn btn-link" type="button" disabled={listening&&!listeningReady} onClick={()=>submit(true,true)}>No lo recuerdo</button>
