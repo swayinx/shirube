@@ -1,3 +1,5 @@
+2026-10-23 — C04 pieza AUTH/API (L): candidato recuperado selectivamente, API por propietario y eventos D1 inmutables; 26 pruebas locales y typecheck focal exit 0. Índice de audio autenticado derivado, despliegue/activos/sync pendientes; Worker temporal intacto. [Contrato y límites](funcionalidades/acceso-y-sincronizacion.md#c04--auth-y-api-local-2026-10-23).
+
 2026-10-23 — Relevo documental S: nuevo coordinador T3 y goal nativa `active` comprobados con `get_goal`, IDs registrados; C00/C01 y candidatos conservados, siguiente C02/C04. [Cola](plan-maestro/ejecucion-cierre.json) · [estado](estado-actual.md).
 
 2026-10-23 — RELEVO-02 (S documental): usuario solicita nuevo Sol/goal tras interrupción y goal anterior pausada. Leídos coordinador y preparación Cloudflare; C00/C01 conservadas, C02/AUTH candidatos preservados, gasto cero y accesos existentes transferidos. [Encargo vigente](plan-maestro/encargo-sol-6-1.md) · [cola](plan-maestro/ejecucion-cierre.json). Sin pruebas/builds de producto repetidos.
