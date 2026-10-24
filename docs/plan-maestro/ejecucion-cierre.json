@@ -152,7 +152,12 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-resolution-r1-20261023",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-texts-r1-20261023",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-resolution-r2-20261023",
-        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-audio-scope-r1-20261023"
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-audio-scope-r1-20261023",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c02-density-integration-20261024",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-density-r1-20261023",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-density-r2-20261023",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-teaching-revision-r1-20261023",
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-teaching-revision-r2-20261023"
       ],
       "commits": [
         "e52d1b1",
@@ -167,7 +172,9 @@
         "601c02c",
         "8b5e83e",
         "7da6172",
-        "15265ec"
+        "15265ec",
+        "ca4af6f",
+        "179e9fe"
       ],
       "evidence": [
         "output/verification/c02-playback-20261023/browser.json",
@@ -244,7 +251,9 @@
         "A07",
         "A13"
       ],
-      "taskIds": [],
+      "taskIds": [
+        "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-memory-map-20261024"
+      ],
       "commits": [],
       "evidence": [],
       "blocker": null
@@ -926,6 +935,89 @@
       "status": "integrated",
       "commit": "22cbcf419e2e79c81bdcf99d5e3d5ec6583dc4fe",
       "integratedCommit": "026c43d"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c02-density-integration-20261024",
+      "deliverable": "C02",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "baseCommit": "179e9fe",
+      "status": "running",
+      "owner": "Luna: densidad/fuentes/generador (C02)"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c03-memory-map-20261024",
+      "deliverable": "C03",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "medium",
+        "serviceTier": "default"
+      },
+      "baseCommit": "179e9fe",
+      "status": "completed_read_only",
+      "owner": "Luna: mapa solo lectura de memoria/perfiles/rendimiento",
+      "evidence": "/home/chris/.t3/worktrees/shirube/t3-7aea9662/output/verification/c03-memory-map-20261024/README.md"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-density-r1-20261023",
+      "deliverable": "C02",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "status": "completed_integrated_with_followup",
+      "commit": "fb7c14c63f5f7afdb1e90880e91446aa1b77e99d",
+      "integratedCommit": "8b5e83e",
+      "limits": "C02 abierta; integración/derivados y pruebas finales por Sol."
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-density-r2-20261023",
+      "deliverable": "C02",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "status": "completed_integrated_with_followup",
+      "commit": "8dbe2c01e88d2e02bb4ec6bbd47e3e6d3dc75b13",
+      "integratedCommit": "7da6172",
+      "limits": "C02 abierta; integración/derivados y pruebas finales por Sol."
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-teaching-revision-r1-20261023",
+      "deliverable": "C02",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "status": "completed_superseded_by_r2",
+      "commit": "09fd00bcf101884c7fabc4c2fb35cec117a49bdf",
+      "integratedCommit": null,
+      "limits": "C02 abierta; integración/derivados y pruebas finales por Sol."
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-teaching-revision-r2-20261023",
+      "deliverable": "C02",
+      "providerInstanceId": "codex",
+      "model": "gpt-6-luna",
+      "options": {
+        "reasoningEffort": "high",
+        "serviceTier": "default"
+      },
+      "status": "completed_integrated_with_followup",
+      "commit": "de122911d90d51b697a3a969f7e126313cb0eb54",
+      "integratedCommit": "15265ec",
+      "limits": "C02 abierta; integración/derivados y pruebas finales por Sol."
     }
   ],
   "executionPause": {

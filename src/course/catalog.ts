@@ -24,7 +24,7 @@ export type EditorialReview = { status: 'draft'; note: string } | { status: 'app
 export type Objective = { id: string; itemId: string; unitId: string; modality: Modality; dimension: ObjectiveDimension; status: 'draft' | 'published'; prerequisites: ObjectivePrerequisite[]; supportEditorialIds?: string[]; review: EditorialReview };
 export type Item = { id: string; form: string; forms?: string[]; reading: string; readings?:string[]; meaning?: string; meanings?: string[]; context?: string; source?: string; componentIds?: string[]; review: EditorialReview; payloadLoading?: 'deferred' };
 export type Task = { id: string; itemId: string; kind: 'reading' | 'writing' | 'meaning' | 'short-answer' | 'open-response'; mode: 'guided' | 'independent' | 'review'; objectiveId: string; responseSpec: ResponseSpec; prompt?: string; stimulus?: string; acceptedAnswers?: string[]; rubricRef?: string; modelAnswer?: string; selfCheckCriteria?: string[]; textRef?: string; audioRef?: string; evidenceRevision?: number; payloadLoading?: 'deferred' };
-export type Lesson = { id: string; reference: string; title: string; description: string; intro?: string; note: string; art?: string; coverMediaId?: string; coverStatus?:'selected-preview'|'pending-selection'; payloadLoading?: 'deferred'; introducedObjectiveIds: string[]; coverTone: 'foundation'|'vocabulary'|'review'|'pattern'|'application'|'mixed'; items: Item[]; tasks: Task[]; review?: boolean; reviewForUnitId?:string; reviewBank?:boolean };
+export type Lesson = { id: string; reference: string; title: string; description: string; intro?: string; note: string; art?: string; coverMediaId?: string; coverStatus?:'selected-preview'|'pending-selection'; payloadLoading?: 'deferred'; introducedObjectiveIds: string[]; requiredIntroducedObjectiveIds?: string[]; coverTone: 'foundation'|'vocabulary'|'review'|'pattern'|'application'|'mixed'; items: Item[]; tasks: Task[]; review?: boolean; reviewForUnitId?:string; reviewBank?:boolean };
 type ContentBatchArtifact = {
   schema: 1;
   items: Item[];
@@ -421,6 +421,14 @@ export function prerequisiteOrderIssues(
       issues.push({ kind: 'unknown-lesson', lessonId: id });
       continue;
     }
+    for (const prerequisiteId of lesson.requiredIntroducedObjectiveIds ?? []) {
+      const prerequisite=objectiveById.get(prerequisiteId);
+      const context={lessonId:id,prerequisiteId,relation:'introduced' as const};
+      if(!prerequisite){issues.push({kind:'unknown-prerequisite',...context});continue;}
+      const providers=prerequisiteProviderIds({objectiveId:prerequisiteId,modality:prerequisite.modality,relation:'introduced',reason:'Modelo de otra lección.'},routeIds,lessonById,objectiveById).filter(providerId=>providerId!==id);
+      if(!providers.length)issues.push({kind:'missing-provider',...context,modality:prerequisite.modality,providerLessonIds:[]});
+      else if(!providers.some(providerId=>(position.get(providerId)??Infinity)<(position.get(id)??-1)))issues.push({kind:'provider-not-before',...context,modality:prerequisite.modality,providerLessonIds:providers});
+    }
     for (const task of lesson.tasks) {
       const objective = objectiveById.get(task.objectiveId);
       if (!objective) {
@@ -463,6 +471,13 @@ export function prerequisiteOrderedPath(ids: readonly string[], lessonRows: read
   for (const id of ids) {
     const lesson = lessonById.get(id);
     if (!lesson) throw new Error(`Curricular route references unknown lesson ${id}.`);
+    for(const prerequisiteId of lesson.requiredIntroducedObjectiveIds??[]) {
+      const objective=objectiveById.get(prerequisiteId);
+      if(!objective)throw new Error(`${id}: unknown prerequisite objective ${prerequisiteId}.`);
+      const providers=prerequisiteProviderIds({objectiveId:prerequisiteId,modality:objective.modality,relation:'introduced',reason:'Modelo de otra lección.'},ids,lessonById,objectiveById).filter(providerId=>providerId!==id);
+      if(!providers.length)throw new Error(`${id}: no curricular introduced provider for ${prerequisiteId} (${objective.modality}).`);
+      requirements.get(id)!.push({relation:'introduced',providerLessonIds:providers});
+    }
     for (const task of lesson.tasks) {
       const objective = objectiveById.get(task.objectiveId);
       if (!objective) throw new Error(`${id}/${task.id}: unknown objective ${task.objectiveId}.`);
@@ -574,6 +589,8 @@ export function validateCatalog(): CatalogValidationReport {
         if (!ownerUnit) missingReferences.push(`lesson:${lesson.id}->introduced-objective-without-unit:${objectiveId}`);
       }
     }
+    const external=lesson.requiredIntroducedObjectiveIds;
+    if(external!==undefined&&(!Array.isArray(external)||external.some(id=>typeof id!=='string'||!knownObjectives.has(id)||lesson.introducedObjectiveIds.includes(id))||new Set(external).size!==external.length))missingReferences.push(`lesson:${lesson.id}->required-introductions:invalid-or-duplicate`);
     const introducedIds = Array.isArray(lesson.introducedObjectiveIds) ? lesson.introducedObjectiveIds : [];
     if (lesson.review && introducedIds.length) missingReferences.push(`lesson:${lesson.id}->review-introduces-objectives`);
     if (!lesson.review && introducedIds.length === 0) missingReferences.push(`lesson:${lesson.id}->no-introduced-objectives`);

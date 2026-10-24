@@ -311,6 +311,13 @@ function assessLesson(lesson:typeof lessons[number],options:CourseAccess,context
     if (!objectiveEligible || listeningBlocked) allTasksEligible = false;
     else anyTaskEligible = true;
   }
+  for(const objectiveId of lesson.requiredIntroducedObjectiveIds??[]) {
+    if(context.introduced.has(objectiveId))continue;
+    const objective=objectiveById.get(objectiveId);
+    if(!objective)throw new RangeError(`Unknown required introduction: ${objectiveId}`);
+    missingByIdentity.add(missingPrerequisiteIdentity(objectiveId,objective.modality,'Falta ver el modelo de este objetivo en su lección de enseñanza.',context));
+    allTasksEligible=false;
+  }
   const reviewBlockedCount = publicationBlockedCount - draftCount;
   const teachingIssues=options.access==='published'?teachingPublicationIssues(lesson.id):[];
   const eligible = allTasksEligible && teachingIssues.length===0;
