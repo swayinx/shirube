@@ -150,9 +150,14 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-open-r1-20261023",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-new-c02-pool-r1-20261023"
       ],
-      "commits": [],
+      "commits": [
+        "e52d1b1",
+        "5858119",
+        "31ed187"
+      ],
       "evidence": [
-        "output/verification/c02-playback-20261023/browser.json"
+        "output/verification/c02-playback-20261023/browser.json",
+        "output/verification/c02-pool-20261023/result.json"
       ],
       "blocker": null,
       "familyProgress": [
@@ -168,7 +173,7 @@
         },
         {
           "id": "AU03a-H02/H03",
-          "status": "integrating",
+          "status": "verified",
           "commits": [
             "e52d1b1",
             "5858119"
@@ -798,7 +803,7 @@
       },
       "baseCommit": "10e7a571755efa58098eaee99f107ceb6a6d0429",
       "owner": "Luna: parser/filtros y build-lexicon-pool, pruebas; derivado global Sol",
-      "status": "integrating_with_coordinator_correction",
+      "status": "integrated_with_coordinator_correction",
       "commit": "615ccffaafd9299c0fc9d4b261eff022079b2995",
       "integratedCommit": "e52d1b1",
       "coordinatorCorrection": "5858119"
