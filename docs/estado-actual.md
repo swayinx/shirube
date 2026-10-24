@@ -1,6 +1,6 @@
 # Shirube — estado vigente
 
-**Actualizado:** 2026-10-24. **Situación:** nuevo coordinador con goal confirmado `active` tras el relevo por `usageLimited`; C00–C04 cerradas localmente, C05 cerrada localmente; C07 en curso; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
+**Actualizado:** 2026-10-24. **Situación:** nuevo coordinador con goal confirmado `active` tras el relevo por `usageLimited`; C00–C06 cerradas localmente; C07 en curso; aplicación incompleta. El usuario confirmó acceso privado para hasta cinco personas, PC/tableta/móvil, progreso sincronizado y recuperación ante cortes de red.
 
 **Autoridad:** [plan único C00–C16 y criterios A01–A15](plan-maestro/plan-final-curso-completo.md). **Estado de entregas:** [ejecucion-cierre.json](plan-maestro/ejecucion-cierre.json). **Pruebas/delegación:** [reglas proporcionales](plan-maestro/reglas-de-ejecucion.md). El orden antiguo G0–G8 y sus aprobaciones se sustituyen; sus defectos/resultados permanecen como evidencia.
 
@@ -10,7 +10,7 @@ Entrada autosuficiente sin chats: [CONTINUAR.md](../CONTINUAR.md), actualizado a
 
 Coordinador vigente T3 `mcp:60aec804-14f3-46e0-9bf1-f7334b1adde9`, Sol 6.1 high/default. Goal nativo `01a16e3f-77f0-7751-ab57-ed7d12aaae8b`, comprobado `active` mediante `get_goal` el 2026-10-24, sin presupuesto añadido. El anterior `01a16bfa-6d7b-77a0-a671-f6dd314be3a3` conserva `usageLimited`, sin completar el curso; las cuotas del proveedor siguen aplicándose.
 
-**Continuar C07 y C06. C00–C05 permanecen cerradas en su alcance local.** C02 cerró contratos/familias/compatibilidad; C03 selección/FSRS/escala; C04 AUTH/API D1/activos y preparación local. No repetir esas entregas. C14/C15 conservan aceptación integrada y comprobaciones remotas; la URL aún sirve el Worker temporal 503.
+**Continuar C07 y C06. C00–C06 permanecen cerradas en su alcance local.** C02 cerró contratos/familias/compatibilidad; C03 selección/FSRS/escala; C04 AUTH/API D1/activos y preparación local. No repetir esas entregas. C14/C15 conservan aceptación integrada y comprobaciones remotas; la URL aún sirve el Worker temporal 503.
 
 C05 integra UI, caché privada, eventos, perfiles y sincronización con evidencia en dos navegadores/Worker D1 locales (`f73e0c5`). Reintentos corregidos en `8425ce1`: 32 pruebas focales/typecheck y revisión Luna max sin hallazgos; C05 cerrada localmente. C07 tiene variantes/contexto integrados; oportunidades compactas `d543ee6` y motivos auditivos `4152870` integrados con derivados, prefijos y build/navegación focales. F08/F09 ya están integradas draft; su mapa F08–F10 se conserva como referencia.
 
@@ -18,7 +18,7 @@ C05 integra UI, caché privada, eventos, perfiles y sincronización con evidenci
 compactas/motivos de audio C07, con pruebas y derivados. El checkpoint original
 sigue en `output/verification/usage-limited-20261024/state.json`; los ocho
 informes ajenos se preservan sin seguimiento. F08 corregida `d80be45` y F09 `06bc149` integradas draft mediante adaptador común;
-35 clips F08 y 12 F09 comprobados,25 F09 planned (`e7c200d`, push). F10 integrado draft con ocho clips y cuatro planned; formato F08 corregido y abierta auditiva española validada sin puntuación. D13 integra60 lemas,122 clips y dos familias P1 corregidas; build/navegador/prefijos históricos pasan. C06:90 casos responsive,103 checks de entrada y zoom Chromium200% pasan; reflow320px tres motores pasa; zoom/portapapeles nativos FF/WK no medidos. Continuar realización acústica F09/F10, portadas/cobertura y cierre C06; cola con evidencia exacta. Máximo dos hijos Luna max/default, sin nietos.
+35 clips F08 y 12 F09 comprobados,25 F09 planned (`e7c200d`, push). F10 integrado draft con ocho clips y cuatro planned; formato F08 corregido y abierta auditiva española validada sin puntuación. D13 integra60 lemas,122 clips y dos familias P1 corregidas; build/navegador/prefijos históricos pasan. C06 cerrada localmente: matriz responsive/entrada, zoom nativo200% y pegado real del motor pasan en Chromium/Firefox/WebKit, con límites físicos explícitos. Continúa C07:208 clips N5 completados, controles F09/F10 integrándose y portadas en producción. F conserva78 IDs planned que aún requieren contenido, además de los pendientes acústicos; la cola registra el alcance real. Máximo dos hijos Luna max/default, sin nietos.
 
 **Gasto cero:** Workers/D1 y Zero Trust Free, R2 retirado y renovación cancelada. Static Assets autenticados; conservar privacidad al agotar cuota. Alerta US$0,01 no es tope duro. [Contrato/evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
 
@@ -28,7 +28,7 @@ Cloudflare, Access/OTP, D1 y GitHub privado/SSH están preparados. API/sync/offl
 
 - Sobre `86c353d`: 411 lecciones curriculares +85 repasos (F75/N5142/N4134/N360), 1.678 lemas y 294 patrones; N2/N1 sin producción. Inventario ≠ cobertura pedagógica ni producto terminado.
 - Ya existen tablas/generador, grafo/elegibilidad, UI elegida, Session v1, cinco perfiles locales y copias. Entrada canónica `src/main.tsx`; núcleo `src/course/`; perfiles `src/learning/profile-*`; UI `prototipo-ui/`. Los orígenes 5173/5174 guardan datos separados.
-- Avance posterior: C00–C05 cerradas localmente con contratos, motor de repaso, AUTH/API, sync y evidencia registrada. Pendientes: contenido/medios C07–C13, UI/movilidad C06, aceptación C14 y despliegue privado C15. No confundir implementación local con producto remoto terminado.
+- Avance posterior: C00–C05 cerradas localmente con contratos, motor de repaso, AUTH/API, sync y evidencia registrada. Pendientes: contenido/medios C07–C13, aceptación C14 y despliegue privado C15. No confundir implementación local con producto remoto terminado.
 - [RITMO-01](plan-recursos-y-trabajo/README.md#diagnóstico-de-ritmo--ritmo-01-2026-10-23): Vitest duplicaba copias bajo output; validación por dominio recorría todo; pipeline repite cargas. Benchmark 20k: 166,9/150 ms en el diagnóstico, sin atribuirlo a regresión no demostrada.
 - [Matriz histórica AU/AG](plan-maestro/auditoria-global-g0-g8.md): localizar hallazgos, sin reejecutar todo. AU-03a/b → C02; AU-03c → C00/C06; AU-04a/b → C07; AU-05a/b → C08; A1 N3 → C09. Ruta y paridad históricas pasan en su ámbito; no cierran el producto entero.
 

@@ -12,17 +12,17 @@ archivo. No lee chats, inventa progreso ni ejecuta tests/builds. Los cambios
 todavía sin registrar no son un avance confirmado. No editar el bloque AUTO.
 
 <!-- BEGIN CONTINUAR AUTO -->
-<!-- inputs-sha256: 9210f3072accab7371d50d021db764ca13d74a6fb38538ee8243b06723e6bad9 -->
-**Actualización:** 2026-10-24T16:25:58.274Z. **Base Git anterior a esta generación:** `e7c200d`.
+<!-- inputs-sha256: 4217bc6a013635cecfeb5c51ea91ae36445b57e10ec111c44b3b830c1390b106 -->
+**Actualización:** 2026-10-24T16:51:13.113Z. **Base Git anterior a esta generación:** `1656d17`.
 **Origen:** registro de entregas, plan, reglas y AGENTS del mismo corte. Este bloque se regenera; no editarlo a mano.
 
 ## Estado y siguiente trabajo
 
-**6 de 17 entregas cerradas (35,3 %).** Es proporción de entregas; no mide esfuerzo ni contenido terminado. Los cierres locales conservan sus límites; el producto remoto se acepta en C15 y el cierre total en C16.
+**7 de 17 entregas cerradas (41,2 %).** Es proporción de entregas; no mide esfuerzo ni contenido terminado. Los cierres locales conservan sus límites; el producto remoto se acepta en C15 y el cierre total en C16.
 
 **Alcance:** F–N1, hasta cinco personas, privada, PC/tableta/móvil, sincronización y recuperación de red.
 
-**En curso:** C06, C07. **Pendientes con dependencias satisfechas:** ninguna. Continuar las piezas en curso y asignar las preparadas sin duplicar dueños.
+**En curso:** C07. **Pendientes con dependencias satisfechas:** ninguna. Continuar las piezas en curso y asignar las preparadas sin duplicar dueños.
 
 | ID | Estado | Trabajo que debe quedar terminado | Depende de |
 |---|---|---|---|
@@ -32,7 +32,7 @@ todavía sin registrar no son un avance confirmado. No editar el bloque AUTO.
 | C03 | Cerrada | Completar selección por utilidad/requisitos, repaso espaciado y rendimiento. Adaptar biblioteca existente (ts-fsrs o equivalente fundamentado), fijando versión de paquete y modelo por separado; estado adicional versionado compatible con Session v1. Resolver benchmark por causa, no subiendo el umbral. | C02 |
 | C04 | Cerrada | Acceso privado + API + D1 + almacenamiento de medios. Contrato de identidad/propietario/eventos, migraciones, autorización y pruebas de aislamiento. Preparar despliegue desde temprano y detectar credenciales faltantes. | C01 |
 | C05 | Cerrada | Sincronización/offline: outbox local durable, eventos idempotentes, cursores y conflictos; caché por versión y lección, reanudación y estados de red. Importación explícita de perfiles existentes. | C03, C04 |
-| C06 | En curso | Cerrar seis vistas, responsive, accesibilidad, atajos/IME y estados de conexión con navegación real. Aplicar temas/preferencias desde fuentes existentes. | C00, C05 |
+| C06 | Cerrada | Cerrar seis vistas, responsive, accesibilidad, atajos/IME y estados de conexión con navegación real. Aplicar temas/preferencias desde fuentes existentes. | C00, C05 |
 | C07 | En curso | Reparar y completar F + N5, incluidos AU-04a/b, sin regenerar de cero lo válido. Mínimos, cobertura semántica, medios y evaluación por familia. | C02 |
 | C08 | Pendiente | Reparar/completar N4 por familias de AU-05a/b y R1–R8. Muestra nueva una sola vez al cierre tras regresiones conocidas. | C07 |
 | C09 | Pendiente | Reparar N3 D01–D04 del dictamen A1: cobertura, densidad, historial, calidad; cerrar el piloto reutilizando sus datos. | C08 |
@@ -74,13 +74,14 @@ Alcance comprobado: C05 local: outbox transaccional, deltas idempotentes, conver
 Últimos commits: `7181a54`, `f73e0c5`, `8425ce1`.
 Evidencia reciente: `output/verification/c05-20261024/retry-typecheck.log`; `output/verification/c05-20261024/retry-identity-red.log`; `/home/chris/.t3/worktrees/shirube/t3-eb352d87/output/verification/c05-retry-review-20261024/README.md`.
 
-**C06 — UI completa, movilidad y entrada.** Matriz90+15 y QA103 checks pasan, 5NA. Seguimiento: Chromium zoom real200% seis vistas pasa; reflow320CSSpx tres motores sin overflow; pegado sintético FF/WK pasa. No P0/P1/P2 observado. Zoom nativo/portapapeles real FF/WK no medidos; IME/tacto siguen emulados. C06 permanece abierta para evaluar estos límites contra A11/A12 al cierre.
-Siguiente acción: Consolidar A11/A12 con evidencia de reflow/entrada existente y resolver la aceptación de los métodos restantes sin repetir la matriz ni presentar síntesis como interacción física.
-Evidencia reciente: `output/playwright/c06-matrix-20261024/{chromium,firefox,webkit}.json`; `output/playwright/c06-matrix-20261024/{chromium,firefox,webkit}-study.json`.
+**C06 — UI completa, movilidad y entrada.** Cierre local A11/A12: matriz90+15 y103 checks previos pasan; cinco NA completados con zoom nativo200% en Chromium/Firefox/WebKit (6 vistas cada uno) y pegado confiable Firefox/WebKit. Sin P0/P1/P2 reproducible; IME/tacto emulados, sin certificación física. Coordenadas Firefox a zoom200% diagnosticadas como protocolo y clic real confirmado con escala medida.
+Siguiente acción: Reutilizar en C14; repetir solo controles afectados por cambios posteriores de UI/entrada/perfiles. C15 conserva aceptación remota.
+Últimos commits: `e7c200d`, `1656d17`.
+Evidencia reciente: `output/verification/c06-native-probe-20261024/firefox-paste-keyboard.json`; `output/verification/c06-native-probe-20261024/webkit-paste-keyboard.json`; `output/verification/c06-native-probe-20261024/firefox-coordinate-check.json`.
 
-**C07 — Reparar y completar F más N5.** F08/F09 draft e7c200d:47 clips/25 F09 planned. Integración F10:6 lecciones/12 tareas,8 clips controlados disponibles y4 planned; contrato auditivo ja/romaji y abierta española pasa fuente/UI. D13:60 lemas/10 lecciones,134 variantes contextuales aceptadas en proyección real; dos familias P1 resueltas,122 clips disponibles; aplicación gramatical marcada reutilización. Build/UI/typecheck/5 pruebas/fixture/prefijos432-81-20922 pasan; F08 escucha real y abierta bloqueada F10 comprobadas en navegador. No revisión humana ni cierre F/N5.
-Siguiente acción: Integrar realización acústica F09 en curso; completar cuatro refs F10 y sus notas de disponibilidad; producir portadas semánticas F/N5, cerrar cobertura y muestra final del nivel.
-Últimos commits: `b2e130c`, `94ea5e4`, `e7c200d`.
+**C07 — Reparar y completar F más N5.** F08/F09 draft e7c200d:47 clips/25 F09 planned. Integración F10:6 lecciones/12 tareas,8 clips controlados disponibles y4 planned; contrato auditivo ja/romaji y abierta española pasa fuente/UI. D13:60 lemas/10 lecciones,134 variantes contextuales aceptadas en proyección real; dos familias P1 resueltas,122 clips disponibles; aplicación gramatical marcada reutilización. Build/UI/typecheck/5 pruebas/fixture/prefijos432-81-20922 pasan; F08 escucha real y abierta bloqueada F10 comprobadas en navegador. No revisión humana ni cierre F/N5. Producción posterior:208 clips N5 previos completados;1727refs N5 disponibles y comprobadas. Controles677369e/fb474db integrados en fuente y7 clips generados, derivados pendientes. F conserva78 IDs planned, que necesitan producción explícita; N5 tiene156 disposiciones implemented, sin equipararlas a revisión humana.
+Siguiente acción: Integrar portadas del hijo activo, verificar salida acústica F10 y completar derivados. Producir fundamentos planned (F01 y convenciones escritas primero) mediante tablas/contrato común; después cierre de cobertura/muestra C07.
+Últimos commits: `94ea5e4`, `e7c200d`, `1656d17`.
 Evidencia reciente: `output/verification/c07-d13-f10-links.json`; `output/playwright/c07-d13-f10-20261024/f08-browser.json`; `output/playwright/c07-d13-f10-20261024/open-listening-r2.json`.
 
 ### Tramos pendientes del curso
@@ -111,8 +112,8 @@ Si otro modelo asume el relevo, debe existir un único coordinador escritor. Est
 
 **Hijos activos registrados: 1.**
 
-- **F09 realización acústica de pendientes** — gpt-6-luna, `{"reasoningEffort":"max","serviceTier":"default"}`, estado `running`.
-  Task ID: `node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-realizable-controls-r2-max-20261024`. Propiedad: `src/course/f09-batch.json`, `src/content/audio-references/f09.json`.
+- **Portadas semánticas pendientes F/N5** — gpt-6-luna, `{"reasoningEffort":"max","serviceTier":"default"}`, estado `running`.
+  Task ID: `node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-fn5-covers-r1-max-20261024`. Propiedad: `src/course/cover-plan.json`, `prototipo-ui/assets/sources/provenance.json`, `prototipo-ui/assets/sources/`, `scripts/generate-course-covers.py`, `scripts/check-semantic-covers.mjs`, `src/course/media.ts`.
 
 ## 1. Una definición de terminado
 

@@ -411,7 +411,7 @@
         "C00",
         "C05"
       ],
-      "status": "in_progress",
+      "status": "done",
       "owner": "Sol 6.1",
       "ownership": "Seis vistas, responsive, teclado/IME y estados de red",
       "acceptanceIds": [
@@ -422,14 +422,25 @@
         "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c06-input-acceptance-r1-max-20261024",
         "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c06-zoom-acceptance-r2-max-20261024"
       ],
-      "commits": [],
+      "commits": [
+        "e7c200d",
+        "1656d17"
+      ],
       "evidence": [
         "output/playwright/c06-matrix-20261024/{chromium,firefox,webkit}.json",
-        "output/playwright/c06-matrix-20261024/{chromium,firefox,webkit}-study.json"
+        "output/playwright/c06-matrix-20261024/{chromium,firefox,webkit}-study.json",
+        "/home/chris/.t3/worktrees/shirube/t3-a3742a14/output/verification/c06-input-acceptance-20261024/informe.md",
+        "/home/chris/.t3/worktrees/shirube/t3-be7e06b2/output/verification/c06-zoom-acceptance-20261024/informe.md",
+        "output/verification/c06-native-probe-20261024/artifact.json",
+        "output/verification/c06-native-probe-20261024/firefox-six-r2.json",
+        "output/verification/c06-native-probe-20261024/webkit-six.json",
+        "output/verification/c06-native-probe-20261024/firefox-paste-keyboard.json",
+        "output/verification/c06-native-probe-20261024/webkit-paste-keyboard.json",
+        "output/verification/c06-native-probe-20261024/firefox-coordinate-check.json"
       ],
       "blocker": null,
-      "progress": "Matriz90+15 y QA103 checks pasan, 5NA. Seguimiento: Chromium zoom real200% seis vistas pasa; reflow320CSSpx tres motores sin overflow; pegado sintético FF/WK pasa. No P0/P1/P2 observado. Zoom nativo/portapapeles real FF/WK no medidos; IME/tacto siguen emulados. C06 permanece abierta para evaluar estos límites contra A11/A12 al cierre.",
-      "nextAction": "Consolidar A11/A12 con evidencia de reflow/entrada existente y resolver la aceptación de los métodos restantes sin repetir la matriz ni presentar síntesis como interacción física."
+      "progress": "Cierre local A11/A12: matriz90+15 y103 checks previos pasan; cinco NA completados con zoom nativo200% en Chromium/Firefox/WebKit (6 vistas cada uno) y pegado confiable Firefox/WebKit. Sin P0/P1/P2 reproducible; IME/tacto emulados, sin certificación física. Coordenadas Firefox a zoom200% diagnosticadas como protocolo y clic real confirmado con escala medida.",
+      "nextAction": "Reutilizar en C14; repetir solo controles afectados por cambios posteriores de UI/entrada/perfiles. C15 conserva aceptación remota."
     },
     {
       "id": "C07",
@@ -464,7 +475,9 @@
         "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-n5-supplement-60-source-r1-max-20261024",
         "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f10-controls-r2-max-20261024",
         "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-d13-sample-review-r1-max-20261024",
-        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-realizable-controls-r2-max-20261024"
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-realizable-controls-r2-max-20261024",
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f10-final-audio-controls-r3-max-20261024",
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-fn5-covers-r1-max-20261024"
       ],
       "commits": [
         "d71683e",
@@ -472,7 +485,8 @@
         "07d9671",
         "b2e130c",
         "94ea5e4",
-        "e7c200d"
+        "e7c200d",
+        "1656d17"
       ],
       "evidence": [
         "output/verification/c03-20261024/c07-h03.log",
@@ -506,8 +520,8 @@
         "output/playwright/c07-d13-f10-20261024/open-listening-r2.json"
       ],
       "blocker": null,
-      "progress": "F08/F09 draft e7c200d:47 clips/25 F09 planned. Integración F10:6 lecciones/12 tareas,8 clips controlados disponibles y4 planned; contrato auditivo ja/romaji y abierta española pasa fuente/UI. D13:60 lemas/10 lecciones,134 variantes contextuales aceptadas en proyección real; dos familias P1 resueltas,122 clips disponibles; aplicación gramatical marcada reutilización. Build/UI/typecheck/5 pruebas/fixture/prefijos432-81-20922 pasan; F08 escucha real y abierta bloqueada F10 comprobadas en navegador. No revisión humana ni cierre F/N5.",
-      "nextAction": "Integrar realización acústica F09 en curso; completar cuatro refs F10 y sus notas de disponibilidad; producir portadas semánticas F/N5, cerrar cobertura y muestra final del nivel.",
+      "progress": "F08/F09 draft e7c200d:47 clips/25 F09 planned. Integración F10:6 lecciones/12 tareas,8 clips controlados disponibles y4 planned; contrato auditivo ja/romaji y abierta española pasa fuente/UI. D13:60 lemas/10 lecciones,134 variantes contextuales aceptadas en proyección real; dos familias P1 resueltas,122 clips disponibles; aplicación gramatical marcada reutilización. Build/UI/typecheck/5 pruebas/fixture/prefijos432-81-20922 pasan; F08 escucha real y abierta bloqueada F10 comprobadas en navegador. No revisión humana ni cierre F/N5. Producción posterior:208 clips N5 previos completados;1727refs N5 disponibles y comprobadas. Controles677369e/fb474db integrados en fuente y7 clips generados, derivados pendientes. F conserva78 IDs planned, que necesitan producción explícita; N5 tiene156 disposiciones implemented, sin equipararlas a revisión humana.",
+      "nextAction": "Integrar portadas del hijo activo, verificar salida acústica F10 y completar derivados. Producir fundamentos planned (F01 y convenciones escritas primero) mediante tablas/contrato común; después cierre de cobertura/muestra C07.",
       "remainingIssues": [
         {
           "id": "C07-F10-MEDIA",
@@ -1672,7 +1686,7 @@
       "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-realizable-controls-r2-max-20261024",
       "deliverable": "C07",
       "title": "F09 realización acústica de pendientes",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "providerInstanceId": "codex",
       "options": {
@@ -1683,6 +1697,55 @@
       "ownership": [
         "src/course/f09-batch.json",
         "src/content/audio-references/f09.json"
+      ],
+      "isolation": "worktree",
+      "integration": "pending_generator_terminalPauseMs",
+      "candidateCommit": "fb474db2430bb6b4e57b7b8148f363984824e758",
+      "evidence": "/home/chris/.t3/worktrees/shirube/t3-bc584737/output/verification/c07-f09-controls-20261024/README.md",
+      "result": "3 refs TTS con pausa terminal400ms;22 conservan exigencia humana por rasgos no comprobados."
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f10-final-audio-controls-r3-max-20261024",
+      "deliverable": "C07",
+      "title": "Completar realización F10 y pausa F09",
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
+      "baseCommit": "1656d17",
+      "ownership": [
+        "src/course/f10-batch.json",
+        "src/content/audio-references/f10.json",
+        "scripts/generate-audio.mjs",
+        "scripts/check-audio-selection.mjs"
+      ],
+      "isolation": "worktree",
+      "integration": "source_integrated_synthesis_seven_refs_done",
+      "candidateCommit": "677369e",
+      "evidence": "/home/chris/.t3/worktrees/shirube/t3-7820ea05/output/verification/c07-f10-final-controls-20261024/README.md"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-fn5-covers-r1-max-20261024",
+      "deliverable": "C07",
+      "title": "Portadas semánticas pendientes F/N5",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
+      "baseCommit": "1656d17",
+      "ownership": [
+        "src/course/cover-plan.json",
+        "prototipo-ui/assets/sources/provenance.json",
+        "prototipo-ui/assets/sources/",
+        "scripts/generate-course-covers.py",
+        "scripts/check-semantic-covers.mjs",
+        "src/course/media.ts"
       ],
       "isolation": "worktree",
       "integration": "pending"
