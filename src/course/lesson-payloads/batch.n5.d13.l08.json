@@ -1,0 +1,1475 @@
+{
+  "schema": 1,
+  "lessonId": "batch.n5.d13.l08",
+  "lessonContent": {
+    "intro": "Distingue verduras por su nombre y por usos sencillos al cocinar.",
+    "note": "Contenido generado desde tablas schema:1; revisión editorial pendiente."
+  },
+  "items": [
+    {
+      "id": "word.n5.d13.tomato",
+      "form": "トマト",
+      "reading": "トマト",
+      "meaning": "tomate",
+      "meanings": [
+        "tomate"
+      ],
+      "context": "Fruto rojo que se come como alimento o ingrediente; el ejemplo lo coloca en una ensalada.",
+      "source": "JMdict:1085420 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d13.kyabetsu",
+      "form": "キャベツ",
+      "reading": "キャベツ",
+      "meaning": "repollo o col",
+      "meanings": [
+        "repollo",
+        "col",
+        "col verde"
+      ],
+      "context": "Verdura de hojas compactas, común en ensaladas y platos cocinados.",
+      "source": "JMdict:1041870 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d13.tamanegi",
+      "form": "玉ねぎ",
+      "reading": "たまねぎ",
+      "meaning": "cebolla",
+      "meanings": [
+        "cebolla"
+      ],
+      "forms": [
+        "たまねぎ"
+      ],
+      "context": "Bulbo comestible que se corta y se usa como ingrediente de muchos platos.",
+      "source": "JMdict:1240670 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d13.ninjin",
+      "form": "人参",
+      "reading": "にんじん",
+      "meaning": "zanahoria",
+      "meanings": [
+        "zanahoria"
+      ],
+      "forms": [
+        "にんじん"
+      ],
+      "context": "Verdura naranja que se añade a sopas y otros platos; aquí se elige el sentido de zanahoria, no ginseng.",
+      "source": "JMdict:1367800 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d13.daikon",
+      "form": "大根",
+      "reading": "だいこん",
+      "meaning": "daikon o rábano blanco japonés",
+      "meanings": [
+        "daikon",
+        "rábano blanco japonés",
+        "rábano japonés"
+      ],
+      "forms": [
+        "だいこん"
+      ],
+      "context": "Rábano blanco largo de la cocina japonesa; se distingue de la zanahoria por color y tipo.",
+      "source": "JMdict:1413730 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "word.n5.d13.hakusai",
+      "form": "白菜",
+      "reading": "はくさい",
+      "meaning": "col china",
+      "meanings": [
+        "col china",
+        "col napa",
+        "repollo chino"
+      ],
+      "forms": [
+        "はくさい"
+      ],
+      "context": "Verdura de hojas claras y apretadas, típica de platos calientes y comidas de invierno.",
+      "source": "JMdict:1475170 (https://www.edrdg.org/edrdg/licence.html)",
+      "review": {
+        "status": "draft",
+        "note": "Borrador generado desde tabla; revisión del catálogo pendiente."
+      },
+      "payloadLoading": "deferred"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "content.word.n5.d13.tomato.meaning.guided",
+      "itemId": "word.n5.d13.tomato",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d13.tomato.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa トマト y escribe su significado.",
+      "stimulus": "トマト",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.tomato.meaning.isolated",
+      "itemId": "word.n5.d13.tomato",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.tomato.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de トマト.",
+      "stimulus": "トマト",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.tomato.meaning.context",
+      "itemId": "word.n5.d13.tomato",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.tomato.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «トマト» en esta oración.",
+      "stimulus": "トマトをサラダに入れます。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.tomato.form.gloss",
+      "itemId": "word.n5.d13.tomato",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.tomato.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "tomate",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.tomato.form.context",
+      "itemId": "word.n5.d13.tomato",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.tomato.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «tomate» según este contexto.",
+      "stimulus": "＿＿をサラダに入れます。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.tomato.listening.word",
+      "itemId": "word.n5.d13.tomato",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.tomato.listening-comprehension",
+      "audioRef": "audio.n5.d13.word.tomato",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "tomate"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.tomato.listening.example.ex.word.n5.d13.tomato.1",
+      "itemId": "word.n5.d13.tomato",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.tomato.listening-comprehension",
+      "audioRef": "audio.n5.d13.example.tomato.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Pongo tomate en la ensalada."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.kyabetsu.meaning.guided",
+      "itemId": "word.n5.d13.kyabetsu",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d13.kyabetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa キャベツ y escribe su significado.",
+      "stimulus": "キャベツ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.kyabetsu.meaning.isolated",
+      "itemId": "word.n5.d13.kyabetsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.kyabetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de キャベツ.",
+      "stimulus": "キャベツ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.kyabetsu.meaning.context",
+      "itemId": "word.n5.d13.kyabetsu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.kyabetsu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «キャベツ» en esta oración.",
+      "stimulus": "キャベツを料理に使います。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.kyabetsu.form.gloss",
+      "itemId": "word.n5.d13.kyabetsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.kyabetsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "repollo o col",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.kyabetsu.form.context",
+      "itemId": "word.n5.d13.kyabetsu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.kyabetsu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «repollo o col» según este contexto.",
+      "stimulus": "＿＿を料理に使います。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.kyabetsu.listening.word",
+      "itemId": "word.n5.d13.kyabetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.kyabetsu.listening-comprehension",
+      "audioRef": "audio.n5.d13.word.kyabetsu",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "repollo",
+        "col",
+        "col verde"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.kyabetsu.listening.example.ex.word.n5.d13.kyabetsu.1",
+      "itemId": "word.n5.d13.kyabetsu",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.kyabetsu.listening-comprehension",
+      "audioRef": "audio.n5.d13.example.kyabetsu.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Uso repollo para cocinar."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.tamanegi.meaning.guided",
+      "itemId": "word.n5.d13.tamanegi",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d13.tamanegi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 玉ねぎ y escribe su significado.",
+      "stimulus": "玉ねぎ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.tamanegi.meaning.isolated",
+      "itemId": "word.n5.d13.tamanegi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.tamanegi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 玉ねぎ.",
+      "stimulus": "玉ねぎ",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.tamanegi.meaning.context",
+      "itemId": "word.n5.d13.tamanegi",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.tamanegi.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «玉ねぎ» en esta oración.",
+      "stimulus": "玉ねぎを切って料理します。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.tamanegi.form.gloss",
+      "itemId": "word.n5.d13.tamanegi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.tamanegi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "cebolla",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.tamanegi.form.context",
+      "itemId": "word.n5.d13.tamanegi",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.tamanegi.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «cebolla» según este contexto.",
+      "stimulus": "＿＿を切って料理します。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.tamanegi.listening.word",
+      "itemId": "word.n5.d13.tamanegi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.tamanegi.listening-comprehension",
+      "audioRef": "audio.n5.d13.word.tamanegi",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "cebolla"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.tamanegi.listening.example.ex.word.n5.d13.tamanegi.1",
+      "itemId": "word.n5.d13.tamanegi",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.tamanegi.listening-comprehension",
+      "audioRef": "audio.n5.d13.example.tamanegi.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Corto cebolla y preparo la comida."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.ninjin.meaning.guided",
+      "itemId": "word.n5.d13.ninjin",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d13.ninjin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 人参 y escribe su significado.",
+      "stimulus": "人参",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.ninjin.meaning.isolated",
+      "itemId": "word.n5.d13.ninjin",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.ninjin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 人参.",
+      "stimulus": "人参",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.ninjin.meaning.context",
+      "itemId": "word.n5.d13.ninjin",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.ninjin.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «人参» en esta oración.",
+      "stimulus": "人参をスープに入れます。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.ninjin.form.gloss",
+      "itemId": "word.n5.d13.ninjin",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.ninjin.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "zanahoria",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.ninjin.form.context",
+      "itemId": "word.n5.d13.ninjin",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.ninjin.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «zanahoria» según este contexto.",
+      "stimulus": "＿＿をスープに入れます。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.ninjin.listening.word",
+      "itemId": "word.n5.d13.ninjin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.ninjin.listening-comprehension",
+      "audioRef": "audio.n5.d13.word.ninjin",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "zanahoria"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.ninjin.listening.example.ex.word.n5.d13.ninjin.1",
+      "itemId": "word.n5.d13.ninjin",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.ninjin.listening-comprehension",
+      "audioRef": "audio.n5.d13.example.ninjin.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "Pongo zanahoria en la sopa."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.daikon.meaning.guided",
+      "itemId": "word.n5.d13.daikon",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d13.daikon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 大根 y escribe su significado.",
+      "stimulus": "大根",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.daikon.meaning.isolated",
+      "itemId": "word.n5.d13.daikon",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.daikon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 大根.",
+      "stimulus": "大根",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.daikon.meaning.context",
+      "itemId": "word.n5.d13.daikon",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.daikon.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «大根» en esta oración.",
+      "stimulus": "大根は白い野菜です。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.daikon.form.gloss",
+      "itemId": "word.n5.d13.daikon",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.daikon.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "daikon o rábano blanco japonés",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.daikon.form.context",
+      "itemId": "word.n5.d13.daikon",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.daikon.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «daikon o rábano blanco japonés» según este contexto.",
+      "stimulus": "＿＿は白い野菜です。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.daikon.listening.word",
+      "itemId": "word.n5.d13.daikon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.daikon.listening-comprehension",
+      "audioRef": "audio.n5.d13.word.daikon",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "daikon",
+        "rábano blanco japonés",
+        "rábano japonés"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.daikon.listening.example.ex.word.n5.d13.daikon.1",
+      "itemId": "word.n5.d13.daikon",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.daikon.listening-comprehension",
+      "audioRef": "audio.n5.d13.example.daikon.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "El daikon es una verdura blanca."
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.hakusai.meaning.guided",
+      "itemId": "word.n5.d13.hakusai",
+      "kind": "meaning",
+      "mode": "guided",
+      "objectiveId": "obj.word.n5.d13.hakusai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Observa 白菜 y escribe su significado.",
+      "stimulus": "白菜",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.hakusai.meaning.isolated",
+      "itemId": "word.n5.d13.hakusai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.hakusai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe el significado de 白菜.",
+      "stimulus": "白菜",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.hakusai.meaning.context",
+      "itemId": "word.n5.d13.hakusai",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.hakusai.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «白菜» en esta oración.",
+      "stimulus": "白菜は冬によく食べます。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.hakusai.form.gloss",
+      "itemId": "word.n5.d13.hakusai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.hakusai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe la forma japonesa correspondiente al significado.",
+      "stimulus": "col china",
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.hakusai.form.context",
+      "itemId": "word.n5.d13.hakusai",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.hakusai.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «col china» según este contexto.",
+      "stimulus": "＿＿は冬によく食べます。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.hakusai.listening.word",
+      "itemId": "word.n5.d13.hakusai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.hakusai.listening-comprehension",
+      "audioRef": "audio.n5.d13.word.hakusai",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la palabra y escribe su significado en español.",
+      "acceptedAnswers": [
+        "col china",
+        "col napa",
+        "repollo chino"
+      ],
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d13.hakusai.listening.example.ex.word.n5.d13.hakusai.1",
+      "itemId": "word.n5.d13.hakusai",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d13.hakusai.listening-comprehension",
+      "audioRef": "audio.n5.d13.example.hakusai.1",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escucha la oración y escribe su significado en español.",
+      "acceptedAnswers": [
+        "En invierno se come col china con frecuencia."
+      ],
+      "payloadLoading": "deferred"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.word.n5.d13.tomato.lexical-meaning-retrieval",
+      "itemId": "word.n5.d13.tomato",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.katakana.to.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.to antes de word.n5.d13.tomato."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.ma antes de word.n5.d13.tomato."
+        },
+        {
+          "objectiveId": "obj.word.n5.d01.g2.02.sarada.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d01.g2.02.sarada antes de word.n5.d13.tomato."
+        },
+        {
+          "objectiveId": "obj.word.n5.d09.ireru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d09.ireru antes de word.n5.d13.tomato."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.tomato.written-form-production",
+      "itemId": "word.n5.d13.tomato",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d13.tomato.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de トマト antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.tomato.listening-comprehension",
+      "itemId": "word.n5.d13.tomato",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d13.tomato.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de トマト antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.kyabetsu.lexical-meaning-retrieval",
+      "itemId": "word.n5.d13.kyabetsu",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.kya.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.kya antes de word.n5.d13.kyabetsu."
+        },
+        {
+          "objectiveId": "obj.kana.be.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.be antes de word.n5.d13.kyabetsu."
+        },
+        {
+          "objectiveId": "obj.kana.katakana.tsu.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.katakana.tsu antes de word.n5.d13.kyabetsu."
+        },
+        {
+          "objectiveId": "obj.word.n5.d09.ryouri.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d09.ryouri antes de word.n5.d13.kyabetsu."
+        },
+        {
+          "objectiveId": "obj.word.n5.d06.tsukau.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d06.tsukau antes de word.n5.d13.kyabetsu."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.kyabetsu.written-form-production",
+      "itemId": "word.n5.d13.kyabetsu",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d13.kyabetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de キャベツ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.kyabetsu.listening-comprehension",
+      "itemId": "word.n5.d13.kyabetsu",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d13.kyabetsu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de キャベツ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.tamanegi.lexical-meaning-retrieval",
+      "itemId": "word.n5.d13.tamanegi",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ta.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ta antes de word.n5.d13.tamanegi."
+        },
+        {
+          "objectiveId": "obj.kana.ma.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ma antes de word.n5.d13.tamanegi."
+        },
+        {
+          "objectiveId": "obj.kana.ne.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ne antes de word.n5.d13.tamanegi."
+        },
+        {
+          "objectiveId": "obj.kana.gi.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.gi antes de word.n5.d13.tamanegi."
+        },
+        {
+          "objectiveId": "obj.word.n5.d09.g2.07.kiru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d09.g2.07.kiru antes de word.n5.d13.tamanegi."
+        },
+        {
+          "objectiveId": "obj.word.n5.d09.ryouri.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d09.ryouri antes de word.n5.d13.tamanegi."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.tamanegi.written-form-production",
+      "itemId": "word.n5.d13.tamanegi",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d13.tamanegi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 玉ねぎ antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.tamanegi.listening-comprehension",
+      "itemId": "word.n5.d13.tamanegi",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d13.tamanegi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 玉ねぎ antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.ninjin.lexical-meaning-retrieval",
+      "itemId": "word.n5.d13.ninjin",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ni.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ni antes de word.n5.d13.ninjin."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d13.ninjin."
+        },
+        {
+          "objectiveId": "obj.kana.ji.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ji antes de word.n5.d13.ninjin."
+        },
+        {
+          "objectiveId": "obj.word.n5.d01.g2.03.suupu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d01.g2.03.suupu antes de word.n5.d13.ninjin."
+        },
+        {
+          "objectiveId": "obj.word.n5.d09.ireru.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d09.ireru antes de word.n5.d13.ninjin."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.ninjin.written-form-production",
+      "itemId": "word.n5.d13.ninjin",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d13.ninjin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 人参 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.ninjin.listening-comprehension",
+      "itemId": "word.n5.d13.ninjin",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d13.ninjin.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 人参 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.daikon.lexical-meaning-retrieval",
+      "itemId": "word.n5.d13.daikon",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.da.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.da antes de word.n5.d13.daikon."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d13.daikon."
+        },
+        {
+          "objectiveId": "obj.kana.ko.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ko antes de word.n5.d13.daikon."
+        },
+        {
+          "objectiveId": "obj.kana.n.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.n antes de word.n5.d13.daikon."
+        },
+        {
+          "objectiveId": "obj.word.n5.d05.yasai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d05.yasai antes de word.n5.d13.daikon."
+        },
+        {
+          "objectiveId": "obj.word.n5.d08.shiroi.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d08.shiroi antes de word.n5.d13.daikon."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.daikon.written-form-production",
+      "itemId": "word.n5.d13.daikon",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d13.daikon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 大根 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.daikon.listening-comprehension",
+      "itemId": "word.n5.d13.daikon",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d13.daikon.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 大根 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.hakusai.lexical-meaning-retrieval",
+      "itemId": "word.n5.d13.hakusai",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "reading",
+      "dimension": "lexical-meaning-retrieval",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.kana.ha.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ha antes de word.n5.d13.hakusai."
+        },
+        {
+          "objectiveId": "obj.kana.ku.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.ku antes de word.n5.d13.hakusai."
+        },
+        {
+          "objectiveId": "obj.kana.sa.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.sa antes de word.n5.d13.hakusai."
+        },
+        {
+          "objectiveId": "obj.kana.i.kana-decoding",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar kana.i antes de word.n5.d13.hakusai."
+        },
+        {
+          "objectiveId": "obj.word.n5.d08.fuyu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d08.fuyu antes de word.n5.d13.hakusai."
+        },
+        {
+          "objectiveId": "obj.word.n5.d05.taberu.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "independent-recall",
+          "reason": "Recuperar word.n5.d05.taberu antes de word.n5.d13.hakusai."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.hakusai.written-form-production",
+      "itemId": "word.n5.d13.hakusai",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "written-production",
+      "dimension": "written-form-production",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d13.hakusai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado de 白菜 antes de pedir su forma."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo generado; contenido y prerrequisitos requieren revisión."
+      }
+    },
+    {
+      "id": "obj.word.n5.d13.hakusai.listening-comprehension",
+      "itemId": "word.n5.d13.hakusai",
+      "unitId": "ud.n5.d13.daily-life",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [
+        {
+          "objectiveId": "obj.word.n5.d13.hakusai.lexical-meaning-retrieval",
+          "modality": "reading",
+          "relation": "introduced",
+          "reason": "Presentar el significado escrito de 白菜 antes de recuperar su comprensión auditiva."
+        }
+      ],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo auditivo generado; audio y pronunciación requieren revisión."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.n5.d13.l08",
+    "review": {
+      "status": "draft",
+      "note": "Plan generado; enseñanza y fuentes pendientes de revisión humana."
+    },
+    "sourceRefs": [
+      {
+        "id": "source.content.d4f1992ddc2b",
+        "title": "JMdict:1085420",
+        "url": "https://www.edrdg.org/edrdg/licence.html",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Fuente declarada para トマト; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para キャベツ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 玉ねぎ; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 人参; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 大根; la tabla mantiene pendiente la aprobación lingüística.",
+          "Fuente declarada para 白菜; la tabla mantiene pendiente la aprobación lingüística."
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "id": "teach.batch.n5.d13.l08.lexicon.1",
+        "kind": "model",
+        "title": "Observa las palabras y sus sentidos",
+        "paragraphs": [
+          "Fruto rojo que se come como alimento o ingrediente; el ejemplo lo coloca en una ensalada.",
+          "Verdura de hojas compactas, común en ensaladas y platos cocinados.",
+          "Bulbo comestible que se corta y se usa como ingrediente de muchos platos."
+        ],
+        "itemIds": [
+          "word.n5.d13.tomato",
+          "word.n5.d13.kyabetsu",
+          "word.n5.d13.tamanegi"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d13.tomato.lexical-meaning-retrieval",
+          "obj.word.n5.d13.tomato.written-form-production",
+          "obj.word.n5.d13.tomato.listening-comprehension",
+          "obj.word.n5.d13.kyabetsu.lexical-meaning-retrieval",
+          "obj.word.n5.d13.kyabetsu.written-form-production",
+          "obj.word.n5.d13.kyabetsu.listening-comprehension",
+          "obj.word.n5.d13.tamanegi.lexical-meaning-retrieval",
+          "obj.word.n5.d13.tamanegi.written-form-production",
+          "obj.word.n5.d13.tamanegi.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d13.tomato.1",
+            "itemId": "word.n5.d13.tomato",
+            "context": "トマトをサラダに入れます。",
+            "note": "Pongo tomate en la ensalada.",
+            "segments": [
+              "トマト",
+              "サラダ",
+              "入れる"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d13.kyabetsu.1",
+            "itemId": "word.n5.d13.kyabetsu",
+            "context": "キャベツを料理に使います。",
+            "note": "Uso repollo para cocinar.",
+            "segments": [
+              "キャベツ",
+              "料理",
+              "使う"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d13.tamanegi.1",
+            "itemId": "word.n5.d13.tamanegi",
+            "context": "玉ねぎを切って料理します。",
+            "note": "Corto cebolla y preparo la comida.",
+            "segments": [
+              "玉ねぎ",
+              "切る",
+              "料理"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "teach.batch.n5.d13.l08.lexicon.2",
+        "kind": "application",
+        "title": "Aplica las palabras en contexto",
+        "paragraphs": [
+          "Verdura naranja que se añade a sopas y otros platos; aquí se elige el sentido de zanahoria, no ginseng.",
+          "Rábano blanco largo de la cocina japonesa; se distingue de la zanahoria por color y tipo.",
+          "Verdura de hojas claras y apretadas, típica de platos calientes y comidas de invierno."
+        ],
+        "itemIds": [
+          "word.n5.d13.ninjin",
+          "word.n5.d13.daikon",
+          "word.n5.d13.hakusai"
+        ],
+        "introducedObjectiveIds": [
+          "obj.word.n5.d13.ninjin.lexical-meaning-retrieval",
+          "obj.word.n5.d13.ninjin.written-form-production",
+          "obj.word.n5.d13.ninjin.listening-comprehension",
+          "obj.word.n5.d13.daikon.lexical-meaning-retrieval",
+          "obj.word.n5.d13.daikon.written-form-production",
+          "obj.word.n5.d13.daikon.listening-comprehension",
+          "obj.word.n5.d13.hakusai.lexical-meaning-retrieval",
+          "obj.word.n5.d13.hakusai.written-form-production",
+          "obj.word.n5.d13.hakusai.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "ex.word.n5.d13.ninjin.1",
+            "itemId": "word.n5.d13.ninjin",
+            "context": "人参をスープに入れます。",
+            "note": "Pongo zanahoria en la sopa.",
+            "segments": [
+              "人参",
+              "スープ",
+              "入れる"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d13.daikon.1",
+            "itemId": "word.n5.d13.daikon",
+            "context": "大根は白い野菜です。",
+            "note": "El daikon es una verdura blanca.",
+            "segments": [
+              "大根",
+              "白い",
+              "野菜"
+            ]
+          },
+          {
+            "id": "ex.word.n5.d13.hakusai.1",
+            "itemId": "word.n5.d13.hakusai",
+            "context": "白菜は冬によく食べます。",
+            "note": "En invierno se come col china con frecuencia.",
+            "segments": [
+              "白菜",
+              "冬",
+              "食べる"
+            ]
+          }
+        ]
+      }
+    ]
+  }
+}

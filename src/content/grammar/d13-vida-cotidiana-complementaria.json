@@ -1,0 +1,122 @@
+{
+  "schema": 1,
+  "domainId": "d13-vida-cotidiana-complementaria",
+  "level": "N5",
+  "unitId": "ud.n5.d13.daily-life",
+  "patterns": [
+    {
+      "id": "pat.n5.d13.body-part-pain",
+      "lessonId": "batch.n5.d13.l07",
+      "editorialIds": [
+        "N5.13.6",
+        "T.08.1",
+        "T.08.2"
+      ],
+      "pattern": "N が 痛いです",
+      "reading": "あたまがいたいです",
+      "functionEs": "Decir que duele una parte concreta del cuerpo.",
+      "structure": "Nombre de la parte del cuerpo + が + 痛いです。",
+      "level": "N5",
+      "prerequisiteIds": [
+        "word.n5.d04.g2.05.itai",
+        "word.n5.d13.atama",
+        "word.n5.d13.kata",
+        "word.n5.d13.hitai",
+        "pat.n5.d04.i-present"
+      ],
+      "explanationEs": [
+        "Aplica la predicación con adjetivo い ya presentada para decir qué parte del cuerpo duele: parte del cuerpo + が + 痛いです. No introduce una estructura gramatical nueva."
+      ],
+      "contrastNoteEs": "La parte afectada va con が; 痛い describe dolor físico, no el acto de tocar o lastimar algo.",
+      "examples": [
+        {
+          "id": "ex.pattern.n5.d13.body-part-pain.1",
+          "ja": "頭が痛いです。",
+          "reading": "あたまがいたいです",
+          "segments": [
+            "頭",
+            "痛い"
+          ],
+          "es": "Me duele la cabeza.",
+          "audioRef": "audio.n5.d13.grammar.body-part-pain.model-1"
+        },
+        {
+          "id": "ex.pattern.n5.d13.body-part-pain.2",
+          "ja": "肩が痛いです。",
+          "reading": "かたがいたいです",
+          "segments": [
+            "肩",
+            "痛い"
+          ],
+          "es": "Me duele el hombro.",
+          "audioRef": "audio.n5.d13.grammar.body-part-pain.model-2"
+        }
+      ],
+      "drills": [
+        {
+          "id": "drill.n5.d13.body-part-pain.guided",
+          "mode": "guided",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe una oración para decir que te duele la cabeza.",
+          "stimulus": "Cabeza + 痛いです",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "あたまがいたいです"
+          ]
+        },
+        {
+          "id": "drill.n5.d13.body-part-pain.independent.1",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe una oración breve para decir que te duele el hombro.",
+          "stimulus": "Hombro + dolor físico",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "かたがいたいです"
+          ]
+        },
+        {
+          "id": "drill.n5.d13.body-part-pain.independent.2",
+          "mode": "independent",
+          "kind": "short-answer",
+          "modality": "written-production",
+          "dimension": "written-structure-retrieval",
+          "prompt": "Escribe una oración breve para decir que te duele la frente.",
+          "stimulus": "Frente + dolor físico",
+          "responseSpec": {
+            "language": "ja",
+            "system": "hiragana",
+            "input": "keyboard"
+          },
+          "acceptedAnswers": [
+            "ひたいがいたいです"
+          ]
+        }
+      ],
+      "source": {
+        "reference": "temario-02-n5-n4.md",
+        "accessedAt": "2026-10-24",
+        "author": "Shirube"
+      },
+      "license": "Shirube-Original-1.0",
+      "status": "validado",
+      "review": {
+        "status": "draft",
+        "note": "Patrón original compatible con el léxico de síntomas de D13; pendiente revisión humana de japonés y evaluación."
+      },
+      "reusesPatternId": "pat.n5.d04.i-present"
+    }
+  ]
+}

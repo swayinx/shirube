@@ -12,17 +12,13 @@ Coordinador vigente T3 `mcp:60aec804-14f3-46e0-9bf1-f7334b1adde9`, Sol 6.1 high/
 
 **Continuar C07 y C06. C00–C05 permanecen cerradas en su alcance local.** C02 cerró contratos/familias/compatibilidad; C03 selección/FSRS/escala; C04 AUTH/API D1/activos y preparación local. No repetir esas entregas. C14/C15 conservan aceptación integrada y comprobaciones remotas; la URL aún sirve el Worker temporal 503.
 
-C05 integra UI, caché privada, eventos, perfiles y sincronización con evidencia en dos navegadores/Worker D1 locales (`f73e0c5`). Reintentos corregidos en `8425ce1`: 32 pruebas focales/typecheck y revisión Luna max sin hallazgos; C05 cerrada localmente. C07 tiene variantes/contexto integrados; oportunidades compactas `d543ee6` y motivos auditivos `4152870` integrados con derivados, prefijos y build/navegación focales. F08 se detuvo por límite antes de escribir producto; su mapa F08–F10 ya existe.
+C05 integra UI, caché privada, eventos, perfiles y sincronización con evidencia en dos navegadores/Worker D1 locales (`f73e0c5`). Reintentos corregidos en `8425ce1`: 32 pruebas focales/typecheck y revisión Luna max sin hallazgos; C05 cerrada localmente. C07 tiene variantes/contexto integrados; oportunidades compactas `d543ee6` y motivos auditivos `4152870` integrados con derivados, prefijos y build/navegación focales. F08/F09 ya están integradas draft; su mapa F08–F10 se conserva como referencia.
 
 **Candidatos del relevo integrados por piezas:** reintentos C05 (`8425ce1`) y
 compactas/motivos de audio C07, con pruebas y derivados. El checkpoint original
 sigue en `output/verification/usage-limited-20261024/state.json`; los ocho
 informes ajenos se preservan sin seguimiento. F08 corregida `d80be45` y F09 `06bc149` integradas draft mediante adaptador común;
-35 clips F08 y 12 F09 ya comprobados, 25 F09 siguen planned. C06 tiene matriz
-de 90 casos en tres motores sin desbordes; entrada/zoom/perfiles pendientes.
-F10 con controles `7a44743` espera integración y hay un ajuste de etiquetas de
-respuesta F08 pendiente. Luna max produce suplemento N5 y cierra QA focal C06; máximo dos hijos,
-sin nietos. La cola conserva la siguiente acción y los límites exactos.
+35 clips F08 y 12 F09 comprobados,25 F09 planned (`e7c200d`, push). F10 integrado draft con ocho clips y cuatro planned; formato F08 corregido y abierta auditiva española validada sin puntuación. D13 integra60 lemas,122 clips y dos familias P1 corregidas; build/navegador/prefijos históricos pasan. C06:90 casos responsive,103 checks de entrada y zoom Chromium200% pasan; reflow320px tres motores pasa; zoom/portapapeles nativos FF/WK no medidos. Continuar realización acústica F09/F10, portadas/cobertura y cierre C06; cola con evidencia exacta. Máximo dos hijos Luna max/default, sin nietos.
 
 **Gasto cero:** Workers/D1 y Zero Trust Free, R2 retirado y renovación cancelada. Static Assets autenticados; conservar privacidad al agotar cuota. Alerta US$0,01 no es tope duro. [Contrato/evidencia](funcionalidades/acceso-y-sincronizacion.md#restricción-de-gasto-cero--2026-10-23).
 
@@ -32,7 +28,7 @@ Cloudflare, Access/OTP, D1 y GitHub privado/SSH están preparados. API/sync/offl
 
 - Sobre `86c353d`: 411 lecciones curriculares +85 repasos (F75/N5142/N4134/N360), 1.678 lemas y 294 patrones; N2/N1 sin producción. Inventario ≠ cobertura pedagógica ni producto terminado.
 - Ya existen tablas/generador, grafo/elegibilidad, UI elegida, Session v1, cinco perfiles locales y copias. Entrada canónica `src/main.tsx`; núcleo `src/course/`; perfiles `src/learning/profile-*`; UI `prototipo-ui/`. Los orígenes 5173/5174 guardan datos separados.
-- Avance posterior: C00–C04 cerradas localmente con contratos, motor de repaso, AUTH/API y evidencia registrada. Pendientes: cierre C05, contenido/medios C07–C13, UI/movilidad C06, aceptación C14 y despliegue privado C15. No confundir implementación local con producto remoto terminado.
+- Avance posterior: C00–C05 cerradas localmente con contratos, motor de repaso, AUTH/API, sync y evidencia registrada. Pendientes: contenido/medios C07–C13, UI/movilidad C06, aceptación C14 y despliegue privado C15. No confundir implementación local con producto remoto terminado.
 - [RITMO-01](plan-recursos-y-trabajo/README.md#diagnóstico-de-ritmo--ritmo-01-2026-10-23): Vitest duplicaba copias bajo output; validación por dominio recorría todo; pipeline repite cargas. Benchmark 20k: 166,9/150 ms en el diagnóstico, sin atribuirlo a regresión no demostrada.
 - [Matriz histórica AU/AG](plan-maestro/auditoria-global-g0-g8.md): localizar hallazgos, sin reejecutar todo. AU-03a/b → C02; AU-03c → C00/C06; AU-04a/b → C07; AU-05a/b → C08; A1 N3 → C09. Ruta y paridad históricas pasan en su ámbito; no cierran el producto entero.
 

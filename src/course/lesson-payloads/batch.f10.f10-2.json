@@ -1,0 +1,154 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f10.f10-2",
+  "lessonContent": {
+    "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Los controles TTS y requisitos de grabación están declarados; los archivos aún no existen.",
+    "note": "Draft: los 12 clips no se han generado ni grabado; escucha y puntuación siguen bloqueadas hasta que existan y se verifiquen los medios."
+  },
+  "items": [
+    {
+      "id": "phrase.f10.2.accent-list",
+      "form": "あなた、はし",
+      "reading": "",
+      "context": "Lista de あなた y はし; en take-a はし representa 橋 (puente, L-H) y en take-c 箸 (palillos, H-L). La coma solo separa modelos; kana no distingue esos sentidos.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f10.model.mizuumi",
+      "form": "みずうみ",
+      "reading": "",
+      "context": "Modelo de fuente: la referencia ubica el núcleo en う.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "meaning": "lago",
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "word.f10.model.natsuyasumi",
+      "form": "なつやすみ",
+      "reading": "",
+      "context": "Modelo de fuente: la referencia ubica el núcleo en や.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "meaning": "vacaciones de verano",
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.f10.2.first-nucleus",
+      "itemId": "phrase.f10.2.accent-list",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.phrase.f10.2.accent-list.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En la primera palabra de la lista, escribe el ordinal de la mora que lleva el núcleo de acento.",
+      "acceptedAnswers": [
+        "segunda mora"
+      ],
+      "audioRef": "audio.f10.2.take-a"
+    },
+    {
+      "id": "independent.short-answer.f10.2.second-nucleus",
+      "itemId": "phrase.f10.2.accent-list",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.phrase.f10.2.accent-list.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "En la segunda palabra, la que nombra los palillos, escribe el ordinal de la mora con núcleo de acento.",
+      "acceptedAnswers": [
+        "primera mora"
+      ],
+      "audioRef": "audio.f10.2.take-c"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.phrase.f10.2.accent-list.listening-comprehension",
+      "itemId": "phrase.f10.2.accent-list",
+      "unitId": "ud.fund.prosody-f10-2",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f10.f10-2",
+    "steps": [
+      {
+        "id": "f10-2.guided-models",
+        "kind": "model",
+        "title": "Núcleo de acento y caída tonal",
+        "paragraphs": [
+          "Cada palabra puede tener un patrón léxico propio. El núcleo es el punto tras el cual cae la altura; no significa que esa mora deba decirse con más fuerza.",
+          "Modelos consultados en TUFS: みずうみ lleva el núcleo en う y なつやすみ en や. Se identifica la posición respecto a las moras; no se copia la respuesta desde la escritura.",
+          "La primera pista conserva あなた L-H-L y la segunda cambia はし según el sentido de “puente” (L-H) o “palillos” (H-L). Estos dos objetivos concretos no se convierten en prerrequisito general de vocabulario ni de N5."
+        ],
+        "itemIds": [
+          "phrase.f10.2.accent-list",
+          "word.f10.model.mizuumi",
+          "word.f10.model.natsuyasumi"
+        ],
+        "introducedObjectiveIds": [
+          "obj.phrase.f10.2.accent-list.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "example.f10.2.mizuumi-nucleus",
+            "itemId": "word.f10.model.mizuumi",
+            "context": "La página de acento sitúa el núcleo en う; la caída se reconoce después de ese punto conforme a la definición de la misma fuente.",
+            "note": "Fuente: source.coelang.f10-accent. La posición es léxica; no inferirla de kana."
+          },
+          {
+            "id": "example.f10.2.natsuyasumi-nucleus",
+            "itemId": "word.f10.model.natsuyasumi",
+            "context": "La página de acento sitúa el núcleo en や; contar moras ayuda a describir dónde ocurre la caída.",
+            "note": "Fuente: source.coelang.f10-accent. No se traslada el patrón a otra palabra."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.coelang.f10-accent",
+        "title": "Tokyo University of Foreign Studies — Japanese pronunciation 1.8.1 Accent",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-08-01.php",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Define el acento japonés estándar como variación de altura dentro de la palabra y contrasta はし (橋: baja-alta) con はし (箸: alta-baja).",
+          "Explica el núcleo como punto léxico seguido por una caída; presenta みずうみ con núcleo en う y なつやすみ con núcleo en や.",
+          "Distingue 鼻が (baja-alta-alta) de 花が (baja-alta-baja) mediante el acento y la partícula posterior; la transcripción kana no contiene el contorno.",
+          "Presenta あなた con núcleo en な, lo que permite contrastar una caída interior con una inicial o final."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+    }
+  }
+}

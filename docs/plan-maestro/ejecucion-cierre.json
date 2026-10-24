@@ -419,7 +419,8 @@
         "A12"
       ],
       "taskIds": [
-        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c06-input-acceptance-r1-max-20261024"
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c06-input-acceptance-r1-max-20261024",
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c06-zoom-acceptance-r2-max-20261024"
       ],
       "commits": [],
       "evidence": [
@@ -427,8 +428,8 @@
         "output/playwright/c06-matrix-20261024/{chromium,firefox,webkit}-study.json"
       ],
       "blocker": null,
-      "progress": "Matriz compilada de 6 vistas × 5 tamaños × 3 motores: 90 casos, sin overflow/error de carga; estudio hidratado repetido 15 casos sin fallos. Chromium/Firefox156 y WebKit26.6 locales; no dispositivo físico. Entrada/IME/tacto/zoom/perfiles aún pendientes. Firefox/WebKit entrada/IME sintético y foco pasan. Chromium afectado por reemplazo de chunks del entorno; QA faltante delegada sobre artefacto congelado5192, sin fallo producto confirmado.",
-      "nextAction": "Integrar dictamen focal Luna max de entrada/zoom/perfiles; corregir solo defectos concretos, conservando matriz UI y límites físicos."
+      "progress": "Matriz90+15 y QA103 checks pasan, 5NA. Seguimiento: Chromium zoom real200% seis vistas pasa; reflow320CSSpx tres motores sin overflow; pegado sintético FF/WK pasa. No P0/P1/P2 observado. Zoom nativo/portapapeles real FF/WK no medidos; IME/tacto siguen emulados. C06 permanece abierta para evaluar estos límites contra A11/A12 al cierre.",
+      "nextAction": "Consolidar A11/A12 con evidencia de reflow/entrada existente y resolver la aceptación de los métodos restantes sin repetir la matriz ni presentar síntesis como interacción física."
     },
     {
       "id": "C07",
@@ -461,14 +462,17 @@
         "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-source-r1-max-20261024",
         "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f10-source-r1-max-20261024",
         "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-n5-supplement-60-source-r1-max-20261024",
-        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f10-controls-r2-max-20261024"
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f10-controls-r2-max-20261024",
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-d13-sample-review-r1-max-20261024",
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-realizable-controls-r2-max-20261024"
       ],
       "commits": [
         "d71683e",
         "880526f",
         "07d9671",
         "b2e130c",
-        "94ea5e4"
+        "94ea5e4",
+        "e7c200d"
       ],
       "evidence": [
         "output/verification/c03-20261024/c07-h03.log",
@@ -487,16 +491,33 @@
         "output/verification/c07-foundation-counts.json",
         "output/verification/c07-foundation-disposition.json",
         "output/verification/c07-foundation-build-ui.log",
-        "output/playwright/c07-foundation-20261024/f08-final-browser.json"
+        "output/playwright/c07-foundation-20261024/f08-final-browser.json",
+        "output/verification/c07-d13-f10-build-ui.log",
+        "output/verification/c07-d13-f10-generate-final-r3.log",
+        "output/verification/c07-d13-f10-tests-final.log",
+        "output/verification/c07-d13-f10-typecheck-final.log",
+        "output/verification/c07-d13-f10-history.log",
+        "output/verification/c07-d13-projected-evaluation.json",
+        "output/verification/c07-d13-context-resolution.json",
+        "output/verification/c07-f10-media-results.json",
+        "output/verification/c07-f10-tts-controls-final.log",
+        "output/verification/c07-d13-f10-links.json",
+        "output/playwright/c07-d13-f10-20261024/f08-browser.json",
+        "output/playwright/c07-d13-f10-20261024/open-listening-r2.json"
       ],
       "blocker": null,
-      "progress": "F08/F09 integrados draft: 13 lecciones/18 objetivos/57 tareas; 54 estímulos fonéticos sin inflar lemas ni prerequisitos antiguos, 13 disposiciones parciales recíprocas. 35+12 clips disponibles, 25 F09 planned. Build/typecheck/guardias y navegador real F08 pasan. C07-F08-RESP P2 de etiquetas/formato pendiente. F10 controles 7a44743 recibido; suplemento N5 activo.",
-      "nextAction": "Integrar F10 y controles TTS; adaptar formato de respuesta/etiquetas y abierta auditiva española compartidos. Integrar suplemento N5 al recibirlo; cerrar cobertura/medios/portadas/muestra F/N5.",
+      "progress": "F08/F09 draft e7c200d:47 clips/25 F09 planned. Integración F10:6 lecciones/12 tareas,8 clips controlados disponibles y4 planned; contrato auditivo ja/romaji y abierta española pasa fuente/UI. D13:60 lemas/10 lecciones,134 variantes contextuales aceptadas en proyección real; dos familias P1 resueltas,122 clips disponibles; aplicación gramatical marcada reutilización. Build/UI/typecheck/5 pruebas/fixture/prefijos432-81-20922 pasan; F08 escucha real y abierta bloqueada F10 comprobadas en navegador. No revisión humana ni cierre F/N5.",
+      "nextAction": "Integrar realización acústica F09 en curso; completar cuatro refs F10 y sus notas de disponibilidad; producir portadas semánticas F/N5, cerrar cobertura y muestra final del nivel.",
       "remainingIssues": [
         {
-          "id": "C07-F08-RESP",
+          "id": "C07-F10-MEDIA",
           "severity": "P2",
-          "description": "Transcripción latina etiquetada español y título de lectura en escucha; prompt específico/evaluación funcionan. Usar ja/romaji existente y presentación por contrato, junto a abiertas auditivas F10."
+          "description": "Cuatro clips F10 siguen planned con requisitos humanos del autor; resolver realización preservando objetivos acústicos y actualizar notas draft que aún dicen que no hay clips."
+        },
+        {
+          "id": "C07-F09-MEDIA",
+          "severity": "P2",
+          "description": "25 refs F09 planned; Luna max analiza realización/controles sin síntesis paralela."
         }
       ]
     },
@@ -1560,7 +1581,7 @@
       "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-n5-supplement-60-source-r1-max-20261024",
       "deliverable": "C07",
       "title": "N5 suplemento léxico práctico",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "providerInstanceId": "codex",
       "options": {
@@ -1573,8 +1594,8 @@
         "src/content/grammar/d13-vida-cotidiana-complementaria.json"
       ],
       "isolation": "worktree",
-      "candidateCommit": null,
-      "integration": "pending"
+      "candidateCommit": "58e5cc1b33b168fcc14471f809a3468245fc77f1",
+      "integration": "integrated_draft_with_review_fixes"
     },
     {
       "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f10-controls-r2-max-20261024",
@@ -1594,14 +1615,14 @@
         "src/content/audio-references/f10.json"
       ],
       "isolation": "worktree",
-      "integration": "pending",
+      "integration": "integrated_draft_with_eight_clips",
       "evidence": "/home/chris/.t3/worktrees/shirube/t3-1346b6e1/output/verification/c07-f10-controls-20261024/README.md"
     },
     {
       "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c06-input-acceptance-r1-max-20261024",
       "deliverable": "C06",
       "title": "Entrada/zoom/perfiles focales en artefacto congelado",
-      "status": "running",
+      "status": "completed",
       "model": "gpt-6-luna",
       "providerInstanceId": "codex",
       "options": {
@@ -1612,7 +1633,59 @@
       "ownership": [
         "output/verification/c06-input-acceptance-20261024/"
       ],
-      "isolation": "worktree"
+      "isolation": "worktree",
+      "evidence": "/home/chris/.t3/worktrees/shirube/t3-a3742a14/output/verification/c06-input-acceptance-20261024/informe.md",
+      "result": "103 checks pass, 5 NA; 0 errores runtime/P0/P1 observados; zoom real pendiente, IME/tacto emulados."
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-d13-sample-review-r1-max-20261024",
+      "deliverable": "C07",
+      "title": "D13 muestra editorial focal",
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
+      "isolation": "worktree",
+      "evidence": "/home/chris/.t3/worktrees/shirube/t3-30822f41/output/verification/c07-d13-sample-review-20261024/review.md",
+      "candidateCommit": "592ce03c85c0fde92c9902fdfcdcea8bacce4e7a",
+      "result": "Dos familias P1 corregidas;134 variantes reales pasan; ejemplos simplificados y prerrequisitos explícitos, aplicación gramatical no nueva."
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c06-zoom-acceptance-r2-max-20261024",
+      "deliverable": "C06",
+      "title": "Zoom real y portapapeles focales",
+      "status": "completed",
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
+      "isolation": "worktree",
+      "evidence": "/home/chris/.t3/worktrees/shirube/t3-be7e06b2/output/verification/c06-zoom-acceptance-20261024/informe.md",
+      "result": "Chromium zoom real200% seis vistas pasa; reflow320px tres motores pasa; zoom nativo y portapapeles real FF/WK no comprobados; insertFromPaste sintético pasa."
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-realizable-controls-r2-max-20261024",
+      "deliverable": "C07",
+      "title": "F09 realización acústica de pendientes",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
+      "baseCommit": "e7c200d",
+      "ownership": [
+        "src/course/f09-batch.json",
+        "src/content/audio-references/f09.json"
+      ],
+      "isolation": "worktree",
+      "integration": "pending"
     }
   ],
   "executionPause": {

@@ -2,9 +2,9 @@
 
 ## Finalidad y contrato
 
-Runtime compartido para registrar respuestas japonesas de texto libre que requieren
-revisión humana. Una tarea `open-response` exige `prompt`, `stimulus` textual no
-vacío, `rubricRef`, entrada por teclado en japonés (`free-text`) y no permite
+Runtime compartido para registrar respuestas de texto libre que requieren
+revisión humana (japonés; también español en comprensión auditiva). Una tarea `open-response` exige `prompt`, `stimulus` textual no
+vacío, `rubricRef`, entrada por teclado en el idioma admitido (`free-text`) y no permite
 `acceptedAnswers`. El envío se registra append-only como `submitted-for-review`,
 con fecha real y el `objectiveId` de la tarea. No se puntúa automáticamente ni
 equivale a acierto, fallo, recuperación independiente, dominio o repaso.
@@ -79,3 +79,24 @@ hijo se reutilizan con procedencia, y se amplía la regresión de checkpoint en 
 Evidencia: `output/verification/c02-open-integration-20261023/` y worktree del hijo
 `/home/chris/.t3/worktrees/shirube/t3-cb518318/output/verification/c02-open-recovery-20261023/`.
 No es revisión humana de respuestas ni cierre completo C02.
+
+
+## C07 — formatos y escucha abierta compartidos (2026-10-24)
+
+El contrato admite texto libre por teclado en japonés o español. La modalidad
+se declara en el objetivo: una abierta auditiva conserva `audioRef` y su estímulo
+sin transcripción resuelta. El reproductor compartido habilita la respuesta al
+finalizar el clip; antes del envío no muestra modelo ni rúbrica. El envío sigue
+`submitted-for-review`, sin calificación ni recuperación independiente. Las
+abiertas no auditivas anteriores conservan su restricción de japonés.
+
+`response-contract.ts` y `response-instructions.json` poseen formatos y etiquetas;
+la UI los consume también para respuestas cerradas auditivas `ja/romaji` de F08.
+`catalog.ts` valida forma/modalidad, y `beginner-practice.tsx` comparte el mismo
+reproductor entre abiertas y cerradas. `inicio-cero.tsx` presenta la modalidad del
+objetivo. Session v1 y los intentos previos no cambian.
+
+Para ampliar un formato, modificar contrato/instrucciones, validación y sus
+consumidores; no deducir idioma de la modalidad ni añadir excepciones por tarea.
+Pruebas y navegación de esta integración se registran en la cola C07 al cerrar.
+La disponibilidad y revisión de cada clip siguen siendo requisitos separados.

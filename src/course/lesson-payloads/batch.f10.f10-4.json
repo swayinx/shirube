@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "lessonId": "batch.f10.f10-4",
+  "lessonContent": {
+    "intro": "Primero observa el modelo guiado y su fuente; después escucha y responde por escrito sin ver transcripción ni patrón. Los controles TTS y requisitos de grabación están declarados; los archivos aún no existen.",
+    "note": "Draft: los 12 clips no se han generado ni grabado; escucha y puntuación siguen bloqueadas hasta que existan y se verifiquen los medios."
+  },
+  "items": [
+    {
+      "id": "sentence.f10.4.ikimasuka",
+      "form": "いきますか",
+      "reading": "",
+      "context": "Frase original de práctica que admite funciones distintas según entonación y situación.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-09-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "sentence.f10.model.ikimasu",
+      "form": "いきます",
+      "reading": "",
+      "context": "Modelo de frase declarativa usado en la práctica de TUFS.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-09-02.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    },
+    {
+      "id": "sentence.f10.model.soudesuka",
+      "form": "そうですか",
+      "reading": "",
+      "context": "Modelo de contraste entre pregunta con subida y respuesta/confirmación sin ella.",
+      "source": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-09-01.php",
+      "review": {
+        "status": "draft",
+        "note": "F10: estímulo fonético/prosódico; no cuenta como objetivo léxico ni crea prerrequisitos de vocabulario. Revisión lingüística y de forma pendiente. No cuenta como objetivo léxico ni crea prerrequisitos de vocabulario; es estímulo fonético/prosódico. Revisión lingüística pendiente."
+      },
+      "contentRole": "phonetic-stimulus"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "independent.short-answer.f10.4.information-question",
+      "itemId": "sentence.f10.4.ikimasuka",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.sentence.f10.4.ikimasuka.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "El interlocutor aún no ha dicho si irá. Escucha y escribe qué función cumple la frase en esta escena.",
+      "acceptedAnswers": [
+        "pregunta"
+      ],
+      "audioRef": "audio.f10.4.take-a"
+    },
+    {
+      "id": "independent.short-answer.f10.4.confirmation",
+      "itemId": "sentence.f10.4.ikimasuka",
+      "kind": "short-answer",
+      "mode": "independent",
+      "objectiveId": "obj.sentence.f10.4.ikimasuka.listening-comprehension",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Acabas de oír un plan y repites la frase para comprobar que lo entendiste. Escucha y escribe qué función cumple aquí.",
+      "acceptedAnswers": [
+        "confirmación"
+      ],
+      "audioRef": "audio.f10.4.take-d"
+    }
+  ],
+  "objectives": [
+    {
+      "id": "obj.sentence.f10.4.ikimasuka.listening-comprehension",
+      "itemId": "sentence.f10.4.ikimasuka",
+      "unitId": "ud.fund.prosody-f10-4",
+      "modality": "listening",
+      "dimension": "listening-comprehension",
+      "status": "draft",
+      "prerequisites": [],
+      "review": {
+        "status": "draft",
+        "note": "Objetivo receptivo con respuesta escrita; dos audioRefs distintos están definidos, pero aún no hay archivos. No hay audio evaluable ni aprobación de pronunciación."
+      }
+    }
+  ],
+  "teachingPlan": {
+    "lessonId": "batch.f10.f10-4",
+    "steps": [
+      {
+        "id": "f10-4.guided-models",
+        "kind": "model",
+        "title": "Declaración, pregunta y confirmación",
+        "paragraphs": [
+          "Acento de palabra e entonación de oración son dimensiones separadas: la pregunta puede elevar la última mora sin rehacer el patrón léxico anterior.",
+          "La figura de práctica de TUFS para 行きますか representa el contorno base de cinco moras L-L-H-H-L; la pregunta eleva solo la mora final (terminalRise), mientras la verificación conserva la base sin subida.",
+          "Las dos escenas acotan el significado: una persona que aún no conoce el plan pregunta; otra repite un plan recién oído para confirmarlo. Así la clave “pregunta / confirmación” depende del patrón controlado y del contexto explícito, no del signo ni de una regla pragmática universal."
+        ],
+        "itemIds": [
+          "sentence.f10.4.ikimasuka",
+          "sentence.f10.model.ikimasu",
+          "sentence.f10.model.soudesuka"
+        ],
+        "introducedObjectiveIds": [
+          "obj.sentence.f10.4.ikimasuka.listening-comprehension"
+        ],
+        "examples": [
+          {
+            "id": "example.f10.4.question-rise",
+            "itemId": "sentence.f10.4.ikimasuka",
+            "context": "Toma TTS ilustrativa: base L-L-H-H-L y subida terminal solo en か; en la escena el hablante aún no sabe si la otra persona irá.",
+            "note": "Fuente TUFS: source.coelang.f10-intonation y source.coelang.f10-intonation-practice. No es evaluación de naturalidad humana."
+          },
+          {
+            "id": "example.f10.4.confirmation-no-rise",
+            "itemId": "sentence.f10.4.ikimasuka",
+            "context": "Toma TTS ilustrativa: el mismo contorno léxico base sin subida terminal; el hablante repite un plan recién oído para confirmar.",
+            "note": "La fuente distingue esta función por contexto; no se infiere de la transcripción sola."
+          }
+        ]
+      }
+    ],
+    "sourceRefs": [
+      {
+        "id": "source.coelang.f10-intonation",
+        "title": "Tokyo University of Foreign Studies — Japanese pronunciation 1.9.1 Intonation",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-09-01.php",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Distingue acento de palabra e intonación de oración; el ejemplo interrogativo eleva la última mora sin cambiar el acento léxico.",
+          "Contrasta そうですか con subida final como pregunta y sin subida como respuesta, acuerdo o decepción; 行きますか sin subida puede funcionar como confirmación o sugerencia según el contexto."
+        ]
+      },
+      {
+        "id": "source.coelang.f10-intonation-practice",
+        "title": "Tokyo University of Foreign Studies — Japanese pronunciation 1.9.2 Intonation practice",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/01-09-02.php",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "Contrasta ejemplos declarativos, interrogativos y de verificación para 行きます, 食べます, 飲みます, 始めます y 困ります."
+        ]
+      },
+      {
+        "id": "source.coelang.f10-accent-intonation",
+        "title": "Tokyo University of Foreign Studies — Japanese pronunciation 3.2.1 Accent and Intonation",
+        "url": "https://www.coelang.tufs.ac.jp/ja/en/pmod/practical/03-02-01.php",
+        "accessedAt": "2026-10-24",
+        "claims": [
+          "La subida interrogativa final conserva el patrón de acento léxico; el ejemplo あなた mantiene baja-alta-baja antes de elevar la última mora.",
+          "La fuente indica que una subida final lenta y gradual puede sonar escéptica en el ejemplo explicado; no lo presenta como clave universal para cualquier frase o contexto."
+        ]
+      }
+    ],
+    "review": {
+      "status": "draft",
+      "note": "Plan draft con modelos textuales ligados a fuentes; falta revisión didáctica y un medio acústico utilizable."
+    }
+  }
+}

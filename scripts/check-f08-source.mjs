@@ -105,7 +105,7 @@ for (const targetId of expectedEditorialIds) {
     const ref = refs[index];
     const examples = plan?.steps.flatMap(step => step.examples ?? []) ?? [];
     if (task.mode !== 'independent' || task.kind !== 'short-answer' || task.itemId !== objective?.itemId || task.payloadLoading !== undefined) fail(`Tarea no es respuesta breve independiente compatible: ${task.id}`);
-    if (JSON.stringify(task.responseSpec) !== JSON.stringify({ language: 'es', system: 'free-text', input: 'keyboard' })) fail(`Respuesta debe ser texto libre por teclado: ${task.id}`);
+    if (JSON.stringify(task.responseSpec) !== JSON.stringify({ language: 'ja', system: 'romaji', input: 'keyboard' })) fail(`Respuesta debe ser texto libre por teclado: ${task.id}`);
     if (!task.prompt?.trim() || task.stimulus || task.modelAnswer || task.selfCheckCriteria || task.options || task.choices) fail(`La recuperación filtra modelo o se convierte en opción múltiple: ${task.id}`);
     if (!ref || task.acceptedAnswers?.length !== ref.acceptedAnswers?.length || JSON.stringify(task.acceptedAnswers) !== JSON.stringify(ref.acceptedAnswers) || !task.acceptedAnswers.includes(ref.writtenAnswer)) fail(`Respuesta/ref inconsistente: ${task.id}`);
     if ([ref?.transcript].some(answer => answer && task.prompt.includes(answer)) || [ref?.writtenAnswer, ...(ref?.acceptedAnswers ?? [])].some(answer => answer && containsStandaloneLatin(task.prompt, answer))) fail(`La recuperación filtra transcripción o solución: ${task.id}`);
