@@ -450,7 +450,8 @@
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-lesson-audio-reasons-20261024",
         "node:delegated-task:command%3Amcp%3A4eb65cdd-af61-4716-a3ca-5c9c39198fb4%3Adelegate-task%3Ashirube-c07-f08-receptive-source-20261024",
         "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f08-source-r2-20261024-solhandoff",
-        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f08-complete-source-r3-max-20261024"
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f08-complete-source-r3-max-20261024",
+        "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-source-r1-max-20261024"
       ],
       "commits": [
         "d71683e",
@@ -462,10 +463,14 @@
         "output/verification/c03-20261024/c07-h03.log",
         "output/verification/c05-20261024/c07-history-check.log",
         "output/verification/c05-20261024/teaching-final.log",
-        "output/verification/c05-20261024/build-ui.log"
+        "output/verification/c05-20261024/build-ui.log",
+        "output/verification/c07-handoff-check-compact-opportunities.mjs.log",
+        "output/verification/c07-handoff-check-review-session.mjs.log",
+        "output/verification/c07-handoff-build-ui.log",
+        "output/playwright/c07-handoff-20261024/browser-result.txt"
       ],
       "blocker": null,
-      "progress": "H01: 146 decisiones revisadas; variantes aisladas conservadas y siete listas contextuales. 1806 transiciones históricas exactas; familia integrada sin cerrar C07. H07, F08–F10, medios, portadas y muestra final pendientes."
+      "progress": "H01: 146 decisiones revisadas; variantes aisladas conservadas y siete listas contextuales. 1806 transiciones históricas exactas; familia integrada sin cerrar C07. H07, F08–F10, medios, portadas y muestra final pendientes. Oportunidades compactas/motivos auditivos integrados: 105 canónicas, 210 tareas nuevas, prefijos 432/81/20922 intactos; build y Chromium focal pasan. F08 candidato preservado pero requiere corrección semántica; F08/F09 nuevas tareas max en curso."
     },
     {
       "id": "C08",
@@ -1477,6 +1482,24 @@
         "src/course/f08-batch.json",
         "src/content/audio-references/f08.json",
         "scripts/check-f08-source.mjs"
+      ],
+      "isolation": "worktree"
+    },
+    {
+      "taskId": "node:delegated-task:command%3Amcp%3A509cd15b-df67-4e1c-a72a-7093be42d1b9%3Adelegate-task%3Ashirube-c07-f09-source-r1-max-20261024",
+      "deliverable": "C07",
+      "title": "F09 fuente duración/ritmo y límites acústicos",
+      "status": "running",
+      "model": "gpt-6-luna",
+      "providerInstanceId": "codex",
+      "options": {
+        "reasoningEffort": "max",
+        "serviceTier": "default"
+      },
+      "baseCommit": "9640113",
+      "ownership": [
+        "src/course/f09-batch.json",
+        "src/content/audio-references/f09.json"
       ],
       "isolation": "worktree"
     }

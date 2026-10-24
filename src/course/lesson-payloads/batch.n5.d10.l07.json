@@ -1102,6 +1102,38 @@
       ],
       "textRef": "text.n5.d10.reading.02",
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.07.dokusho.meaning.context",
+      "itemId": "word.n5.d10.g2.07.dokusho",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.07.dokusho.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «読書» en esta oración.",
+      "stimulus": "読書です。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.07.dokusho.form.context",
+      "itemId": "word.n5.d10.g2.07.dokusho",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.07.dokusho.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «lectura» según este contexto.",
+      "stimulus": "＿＿です。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [

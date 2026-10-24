@@ -5,7 +5,7 @@ import { teachingIndexForLesson, teachingPublicationIssuesFromIndex as teachingP
 import { didacticUnits, learningPathLessonIds, lessonById, lessons, objectiveById, objectiveIndexById, objectivePublicationIssues, reviewLessonIds, taskByLessonAndId, type Modality, type Objective, type Task } from './catalog-runtime';
 import selectionPolicy from './selection-policy.json';
 import { activeLesson, evaluatedAttempts, evidenceRevisionMatches, independent, type EvaluatedSessionAttempt, type Session } from './session';
-import { listeningPracticeUsable } from './media';
+import { listeningPracticeUsable, mediaResources } from './media';
 import { textAudioRefsFor } from './texts';
 
 export type CourseAccess = { access: 'preview' | 'published' };
@@ -249,10 +249,19 @@ function eligibilityForObjectives(objectiveIds: string[], options: CourseAccess,
 function taskListeningBlockReasons(task: Task, options: CourseAccess): string[] | undefined {
   if (objectiveById.get(task.objectiveId)?.dimension !== 'listening-comprehension') return undefined;
   const audioRefs = task.textRef ? textAudioRefsFor(task.textRef) : task.audioRef ? [task.audioRef] : [];
-  const media = audioRefs.map(audioRef => listeningPracticeUsable(audioRef, options.access));
-  const reasons = media.flatMap(value => value.reasons);
-  const usable = audioRefs.length > 0 && media.every(value => value.usable);
-  return usable ? undefined : [`Escucha bloqueada: ${reasons.join('; ') || 'el pasaje no tiene audio declarado.'}`];
+  const blocked = audioRefs.flatMap(audioRef => {
+    const result = listeningPracticeUsable(audioRef, options.access);
+    if (result.usable) return [];
+    const resource = mediaResources.find(value => value.id === audioRef);
+    const plannedReason = resource && (resource.status === 'planned' || !resource.file)
+      ? (resource as typeof resource & { plannedReason?: string }).plannedReason
+      : undefined;
+    const detail = unique([...result.reasons, ...(plannedReason ? [plannedReason] : [])]).join('; ');
+    return [`${audioRef}: ${detail || 'medio no utilizable.'}`];
+  });
+  return audioRefs.length > 0 && blocked.length === 0
+    ? undefined
+    : [`Escucha bloqueada: ${blocked.join('; ') || 'el pasaje no tiene audio declarado.'}`];
 }
 
 function applyTaskAvailability(task: Task, result: LessonEligibilityEvaluation, options: CourseAccess): LessonEligibilityEvaluation {
@@ -304,6 +313,7 @@ function assessLesson(lesson:typeof lessons[number],options:CourseAccess,context
   let draftCount = 0;
   let allTasksEligible = lesson.tasks.length > 0;
   let anyTaskEligible = false;
+  const mediaReasons: string[] = [];
   for (const task of lesson.tasks) {
     const objective = objectiveById.get(task.objectiveId);
     if (!objective) throw new RangeError(`Unknown course objective: ${task.objectiveId}`);
@@ -333,7 +343,9 @@ function assessLesson(lesson:typeof lessons[number],options:CourseAccess,context
       if (objectiveEligible && !review && !context.introduced.has(task.objectiveId)) newObjectiveIds.add(task.objectiveId);
     }
     // Check every task, even when its objective is blocked or shared with another task.
-    const listeningBlocked = taskListeningBlockReasons(task, options) !== undefined;
+    const listeningReasons = taskListeningBlockReasons(task, options);
+    if (listeningReasons) mediaReasons.push(...listeningReasons);
+    const listeningBlocked = listeningReasons !== undefined;
     if (!objectiveEligible || listeningBlocked) allTasksEligible = false;
     else anyTaskEligible = true;
   }
@@ -347,7 +359,7 @@ function assessLesson(lesson:typeof lessons[number],options:CourseAccess,context
   const reviewBlockedCount = publicationBlockedCount - draftCount;
   const teachingIssues=options.access==='published'?teachingPublicationIssues(lesson.id):[];
   const eligible = allTasksEligible && teachingIssues.length===0;
-  const reasons: string[] = [...teachingIssues];
+  const reasons: string[] = [...teachingIssues, ...mediaReasons];
   if (draftCount) reasons.push(options.access === 'preview'
     ? `${draftCount} objetivo(s) siguen en borrador; el acceso de vista previa no afirma revisión editorial.` : 'Publicación bloqueada: hay objetivos que siguen en borrador.');
   if (reviewBlockedCount) reasons.push(options.access === 'preview'

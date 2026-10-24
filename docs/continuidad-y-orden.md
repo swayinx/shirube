@@ -1,3 +1,5 @@
+2026-10-24 — C07 compactas/motivos auditivos M integrados: 105 canónicas/210 tareas nuevas, prefijos 432/81/20922, build y Chromium focal; C07 sigue abierta. [Contrato/evidencia](funcionalidades/contenido-grafo-y-repasos.md#c07--oportunidades-compactas-y-motivos-auditivos-integrados-2026-10-24).
+
 2026-10-24 — C05 cerrada localmente: revisión focal Luna max 0 hallazgos, 8/8 cliente; 32 pruebas/typecheck y navegación local previa conservados. Access/D1 remoto C15; siguiente C06/C07. [Contrato/evidencia](funcionalidades/acceso-y-sincronizacion.md#c05--reintentos-acotados-e-identidad-2026-10-24). Medición read-only comunicada por Astra: 5/17 al corte anterior, inventario ≠ calidad; no repetida.
 
 2026-10-24 — C05 reintentos L integrados: identidad/deltas acotados, cancelación y errores de protocolo sin retry; 32 pruebas y typecheck. Cierre sujeto a revisión focal, remoto C15. Usuario fija Luna max/default para nuevas tareas, conservando F08 iniciada. [Contrato/evidencia](funcionalidades/acceso-y-sincronizacion.md#c05--reintentos-acotados-e-identidad-2026-10-24).

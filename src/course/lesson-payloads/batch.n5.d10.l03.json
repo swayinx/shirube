@@ -775,6 +775,38 @@
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "videojuego",
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.03.geemu.meaning.context",
+      "itemId": "word.n5.d10.g2.03.geemu",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.03.geemu.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «ゲーム» en esta oración.",
+      "stimulus": "ゲームです。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d10.g2.03.geemu.form.context",
+      "itemId": "word.n5.d10.g2.03.geemu",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d10.g2.03.geemu.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "katakana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «videojuego» según este contexto.",
+      "stimulus": "＿＿です。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [

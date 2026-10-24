@@ -726,6 +726,38 @@
       "prompt": "Escribe la forma japonesa correspondiente al significado.",
       "stimulus": "refrigerador",
       "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.02.reizouko.meaning.context",
+      "itemId": "word.n5.d02.g2.02.reizouko",
+      "kind": "meaning",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.02.reizouko.lexical-meaning-retrieval",
+      "responseSpec": {
+        "language": "es",
+        "system": "free-text",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en español qué significa «冷蔵庫» en esta oración.",
+      "stimulus": "冷蔵庫です。",
+      "evidenceRevision": 2,
+      "payloadLoading": "deferred"
+    },
+    {
+      "id": "content.word.n5.d02.g2.02.reizouko.form.context",
+      "itemId": "word.n5.d02.g2.02.reizouko",
+      "kind": "writing",
+      "mode": "independent",
+      "objectiveId": "obj.word.n5.d02.g2.02.reizouko.written-form-production",
+      "responseSpec": {
+        "language": "ja",
+        "system": "hiragana",
+        "input": "keyboard"
+      },
+      "prompt": "Escribe en japonés la forma de diccionario que corresponde a «refrigerador» según este contexto.",
+      "stimulus": "＿＿です。",
+      "evidenceRevision": 3,
+      "payloadLoading": "deferred"
     }
   ],
   "objectives": [

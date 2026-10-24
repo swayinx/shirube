@@ -1266,3 +1266,39 @@ por grupos y `tests/contextual-meaning.test.ts`; 139+127 respuestas positivas y
 parte compilada mayor mide 140.243 B gzip. C07 no está cerrada: quedan densidad de
 oportunidades, otros hallazgos, bases receptivas F08–F10, portadas y medios,
 producción y muestra independiente F/N5.
+
+## C07 — oportunidades compactas y motivos auditivos integrados (2026-10-24)
+
+Pieza M de datos/generación. `build-content-batches.mjs` conserva la omisión de
+guiadas compactas y genera significado/forma aislados y contextuales desde el
+primer ejemplo real de la tabla. No retira tareas ni renumera cursores: añade las
+contextuales tras el prefijo existente. `--artifact-output` permite inspeccionar
+una proyección sin tocar derivados globales. Para cambiar los estímulos editar
+la tabla dueña; para cambiar oportunidades editar el generador común y comprobar
+identidad/prefijos con el control focal. No hay excepciones por palabra.
+`check-compact-opportunities.mjs` verifica las 105 canónicas compactas, 210 nuevas
+tareas y dos estímulos por dimensión, sin IDs duplicados ni omisiones; antes de
+regenerar comprobó el prefijo de las 306 lecciones. Esto es evidencia estructural,
+no una aprobación semántica de todos sus ejemplos: naturalidad/alcance y la
+muestra final de F/N5 siguen pendientes.
+
+`eligibility.ts` conserva motivos concretos de cada audio bloqueado al agregar
+la lección, deduplica el mensaje y mantiene tareas no auditivas elegibles. Incluye
+ID del medio y motivo planned/archivo ausente solo cuando corresponde. La prueba
+`tests/lesson-media-reasons.test.ts` cubre recurso disponible, archivo ausente,
+deduplicación y lectura accesible. No cambia el gate ni convierte audio ausente
+en requisito de aprendizaje. UI y selección consumen el mismo resultado.
+
+Derivados regenerados: contenido, enseñanza, payloads, partes y baseline focal.
+Pasan el control compacto, 432/81/20.922 prefijos históricos por hash, prueba de
+motivos y `build:ui` (69.614 B gzip iniciales, parte mayor 140.769 B, arranque
+534.656 B). Chromium 156 compilado con perfil QA sintético reabrió la nueva tarea
+`content.word.n5.d09.g2.01.tsukeru.meaning.context`, aceptó «encender», conservó su
+ID/revisión 3 y guardó el intento fechado sin ayuda/corrección; sin imágenes en la
+recuperación. No es aprendizaje humano ni revisión editorial completa.
+Evidencia: `output/verification/c07-handoff-*`,
+`output/playwright/c07-handoff-20261024/{task-snapshot,browser-result}.txt`.
+Preview T3 agotó dos snapshots (15 s); se usó Playwright CLI con Chromium local.
+C07 sigue abierta por contenido/cobertura, bases F08–F10, medios, portadas y
+muestra final. El candidato F08 `a31d4d0` no se integra: F.08.1 usa solo vocales
+para consonante-vocal; una tarea nueva conserva/corrige la fuente y la completa.
