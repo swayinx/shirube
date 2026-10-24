@@ -19,15 +19,15 @@ const lexiconFixture = {
   coverTone: 'vocabulary',
   editorialIds: ['TEST.1'],
   lessons: [{ id: 'lesson.fixture.lexicon.1', editorialId: 'TEST.1', title: 'Fixture', description: 'Fixture.', intro: 'Fixture.' }],
-  entries: [{
-    id: 'word.fixture.a', lessonId: 'lesson.fixture.lexicon.1', lemma: 'あ', reading: 'あ', romaji: 'a',
-    meaningEs: 'a', acceptedMeaningsEs: ['a'], pos: 'particle', level: 'N5', editorialIds: ['TEST.1'], kanji: [],
-    prerequisiteItemIds: ['kana.a'], registerBand: 'consenso-registros', contextNoteEs: 'Ejemplo de prueba.',
-    examples: [{ id: 'example.fixture.a', ja: 'あ', reading: 'あ', segments: ['あ'], es: 'a' }],
+  entries: ['あ', 'い', 'あい', 'いい'].map((lemma, index) => ({
+    id: `word.fixture.${index}`, lessonId: 'lesson.fixture.lexicon.1', lemma, reading: lemma, romaji: 'fixture',
+    meaningEs: `sentido ${index}`, acceptedMeaningsEs: [`sentido ${index}`], pos: 'particle', level: 'N5', editorialIds: ['TEST.1'], kanji: [],
+    prerequisiteItemIds: ['kana.a', ...(lemma.includes('い') ? ['kana.i'] : [])], registerBand: 'consenso-registros', contextNoteEs: 'Ejemplo de prueba.',
+    examples: [{ id: `example.fixture.${index}`, ja: lemma, reading: lemma, segments: [lemma], es: `sentido ${index}` }],
     source: { lexicon: 'Fixture', url: 'https://example.org/source', accessedAt: '2026-10-19', examplesAuthor: 'Fixture' },
     license: { lexicon: 'Fixture-1.0', examples: 'Fixture-1.0' }, status: 'generado',
     review: { status: 'draft', note: 'Fixture sin revisión humana.' },
-  }],
+  })),
 };
 const grammarFixture = {
   schema: 1,
@@ -36,7 +36,7 @@ const grammarFixture = {
   unitId: 'ud.fixture.lexicon',
   patterns: [{
     id: 'pattern.fixture.a', lessonId: 'lesson.fixture.lexicon.1', editorialIds: ['TEST.1'], pattern: 'あ', reading: 'あ',
-    functionEs: 'Fixture.', structure: 'Fixture.', level: 'N5', prerequisiteIds: ['word.fixture.a', 'kana.a'],
+    functionEs: 'Fixture.', structure: 'Fixture.', level: 'N5', prerequisiteIds: ['word.fixture.0', 'kana.a'],
     explanationEs: ['Fixture.'], contrastNoteEs: 'Fixture.',
     examples: [{ id: 'example.pattern.fixture.a', ja: 'あ', reading: 'あ', segments: ['あ'], es: 'a' }],
     drills: [
@@ -77,7 +77,7 @@ function runFixtureChecks(validateContentBatchSet, catalog) {
       {id:'obj.fixture.canonical.form',itemId:'word.fixture.canonical',dimension:'written-form-production',modality:'written-production'}],
   };
   const aliasLexicon = structuredClone(lexiconFixture);
-  aliasLexicon.entries[0] = { ...aliasLexicon.entries[0], id: 'word.fixture.alias', reusesCanonicalItemId: 'word.fixture.canonical' };
+  aliasLexicon.entries.push({ ...aliasLexicon.entries[0], id: 'word.fixture.alias', reusesCanonicalItemId: 'word.fixture.canonical', examples: [{ ...aliasLexicon.entries[0].examples[0], id: 'example.fixture.alias' }] });
   const aliasGrammar = structuredClone(grammarFixture);
   aliasGrammar.patterns[0].prerequisiteIds[0] = 'word.fixture.canonical';
   const aliasResult = validateContentBatchSet(
@@ -93,15 +93,17 @@ function runFixtureChecks(validateContentBatchSet, catalog) {
   externalBatch.domainId = 'fixture-external';
   externalBatch.unitId = 'ud.fixture.external';
   externalBatch.lessons[0].id = 'lesson.fixture.external.1';
-  externalBatch.entries[0].id = 'word.fixture.external';
-  externalBatch.entries[0].lessonId = externalBatch.lessons[0].id;
-  externalBatch.entries[0].examples[0].id = 'example.fixture.external';
+  for (const [index, entry] of externalBatch.entries.entries()) {
+    entry.id = `word.fixture.external.${index}`;
+    entry.lessonId = externalBatch.lessons[0].id;
+    entry.examples[0].id = `example.fixture.external.${index}`;
+  }
   const external = { file: externalPath, data: externalBatch };
   const externalGrammar = { file: 'src/content/grammar/fixture-external.json', data: { ...structuredClone(grammarFixture), domainId: 'fixture-external', unitId: 'ud.fixture.external', patterns: [] } };
   const selectedGrammar = new Set(['src/content/grammar/fixture-lexicon.json']);
   const selected = new Set([selectedPath, ...selectedGrammar]);
   const externalReference = structuredClone(lexiconFixture);
-  externalReference.entries[0].prerequisiteItemIds = ['word.fixture.external', 'kana.a'];
+  externalReference.entries[0].prerequisiteItemIds = ['word.fixture.external.0', 'kana.a'];
   const resolved = validateContentBatchSet([external, { ...lexFile, data: externalReference }], [grammarFile, externalGrammar], catalog, [], selected);
   assert.deepEqual(resolved, [], `la referencia externa debe resolverse: ${JSON.stringify(resolved)}`);
 
@@ -115,21 +117,21 @@ function runFixtureChecks(validateContentBatchSet, catalog) {
   assert(unknownIssues.some(error => error.message.includes('prerrequisito desconocido')), 'la selección focal debe detectar refs desconocidas');
 
   const crossCycle = structuredClone(lexiconFixture);
-  crossCycle.entries[0].prerequisiteItemIds = ['word.fixture.external', 'kana.a'];
+  crossCycle.entries[0].prerequisiteItemIds = ['word.fixture.external.0', 'kana.a'];
   const externalCycle = structuredClone(externalBatch);
-  externalCycle.entries[0].prerequisiteItemIds = ['word.fixture.a', 'kana.a'];
+  externalCycle.entries[0].prerequisiteItemIds = ['word.fixture.0', 'kana.a'];
   const cycleIssues = validateContentBatchSet([{ ...external, data: externalCycle }, { ...lexFile, data: crossCycle }], [grammarFile, externalGrammar], catalog, [], selected);
   assert(cycleIssues.some(error => error.message.includes('ciclo detectado')), 'la selección focal debe conservar ciclos relacionados entre dominios');
 
   const downstream = structuredClone(lexiconFixture);
-  downstream.entries[0].prerequisiteItemIds = ['word.fixture.external', 'kana.a'];
+  downstream.entries[0].prerequisiteItemIds = ['word.fixture.external.0', 'kana.a'];
   const upstreamCycle = structuredClone(externalBatch);
-  upstreamCycle.entries[0].prerequisiteItemIds = ['word.fixture.external', 'kana.a'];
+  upstreamCycle.entries[0].prerequisiteItemIds = ['word.fixture.external.0', 'kana.a'];
   const upstreamIssues = validateContentBatchSet([{ ...external, data: upstreamCycle }, { ...lexFile, data: downstream }], [grammarFile, externalGrammar], catalog, [], selected);
   assert(upstreamIssues.some(error => error.file === selectedPath && error.message.includes('ciclo detectado')), 'un ciclo en una dependencia externa debe bloquear la fila seleccionada que depende de él');
 
   const duplicate = structuredClone(externalBatch);
-  duplicate.entries[0].id = 'word.fixture.a';
+  duplicate.entries[0].id = 'word.fixture.0';
   const duplicateIssues = validateContentBatchSet([lexFile, { ...external, data: duplicate }], [grammarFile, externalGrammar], catalog, [], selected);
   assert(duplicateIssues.some(error => error.message.includes('ID duplicado')), 'la selección focal debe informar duplicados globales relevantes');
   process.stdout.write('Fixtures: integral compatible; focal resuelve refs externas, detecta desconocidas, ciclos relacionados y duplicados, e ignora filas no seleccionadas.\n');
