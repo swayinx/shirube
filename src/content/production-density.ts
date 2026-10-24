@@ -5,20 +5,23 @@ export const productionLessonKinds: readonly string[] = policy.lessonKinds;
 export const productionEntryRoles: readonly string[] = policy.entryRoles.all;
 export function densityEntryRoleIssue(entry: ProductionDensityInput['entries'][number] & { supportJustificationEs?: string }): string | undefined {
   if (entry.densityRole !== undefined && !productionEntryRoles.includes(entry.densityRole)) return 'rol de densidad desconocido';
-  if (entry.densityRole === 'support' && !entry.supportJustificationEs?.trim()) return 'support requiere justificación explícita no vacía';
-  if (entry.densityRole === 'reuse' && !entry.reusesCanonicalItemId?.trim()) return 'reuse requiere reusesCanonicalItemId canónico';
+  if (entry.densityRole === 'support' && (typeof entry.supportJustificationEs !== 'string' || !entry.supportJustificationEs.trim())) return 'support requiere justificación explícita no vacía';
+  if (entry.densityRole === 'reuse' && (typeof entry.reusesCanonicalItemId !== 'string' || !entry.reusesCanonicalItemId.trim())) return 'reuse requiere reusesCanonicalItemId canónico';
   if (entry.densityRole === 'new-lemma' && entry.reusesCanonicalItemId) return 'new-lemma no puede reutilizar un ítem canónico';
   if (entry.supportJustificationEs !== undefined && entry.densityRole !== 'support') return 'solo se permite para densityRole support';
 }
 export type ProductionDensityInput = {
   level: ContentLevel;
   kind?: string;
-  entries: Pick<LexiconEntry, 'lemma' | 'reusesCanonicalItemId' | 'densityRole'>[];
+  entries: Pick<LexiconEntry, 'lemma' | 'reading' | 'reusesCanonicalItemId' | 'densityRole'>[];
   patternCount: number;
 };
 
 export function newLemmaCount(entries: ProductionDensityInput['entries']): number {
-  return new Set(entries.filter(entry => !entry.reusesCanonicalItemId && !policy.entryRoles.support.includes(entry.densityRole ?? 'new-lemma') && !policy.entryRoles.reuse.includes(entry.densityRole ?? 'new-lemma')).map(entry => entry.lemma.trim()).filter(Boolean)).size;
+  return new Set(entries.filter(entry => !entry.reusesCanonicalItemId && !policy.entryRoles.support.includes(entry.densityRole ?? 'new-lemma') && !policy.entryRoles.reuse.includes(entry.densityRole ?? 'new-lemma'))
+    .map(entry => typeof entry.lemma === 'string' && typeof entry.reading === 'string'
+      ? JSON.stringify([entry.lemma.normalize('NFC').trim(), entry.reading.normalize('NFC').trim()]) : '')
+    .filter(key => key !== '')).size;
 }
 
 export function productionDensityIssues(input: ProductionDensityInput): string[] {

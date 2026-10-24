@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { densityEntryRoleIssue, newLemmaCount, productionDensityIssues } from '../src/content/production-density';
 
-const entries = (lemmas: string[]) => lemmas.map((lemma, index) => ({ lemma, densityRole: 'new-lemma' as 'new-lemma' | 'support' | 'reuse', reusesCanonicalItemId: undefined as string | undefined, id: String(index), lessonId: 'l', reading: '', romaji: '', meaningEs: '', acceptedMeaningsEs: [], pos: '', level: 'N4' as const, editorialIds: [], kanji: [], prerequisiteItemIds: [], registerBand: 'consenso-registros' as const, contextNoteEs: '', examples: [], source: { lexicon: '', url: '', accessedAt: '', examplesAuthor: '' }, license: { lexicon: '', examples: '' }, status: 'generado' as const, review: { status: 'draft' as const, note: '' } }));
+const entries = (lemmas: string[]) => lemmas.map((lemma, index) => ({ lemma, reading: lemma, densityRole: 'new-lemma' as 'new-lemma' | 'support' | 'reuse', reusesCanonicalItemId: undefined as string | undefined, id: String(index), lessonId: 'l', romaji: '', meaningEs: '', acceptedMeaningsEs: [], pos: '', level: 'N4' as const, editorialIds: [], kanji: [], prerequisiteItemIds: [], registerBand: 'consenso-registros' as const, contextNoteEs: '', examples: [], source: { lexicon: '', url: '', accessedAt: '', examplesAuthor: '' }, license: { lexicon: '', examples: '' }, status: 'generado' as const, review: { status: 'draft' as const, note: '' } }));
 
 describe('D14 production density', () => {
   it('accepts lexical lower bounds and rejects below them by distinct lemma', () => {
@@ -42,5 +42,14 @@ describe('D14 production density', () => {
     expect(densityEntryRoleIssue({ ...support, supportJustificationEs: 'Contexto contextual, no objetivo principal.' })).toBeUndefined();
     expect(densityEntryRoleIssue({ ...reuse, reusesCanonicalItemId: 'canonical.id' })).toBeUndefined();
     expect(densityEntryRoleIssue({ ...reuse, densityRole: 'new-lemma', reusesCanonicalItemId: 'canonical.id' })).toContain('no puede reutilizar');
+  });
+
+  it('counts a lexical form and reading pair and safely rejects malformed role fields', () => {
+    const homographs = entries(['同形', '同形']);
+    homographs[1].reading = 'べつよみ';
+    expect(newLemmaCount(homographs)).toBe(2);
+    expect(() => densityEntryRoleIssue({ ...homographs[0], densityRole: 'support', supportJustificationEs: 7 as unknown as string })).not.toThrow();
+    expect(densityEntryRoleIssue({ ...homographs[0], densityRole: 'support', supportJustificationEs: 7 as unknown as string })).toContain('justificación');
+    expect(() => densityEntryRoleIssue({ ...homographs[0], densityRole: 'reuse', reusesCanonicalItemId: {} as unknown as string })).not.toThrow();
   });
 });

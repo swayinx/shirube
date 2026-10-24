@@ -80,6 +80,7 @@ export type GrammarDrill = {
 export type GrammarPattern = {
   id: string;
   lessonId: string;
+  teachingLessonId?: string;
   editorialIds: string[];
   pattern: string;
   reading: string;
@@ -577,7 +578,7 @@ export function validateContentBatchSet(
     for (const [index, lesson] of (Array.isArray(batch.lessons) ? batch.lessons : []).entries()) {
       if (!isRecord(lesson)) continue;
       const entries = (Array.isArray(batch.entries) ? batch.entries : []).filter(entry => isRecord(entry) && entry.lessonId === lesson.id) as LexiconEntry[];
-      const patterns = (grammar && Array.isArray(grammar.patterns) ? grammar.patterns : []).filter(pattern => isRecord(pattern) && pattern.lessonId === lesson.id);
+      const patterns = (grammar && Array.isArray(grammar.patterns) ? grammar.patterns : []).filter(pattern => isRecord(pattern) && (pattern.teachingLessonId ?? pattern.lessonId) === lesson.id);
       if (lesson.densityKind !== undefined && !productionLessonKinds.includes(String(lesson.densityKind)))
         report(file, `$.lessons[${index}].densityKind`, 'debe ser lexical, grammar, reading o review');
       for (const [entryIndex, entry] of entries.entries()) {
@@ -654,6 +655,10 @@ export function validateContentBatchSet(
       const path = `$.patterns[${index}]`;
       registerId(pattern.id, file, `${path}.id`);
       if (!lessonIds.has(pattern.lessonId)) report(file, `${path}.lessonId`, 'no existe en lessons del lote léxico emparejado');
+      const teachingLessonId = pattern.teachingLessonId ?? pattern.lessonId;
+      if (pattern.teachingLessonId !== undefined && !isText(pattern.teachingLessonId)) report(file, `${path}.teachingLessonId`, 'debe ser un ID de lección no vacío');
+      if (!lessonIds.has(teachingLessonId)) report(file, `${path}.teachingLessonId`, 'no existe en lessons del lote léxico emparejado');
+      else if (lessonOrder.has(pattern.lessonId) && lessonOrder.get(teachingLessonId)! > lessonOrder.get(pattern.lessonId)!) report(file, `${path}.teachingLessonId`, 'la enseñanza no puede ocurrir después de la lección que contiene el banco de práctica');
       for (const editorialId of pattern.editorialIds ?? []) if (!allowedEditorialIds.has(editorialId)) report(file, `${path}.editorialIds`, `ID editorial fuera del lote: ${editorialId}`);
       for (const example of Array.isArray(pattern.examples) ? pattern.examples : []) registerId(example?.id, file, `${path}.examples[].id`);
       for (const drill of Array.isArray(pattern.drills) ? pattern.drills : []) registerId(drill?.id, file, `${path}.drills[].id`);
