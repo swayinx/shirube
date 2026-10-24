@@ -57,6 +57,11 @@ try {
   assert.deepEqual(orderedFixture, ['provider', 'target']);
   assert.deepEqual(catalog.prerequisiteOrderIssues(orderedFixture, [targetLesson, fixtureLesson('provider', { tasks: [fixtureTask('obj.base')] })], [targetObjective, baseObjective]), []);
   assert.deepEqual(runtimeCatalog.learningPathLessonIds, catalog.learningPathLessonIds, 'Generated route preserves the derived pedagogical order.');
+  const externalBank={...fixtureLesson('external-bank',{tasks:[fixtureTask('obj.base')]}),requiredIntroducedObjectiveIds:['obj.base']};
+  const externalModel=fixtureLesson('external-model',{introducedObjectiveIds:['obj.base']});
+  assert.deepEqual(catalog.prerequisiteOrderedPath(['external-bank','external-model'],[externalBank,externalModel],[baseObjective]),['external-model','external-bank']);
+  assert.equal(catalog.prerequisiteOrderIssues(['external-bank','external-model'],[externalBank,externalModel],[baseObjective])[0].kind,'provider-not-before');
+  assert.throws(()=>catalog.prerequisiteOrderedPath(['external-bank'],[externalBank],[baseObjective]),/no curricular introduced provider/u);
   assert.deepEqual(catalog.prerequisiteOrderIssues(catalog.learningPathLessonIds, catalog.lessons, catalog.objectives), [], 'Published course route must have a valid earlier provider for every requirement.');
   const publishedPosition = new Map(catalog.learningPathLessonIds.map((id, index) => [id, index]));
   assert.ok(publishedPosition.get('batch.hiragana.g-row') < publishedPosition.get('batch.n5.nominal.lexicon'), 'Kana ga independent recall precedes N5 nominal lexicon.');
