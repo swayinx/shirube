@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { buildTextCharacterProviders, missingPresentedCharacters, textVoiceIssues } from './lib/text-runtime-contract.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const sourceDir = path.join(root, 'src/content/texts');
@@ -14,22 +15,18 @@ const ids = new Set();
 const taskIds = new Set();
 const mediaCatalog = JSON.parse(await readFile(path.join(root, 'src/course/media-catalog.json'), 'utf8'));
 const mediaById = new Map(mediaCatalog.resources.map(media => [media.id, media]));
+const voiceCatalog = JSON.parse(await readFile(path.join(root, 'src/course/audio-voice-catalog.json'), 'utf8'));
 const payloadIndex = JSON.parse(await readFile(path.join(root, 'src/course/lesson-payloads/index.json'), 'utf8'));
-const lessonPosition = new Map(payloadIndex.catalogLessonIds.map((id, index) => [id, index]));
-const characterFirstTaught = new Map();
-for (const lessonId of payloadIndex.catalogLessonIds) {
+assert(Array.isArray(payloadIndex.learningPathLessonIds), 'El índice de payloads debe declarar learningPathLessonIds desde la ruta didáctica.');
+const payloadByLesson = new Map();
+for (const lessonId of payloadIndex.learningPathLessonIds) {
   const payloadRef = payloadIndex.payloads[lessonId];
-  if (!payloadRef) continue;
+  assert(payloadRef?.path, `${lessonId}: falta payload para una lección de learningPathLessonIds`);
   const payloadPath = path.join(root, 'src/course', payloadRef.path.replace(/^\.\//u, ''));
-  const payload = JSON.parse(await readFile(payloadPath, 'utf8'));
-  for (const item of payload.items ?? []) {
-    if (!item.id?.startsWith('word.') && !item.id?.startsWith('kanji.')) continue;
-    for (const character of [...[item.form, ...(item.forms ?? [])].filter(Boolean).join('')]) {
-      if (!/\p{Script=Han}/u.test(character) || characterFirstTaught.has(character)) continue;
-      characterFirstTaught.set(character, lessonPosition.get(lessonId));
-    }
-  }
+  payloadByLesson.set(lessonId, JSON.parse(await readFile(payloadPath, 'utf8')));
 }
+const characterProviders = buildTextCharacterProviders(payloadIndex.learningPathLessonIds, payloadByLesson);
+const characterIssues = [];
 
 for (const name of (await readdir(sourceDir)).filter(value => value.endsWith('.json')).sort()) {
   const source = `src/content/texts/${name}`;
@@ -47,12 +44,10 @@ for (const name of (await readdir(sourceDir)).filter(value => value.endsWith('.j
     assert(passage.genre?.trim() && ['validado', 'revisado', 'usado'].includes(passage.status) && passage.review?.status, `${passage.id}: genre, estado y revisión requeridos`);
     assert(passage.source?.author && passage.source?.reference && passage.source?.accessedAt && passage.license, `${passage.id}: procedencia/licencia requerida`);
     assert(Array.isArray(passage.tasks) && passage.tasks.length >= 2, `${passage.id}: requiere al menos dos tareas`);
-    const targetPosition = lessonPosition.get(passage.lessonId);
-    assert(Number.isInteger(targetPosition), `${passage.id}: lessonId ausente del orden curricular`);
-    const authoredText = [passage.body, ...(passage.turns ?? []).map(turn => turn.transcript), ...passage.tasks.flatMap(task => [task.modelAnswer, ...(task.acceptedAnswers ?? [])])].filter(Boolean).join('\n');
-    for (const character of new Set([...authoredText].filter(value => /\p{Script=Han}/u.test(value)))) {
-      const firstTaught = characterFirstTaught.get(character);
-      assert(Number.isInteger(firstTaught) && firstTaught <= targetPosition, `${passage.id}: kanji ${character} no aparece en una palabra enseñada antes o durante ${passage.lessonId}`);
+    const targetPosition = characterProviders.lessonPosition.get(passage.lessonId);
+    assert(Number.isInteger(targetPosition), `${passage.id}: lessonId ausente de learningPathLessonIds`);
+    for (const character of missingPresentedCharacters(passage, targetPosition, characterProviders)) {
+      characterIssues.push(`${passage.id}: carácter ${character} sin presentación de lectura previa o simultánea en ruta`);
     }
     const independent = passage.tasks.filter(task => task.mode === 'independent');
     assert(independent.length >= 2, `${passage.id}: requiere dos tareas independientes`);
@@ -88,6 +83,9 @@ for (const name of (await readdir(sourceDir)).filter(value => value.endsWith('.j
     texts.push({ ...passage, level: table.level, domainId: table.domainId });
   }
 }
+
+assert.deepEqual(textVoiceIssues(texts, voiceCatalog.voices.map(voice => voice.id)), [], 'Voces de textos inválidas o audioRef compartido con más de una voz.');
+assert.equal(characterIssues.length, 0, `Caracteres sin presentación de lectura en ruta didáctica:\n${characterIssues.join('\n')}`);
 
 const runtimePassages = texts.map(({ body: _body, tasks: _tasks, source: _source, license: _license, turns, ...passage }) => ({
   ...passage,
