@@ -1,8 +1,9 @@
 import { existsSync } from 'node:fs';
-import { readFile, readdir } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { gzipSync } from 'node:zlib';
+import { buildAudioModelInventory } from './lib/audio-model-inventory.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const levels = ['F', 'N5', 'N4', 'N3', 'N2', 'N1'];
@@ -86,11 +87,15 @@ async function main() {
     .filter(objective => n5UnitIndices.has(objective[2]))
     .map(objective => catalog.items[objective[1]]?.[0]).filter(Boolean));
   const audioRefs = audioRefsByLevel();
+  const lexiconTables = [];
+  const grammarTables = [];
+  const textTables = [];
   const lexiconLevelById = new Map();
   const supportEntryIds = new Set();
   const kanjiByItemId = new Map();
   for (const file of await jsonFiles('src/content/lexicon')) {
     const batch = await readJson(file);
+    lexiconTables.push({ ...batch, sourcePath: file });
     for (const entry of batch.entries ?? []) {
       lexiconLevelById.set(entry.id, batch.level);
       if (entry.densityRole === 'support') supportEntryIds.add(entry.id);
@@ -102,6 +107,7 @@ async function main() {
   const grammarById = new Map();
   for (const file of await jsonFiles('src/content/grammar')) {
     const batch = await readJson(file);
+    grammarTables.push({ ...batch, sourcePath: file });
     for (const pattern of batch.patterns ?? []) {
       grammarById.set(pattern.id, { level: batch.level, review: pattern.review });
       collectAudioRefs(audioRefs, batch.level, 'examples', pattern);
@@ -162,6 +168,14 @@ async function main() {
   const mediaForItem = new Map();
   const mediaById = new Map((mediaCatalog.resources ?? []).filter(media => media.kind === 'audio').map(media => [media.id, media]));
   const audioFileExists = media => !!media.file && existsSync(path.resolve(root, media.file));
+  for (const file of await jsonFiles('src/content/texts')) {
+    const table = await readJson(file);
+    textTables.push({ ...table, sourcePath: file });
+  }
+  const audioModelInventory = buildAudioModelInventory({
+    lexiconTables, grammarTables, textTables, mediaResources: mediaCatalog.resources ?? [],
+    existingFiles: new Set((mediaCatalog.resources ?? []).filter(media => media.kind === 'audio' && media.status === 'available' && audioFileExists(media)).map(media => media.file)),
+  });
   const audioByLevel = new Map(levels.map(level => [level, { available: 0, planned: 0, plannedWithReason: 0, missing: 0 }]));
   const audioCoverage = new Map();
   for (const media of mediaCatalog.resources ?? []) {
@@ -275,11 +289,18 @@ async function main() {
   dispositionRows.push(['IDs editoriales por disposición · Total', dispositionNames.map(name => `${name} ${dispositionTotals.get(name)}`).join(' · ')]);
   const audioTypeLabel = { lemmas: 'lemas', examples: 'ejemplos', texts: 'texts' };
   const audioCoverageRows = audioTypes.map(type => [
-    `Audio ${audioTypeLabel[type]} por nivel (disponible / planned con motivo / total)`,
+    `Refs de audio ${audioTypeLabel[type]} por nivel (disponible / planned con motivo / total)`,
     levels.map(level => {
       const count = audioCoverage.get(`${level}:${type}`);
       const missing = count.missing ? `; sin recurso o motivo ${count.missing}` : '';
       return `${level} ${count.available}/${count.plannedWithReason}/${count.total} · ${pct(count.available + count.plannedWithReason, count.total)} contabilizado${missing}`;
+    }).join(' · '),
+  ]);
+  const inventoryRows = ['lemmas', 'examples', 'texts'].map(category => [
+    `Modelos de audio esperados ${audioTypeLabel[category]} por nivel (expected / available / planned / missing-reference / missing-asset)`,
+    levels.map(level => {
+      const count = audioModelInventory.summary[category][level];
+      return `${level} ${count.expected}/${count.available}/${count.planned}/${count.missingReference}/${count.missingAsset}${count.exempt ? ` · exentos ${count.exempt}` : ''}`;
     }).join(' · '),
   ]);
   const rows = [
@@ -305,12 +326,21 @@ async function main() {
     ['Lemas con audio de enseñanza disponible', pct(withAudio, lexicalItems.size)],
     ['Recursos de audio por nivel (disponibles / planned con motivo / faltantes)', levels.map(level => { const count = audioByLevel.get(level); return `${level} ${count.available}/${count.plannedWithReason}/${count.missing}`; }).join(' · ')],
     ...audioCoverageRows,
+    ...inventoryRows,
     ['Portadas asignadas / total', `${assignedCovers}/${coverPlan.covers.length} (${coverPlan.covers.length ? (100 * assignedCovers / coverPlan.covers.length).toFixed(1) : 'n/a'}%)`],
     ['Léxico/gramática revisados por persona', pct(reviewed, reviewedSubjects.length)],
     ['Entrada inicial gzip', initialBytes === undefined ? 'no medida (falta dist/.vite/manifest.json)' : `${initialBytes} bytes`],
     ...dispositionRows,
   ];
   console.log(['| Métrica | Valor |', '|---|---:|', ...rows.map(([name, value]) => `| ${name} | ${value} |`)].join('\n'));
+  const outputFlag = process.argv.indexOf('--audio-inventory-output');
+  if (outputFlag !== -1) {
+    const outputPath = process.argv[outputFlag + 1];
+    if (!outputPath || outputPath.startsWith('--')) throw new Error('--audio-inventory-output requiere una ruta.');
+    const resolved = path.resolve(root, outputPath);
+    await writeFile(resolved, `${JSON.stringify(audioModelInventory, null, 2)}\n`);
+    console.log(`Inventario de modelos de audio: ${path.relative(root, resolved)}`);
+  }
 }
 
 main().catch(error => { console.error(error.message); process.exitCode = 1; });
