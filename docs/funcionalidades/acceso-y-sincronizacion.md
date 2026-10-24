@@ -423,3 +423,27 @@ la apertura. Si el perfil activo no corresponde a la identidad recién comprobad
 queda marcado para comprobación online antes de permitir otra apertura offline.
 El cierre descarga copia cuando hay outbox confirmado localmente, además del
 rescate de borrador si el guardado local falla; no descarta eventos silenciosamente.
+
+## C05 — reintentos acotados e identidad (2026-10-24)
+
+Pieza L de conexión. `src/learning/sync-policy.json` posee timeout por solicitud
+(12.000 ms) y dos esperas (250/750 ms). `requestJson` en `sync-client.ts` aplica
+la misma política a identidad y deltas: reintenta fallo de transporte o HTTP 5xx;
+401/403, conflicto, rechazo de tamaño, JSON inválido y versión incompatible
+terminan sin reintento. Un timeout es `SyncNetworkError`; cancelación es
+`AbortError`, también durante backoff o antes de consultar identidad. Consumidores:
+`verifiedSyncIdentity`, `synchronizeProfile` y el hook de perfiles existente.
+Entrada: fetcher/señal/perfil; salida: identidad/estado o error reconocible.
+No cambia Session v1, eventos, IDs ni cursor; no confirma outbox por un fallo.
+Para cambiar la política editar el JSON y comprobar límites/esperas; para cambiar
+clasificación editar el helper común, nunca una rama por endpoint/usuario.
+
+Los tres timeouts heredados procedían de simular `setImmediate`, que necesita
+fake-indexeddb para sus transacciones. Las pruebas simulan solo setTimeout y
+clearTimeout, esperan la primera petición real y conectan el rechazo antes de
+avanzar el reloj. Esto permitió detectar la versión incompatible reintentada.
+La nueva regresión de `/me` falla sin su límite (exit 1) y pasa con el helper común.
+32 pruebas cliente/store/eventos/cache y `tsc --noEmit` pasan; evidencia
+`output/verification/c05-20261024/retry-{reproduce-handoff,timers-isolated,classification,identity-red,final-tests,typecheck}.log`.
+La navegación de C05 UI/identidad/cache anterior conserva sus entradas. Pendiente
+revisión focal del transporte; C15 conserva aceptación remota real y C06 motores.

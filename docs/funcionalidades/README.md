@@ -175,7 +175,7 @@ El [plan C00–C16](../plan-maestro/plan-final-curso-completo.md) y [su cola](..
 | ID | Contrato / propietario previsto | Evidencia y siguiente acción |
 |---|---|---|
 | ACCESO-01 | AUTH y API/D1 implementados y comprobados localmente: propietario verificado, eventos inmutables, conflicto transaccional y deltas. C04 de implementación/preparación cerrada localmente; C15 verifica migración/despliegue remoto y dos contextos. | [Contrato, archivos y comprobación local](acceso-y-sincronizacion.md#c04--auth-y-api-local-2026-10-23); `npm run check:worker`. Workers/D1 y Zero Trust Free; R2 excluido. Sync/offline en C05. |
-| SYNC-01 | Eventos idempotentes, outbox durable, deltas/conflictos y progreso convergente sin mezclar cuentas. Store local + Worker API. | Pendiente C05, A07/A09; no equivale al backup actual. |
+| SYNC-01 | Eventos idempotentes, outbox durable, deltas/conflictos y progreso convergente sin mezclar cuentas. Store local + Worker API. | [Contrato C05 y comprobaciones locales](acceso-y-sincronizacion.md#c05--reintentos-acotados-e-identidad-2026-10-24). 32 pruebas focales, timeout/backoff/cancelación/identidad; UI/cache local comprobadas. Revisión de cierre C05 y aceptación remota C15 pendientes. |
 | OFFLINE-01 | Reabrir app/lección descargada y guardar durante un corte; sincronizar al volver. Caché/service worker y estado de guardado. | Pendiente C05/C06, A10; IndexedDB local por sí solo no lo acredita. |
 | MEMORIA-02 | Vencimientos por objetivo/modalidad, eventos reales y reconstrucción determinista; sin calificación ficticia de ayuda/abiertas. Adaptador compartido con repasos. | Pendiente C03, A06; la cola observada actual no es espaciado. |
 

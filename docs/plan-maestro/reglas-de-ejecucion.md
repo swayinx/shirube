@@ -57,7 +57,7 @@ Los fallos de infraestructura se reportan con error literal. En navegador T3: co
 
 ## 5. Orquestación, integración y progreso
 
-Un coordinador Sol 6.1; máximo dos hijos Luna activos, sin nietos. Investigación/documentación: Luna medium. Implementación/QA focal: Luna high, ajustable por un motivo concreto. Sol resuelve integraciones/contratos y bloqueos críticos; no usa max como configuración general. Tareas cortas/dependientes se resuelven en el coordinador.
+Un coordinador Sol 6.1; máximo dos hijos Luna activos, sin nietos. Orden expresa del usuario 2026-10-24: las nuevas tareas hijas usan `gpt-6-luna` con `target.options={reasoningEffort:"max",serviceTier:"default"}`, comprobadas en la respuesta real. Conservar el trabajo de hijos iniciados antes, sin reiniciarlos para cambiar esfuerzo. Sol mantiene high/default y resuelve integraciones/contratos y bloqueos críticos. Tareas cortas/dependientes se resuelven en el coordinador.
 
 Cada prompt hijo es autosuficiente: ID, objetivo, base SHA, archivos propios, contexto mínimo, invariantes, comando de aceptación, salida esperada y prohibiciones específicas. Avisar que comparte proyecto con otros y no debe revertir sus cambios. El hijo devuelve commit, paths, resultado/exit, evidencias y límites. No modifica estado/planes/catálogos globales si no se le asignaron.
 
